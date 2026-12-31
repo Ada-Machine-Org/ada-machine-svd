@@ -1,0 +1,110 @@
+# SPDX-License-Identifier: Apache-2.0
+name: release
+
+on:
+  workflow_dispatch:
+    inputs:
+      publish:
+        description: Make the tag and the release. Without it, this only makes the files
+        type: boolean
+        default: false
+  pull_request:
+    paths: [.github/**, tools/release.py, tools/test_release.sh]
+
+#  The next version depends on the tags, so one after the other on main. A pull request has a group for each run:
+#  the called workflows stop those of the run before
+concurrency:
+  group: release-${{ github.event_name == 'pull_request' && github.run_id || github.ref }}
+  queue: max
+
+#  With pipefail
+defaults:
+  run:
+    shell: bash
+
+permissions:
+  contents: read
+
+jobs:
+  check:
+    uses: ./.github/workflows/check.yml
+  generator:
+    uses: ./.github/workflows/generator.yml
+
+  pack:
+    needs: [check, generator]
+    runs-on: ubuntu-24.04
+    outputs:
+      version: ${{ steps.version.outputs.version }}
+    steps:
+      - if: inputs.publish && github.ref != 'refs/heads/main'
+        run: echo "::error::Only main is released" && exit 1
+      - uses: actions/checkout@v4
+      - uses: ./.github/actions/tools
+      - uses: actions/download-artifact@v4
+        with: {name: svd, path: build/svd}
+      - uses: actions/download-artifact@v4
+        with: {name: svdgen, path: build/svdgen}
+      - id: version
+        run: |
+          git ls-remote --tags --refs origin | sed 's|.*refs/tags/||' > tags
+          version=$(python3 tools/release.py next < tags) && echo "version=$version" | tee -a "$GITHUB_OUTPUT"
+      - name: The release before
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          mkdir build/previous
+          last=$(gh release list --exclude-drafts --limit 1 --json tagName --jq '.[].tagName')
+          [ -z "$last" ] || gh release download "$last" -p 'svd-*.tar.gz' -D build/previous
+      - run: >
+          python3 tools/release.py pack ${{ steps.version.outputs.version }} build/svd build/svdgen build/release
+          $([ -z "$(ls build/previous)" ] || echo --previous build/previous)
+      #  The same archives, but the index of this one leads to a server here
+      - run: >
+          python3 tools/release.py pack ${{ steps.version.outputs.version }} build/svd build/svdgen build/test
+          --url http://localhost:8000
+      - run: for f in svd-* svdgen-* *_pac-*; do cmp "$f" "../test/$f"; done
+        working-directory: build/release
+      #  Before anything else runs here. It is only published if the rest of this job is good
+      - uses: actions/upload-artifact@v4
+        with:
+          name: release
+          path: build/release
+      - run: cat build/release/NOTES.md >> "$GITHUB_STEP_SUMMARY"
+      - uses: alire-project/setup-alire@7722fe52c9265b4b20b97e21872cf88cf697d249  # v6
+        with:
+          version: 2.1.0
+          toolchain: gnat_native=16.1.0 gprbuild
+      - run: sh tools/test_release.sh build/test
+
+  publish:
+    if: inputs.publish && github.ref == 'refs/heads/main'
+    needs: pack
+    runs-on: ubuntu-24.04
+    permissions:
+      contents: write
+    steps:
+      - uses: actions/download-artifact@v4
+        with: {name: release, path: release}
+      - env:
+          GH_TOKEN: ${{ github.token }}
+          VERSION: ${{ needs.pack.outputs.version }}
+        run: |
+          (cd release && sha256sum -c SHA256SUMS)
+          mv release/NOTES.md .
+          #  "Re-run all jobs" of an old run takes its commit and its inputs, but the next version
+          last=$(gh release list -R "$GITHUB_REPOSITORY" --exclude-drafts --limit 100 --json tagName \
+            --jq '[.[].tagName] | max // ""')
+          if [ -n "$last" ]; then
+            status=$(gh api "repos/$GITHUB_REPOSITORY/compare/$last...$GITHUB_SHA" --jq .status)
+            if [ "$status" != ahead ]; then
+              echo "::error::$GITHUB_SHA is not newer than the release $last ($status)"; exit 1
+            fi
+          fi
+          #  gh release create would take a tag that is there, wherever it is. One of a failed attempt is fine
+          gh api "repos/$GITHUB_REPOSITORY/git/refs" -f "ref=refs/tags/$VERSION" -f "sha=$GITHUB_SHA" > /dev/null ||
+            [ "$(gh api "repos/$GITHUB_REPOSITORY/git/ref/tags/$VERSION" --jq .object.sha)" = "$GITHUB_SHA" ] || {
+              echo "::error::No tag $VERSION: it is on another commit, or the workflows on main have changed. Start a new run"
+              exit 1; }
+          gh release create "$VERSION" release/* -R "$GITHUB_REPOSITORY" --verify-tag \
+            --title "$VERSION" --notes-file NOTES.md

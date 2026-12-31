@@ -8,9 +8,11 @@ on:
     #  Data too: every SVD must give packages that compile
     paths: [generator/**, .github/**, "*/**.yaml", tools/**]
   workflow_dispatch:
+  workflow_call:
 
 concurrency:
-  group: ${{ github.workflow }}-${{ github.ref }}
+  #  A name of its own: called from release.yml, github.workflow is that of the release
+  group: generator-${{ github.workflow }}-${{ github.ref }}
   cancel-in-progress: true
 
 permissions:
@@ -24,7 +26,7 @@ jobs:
       - uses: actions/checkout@v4
       - uses: ./.github/actions/tools
       - run: sudo apt-get install -yq libgmp-dev
-      - uses: alire-project/setup-alire@v6
+      - uses: alire-project/setup-alire@7722fe52c9265b4b20b97e21872cf88cf697d249  # v6
         with:
           version: 2.1.0
           toolchain: gnat_native=16.1.0 gprbuild
@@ -41,3 +43,10 @@ jobs:
       - name: Packages of all chips
         run: alr -n exec -- sh tests/run.sh ../build/svd/*.svd
         working-directory: generator
+      - run: >
+          python3 tools/release.py program generator/bin/svdgen generator/alire/alire.lock
+          ~/.local/share/alire/releases build/svdgen
+      - uses: actions/upload-artifact@v4
+        with:
+          name: svdgen
+          path: build/svdgen

@@ -6,9 +6,11 @@ on:
     branches: [main]
   pull_request:
   workflow_dispatch:
+  workflow_call:
 
 concurrency:
-  group: ${{ github.workflow }}-${{ github.ref }}
+  #  A name of its own: called from release.yml, github.workflow is that of the release
+  group: check-${{ github.workflow }}-${{ github.ref }}
   cancel-in-progress: true
 
 permissions:

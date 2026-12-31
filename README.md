@@ -121,6 +121,60 @@ chip.
 Data of many vendors has no common compatibility that a semantic version could promise. A version is
 a date and a number: `yyyy.mm.nnn`, for example `2027.01.001`. `nnn` counts the versions of the month.
 
+## Releases
+
+Nobody has to build anything to use the data. A
+[release](https://github.com/Ada-Machine-Org/ada-machine-svd/releases) has
+
+| File | Content |
+|---|---|
+| `svd-VERSION.tar.gz` | the SVDs of all chips |
+| `FAMILY_pac-CRATE.tar.gz` | the register packages of a family, as an [Alire](https://alire.ada.dev) crate |
+| `alire-index-VERSION.tar.gz` | an Alire index with these crates |
+| `svdgen-VERSION-x86_64-linux.tar.gz` | the generator, with the licences of the libraries in it. Needs glibc 2.38 or later and libgmp.so.10 (`libgmp10` in Debian and Ubuntu) |
+| `SHA256SUMS` | checksums |
+
+Alire wants a semantic version, and that has no zeros in front: the crates of `2027.01.001` are `2027.1.1`.
+Unpack the index:
+
+```bash
+mkdir -p ~/ada-machine-index
+```
+
+```bash
+tar -xzf alire-index-2027.01.001.tar.gz -C ~/ada-machine-index --strip-components=1
+```
+
+Once, tell Alire where it is:
+
+```bash
+alr index --add file://$HOME/ada-machine-index --name ada_machine_svd
+```
+
+For a later release, unpack its index into the same directory. A program that depends on an older version still
+needs the index of that one, too.
+
+```bash
+alr with stm32_pac=2027.1.1
+```
+
+Then choose the chip in `alire.toml`. The package is `STM32_PAC` for all of the family, with a child for
+each kind of peripheral:
+
+```toml
+[configuration.values]
+stm32_pac.Device = "stm32f446"
+```
+
+Link the program with `-Wl,--gc-sections`, or it has functions for all types of the packages that it uses.
+
+A runtime should not depend on a crate. It takes the SVDs and `svdgen private`, and keeps the result.
+
+To make a release, start the workflow `release` on `main`. It runs all checks, makes the files, and uses the
+crates from Alire. Only with `publish` it also makes the tag and the release; without, the files are an
+artifact of the run. The notes say which SVDs have changed. If a workflow changes on `main` in the meantime, GitHub refuses
+the release, and a new run is needed.
+
 ## Licence
 
 Apache-2.0, see `LICENSE`, except for the data in `rp`. Sources of the data:
