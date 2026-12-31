@@ -1,0 +1,77 @@
+# SPDX-License-Identifier: Apache-2.0
+# Which peripheral an interrupt belongs to, see tools/owners.py. The device files of the older chips don't say it.
+# The bits are those in the register descriptions of Microchip
+"(?:EXT_)?INT(\\d)": {at: EXINT, bit: 'INT\1?'}
+"PCINT(\\d)": {at: EXINT, bit: 'PCIE\1?'}
+"PCINT(?:_[ABD])?|IO_PINS": {at: EXINT, bit: 'PCIE\d?'}
+
+# TC0 of the ATtiny40 has the registers of both timers. TIMER1_OVF1 of the ATtiny26 is that of timer 1
+"TIM(?:ER)?(\\d)_OVF\\d?": {at: 'TC\1', or: TC0, bit: 'TOIE\1'}
+"TIM(?:ER)?(\\d)_COMP": {at: 'TC\1', bit: 'OCIE\1A?'}
+"TIM(?:ER)?(\\d)_(?:COMP|CMP)([A-D])": {at: 'TC\1', or: TC0, bit: 'OCIE\1\2'}
+"TIM(?:ER)?(\\d)_(?:CAPT|IC)": {at: 'TC\1', or: TC0, bit: 'T?ICIE\1'}
+"TIMER4_FPF": {at: TC4, bit: FPIE4}
+"FAULT_PROTECTION": {at: TC1, bit: FPIE1}
+
+# A single one is USART or USART0, and the interrupt USART, UART or USART0 whatever that is. USART0_SPI has the same
+# registers as USART0, in SPI mode
+"US?ART0?_RXC?": {at: [USART0, USART0_SPI], or: USART, bit: 'RXCIE0?'}
+"US?ART0?_TXC?": {at: [USART0, USART0_SPI], or: USART, bit: 'TXCIE0?'}
+"US?ART0?_U?DRE": {at: [USART0, USART0_SPI], or: USART, bit: 'UDRIE0?|DREIE'}
+"USART0?_(?:RXS|START)": {at: USART0, or: USART, bit: 'RXSIE0?'}
+"US?ART([1-9])_RXC?": {at: ['USART\1', 'USART\1_SPI'], bit: 'RXCIE\1?'}
+"US?ART([1-9])_TXC?": {at: ['USART\1', 'USART\1_SPI'], bit: 'TXCIE\1?'}
+"US?ART([1-9])_U?DRE": {at: ['USART\1', 'USART\1_SPI'], bit: 'UDRIE\1?|DREIE'}
+"USART([1-9])_(?:RXS|START)": {at: 'USART\1', bit: 'RXSIE\1?'}
+"SPI(\\d?)(?:_STC)?": {at: 'SPI\1', bit: 'SPIE\1?'}
+"USI_(?:START|STRT?)": {at: USI, bit: USISIE}
+"USI_(?:OVF|OVERFLOW)": {at: USI, bit: USIOIE}
+# Those of the ATtiny1634 are for a slave only
+"TWI(\\d?)": {at: 'TWI\1', bit: 'TWIE\1?|TWDIE'}
+"TWI_?BUS_?CD": {at: TWI, bit: TWBCIE}
+"TWI_SLAVE": {at: TWI, bit: TWDIE}
+"LIN_(?:TC|STATUS)": {at: LINUART, bit: LENTXOK}
+"LIN_ERR(?:OR)?": {at: LINUART, bit: LENERR}
+"CAN_INT": {at: CAN, bit: ENIT}
+"CAN_TOVF": {at: CAN, bit: ENOVRT}
+"USB_GEN": {at: USB_DEVICE, bit: SUSPE}
+"USB_COM": {at: USB_DEVICE, bit: RXSTPE}
+
+"ADC(?:_ADC|_READY)?": {at: ADC, bit: ADIE}
+"ANALOG_COMP|ANA_COMP": {at: AC, bit: ACIE}
+"ANA_?COMP(\\d)": {at: AC, bit: 'ACIE\1|AC\1IE'}
+"VADC": {at: ADC, bit: VADCCIE}
+"VADC_CONV": {at: ADC, bit: VADICIE}
+"VADC_ACC": {at: ADC, bit: VADACIE}
+# In the ATmega64HVE, the ADC has both converters
+"C?CADC_CONV": {at: COULOMB_COUNTER, or: ADC, bit: CADICIE}
+"C?CADC_ACC": {at: COULOMB_COUNTER, or: ADC, bit: CADACIE}
+"C?CADC_REG_CUR": {at: COULOMB_COUNTER, or: ADC, bit: CADRCIE}
+
+"WDT(?:_OVERFLOW)?": {at: WDT, bit: 'WDT?IE|WDEWIE'}
+"WAKE_?UP": {at: WAKEUP_TIMER, bit: WUTIE}
+"EE_RDY|EE_READY|EEPROM_Ready": {at: EEPROM, bit: EERIE}
+# Some chips have SPMCSR in CPU
+"SPM(?:_RDY|_READY|_Ready)?": {at: BOOT_LOAD, or: CPU, bit: SPMIE}
+"VLM": {at: CPU, bit: VLMIE}
+"PLL": {at: CPU, bit: PLLCIE}
+"X?(?:OS)?CFD": {at: CFD, bit: XFDIE}
+"LCD": {at: LCD, bit: LCDIE}
+"BPINT": {at: BATTERY_PROTECTION, bit: SCIE}
+"CHDET": {at: CHARGER_DETECT, bit: CHGDIE}
+"BGSCD": {at: BANDGAP, bit: BGSCDIE}
+"VREGMON": {at: VOLTAGE_REGULATOR, bit: ROCWIE}
+"PSC_FAULT": {at: PSC, bit: PEVE}
+"PSC_EC": {at: PSC, bit: PEOPE}
+
+"TRX24_(RX_START|RX_END|TX_START|TX_END|AWAKE|CCA_ED_DONE|PLL_LOCK|PLL_UNLOCK)": {at: TRX24, bit: '\1_EN'}
+"TRX24_XAH_AMI": {at: TRX24, bit: AMI_EN}
+"TRX24_AMI(\\d)": {at: TRX24, bit: 'MAF_\1_AMI_EN'}
+"BAT_LOW": {at: TRX24, bit: BAT_LOW_EN}
+"AES_READY": {at: TRX24, bit: AES_IM}
+"SCNT_CMP(\\d)": {at: SYMCNT, bit: IRQMCP3_1}
+"SCNT_OVFL": {at: SYMCNT, bit: IRQMOF}
+"SCNT_BACKOFF": {at: SYMCNT, bit: IRQMBO}
+
+# The device files have no registers for touch sensing
+"PTC_(?:EOC|WCOMP)|QTRIP": {at: VIRTUAL}

@@ -1,0 +1,62 @@
+# SPDX-License-Identifier: Apache-2.0
+# Made by tools/import_avr.py. Do not edit: corrections go into patches/.
+_add:
+  CTRLE:
+    description: Control E
+    addressOffset: 0x4
+    resetValue: 0x0
+    fields:
+      SYNCEOC: {description: synchronize end of cycle strobe, bitOffset: 0, bitWidth: 1, access: read-write}
+      SYNC: {description: synchronize strobe, bitOffset: 1, bitWidth: 1, access: read-write}
+      RESTART: {description: Restart strobe, bitOffset: 2, bitWidth: 1, access: read-write}
+      SCAPTUREA: {description: Software Capture A Strobe, bitOffset: 3, bitWidth: 1, access: read-write}
+      SCAPTUREB: {description: Software Capture B Strobe, bitOffset: 4, bitWidth: 1, access: read-write}
+      DISEOC: {description: Disable at end of cycle, bitOffset: 7, bitWidth: 1, access: read-write}
+  EVCTRLA:
+    description: EVCTRLA
+    addressOffset: 0x8
+    resetValue: 0x0
+    fields:
+      TRIGEI: {description: Trigger event enable, bitOffset: 0, bitWidth: 1, access: read-write}
+      ACTION: {description: event action, bitOffset: 2, bitWidth: 1, access: read-write}
+      EDGE: {description: edge select, bitOffset: 4, bitWidth: 1, access: read-write}
+      CFG: {description: event config, bitOffset: 6, bitWidth: 2, access: read-write}
+  EVCTRLB:
+    description: EVCTRLB
+    addressOffset: 0x9
+    resetValue: 0x0
+    fields:
+      TRIGEI: {description: Trigger event enable, bitOffset: 0, bitWidth: 1, access: read-write}
+      ACTION: {description: event action, bitOffset: 2, bitWidth: 1, access: read-write}
+      EDGE: {description: edge select, bitOffset: 4, bitWidth: 1, access: read-write}
+      CFG: {description: event config, bitOffset: 6, bitWidth: 2, access: read-write}
+  DITCTRL:
+    description: Dither Control A
+    addressOffset: 0x18
+    resetValue: 0x0
+    fields:
+      DITHERSEL: {description: dither select, bitOffset: 0, bitWidth: 2, access: read-write}
+  CMPACLR:
+    description: Compare A Clear
+    addressOffset: 0x2a
+    size: 16
+    resetValue: 0x0
+    fields:
+      CMPACLR: {description: Compare A Clear, bitOffset: 0, bitWidth: 12, access: read-write}
+"EVCTRLA,EVCTRLB":
+  ACTION:
+    FAULT: [0, Event trigger a fault]
+    CAPTURE: [1, Event trigger a fault and capture]
+  EDGE:
+    FALL_LOW: [0, The falling edge or low level of event generates retrigger or fault action]
+    RISE_HIGH: [1, The rising edge or high level of event generates retrigger or fault action]
+  CFG:
+    NEITHER: [0, Neither Filter nor Asynchronous Event is enabled]
+    FILTER: [1, Input Capture Noise Cancellation Filter enabled]
+    ASYNC: [2, Asynchronous Event output qualification enabled]
+DITCTRL:
+  DITHERSEL:
+    ONTIMEB: [0, On-time ramp B]
+    ONTIMEAB: [1, On-time ramp A and B]
+    DEADTIMEB: [2, Dead-time rampB]
+    DEADTIMEAB: [3, Dead-time ramp A and B]

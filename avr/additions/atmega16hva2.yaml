@@ -1,0 +1,274 @@
+# SPDX-License-Identifier: Apache-2.0
+# source: Microchip has no licensed device file for this chip. Addresses, bits and
+#   vectors are those of the header of avr-libc 2.3.2 (commit in sources.json), the
+#   descriptions and values those of similar chips, first of all ATmega16HVA. Boot sections,
+#   fuses and lock bits are left out of the memories.
+# status: unverified
+# owner: Ada-Machine-Org
+_svd: ../device.svd
+_modify:
+  name: ATmega16HVA2
+  series: megaAVR
+  version: "avr-libc 2.3.2"
+  description: "ATmega16HVA2, AVR8"
+  licenseText: "Copyright (c) Microchip Technology Inc., addresses and bits from avr-libc. SPDX-License-Identifier: Apache-2.0"
+_add:
+  PORTA: {description: I/O Port, groupName: PORT, baseAddress: 0x0020, addressBlock: {offset: 0x0, size: 0x3, usage: registers}}
+  PORTB: {description: I/O Port, groupName: PORT, baseAddress: 0x0023, addressBlock: {offset: 0x0, size: 0x3, usage: registers}}
+  PORTC: {description: I/O Port, groupName: PORT, baseAddress: 0x0026, addressBlock: {offset: 0x0, size: 0x3, usage: registers}}
+  TC0: {description: "Timer/Counter, 16-bit", groupName: TC16, baseAddress: 0x0035, addressBlock: {offset: 0x0, size: 0x3a, usage: registers}}
+  TC1: {description: "Timer/Counter, 16-bit", groupName: TC16, baseAddress: 0x0036, addressBlock: {offset: 0x0, size: 0x54, usage: registers}}
+  CPU: {description: CPU Registers, groupName: CPU, baseAddress: 0x0037, addressBlock: {offset: 0x0, size: 0x48, usage: registers}}
+  EXINT: {description: External Interrupts, groupName: EXINT, baseAddress: 0x003b, addressBlock: {offset: 0x0, size: 0x31, usage: registers}}
+  EEPROM: {description: EEPROM, groupName: EEPROM, baseAddress: 0x003f, addressBlock: {offset: 0x0, size: 0x3, usage: registers}}
+  SPI: {description: Serial Peripheral Interface, groupName: SPI, baseAddress: 0x004c, addressBlock: {offset: 0x0, size: 0x3, usage: registers}}
+  BOOT_LOAD: {description: Bootloader, groupName: BOOT_LOAD, baseAddress: 0x0057, addressBlock: {offset: 0x0, size: 0x1, usage: registers}}
+  WDT: {description: Watchdog Timer, groupName: WDT, baseAddress: 0x0060, addressBlock: {offset: 0x0, size: 0x1, usage: registers}}
+  ADC: {description: Analog-to-Digital Converter, groupName: ADC, baseAddress: 0x0078, addressBlock: {offset: 0x0, size: 0x5, usage: registers}}
+  VOLTAGE_REGULATOR: {description: Voltage Regulator, groupName: VOLTAGE_REGULATOR, baseAddress: 0x00c8, addressBlock: {offset: 0x0, size: 0x1, usage: registers}}
+  BANDGAP: {description: Bandgap, groupName: BANDGAP, baseAddress: 0x00d0, addressBlock: {offset: 0x0, size: 0x2, usage: registers}}
+  COULOMB_COUNTER: {description: Coulomb Counter, groupName: COULOMB_COUNTER, baseAddress: 0x00e0, addressBlock: {offset: 0x0, size: 0xa, usage: registers}}
+  FET: {description: FET Control, groupName: FET, baseAddress: 0x00f0, addressBlock: {offset: 0x0, size: 0x1, usage: registers}}
+  BATTERY_PROTECTION: {description: Battery Protection, groupName: BATTERY_PROTECTION, baseAddress: 0x00f2, addressBlock: {offset: 0x0, size: 0xd, usage: registers}}
+PORTA:
+  _include:
+    - ../peripherals/port/pina.yaml
+    - ../peripherals/port/ddra.yaml
+    - ../peripherals/port/porta.yaml
+PORTB:
+  _include:
+    - ../peripherals/port/pinb-atmega8hva.yaml
+    - ../peripherals/port/ddrb-atmega8hva.yaml
+    - ../peripherals/port/portb-atmega8hva.yaml
+PORTC:
+  _include:
+    - ../peripherals/port/pinc.yaml
+    - ../peripherals/port/portc.yaml
+TC0:
+  _include:
+    - ../peripherals/tc16/tifr0.yaml
+    - ../peripherals/tc16/tcnt0.yaml
+  _add:
+    _interrupts:
+      TIMER0_IC: {description: Timer 0 Input Capture, value: 12}
+      TIMER0_COMPA: {description: Timer 0 Compare Match A, value: 13}
+      TIMER0_COMPB: {description: Timer 0 Compare Match B, value: 14}
+      TIMER0_OVF: {description: Timer 0 Overflow, value: 15}
+TC1:
+  _include:
+    - ../peripherals/tc16/tifr1.yaml
+    - ../peripherals/tc16/gtccr.yaml
+    - ../peripherals/tc16/tccr1b.yaml
+  _add:
+    _interrupts:
+      TIMER1_IC: {description: Timer 1 Input capture, value: 8}
+      TIMER1_COMPA: {description: Timer 1 Compare Match A, value: 9}
+      TIMER1_COMPB: {description: Timer 1 Compare Match B, value: 10}
+      TIMER1_OVF: {description: Timer 1 overflow, value: 11}
+CPU:
+  _include:
+    - ../peripherals/cpu/fosccal-atmega16hvb.yaml
+  _add:
+    OSICSR:
+      description: Oscillator Sampling Interface Control and Status Register
+      addressOffset: 0x0
+      fields:
+        OSIEN: {description: Oscillator Sampling Interface Enable, bitOffset: 0, bitWidth: 1}
+        OSIST: {description: Oscillator Sampling Interface Status, bitOffset: 1, bitWidth: 1}
+        OSISEL0: {description: Oscillator Sampling Interface Select 0, bitOffset: 4, bitWidth: 1}
+    GPIOR0:
+      description: General Purpose IO Register 0
+      addressOffset: 0x7
+      fields:
+        GPIOR00: {description: General Purpose I/O Register 0 Value, bitOffset: 0, bitWidth: 1}
+        GPIOR01: {description: General Purpose I/O Register 0 Value, bitOffset: 1, bitWidth: 1}
+        GPIOR02: {description: General Purpose I/O Register 0 Value, bitOffset: 2, bitWidth: 1}
+        GPIOR03: {description: General Purpose I/O Register 0 Value, bitOffset: 3, bitWidth: 1}
+        GPIOR04: {description: General Purpose I/O Register 0 Value, bitOffset: 4, bitWidth: 1}
+        GPIOR05: {description: General Purpose I/O Register 0 Value, bitOffset: 5, bitWidth: 1}
+        GPIOR06: {description: General Purpose I/O Register 0 Value, bitOffset: 6, bitWidth: 1}
+        GPIOR07: {description: General Purpose I/O Register 0 Value, bitOffset: 7, bitWidth: 1}
+    GPIOR1:
+      description: General Purpose IO Register 1
+      addressOffset: 0x13
+      fields:
+        GPIOR17_10: {description: General Purpose I/O Register 1 Value, bitOffset: 0, bitWidth: 8}
+    GPIOR2:
+      description: General Purpose I/O Register 2
+      addressOffset: 0x14
+      fields:
+        GPIOR27_20: {description: General Purpose I/O Register 2 Value, bitOffset: 0, bitWidth: 8}
+    DWDR: {description: debugWire communication register, addressOffset: 0x1a}
+    SMCR:
+      description: Sleep Mode Control Register
+      addressOffset: 0x1c
+      fields:
+        SE: {description: Sleep Enable, bitOffset: 0, bitWidth: 1}
+        SM: {description: Sleep Mode Select bits, bitOffset: 1, bitWidth: 3}
+    MCUSR:
+      description: MCU Status Register
+      addressOffset: 0x1d
+      fields:
+        PORF: {description: Power-on reset flag, bitOffset: 0, bitWidth: 1}
+        EXTRF: {description: External Reset Flag, bitOffset: 1, bitWidth: 1}
+        BODRF: {description: Brown-out Reset Flag, bitOffset: 2, bitWidth: 1}
+        WDRF: {description: Watchdog Reset Flag, bitOffset: 3, bitWidth: 1}
+        OCDRF: {description: OCD Reset Flag, bitOffset: 4, bitWidth: 1}
+    MCUCR:
+      description: MCU Control Register
+      addressOffset: 0x1e
+      fields:
+        PUD: {description: Pull-up disable, bitOffset: 4, bitWidth: 1}
+        CKOE: {description: Clock Output Enable, bitOffset: 5, bitWidth: 1}
+    SP: {description: Stack Pointer, addressOffset: 0x26, size: 16}
+    SREG:
+      description: Status Register
+      addressOffset: 0x28
+      fields:
+        C: {description: Carry Flag, bitOffset: 0, bitWidth: 1}
+        Z: {description: Zero Flag, bitOffset: 1, bitWidth: 1}
+        N: {description: Negative Flag, bitOffset: 2, bitWidth: 1}
+        V: {description: "Two's Complement Overflow Flag", bitOffset: 3, bitWidth: 1}
+        S: {description: Sign Bit, bitOffset: 4, bitWidth: 1}
+        H: {description: Half Carry Flag, bitOffset: 5, bitWidth: 1}
+        T: {description: Bit Copy Storage, bitOffset: 6, bitWidth: 1}
+        I: {description: Global Interrupt Enable, bitOffset: 7, bitWidth: 1}
+    CLKPR:
+      description: Clock Prescale Register
+      addressOffset: 0x2a
+      fields:
+        CLKPS: {description: Clock Prescaler Select Bits, bitOffset: 0, bitWidth: 2}
+        CLKPCE: {description: Clock Prescaler Change Enable, bitOffset: 7, bitWidth: 1}
+    PRR0:
+      description: Power Reduction Register 0
+      addressOffset: 0x2d
+      fields:
+        PRVADC: {description: Power Reduction V-ADC, bitOffset: 0, bitWidth: 1}
+        PRTIM0: {description: Power Reduction Timer/Counter0, bitOffset: 1, bitWidth: 1}
+        PRTIM1: {description: Power Reduction Timer/Counter1, bitOffset: 2, bitWidth: 1}
+        PRSPI: {description: Power reduction SPI, bitOffset: 3, bitWidth: 1}
+        PRVRM: {description: Power Reduction Voltage Regulator Monitor, bitOffset: 5, bitWidth: 1}
+    DIDR0:
+      description: Digital Input Disable Register
+      addressOffset: 0x47
+      fields:
+        PA0DID: {description: "When this bit is written logic one, the digital input buffer of the corresponding V_ADC pin is disabled.", bitOffset: 0, bitWidth: 1}
+        PA1DID: {description: "When this bit is written logic one, the digital input buffer of the corresponding V_ADC pin is disabled.", bitOffset: 1, bitWidth: 1}
+  SMCR:
+    SM:
+      IDLE: [0, Idle]
+      ADC: [1, ADC Noise Reduction (If Available)]
+      PSAVE: [3, Power Save]
+      POFF: [4, Power Off]
+EXINT:
+  _include:
+    - ../peripherals/exint/pcifr-atmega16u4.yaml
+    - ../peripherals/exint/eimsk-atmega164a.yaml
+  _add:
+    _interrupts:
+      INT0: {description: External Interrupt Request 0, value: 3}
+      INT1: {description: External Interrupt Request 1, value: 4}
+      INT2: {description: External Interrupt Request 2, value: 5}
+      PCINT0: {description: Pin Change Interrupt Request 0, value: 6}
+    EIFR:
+      description: External Interrupt Flag Register
+      addressOffset: 0x1
+      fields:
+        INTF: {description: External Interrupt Flags, bitOffset: 0, bitWidth: 3}
+    EICRA:
+      description: External Interrupt Control Register
+      addressOffset: 0x2e
+      fields:
+        ISC0: {description: External Interrupt Sense Control 0 Bits, bitOffset: 0, bitWidth: 2}
+        ISC1: {description: External Interrupt Sense Control 1 Bits, bitOffset: 2, bitWidth: 2}
+        ISC2: {description: External Interrupt Sense Control 2 Bits, bitOffset: 4, bitWidth: 2}
+    PCMSK0:
+      description: Pin Change Enable Mask Register 0
+      addressOffset: 0x30
+      fields:
+        PCINT3_0: {description: Pin Change Enable Mask, bitOffset: 0, bitWidth: 4}
+  EICRA:
+    ISC0:
+      LOW_LEVEL_OF_INTX: [0, Low Level of INTX]
+      ANY_LOGICAL_CHANGE_OF_INTX: [1, Any Logical Change of INTX]
+      FALLING_EDGE_OF_INTX: [2, Falling Edge of INTX]
+      RISING_EDGE_OF_INTX: [3, Rising Edge of INTX]
+    ISC1:
+      LOW_LEVEL_OF_INTX: [0, Low Level of INTX]
+      ANY_LOGICAL_CHANGE_OF_INTX: [1, Any Logical Change of INTX]
+      FALLING_EDGE_OF_INTX: [2, Falling Edge of INTX]
+      RISING_EDGE_OF_INTX: [3, Rising Edge of INTX]
+    ISC2:
+      LOW_LEVEL_OF_INTX: [0, Low Level of INTX]
+      ANY_LOGICAL_CHANGE_OF_INTX: [1, Any Logical Change of INTX]
+      FALLING_EDGE_OF_INTX: [2, Falling Edge of INTX]
+      RISING_EDGE_OF_INTX: [3, Rising Edge of INTX]
+EEPROM:
+  _include:
+    - ../peripherals/eeprom/eedr.yaml
+    - ../peripherals/eeprom/eecr-atmega8hva.yaml
+    - ../peripherals/eeprom/eear-atmega8hva.yaml
+  _add:
+    _interrupts:
+      EE_READY: {description: EEPROM Ready, value: 21}
+SPI:
+  _include:
+    - ../peripherals/spi/spcr.yaml
+    - ../peripherals/spi/spsr.yaml
+    - ../peripherals/spi/spdr.yaml
+  _add:
+    _interrupts:
+      SPI_STC: {description: SPI Serial transfer complete, value: 16}
+BOOT_LOAD:
+  _include:
+    - ../peripherals/boot_load/spmcsr.yaml
+WDT:
+  _include:
+    - ../peripherals/wdt/wdtcsr.yaml
+  _add:
+    _interrupts:
+      WDT: {description: Watchdog Timeout Interrupt, value: 7}
+ADC:
+  _include:
+    - ../peripherals/adc/vadcsr.yaml
+    - ../peripherals/adc/vadc.yaml
+  _add:
+    _interrupts:
+      VADC: {description: Voltage ADC Conversion Complete, value: 17}
+VOLTAGE_REGULATOR:
+  _include:
+    - ../peripherals/voltage_regulator/rocr.yaml
+  _add:
+    _interrupts:
+      VREGMON: {description: Voltage regulator monitor interrupt, value: 2}
+BANDGAP:
+  _include:
+    - ../peripherals/bandgap/bgccr.yaml
+    - ../peripherals/bandgap/bgcrr.yaml
+COULOMB_COUNTER:
+  _include:
+    - ../peripherals/coulomb_counter/cadac1-atmega16hvb.yaml
+    - ../peripherals/coulomb_counter/cadcsra.yaml
+    - ../peripherals/coulomb_counter/cadcsrb.yaml
+    - ../peripherals/coulomb_counter/cadac0.yaml
+    - ../peripherals/coulomb_counter/interrupts-atmega406.yaml
+FET:
+  _include:
+    - ../peripherals/fet/fcsr.yaml
+BATTERY_PROTECTION:
+  _include:
+    - ../peripherals/battery_protection/bpscd-atmega16hvb.yaml
+    - ../peripherals/battery_protection/bpimsk.yaml
+  _add:
+    _interrupts:
+      BPINT: {description: Battery Protection Interrupt, value: 1}
+    BPCR:
+      description: Battery Protection Control Register
+      addressOffset: 0xb
+      fields:
+        CHCD: {description: Charge High-current Protection Disable, bitOffset: 0, bitWidth: 1}
+        DHCD: {description: Discharge High-current Protection Disable, bitOffset: 1, bitWidth: 1}
+        COCD: {description: Charge Over-current Protection Disabled, bitOffset: 2, bitWidth: 1}
+        DOCD: {description: Discharge Over-current Protection Disabled, bitOffset: 3, bitWidth: 1}
+        SCD: {description: Short Circuit Protection Disabled, bitOffset: 4, bitWidth: 1}
+        PRMD: {description: PRMD, bitOffset: 7, bitWidth: 1}

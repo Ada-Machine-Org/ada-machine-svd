@@ -1,0 +1,53 @@
+# SPDX-License-Identifier: Apache-2.0
+# Made by tools/import_avr.py. Do not edit: corrections go into patches/.
+_add:
+  UCSR0A:
+    description: USART0 Control and Status Register A
+    addressOffset: 0x0
+    fields:
+      MPCM0: {description: Multi-processor Communication Mode, bitOffset: 0, bitWidth: 1}
+      U2X0: {description: Double the USART Transmission Speed, bitOffset: 1, bitWidth: 1}
+      UPE0: {description: USART Parity Error, bitOffset: 2, bitWidth: 1, access: read-only}
+      DOR0: {description: Data overRun, bitOffset: 3, bitWidth: 1, access: read-only}
+      FE0: {description: Frame Error, bitOffset: 4, bitWidth: 1, access: read-only}
+      UDRE0: {description: USART Data Register Empty, bitOffset: 5, bitWidth: 1, access: read-only}
+      TXC0: {description: USART Transmit Complete, bitOffset: 6, bitWidth: 1}
+      RXC0: {description: USART Receive Complete, bitOffset: 7, bitWidth: 1, access: read-only}
+  UCSR0B:
+    description: USART0 Control and Status Register B
+    addressOffset: 0x1
+    fields:
+      TXB80: {description: Transmit Data Bit 8, bitOffset: 0, bitWidth: 1}
+      RXB80: {description: Receive Data Bit 8, bitOffset: 1, bitWidth: 1}
+      UCSZ02: {description: Character Size, bitOffset: 2, bitWidth: 1}
+      TXEN0: {description: Transmitter Enable, bitOffset: 3, bitWidth: 1}
+      RXEN0: {description: Receiver Enable, bitOffset: 4, bitWidth: 1}
+      UDRIE0: {description: USART Data Register Empty Interrupt Enable, bitOffset: 5, bitWidth: 1}
+      TXCIE0: {description: TX Complete Interrupt Enable, bitOffset: 6, bitWidth: 1}
+      RXCIE0: {description: RX Complete Interrupt Enable, bitOffset: 7, bitWidth: 1}
+  UCSR0C:
+    description: USART0 Control and Status Register C
+    addressOffset: 0x2
+    fields:
+      UCPOL0: {description: Clock Polarity, bitOffset: 0, bitWidth: 1}
+      UCSZ0: {description: Character Size, bitOffset: 1, bitWidth: 2}
+      USBS0: {description: Stop Bit Select, bitOffset: 3, bitWidth: 1}
+      UPM0: {description: Parity Mode, bitOffset: 4, bitWidth: 2}
+      UMSEL0: {description: USART Mode Select, bitOffset: 6, bitWidth: 2}
+  UBRR0: {description: USART0 Baud Rate Register Bytes, addressOffset: 0x4, size: 16}
+  UDR0: {description: USART0 I/O Data Register, addressOffset: 0x6}
+UCSR0C:
+  UCPOL0:
+    RISING_XCKN_EDGE_TRANSMITTED_DATA_CHANGED_FALLING_XCKN_EDGE_RECEIVED_DATA_SAMPLED: [0, "Rising XCKn Edge (Transmitted Data Changed), Falling XCKn Edge (Received Data Sampled)"]
+    FALLING_XCKN_EDGE_TRANSMITTED_DATA_CHANGED_RISING_XCKN_EDGE_RECEIVED_DATA_SAMPLED: [1, "Falling XCKn Edge (Transmitted Data Changed), Rising XCKn Edge (Received Data Sampled)"]
+  USBS0:
+    V1_BIT: [0, "1-bit"]
+    V2_BIT: [1, "2-bit"]
+  UPM0:
+    DISABLED: [0, Disabled]
+    ENABLED_EVEN_PARITY: [2, "Enabled, Even Parity"]
+    ENABLED_ODD_PARITY: [3, "Enabled, Odd Parity"]
+  UMSEL0:
+    ASYNCHRONOUS_USART: [0, Asynchronous USART]
+    SYNCHRONOUS_USART: [1, Synchronous USART]
+    MASTER_SPI_MSPIM: [3, Master SPI (MSPIM)]

@@ -1,0 +1,262 @@
+# Where our SVDs and the headers of avr-libc differ. tools/check_avr_libc.py reads
+# this file, and fails for a difference that is not here or no longer exists.
+
+# The data sheet agrees with Microchip, and avr-libc is wrong. Looked up in
+# DS40002061A (TWAMR), doc8127 (signatures), DS40002072A (SFIOR), 7766 (TCNT4)
+# DS40002234A (SEQSEL) and DS40001909A (ACSRB, there ACSR0). In iomx8.h, the bits of
+# TCCR0B are below a comment that says TCCR0A.
+AC.ACSRB: 0x4f with 1 bytes, avr-libc 0x2f with 1: ATmega48PB ATmega88PB
+AC.SFIOR.PSR2: PSR2 is bit 1, avr-libc 0: ATmega32A
+AC.SFIOR.PSR2: avr-libc has no bit there: ATmega32A
+CCL.SEQCTRL0.SEQSEL: mask 0xf, avr-libc 0x7: ATtiny1624 ATtiny1626 ATtiny1627 ATtiny3224 ATtiny3226 ATtiny3227 ATtiny424 ATtiny426 ATtiny427 ATtiny824 ATtiny826 ATtiny827
+CCL.SEQCTRL1.SEQSEL: mask 0xf, avr-libc 0x7: ATtiny1624 ATtiny1626 ATtiny1627 ATtiny3224 ATtiny3226 ATtiny3227 ATtiny424 ATtiny426 ATtiny427 ATtiny824 ATtiny826 ATtiny827
+TC0.TCCR0A: no field for 2 CS02, 3 WGM02: ATmega168 ATmega168A ATmega48 ATmega48A ATmega88 ATmega88A
+TC4.TCNT4: 0xbe with 1 bytes, avr-libc 0xbe with 2: ATmega32U4
+TWI.TWAMR.TWAM: TWAM0 is bit 1, avr-libc 0: ATmega168P ATmega328 ATmega328P ATmega32HVBrevB ATmega48P ATmega88P
+TWI.TWAMR.TWAM: TWAM1 is bit 2, avr-libc 1: ATmega168P ATmega328 ATmega328P ATmega32HVBrevB ATmega48P ATmega88P
+TWI.TWAMR.TWAM: TWAM2 is bit 3, avr-libc 2: ATmega168P ATmega328 ATmega328P ATmega32HVBrevB ATmega48P ATmega88P
+TWI.TWAMR.TWAM: TWAM3 is bit 4, avr-libc 3: ATmega168P ATmega328 ATmega328P ATmega32HVBrevB ATmega48P ATmega88P
+TWI.TWAMR.TWAM: TWAM4 is bit 5, avr-libc 4: ATmega168P ATmega328 ATmega328P ATmega32HVBrevB ATmega48P ATmega88P
+TWI.TWAMR.TWAM: TWAM5 is bit 6, avr-libc 5: ATmega168P ATmega328 ATmega328P ATmega32HVBrevB ATmega48P ATmega88P
+TWI.TWAMR.TWAM: TWAM6 is bit 7, avr-libc 6: ATmega168P ATmega328 ATmega328P ATmega32HVBrevB ATmega48P ATmega88P
+TWI.TWAMR: no field for 0 TWAM0: ATmega168P ATmega328 ATmega328P ATmega32HVBrevB ATmega48P ATmega88P
+signature 1e8f09, avr-libc 1e9009: ATtiny5
+signature 1e8f0a, avr-libc 1e900a: ATtiny4
+
+# avr-libc contradicts itself: the ATtiny167 has the same data sheet, and its header
+# has PUDB in bit 1.
+CPU.PORTCR.PUDB: PUDB is bit 1, avr-libc 2: ATtiny87
+CPU.PORTCR.PUDB: avr-libc has no bit there: ATtiny87
+CPU.PORTCR: no field for 2 PUDB: ATtiny87
+
+# One name for two things: UBRR10 is bit 10 of UBRR in avr-libc, and bit 0 of UBRR1.
+USART1.UBRR1.UBRR1: UBRR10 is bit 0, avr-libc 2: ATmega324PA
+USART1.UBRR1.UBRR1: UBRR11 is bit 1, avr-libc 3: ATmega324PA
+
+# Left out here on purpose: a bit for tests of the TWI.
+TWI.TWCR: no field for 1 TWI_TST: ATmega323
+
+# Open: Microchip and avr-libc contradict each other, and nobody has looked at
+# the data sheet yet.
+EXINT.EIFR.PCIF: PCIF0 is bit 4, avr-libc 6: ATmega169A
+EXINT.EIFR.PCIF: PCIF1 is bit 5, avr-libc 7: ATmega169A
+EXINT.EIFR.PCIF: avr-libc has no bit there: ATmega169A
+EXINT.EIFR: no field for 6 PCIF0, 7 PCIF1: ATmega169A
+EXINT.EIMSK.PCIE: PCIE0 is bit 4, avr-libc 6: ATmega169A
+EXINT.EIMSK.PCIE: PCIE1 is bit 5, avr-libc 7: ATmega169A
+EXINT.EIMSK.PCIE: avr-libc has no bit there: ATmega169A
+EXINT.EIMSK: no field for 6 PCIE0, 7 PCIE1: ATmega169A
+
+# Microchip leaves out bits that avr-libc has. Open: each one needs a look at the
+# data sheet and then a patch.
+AC.DIDR0: no field for 2 ADC2D, 3 ADC3D, 4 ADC4D, 5 ADC5D, 6 ADC6D, 7 ADC7D: ATtiny24 ATtiny24A ATtiny44 ATtiny44A ATtiny84 ATtiny84A
+AC.DIDR: no field for 0 AIN0D, 1 AIN1D: ATtiny2313 ATtiny2313A ATtiny4313
+ADC.ADCH: no field for 2 ADCH2, 3 ADCH3, 4 ADCH4, 5 ADCH5, 6 ADCH6, 7 ADCH7: ATmega169PA ATmega16A ATmega16U4 ATmega324PA ATmega328 ATmega32C1
+BOOT_LOAD.SPMCSR: no field for 5 RSIG: ATtiny24 ATtiny44 ATtiny84
+CAN.CANIDM4: no field for 0 IDEMSK, 2 RTRMSK, 3 IDMSK0, 4 IDMSK1, 5 IDMSK2, 6 IDMSK3, 7 IDMSK4: ATmega64C1
+CPU.DIDR0: no field for 0 VADC0D, 1 VADC1D, 2 VADC2D, 3 VADC3D: ATmega406
+CPU.EIND: no field for 0 EIND0: ATmega1280 ATmega16U2 ATmega16U4 ATmega2560 ATmega2561 ATmega2564RFR2 ATmega256RFR2 ATmega32U2 ATmega32U4 ATmega640 ATmega8U2
+CPU.MCUCR: no field for 0 IVCE, 1 IVSEL: ATmega48
+CPU.MCUCR: no field for 2 BODSE, 7 BODS: ATtiny24 ATtiny24A ATtiny25 ATtiny44 ATtiny44A ATtiny84 ATtiny84A ATtiny85
+CPU.MCUCR: no field for 5 BODSE, 6 BODS: ATmega164A ATmega324A ATmega325 ATmega3250 ATmega3250A ATmega325A ATmega328 ATmega329 ATmega3290 ATmega3290A ATmega329A ATmega644
+CPU.MCUSR: no field for 5 USBRF: ATmega32U4
+CPU.PRR0: no field for 4 PRUSART1: ATmega644
+CPU.PRR1: no field for 1 PRUSART2, 2 PRUSART3: ATmega128RFA1
+CPU.RAMPZ: no field for 0 RAMPZ0: ATmega1280 ATmega1281 ATmega1284P ATmega2560 ATmega2561
+CPU.SPMCSR: no field for 5 RSIG: ATtiny4313
+CPU.SPMCSR: no field for 5 SIGRD: ATmega168 ATmega48 ATmega48P ATmega88 ATmega88P
+DAC.DACON: no field for 1 DAOE: ATmega64C1
+LCD.LCDCCR: no field for 0 LCDCC0, 1 LCDCC1, 2 LCDCC2, 3 LCDCC3, 5 LCDDC0, 6 LCDDC1, 7 LCDDC2: ATmega649 ATmega6490 ATmega6490A ATmega6490P ATmega649A ATmega649P
+LCD.LCDCCR: no field for 4 LCDMDT: ATmega329 ATmega3290 ATmega3290A
+LCD.LCDCRA: no field for 1 LCDCCD, 2 LCDBD: ATmega329 ATmega3290 ATmega3290A
+LCD.LCDDR03: no field for 0 SEG024: ATmega329 ATmega649 ATmega649A
+LCD.LCDDR08: no field for 0 SEG124: ATmega329 ATmega649 ATmega649A
+LCD.LCDDR13: no field for 0 SEG224: ATmega169P ATmega169PA ATmega329 ATmega649 ATmega649A ATmega649P
+LCD.LCDDR18: no field for 0 SEG324: ATmega169P ATmega169PA ATmega329 ATmega649 ATmega649A ATmega649P
+LCD.LCDDR3: no field for 0 SEG024: ATmega169P ATmega169PA ATmega649P
+LCD.LCDDR8: no field for 0 SEG124: ATmega169P ATmega169PA ATmega649P
+PORTC.PINC: no field for 0 PINC0: ATmega16HVA ATmega16HVA2 ATmega8HVA
+PORTC.PORTC: no field for 0 PC0: ATmega16HVA ATmega406 ATmega8HVA
+PORTC.PORTC: no field for 0 PORTC0: ATmega16HVA2
+TC1.OCR1BH: no field for 0 OCR1BH0, 1 OCR1BH1, 2 OCR1BH2, 3 OCR1BH3, 4 OCR1BH4, 5 OCR1BH5, 6 OCR1BH6, 7 OCR1BH7: ATmega324PA
+USB_DEVICE.UPOE: no field for 2 DATAI, 3 SCKI: ATmega16U2 ATmega32U2 ATmega8U2
+USI.USIPP: no field for 0 USIPOS: ATtiny167 ATtiny261 ATtiny261A ATtiny461 ATtiny461A ATtiny861 ATtiny861A ATtiny87
+
+# avr-libc leaves out bits that Microchip has.
+ADC.ADCSRB.BVRON: avr-libc has no bit there: ATtiny43U
+CPU.MCUCR.BODS: avr-libc has no bit there: ATmega645P
+CPU.MCUCR.BODSE: avr-libc has no bit there: ATmega645P
+CPU.MCUCR.IVCE: avr-libc has no bit there: ATmega48PA
+CPU.MCUCR.IVSEL: avr-libc has no bit there: ATmega48PA
+CPU.PRR.PRLCD: avr-libc has no bit there: ATmega325A ATmega325P ATmega645A ATmega645P
+CPU.SFIOR.ADHSM: avr-libc has no bit there: ATmega8
+CPU.SPMCSR.SIGRD: avr-libc has no bit there: ATmega168PA ATmega48PA
+LCD.LCDDR03.SEG025: avr-libc has no bit there: ATmega329A ATmega329PA
+LCD.LCDDR03.SEG026: avr-libc has no bit there: ATmega329A ATmega329PA
+LCD.LCDDR03.SEG027: avr-libc has no bit there: ATmega329A ATmega329PA
+LCD.LCDDR03.SEG028: avr-libc has no bit there: ATmega329A ATmega329PA
+LCD.LCDDR03.SEG029: avr-libc has no bit there: ATmega329A ATmega329PA
+LCD.LCDDR03.SEG030: avr-libc has no bit there: ATmega329A ATmega329PA
+LCD.LCDDR03.SEG031: avr-libc has no bit there: ATmega329A ATmega329PA
+LCD.LCDDR08.SEG125: avr-libc has no bit there: ATmega329A ATmega329PA
+LCD.LCDDR08.SEG126: avr-libc has no bit there: ATmega329A ATmega329PA
+LCD.LCDDR08.SEG127: avr-libc has no bit there: ATmega329A ATmega329PA
+LCD.LCDDR08.SEG128: avr-libc has no bit there: ATmega329A ATmega329PA
+LCD.LCDDR08.SEG129: avr-libc has no bit there: ATmega329A ATmega329PA
+LCD.LCDDR08.SEG130: avr-libc has no bit there: ATmega329A ATmega329PA
+LCD.LCDDR08.SEG131: avr-libc has no bit there: ATmega329A ATmega329PA
+LCD.LCDDR13.SEG225: avr-libc has no bit there: ATmega329A ATmega329P ATmega329PA
+LCD.LCDDR13.SEG226: avr-libc has no bit there: ATmega329A ATmega329P ATmega329PA
+LCD.LCDDR13.SEG227: avr-libc has no bit there: ATmega329A ATmega329P ATmega329PA
+LCD.LCDDR13.SEG228: avr-libc has no bit there: ATmega329A ATmega329P ATmega329PA
+LCD.LCDDR13.SEG229: avr-libc has no bit there: ATmega329A ATmega329P ATmega329PA
+LCD.LCDDR13.SEG230: avr-libc has no bit there: ATmega329A ATmega329P ATmega329PA
+LCD.LCDDR13.SEG231: avr-libc has no bit there: ATmega329A ATmega329P ATmega329PA
+LCD.LCDDR18.SEG325: avr-libc has no bit there: ATmega329A ATmega329P ATmega329PA
+LCD.LCDDR18.SEG326: avr-libc has no bit there: ATmega329A ATmega329P ATmega329PA
+LCD.LCDDR18.SEG327: avr-libc has no bit there: ATmega329A ATmega329P ATmega329PA
+LCD.LCDDR18.SEG328: avr-libc has no bit there: ATmega329A ATmega329P ATmega329PA
+LCD.LCDDR18.SEG329: avr-libc has no bit there: ATmega329A ATmega329P ATmega329PA
+LCD.LCDDR18.SEG330: avr-libc has no bit there: ATmega329A ATmega329P ATmega329PA
+LCD.LCDDR18.SEG331: avr-libc has no bit there: ATmega329A ATmega329P ATmega329PA
+LCD.LCDDR3.SEG025: avr-libc has no bit there: ATmega329P
+LCD.LCDDR3.SEG026: avr-libc has no bit there: ATmega329P
+LCD.LCDDR3.SEG027: avr-libc has no bit there: ATmega329P
+LCD.LCDDR3.SEG028: avr-libc has no bit there: ATmega329P
+LCD.LCDDR3.SEG029: avr-libc has no bit there: ATmega329P
+LCD.LCDDR3.SEG030: avr-libc has no bit there: ATmega329P
+LCD.LCDDR3.SEG031: avr-libc has no bit there: ATmega329P
+LCD.LCDDR8.SEG125: avr-libc has no bit there: ATmega329P
+LCD.LCDDR8.SEG126: avr-libc has no bit there: ATmega329P
+LCD.LCDDR8.SEG127: avr-libc has no bit there: ATmega329P
+LCD.LCDDR8.SEG128: avr-libc has no bit there: ATmega329P
+LCD.LCDDR8.SEG129: avr-libc has no bit there: ATmega329P
+LCD.LCDDR8.SEG130: avr-libc has no bit there: ATmega329P
+LCD.LCDDR8.SEG131: avr-libc has no bit there: ATmega329P
+TC1.TCCR1B.PWM1X: avr-libc has no bit there: ATtiny261A ATtiny461A
+TRX24.TRX_RPC.XAH_RPC_EN: avr-libc has no bit there: ATmega1284RFR2 ATmega128RFR2 ATmega2564RFR2 ATmega256RFR2 ATmega644RFR2 ATmega64RFR2
+TWI.TWAR.TWA: avr-libc has no bit there: ATmega8535
+
+# avr-libc gives the external RAM of this chip no size.
+external RAM 0x1100 to 0xffff, avr-libc to 4351: ATmega64A
+
+# Both have a register there, under different names or cut into other pieces: LCDDR00
+# and LCDDR0, EEAR and EEARL, UCSR0A and UCSRA, a pair of bytes and a word.
+BOOT_LOAD.SPMCSR: not in avr-libc: ATmega16
+CADAC: only in avr-libc, 0xe0 with 4 bytes: ATmega32HVBrevB
+CANIDM: only in avr-libc, 0xf4 with 4 bytes: ATmega16M1 ATmega32C1 ATmega32M1 ATmega64C1 ATmega64M1
+CANIDT: only in avr-libc, 0xf0 with 4 bytes: ATmega16M1 ATmega32C1 ATmega32M1 ATmega64C1 ATmega64M1
+CANSIT: only in avr-libc, 0xe0 with 2 bytes: ATmega16M1 ATmega32C1 ATmega32M1 ATmega64C1 ATmega64M1
+CANSTM: only in avr-libc, 0xf8 with 2 bytes: ATmega64C1
+CANTIM: only in avr-libc, 0xe6 with 2 bytes: ATmega64C1
+CANTTC: only in avr-libc, 0xe8 with 2 bytes: ATmega64C1
+DAC: only in avr-libc, 0x91 with 2 bytes: ATmega64C1
+DTPS1: only in avr-libc, 0x43 with 1 bytes: ATtiny25 ATtiny45 ATtiny85
+EEAR: only in avr-libc, 0x41 with 2 bytes: ATmega48 ATmega48A
+EEARL: only in avr-libc, 0x3e with 1 bytes: ATtiny43U
+EEPROM.EEAR: not in avr-libc: ATtiny43U
+EEPROM.EEARL: not in avr-libc: ATtiny828
+LCD.LCDDR0: not in avr-libc: ATmega329P ATmega649 ATmega6490 ATmega6490A ATmega6490P ATmega649A
+LCD.LCDDR1: not in avr-libc: ATmega329P ATmega649 ATmega6490 ATmega6490A ATmega6490P ATmega649A
+LCD.LCDDR2: not in avr-libc: ATmega329P ATmega649 ATmega6490 ATmega6490A ATmega6490P ATmega649A
+LCD.LCDDR3: not in avr-libc: ATmega329P ATmega649 ATmega6490 ATmega6490A ATmega6490P ATmega649A
+LCD.LCDDR4: not in avr-libc: ATmega6490 ATmega6490A ATmega6490P
+LCD.LCDDR5: not in avr-libc: ATmega329P ATmega649 ATmega6490 ATmega6490A ATmega6490P ATmega649A
+LCD.LCDDR6: not in avr-libc: ATmega329P ATmega649 ATmega6490 ATmega6490A ATmega6490P ATmega649A
+LCD.LCDDR7: not in avr-libc: ATmega329P ATmega649 ATmega6490 ATmega6490A ATmega6490P ATmega649A
+LCD.LCDDR8: not in avr-libc: ATmega329P ATmega649 ATmega6490 ATmega6490A ATmega6490P ATmega649A
+LCD.LCDDR9: not in avr-libc: ATmega6490 ATmega6490A ATmega6490P
+LCDDR00: only in avr-libc, 0xec with 1 bytes: ATmega329P ATmega649 ATmega6490 ATmega6490A ATmega6490P ATmega649A
+LCDDR01: only in avr-libc, 0xed with 1 bytes: ATmega329P ATmega649 ATmega6490 ATmega6490A ATmega6490P ATmega649A
+LCDDR02: only in avr-libc, 0xee with 1 bytes: ATmega329P ATmega649 ATmega6490 ATmega6490A ATmega6490P ATmega649A
+LCDDR03: only in avr-libc, 0xef with 1 bytes: ATmega329P ATmega649 ATmega6490 ATmega6490A ATmega6490P ATmega649A
+LCDDR04: only in avr-libc, 0xf0 with 1 bytes: ATmega6490 ATmega6490A ATmega6490P
+LCDDR05: only in avr-libc, 0xf1 with 1 bytes: ATmega329P ATmega649 ATmega6490 ATmega6490A ATmega6490P ATmega649A
+LCDDR06: only in avr-libc, 0xf2 with 1 bytes: ATmega329P ATmega649 ATmega6490 ATmega6490A ATmega6490P ATmega649A
+LCDDR07: only in avr-libc, 0xf3 with 1 bytes: ATmega329P ATmega649 ATmega6490 ATmega6490A ATmega6490P ATmega649A
+LCDDR08: only in avr-libc, 0xf4 with 1 bytes: ATmega329P ATmega649 ATmega6490 ATmega6490A ATmega6490P ATmega649A
+LCDDR09: only in avr-libc, 0xf5 with 1 bytes: ATmega6490 ATmega6490A ATmega6490P
+LINBRR: only in avr-libc, 0xcd with 2 bytes: ATmega64C1 ATtiny167 ATtiny87
+OCR1A: only in avr-libc, 0x88 with 2 bytes: ATmega406
+PCMSK: only in avr-libc, 0x6b with 2 bytes: ATmega165 ATmega165P ATmega169 ATmega169A ATmega169P
+SP: only in avr-libc, 0x3d with 2 bytes: ATmega1608 ATmega1609 ATmega3208 ATmega3209 ATmega4808 ATmega4809 ATmega808 ATmega809 ATtiny1604 ATtiny1606 ATtiny1607 ATtiny1614 ATtiny1616 ATtiny1617 ATtiny202 ATtiny204 ATtiny212 ATtiny214 ATtiny3214 ATtiny3216 ATtiny3217 ATtiny402 ATtiny404 ATtiny406 ATtiny412 ATtiny414 ATtiny416 ATtiny416auto ATtiny417 ATtiny804 ATtiny806 ATtiny807 ATtiny814 ATtiny816 ATtiny817
+SP: only in avr-libc, 0x5d with 2 bytes: ATtiny48 ATtiny88
+SPI.SPCR: not in avr-libc: ATmega164PA
+SPI.SPDR: not in avr-libc: ATmega164PA
+SPI.SPSR: not in avr-libc: ATmega164PA
+SPI0.SPCR: not in avr-libc: ATmega328PB
+SPI0.SPSR: not in avr-libc: ATmega328PB
+SPMCR: only in avr-libc, 0x57 with 1 bytes: ATmega16
+TC1.DTPS: not in avr-libc: ATtiny25 ATtiny45 ATtiny85
+UBRR: only in avr-libc, 0xc4 with 2 bytes: ATmega169A
+UBRRH: only in avr-libc, 0xc5 with 1 bytes: ATmega169A
+UBRRL: only in avr-libc, 0xc4 with 1 bytes: ATmega169A
+UCSRA: only in avr-libc, 0xc0 with 1 bytes: ATmega169A
+UCSRB: only in avr-libc, 0xc1 with 1 bytes: ATmega169A
+UCSRC: only in avr-libc, 0xc2 with 1 bytes: ATmega169A
+UDR: only in avr-libc, 0xc6 with 1 bytes: ATmega169A
+UEBCX: only in avr-libc, 0xf2 with 2 bytes: ATmega32U4
+USART0.UBRR0: not in avr-libc: ATmega169A
+USART0.UCSR0A: not in avr-libc: ATmega169A
+USART0.UCSR0B: not in avr-libc: ATmega169A
+USART0.UCSR0C: not in avr-libc: ATmega169A
+USART0.UDR0: not in avr-libc: ATmega169A
+WDT.WDTCR: not in avr-libc: ATtiny2313
+WDTCSR: only in avr-libc, 0x41 with 1 bytes: ATtiny2313
+
+# Microchip leaves the register out.
+DWDR: only in avr-libc, 0x38 with 1 bytes: ATtiny40
+DWDR: only in avr-libc, 0x47 with 1 bytes: ATtiny24 ATtiny24A ATtiny44 ATtiny44A ATtiny84 ATtiny84A
+DWDR: only in avr-libc, 0x51 with 1 bytes: ATmega16HVA ATmega16HVB ATmega16HVBrevB ATmega16M1 ATmega32C1 ATmega32HVB ATmega32M1 ATmega64C1 ATmega64M1 ATmega8HVA
+EEARH: only in avr-libc, 0x42 with 1 bytes: ATmega48
+EIND: only in avr-libc, 0x5c with 1 bytes: ATmega1281
+LCDDR14: only in avr-libc, 0xfa with 1 bytes: ATmega649P
+LCDDR19: only in avr-libc, 0xff with 1 bytes: ATmega649P
+LCDDR4: only in avr-libc, 0xf0 with 1 bytes: ATmega649P
+LCDDR9: only in avr-libc, 0xf5 with 1 bytes: ATmega649P
+MONDR: only in avr-libc, 0x51 with 1 bytes: ATmega168 ATmega168A ATmega48 ATmega48A ATmega88 ATmega88A
+OCDR: only in avr-libc, 0x51 with 1 bytes: ATmega406
+PS2CON: only in avr-libc, 0xfa with 1 bytes: ATmega16U2 ATmega32U2
+QTCSR: only in avr-libc, 0x34 with 1 bytes: ATtiny20 ATtiny40
+TCCR2B: only in avr-libc, 0xb1 with 1 bytes: ATmega169PA
+TIFR2: only in avr-libc, 0x37 with 1 bytes: ATmega16U4
+TIFR5: only in avr-libc, 0x3a with 1 bytes: ATmega32U4
+TST_AGC: only in avr-libc, 0x17c with 1 bytes: ATmega128RFR2 ATmega256RFR2 ATmega64RFR2
+TST_SDM: only in avr-libc, 0x17d with 1 bytes: ATmega128RFR2 ATmega256RFR2 ATmega64RFR2
+USIBR: only in avr-libc, 0x20 with 1 bytes: ATtiny2313A ATtiny4313
+
+# avr-libc leaves the register out.
+AC.ACMUX: not in avr-libc: ATmega16U2 ATmega32U2 ATmega8U2
+EEPROM.EEARH: not in avr-libc: ATmega48PA
+EXINT.PCMSK2: not in avr-libc: ATmega1281 ATmega2561
+
+# Only avr-libc has a name for these numbers, which no interrupt uses.
+interrupt NOT_USED = 22: only in avr-libc: ATmega3250PA
+interrupt RESERVED_51 = 51: only in avr-libc: ATmega1284RFR2 ATmega128RFR2 ATmega2564RFR2 ATmega256RFR2 ATmega644RFR2 ATmega64RFR2
+interrupt RESERVED_52 = 52: only in avr-libc: ATmega1284RFR2 ATmega128RFR2 ATmega2564RFR2 ATmega256RFR2 ATmega644RFR2 ATmega64RFR2
+interrupt RESERVED_53 = 53: only in avr-libc: ATmega1284RFR2 ATmega128RFR2 ATmega2564RFR2 ATmega256RFR2 ATmega644RFR2 ATmega64RFR2
+interrupt RESERVED_54 = 54: only in avr-libc: ATmega1284RFR2 ATmega128RFR2 ATmega2564RFR2 ATmega256RFR2 ATmega644RFR2 ATmega64RFR2
+interrupt RESERVED_55 = 55: only in avr-libc: ATmega1284RFR2 ATmega128RFR2 ATmega2564RFR2 ATmega256RFR2 ATmega644RFR2 ATmega64RFR2
+interrupt RESERVED_56 = 56: only in avr-libc: ATmega1284RFR2 ATmega128RFR2 ATmega2564RFR2 ATmega256RFR2 ATmega644RFR2 ATmega64RFR2
+
+# Microchip lists these too, but no PSC for the two chips. An interrupt without its peripheral is left out.
+interrupt PSC_EC = 6: only in avr-libc: ATmega32C1 ATmega64C1
+interrupt PSC_FAULT = 5: only in avr-libc: ATmega32C1 ATmega64C1
+
+# Microchip lists interrupts that avr-libc leaves out, or calls them otherwise.
+# Some of them belong to parts that this package of the chip does not have.
+interrupt CCL = 5: not in avr-libc: ATmega1608 ATmega1609 ATmega3208 ATmega3209 ATmega4808 ATmega4809 ATmega808 ATmega809 ATtiny1624 ATtiny1626 ATtiny1627 ATtiny3224 ATtiny3226 ATtiny3227 ATtiny424 ATtiny426 ATtiny427 ATtiny824 ATtiny826 ATtiny827
+interrupt EEPROM_Ready = 17: not in avr-libc: ATtiny2313
+interrupt EE_RDY = 17: not in avr-libc: ATtiny48 ATtiny88
+interrupt PCINT2 = 11: not in avr-libc: ATmega1281 ATmega2561
+interrupt SPM_Ready = 25: not in avr-libc: ATmega168A ATmega168P ATmega328P ATmega48 ATmega48A ATmega48P ATmega88 ATmega88A ATmega88P
+interrupt TIMER4_CAPT = 41: not in avr-libc: ATmega1281 ATmega2561
+interrupt TIMER5_CAPT = 46: not in avr-libc: ATmega1281 ATmega2561
+interrupt WDT = 4: not in avr-libc: ATtiny44A ATtiny84A
+
+# avr-libc has no header for the device.
+no header in avr-libc: ATmegaS128 ATmegaS64M1
+
+# Microchip gives no RAM: these chips have only the 32 registers of the CPU.
+RAM [], avr-libc 96: ATtiny11 ATtiny12 ATtiny15
+RAMPZ: only in avr-libc, 0x5b with 1 bytes: ATmega640

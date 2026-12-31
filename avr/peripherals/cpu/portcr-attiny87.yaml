@@ -1,0 +1,60 @@
+# SPDX-License-Identifier: Apache-2.0
+# Made by tools/import_avr.py. Do not edit: corrections go into patches/.
+_add:
+  PORTCR:
+    description: Port Control Register
+    addressOffset: 0x0
+    fields:
+      PUDA: {bitOffset: 0, bitWidth: 1}
+      PUDB: {bitOffset: 1, bitWidth: 1}
+      BBMA: {bitOffset: 4, bitWidth: 1}
+      BBMB: {bitOffset: 5, bitWidth: 1}
+  GPIOR0: {description: General purpose register 0, addressOffset: 0xc}
+  GPIOR1: {description: General Purpose register 1, addressOffset: 0x18}
+  GPIOR2: {description: General Purpose IO register 2, addressOffset: 0x19}
+  DWDR: {description: DebugWire data register, addressOffset: 0x1f}
+  MCUSR:
+    description: MCU Status register
+    addressOffset: 0x22
+    fields:
+      PORF: {description: Power-On Reset Flag, bitOffset: 0, bitWidth: 1}
+      EXTRF: {description: External Reset Flag, bitOffset: 1, bitWidth: 1}
+      BORF: {description: Brown-out Reset Flag, bitOffset: 2, bitWidth: 1}
+      WDRF: {description: Watchdog Reset Flag, bitOffset: 3, bitWidth: 1}
+  SP: {description: Stack Pointer Bytes, addressOffset: 0x2b, size: 16}
+  CLKCSR:
+    description: "Clock Control & Status Register"
+    addressOffset: 0x30
+    fields:
+      CLKC: {description: Clock Control bits, bitOffset: 0, bitWidth: 4}
+      CLKRDY: {description: Clock Ready Flag, bitOffset: 4, bitWidth: 1}
+      CLKCCE: {description: Clock Control Change Enable, bitOffset: 7, bitWidth: 1}
+  CLKSELR:
+    description: Clock Selection Register
+    addressOffset: 0x31
+    fields:
+      CSEL: {description: "Clock Source Select bit 3 - CKSEL3 fuse substitution", bitOffset: 0, bitWidth: 4}
+      CSUT: {description: "Clock Start-up Time bit 1 - SUT1 fuse substitution", bitOffset: 4, bitWidth: 2}
+      COUT: {description: "Clock Out - CKOUT fuse substitution", bitOffset: 6, bitWidth: 1}
+  PRR:
+    description: Power Reduction Register
+    addressOffset: 0x32
+    fields:
+      PRADC: {description: Power Reduction ADC, bitOffset: 0, bitWidth: 1}
+      PRUSI: {description: Power Reduction USI, bitOffset: 1, bitWidth: 1}
+      PRTIM0: {description: Power Reduction Timer/Counter0, bitOffset: 2, bitWidth: 1}
+      PRTIM1: {description: Power Reduction Timer/Counter1, bitOffset: 3, bitWidth: 1}
+      PRSPI: {description: Power Reduction SPI, bitOffset: 4, bitWidth: 1}
+      PRLIN: {description: Power Reduction LINUART, bitOffset: 5, bitWidth: 1}
+  OSCCAL: {description: Oscillator Calibration Register, addressOffset: 0x34}
+CLKCSR:
+  CLKC:
+    NO_COMMAND: [0, No Command]
+    DISABLE_CLOCK_SOURCE: [1, Disable Clock Source]
+    ENABLE_CLOCK_SOURCE: [2, Enable Clock Source]
+    REQUEST_FOR_CLOCK_AVAILABILITY: [3, Request for Clock Availability]
+    CLOCK_SOURCE_SWITCH: [4, Clock Source Switch]
+    RECOVERY_SYSTEM_CLOCK_SOURCE_CODE: [5, Recovery System Clock Source Code]
+    ENABLE_WATCHDOG_IN_AUTOMATIC_RELOAD_MODE: [6, Enable Watchdog in Automatic Reload Mode]
+    CKOUT_COMMAND: [7, CKOUT Command]
+    FROM_0X08_UP_TO_0X0F_NO_COMMAND: [8, "From 0x08 up to 0x0F: No command"]

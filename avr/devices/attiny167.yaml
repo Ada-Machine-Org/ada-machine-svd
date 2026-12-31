@@ -1,0 +1,132 @@
+# SPDX-License-Identifier: Apache-2.0
+# Made by tools/import_avr.py. Do not edit: corrections go into patches/.
+_svd: ../device.svd
+_modify:
+  name: ATtiny167
+  series: tinyAVR
+  version: "3.4.278"
+  description: "ATtiny167, AVR8"
+_add:
+  PORTA: {description: I/O Port, groupName: PORT, baseAddress: 0x0020, addressBlock: {offset: 0x0, size: 0x3, usage: registers}}
+  PORTB: {description: I/O Port, groupName: PORT, baseAddress: 0x0023, addressBlock: {offset: 0x0, size: 0x3, usage: registers}}
+  CPU: {description: CPU Registers, groupName: CPU, baseAddress: 0x0032, addressBlock: {offset: 0x0, size: 0x35, usage: registers}}
+  TC0: {description: "Timer/Counter, 8-bit Async", groupName: TC8_ASYNC, baseAddress: 0x0035, addressBlock: {offset: 0x0, size: 0x82, usage: registers}}
+  TC1: {description: "Timer/Counter, 16-bit", groupName: TC16, baseAddress: 0x0036, addressBlock: {offset: 0x0, size: 0x56, usage: registers}}
+  EXINT: {description: External Interrupts, groupName: EXINT, baseAddress: 0x003b, addressBlock: {offset: 0x0, size: 0x32, usage: registers}}
+  EEPROM:
+    description: EEPROM
+    groupName: EEPROM
+    baseAddress: 0x003f
+    addressBlock: {offset: 0x0, size: 0x4, usage: registers}
+    interrupts:
+      EE_RDY: {description: EEPROM Ready, value: 16}
+  SPI:
+    description: Serial Peripheral Interface
+    groupName: SPI
+    baseAddress: 0x004c
+    addressBlock: {offset: 0x0, size: 0x3, usage: registers}
+    interrupts:
+      SPI_STC: {description: SPI Serial Transfer Complete, value: 14}
+  AC:
+    description: Analog Comparator
+    groupName: AC
+    baseAddress: 0x0050
+    addressBlock: {offset: 0x0, size: 0x2c, usage: registers}
+    interrupts:
+      ANA_COMP: {description: Analog Comparator, value: 17}
+  BOOT_LOAD: {description: Bootloader, groupName: BOOT_LOAD, baseAddress: 0x0057, addressBlock: {offset: 0x0, size: 0x1, usage: registers}}
+  WDT:
+    description: Watchdog Timer
+    groupName: WDT
+    baseAddress: 0x0060
+    addressBlock: {offset: 0x0, size: 0x1, usage: registers}
+    interrupts:
+      WDT: {description: Watchdog Time-Out Interrupt, value: 5}
+  ADC:
+    description: Analog-to-Digital Converter
+    groupName: ADC
+    baseAddress: 0x0077
+    addressBlock: {offset: 0x0, size: 0x9, usage: registers}
+    interrupts:
+      ADC: {description: ADC Conversion Complete, value: 15}
+  CURRENT_SOURCE: {description: Current Source, groupName: CURRENT_SOURCE, baseAddress: 0x0077, addressBlock: {offset: 0x0, size: 0x1, usage: registers}}
+  USI: {description: Universal Serial Interface, groupName: USI, baseAddress: 0x00b8, addressBlock: {offset: 0x0, size: 0x5, usage: registers}}
+  LINUART: {description: Local Interconnect Network, groupName: LINUART, baseAddress: 0x00c8, addressBlock: {offset: 0x0, size: 0xb, usage: registers}}
+PORTA:
+  _include:
+    - ../peripherals/port/pina.yaml
+    - ../peripherals/port/ddra.yaml
+    - ../peripherals/port/porta.yaml
+PORTB:
+  _include:
+    - ../peripherals/port/pinb.yaml
+    - ../peripherals/port/ddrb.yaml
+    - ../peripherals/port/portb.yaml
+CPU:
+  _include:
+    - ../peripherals/cpu/mcucr-attiny48.yaml
+    - ../peripherals/cpu/portcr-attiny87.yaml
+    - ../peripherals/cpu/smcr-attiny167.yaml
+TC0:
+  _include:
+    - ../peripherals/tc8_async/tifr0.yaml
+    - ../peripherals/tc8_async/interrupts-attiny87.yaml
+TC1:
+  _include:
+    - ../peripherals/tc16/tcnt1.yaml
+    - ../peripherals/tc16/icr1-atmega8u2.yaml
+    - ../peripherals/tc16/ocr1a.yaml
+    - ../peripherals/tc16/ocr1b-atmega8u2.yaml
+    - ../peripherals/tc16/timsk1-atmega164a.yaml
+    - ../peripherals/tc16/tccr1a-atmega164a.yaml
+    - ../peripherals/tc16/tifr1-atmega328pb.yaml
+    - ../peripherals/tc16/tccr1b-attiny87.yaml
+    - ../peripherals/tc16/interrupts-attiny87.yaml
+EXINT:
+  _include:
+    - ../peripherals/exint/pcifr.yaml
+    - ../peripherals/exint/pcmsk0.yaml
+    - ../peripherals/exint/eifr-atmega48.yaml
+    - ../peripherals/exint/eimsk-atmega48.yaml
+    - ../peripherals/exint/pcmsk1-atmega164a.yaml
+    - ../peripherals/exint/eicra-attiny48.yaml
+    - ../peripherals/exint/pcicr-attiny87.yaml
+    - ../peripherals/exint/interrupts-attiny87.yaml
+EEPROM:
+  _include:
+    - ../peripherals/eeprom/eedr.yaml
+    - ../peripherals/eeprom/eear.yaml
+    - ../peripherals/eeprom/eecr-atmega8u2.yaml
+SPI:
+  _include:
+    - ../peripherals/spi/spcr.yaml
+    - ../peripherals/spi/spsr.yaml
+    - ../peripherals/spi/spdr.yaml
+AC:
+  _include:
+    - ../peripherals/ac/acsr-attiny87.yaml
+BOOT_LOAD:
+  _include:
+    - ../peripherals/boot_load/spmcsr-attiny87.yaml
+WDT:
+  _include:
+    - ../peripherals/wdt/wdtcr-attiny25.yaml
+ADC:
+  _include:
+    - ../peripherals/adc/adc-atmega64rfr2.yaml
+    - ../peripherals/adc/amiscr.yaml
+CURRENT_SOURCE:
+  _include:
+    - ../peripherals/current_source/amiscr.yaml
+USI:
+  _include:
+    - ../peripherals/usi/usicr.yaml
+    - ../peripherals/usi/usibr.yaml
+    - ../peripherals/usi/usipp.yaml
+    - ../peripherals/usi/interrupts-attiny87.yaml
+LINUART:
+  _include:
+    - ../peripherals/linuart/lincr.yaml
+    - ../peripherals/linuart/lindat-atmega32c1.yaml
+    - ../peripherals/linuart/linbrrl.yaml
+    - ../peripherals/linuart/interrupts-attiny87.yaml

@@ -1,0 +1,39 @@
+# SPDX-License-Identifier: Apache-2.0
+# Made by tools/import_avr.py. Do not edit: corrections go into patches/.
+_add:
+  TWBR: {description: TWI Bit Rate Register, addressOffset: 0x0}
+  TWSR:
+    description: TWI Status Register
+    addressOffset: 0x1
+    fields:
+      TWPS: {description: TWI Prescaler Bits, bitOffset: 0, bitWidth: 2}
+      TWS7_3: {description: TWI Status, bitOffset: 3, bitWidth: 5}
+  TWAR:
+    description: TWI (Slave) Address Register
+    addressOffset: 0x2
+    fields:
+      TWGCE: {description: TWI General Call Recognition Enable Bit, bitOffset: 0, bitWidth: 1}
+      TWA: {description: TWI (Slave) Address, bitOffset: 1, bitWidth: 7}
+  TWDR: {description: TWI Data Register, addressOffset: 0x3}
+  TWCR:
+    description: TWI Control Register
+    addressOffset: 0x4
+    fields:
+      TWIE: {description: TWI Interrupt Enable, bitOffset: 0, bitWidth: 1}
+      TWEN: {description: TWI Enable Bit, bitOffset: 2, bitWidth: 1}
+      TWWC: {description: TWI Write Collision Flag, bitOffset: 3, bitWidth: 1}
+      TWSTO: {description: TWI STOP Condition Bit, bitOffset: 4, bitWidth: 1}
+      TWSTA: {description: TWI START Condition Bit, bitOffset: 5, bitWidth: 1}
+      TWEA: {description: TWI Enable Acknowledge Bit, bitOffset: 6, bitWidth: 1}
+      TWINT: {description: TWI Interrupt Flag, bitOffset: 7, bitWidth: 1}
+  TWAMR:
+    description: TWI (Slave) Address Mask Register
+    addressOffset: 0x5
+    fields:
+      TWAM: {description: TWI Address Mask, bitOffset: 1, bitWidth: 7}
+TWSR:
+  TWPS:
+    V1: [0, "1"]
+    V4: [1, "4"]
+    V16: [2, "16"]
+    V64: [3, "64"]

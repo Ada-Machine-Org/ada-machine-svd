@@ -1,0 +1,37 @@
+# SPDX-License-Identifier: Apache-2.0
+# Made by tools/import_avr.py. Do not edit: corrections go into patches/.
+_add:
+  TCCR0B:
+    description: Timer/Counter 0 Control Register B
+    addressOffset: 0x3
+    fields:
+      CS0: {description: Clock Select, bitOffset: 0, bitWidth: 3}
+      WGM02: {description: Waveform Generation Mode, bitOffset: 3, bitWidth: 1}
+      PSR: {description: Prescaler Reset Timer/Counter, bitOffset: 4, bitWidth: 1}
+      TSM: {description: Timer/Counter Synchronization Mode, bitOffset: 5, bitWidth: 1}
+      FOC0B: {description: Force Output Compare B, bitOffset: 6, bitWidth: 1}
+      FOC0A: {description: Force Output Compare A, bitOffset: 7, bitWidth: 1}
+  OCR1B: {description: Timer/Counter 1 Output Compare Register B, addressOffset: 0xc}
+  OCR1A: {description: Timer/Counter 1 Output Compare Register A, addressOffset: 0xd}
+  TCNT1L: {description: Timer/Counter1 Low, addressOffset: 0xe}
+  TCCR1A:
+    description: Timer/Counter1 Control Register A
+    addressOffset: 0xf
+    fields:
+      CS1: {description: "The Clock Select1 bits 2, 1, and 0 define the prescaling source of Timer1.", bitOffset: 0, bitWidth: 3}
+      CTC1: {description: Waveform Generation Mode, bitOffset: 3, bitWidth: 1}
+      ICES1: {description: Input Capture Edge Select, bitOffset: 4, bitWidth: 1}
+      ICNC1: {description: ": Input Capture Noise Canceler", bitOffset: 5, bitWidth: 1}
+      ICEN1: {description: Input Capture Mode Enable, bitOffset: 6, bitWidth: 1}
+      TCW1: {description: Timer/Counter1 Width, bitOffset: 7, bitWidth: 1}
+  TCNT1H: {description: Timer/Counter1 High, addressOffset: 0x12}
+TCCR0B:
+  CS0:
+    NO_CLOCK_SOURCE_STOPPED: [0, No Clock Source (Stopped)]
+    RUNNING_NO_PRESCALING: [1, "Running, No Prescaling"]
+    RUNNING_CLK_8: [2, "Running, CLK/8"]
+    RUNNING_CLK_64: [3, "Running, CLK/64"]
+    RUNNING_CLK_256: [4, "Running, CLK/256"]
+    RUNNING_CLK_1024: [5, "Running, CLK/1024"]
+    RUNNING_EXTCLK_TN_FALLING_EDGE: [6, "Running, ExtClk Tn Falling Edge"]
+    RUNNING_EXTCLK_TN_RISING_EDGE: [7, "Running, ExtClk Tn Rising Edge"]

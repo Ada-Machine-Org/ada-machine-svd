@@ -1,0 +1,66 @@
+# SPDX-License-Identifier: Apache-2.0
+# Made by tools/import_avr.py. Do not edit: corrections go into patches/.
+_add:
+  LINCR:
+    description: LIN Control Register
+    addressOffset: 0x0
+    fields:
+      LCMD: {description: LIN Command and Mode bits, bitOffset: 0, bitWidth: 3}
+      LENA: {description: LIN or UART Enable, bitOffset: 3, bitWidth: 1}
+      LCONF: {description: LIN Configuration bits, bitOffset: 4, bitWidth: 2}
+      LIN13: {description: LIN Standard, bitOffset: 6, bitWidth: 1}
+      LSWRES: {description: Software Reset, bitOffset: 7, bitWidth: 1}
+  LINSIR:
+    description: LIN Status and Interrupt Register
+    addressOffset: 0x1
+    fields:
+      LRXOK: {description: Receive Performed Interrupt, bitOffset: 0, bitWidth: 1}
+      LTXOK: {description: Transmit Performed Interrupt, bitOffset: 1, bitWidth: 1}
+      LIDOK: {description: Identifier Interrupt, bitOffset: 2, bitWidth: 1}
+      LERR: {description: Error Interrupt, bitOffset: 3, bitWidth: 1}
+      LBUSY: {description: Busy Signal, bitOffset: 4, bitWidth: 1}
+      LIDST: {description: Identifier Status bits, bitOffset: 5, bitWidth: 3}
+  LINENIR:
+    description: LIN Enable Interrupt Register
+    addressOffset: 0x2
+    fields:
+      LENRXOK: {description: Enable Receive Performed Interrupt, bitOffset: 0, bitWidth: 1}
+      LENTXOK: {description: Enable Transmit Performed Interrupt, bitOffset: 1, bitWidth: 1}
+      LENIDOK: {description: Enable Identifier Interrupt, bitOffset: 2, bitWidth: 1}
+      LENERR: {description: Enable Error Interrupt, bitOffset: 3, bitWidth: 1}
+  LINERR:
+    description: LIN Error Register
+    addressOffset: 0x3
+    fields:
+      LBERR: {description: Bit Error Flag, bitOffset: 0, bitWidth: 1}
+      LCERR: {description: Checksum Error Flag, bitOffset: 1, bitWidth: 1}
+      LPERR: {description: Parity Error Flag, bitOffset: 2, bitWidth: 1}
+      LSERR: {description: Synchronization Error Flag, bitOffset: 3, bitWidth: 1}
+      LFERR: {description: Framing Error Flag, bitOffset: 4, bitWidth: 1}
+      LOVERR: {description: Overrun Error Flag, bitOffset: 5, bitWidth: 1}
+      LTOERR: {description: Frame Time Out Error Flag, bitOffset: 6, bitWidth: 1}
+      LABORT: {description: Abort Flag, bitOffset: 7, bitWidth: 1}
+  LINBTR:
+    description: LIN Bit Timing Register
+    addressOffset: 0x4
+    fields:
+      LBT: {description: LIN Bit Timing bits, bitOffset: 0, bitWidth: 6}
+      LDISR: {description: Disable Bit Timing Resynchronization, bitOffset: 7, bitWidth: 1}
+  LINDLR:
+    description: LIN Data Length Register
+    addressOffset: 0x7
+    fields:
+      LRXDL: {description: LIN Receive Data Length bits, bitOffset: 0, bitWidth: 4}
+      LTXDL: {description: LIN Transmit Data Length bits, bitOffset: 4, bitWidth: 4}
+  LINIDR:
+    description: LIN Identifier Register
+    addressOffset: 0x8
+    fields:
+      LID: {description: Identifier bit 5 or Data Length bits, bitOffset: 0, bitWidth: 6}
+      LP: {description: Parity bits, bitOffset: 6, bitWidth: 2}
+  LINSEL:
+    description: LIN Data Buffer Selection Register
+    addressOffset: 0x9
+    fields:
+      LINDX: {description: FIFO LIN Data Buffer Index bits, bitOffset: 0, bitWidth: 3}
+      LAINC: {description: Auto Increment of Data Buffer Index (Active Low), bitOffset: 3, bitWidth: 1}

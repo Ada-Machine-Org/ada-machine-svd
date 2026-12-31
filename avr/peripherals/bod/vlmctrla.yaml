@@ -1,0 +1,38 @@
+# SPDX-License-Identifier: Apache-2.0
+# Made by tools/import_avr.py. Do not edit: corrections go into patches/.
+_add:
+  VLMCTRLA:
+    description: Voltage level monitor Control
+    addressOffset: 0x8
+    resetValue: 0x0
+    fields:
+      VLMLVL: {description: voltage level monitor level, bitOffset: 0, bitWidth: 2, access: read-write}
+  INTCTRL:
+    description: Voltage level monitor interrupt Control
+    addressOffset: 0x9
+    resetValue: 0x0
+    fields:
+      VLMIE: {description: voltage level monitor interrrupt enable, bitOffset: 0, bitWidth: 1, access: read-write}
+      VLMCFG: {description: Configuration, bitOffset: 1, bitWidth: 2, access: read-write}
+  INTFLAGS:
+    description: Voltage level monitor interrupt Flags
+    addressOffset: 0xa
+    resetValue: 0x0
+    fields:
+      VLMIF: {description: Voltage level monitor interrupt flag, bitOffset: 0, bitWidth: 1, access: read-write}
+  STATUS:
+    description: Voltage level monitor status
+    addressOffset: 0xb
+    resetValue: 0x0
+    fields:
+      VLMS: {description: Voltage level monitor status, bitOffset: 0, bitWidth: 1, access: read-only}
+VLMCTRLA:
+  VLMLVL:
+    V5ABOVE: [0, "VLM threshold 5% above BOD level"]
+    V15ABOVE: [1, "VLM threshold 15% above BOD level"]
+    V25ABOVE: [2, "VLM threshold 25% above BOD level"]
+INTCTRL:
+  VLMCFG:
+    BELOW: [0, Interrupt when supply goes below VLM level]
+    ABOVE: [1, Interrupt when supply goes above VLM level]
+    CROSS: [2, Interrupt when supply crosses VLM level]

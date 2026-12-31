@@ -1,0 +1,27 @@
+# SPDX-License-Identifier: Apache-2.0
+# Made by tools/import_avr.py. Do not edit: corrections go into patches/.
+_add:
+  MCLKCTRLA:
+    description: MCLK Control A
+    addressOffset: 0x0
+    resetValue: 0x0
+    fields:
+      CLKSEL: {description: Clock select, bitOffset: 0, bitWidth: 2, access: read-write}
+      CLKOUT: {description: System clock out, bitOffset: 7, bitWidth: 1, access: read-write}
+  MCLKSTATUS:
+    description: MCLK Status
+    addressOffset: 0x3
+    access: read-only
+    resetValue: 0x0
+    fields:
+      SOSC: {description: System Oscillator changing, bitOffset: 0, bitWidth: 1, access: read-only}
+      OSC20MS: {description: "20MHz oscillator status", bitOffset: 4, bitWidth: 1, access: read-only}
+      OSC32KS: {description: "32KHz oscillator status", bitOffset: 5, bitWidth: 1, access: read-only}
+      XOSC32KS: {description: "32.768 kHz Crystal Oscillator status", bitOffset: 6, bitWidth: 1, access: read-only}
+      EXTS: {description: External Clock status, bitOffset: 7, bitWidth: 1, access: read-only}
+MCLKCTRLA:
+  CLKSEL:
+    OSC20M: [0, "20MHz internal oscillator"]
+    OSCULP32K: [1, "32KHz internal Ultra Low Power oscillator"]
+    XOSC32K: [2, "32.768kHz external crystal oscillator"]
+    EXTCLK: [3, External clock]

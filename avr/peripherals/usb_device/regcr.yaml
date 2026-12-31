@@ -1,0 +1,150 @@
+# SPDX-License-Identifier: Apache-2.0
+# Made by tools/import_avr.py. Do not edit: corrections go into patches/.
+_add:
+  REGCR:
+    description: Regulator Control Register
+    addressOffset: 0x0
+    fields:
+      REGDIS: {description: Regulator Disable, bitOffset: 0, bitWidth: 1}
+  USBCON:
+    description: USB General Control Register
+    addressOffset: 0x75
+    fields:
+      FRZCLK: {description: Freeze USB Clock Bit, bitOffset: 5, bitWidth: 1}
+      USBE: {description: USB macro Enable Bit, bitOffset: 7, bitWidth: 1}
+  UDCON:
+    description: USB Device Control Registers
+    addressOffset: 0x7d
+    fields:
+      DETACH: {description: Detach Bit, bitOffset: 0, bitWidth: 1}
+      RMWKUP: {description: Remote Wake-up Bit, bitOffset: 1, bitWidth: 1}
+      RSTCPU: {description: USB Reset CPU Bit, bitOffset: 2, bitWidth: 1}
+  UDINT:
+    description: USB Device Interrupt Register
+    addressOffset: 0x7e
+    fields:
+      SUSPI: {description: Suspend Interrupt Flag, bitOffset: 0, bitWidth: 1}
+      SOFI: {description: Start Of Frame Interrupt Flag, bitOffset: 2, bitWidth: 1}
+      EORSTI: {description: End Of Reset Interrupt Flag, bitOffset: 3, bitWidth: 1}
+      WAKEUPI: {description: Wake-up CPU Interrupt Flag, bitOffset: 4, bitWidth: 1}
+      EORSMI: {description: End Of Resume Interrupt Flag, bitOffset: 5, bitWidth: 1}
+      UPRSMI: {description: Upstream Resume Interrupt Flag, bitOffset: 6, bitWidth: 1}
+  UDIEN:
+    description: USB Device Interrupt Enable Register
+    addressOffset: 0x7f
+    fields:
+      SUSPE: {description: Suspend Interrupt Enable Bit, bitOffset: 0, bitWidth: 1}
+      SOFE: {description: Start Of Frame Interrupt Enable Bit, bitOffset: 2, bitWidth: 1}
+      EORSTE: {description: End Of Reset Interrupt Enable Bit, bitOffset: 3, bitWidth: 1}
+      WAKEUPE: {description: Wake-up CPU Interrupt Enable Bit, bitOffset: 4, bitWidth: 1}
+      EORSME: {description: End Of Resume Interrupt Enable Bit, bitOffset: 5, bitWidth: 1}
+      UPRSME: {description: Upstream Resume Interrupt Enable Bit, bitOffset: 6, bitWidth: 1}
+  UDADDR:
+    description: USB Device Address Register
+    addressOffset: 0x80
+    fields:
+      UADD: {description: USB Address Bits, bitOffset: 0, bitWidth: 7}
+      ADDEN: {description: Address Enable Bit, bitOffset: 7, bitWidth: 1}
+  UDFNUM:
+    description: USB Device Frame Number High Register
+    addressOffset: 0x81
+    size: 16
+    fields:
+      FNUM: {description: Frame Number Upper Flag, bitOffset: 0, bitWidth: 11}
+  UDMFN:
+    description: USB Device Micro Frame Number
+    addressOffset: 0x83
+    fields:
+      FNCERR: {description: Frame Number CRC Error Flag, bitOffset: 4, bitWidth: 1}
+  UEINTX:
+    description: USB Endpoint Interrupt Register
+    addressOffset: 0x85
+    fields:
+      TXINI: {description: Transmitter Ready Interrupt Flag, bitOffset: 0, bitWidth: 1}
+      STALLEDI: {description: STALLEDI Interrupt Flag, bitOffset: 1, bitWidth: 1}
+      RXOUTI: {description: Received OUT Data Interrupt Flag, bitOffset: 2, bitWidth: 1}
+      RXSTPI: {description: Received SETUP Interrupt Flag, bitOffset: 3, bitWidth: 1}
+      NAKOUTI: {description: NAK OUT Received Interrupt Flag, bitOffset: 4, bitWidth: 1}
+      RWAL: {description: Read/Write Allowed Flag, bitOffset: 5, bitWidth: 1}
+      NAKINI: {description: NAK IN Received Interrupt Flag, bitOffset: 6, bitWidth: 1}
+      FIFOCON: {description: FIFO Control Bit, bitOffset: 7, bitWidth: 1}
+  UENUM:
+    description: USB Endpoint Number
+    addressOffset: 0x86
+    fields:
+      EPNUM: {description: Endpoint Number bits, bitOffset: 0, bitWidth: 3}
+  UERST:
+    description: USB Endpoint Reset Register
+    addressOffset: 0x87
+    fields:
+      EPRST: {description: Endpoint FIFO Reset Bits, bitOffset: 0, bitWidth: 5}
+  UECONX:
+    description: USB Endpoint Control Register
+    addressOffset: 0x88
+    fields:
+      EPEN: {description: Endpoint Enable Bit, bitOffset: 0, bitWidth: 1}
+      RSTDT: {description: Reset Data Toggle Bit, bitOffset: 3, bitWidth: 1}
+      STALLRQC: {description: STALL Request Clear Handshake Bit, bitOffset: 4, bitWidth: 1}
+      STALLRQ: {description: STALL Request Handshake Bit, bitOffset: 5, bitWidth: 1}
+  UECFG0X:
+    description: USB Endpoint Configuration 0 Register
+    addressOffset: 0x89
+    fields:
+      EPDIR: {description: Endpoint Direction Bit, bitOffset: 0, bitWidth: 1}
+      EPTYPE: {description: Endpoint Type Bits, bitOffset: 6, bitWidth: 2}
+  UECFG1X:
+    description: USB Endpoint Configuration 1 Register
+    addressOffset: 0x8a
+    fields:
+      ALLOC: {description: Endpoint Allocation Bit, bitOffset: 1, bitWidth: 1}
+      EPBK: {description: Endpoint Bank Bits, bitOffset: 2, bitWidth: 2}
+      EPSIZE: {description: Endpoint Size Bits, bitOffset: 4, bitWidth: 3}
+  UESTA0X:
+    description: USB Endpoint Status 0 Register
+    addressOffset: 0x8b
+    fields:
+      NBUSYBK: {description: Busy Bank Flag, bitOffset: 0, bitWidth: 2}
+      DTSEQ: {description: Data Toggle Sequencing Flag, bitOffset: 2, bitWidth: 2}
+      UNDERFI: {description: Underflow Error Interrupt Flag, bitOffset: 5, bitWidth: 1}
+      OVERFI: {description: Overflow Error Interrupt Flag, bitOffset: 6, bitWidth: 1}
+      CFGOK: {description: Configuration Status Flag, bitOffset: 7, bitWidth: 1}
+  UESTA1X:
+    description: USB Endpoint Status 1 Register
+    addressOffset: 0x8c
+    fields:
+      CURRBK: {description: Current Bank, bitOffset: 0, bitWidth: 2}
+      CTRLDIR: {description: Control Direction, bitOffset: 2, bitWidth: 1}
+  UEIENX:
+    description: USB Endpoint Interrupt Enable Register
+    addressOffset: 0x8d
+    fields:
+      TXINE: {description: Transmitter Ready Interrupt Enable Flag, bitOffset: 0, bitWidth: 1}
+      STALLEDE: {description: Stalled Interrupt Enable Flag, bitOffset: 1, bitWidth: 1}
+      RXOUTE: {description: Received OUT Data Interrupt Enable Flag, bitOffset: 2, bitWidth: 1}
+      RXSTPE: {description: Received SETUP Interrupt Enable Flag, bitOffset: 3, bitWidth: 1}
+      NAKOUTE: {description: NAK OUT Interrupt Enable Bit, bitOffset: 4, bitWidth: 1}
+      NAKINE: {description: NAK IN Interrupt Enable Bit, bitOffset: 6, bitWidth: 1}
+      FLERRE: {description: Flow Error Interrupt Enable Flag, bitOffset: 7, bitWidth: 1}
+  UEDATX:
+    description: USB Data Endpoint
+    addressOffset: 0x8e
+    fields:
+      DAT: {description: Data bits, bitOffset: 0, bitWidth: 8}
+  UEBCLX:
+    description: USB Endpoint Byte Count Register
+    addressOffset: 0x8f
+    fields:
+      BYCT: {description: Byte Count bits, bitOffset: 0, bitWidth: 8}
+  UEINT:
+    description: USB Endpoint Number Interrupt Register
+    addressOffset: 0x91
+    fields:
+      EPINT: {description: Byte Count bits, bitOffset: 0, bitWidth: 5}
+  UPOE:
+    description: USB Software Output Enable register
+    addressOffset: 0x98
+    fields:
+      DMI: {description: D- Input value, bitOffset: 0, bitWidth: 1}
+      DPI: {description: "D+ Input value", bitOffset: 1, bitWidth: 1}
+      UPDRV: {description: USB direct drive values, bitOffset: 4, bitWidth: 2}
+      UPWE: {description: USB Buffers Direct Drive enable configuration, bitOffset: 6, bitWidth: 2}

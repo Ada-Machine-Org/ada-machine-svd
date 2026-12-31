@@ -1,0 +1,70 @@
+# SPDX-License-Identifier: Apache-2.0
+# Made by tools/import_avr.py. Do not edit: corrections go into patches/.
+_add:
+  CCLROUTEA:
+    description: Port Multiplexer CCL
+    addressOffset: 0x1
+    resetValue: 0x0
+    fields:
+      LUT0: {description: CCL LUT0, bitOffset: 0, bitWidth: 1, access: read-write}
+      LUT1: {description: CCL LUT1, bitOffset: 1, bitWidth: 1, access: read-write}
+      LUT2: {description: CCL LUT2, bitOffset: 2, bitWidth: 1, access: read-write}
+      LUT3: {description: CCL LUT3, bitOffset: 3, bitWidth: 1, access: read-write}
+  USARTROUTEA:
+    description: Port Multiplexer USART register A
+    addressOffset: 0x2
+    resetValue: 0x0
+    fields:
+      USART0: {description: Port Multiplexer USART0, bitOffset: 0, bitWidth: 2, access: read-write}
+      USART1: {description: Port Multiplexer USART1, bitOffset: 2, bitWidth: 2, access: read-write}
+      USART2: {description: Port Multiplexer USART2, bitOffset: 4, bitWidth: 2, access: read-write}
+      USART3: {description: Port Multiplexer USART3, bitOffset: 6, bitWidth: 2, access: read-write}
+  TWISPIROUTEA:
+    description: Port Multiplexer TWI and SPI
+    addressOffset: 0x3
+    resetValue: 0x0
+    fields:
+      SPI0: {description: Port Multiplexer SPI0, bitOffset: 0, bitWidth: 2, access: read-write}
+      TWI0: {description: Port Multiplexer TWI0, bitOffset: 4, bitWidth: 2, access: read-write}
+  TCAROUTEA:
+    description: Port Multiplexer TCA
+    addressOffset: 0x4
+    resetValue: 0x0
+    fields:
+      TCA0: {description: Port Multiplexer TCA0, bitOffset: 0, bitWidth: 3, access: read-write}
+USARTROUTEA:
+  USART0:
+    DEFAULT: [0, "USART0 on PA[3:0]"]
+    ALT1: [1, "USART0 on PA[7:4]"]
+    NONE: [3, Not connected to any pins]
+  USART1:
+    DEFAULT: [0, "USART1 on PC[3:0]"]
+    ALT1: [1, "USART1 on PC[7:4]"]
+    NONE: [3, Not connected to any pins]
+  USART2:
+    DEFAULT: [0, "USART2 on PF[3:0]"]
+    ALT1: [1, "USART2 on PF[6:4]"]
+    NONE: [3, Not connected to any pins]
+  USART3:
+    DEFAULT: [0, "USART3 on PB[3:0]"]
+    ALT1: [1, "USART3 on PB[5:4]"]
+    NONE: [3, Not connected to any pins]
+TWISPIROUTEA:
+  SPI0:
+    DEFAULT: [0, "SPI0 on PA[7:4]"]
+    ALT1: [1, "SPI0 on PC[3:0]"]
+    ALT2: [2, "SPI0 on PE[3:0]"]
+    NONE: [3, Not connected to any pins]
+  TWI0:
+    DEFAULT: [0, "SCL/SDA on PA[3:2], Client mode on PC[3:2] in dual TWI mode"]
+    ALT1: [1, "SCL/SDA on PA[3:2], Client mode on PF[3:2] in dual TWI mode"]
+    ALT2: [2, "SCL/SDA on PC[3:2], Client mode on PF[3:2] in dual TWI mode"]
+    NONE: [3, Not connected to any pins]
+TCAROUTEA:
+  TCA0:
+    PORTA: [0, "TCA0 pins on PA[5:0]"]
+    PORTB: [1, "TCA0 pins on PB[5:0]"]
+    PORTC: [2, "TCA0 pins on PC[5:0]"]
+    PORTD: [3, "TCA0 pins on PD[5:0]"]
+    PORTE: [4, "TCA0 pins on PE[5:0]"]
+    PORTF: [5, "TCA0 pins on PF[5:0]"]

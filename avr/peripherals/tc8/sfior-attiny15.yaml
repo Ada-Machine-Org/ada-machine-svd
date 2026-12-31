@@ -1,0 +1,56 @@
+# SPDX-License-Identifier: Apache-2.0
+# Made by tools/import_avr.py. Do not edit: corrections go into patches/.
+_add:
+  SFIOR:
+    description: Special Function IO Register
+    addressOffset: 0x0
+    fields:
+      PSR0: {description: Prescaler Reset Timer/Counter0, bitOffset: 0, bitWidth: 1}
+      PSR1: {description: Prescaler Reset Timer/Counter1, bitOffset: 1, bitWidth: 1}
+      FOC1A: {description: Force Output Compare 1A, bitOffset: 2, bitWidth: 1}
+  OCR1B: {description: Output Compare Register, addressOffset: 0x1}
+  OCR1A: {description: Output Compare Register, addressOffset: 0x2}
+  TCNT1: {description: Timer/Counter Register, addressOffset: 0x3}
+  TCCR1:
+    description: Timer/Counter Control Register
+    addressOffset: 0x4
+    fields:
+      CS1: {description: Clock Select Bits, bitOffset: 0, bitWidth: 4}
+      COM1A: {description: "Compare Output Mode, Bits", bitOffset: 4, bitWidth: 2}
+      PWM1: {description: Pulse Width Modulator Enable, bitOffset: 6, bitWidth: 1}
+      CTC1: {description: Clear Timer/Counter on Compare Match, bitOffset: 7, bitWidth: 1}
+  TIFR:
+    description: Timer/Counter Interrupt Flag Register
+    addressOffset: 0xc
+    fields:
+      TOV1: {description: Timer/Counter1 Overflow Flag, bitOffset: 2, bitWidth: 1}
+      OCF1A: {description: Timer/Counter1 Output Compare Flag 1A, bitOffset: 6, bitWidth: 1}
+  TIMSK:
+    description: Timer/Counter Interrupt Mask Register
+    addressOffset: 0xd
+    fields:
+      TOIE1: {description: Timer/Counter1 Overflow Interrupt Enable, bitOffset: 2, bitWidth: 1}
+      OCIE1A: {description: "OCIE1A: Timer/Counter1 Output Compare Interrupt Enable", bitOffset: 6, bitWidth: 1}
+TCCR1:
+  CS1:
+    NO_CLOCK_SOURCE_STOPPED: [0, No Clock Source (Stopped)]
+    RUNNING_CLK_16: [1, "Running, CLK*16"]
+    RUNNING_CLK_8: [2, "Running, CLK*8"]
+    RUNNING_CLK_4: [3, "Running, CLK*4"]
+    RUNNING_CLK_2: [4, "Running, CLK*2"]
+    RUNNING_NO_PRESCALING: [5, "Running, No Prescaling"]
+    RUNNING_CLK_2_V6: [6, "Running, CLK/2"]
+    RUNNING_CLK_4_V7: [7, "Running, CLK/4"]
+    RUNNING_CLK_8_V8: [8, "Running, CLK/8"]
+    RUNNING_CLK_16_V9: [9, "Running, CLK/16"]
+    RUNNING_CLK_32: [10, "Running, CLK/32"]
+    RUNNING_CLK_64: [11, "Running, CLK/64"]
+    RUNNING_CLK_128: [12, "Running, CLK/128"]
+    RUNNING_CLK_256: [13, "Running, CLK/256"]
+    RUNNING_CLK_512: [14, "Running, CLK/512"]
+    RUNNING_CLK_1024: [15, "Running, CLK/1024"]
+  COM1A:
+    DISCONNECTED_FROM_OCN_PWMN: [0, Disconnected from OCn/PWMn]
+    TOGGLE_OCN_PWMN_OUTPUT_LINE: [1, Toggle OCn/PWMn output line]
+    CLEAR_OCN_PWMN_OUTPUT_LINE: [2, Clear OCn/PWMn output line]
+    SET_OCN_PWMN_OUTPUT_LINE: [3, set OCn/PWMn output line]

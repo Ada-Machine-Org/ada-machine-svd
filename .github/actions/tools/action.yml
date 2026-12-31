@@ -1,0 +1,16 @@
+# SPDX-License-Identifier: Apache-2.0
+name: Tools
+description: xmllint, PyYAML, and svdtools as in tools/tools.env
+
+runs:
+  using: composite
+  steps:
+    - shell: bash
+      run: |
+          sudo apt-get update -q && sudo apt-get install -yq libxml2-utils python3-yaml
+          . tools/tools.env
+          curl -sSfL --retry 4 -o svdtools.gz \
+            "https://github.com/rust-embedded/svdtools/releases/download/v$SVDTOOLS_VERSION/svdtools-x86_64-unknown-linux-gnu.gz"
+          echo "$SVDTOOLS_SHA256_X86_64_LINUX  svdtools.gz" | sha256sum -c
+          mkdir -p "$HOME/bin" && gzip -dc svdtools.gz > "$HOME/bin/svdtools" && chmod +x "$HOME/bin/svdtools"
+          rm svdtools.gz && echo "$HOME/bin" >> "$GITHUB_PATH"

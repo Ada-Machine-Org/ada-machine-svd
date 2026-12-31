@@ -1,0 +1,33 @@
+# SPDX-License-Identifier: Apache-2.0
+# Made by tools/import_avr.py. Do not edit: corrections go into patches/.
+_add:
+  SMCR:
+    description: Sleep Mode Control Register
+    addressOffset: 0x1c
+    fields:
+      SE: {description: Sleep Enable, bitOffset: 0, bitWidth: 1}
+      SM: {description: Sleep Mode Select bits, bitOffset: 1, bitWidth: 3}
+  MCUCR:
+    description: MCU Control Register
+    addressOffset: 0x1e
+    fields:
+      IVCE: {description: Interrupt Vector Change Enable, bitOffset: 0, bitWidth: 1}
+      IVSEL: {description: Interrupt Vector Select, bitOffset: 1, bitWidth: 1}
+      PUD: {description: Pull-up disable, bitOffset: 4, bitWidth: 1}
+      CKOE: {description: Clock Output Enable, bitOffset: 5, bitWidth: 1}
+  PRR0:
+    description: Power Reduction Register 0
+    addressOffset: 0x2d
+    fields:
+      PRVADC: {description: Power Reduction V-ADC, bitOffset: 0, bitWidth: 1}
+      PRTIM0: {description: Power Reduction Timer/Counter0, bitOffset: 1, bitWidth: 1}
+      PRTIM1: {description: Power Reduction Timer/Counter1, bitOffset: 2, bitWidth: 1}
+      PRSPI: {description: Power reduction SPI, bitOffset: 3, bitWidth: 1}
+      PRVRM: {description: Power Reduction Voltage Regulator Monitor, bitOffset: 5, bitWidth: 1}
+      PRTWI: {description: Power Reduction TWI, bitOffset: 6, bitWidth: 1}
+SMCR:
+  SM:
+    IDLE: [0, Idle]
+    ADC: [1, ADC]
+    PSAVE: [3, Power Save]
+    POFF: [4, Power Off]

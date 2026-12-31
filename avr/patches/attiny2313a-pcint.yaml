@@ -1,0 +1,21 @@
+# source: ATtiny2313A/4313 data sheet, doc8246, sections 9.3.2 (GIMSK) and 9.3.3
+#   (GIFR): bit 5 is PCIE0 and PCIF0, bit 4 PCIE2 and PCIF2, bit 3 PCIE1 and PCIF1.
+#   The device file has only PCIE in bit 5, and one field PCIF for the three
+#   flags, which reads as if they were in order. avr-libc agrees with the data
+#   sheet.
+# status: unverified
+# owner: Ada-Machine-Org
+# devices: attiny2313a attiny4313
+EXINT:
+  GIMSK:
+    _delete: [PCIE]
+    _add:
+      PCIE1: {description: Pin Change Interrupt Enable 1, bitOffset: 3, bitWidth: 1}
+      PCIE2: {description: Pin Change Interrupt Enable 2, bitOffset: 4, bitWidth: 1}
+      PCIE0: {description: Pin Change Interrupt Enable 0, bitOffset: 5, bitWidth: 1}
+  GIFR:
+    _delete: [PCIF]
+    _add:
+      PCIF1: {description: Pin Change Interrupt Flag 1, bitOffset: 3, bitWidth: 1}
+      PCIF2: {description: Pin Change Interrupt Flag 2, bitOffset: 4, bitWidth: 1}
+      PCIF0: {description: Pin Change Interrupt Flag 0, bitOffset: 5, bitWidth: 1}

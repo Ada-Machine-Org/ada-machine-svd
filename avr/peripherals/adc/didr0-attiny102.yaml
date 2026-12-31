@@ -1,0 +1,54 @@
+# SPDX-License-Identifier: Apache-2.0
+# Made by tools/import_avr.py. Do not edit: corrections go into patches/.
+_add:
+  DIDR0:
+    description: Digital Input Disable Register
+    addressOffset: 0x0
+    fields:
+      ADC0D: {description: ADC0 Digital Input Disable, bitOffset: 0, bitWidth: 1}
+      ADC1D: {description: ADC1 Digital Input Disable, bitOffset: 1, bitWidth: 1}
+      ADC2D: {description: ADC2 Digital Input Disable, bitOffset: 2, bitWidth: 1}
+      ADC3D: {description: ADC3 Digital Input Disable, bitOffset: 3, bitWidth: 1}
+      ADC4D: {description: ADC4 Digital Input Disable, bitOffset: 4, bitWidth: 1}
+      ADC5D: {description: ADC5 Digital Input Disable, bitOffset: 5, bitWidth: 1}
+      ADC6D: {description: ADC6 Digital Input Disable, bitOffset: 6, bitWidth: 1}
+      ADC7D: {description: ADC7 Digital Input Disable, bitOffset: 7, bitWidth: 1}
+  ADCL: {description: ADC Data Register Low, addressOffset: 0x2}
+  ADCH: {description: ADC Data Register High, addressOffset: 0x3}
+  ADMUX:
+    description: The ADC multiplexer Selection Register
+    addressOffset: 0x4
+    fields:
+      MUX: {description: Analog Channel Selection Bits, bitOffset: 0, bitWidth: 3}
+      REFS: {description: Analog Reference voltage Selection Bits, bitOffset: 6, bitWidth: 2}
+  ADCSRB:
+    description: The ADC Control and Status register B
+    addressOffset: 0x5
+    fields:
+      ADTS: {description: ADC Auto Trigger Source bits, bitOffset: 0, bitWidth: 3}
+      ADLAR: {description: Left Adjustment for ADC Result Readout, bitOffset: 7, bitWidth: 1}
+ADMUX:
+  MUX:
+    ADC0: [0, ADC0]
+    ADC1: [1, ADC1]
+    ADC2: [2, ADC2]
+    ADC3: [3, ADC3]
+    ADC4: [4, ADC4]
+    ADC5: [5, ADC5]
+    ADC6: [6, ADC6]
+    ADC7: [7, ADC7]
+  REFS:
+    VCC: [0, Vcc]
+    INTERNAL_1_1V_REFERENCE: [1, Internal 1.1V Reference]
+    INTERNAL_2_2V_REFERENCE: [2, Internal 2.2V Reference]
+    INTERNAL_4_3V_REFERENCE: [3, Internal 4.3V Reference]
+ADCSRB:
+  ADTS:
+    FREE_RUNNING_MODE: [0, Free Running mode]
+    ANALOG_COMPARATOR: [1, Analog Comparator]
+    EXTERNAL_INTERRUPT_REQUEST_0: [2, External Interrupt Request 0]
+    TIMER_COUNTER0_COMPARE_MATCH_A: [3, Timer/Counter0 Compare Match A]
+    TIMER_COUNTER0_OVERFLOW: [4, Timer/Counter0 Overflow]
+    TIMER_COUNTER0_COMPARE_MATCH_B: [5, Timer/Counter0 Compare Match B]
+    PIN_CHANGE_INTERRUPT_0_REQUEST: [6, Pin Change Interrupt 0 Request]
+    TIMER_COUNTER0_CAPTURE_EVENT: [7, Timer/Counter0 Capture Event]

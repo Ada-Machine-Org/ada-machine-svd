@@ -1,0 +1,109 @@
+# SPDX-License-Identifier: Apache-2.0
+# Made by tools/import_avr.py. Do not edit: corrections go into patches/.
+_add:
+  _clusters:
+    SPLIT:
+      description: Split Mode
+      addressOffset: 0x0
+      registers:
+        CTRLA:
+          description: Control A
+          addressOffset: 0x0
+          resetValue: 0x0
+          fields:
+            ENABLE: {description: Module Enable, bitOffset: 0, bitWidth: 1, access: read-write}
+            CLKSEL: {description: Clock Selection, bitOffset: 1, bitWidth: 3, access: read-write}
+        CTRLB:
+          description: Control B
+          addressOffset: 0x1
+          resetValue: 0x0
+          fields:
+            LCMP0EN: {description: Low Compare 0 Enable, bitOffset: 0, bitWidth: 1, access: read-write}
+            LCMP1EN: {description: Low Compare 1 Enable, bitOffset: 1, bitWidth: 1, access: read-write}
+            LCMP2EN: {description: Low Compare 2 Enable, bitOffset: 2, bitWidth: 1, access: read-write}
+            HCMP0EN: {description: High Compare 0 Enable, bitOffset: 4, bitWidth: 1, access: read-write}
+            HCMP1EN: {description: High Compare 1 Enable, bitOffset: 5, bitWidth: 1, access: read-write}
+            HCMP2EN: {description: High Compare 2 Enable, bitOffset: 6, bitWidth: 1, access: read-write}
+        CTRLC:
+          description: Control C
+          addressOffset: 0x2
+          resetValue: 0x0
+          fields:
+            LCMP0OV: {description: Low Compare 0 Output Value, bitOffset: 0, bitWidth: 1, access: read-write}
+            LCMP1OV: {description: Low Compare 1 Output Value, bitOffset: 1, bitWidth: 1, access: read-write}
+            LCMP2OV: {description: Low Compare 2 Output Value, bitOffset: 2, bitWidth: 1, access: read-write}
+            HCMP0OV: {description: High Compare 0 Output Value, bitOffset: 4, bitWidth: 1, access: read-write}
+            HCMP1OV: {description: High Compare 1 Output Value, bitOffset: 5, bitWidth: 1, access: read-write}
+            HCMP2OV: {description: High Compare 2 Output Value, bitOffset: 6, bitWidth: 1, access: read-write}
+        CTRLD:
+          description: Control D
+          addressOffset: 0x3
+          resetValue: 0x0
+          fields:
+            SPLITM: {description: Split Mode Enable, bitOffset: 0, bitWidth: 1, access: read-write}
+        CTRLECLR:
+          description: Control E Clear
+          addressOffset: 0x4
+          resetValue: 0x0
+          fields:
+            CMD: {description: Command, bitOffset: 2, bitWidth: 2, access: read-write}
+        CTRLESET:
+          description: Control E Set
+          addressOffset: 0x5
+          resetValue: 0x0
+          fields:
+            CMD: {description: Command, bitOffset: 2, bitWidth: 2, access: read-write}
+        INTCTRL:
+          description: Interrupt Control
+          addressOffset: 0xa
+          resetValue: 0x0
+          fields:
+            LUNF: {description: Low Underflow Interrupt Enable, bitOffset: 0, bitWidth: 1, access: read-write}
+            HUNF: {description: High Underflow Interrupt Enable, bitOffset: 1, bitWidth: 1, access: read-write}
+            LCMP0: {description: Low Compare 0 Interrupt Enable, bitOffset: 4, bitWidth: 1, access: read-write}
+            LCMP1: {description: Low Compare 1 Interrupt Enable, bitOffset: 5, bitWidth: 1, access: read-write}
+            LCMP2: {description: Low Compare 2 Interrupt Enable, bitOffset: 6, bitWidth: 1, access: read-write}
+        INTFLAGS:
+          description: Interrupt Flags
+          addressOffset: 0xb
+          resetValue: 0x0
+          fields:
+            LUNF: {description: Low Underflow Interrupt Flag, bitOffset: 0, bitWidth: 1, access: read-write}
+            HUNF: {description: High Underflow Interrupt Flag, bitOffset: 1, bitWidth: 1, access: read-write}
+            LCMP0: {description: Low Compare 2 Interrupt Flag, bitOffset: 4, bitWidth: 1, access: read-write}
+            LCMP1: {description: Low Compare 1 Interrupt Flag, bitOffset: 5, bitWidth: 1, access: read-write}
+            LCMP2: {description: Low Compare 0 Interrupt Flag, bitOffset: 6, bitWidth: 1, access: read-write}
+        DBGCTRL:
+          description: Degbug Control
+          addressOffset: 0xe
+          resetValue: 0x0
+          fields:
+            DBGRUN: {description: Debug Run, bitOffset: 0, bitWidth: 1, access: read-write}
+        LCNT: {description: Low Count, addressOffset: 0x20}
+        HCNT: {description: High Count, addressOffset: 0x21}
+        LPER: {description: Low Period, addressOffset: 0x26}
+        HPER: {description: High Period, addressOffset: 0x27}
+        LCMP0: {description: Low Compare, addressOffset: 0x28}
+        HCMP0: {description: High Compare, addressOffset: 0x29}
+        LCMP1: {description: Low Compare, addressOffset: 0x2a}
+        HCMP1: {description: High Compare, addressOffset: 0x2b}
+        LCMP2: {description: Low Compare, addressOffset: 0x2c}
+        HCMP2: {description: High Compare, addressOffset: 0x2d}
+_clusters:
+  SPLIT:
+    CTRLA:
+      CLKSEL:
+        DIV1: [0, System Clock]
+        DIV2: [1, "System Clock / 2"]
+        DIV4: [2, "System Clock / 4"]
+        DIV8: [3, "System Clock / 8"]
+        DIV16: [4, "System Clock / 16"]
+        DIV64: [5, "System Clock / 64"]
+        DIV256: [6, "System Clock / 256"]
+        DIV1024: [7, "System Clock / 1024"]
+    "CTRLECLR,CTRLESET":
+      CMD:
+        NONE: [0, No Command]
+        UPDATE: [1, Force Update]
+        RESTART: [2, Force Restart]
+        RESET: [3, Force Hard Reset]

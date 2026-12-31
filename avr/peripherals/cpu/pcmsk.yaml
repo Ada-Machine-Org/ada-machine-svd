@@ -1,0 +1,66 @@
+# SPDX-License-Identifier: Apache-2.0
+# Made by tools/import_avr.py. Do not edit: corrections go into patches/.
+_add:
+  PCMSK: {description: Pin-Change Mask register, addressOffset: 0xd}
+  GTCCR:
+    description: General Timer Counter Control Register
+    addressOffset: 0x10
+    fields:
+      PSR10: {bitOffset: 0, bitWidth: 1}
+  CLKPR:
+    description: Clock Prescale Register
+    addressOffset: 0x13
+    fields:
+      CLKPS: {description: Clock Prescaler Select Bits, bitOffset: 0, bitWidth: 4}
+      CLKPCE: {description: Clock Prescaler Change Enable, bitOffset: 7, bitWidth: 1}
+  OSCCAL: {description: Oscillator Calibration Register, addressOffset: 0x1e}
+  MCUSR:
+    description: MCU Status register
+    addressOffset: 0x21
+    fields:
+      PORF: {description: Power-On Reset Flag, bitOffset: 0, bitWidth: 1}
+      EXTRF: {description: External Reset Flag, bitOffset: 1, bitWidth: 1}
+      BORF: {description: Brown-out Reset Flag, bitOffset: 2, bitWidth: 1}
+      WDRF: {description: Watchdog Reset Flag, bitOffset: 3, bitWidth: 1}
+  MCUCR:
+    description: MCU Control Register
+    addressOffset: 0x22
+    fields:
+      ISC0: {description: Interrupt Sense Control 0 bits, bitOffset: 0, bitWidth: 2}
+      ISC1: {description: Interrupt Sense Control 1 bits, bitOffset: 2, bitWidth: 2}
+      SM0: {description: Sleep Mode Select Bits, bitOffset: 4, bitWidth: 1}
+      SE: {description: Sleep Enable, bitOffset: 5, bitWidth: 1}
+      SM1: {description: Sleep Mode Select Bits, bitOffset: 6, bitWidth: 1}
+      PUD: {description: Pull-up Disable, bitOffset: 7, bitWidth: 1}
+  SPMCSR:
+    description: Store Program Memory Control and Status register
+    addressOffset: 0x24
+    fields:
+      SPMEN: {description: Store Program Memory Enable, bitOffset: 0, bitWidth: 1}
+      PGERS: {description: Page Erase, bitOffset: 1, bitWidth: 1}
+      PGWRT: {description: Page Write, bitOffset: 2, bitWidth: 1}
+      RFLB: {description: Read Fuse and Lock Bits, bitOffset: 3, bitWidth: 1}
+      CTPB: {description: Clear Temporary Page Buffer, bitOffset: 4, bitWidth: 1}
+  SPL: {description: Stack Pointer Low Byte, addressOffset: 0x2a}
+CLKPR:
+  CLKPS:
+    V1: [0, "1"]
+    V2: [1, "2"]
+    V4: [2, "4"]
+    V8: [3, "8"]
+    V16: [4, "16"]
+    V32: [5, "32"]
+    V64: [6, "64"]
+    V128: [7, "128"]
+    V256: [8, "256"]
+MCUCR:
+  ISC0:
+    LOW_LEVEL_OF_INTX: [0, Low Level of INTX]
+    ANY_LOGICAL_CHANGE_IN_INTX: [1, Any Logical Change in INTX]
+    FALLING_EDGE_OF_INTX: [2, Falling Edge of INTX]
+    RISING_EDGE_OF_INTX: [3, Rising Edge of INTX]
+  ISC1:
+    LOW_LEVEL_OF_INTX: [0, Low Level of INTX]
+    ANY_LOGICAL_CHANGE_IN_INTX: [1, Any Logical Change in INTX]
+    FALLING_EDGE_OF_INTX: [2, Falling Edge of INTX]
+    RISING_EDGE_OF_INTX: [3, Rising Edge of INTX]

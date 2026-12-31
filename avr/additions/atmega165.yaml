@@ -1,0 +1,222 @@
+# SPDX-License-Identifier: Apache-2.0
+# source: Microchip has no licensed device file for this chip. Addresses, bits and
+#   vectors are those of the header of avr-libc 2.3.2 (commit in sources.json), the
+#   descriptions and values those of similar chips, first of all ATmega165P. Boot sections,
+#   fuses and lock bits are left out of the memories.
+# status: unverified
+# owner: Ada-Machine-Org
+_svd: ../device.svd
+_modify:
+  name: ATmega165
+  series: megaAVR
+  version: "avr-libc 2.3.2"
+  description: "ATmega165, AVR8"
+  licenseText: "Copyright (c) Microchip Technology Inc., addresses and bits from avr-libc. SPDX-License-Identifier: Apache-2.0"
+_add:
+  PORTA: {description: I/O Port, groupName: PORT, baseAddress: 0x0020, addressBlock: {offset: 0x0, size: 0x3, usage: registers}}
+  PORTB: {description: I/O Port, groupName: PORT, baseAddress: 0x0023, addressBlock: {offset: 0x0, size: 0x3, usage: registers}}
+  PORTC: {description: I/O Port, groupName: PORT, baseAddress: 0x0026, addressBlock: {offset: 0x0, size: 0x3, usage: registers}}
+  PORTD: {description: I/O Port, groupName: PORT, baseAddress: 0x0029, addressBlock: {offset: 0x0, size: 0x3, usage: registers}}
+  PORTE: {description: I/O Port, groupName: PORT, baseAddress: 0x002c, addressBlock: {offset: 0x0, size: 0x3, usage: registers}}
+  PORTF: {description: I/O Port, groupName: PORT, baseAddress: 0x002f, addressBlock: {offset: 0x0, size: 0x3, usage: registers}}
+  PORTG: {description: I/O Port, groupName: PORT, baseAddress: 0x0032, addressBlock: {offset: 0x0, size: 0x3, usage: registers}}
+  TC0: {description: "Timer/Counter, 8-bit", groupName: TC8, baseAddress: 0x0035, addressBlock: {offset: 0x0, size: 0x3a, usage: registers}}
+  TC1: {description: "Timer/Counter, 16-bit", groupName: TC16, baseAddress: 0x0036, addressBlock: {offset: 0x0, size: 0x56, usage: registers}}
+  TC2: {description: "Timer/Counter, 8-bit Async", groupName: TC8_ASYNC, baseAddress: 0x0037, addressBlock: {offset: 0x0, size: 0x80, usage: registers}}
+  EXINT: {description: External Interrupts, groupName: EXINT, baseAddress: 0x003c, addressBlock: {offset: 0x0, size: 0x31, usage: registers}}
+  CPU: {description: CPU Registers, groupName: CPU, baseAddress: 0x003e, addressBlock: {offset: 0x0, size: 0x29, usage: registers}}
+  EEPROM: {description: EEPROM, groupName: EEPROM, baseAddress: 0x003f, addressBlock: {offset: 0x0, size: 0x4, usage: registers}}
+  SPI: {description: Serial Peripheral Interface, groupName: SPI, baseAddress: 0x004c, addressBlock: {offset: 0x0, size: 0x3, usage: registers}}
+  AC: {description: Analog Comparator, groupName: AC, baseAddress: 0x0050, addressBlock: {offset: 0x0, size: 0x30, usage: registers}}
+  JTAG: {description: JTAG Interface, groupName: JTAG, baseAddress: 0x0051, addressBlock: {offset: 0x0, size: 0x5, usage: registers}}
+  BOOT_LOAD: {description: Bootloader, groupName: BOOT_LOAD, baseAddress: 0x0057, addressBlock: {offset: 0x0, size: 0x1, usage: registers}}
+  WDT: {description: Watchdog Timer, groupName: WDT, baseAddress: 0x0060, addressBlock: {offset: 0x0, size: 0x1, usage: registers}}
+  ADC: {description: Analog-to-Digital Converter, groupName: ADC, baseAddress: 0x0078, addressBlock: {offset: 0x0, size: 0x7, usage: registers}}
+  USI: {description: Universal Serial Interface, groupName: USI, baseAddress: 0x00b8, addressBlock: {offset: 0x0, size: 0x3, usage: registers}}
+  USART: {description: USART, groupName: USART, baseAddress: 0x00c0, addressBlock: {offset: 0x0, size: 0x7, usage: registers}}
+PORTA:
+  _include:
+    - ../peripherals/port/pina.yaml
+    - ../peripherals/port/ddra.yaml
+    - ../peripherals/port/porta.yaml
+PORTB:
+  _include:
+    - ../peripherals/port/pinb.yaml
+    - ../peripherals/port/ddrb.yaml
+    - ../peripherals/port/portb.yaml
+PORTC:
+  _include:
+    - ../peripherals/port/pinc.yaml
+    - ../peripherals/port/ddrc.yaml
+    - ../peripherals/port/portc.yaml
+PORTD:
+  _include:
+    - ../peripherals/port/pind.yaml
+    - ../peripherals/port/ddrd.yaml
+    - ../peripherals/port/portd.yaml
+PORTE:
+  _include:
+    - ../peripherals/port/pine-atmega16u4.yaml
+PORTF:
+  _include:
+    - ../peripherals/port/ddrf.yaml
+    - ../peripherals/port/pinf.yaml
+PORTG:
+  _include:
+    - ../peripherals/port/ddrg.yaml
+    - ../peripherals/port/ping-atmega165a.yaml
+TC0:
+  _include:
+    - ../peripherals/tc8/tifr0-atmega165a.yaml
+    - ../peripherals/tc8/tcnt0-atmega8u2.yaml
+    - ../peripherals/tc8/ocr0a.yaml
+    - ../peripherals/tc8/gtccr-atmega165a.yaml
+    - ../peripherals/tc8/interrupts-atmega32.yaml
+TC1:
+  _include:
+    - ../peripherals/tc16/tifr1-atmega165a.yaml
+    - ../peripherals/tc16/tccr1b-atmega8u2.yaml
+    - ../peripherals/tc16/tcnt1.yaml
+    - ../peripherals/tc16/icr1-atmega8u2.yaml
+    - ../peripherals/tc16/ocr1a.yaml
+    - ../peripherals/tc16/ocr1b-atmega8u2.yaml
+    - ../peripherals/tc16/timsk1-atmega164a.yaml
+    - ../peripherals/tc16/tccr1a.yaml
+    - ../peripherals/tc16/interrupts-atmega165a.yaml
+TC2:
+  _include:
+    - ../peripherals/tc8_async/tifr2-atmega165a.yaml
+    - ../peripherals/tc8_async/tcnt2.yaml
+    - ../peripherals/tc8_async/interrupts-atmega32.yaml
+EXINT:
+  _include:
+    - ../peripherals/exint/pcmsk0-atmega16m1.yaml
+    - ../peripherals/exint/eifr-atmega165p.yaml
+    - ../peripherals/exint/eicra-atmega165a.yaml
+    - ../peripherals/exint/interrupts-atmega165a.yaml
+CPU:
+  _include:
+    - ../peripherals/cpu/gpior0-atmega64hve2.yaml
+    - ../peripherals/cpu/sp-atmega8u2.yaml
+    - ../peripherals/cpu/osccal-atmega8u2.yaml
+    - ../peripherals/cpu/mcusr.yaml
+    - ../peripherals/cpu/mcucr-atmega16u4.yaml
+    - ../peripherals/cpu/clkpr-atmega48.yaml
+    - ../peripherals/cpu/smcr-atmega165a.yaml
+    - ../peripherals/cpu/prr-atmega165a.yaml
+EEPROM:
+  _include:
+    - ../peripherals/eeprom/eecr.yaml
+    - ../peripherals/eeprom/eedr.yaml
+    - ../peripherals/eeprom/eear.yaml
+  _add:
+    _interrupts:
+      EE_READY: {description: EEPROM Ready, value: 20}
+SPI:
+  _include:
+    - ../peripherals/spi/spcr.yaml
+    - ../peripherals/spi/spsr.yaml
+    - ../peripherals/spi/spdr.yaml
+  _add:
+    _interrupts:
+      SPI_STC: {description: SPI Serial Transfer Complete, value: 12}
+AC:
+  _include:
+    - ../peripherals/ac/acsr.yaml
+    - ../peripherals/ac/adcsrb.yaml
+    - ../peripherals/ac/didr1-atmega48.yaml
+  _add:
+    _interrupts:
+      ANALOG_COMP: {description: Analog Comparator, value: 18}
+JTAG:
+  _include:
+    - ../peripherals/jtag/mcusr.yaml
+    - ../peripherals/jtag/ocdr-atmega64rfr2.yaml
+BOOT_LOAD:
+  _include:
+    - ../peripherals/boot_load/spmcsr-atmega16.yaml
+  _add:
+    _interrupts:
+      SPM_READY: {description: Store Program Memory Read, value: 21}
+WDT:
+  _include:
+    - ../peripherals/wdt/wdtcr.yaml
+ADC:
+  _include:
+    - ../peripherals/adc/adc.yaml
+    - ../peripherals/adc/adcsra-atmega16u4.yaml
+    - ../peripherals/adc/didr0.yaml
+  _add:
+    _interrupts:
+      ADC: {description: ADC Conversion Complete, value: 19}
+    ADCSRB:
+      description: The ADC Control and Status register B
+      addressOffset: 0x3
+      fields:
+        ADTS: {description: ADC Auto Trigger Source bits, bitOffset: 0, bitWidth: 3}
+        ACME: {description: Analog Comparator Multiplexer Enable, bitOffset: 6, bitWidth: 1}
+    ADMUX:
+      description: The ADC multiplexer Selection Register
+      addressOffset: 0x4
+      fields:
+        MUX: {description: Analog Channel and Gain Selection Bits, bitOffset: 0, bitWidth: 5}
+        ADLAR: {description: Left Adjust Result, bitOffset: 5, bitWidth: 1}
+        REFS: {description: Reference Selection Bits, bitOffset: 6, bitWidth: 2}
+  ADCSRB:
+    ADTS:
+      FREE_RUNNING_MODE: [0, Free Running mode]
+      ANALOG_COMPARATOR: [1, Analog Comparator]
+      EXTERNAL_INTERRUPT_REQUEST_0: [2, External Interrupt Request 0]
+      TIMER_COUNTER0_COMPARE_MATCH_A: [3, Timer/Counter0 Compare Match A]
+      TIMER_COUNTER0_OVERFLOW: [4, Timer/Counter0 Overflow]
+      TIMER_COUNTER1_COMPARE_MATCH_B: [5, Timer/Counter1 Compare Match B]
+      TIMER_COUNTER1_OVERFLOW: [6, Timer/Counter1 Overflow]
+      TIMER_COUNTER1_CAPTURE_EVENT: [7, Timer/Counter1 Capture Event]
+  ADMUX:
+    REFS:
+      AREF_INTERNAL_VREF_TURNED_OFF: [0, "AREF, Internal Vref turned off"]
+      AVCC_WITH_EXTERNAL_CAPACITOR_AT_AREF_PIN: [1, AVCC with external capacitor at AREF pin]
+      INTERNAL_1_1V_VOLTAGE_REFERENCE_WITH_EXTERNAL_CAPACITOR_AT_AREF_PIN: [3, Internal 1.1V Voltage Reference with external capacitor at AREF pin]
+USI:
+  _include:
+    - ../peripherals/usi/usicr.yaml
+    - ../peripherals/usi/interrupts.yaml
+USART:
+  _include:
+    - ../peripherals/usart/ucsrb.yaml
+    - ../peripherals/usart/interrupts-atmega165a.yaml
+  _add:
+    UCSRA:
+      description: USART Control and Status Register A
+      addressOffset: 0x0
+      fields:
+        MPCM: {description: Multi-processor Communication Mode, bitOffset: 0, bitWidth: 1}
+        U2X: {description: Double the USART transmission speed, bitOffset: 1, bitWidth: 1}
+        UPE: {description: Parity Error, bitOffset: 2, bitWidth: 1, access: read-only}
+        DOR: {description: Data Overrun, bitOffset: 3, bitWidth: 1, access: read-only}
+        FE: {description: Framing Error, bitOffset: 4, bitWidth: 1, access: read-only}
+        UDRE: {description: USART Data Register Empty, bitOffset: 5, bitWidth: 1, access: read-only}
+        TXC: {description: USART Transmit Complete, bitOffset: 6, bitWidth: 1}
+        RXC: {description: USART Receive Complete, bitOffset: 7, bitWidth: 1, access: read-only}
+    UCSRC:
+      description: USART Control and Status Register C
+      addressOffset: 0x2
+      fields:
+        UCPOL: {description: Clock Polarity, bitOffset: 0, bitWidth: 1}
+        UCSZ: {description: Character Size Bits, bitOffset: 1, bitWidth: 2}
+        USBS: {description: Stop Bit Select, bitOffset: 3, bitWidth: 1}
+        UPM: {description: Parity Mode Bits, bitOffset: 4, bitWidth: 2}
+        UMSEL: {description: USART Mode Select, bitOffset: 6, bitWidth: 1}
+    UBRR: {description: USART Baud Rate Register Bytes, addressOffset: 0x4, size: 16}
+    UDR: {description: USART I/O Data Register, addressOffset: 0x6}
+  UCSRC:
+    USBS:
+      V1_BIT: [0, "1-bit"]
+      V2_BIT: [1, "2-bit"]
+    UPM:
+      DISABLED: [0, Disabled]
+      ENABLED_EVEN_PARITY: [2, "Enabled, Even Parity"]
+      ENABLED_ODD_PARITY: [3, "Enabled, Odd Parity"]
+    UMSEL:
+      ASYNCHRONOUS_OPERATION: [0, Asynchronous Operation]
+      SYNCHRONOUS_OPERATION: [1, Synchronous Operation]

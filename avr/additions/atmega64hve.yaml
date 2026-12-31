@@ -1,0 +1,211 @@
+# SPDX-License-Identifier: Apache-2.0
+# source: Microchip has no licensed device file for this chip. Addresses, bits and
+#   vectors are those of the header of avr-libc 2.3.2 (commit in sources.json), the
+#   descriptions and values those of similar chips, first of all ATmega64HVE2. Boot sections,
+#   fuses and lock bits are left out of the memories.
+# status: unverified
+# owner: Ada-Machine-Org
+_svd: ../device.svd
+_modify:
+  name: ATmega64HVE
+  series: megaAVR
+  version: "avr-libc 2.3.2"
+  description: "ATmega64HVE, AVR8"
+  licenseText: "Copyright (c) Microchip Technology Inc., addresses and bits from avr-libc. SPDX-License-Identifier: Apache-2.0"
+_add:
+  PORTA: {description: I/O Port, groupName: PORT, baseAddress: 0x0020, addressBlock: {offset: 0x0, size: 0x3, usage: registers}}
+  PORTB: {description: I/O Port, groupName: PORT, baseAddress: 0x0023, addressBlock: {offset: 0x0, size: 0xba, usage: registers}}
+  TC0: {description: "Timer/Counter, 16-bit", groupName: TC16, baseAddress: 0x0035, addressBlock: {offset: 0x0, size: 0x3a, usage: registers}}
+  TC1: {description: "Timer/Counter, 16-bit", groupName: TC16, baseAddress: 0x0036, addressBlock: {offset: 0x0, size: 0x54, usage: registers}}
+  EXINT: {description: External Interrupts, groupName: EXINT, baseAddress: 0x003b, addressBlock: {offset: 0x0, size: 0x32, usage: registers}}
+  CPU: {description: CPU Registers, groupName: CPU, baseAddress: 0x003e, addressBlock: {offset: 0x0, size: 0x9b, usage: registers}}
+  EEPROM: {description: EEPROM, groupName: EEPROM, baseAddress: 0x003f, addressBlock: {offset: 0x0, size: 0x4, usage: registers}}
+  SPI: {description: Serial Peripheral Interface, groupName: SPI, baseAddress: 0x004c, addressBlock: {offset: 0x0, size: 0x3, usage: registers}}
+  JTAG: {description: JTAG Interface, groupName: JTAG, baseAddress: 0x0051, addressBlock: {offset: 0x0, size: 0x1, usage: registers}}
+  BOOT_LOAD: {description: Bootloader, groupName: BOOT_LOAD, baseAddress: 0x0057, addressBlock: {offset: 0x0, size: 0x1, usage: registers}}
+  WDT: {description: Watchdog Timer, groupName: WDT, baseAddress: 0x0060, addressBlock: {offset: 0x0, size: 0x4, usage: registers}}
+  WAKEUP_TIMER: {description: Wakeup Timer, groupName: WAKEUP_TIMER, baseAddress: 0x0062, addressBlock: {offset: 0x0, size: 0x1, usage: registers}}
+  LINUART: {description: Local Interconnect Network, groupName: LINUART, baseAddress: 0x00c0, addressBlock: {offset: 0x0, size: 0xb, usage: registers}}
+  BANDGAP: {description: Bandgap, groupName: BANDGAP, baseAddress: 0x00d1, addressBlock: {offset: 0x0, size: 0x4, usage: registers}}
+  ADC: {description: Analog-to-Digital Converter, groupName: ADC, baseAddress: 0x00e0, addressBlock: {offset: 0x0, size: 0x17, usage: registers}}
+PORTA:
+  _include:
+    - ../peripherals/port/pina.yaml
+    - ../peripherals/port/ddra.yaml
+    - ../peripherals/port/porta.yaml
+PORTB:
+  _include:
+    - ../peripherals/port/pinb.yaml
+    - ../peripherals/port/ddrb.yaml
+    - ../peripherals/port/portb.yaml
+    - ../peripherals/port/pbov.yaml
+TC0:
+  _include:
+    - ../peripherals/tc16/tifr0-atmega16hvb.yaml
+    - ../peripherals/tc16/tcnt0.yaml
+    - ../peripherals/tc16/ocr0a-atmega16hvbrevb.yaml
+    - ../peripherals/tc16/interrupts-atmega64hve2.yaml
+  _add:
+    TCCR0C: {description: Timer/Counter 0 Control Register C, addressOffset: 0x1a}
+TC1:
+  _include:
+    - ../peripherals/tc16/tifr1.yaml
+    - ../peripherals/tc16/gtccr.yaml
+    - ../peripherals/tc16/tccr1b.yaml
+    - ../peripherals/tc16/interrupts-atmega64hve2-tc1.yaml
+  _add:
+    TCCR1C: {description: Timer/Counter 1 Control Register C, addressOffset: 0x4c}
+EXINT:
+  _include:
+    - ../peripherals/exint/eifr-atmega64hve2.yaml
+    - ../peripherals/exint/pcifr.yaml
+    - ../peripherals/exint/pcicr.yaml
+    - ../peripherals/exint/interrupts-atmega64hve2.yaml
+  _add:
+    PCMSK0:
+      description: Pin Change Mask Register 0
+      addressOffset: 0x30
+      fields:
+        PCINT0: {description: Pin Change Mask Register pin 0, bitOffset: 0, bitWidth: 1}
+        PCINT1: {description: Pin Change Mask Register pin 1, bitOffset: 1, bitWidth: 1}
+    PCMSK1: {description: Pin Change Enable Mask Register 1, addressOffset: 0x31}
+CPU:
+  _include:
+    - ../peripherals/cpu/sp-atmega8u2.yaml
+    - ../peripherals/cpu/smcr-atmega16u4.yaml
+  _add:
+    _interrupts:
+      PLL: {description: PLL Lock Change Interrupt, value: 24}
+    GPIOR0:
+      description: General Purpose IO Register 0
+      addressOffset: 0x0
+      fields:
+        GPIOR00: {description: General Purpose I/O Register 0 Value, bitOffset: 0, bitWidth: 1}
+        GPIOR01: {description: General Purpose I/O Register 0 Value, bitOffset: 1, bitWidth: 1}
+        GPIOR02: {description: General Purpose I/O Register 0 Value, bitOffset: 2, bitWidth: 1}
+        GPIOR03: {description: General Purpose I/O Register 0 Value, bitOffset: 3, bitWidth: 1}
+        GPIOR04: {description: General Purpose I/O Register 0 Value, bitOffset: 4, bitWidth: 1}
+        GPIOR05: {description: General Purpose I/O Register 0 Value, bitOffset: 5, bitWidth: 1}
+        GPIOR06: {description: General Purpose I/O Register 0 Value, bitOffset: 6, bitWidth: 1}
+        GPIOR07: {description: General Purpose I/O Register 0 Value, bitOffset: 7, bitWidth: 1}
+    GPIOR1:
+      description: General Purpose IO Register 1
+      addressOffset: 0xc
+      fields:
+        GPIOR17_10: {description: General Purpose I/O Register 1 Value, bitOffset: 0, bitWidth: 8}
+    GPIOR2:
+      description: General Purpose I/O Register 2
+      addressOffset: 0xd
+      fields:
+        GPIOR27_20: {description: General Purpose I/O Register 2 Value, bitOffset: 0, bitWidth: 8}
+    MCUSR:
+      description: MCU Status Register
+      addressOffset: 0x16
+      fields:
+        PORF: {description: Power-on reset flag, bitOffset: 0, bitWidth: 1}
+        EXTRF: {description: External Reset Flag, bitOffset: 1, bitWidth: 1}
+        BODRF: {description: Brown-out Reset Flag, bitOffset: 2, bitWidth: 1}
+        WDRF: {description: Watchdog Reset Flag, bitOffset: 3, bitWidth: 1}
+        OCDRF: {description: OCD Reset Flag, bitOffset: 4, bitWidth: 1}
+    MCUCR:
+      description: MCU Control Register
+      addressOffset: 0x17
+      fields:
+        IVCE: {description: Interrupt Vector Change Enable, bitOffset: 0, bitWidth: 1}
+        IVSEL: {description: Interrupt Vector Select, bitOffset: 1, bitWidth: 1}
+        PUD: {description: Pull-up disable, bitOffset: 4, bitWidth: 1}
+        CKOE: {description: Clock Output Enable, bitOffset: 5, bitWidth: 1}
+    CLKPR:
+      description: Clock Prescale Register
+      addressOffset: 0x23
+      fields:
+        CLKPS: {description: Clock Prescaler Select Bits, bitOffset: 0, bitWidth: 2}
+        CLKPCE: {description: Clock Prescaler Change Enable, bitOffset: 7, bitWidth: 1}
+    PRR0:
+      description: Power Reduction Register 0
+      addressOffset: 0x26
+      fields:
+        PRTIM0: {description: Power Reduction Timer/Counter0, bitOffset: 0, bitWidth: 1}
+        PRTIM1: {description: Power Reduction Timer/Counter1, bitOffset: 1, bitWidth: 1}
+        PRSPI: {description: Power reduction SPI, bitOffset: 2, bitWidth: 1}
+        PRLIN: {description: Power Reduction LIN UART Interface, bitOffset: 3, bitWidth: 1}
+    SOSCCALA: {description: Slow Oscillator Calibration Register A, addressOffset: 0x28}
+    SOSCCALB: {description: Oscillator Calibration Register B, addressOffset: 0x29}
+    DIDR0:
+      description: Digital Input Disable Register
+      addressOffset: 0x40
+      fields:
+        PA0DID: {description: "When this bit is written logic one, the digital input buffer of the corresponding V_ADC pin is disabled.", bitOffset: 0, bitWidth: 1}
+        PA1DID: {description: "When this bit is written logic one, the digital input buffer of the corresponding V_ADC pin is disabled.", bitOffset: 1, bitWidth: 1}
+    PLLCSR:
+      description: PLL Control and Status Register
+      addressOffset: 0x9a
+      fields:
+        PLLCIE: {description: PLL Lock Change Interrupt Enable, bitOffset: 0, bitWidth: 1}
+        PLLCIF: {description: PLL Lock Change Interrupt Flag, bitOffset: 1, bitWidth: 1}
+        LOCK: {description: PLL Lock, bitOffset: 4, bitWidth: 1}
+        SWEN: {description: PLL Software Enable, bitOffset: 5, bitWidth: 1}
+EEPROM:
+  _include:
+    - ../peripherals/eeprom/eedr.yaml
+    - ../peripherals/eeprom/eecr-atmega8hva.yaml
+    - ../peripherals/eeprom/eear-atmega32hvbrevb.yaml
+  _add:
+    _interrupts:
+      EE_READY: {description: EEPROM Ready, value: 22}
+SPI:
+  _include:
+    - ../peripherals/spi/spcr.yaml
+    - ../peripherals/spi/spsr.yaml
+    - ../peripherals/spi/spdr.yaml
+  _add:
+    _interrupts:
+      SPI_STC: {description: SPI Serial transfer complete, value: 16}
+JTAG:
+  _include:
+    - ../peripherals/jtag/ocdr.yaml
+BOOT_LOAD:
+  _include:
+    - ../peripherals/boot_load/spmcsr-atmega16hvb.yaml
+  _add:
+    _interrupts:
+      SPM: {description: SPM Ready, value: 23}
+WDT:
+  _include:
+    - ../peripherals/wdt/wdtcsr.yaml
+    - ../peripherals/wdt/wdtclr.yaml
+  _add:
+    _interrupts:
+      WDT: {description: Watchdog Timeout Interrupt, value: 4}
+WAKEUP_TIMER:
+  _include:
+    - ../peripherals/wakeup_timer/wutcsr.yaml
+  _add:
+    _interrupts:
+      WAKEUP: {description: Wakeup Timer Overflow, value: 5}
+LINUART:
+  _include:
+    - ../peripherals/linuart/lincr.yaml
+    - ../peripherals/linuart/lindat-atmega32c1.yaml
+    - ../peripherals/linuart/interrupts-atmega64hve2.yaml
+  _add:
+    LINBRR: {description: LIN Baud Rate Register, addressOffset: 0x5, size: 16}
+    LINBRRL:
+      description: LIN Baud Rate Low Register
+      alternateRegister: LINBRR
+      addressOffset: 0x5
+      fields:
+        LDIV7_0: {bitOffset: 0, bitWidth: 8}
+    LINBRRH:
+      description: LIN Baud Rate High Register
+      alternateRegister: LINBRR
+      addressOffset: 0x6
+      fields:
+        LDIV11_8: {bitOffset: 0, bitWidth: 4}
+BANDGAP:
+  _include:
+    - ../peripherals/bandgap/bgcsra.yaml
+ADC:
+  _include:
+    - ../peripherals/adc/adscsra.yaml
+    - ../peripherals/adc/interrupts.yaml

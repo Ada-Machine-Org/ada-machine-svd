@@ -1,0 +1,33 @@
+# SPDX-License-Identifier: Apache-2.0
+# Made by tools/import_avr.py. Do not edit: corrections go into patches/.
+_add:
+  TIFR1:
+    description: Timer/Counter Interrupt Flag register
+    addressOffset: 0x0
+    fields:
+      TOV1: {description: Timer/Counter1 Overflow Flag, bitOffset: 0, bitWidth: 1}
+      OCF1A: {description: Timer/Counter1 Output Compare Flag A, bitOffset: 1, bitWidth: 1}
+  TIMSK1:
+    description: Timer/Counter Interrupt Mask Register
+    addressOffset: 0x39
+    fields:
+      TOIE1: {description: Timer/Counter1 Overflow Interrupt Enable, bitOffset: 0, bitWidth: 1}
+      OCIE1A: {description: Timer/Counter1 Output Compare Interrupt Enable, bitOffset: 1, bitWidth: 1}
+  TCCR1B:
+    description: Timer/Counter1 Control Register B
+    addressOffset: 0x4b
+    fields:
+      CS1: {description: Clock Select1 bits, bitOffset: 0, bitWidth: 3}
+      CTC1: {description: Clear Timer/Counter on Compare Match, bitOffset: 3, bitWidth: 1}
+  OCR1AL: {description: Output Compare Register 1A Low byte, addressOffset: 0x52}
+  OCR1AH: {description: Output Compare Register 1A High byte, addressOffset: 0x53}
+TCCR1B:
+  CS1:
+    NO_CLOCK_SOURCE_STOPPED: [0, No Clock Source (Stopped)]
+    RUNNING_NO_PRESCALING: [1, "Running, No Prescaling"]
+    RUNNING_CLK_8: [2, "Running, CLK/8"]
+    RUNNING_CLK_32: [3, "Running, CLK/32"]
+    RUNNING_CLK_64: [4, "Running, CLK/64"]
+    RUNNING_CLK_128: [5, "Running, CLK/128"]
+    RUNNING_CLK_256: [6, "Running, CLK/256"]
+    RUNNING_CLK_1024: [7, "Running, CLK/1024"]

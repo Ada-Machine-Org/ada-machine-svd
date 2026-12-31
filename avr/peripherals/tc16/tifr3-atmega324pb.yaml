@@ -1,0 +1,36 @@
+# SPDX-License-Identifier: Apache-2.0
+# Made by tools/import_avr.py. Do not edit: corrections go into patches/.
+_add:
+  TIFR3:
+    description: Timer/Counter Interrupt Flag register
+    addressOffset: 0x0
+    fields:
+      TOV3: {description: Timer/Counter3 Overflow Flag, bitOffset: 0, bitWidth: 1}
+      OCF3A: {description: Timer/Counter3 Output Compare A Match Flag, bitOffset: 1, bitWidth: 1}
+      OCF3B: {description: Timer/Counter3 Output Compare B Match Flag, bitOffset: 2, bitWidth: 1}
+      ICF3: {description: Timer/Counter3 Input Capture Flag, bitOffset: 5, bitWidth: 1}
+  TCCR3A:
+    description: Timer/Counter3 Control Register A
+    addressOffset: 0x58
+    fields:
+      WGM31_0: {description: Pulse Width Modulator Select Bits, bitOffset: 0, bitWidth: 2}
+      COM3B: {description: "Compare Output Mode 3B, bits", bitOffset: 4, bitWidth: 2}
+      COM3A: {description: "Compare Output Mode 3A, bits", bitOffset: 6, bitWidth: 2}
+  TCCR3B:
+    description: Timer/Counter3 Control Register B
+    addressOffset: 0x59
+    fields:
+      CS3: {description: Clock Select3 bits, bitOffset: 0, bitWidth: 3}
+      WGM33_2: {description: Waveform Generation Mode Bits, bitOffset: 3, bitWidth: 2}
+      ICES3: {description: Input Capture 3 Edge Select, bitOffset: 6, bitWidth: 1}
+      ICNC3: {description: Input Capture 3 Noise Canceler, bitOffset: 7, bitWidth: 1}
+TCCR3B:
+  CS3:
+    NO_CLOCK_SOURCE_STOPPED: [0, No Clock Source (Stopped)]
+    RUNNING_NO_PRESCALING: [1, "Running, No Prescaling"]
+    RUNNING_CLK_8: [2, "Running, CLK/8"]
+    RUNNING_CLK_64: [3, "Running, CLK/64"]
+    RUNNING_CLK_256: [4, "Running, CLK/256"]
+    RUNNING_CLK_1024: [5, "Running, CLK/1024"]
+    RUNNING_EXTCLK_TN_FALLING_EDGE: [6, "Running, ExtClk Tn Falling Edge"]
+    RUNNING_EXTCLK_TN_RISING_EDGE: [7, "Running, ExtClk Tn Rising Edge"]

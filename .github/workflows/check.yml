@@ -1,0 +1,48 @@
+# SPDX-License-Identifier: Apache-2.0
+name: check
+
+on:
+  push:
+    branches: [main]
+  pull_request:
+  workflow_dispatch:
+
+concurrency:
+  group: ${{ github.workflow }}-${{ github.ref }}
+  cancel-in-progress: true
+
+permissions:
+  contents: read
+
+jobs:
+  svd:
+    runs-on: ubuntu-24.04
+    steps:
+      - uses: actions/checkout@v4
+      - uses: ./.github/actions/tools
+      - name: Schema, svdtools, plausibility
+        run: python3 tools/svd.py check
+      - run: python3 tools/svd.py build
+      - name: Compare with avr-libc
+        run: |
+          url=$(jq -r '."avr-libc".url' avr/sources.json)
+          commit=$(jq -r '."avr-libc".commit' avr/sources.json)
+          git init -q avr-libc && git -C avr-libc fetch -q --depth 1 "$url" "$commit"
+          git -C avr-libc checkout -q FETCH_HEAD
+          python3 tools/check_avr_libc.py avr-libc build/svd
+      - uses: actions/upload-artifact@v4
+        with:
+          name: svd
+          path: build/svd
+
+  #  The fragments are what the packs of Microchip give
+  packs:
+    runs-on: ubuntu-24.04
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/cache@v4
+        with:
+          path: .cache
+          key: packs-${{ hashFiles('avr/sources.json') }}
+      - uses: ./.github/actions/tools
+      - run: python3 tools/import_avr.py --check

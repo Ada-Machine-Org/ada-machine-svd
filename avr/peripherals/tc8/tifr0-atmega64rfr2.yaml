@@ -1,0 +1,54 @@
+# SPDX-License-Identifier: Apache-2.0
+# Made by tools/import_avr.py. Do not edit: corrections go into patches/.
+_add:
+  TIFR0:
+    description: Timer/Counter0 Interrupt Flag Register
+    addressOffset: 0x0
+    fields:
+      TOV0: {description: Timer/Counter0 Overflow Flag, bitOffset: 0, bitWidth: 1}
+      OCF0A: {description: Timer/Counter0 Output Compare A Match Flag, bitOffset: 1, bitWidth: 1}
+      OCF0B: {description: Timer/Counter0 Output Compare B Match Flag, bitOffset: 2, bitWidth: 1}
+  GTCCR:
+    description: General Timer/Counter Control Register
+    addressOffset: 0xe
+    fields:
+      PSRSYNC: {description: Prescaler Reset for Synchronous Timer/Counters, bitOffset: 0, bitWidth: 1}
+      PSRASY: {description: Prescaler Reset Timer/Counter2, bitOffset: 1, bitWidth: 1}
+      TSM: {description: Timer/Counter Synchronization Mode, bitOffset: 7, bitWidth: 1}
+  TCCR0A:
+    description: Timer/Counter0 Control Register A
+    addressOffset: 0xf
+    fields:
+      WGM0: {description: Waveform Generation Mode, bitOffset: 0, bitWidth: 2}
+      COM0B: {description: Compare Match Output B Mode, bitOffset: 4, bitWidth: 2}
+      COM0A: {description: Compare Match Output A Mode, bitOffset: 6, bitWidth: 2}
+  TCCR0B:
+    description: Timer/Counter0 Control Register B
+    addressOffset: 0x10
+    fields:
+      CS0: {description: Clock Select, bitOffset: 0, bitWidth: 3}
+      WGM02: {bitOffset: 3, bitWidth: 1}
+      FOC0B: {description: Force Output Compare B, bitOffset: 6, bitWidth: 1}
+      FOC0A: {description: Force Output Compare A, bitOffset: 7, bitWidth: 1}
+  TCNT0: {description: Timer/Counter0 Register, addressOffset: 0x11}
+TCCR0A:
+  COM0B:
+    NORMAL_PORT_OPERATION_OC0B_DISCONNECTED: [0, "Normal port operation, OC0B disconnected"]
+    TOGGLE_OC0B_ON_COMPARE_MATCH: [1, Toggle OC0B on Compare Match]
+    CLEAR_OC0B_ON_COMPARE_MATCH: [2, Clear OC0B on Compare Match]
+    SET_OC0B_ON_COMPARE_MATCH: [3, Set OC0B on Compare Match]
+  COM0A:
+    NORMAL_PORT_OPERATION_OC0A_DISCONNECTED: [0, "Normal port operation, OC0A disconnected"]
+    TOGGLE_OC0A_ON_COMPARE_MATCH: [1, Toggle OC0A on Compare Match]
+    CLEAR_OC0A_ON_COMPARE_MATCH: [2, Clear OC0A on Compare Match]
+    SET_OC0A_ON_COMPARE_MATCH: [3, Set OC0A on Compare Match]
+TCCR0B:
+  CS0:
+    NO_CLOCK_SOURCE_TIMER_COUNTER0_STOPPED: [0, No clock source (Timer/Counter0 stopped)]
+    CLK_IO_1_NO_PRESCALING: [1, clk_IO/1 (no prescaling)]
+    CLK_IO_8_FROM_PRESCALER: [2, clk_IO/8 (from prescaler)]
+    CLK_IO_64_FROM_PRESCALER: [3, clk_IO/64 (from prescaler)]
+    CLK_IO_256_FROM_PRESCALER: [4, clk_IO/256 (from prescaler)]
+    CLK_IO_1024_FROM_PRESCALER: [5, clk_IO/1024 (from prescaler)]
+    EXTERNAL_CLOCK_SOURCE_ON_T0_PIN_CLOCK_ON_FALLING_EDGE: [6, "External clock source on T0 pin, clock on falling edge"]
+    EXTERNAL_CLOCK_SOURCE_ON_T0_PIN_CLOCK_ON_RISING_EDGE: [7, "External clock source on T0 pin, clock on rising edge"]

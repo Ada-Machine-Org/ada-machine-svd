@@ -1,0 +1,80 @@
+# SPDX-License-Identifier: Apache-2.0
+# Made by tools/import_avr.py. Do not edit: corrections go into patches/.
+_svd: ../device.svd
+_modify:
+  name: ATtiny104
+  series: tinyAVR
+  version: "3.4.278"
+  description: "ATtiny104, AVR8L"
+_add:
+  PORTA: {description: I/O Port, groupName: PORT, baseAddress: 0x0000, addressBlock: {offset: 0x0, size: 0x17, usage: registers}}
+  PORTB: {description: I/O Port, groupName: PORT, baseAddress: 0x0004, addressBlock: {offset: 0x0, size: 0x13, usage: registers}}
+  USART: {description: USART, groupName: USART, baseAddress: 0x0008, addressBlock: {offset: 0x0, size: 0x7, usage: registers}}
+  EXINT: {description: External Interrupts, groupName: EXINT, baseAddress: 0x000f, addressBlock: {offset: 0x0, size: 0x7, usage: registers}}
+  AC:
+    description: Analog Comparator
+    groupName: AC
+    baseAddress: 0x0017
+    addressBlock: {offset: 0x0, size: 0x9, usage: registers}
+    interrupts:
+      ANA_COMP: {description: Analog Comparator, value: 8}
+  ADC:
+    description: Analog-to-Digital Converter
+    groupName: ADC
+    baseAddress: 0x0017
+    addressBlock: {offset: 0x0, size: 0x7, usage: registers}
+    interrupts:
+      ADC: {description: ADC Conversion complete, value: 11}
+  TC0: {description: "Timer/Counter, 16-bit", groupName: TC16, baseAddress: 0x0022, addressBlock: {offset: 0x0, size: 0xe, usage: registers}}
+  WDT:
+    description: Watchdog Timer
+    groupName: WDT
+    baseAddress: 0x0031
+    addressBlock: {offset: 0x0, size: 0x1, usage: registers}
+    interrupts:
+      WDT: {description: Watchdog Time-out, value: 9}
+  CPU:
+    description: CPU Registers
+    groupName: CPU
+    baseAddress: 0x0032
+    addressBlock: {offset: 0x0, size: 0xe, usage: registers}
+    interrupts:
+      VLM: {description: Vcc Voltage Level Monitor, value: 10}
+PORTA:
+  _include:
+    - ../peripherals/port/ddra-attiny20.yaml
+    - ../peripherals/port/pina-attiny102.yaml
+PORTB:
+  _include:
+    - ../peripherals/port/pinb-atmega8hva.yaml
+    - ../peripherals/port/ddrb-atmega8hva.yaml
+    - ../peripherals/port/portb-attiny102.yaml
+USART:
+  _include:
+    - ../peripherals/usart/udr.yaml
+    - ../peripherals/usart/interrupts-attiny102.yaml
+EXINT:
+  _include:
+    - ../peripherals/exint/interrupts-atmega165a.yaml
+    - ../peripherals/exint/pcmsk0-attiny102.yaml
+AC:
+  _include:
+    - ../peripherals/ac/didr0.yaml
+    - ../peripherals/ac/acsrb-attiny102.yaml
+ADC:
+  _include:
+    - ../peripherals/adc/adcsra-attiny5.yaml
+    - ../peripherals/adc/didr0-attiny102.yaml
+TC0:
+  _include:
+    - ../peripherals/tc16/icr0.yaml
+    - ../peripherals/tc16/gtccr-attiny102.yaml
+    - ../peripherals/tc16/interrupts-attiny102.yaml
+WDT:
+  _include:
+    - ../peripherals/wdt/wdtcsr-attiny4.yaml
+CPU:
+  _include:
+    - ../peripherals/cpu/nvmcsr.yaml
+    - ../peripherals/cpu/vlmcsr.yaml
+    - ../peripherals/cpu/prr-attiny102.yaml

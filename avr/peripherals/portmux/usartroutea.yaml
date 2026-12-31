@@ -1,0 +1,30 @@
+# SPDX-License-Identifier: Apache-2.0
+# Made by tools/import_avr.py. Do not edit: corrections go into patches/.
+_add:
+  USARTROUTEA:
+    description: Port Multiplexer USART register A
+    addressOffset: 0x2
+    resetValue: 0x0
+    fields:
+      USART0: {description: Port Multiplexer USART0, bitOffset: 0, bitWidth: 2, access: read-write}
+      USART1: {description: Port Multiplexer USART1, bitOffset: 2, bitWidth: 2, access: read-write}
+  SPIROUTEA:
+    description: Port Multiplexer TWI and SPI
+    addressOffset: 0x3
+    resetValue: 0x0
+    fields:
+      SPI0: {description: Port Multiplexer SPI0, bitOffset: 0, bitWidth: 2, access: read-write}
+USARTROUTEA:
+  USART0:
+    DEFAULT: [0, "TxD: PB2, RxD: PB3, XCK: PB1, XDIR: PB0"]
+    ALT1: [1, "TxD: PA1, RxD: PA2, XCK: PA3, XDIR: PA4"]
+    NONE: [3, Not connected to any pins]
+  USART1:
+    DEFAULT: [0, "TxD: PA1, RxD: PA2, XCK: PA3, XDIR: PA4"]
+    ALT1: [1, "TxD: PC2, RxD: PC1, XCK: PC0, XDIR: PC3"]
+    NONE: [3, Not connected to any pins]
+SPIROUTEA:
+  SPI0:
+    DEFAULT: [0, "MOSI: PA1, MISO: PA2, SCK: PA3, SS: PA4"]
+    ALT1: [1, "MOSI: PC2, MISO: PC1, SCK: PC0, SS: PC3"]
+    NONE: [3, Not connected to any pins]

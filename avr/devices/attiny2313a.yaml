@@ -1,0 +1,91 @@
+# SPDX-License-Identifier: Apache-2.0
+# Made by tools/import_avr.py. Do not edit: corrections go into patches/.
+_svd: ../device.svd
+_modify:
+  name: ATtiny2313A
+  series: tinyAVR
+  version: "3.4.278"
+  description: "ATtiny2313A, AVR8"
+_add:
+  AC:
+    description: Analog Comparator
+    groupName: AC
+    baseAddress: 0x0021
+    addressBlock: {offset: 0x0, size: 0x8, usage: registers}
+    interrupts:
+      ANA_COMP: {description: Analog Comparator, value: 10}
+  USART: {description: USART, groupName: USART, baseAddress: 0x0022, addressBlock: {offset: 0x0, size: 0xb, usage: registers}}
+  EXINT: {description: External Interrupts, groupName: EXINT, baseAddress: 0x0024, addressBlock: {offset: 0x0, size: 0x38, usage: registers}}
+  CPU: {description: CPU Registers, groupName: CPU, baseAddress: 0x0026, addressBlock: {offset: 0x0, size: 0x3a, usage: registers}}
+  USI: {description: Universal Serial Interface, groupName: USI, baseAddress: 0x002d, addressBlock: {offset: 0x0, size: 0x3, usage: registers}}
+  PORTD: {description: I/O Port, groupName: PORT, baseAddress: 0x0030, addressBlock: {offset: 0x0, size: 0x3, usage: registers}}
+  PORTB: {description: I/O Port, groupName: PORT, baseAddress: 0x0036, addressBlock: {offset: 0x0, size: 0x3, usage: registers}}
+  PORTA: {description: I/O Port, groupName: PORT, baseAddress: 0x0039, addressBlock: {offset: 0x0, size: 0x3, usage: registers}}
+  EEPROM:
+    description: EEPROM
+    groupName: EEPROM
+    baseAddress: 0x003c
+    addressBlock: {offset: 0x0, size: 0x3, usage: registers}
+    interrupts:
+      EEPROM_Ready: {value: 17}
+  WDT:
+    description: Watchdog Timer
+    groupName: WDT
+    baseAddress: 0x0041
+    addressBlock: {offset: 0x0, size: 0x1, usage: registers}
+    interrupts:
+      WDT_OVERFLOW: {description: Watchdog Timer Overflow, value: 18}
+  TC1: {description: "Timer/Counter, 16-bit", groupName: TC16, baseAddress: 0x0042, addressBlock: {offset: 0x0, size: 0x18, usage: registers}}
+  TC0: {description: "Timer/Counter, 8-bit", groupName: TC8, baseAddress: 0x0050, addressBlock: {offset: 0x0, size: 0xd, usage: registers}}
+AC:
+  _include:
+    - ../peripherals/ac/didr.yaml
+USART:
+  _include:
+    - ../peripherals/usart/ubrrh-attiny2313.yaml
+    - ../peripherals/usart/interrupts-attiny2313.yaml
+    - ../peripherals/usart/ucsrc-attiny2313a.yaml
+EXINT:
+  _include:
+    - ../peripherals/exint/pcmsk1-attiny2313a.yaml
+    - ../peripherals/exint/interrupts-attiny2313a.yaml
+CPU:
+  _include:
+    - ../peripherals/cpu/prr-attiny2313a.yaml
+    - ../peripherals/cpu/spl-attiny2313a.yaml
+USI:
+  _include:
+    - ../peripherals/usi/usicr.yaml
+    - ../peripherals/usi/interrupts-attiny2313.yaml
+PORTD:
+  _include:
+    - ../peripherals/port/pind-atmega406.yaml
+    - ../peripherals/port/ddrd-atmega406.yaml
+PORTB:
+  _include:
+    - ../peripherals/port/pinb.yaml
+    - ../peripherals/port/ddrb.yaml
+    - ../peripherals/port/portb.yaml
+PORTA:
+  _include:
+    - ../peripherals/port/pina.yaml
+    - ../peripherals/port/ddra.yaml
+    - ../peripherals/port/porta.yaml
+EEPROM:
+  _include:
+    - ../peripherals/eeprom/eedr.yaml
+    - ../peripherals/eeprom/eecr-atmega8hva.yaml
+    - ../peripherals/eeprom/eear-atmega8hva.yaml
+WDT:
+  _include:
+    - ../peripherals/wdt/wdtcr-attiny25.yaml
+TC1:
+  _include:
+    - ../peripherals/tc16/tccr1c-attiny2313.yaml
+    - ../peripherals/tc16/interrupts-attiny2313.yaml
+TC0:
+  _include:
+    - ../peripherals/tc8/tcnt0-attiny20.yaml
+    - ../peripherals/tc8/tccr0b-attiny1634.yaml
+    - ../peripherals/tc8/tccr0a-attiny2313.yaml
+    - ../peripherals/tc8/interrupts-attiny2313.yaml

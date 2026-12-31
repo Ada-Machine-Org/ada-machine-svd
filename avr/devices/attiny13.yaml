@@ -1,0 +1,74 @@
+# SPDX-License-Identifier: Apache-2.0
+# Made by tools/import_avr.py. Do not edit: corrections go into patches/.
+_svd: ../device.svd
+_modify:
+  name: ATtiny13
+  series: tinyAVR
+  version: "3.4.278"
+  description: "ATtiny13, AVR8"
+_add:
+  AC:
+    description: Analog Comparator
+    groupName: AC
+    baseAddress: 0x0023
+    addressBlock: {offset: 0x0, size: 0x12, usage: registers}
+    interrupts:
+      ANA_COMP: {description: Analog Comparator, value: 5}
+  ADC:
+    description: Analog-to-Digital Converter
+    groupName: ADC
+    baseAddress: 0x0023
+    addressBlock: {offset: 0x0, size: 0x12, usage: registers}
+    interrupts:
+      ADC: {description: ADC Conversion Complete, value: 9}
+  EXINT: {description: External Interrupts, groupName: EXINT, baseAddress: 0x0035, addressBlock: {offset: 0x0, size: 0x27, usage: registers}}
+  PORTB: {description: I/O Port, groupName: PORT, baseAddress: 0x0036, addressBlock: {offset: 0x0, size: 0x3, usage: registers}}
+  EEPROM:
+    description: EEPROM
+    groupName: EEPROM
+    baseAddress: 0x003c
+    addressBlock: {offset: 0x0, size: 0x3, usage: registers}
+    interrupts:
+      EE_RDY: {description: EEPROM Ready, value: 4}
+  WDT:
+    description: Watchdog Timer
+    groupName: WDT
+    baseAddress: 0x0041
+    addressBlock: {offset: 0x0, size: 0x1, usage: registers}
+    interrupts:
+      WDT: {description: Watchdog Time-out, value: 8}
+  CPU: {description: CPU Registers, groupName: CPU, baseAddress: 0x0046, addressBlock: {offset: 0x0, size: 0x1a, usage: registers}}
+  TC0: {description: "Timer/Counter, 8-bit", groupName: TC8, baseAddress: 0x0048, addressBlock: {offset: 0x0, size: 0x12, usage: registers}}
+AC:
+  _include:
+    - ../peripherals/ac/adcsrb-attiny13.yaml
+ADC:
+  _include:
+    - ../peripherals/adc/adc-atmega64rfr2.yaml
+    - ../peripherals/adc/adcsrb-attiny13.yaml
+    - ../peripherals/adc/adcsra-attiny13.yaml
+EXINT:
+  _include:
+    - ../peripherals/exint/pcmsk-attiny13.yaml
+    - ../peripherals/exint/interrupts-attiny13.yaml
+PORTB:
+  _include:
+    - ../peripherals/port/pinb-atmega8hva.yaml
+    - ../peripherals/port/ddrb-atmega8hva.yaml
+    - ../peripherals/port/portb-atmega8hva.yaml
+EEPROM:
+  _include:
+    - ../peripherals/eeprom/eedr.yaml
+    - ../peripherals/eeprom/eear-atmega8hva.yaml
+    - ../peripherals/eeprom/eecr-atmega64c1.yaml
+WDT:
+  _include:
+    - ../peripherals/wdt/wdtcr-attiny13.yaml
+CPU:
+  _include:
+    - ../peripherals/cpu/clkpr-attiny13.yaml
+TC0:
+  _include:
+    - ../peripherals/tc8/gtccr-attiny13.yaml
+    - ../peripherals/tc8/tcnt0-attiny13.yaml
+    - ../peripherals/tc8/interrupts-attiny13.yaml

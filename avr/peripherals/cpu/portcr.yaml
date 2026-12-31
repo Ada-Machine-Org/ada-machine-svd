@@ -1,0 +1,60 @@
+# SPDX-License-Identifier: Apache-2.0
+# Made by tools/import_avr.py. Do not edit: corrections go into patches/.
+_add:
+  PORTCR:
+    description: Port Configuration Register
+    addressOffset: 0x0
+    fields:
+      PUDA: {bitOffset: 0, bitWidth: 1}
+      PUDB: {bitOffset: 1, bitWidth: 1}
+      PUDC: {bitOffset: 2, bitWidth: 1}
+      PUDD: {bitOffset: 3, bitWidth: 1}
+      BBMA: {bitOffset: 4, bitWidth: 1}
+      BBMB: {bitOffset: 5, bitWidth: 1}
+      BBMC: {bitOffset: 6, bitWidth: 1}
+      BBMD: {bitOffset: 7, bitWidth: 1}
+  GPIOR0: {description: General Purpose I/O Register 0, addressOffset: 0xc}
+  GPIOR1: {description: General Purpose I/O Register 1, addressOffset: 0x18}
+  GPIOR2: {description: General Purpose I/O Register 2, addressOffset: 0x19}
+  SMCR:
+    description: Sleep Mode Control Register
+    addressOffset: 0x21
+    fields:
+      SE: {description: Sleep Enable, bitOffset: 0, bitWidth: 1}
+      SM: {description: Sleep Mode, bitOffset: 1, bitWidth: 2}
+  MCUSR:
+    description: MCU Status Register
+    addressOffset: 0x22
+    fields:
+      PORF: {description: Power-on reset flag, bitOffset: 0, bitWidth: 1}
+      EXTRF: {description: External Reset Flag, bitOffset: 1, bitWidth: 1}
+      BORF: {description: Brown-out Reset Flag, bitOffset: 2, bitWidth: 1}
+      WDRF: {description: Watchdog Reset Flag, bitOffset: 3, bitWidth: 1}
+  SPMCSR:
+    description: Store Program Memory Control Register
+    addressOffset: 0x25
+    fields:
+      SELFPRGEN: {description: Self Programming Enable, bitOffset: 0, bitWidth: 1}
+      PGERS: {description: Page Erase, bitOffset: 1, bitWidth: 1}
+      PGWRT: {description: Page Write, bitOffset: 2, bitWidth: 1}
+      RFLB: {description: Read Fuse and Lock Bits, bitOffset: 3, bitWidth: 1}
+      CTPB: {description: Clear Temporary Page Buffer, bitOffset: 4, bitWidth: 1}
+      RWWSB: {description: Read-While-Write Section Busy, bitOffset: 6, bitWidth: 1}
+  SPL: {description: Stack Pointer Low, addressOffset: 0x2b}
+  SPH: {description: Stack Pointer High, addressOffset: 0x2c}
+  PRR:
+    description: Power Reduction Register
+    addressOffset: 0x32
+    fields:
+      PRADC: {description: Power Reduction ADC, bitOffset: 0, bitWidth: 1}
+      PRSPI: {description: Power Reduction Serial Peripheral Interface, bitOffset: 2, bitWidth: 1}
+      PRTIM1: {description: Power Reduction Timer/Counter1, bitOffset: 3, bitWidth: 1}
+      PRTIM0: {description: Power Reduction Timer/Counter0, bitOffset: 5, bitWidth: 1}
+      PRTWI: {description: Power Reduction TWI, bitOffset: 7, bitWidth: 1}
+  OSCCAL: {description: Oscillator Calibration Value, addressOffset: 0x34}
+SMCR:
+  SM:
+    IDLE: [0, Idle]
+    ADC: [1, ADC Noise Reduction (If Available)]
+    PDOWN: [2, Power Down]
+    PSAVE: [3, Power Save]

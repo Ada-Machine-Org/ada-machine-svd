@@ -1,0 +1,150 @@
+# SPDX-License-Identifier: Apache-2.0
+# Made by tools/import_avr.py. Do not edit: corrections go into patches/.
+_svd: ../device.svd
+_modify:
+  name: ATmega64M1
+  series: megaAVR
+  version: "3.6.299"
+  description: "ATmega64M1, AVR8"
+_add:
+  PORTB: {description: I/O Port, groupName: PORT, baseAddress: 0x0023, addressBlock: {offset: 0x0, size: 0x3, usage: registers}}
+  PORTC: {description: I/O Port, groupName: PORT, baseAddress: 0x0026, addressBlock: {offset: 0x0, size: 0x3, usage: registers}}
+  PORTD: {description: I/O Port, groupName: PORT, baseAddress: 0x0029, addressBlock: {offset: 0x0, size: 0x3, usage: registers}}
+  PORTE: {description: I/O Port, groupName: PORT, baseAddress: 0x002c, addressBlock: {offset: 0x0, size: 0x3, usage: registers}}
+  TC0: {description: "Timer/Counter, 8-bit", groupName: TC8, baseAddress: 0x0035, addressBlock: {offset: 0x0, size: 0x3a, usage: registers}}
+  TC1: {description: "Timer/Counter, 16-bit", groupName: TC16, baseAddress: 0x0036, addressBlock: {offset: 0x0, size: 0x56, usage: registers}}
+  CPU:
+    description: CPU Registers
+    groupName: CPU
+    baseAddress: 0x0039
+    addressBlock: {offset: 0x0, size: 0x2e, usage: registers}
+    interrupts:
+      SPM_READY: {description: Store Program Memory Read, value: 30}
+  EXINT: {description: External Interrupts, groupName: EXINT, baseAddress: 0x003b, addressBlock: {offset: 0x0, size: 0x33, usage: registers}}
+  EEPROM:
+    description: EEPROM
+    groupName: EEPROM
+    baseAddress: 0x003f
+    addressBlock: {offset: 0x0, size: 0x4, usage: registers}
+    interrupts:
+      EE_READY: {description: EEPROM Ready, value: 29}
+  SPI:
+    description: Serial Peripheral Interface
+    groupName: SPI
+    baseAddress: 0x004c
+    addressBlock: {offset: 0x0, size: 0x3, usage: registers}
+    interrupts:
+      SPI_STC: {description: SPI Serial Transfer Complete, value: 26}
+  AC: {description: Analog Comparator, groupName: AC, baseAddress: 0x0050, addressBlock: {offset: 0x0, size: 0x48, usage: registers}}
+  WDT:
+    description: Watchdog Timer
+    groupName: WDT
+    baseAddress: 0x0060
+    addressBlock: {offset: 0x0, size: 0x1, usage: registers}
+    interrupts:
+      WDT: {description: Watchdog Time-Out Interrupt, value: 28}
+  ADC:
+    description: Analog-to-Digital Converter
+    groupName: ADC
+    baseAddress: 0x0075
+    addressBlock: {offset: 0x0, size: 0xb, usage: registers}
+    interrupts:
+      ADC: {description: ADC Conversion Complete, value: 27}
+  DAC: {description: Digital-to-Analog Converter, groupName: DAC, baseAddress: 0x0090, addressBlock: {offset: 0x0, size: 0x3, usage: registers}}
+  PSC: {description: Power Stage Controller, groupName: PSC, baseAddress: 0x00a0, addressBlock: {offset: 0x0, size: 0x1d, usage: registers}}
+  LINUART: {description: Local Interconnect Network, groupName: LINUART, baseAddress: 0x00c8, addressBlock: {offset: 0x0, size: 0xb, usage: registers}}
+  CAN: {description: Controller Area Network, groupName: CAN, baseAddress: 0x00d8, addressBlock: {offset: 0x0, size: 0x23, usage: registers}}
+PORTB:
+  _include:
+    - ../peripherals/port/pinb.yaml
+    - ../peripherals/port/ddrb.yaml
+    - ../peripherals/port/portb.yaml
+PORTC:
+  _include:
+    - ../peripherals/port/pinc.yaml
+    - ../peripherals/port/ddrc.yaml
+    - ../peripherals/port/portc.yaml
+PORTD:
+  _include:
+    - ../peripherals/port/pind.yaml
+    - ../peripherals/port/ddrd.yaml
+    - ../peripherals/port/portd.yaml
+PORTE:
+  _include:
+    - ../peripherals/port/pine.yaml
+    - ../peripherals/port/ddre.yaml
+TC0:
+  _include:
+    - ../peripherals/tc8/tifr0.yaml
+    - ../peripherals/tc8/tccr0b.yaml
+    - ../peripherals/tc8/tcnt0-atmega8u2.yaml
+    - ../peripherals/tc8/timsk0.yaml
+    - ../peripherals/tc8/gtccr-atmega16m1.yaml
+    - ../peripherals/tc8/ocr0a-atmega16m1.yaml
+    - ../peripherals/tc8/ocr0b-atmega16m1.yaml
+    - ../peripherals/tc8/interrupts-atmega16m1.yaml
+TC1:
+  _include:
+    - ../peripherals/tc16/tccr1b-atmega8u2.yaml
+    - ../peripherals/tc16/tcnt1.yaml
+    - ../peripherals/tc16/tifr1-atmega16m1.yaml
+    - ../peripherals/tc16/gtccr-atmega16m1.yaml
+    - ../peripherals/tc16/tccr1c.yaml
+    - ../peripherals/tc16/interrupts-atmega16m1.yaml
+CPU:
+  _include:
+    - ../peripherals/cpu/gpior1.yaml
+    - ../peripherals/cpu/clkpr.yaml
+EXINT:
+  _include:
+    - ../peripherals/exint/eifr-atmega16hvb.yaml
+    - ../peripherals/exint/eimsk.yaml
+    - ../peripherals/exint/pcifr-atmega16m1.yaml
+    - ../peripherals/exint/pcicr-atmega16m1.yaml
+    - ../peripherals/exint/eicra-atmega16m1.yaml
+    - ../peripherals/exint/pcmsk0-atmega16m1.yaml
+    - ../peripherals/exint/interrupts-atmega16m1.yaml
+EEPROM:
+  _include:
+    - ../peripherals/eeprom/eedr.yaml
+    - ../peripherals/eeprom/eecr-atmega16m1.yaml
+    - ../peripherals/eeprom/eear-atmega32hvbrevb.yaml
+SPI:
+  _include:
+    - ../peripherals/spi/spcr.yaml
+    - ../peripherals/spi/spsr.yaml
+    - ../peripherals/spi/spdr.yaml
+AC:
+  _include:
+    - ../peripherals/ac/acsr-atmega16m1.yaml
+    - ../peripherals/ac/interrupts.yaml
+WDT:
+  _include:
+    - ../peripherals/wdt/wdtcsr.yaml
+ADC:
+  _include:
+    - ../peripherals/adc/amp0csr.yaml
+    - ../peripherals/adc/adc-atmega16m1.yaml
+    - ../peripherals/adc/adcsra-atmega16m1.yaml
+DAC:
+  _include:
+    - ../peripherals/dac/dacon.yaml
+    - ../peripherals/dac/dac.yaml
+PSC:
+  _include:
+    - ../peripherals/psc/psync.yaml
+    - ../peripherals/psc/interrupts.yaml
+    - ../peripherals/psc/pocr0sa-atmega32m1.yaml
+LINUART:
+  _include:
+    - ../peripherals/linuart/lincr.yaml
+    - ../peripherals/linuart/linbrr.yaml
+    - ../peripherals/linuart/lindat.yaml
+    - ../peripherals/linuart/interrupts.yaml
+CAN:
+  _include:
+    - ../peripherals/can/cangcon.yaml
+    - ../peripherals/can/cantim.yaml
+    - ../peripherals/can/interrupts.yaml
+    - ../peripherals/can/cantcon-atmega32m1.yaml
+    - ../peripherals/can/canttc.yaml

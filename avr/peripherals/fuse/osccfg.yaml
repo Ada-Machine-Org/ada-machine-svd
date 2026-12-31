@@ -1,0 +1,32 @@
+# SPDX-License-Identifier: Apache-2.0
+# Made by tools/import_avr.py. Do not edit: corrections go into patches/.
+_add:
+  OSCCFG:
+    description: Oscillator Configuration
+    addressOffset: 0x2
+    resetValue: 0x7e
+    fields:
+      FREQSEL: {description: Frequency Select, bitOffset: 0, bitWidth: 2, access: read-write}
+      OSCLOCK: {description: Oscillator Lock, bitOffset: 7, bitWidth: 1, access: read-write}
+  SYSCFG1:
+    description: System Configuration 1
+    addressOffset: 0x6
+    resetValue: 0xff
+    fields:
+      SUT: {description: Startup Time, bitOffset: 0, bitWidth: 3, access: read-write}
+  APPEND: {description: Application Code Section End, addressOffset: 0x7, resetValue: 0x0}
+  BOOTEND: {description: Boot Section End, addressOffset: 0x8, resetValue: 0x0}
+OSCCFG:
+  FREQSEL:
+    V16MHZ: [1, "16 MHz"]
+    V20MHZ: [2, "20 MHz"]
+SYSCFG1:
+  SUT:
+    V0MS: [0, "0 ms"]
+    V1MS: [1, "1 ms"]
+    V2MS: [2, "2 ms"]
+    V4MS: [3, "4 ms"]
+    V8MS: [4, "8 ms"]
+    V16MS: [5, "16 ms"]
+    V32MS: [6, "32 ms"]
+    V64MS: [7, "64 ms"]

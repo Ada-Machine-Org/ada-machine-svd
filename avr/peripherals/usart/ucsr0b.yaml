@@ -1,0 +1,36 @@
+# SPDX-License-Identifier: Apache-2.0
+# Made by tools/import_avr.py. Do not edit: corrections go into patches/.
+_add:
+  UCSR0B:
+    description: USART Control and Status Register B
+    addressOffset: 0x1
+    fields:
+      TXB80: {description: Transmit Data Bit 8, bitOffset: 0, bitWidth: 1}
+      RXB80: {description: Receive Data Bit 8, bitOffset: 1, bitWidth: 1}
+      UCSZ02: {description: "Character Size - together with UCSZ0 in UCSR0C", bitOffset: 2, bitWidth: 1}
+      TXEN0: {description: Transmitter Enable, bitOffset: 3, bitWidth: 1}
+      RXEN0: {description: Receiver Enable, bitOffset: 4, bitWidth: 1}
+      UDRIE0: {description: USART Data register Empty Interrupt Enable, bitOffset: 5, bitWidth: 1}
+      TXCIE0: {description: TX Complete Interrupt Enable, bitOffset: 6, bitWidth: 1}
+      RXCIE0: {description: RX Complete Interrupt Enable, bitOffset: 7, bitWidth: 1}
+  UCSR0C:
+    description: USART Control and Status Register C
+    addressOffset: 0x2
+    fields:
+      UCPOL0: {description: Clock Polarity, bitOffset: 0, bitWidth: 1}
+      UCSZ0: {description: "Character Size - together with UCSZ2 in UCSR0B", bitOffset: 1, bitWidth: 2}
+      USBS0: {description: Stop Bit Select, bitOffset: 3, bitWidth: 1}
+      UPM0: {description: Parity Mode Bits, bitOffset: 4, bitWidth: 2}
+      UMSEL0: {description: USART Mode Select, bitOffset: 6, bitWidth: 2}
+UCSR0C:
+  USBS0:
+    V1_BIT: [0, "1-bit"]
+    V2_BIT: [1, "2-bit"]
+  UPM0:
+    DISABLED: [0, Disabled]
+    ENABLED_EVEN_PARITY: [2, "Enabled, Even Parity"]
+    ENABLED_ODD_PARITY: [3, "Enabled, Odd Parity"]
+  UMSEL0:
+    ASYNCHRONOUS_USART: [0, Asynchronous USART]
+    SYNCHRONOUS_USART: [1, Synchronous USART]
+    MASTER_SPI: [3, Master SPI]

@@ -1,0 +1,63 @@
+# SPDX-License-Identifier: Apache-2.0
+# Made by tools/import_avr.py. Do not edit: corrections go into patches/.
+_add:
+  WDTCFG:
+    description: Watchdog Configuration
+    addressOffset: 0x0
+    resetValue: 0x0
+    fields:
+      PERIOD: {description: Watchdog Timeout Period, bitOffset: 0, bitWidth: 4, access: read-write}
+      WINDOW: {description: Watchdog Window Timeout Period, bitOffset: 4, bitWidth: 4, access: read-write}
+  BODCFG:
+    description: BOD Configuration
+    addressOffset: 0x1
+    resetValue: 0x0
+    fields:
+      SLEEP: {description: BOD Operation in Sleep Mode, bitOffset: 0, bitWidth: 2, access: read-write}
+      ACTIVE: {description: BOD Operation in Active Mode, bitOffset: 2, bitWidth: 2, access: read-write}
+      SAMPFREQ: {description: BOD Sample Frequency, bitOffset: 4, bitWidth: 1, access: read-write}
+      LVL: {description: BOD Level, bitOffset: 5, bitWidth: 3, access: read-write}
+WDTCFG:
+  PERIOD:
+    "OFF": [0, "Off"]
+    V8CLK: [1, "8 cycles (8ms)"]
+    V16CLK: [2, "16 cycles (16ms)"]
+    V32CLK: [3, "32 cycles (32ms)"]
+    V64CLK: [4, "64 cycles (64ms)"]
+    V128CLK: [5, "128 cycles (0.128s)"]
+    V256CLK: [6, "256 cycles (0.256s)"]
+    V512CLK: [7, "512 cycles (0.512s)"]
+    V1KCLK: [8, "1K cycles (1.0s)"]
+    V2KCLK: [9, "2K cycles (2.0s)"]
+    V4KCLK: [10, "4K cycles (4.1s)"]
+    V8KCLK: [11, "8K cycles (8.2s)"]
+  WINDOW:
+    "OFF": [0, "Off"]
+    V8CLK: [1, "8 cycles (8ms)"]
+    V16CLK: [2, "16 cycles (16ms)"]
+    V32CLK: [3, "32 cycles (32ms)"]
+    V64CLK: [4, "64 cycles (64ms)"]
+    V128CLK: [5, "128 cycles (0.128s)"]
+    V256CLK: [6, "256 cycles (0.256s)"]
+    V512CLK: [7, "512 cycles (0.512s)"]
+    V1KCLK: [8, "1K cycles (1.0s)"]
+    V2KCLK: [9, "2K cycles (2.0s)"]
+    V4KCLK: [10, "4K cycles (4.1s)"]
+    V8KCLK: [11, "8K cycles (8.2s)"]
+BODCFG:
+  SLEEP:
+    DIS: [0, Disabled]
+    ENABLED: [1, Enabled]
+    SAMPLED: [2, Sampled]
+  ACTIVE:
+    DIS: [0, Disabled]
+    ENABLED: [1, Enabled]
+    SAMPLED: [2, Sampled]
+    ENWAKE: [3, Enabled with wake-up halted until BOD is ready]
+  SAMPFREQ:
+    V1KHZ: [0, "1kHz sampling frequency"]
+    V125HZ: [1, "125Hz sampling frequency"]
+  LVL:
+    BODLEVEL0: [0, "1.8 V"]
+    BODLEVEL2: [2, "2.6 V"]
+    BODLEVEL7: [7, "4.2 V"]

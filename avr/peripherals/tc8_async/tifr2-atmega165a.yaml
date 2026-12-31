@@ -1,0 +1,49 @@
+# SPDX-License-Identifier: Apache-2.0
+# Made by tools/import_avr.py. Do not edit: corrections go into patches/.
+_add:
+  TIFR2:
+    description: Timer/Counter2 Interrupt Flag Register
+    addressOffset: 0x0
+    fields:
+      TOV2: {description: Timer/Counter2 Overflow Flag, bitOffset: 0, bitWidth: 1}
+      OCF2A: {description: Timer/Counter2 Output Compare Flag 2, bitOffset: 1, bitWidth: 1}
+  GTCCR:
+    description: General Timer/Counter Control Register
+    addressOffset: 0xc
+    fields:
+      PSR2: {description: Prescaler Reset Timer/Counter2, bitOffset: 1, bitWidth: 1}
+  TIMSK2:
+    description: Timer/Counter2 Interrupt Mask register
+    addressOffset: 0x39
+    fields:
+      TOIE2: {description: Timer/Counter2 Overflow Interrupt Enable, bitOffset: 0, bitWidth: 1}
+      OCIE2A: {description: Timer/Counter2 Output Compare Match Interrupt Enable, bitOffset: 1, bitWidth: 1}
+  TCCR2A:
+    description: Timer/Counter2 Control Register
+    addressOffset: 0x79
+    fields:
+      CS2: {description: Clock Select bits, bitOffset: 0, bitWidth: 3}
+      WGM21: {description: Waveform Generation Mode, bitOffset: 3, bitWidth: 1}
+      COM2A: {description: Compare Output Mode bits, bitOffset: 4, bitWidth: 2}
+      WGM20: {description: Waveform Generation Mode, bitOffset: 6, bitWidth: 1}
+      FOC2A: {description: Force Output Compare A, bitOffset: 7, bitWidth: 1}
+  OCR2A: {description: Timer/Counter2 Output Compare Register, addressOffset: 0x7c}
+  ASSR:
+    description: Asynchronous Status Register
+    addressOffset: 0x7f
+    fields:
+      TCR2UB: {description: "TCR2UB: Timer/Counter Control Register2 Update Busy", bitOffset: 0, bitWidth: 1}
+      OCR2UB: {description: Output Compare Register2 Update Busy, bitOffset: 1, bitWidth: 1}
+      TCN2UB: {description: "TCN2UB: Timer/Counter2 Update Busy", bitOffset: 2, bitWidth: 1}
+      AS2: {description: "AS2: Asynchronous Timer/Counter2", bitOffset: 3, bitWidth: 1}
+      EXCLK: {description: Enable External Clock Interrupt, bitOffset: 4, bitWidth: 1}
+TCCR2A:
+  CS2:
+    NO_CLOCK_SOURCE_STOPPED: [0, No Clock Source (Stopped)]
+    RUNNING_NO_PRESCALING: [1, "Running, No Prescaling"]
+    RUNNING_CLK_8: [2, "Running, CLK/8"]
+    RUNNING_CLK_32: [3, "Running, CLK/32"]
+    RUNNING_CLK_64: [4, "Running, CLK/64"]
+    RUNNING_CLK_128: [5, "Running, CLK/128"]
+    RUNNING_CLK_256: [6, "Running, CLK/256"]
+    RUNNING_CLK_1024: [7, "Running, CLK/1024"]

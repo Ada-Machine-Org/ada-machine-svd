@@ -1,0 +1,86 @@
+# SPDX-License-Identifier: Apache-2.0
+# Made by tools/import_avr.py. Do not edit: corrections go into patches/.
+_add:
+  ADCSRA:
+    description: ADC Control and Status register A
+    addressOffset: 0x2
+    fields:
+      ADPS: {description: ADC Prescaler Select Bits, bitOffset: 0, bitWidth: 3}
+      ADIE: {description: ADC Interrupt Enable, bitOffset: 3, bitWidth: 1}
+      ADIF: {description: ADC Interrupt Flag, bitOffset: 4, bitWidth: 1}
+      ADATE: {description: ADC Auto Trigger Enable, bitOffset: 5, bitWidth: 1}
+      ADSC: {description: ADC Start Conversion, bitOffset: 6, bitWidth: 1}
+      ADEN: {description: ADC Enable, bitOffset: 7, bitWidth: 1}
+  ADCSRB:
+    description: ADC Control and Status register B
+    addressOffset: 0x3
+    fields:
+      ADTS: {description: ADC Auto Trigger Source bits, bitOffset: 0, bitWidth: 3}
+      ACME: {description: Analog Comparator Multiplexer Enable, bitOffset: 6, bitWidth: 1}
+      GPIOEN: {description: Enable GPIO function of PE4, bitOffset: 7, bitWidth: 1}
+  ADMUX:
+    description: ADC multiplexer Selection Register
+    addressOffset: 0x4
+    fields:
+      MUX: {description: Analog Channel and Gain Selection Bits, bitOffset: 0, bitWidth: 5}
+      ADLAR: {description: Left Adjust Result, bitOffset: 5, bitWidth: 1}
+      REFS: {description: Reference Selection Bits, bitOffset: 6, bitWidth: 2}
+ADCSRA:
+  ADPS:
+    V2: [0, "2"]
+    V2_V1: [1, "2"]
+    V4: [2, "4"]
+    V8: [3, "8"]
+    V16: [4, "16"]
+    V32: [5, "32"]
+    V64: [6, "64"]
+    V128: [7, "128"]
+ADCSRB:
+  ADTS:
+    FREE_RUNNING_MODE: [0, Free Running mode]
+    ANALOG_COMPARATOR: [1, Analog Comparator]
+    EXTERNAL_INTERRUPT_REQUEST_0: [2, External Interrupt Request 0]
+    TIMER_COUNTER0_COMPARE_MATCH_A: [3, Timer/Counter0 Compare Match A]
+    TIMER_COUNTER0_OVERFLOW: [4, Timer/Counter0 Overflow]
+    TIMER_COUNTER1_COMPARE_MATCH_B: [5, Timer/Counter1 Compare Match B]
+    TIMER_COUNTER1_OVERFLOW: [6, Timer/Counter1 Overflow]
+    TIMER_COUNTER1_CAPTURE_EVENT: [7, Timer/Counter1 Capture Event]
+ADMUX:
+  MUX:
+    ADC0: [0, ADC Single Ended Input pin 0]
+    ADC1: [1, ADC Single Ended Input pin 1]
+    ADC2: [2, ADC Single Ended Input pin 2]
+    ADC3: [3, ADC Single Ended Input pin 3]
+    ADC4: [4, ADC Single Ended Input pin 4]
+    ADC5: [5, ADC Single Ended Input pin 5]
+    ADC6: [6, ADC Single Ended Input pin 6]
+    ADC7: [7, ADC Single Ended Input pin 7]
+    ADC0_ADC0_10X: [8, ADC Differential Inputs Positive pin 0 Negative pin 0 10x Gain]
+    ADC1_ADC0_10X: [9, ADC Differential Inputs Positive pin 1 Negative pin 0 10x Gain]
+    ADC0_ADC0_200x: [10, ADC Differential Inputs Positive pin 0 Negative pin 0 200x Gain]
+    ADC1_ADC0_200X: [11, ADC Differential Inputs Positive pin 1 Negative pin 0 200x Gain]
+    ADC2_ADC2_10X: [12, ADC Differential Inputs Positive pin 2 Negative pin 2 10x Gain]
+    ADC3_ADC2_10X: [13, ADC Differential Inputs Positive pin 3 Negative pin 2 10x Gain]
+    ADC2_ADC2_200X: [14, ADC Differential Inputs Positive pin 2 Negative pin 2 200x Gain]
+    ADC3_ADC2_200X: [15, ADC Differential Inputs Positive pin 3 Negative pin 2 200x Gain]
+    ADC0_ADC1_1X: [16, ADC Differential Inputs Positive pin 0 Negative pin 1 1x Gain]
+    ADC1_ADC1_1X: [17, ADC Differential Inputs Positive pin 1 Negative pin 1 1x Gain]
+    ADC2_ADC1_1X: [18, ADC Differential Inputs Positive pin 2 Negative pin 1 1x Gain]
+    ADC3_ADC1_1X: [19, ADC Differential Inputs Positive pin 3 Negative pin 1 1x Gain]
+    ADC4_ADC1_1X: [20, ADC Differential Inputs Positive pin 4 Negative pin 1 1x Gain]
+    ADC5_ADC1_1X: [21, ADC Differential Inputs Positive pin 5 Negative pin 1 1x Gain]
+    ADC6_ADC1_1X: [22, ADC Differential Inputs Positive pin 6 Negative pin 1 1x Gain]
+    ADC7_ADC1_1X: [23, ADC Differential Inputs Positive pin 7 Negative pin 1 1x Gain]
+    ADC0_ADC2_1X: [24, ADC Differential Inputs Positive pin 0 Negative pin 2 1x Gain]
+    ADC1_ADC2_1X: [25, ADC Differential Inputs Positive pin 1 Negative pin 2 1x Gain]
+    ADC2_ADC2_1X: [26, ADC Differential Inputs Positive pin 2 Negative pin 2 1x Gain]
+    ADC3_ADC2_1X: [27, ADC Differential Inputs Positive pin 3 Negative pin 2 1x Gain]
+    ADC4_ADC2_1X: [28, ADC Differential Inputs Positive pin 4 Negative pin 2 1x Gain]
+    ADC5_ADC2_1X: [29, ADC Differential Inputs Positive pin 5 Negative pin 2 1x Gain]
+    ADC_VBG: [30, Internal Reference (VBG)]
+    ADC_GND: [31, "0V (GND)"]
+  REFS:
+    AREF_INTERNAL_VREF_TURNED_OFF: [0, "AREF, Internal Vref turned off"]
+    AVCC_WITH_EXTERNAL_CAPACITOR_AT_AREF_PIN: [1, AVCC with external capacitor at AREF pin]
+    INTERNAL_1_1V_VOLTAGE_REFERENCE_WITH_EXTERNAL_CAPACITOR_AT_AREF_PIN: [2, Internal 1.1V Voltage Reference with external capacitor at AREF pin]
+    INTERNAL_2_56V_VOLTAGE_REFERENCE_WITH_EXTERNAL_CAPACITOR_AT_AREF_PIN: [3, Internal 2.56V Voltage Reference with external capacitor at AREF pin]

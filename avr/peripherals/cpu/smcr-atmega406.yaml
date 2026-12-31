@@ -1,0 +1,49 @@
+# SPDX-License-Identifier: Apache-2.0
+# Made by tools/import_avr.py. Do not edit: corrections go into patches/.
+_add:
+  SMCR:
+    description: Sleep Mode Control Register
+    addressOffset: 0x15
+    fields:
+      SE: {description: Sleep Enable, bitOffset: 0, bitWidth: 1}
+      SM: {description: Sleep Mode Select bits, bitOffset: 1, bitWidth: 3}
+  MCUSR:
+    description: MCU Status Register
+    addressOffset: 0x16
+    fields:
+      PORF: {description: Power-on reset flag, bitOffset: 0, bitWidth: 1}
+      EXTRF: {description: External Reset Flag, bitOffset: 1, bitWidth: 1}
+      BODRF: {description: Brown-out Reset Flag, bitOffset: 2, bitWidth: 1}
+      WDRF: {description: Watchdog Reset Flag, bitOffset: 3, bitWidth: 1}
+      JTRF: {description: JTAG Reset Flag, bitOffset: 4, bitWidth: 1}
+  MCUCR:
+    description: MCU Control Register
+    addressOffset: 0x17
+    fields:
+      IVCE: {description: Interrupt Vector Change Enable, bitOffset: 0, bitWidth: 1}
+      IVSEL: {description: Interrupt Vector Select, bitOffset: 1, bitWidth: 1}
+      PUD: {description: Pull-up disable, bitOffset: 4, bitWidth: 1}
+      JTD: {description: JTAG Disable, bitOffset: 7, bitWidth: 1}
+  PRR0:
+    description: Power Reduction Register 0
+    addressOffset: 0x26
+    fields:
+      PRVADC: {description: Power Reduction V-ADC, bitOffset: 0, bitWidth: 1}
+      PRTIM0: {description: Power Reduction Timer/Counter0, bitOffset: 1, bitWidth: 1}
+      PRTIM1: {description: Power Reduction Timer/Counter1, bitOffset: 2, bitWidth: 1}
+      PRTWI: {description: Power Reduction TWI, bitOffset: 3, bitWidth: 1}
+  FOSCCAL: {description: Fast Oscillator Calibration Value, addressOffset: 0x28}
+  DIDR0: {description: Digital Input Disable Register, addressOffset: 0x40}
+  CCSR:
+    description: Clock Control and Status Register
+    addressOffset: 0x82
+    fields:
+      ACS: {description: Asynchronous Clock Select, bitOffset: 0, bitWidth: 1}
+      XOE: {description: "32 kHz Crystal Oscillator Enable", bitOffset: 1, bitWidth: 1}
+SMCR:
+  SM:
+    IDLE: [0, Idle]
+    ADC: [1, ADC Noise Reduction (If Available)]
+    PDOWN: [2, Power Down]
+    PSAVE: [3, Power Save]
+    POFF: [4, Power Off]

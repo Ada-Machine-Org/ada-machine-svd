@@ -1,0 +1,50 @@
+# SPDX-License-Identifier: Apache-2.0
+# Made by tools/import_avr.py. Do not edit: corrections go into patches/.
+_add:
+  UBRR1H: {description: USART Baud Rate Register High Byte, addressOffset: 0x0}
+  UBRR1L: {description: USART Baud Rate Register Low Byte, addressOffset: 0x1}
+  UCSR1B:
+    description: USART Control and Status Register B
+    addressOffset: 0x2
+    fields:
+      TXB81: {description: Transmit Data Bit 8, bitOffset: 0, bitWidth: 1}
+      RXB81: {description: Receive Data Bit 8, bitOffset: 1, bitWidth: 1}
+      UCSZ12: {description: Character Size, bitOffset: 2, bitWidth: 1}
+      TXEN1: {description: Transmitter Enable, bitOffset: 3, bitWidth: 1}
+      RXEN1: {description: Receiver Enable, bitOffset: 4, bitWidth: 1}
+      UDRIE1: {description: USART Data register Empty Interrupt Enable, bitOffset: 5, bitWidth: 1}
+      TXCIE1: {description: TX Complete Interrupt Enable, bitOffset: 6, bitWidth: 1}
+      RXCIE1: {description: RX Complete Interrupt Enable, bitOffset: 7, bitWidth: 1}
+  UCSR1A:
+    description: USART Control and Status Register A
+    addressOffset: 0x3
+    fields:
+      MPCM1: {description: Multi-processor Communication Mode, bitOffset: 0, bitWidth: 1}
+      U2X1: {description: Double the USART transmission speed, bitOffset: 1, bitWidth: 1}
+      UPE1: {description: Parity Error, bitOffset: 2, bitWidth: 1}
+      DOR1: {description: Data overRun, bitOffset: 3, bitWidth: 1}
+      FE1: {description: Framing Error, bitOffset: 4, bitWidth: 1}
+      UDRE1: {description: USART Data Register Empty, bitOffset: 5, bitWidth: 1}
+      TXC1: {description: USART Transmit Complete, bitOffset: 6, bitWidth: 1}
+      RXC1: {description: USART Receive Complete, bitOffset: 7, bitWidth: 1}
+  UDR1: {description: USART I/O Data Register, addressOffset: 0x4}
+  UCSR1C:
+    description: USART Control and Status Register C
+    addressOffset: 0x5
+    fields:
+      UCPOL1: {description: Clock Polarity, bitOffset: 0, bitWidth: 1}
+      UCSZ1: {description: Character Size, bitOffset: 1, bitWidth: 2}
+      USBS1: {description: Stop Bit Select, bitOffset: 3, bitWidth: 1}
+      UPM1: {description: Parity Mode Bits, bitOffset: 4, bitWidth: 2}
+      UMSEL1: {description: USART Mode Select, bitOffset: 6, bitWidth: 1}
+UCSR1C:
+  USBS1:
+    V1_BIT: [0, "1-bit"]
+    V2_BIT: [1, "2-bit"]
+  UPM1:
+    DISABLED: [0, Disabled]
+    ENABLED_EVEN_PARITY: [2, "Enabled, Even Parity"]
+    ENABLED_ODD_PARITY: [3, "Enabled, Odd Parity"]
+  UMSEL1:
+    ASYNCHRONOUS_OPERATION: [0, Asynchronous Operation]
+    SYNCHRONOUS_OPERATION: [1, Synchronous Operation]

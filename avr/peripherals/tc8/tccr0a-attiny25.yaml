@@ -1,0 +1,48 @@
+# SPDX-License-Identifier: Apache-2.0
+# Made by tools/import_avr.py. Do not edit: corrections go into patches/.
+_add:
+  TCCR0A:
+    description: Timer/Counter Control Register A
+    addressOffset: 0x2
+    fields:
+      WGM0: {description: Waveform Generation Mode, bitOffset: 0, bitWidth: 2}
+      COM0B: {description: "Compare Output Mode, Fast PWm", bitOffset: 4, bitWidth: 2}
+      COM0A: {description: "Compare Output Mode, Phase Correct PWM Mode", bitOffset: 6, bitWidth: 2}
+  GTCCR:
+    description: General Timer/Counter Control Register
+    addressOffset: 0x4
+    fields:
+      PSR0: {description: Prescaler Reset Timer/Counter1 and Timer/Counter0, bitOffset: 0, bitWidth: 1}
+      TSM: {description: Timer/Counter Synchronization Mode, bitOffset: 7, bitWidth: 1}
+  TCCR0B:
+    description: Timer/Counter Control Register B
+    addressOffset: 0xb
+    fields:
+      CS0: {description: Clock Select, bitOffset: 0, bitWidth: 3}
+      WGM02: {bitOffset: 3, bitWidth: 1}
+      FOC0B: {description: Force Output Compare B, bitOffset: 6, bitWidth: 1}
+      FOC0A: {description: Force Output Compare A, bitOffset: 7, bitWidth: 1}
+  TIFR:
+    description: Timer/Counter0 Interrupt Flag register
+    addressOffset: 0x10
+    fields:
+      TOV0: {description: Timer/Counter0 Overflow Flag, bitOffset: 1, bitWidth: 1}
+      OCF0B: {description: Timer/Counter0 Output Compare Flag 0B, bitOffset: 3, bitWidth: 1}
+      OCF0A: {description: Timer/Counter0 Output Compare Flag 0A, bitOffset: 4, bitWidth: 1}
+  TIMSK:
+    description: Timer/Counter Interrupt Mask Register
+    addressOffset: 0x11
+    fields:
+      TOIE0: {description: Timer/Counter0 Overflow Interrupt Enable, bitOffset: 1, bitWidth: 1}
+      OCIE0B: {description: Timer/Counter0 Output Compare Match B Interrupt Enable, bitOffset: 3, bitWidth: 1}
+      OCIE0A: {description: Timer/Counter0 Output Compare Match A Interrupt Enable, bitOffset: 4, bitWidth: 1}
+TCCR0B:
+  CS0:
+    NO_CLOCK_SOURCE_STOPPED: [0, No Clock Source (Stopped)]
+    RUNNING_NO_PRESCALING: [1, "Running, No Prescaling"]
+    RUNNING_CLK_8: [2, "Running, CLK/8"]
+    RUNNING_CLK_64: [3, "Running, CLK/64"]
+    RUNNING_CLK_256: [4, "Running, CLK/256"]
+    RUNNING_CLK_1024: [5, "Running, CLK/1024"]
+    RUNNING_EXTCLK_TN_FALLING_EDGE: [6, "Running, ExtClk Tn Falling Edge"]
+    RUNNING_EXTCLK_TN_RISING_EDGE: [7, "Running, ExtClk Tn Rising Edge"]

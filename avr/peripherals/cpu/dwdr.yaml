@@ -1,0 +1,62 @@
+# SPDX-License-Identifier: Apache-2.0
+# Made by tools/import_avr.py. Do not edit: corrections go into patches/.
+_add:
+  DWDR: {description: debugWire communication register, addressOffset: 0x13}
+  SMCR:
+    description: Sleep Mode Control Register
+    addressOffset: 0x15
+    fields:
+      SE: {description: Sleep Enable, bitOffset: 0, bitWidth: 1}
+      SM: {description: Sleep Mode Select bits, bitOffset: 1, bitWidth: 3}
+  MCUSR:
+    description: MCU Status Register
+    addressOffset: 0x16
+    fields:
+      PORF: {description: Power-on reset flag, bitOffset: 0, bitWidth: 1}
+      EXTRF: {description: External Reset Flag, bitOffset: 1, bitWidth: 1}
+      BORF: {description: Brown-out Reset Flag, bitOffset: 2, bitWidth: 1}
+      WDRF: {description: Watchdog Reset Flag, bitOffset: 3, bitWidth: 1}
+      USBRF: {description: USB reset flag, bitOffset: 5, bitWidth: 1}
+  CLKPR:
+    addressOffset: 0x23
+    fields:
+      CLKPS: {bitOffset: 0, bitWidth: 4}
+      CLKPCE: {bitOffset: 7, bitWidth: 1}
+  PRR0:
+    description: Power Reduction Register0
+    addressOffset: 0x26
+    fields:
+      PRSPI: {description: Power Reduction Serial Peripheral Interface, bitOffset: 2, bitWidth: 1}
+      PRTIM1: {description: Power Reduction Timer/Counter1, bitOffset: 3, bitWidth: 1}
+      PRTIM0: {description: Power Reduction Timer/Counter0, bitOffset: 5, bitWidth: 1}
+  PRR1:
+    description: Power Reduction Register1
+    addressOffset: 0x27
+    fields:
+      PRUSART1: {description: Power Reduction USART1, bitOffset: 0, bitWidth: 1}
+      PRUSB: {description: Power Reduction USB, bitOffset: 7, bitWidth: 1}
+  CLKSEL0:
+    addressOffset: 0x92
+    fields:
+      CLKS: {bitOffset: 0, bitWidth: 1}
+      EXTE: {bitOffset: 2, bitWidth: 1}
+      RCE: {bitOffset: 3, bitWidth: 1}
+      EXSUT: {bitOffset: 4, bitWidth: 2}
+      RCSUT: {bitOffset: 6, bitWidth: 2}
+  CLKSEL1:
+    addressOffset: 0x93
+    fields:
+      EXCKSEL: {bitOffset: 0, bitWidth: 4}
+      RCCKSEL: {bitOffset: 4, bitWidth: 4}
+  CLKSTA:
+    addressOffset: 0x94
+    fields:
+      EXTON: {bitOffset: 0, bitWidth: 1}
+      RCON: {bitOffset: 1, bitWidth: 1}
+SMCR:
+  SM:
+    IDLE: [0, Idle]
+    PDOWN: [2, Power Down]
+    PSAVE: [3, Power Save]
+    STDBY: [6, Standby]
+    ESTDBY: [7, Extended Standby]

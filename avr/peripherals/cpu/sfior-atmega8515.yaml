@@ -1,0 +1,76 @@
+# SPDX-License-Identifier: Apache-2.0
+# Made by tools/import_avr.py. Do not edit: corrections go into patches/.
+_add:
+  SFIOR:
+    description: Special Function IO Register
+    addressOffset: 0x2c
+    fields:
+      PSR10: {description: "Prescaler Reset Timer / Counter 1 and Timer / Counter 0", bitOffset: 0, bitWidth: 1}
+      PUD: {description: Pull-up Disable, bitOffset: 2, bitWidth: 1}
+      XMM: {description: External Memory High Mask Bits, bitOffset: 3, bitWidth: 3}
+      XMBK: {description: External Memory Bus Keeper Enable, bitOffset: 6, bitWidth: 1}
+  MCUCSR:
+    description: MCU Control And Status Register
+    addressOffset: 0x30
+    fields:
+      PORF: {description: Power-on reset flag, bitOffset: 0, bitWidth: 1}
+      EXTRF: {description: External Reset Flag, bitOffset: 1, bitWidth: 1}
+      BORF: {description: Brown-out Reset Flag, bitOffset: 2, bitWidth: 1}
+      WDRF: {description: Watchdog Reset Flag, bitOffset: 3, bitWidth: 1}
+      SM2: {description: Sleep Mode Select Bit 2, bitOffset: 5, bitWidth: 1}
+  MCUCR:
+    description: MCU Control Register
+    addressOffset: 0x31
+    fields:
+      ISC0: {description: Interrupt Sense Control 0 Bits, bitOffset: 0, bitWidth: 2}
+      ISC1: {description: Interrupt Sense Control 1 Bits, bitOffset: 2, bitWidth: 2}
+      SM1: {description: Sleep Mode Select Bit 1, bitOffset: 4, bitWidth: 1}
+      SE: {description: Sleep Enable, bitOffset: 5, bitWidth: 1}
+      SRW10: {description: "Wait State Select Bits for Upper Sector, bit 0", bitOffset: 6, bitWidth: 1}
+      SRE: {description: External SRAM/XMEM Enable, bitOffset: 7, bitWidth: 1}
+  EMCUCR:
+    description: Extended MCU Control Register
+    addressOffset: 0x32
+    fields:
+      ISC2: {description: Interrupt Sense Control 2, bitOffset: 0, bitWidth: 1}
+      SRW11: {description: "Wait State Select Bits for Upper Sector, bit 1", bitOffset: 1, bitWidth: 1}
+      SRW0: {description: "Wait State Select Bits for Lower Sector, bits", bitOffset: 2, bitWidth: 2}
+      SRL: {description: Wait State Selector Limit bits, bitOffset: 4, bitWidth: 3}
+      SM0: {description: Sleep Mode Select Bit 0, bitOffset: 7, bitWidth: 1}
+  SPMCR:
+    description: Store Program Memory Control Register
+    addressOffset: 0x33
+    fields:
+      SPMEN: {description: Store Program Memory Enable, bitOffset: 0, bitWidth: 1}
+      PGERS: {description: Page Erase, bitOffset: 1, bitWidth: 1}
+      PGWRT: {description: Page Write, bitOffset: 2, bitWidth: 1}
+      BLBSET: {description: Boot Lock Bit Set, bitOffset: 3, bitWidth: 1}
+      RWWSRE: {description: Read-While-Write Section Read Enable, bitOffset: 4, bitWidth: 1}
+      RWWSB: {description: Read-While-Write Section Busy, bitOffset: 6, bitWidth: 1}
+      SPMIE: {description: SPM Interrupt Enable, bitOffset: 7, bitWidth: 1}
+MCUCR:
+  ISC0:
+    LOW_LEVEL_OF_INTX: [0, Low Level of INTX]
+    ANY_LOGICAL_CHANGE_IN_INTX: [1, Any Logical Change in INTX]
+    FALLING_EDGE_OF_INTX: [2, Falling Edge of INTX]
+    RISING_EDGE_OF_INTX: [3, Rising Edge of INTX]
+  ISC1:
+    LOW_LEVEL_OF_INTX: [0, Low Level of INTX]
+    ANY_LOGICAL_CHANGE_IN_INTX: [1, Any Logical Change in INTX]
+    FALLING_EDGE_OF_INTX: [2, Falling Edge of INTX]
+    RISING_EDGE_OF_INTX: [3, Rising Edge of INTX]
+EMCUCR:
+  SRW0:
+    NO_WAIT_STATES: [0, No wait-states]
+    WAIT_ONE_CYCLE_DURING_READ_WRITE_STROBE: [1, Wait one cycle during read/write strobe]
+    WAIT_TWO_CYCLES_DURING_READ_WRITE_STROBE: [2, Wait two cycles during read/write strobe]
+    WAIT_TWO_CYCLES_DURING_READ_WRITE_AND_WAIT_ONE_CYCLE_BEFORE_DRIVING_OUT_NEW_ADDRESS: [3, Wait two cycles during read/write and wait one cycle before driving out new address]
+  SRL:
+    LS_N_A_US_0X1100_0XFFFF: [0, "LS = N/A, US = 0x1100 - 0xFFFF"]
+    LS_0X1100_0X1FFF_US_0X2000_0XFFFF: [1, "LS = 0x1100 - 0x1FFF, US = 0x2000 - 0xFFFF"]
+    LS_0X1100_0X3FFF_US_0X4000_0XFFFF: [2, "LS = 0x1100 - 0x3FFF, US = 0x4000 - 0xFFFF"]
+    LS_0X1100_0X5FFF_US_0X6000_0XFFFF: [3, "LS = 0x1100 - 0x5FFF, US = 0x6000 - 0xFFFF"]
+    LS_0X1100_0X7FFF_US_0X8000_0XFFFF: [4, "LS = 0x1100 - 0x7FFF, US = 0x8000 - 0xFFFF"]
+    LS_0X1100_0X9FFF_US_0XA000_0XFFFF: [5, "LS = 0x1100 - 0x9FFF, US = 0xA000 - 0xFFFF"]
+    LS_0X1100_0XBFFF_US_0XC000_0XFFFF: [6, "LS = 0x1100 - 0xBFFF, US = 0xC000 - 0xFFFF"]
+    LS_0X1100_0XDFFF_US_0XE000_0XFFFF: [7, "LS = 0x1100 - 0xDFFF, US = 0xE000 - 0xFFFF"]

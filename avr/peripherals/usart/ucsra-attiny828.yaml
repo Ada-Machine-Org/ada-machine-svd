@@ -1,0 +1,44 @@
+# SPDX-License-Identifier: Apache-2.0
+# Made by tools/import_avr.py. Do not edit: corrections go into patches/.
+_add:
+  UCSRA:
+    description: USART Control and Status Register A
+    addressOffset: 0x0
+    fields:
+      MPCM: {description: Multi-processor Communication Mode, bitOffset: 0, bitWidth: 1}
+      U2X: {description: Double the USART transmission speed, bitOffset: 1, bitWidth: 1}
+      UPE: {description: Parity Error, bitOffset: 2, bitWidth: 1, access: read-only}
+      DOR: {description: Data Overrun, bitOffset: 3, bitWidth: 1, access: read-only}
+      FE: {description: Framing Error, bitOffset: 4, bitWidth: 1, access: read-only}
+      UDRE: {description: USART Data Register Empty, bitOffset: 5, bitWidth: 1, access: read-only}
+      TXC: {description: USART Transmit Complete, bitOffset: 6, bitWidth: 1}
+      RXC: {description: USART Receive Complete, bitOffset: 7, bitWidth: 1, access: read-only}
+  UCSRC:
+    description: USART Control and Status Register C
+    addressOffset: 0x2
+    fields:
+      UCPOL: {description: Clock Polarity, bitOffset: 0, bitWidth: 1}
+      UCSZ: {description: Character Size, bitOffset: 1, bitWidth: 2}
+      USBS: {description: Stop Bit Select, bitOffset: 3, bitWidth: 1}
+      UPM: {description: Parity Mode Bits, bitOffset: 4, bitWidth: 2}
+      UMSEL: {description: USART Mode Select, bitOffset: 6, bitWidth: 2}
+  UCSRD:
+    description: USART Control and Status Register D
+    addressOffset: 0x3
+    fields:
+      SFDE: {description: USART RX Start Frame Detection Enable, bitOffset: 5, bitWidth: 1}
+      RXS: {description: USART RX Start Flag, bitOffset: 6, bitWidth: 1}
+      RXSIE: {description: USART RX Start Interrupt Enable, bitOffset: 7, bitWidth: 1}
+  UBRR: {description: USART Baud Rate Register Bytes, addressOffset: 0x4, size: 16}
+  UDR: {description: USART I/O Data Register, addressOffset: 0x6}
+UCSRC:
+  USBS:
+    V1_BIT: [0, "1-bit"]
+    V2_BIT: [1, "2-bit"]
+  UPM:
+    DISABLED: [0, Disabled]
+    ENABLED_EVEN_PARITY: [2, "Enabled, Even Parity"]
+    ENABLED_ODD_PARITY: [3, "Enabled, Odd Parity"]
+  UMSEL:
+    ASYNCHRONOUS_OPERATION: [0, Asynchronous Operation]
+    SYNCHRONOUS_OPERATION: [1, Synchronous Operation]

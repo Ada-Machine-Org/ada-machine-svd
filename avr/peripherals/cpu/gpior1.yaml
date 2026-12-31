@@ -1,0 +1,97 @@
+# SPDX-License-Identifier: Apache-2.0
+# Made by tools/import_avr.py. Do not edit: corrections go into patches/.
+_add:
+  GPIOR1:
+    description: General Purpose IO Register 1
+    addressOffset: 0x0
+    fields:
+      GPIOR17_10: {description: General Purpose IO Register 1 bis, bitOffset: 0, bitWidth: 8}
+  GPIOR2:
+    description: General Purpose IO Register 2
+    addressOffset: 0x1
+    fields:
+      GPIOR27_20: {description: General Purpose IO Register 2 bis, bitOffset: 0, bitWidth: 8}
+  GPIOR0:
+    description: General Purpose IO Register 0
+    addressOffset: 0x5
+    fields:
+      GPIOR00: {description: General Purpose IO Register 0 bit 0, bitOffset: 0, bitWidth: 1}
+      GPIOR01: {description: General Purpose IO Register 0 bit 1, bitOffset: 1, bitWidth: 1}
+      GPIOR02: {description: General Purpose IO Register 0 bit 2, bitOffset: 2, bitWidth: 1}
+      GPIOR03: {description: General Purpose IO Register 0 bit 3, bitOffset: 3, bitWidth: 1}
+      GPIOR04: {description: General Purpose IO Register 0 bit 4, bitOffset: 4, bitWidth: 1}
+      GPIOR05: {description: General Purpose IO Register 0 bit 5, bitOffset: 5, bitWidth: 1}
+      GPIOR06: {description: General Purpose IO Register 0 bit 6, bitOffset: 6, bitWidth: 1}
+      GPIOR07: {description: General Purpose IO Register 0 bit 7, bitOffset: 7, bitWidth: 1}
+  PLLCSR:
+    description: PLL Control And Status Register
+    addressOffset: 0x10
+    fields:
+      PLOCK: {description: PLL Lock Detector, bitOffset: 0, bitWidth: 1}
+      PLLE: {description: PLL Enable, bitOffset: 1, bitWidth: 1}
+      PLLF: {description: PLL Factor, bitOffset: 2, bitWidth: 1}
+  SMCR:
+    description: Sleep Mode Control Register
+    addressOffset: 0x1a
+    fields:
+      SE: {description: Sleep Enable, bitOffset: 0, bitWidth: 1}
+      SM: {description: Sleep Mode Select bits, bitOffset: 1, bitWidth: 3}
+  MCUSR:
+    description: MCU Status Register
+    addressOffset: 0x1b
+    fields:
+      PORF: {description: Power-on reset flag, bitOffset: 0, bitWidth: 1}
+      EXTRF: {description: External Reset Flag, bitOffset: 1, bitWidth: 1}
+      BORF: {description: Brown-out Reset Flag, bitOffset: 2, bitWidth: 1}
+      WDRF: {description: Watchdog Reset Flag, bitOffset: 3, bitWidth: 1}
+  MCUCR:
+    description: MCU Control Register
+    addressOffset: 0x1c
+    fields:
+      IVCE: {description: Interrupt Vector Change Enable, bitOffset: 0, bitWidth: 1}
+      IVSEL: {description: Interrupt Vector Select, bitOffset: 1, bitWidth: 1}
+      PUD: {description: Pull-up disable, bitOffset: 4, bitWidth: 1}
+      SPIPS: {description: SPI Pin Select, bitOffset: 7, bitWidth: 1}
+  SPMCSR:
+    description: Store Program Memory Control Register
+    addressOffset: 0x1e
+    fields:
+      SPMEN: {description: Store Program Memory Enable, bitOffset: 0, bitWidth: 1}
+      PGERS: {description: Page Erase, bitOffset: 1, bitWidth: 1}
+      PGWRT: {description: Page Write, bitOffset: 2, bitWidth: 1}
+      BLBSET: {description: Boot Lock Bit Set, bitOffset: 3, bitWidth: 1}
+      RWWSRE: {description: Read While Write section read enable, bitOffset: 4, bitWidth: 1}
+      SIGRD: {description: Signature Row Read, bitOffset: 5, bitWidth: 1}
+      RWWSB: {description: Read While Write Section Busy, bitOffset: 6, bitWidth: 1}
+      SPMIE: {description: SPM Interrupt Enable, bitOffset: 7, bitWidth: 1}
+  SP: {description: Stack Pointer, addressOffset: 0x24, size: 16}
+  SREG:
+    description: Status Register
+    addressOffset: 0x26
+    fields:
+      C: {description: Carry Flag, bitOffset: 0, bitWidth: 1}
+      Z: {description: Zero Flag, bitOffset: 1, bitWidth: 1}
+      N: {description: Negative Flag, bitOffset: 2, bitWidth: 1}
+      V: {description: "Two's Complement Overflow Flag", bitOffset: 3, bitWidth: 1}
+      S: {description: Sign Bit, bitOffset: 4, bitWidth: 1}
+      H: {description: Half Carry Flag, bitOffset: 5, bitWidth: 1}
+      T: {description: Bit Copy Storage, bitOffset: 6, bitWidth: 1}
+      I: {description: Global Interrupt Enable, bitOffset: 7, bitWidth: 1}
+  PRR:
+    description: Power Reduction Register
+    addressOffset: 0x2b
+    fields:
+      PRADC: {description: Power Reduction ADC, bitOffset: 0, bitWidth: 1}
+      PRLIN: {description: Power Reduction LIN UART, bitOffset: 1, bitWidth: 1}
+      PRSPI: {description: Power Reduction Serial Peripheral Interface, bitOffset: 2, bitWidth: 1}
+      PRTIM0: {description: Power Reduction Timer/Counter0, bitOffset: 3, bitWidth: 1}
+      PRTIM1: {description: Power Reduction Timer/Counter1, bitOffset: 4, bitWidth: 1}
+      PRPSC: {description: Power Reduction PSC, bitOffset: 5, bitWidth: 1}
+      PRCAN: {description: Power Reduction CAN, bitOffset: 6, bitWidth: 1}
+  OSCCAL: {description: Oscillator Calibration Value, addressOffset: 0x2d}
+SMCR:
+  SM:
+    IDLE: [0, Idle]
+    ADC: [1, ADC Noise Reduction (If Available)]
+    PDOWN: [2, Power Down]
+    STDBY: [6, Standby]

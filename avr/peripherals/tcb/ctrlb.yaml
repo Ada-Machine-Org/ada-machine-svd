@@ -1,0 +1,46 @@
+# SPDX-License-Identifier: Apache-2.0
+# Made by tools/import_avr.py. Do not edit: corrections go into patches/.
+_add:
+  CTRLB:
+    description: Control Register B
+    addressOffset: 0x1
+    resetValue: 0x0
+    fields:
+      CNTMODE: {description: Timer Mode, bitOffset: 0, bitWidth: 3, access: read-write}
+      CCMPEN: {description: Pin Output Enable, bitOffset: 4, bitWidth: 1, access: read-write}
+      CCMPINIT: {description: Pin Initial State, bitOffset: 5, bitWidth: 1, access: read-write}
+      ASYNC: {description: Asynchronous Enable, bitOffset: 6, bitWidth: 1, access: read-write}
+  EVCTRL:
+    description: Event Control
+    addressOffset: 0x4
+    resetValue: 0x0
+    fields:
+      CAPTEI: {description: Event Input Enable, bitOffset: 0, bitWidth: 1, access: read-write}
+      EDGE: {description: Event Edge, bitOffset: 4, bitWidth: 1, access: read-write}
+      FILTER: {description: Input Capture Noise Cancellation Filter, bitOffset: 6, bitWidth: 1, access: read-write}
+  STATUS:
+    description: Status
+    addressOffset: 0x7
+    access: read-only
+    resetValue: 0x0
+    fields:
+      RUN: {description: Run, bitOffset: 0, bitWidth: 1, access: read-only}
+  DBGCTRL:
+    description: Debug Control
+    addressOffset: 0x8
+    resetValue: 0x0
+    fields:
+      DBGRUN: {description: Debug Run, bitOffset: 0, bitWidth: 1, access: read-write}
+  TEMP: {description: Temporary Value, addressOffset: 0x9}
+  CNT: {description: Count, addressOffset: 0xa, size: 16, resetValue: 0x0}
+  CCMP: {description: Compare or Capture, addressOffset: 0xc, size: 16}
+CTRLB:
+  CNTMODE:
+    INT: [0, Periodic Interrupt]
+    TIMEOUT: [1, Periodic Timeout]
+    CAPT: [2, Input Capture Event]
+    FRQ: [3, Input Capture Frequency measurement]
+    PW: [4, Input Capture Pulse-Width measurement]
+    FRQPW: [5, Input Capture Frequency and Pulse-Width measurement]
+    SINGLE: [6, Single Shot]
+    PWM8: [7, "8-bit PWM"]

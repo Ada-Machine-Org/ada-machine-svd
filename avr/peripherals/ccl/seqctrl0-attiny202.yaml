@@ -1,0 +1,47 @@
+# SPDX-License-Identifier: Apache-2.0
+# Made by tools/import_avr.py. Do not edit: corrections go into patches/.
+_add:
+  SEQCTRL0:
+    description: Sequential Control 0
+    addressOffset: 0x1
+    resetValue: 0x0
+    fields:
+      SEQSEL: {description: Sequential Selection, bitOffset: 0, bitWidth: 3, access: read-write}
+  LUT0CTRLA:
+    description: LUT Control 0 A
+    addressOffset: 0x5
+    resetValue: 0x0
+    fields:
+      ENABLE: {description: LUT Enable, bitOffset: 0, bitWidth: 1, access: read-write}
+      OUTEN: {description: Output Enable, bitOffset: 3, bitWidth: 1, access: read-write}
+      FILTSEL: {description: Filter Selection, bitOffset: 4, bitWidth: 2, access: read-write}
+      CLKSRC: {description: Clock Source Selection, bitOffset: 6, bitWidth: 1, access: read-write}
+      EDGEDET: {description: Edge Detection Enable, bitOffset: 7, bitWidth: 1, access: read-write}
+  LUT1CTRLA:
+    description: LUT Control 1 A
+    addressOffset: 0x9
+    resetValue: 0x0
+    fields:
+      ENABLE: {description: LUT Enable, bitOffset: 0, bitWidth: 1, access: read-write}
+      OUTEN: {description: Output Enable, bitOffset: 3, bitWidth: 1, access: read-write}
+      FILTSEL: {description: Filter Selection, bitOffset: 4, bitWidth: 2, access: read-write}
+      CLKSRC: {description: Clock Source Selection, bitOffset: 6, bitWidth: 1, access: read-write}
+      EDGEDET: {description: Edge Detection Enable, bitOffset: 7, bitWidth: 1, access: read-write}
+SEQCTRL0:
+  SEQSEL:
+    DISABLE: [0, Sequential logic disabled]
+    DFF: [1, D FlipFlop]
+    JK: [2, JK FlipFlop]
+    LATCH: [3, D Latch]
+    RS: [4, RS Latch]
+"LUT0CTRLA,LUT1CTRLA":
+  FILTSEL:
+    DISABLE: [0, Filter disabled]
+    SYNCH: [1, Synchronizer enabled]
+    FILTER: [2, Filter enabled]
+  CLKSRC:
+    CLKPER: [0, CLK_PER is clocking the LUT]
+    IN2: [1, "IN[2] is clocking the LUT"]
+  EDGEDET:
+    DIS: [0, Edge detector is disabled]
+    EN: [1, Edge detector is enabled]
