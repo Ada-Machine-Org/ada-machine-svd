@@ -1,0 +1,14 @@
+# SPDX-License-Identifier: BSD-3-Clause
+# source: pico-sdk 2.3.1, hardware/regs/ssi.h: the SSI has "one combined interrupt line", with its mask in IMR, and
+#   XIP_IRQ is the only one in intctrl.h that this can be. XIP_CTRL, where the SVD has it, can't raise one: it has no
+#   mask and no flag. No document at hand says so in words.
+# status: unverified
+# owner: Ada-Machine-Org
+# devices: rp2040
+XIP_CTRL:
+  _delete:
+    _interrupts: [XIP_IRQ]
+SSI:
+  _add:
+    _interrupts:
+      XIP_IRQ: {description: The combined interrupt of the SSI, value: 6}

@@ -1,0 +1,73 @@
+# SPDX-License-Identifier: BSD-3-Clause
+# Made by tools/import_svd.py. Do not edit: corrections go into patches/.
+_add:
+  CSR:
+    description: Control and status register
+    addressOffset: 0x0
+    resetValue: 0x1206
+    fields:
+      BSWAP: {description: "Enable byte swapping of 32-bit values at the point they are committed to the SHA message scheduler. This block's bus interface assembles byte/halfword data into message words in little-endian order, so that DMAing the same buffer with different transfer sizes always gives the same result on a little-endian system like RP2350. However, when marshalling bytes into blocks, SHA expects that the first byte is the *most significant* in each message word. To resolve this, once the bus interface has accumulated 32 bits of data (either a word write, two halfword writes in little-endian order, or four byte writes in little-endian order) the final value can be byte-swapped before passing to the actual SHA core. This feature is enabled by default because using the SHA core to checksum byte buffers is expected to be more common than having preformatted SHA message words lying around.", bitOffset: 12, bitWidth: 1, access: read-write}
+      DMA_SIZE: {description: "Configure DREQ logic for the correct DMA data size. Must be configured before the DMA channel is triggered. The SHA-256 core's DREQ logic requests one entire block of data at once, since there is no FIFO, and data goes straight into the core's message schedule and digest hardware. Therefore, when transferring data with DMA, CSR_DMA_SIZE must be configured in advance so that the correct number of transfers can be requested per block.", bitOffset: 8, bitWidth: 2, access: read-write}
+      ERR_WDATA_NOT_RDY: {description: Set when a write occurs whilst the SHA-256 core is not ready for data (WDATA_RDY is low). Write one to clear., bitOffset: 4, bitWidth: 1, access: read-write, modifiedWriteValues: oneToClear}
+      SUM_VLD: {description: "If 1, the SHA-256 checksum presented in registers SUM0 through SUM7 is currently valid. Goes low when WDATA is first written, then returns high once 16 words have been written and the digest of the current 512-bit block has subsequently completed.", bitOffset: 2, bitWidth: 1, access: read-only}
+      WDATA_RDY: {description: "If 1, the SHA-256 core is ready to accept more data through the WDATA register. After writing 16 words, this flag will go low for 57 cycles whilst the core completes its digest.", bitOffset: 1, bitWidth: 1, access: read-only}
+      START: {description: "Write 1 to prepare the SHA-256 core for a new checksum. The SUMx registers are initialised to the proper values (fractional bits of square roots of first 8 primes) and internal counters are cleared. This immediately forces WDATA_RDY and SUM_VLD high. START must be written before initiating a DMA transfer to the SHA-256 core, because the core will always request 16 transfers at a time (1 512-bit block). Additionally, the DMA channel should be configured for a multiple of 16 32-bit transfers.", bitOffset: 0, bitWidth: 1, access: read-write, modifiedWriteValues: oneToClear}
+  WDATA:
+    description: Write data register
+    addressOffset: 0x4
+    resetValue: 0x0
+    fields:
+      WDATA: {description: "After pulsing START and writing 16 words of data to this register, WDATA_RDY will go low and the SHA-256 core will complete the digest of the current 512-bit block. Software is responsible for ensuring the data is correctly padded and terminated to a whole number of 512-bit blocks. After this, WDATA_RDY will return high, and more data can be written (if any). This register supports word, halfword and byte writes, so that DMA from non-word-aligned buffers can be supported. The total amount of data per block remains the same (16 words, 32 halfwords or 64 bytes) and byte/halfword transfers must not be mixed within a block.", bitOffset: 0, bitWidth: 32, access: write-only}
+  SUM0:
+    description: "256-bit checksum result. Contents are undefined when CSR_SUM_VLD is 0."
+    addressOffset: 0x8
+    resetValue: 0x0
+    fields:
+      SUM0: {bitOffset: 0, bitWidth: 32, access: read-only}
+  SUM1:
+    description: "256-bit checksum result. Contents are undefined when CSR_SUM_VLD is 0."
+    addressOffset: 0xc
+    resetValue: 0x0
+    fields:
+      SUM1: {bitOffset: 0, bitWidth: 32, access: read-only}
+  SUM2:
+    description: "256-bit checksum result. Contents are undefined when CSR_SUM_VLD is 0."
+    addressOffset: 0x10
+    resetValue: 0x0
+    fields:
+      SUM2: {bitOffset: 0, bitWidth: 32, access: read-only}
+  SUM3:
+    description: "256-bit checksum result. Contents are undefined when CSR_SUM_VLD is 0."
+    addressOffset: 0x14
+    resetValue: 0x0
+    fields:
+      SUM3: {bitOffset: 0, bitWidth: 32, access: read-only}
+  SUM4:
+    description: "256-bit checksum result. Contents are undefined when CSR_SUM_VLD is 0."
+    addressOffset: 0x18
+    resetValue: 0x0
+    fields:
+      SUM4: {bitOffset: 0, bitWidth: 32, access: read-only}
+  SUM5:
+    description: "256-bit checksum result. Contents are undefined when CSR_SUM_VLD is 0."
+    addressOffset: 0x1c
+    resetValue: 0x0
+    fields:
+      SUM5: {bitOffset: 0, bitWidth: 32, access: read-only}
+  SUM6:
+    description: "256-bit checksum result. Contents are undefined when CSR_SUM_VLD is 0."
+    addressOffset: 0x20
+    resetValue: 0x0
+    fields:
+      SUM6: {bitOffset: 0, bitWidth: 32, access: read-only}
+  SUM7:
+    description: "256-bit checksum result. Contents are undefined when CSR_SUM_VLD is 0."
+    addressOffset: 0x24
+    resetValue: 0x0
+    fields:
+      SUM7: {bitOffset: 0, bitWidth: 32, access: read-only}
+CSR:
+  DMA_SIZE:
+    V8bit: [0, ""]
+    V16bit: [1, ""]
+    V32bit: [2, ""]

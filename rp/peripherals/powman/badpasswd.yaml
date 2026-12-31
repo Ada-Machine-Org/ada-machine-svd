@@ -1,0 +1,467 @@
+# SPDX-License-Identifier: BSD-3-Clause
+# Made by tools/import_svd.py. Do not edit: corrections go into patches/.
+_add:
+  BADPASSWD:
+    description: Indicates a bad password has been used
+    addressOffset: 0x0
+    resetValue: 0x0
+    fields:
+      BADPASSWD: {bitOffset: 0, bitWidth: 1, access: read-write, modifiedWriteValues: oneToClear}
+  VREG_CTRL:
+    description: Voltage Regulator Control
+    addressOffset: 0x4
+    resetValue: 0x8050
+    fields:
+      RST_N: {description: "returns the regulator to its startup settings 0 - reset 1 - not reset (default)", bitOffset: 15, bitWidth: 1, access: read-write}
+      UNLOCK: {description: "unlocks the VREG control interface after power up 0 - Locked (default) 1 - Unlocked It cannot be relocked when it is unlocked.", bitOffset: 13, bitWidth: 1, access: read-write}
+      ISOLATE: {description: "isolates the VREG control interface 0 - not isolated (default) 1 - isolated", bitOffset: 12, bitWidth: 1, access: read-write}
+      DISABLE_VOLTAGE_LIMIT: {description: "0=not disabled, 1=enabled", bitOffset: 8, bitWidth: 1, access: read-write}
+      HT_TH: {description: "high temperature protection threshold regulator power transistors are disabled when junction temperature exceeds threshold 000 - 100C 001 - 105C 010 - 110C 011 - 115C 100 - 120C 101 - 125C 110 - 135C 111 - 150C", bitOffset: 4, bitWidth: 3, access: read-write}
+  VREG_STS:
+    description: Voltage Regulator Status
+    addressOffset: 0x8
+    resetValue: 0x0
+    fields:
+      VOUT_OK: {description: "output regulation status 0=not in regulation, 1=in regulation", bitOffset: 4, bitWidth: 1, access: read-only}
+      STARTUP: {description: "startup status 0=startup complete, 1=starting up", bitOffset: 0, bitWidth: 1, access: read-only}
+  VREG:
+    description: Voltage Regulator Settings
+    addressOffset: 0xc
+    resetValue: 0xb0
+    fields:
+      UPDATE_IN_PROGRESS: {description: regulator state is being updated writes to the vreg register will be ignored when this field is set, bitOffset: 15, bitWidth: 1, access: read-only}
+      VSEL: {description: "output voltage select the regulator output voltage is limited to 1.3V unless the voltage limit is disabled using the disable_voltage_limit field in the vreg_ctrl register 00000 - 0.55V 00001 - 0.60V 00010 - 0.65V 00011 - 0.70V 00100 - 0.75V 00101 - 0.80V 00110 - 0.85V 00111 - 0.90V 01000 - 0.95V 01001 - 1.00V 01010 - 1.05V 01011 - 1.10V (default) 01100 - 1.15V 01101 - 1.20V 01110 - 1.25V 01111 - 1.30V 10000 - 1.35V 10001 - 1.40V 10010 - 1.50V 10011 - 1.60V 10100 - 1.65V 10101 - 1.70V 10110 - 1.80V 10111 - 1.90V 11000 - 2.00V 11001 - 2.35V 11010 - 2.50V 11011 - 2.65V 11100 - 2.80V 11101 - 3.00V 11110 - 3.15V 11111 - 3.30V", bitOffset: 4, bitWidth: 5, access: read-write}
+      HIZ: {description: "high impedance mode select 0=not in high impedance mode, 1=in high impedance mode", bitOffset: 1, bitWidth: 1, access: read-write}
+  VREG_LP_ENTRY:
+    description: Voltage Regulator Low Power Entry Settings
+    addressOffset: 0x10
+    resetValue: 0xb4
+    fields:
+      VSEL: {description: "output voltage select the regulator output voltage is limited to 1.3V unless the voltage limit is disabled using the disable_voltage_limit field in the vreg_ctrl register 00000 - 0.55V 00001 - 0.60V 00010 - 0.65V 00011 - 0.70V 00100 - 0.75V 00101 - 0.80V 00110 - 0.85V 00111 - 0.90V 01000 - 0.95V 01001 - 1.00V 01010 - 1.05V 01011 - 1.10V (default) 01100 - 1.15V 01101 - 1.20V 01110 - 1.25V 01111 - 1.30V 10000 - 1.35V 10001 - 1.40V 10010 - 1.50V 10011 - 1.60V 10100 - 1.65V 10101 - 1.70V 10110 - 1.80V 10111 - 1.90V 11000 - 2.00V 11001 - 2.35V 11010 - 2.50V 11011 - 2.65V 11100 - 2.80V 11101 - 3.00V 11110 - 3.15V 11111 - 3.30V", bitOffset: 4, bitWidth: 5, access: read-write}
+      MODE: {description: "selects either normal (switching) mode or low power (linear) mode low power mode can only be selected for output voltages up to 1.3V 0 = normal mode (switching) 1 = low power mode (linear)", bitOffset: 2, bitWidth: 1, access: read-write}
+      HIZ: {description: "high impedance mode select 0=not in high impedance mode, 1=in high impedance mode", bitOffset: 1, bitWidth: 1, access: read-write}
+  VREG_LP_EXIT:
+    description: Voltage Regulator Low Power Exit Settings
+    addressOffset: 0x14
+    resetValue: 0xb0
+    fields:
+      VSEL: {description: "output voltage select the regulator output voltage is limited to 1.3V unless the voltage limit is disabled using the disable_voltage_limit field in the vreg_ctrl register 00000 - 0.55V 00001 - 0.60V 00010 - 0.65V 00011 - 0.70V 00100 - 0.75V 00101 - 0.80V 00110 - 0.85V 00111 - 0.90V 01000 - 0.95V 01001 - 1.00V 01010 - 1.05V 01011 - 1.10V (default) 01100 - 1.15V 01101 - 1.20V 01110 - 1.25V 01111 - 1.30V 10000 - 1.35V 10001 - 1.40V 10010 - 1.50V 10011 - 1.60V 10100 - 1.65V 10101 - 1.70V 10110 - 1.80V 10111 - 1.90V 11000 - 2.00V 11001 - 2.35V 11010 - 2.50V 11011 - 2.65V 11100 - 2.80V 11101 - 3.00V 11110 - 3.15V 11111 - 3.30V", bitOffset: 4, bitWidth: 5, access: read-write}
+      MODE: {description: "selects either normal (switching) mode or low power (linear) mode low power mode can only be selected for output voltages up to 1.3V 0 = normal mode (switching) 1 = low power mode (linear)", bitOffset: 2, bitWidth: 1, access: read-write}
+      HIZ: {description: "high impedance mode select 0=not in high impedance mode, 1=in high impedance mode", bitOffset: 1, bitWidth: 1, access: read-write}
+  BOD_CTRL:
+    description: Brown-out Detection Control
+    addressOffset: 0x18
+    resetValue: 0x0
+    fields:
+      ISOLATE: {description: "isolates the brown-out detection control interface 0 - not isolated (default) 1 - isolated", bitOffset: 12, bitWidth: 1, access: read-write}
+  BOD:
+    description: Brown-out Detection Settings
+    addressOffset: 0x1c
+    resetValue: 0xb1
+    fields:
+      VSEL: {description: "threshold select 00000 - 0.473V 00001 - 0.516V 00010 - 0.559V 00011 - 0.602V 00100 - 0.645VS 00101 - 0.688V 00110 - 0.731V 00111 - 0.774V 01000 - 0.817V 01001 - 0.860V (default) 01010 - 0.903V 01011 - 0.946V 01100 - 0.989V 01101 - 1.032V 01110 - 1.075V 01111 - 1.118V 10000 - 1.161 10001 - 1.204V", bitOffset: 4, bitWidth: 5, access: read-write}
+      EN: {description: "enable brown-out detection 0=not enabled, 1=enabled", bitOffset: 0, bitWidth: 1, access: read-write}
+  BOD_LP_ENTRY:
+    description: Brown-out Detection Low Power Entry Settings
+    addressOffset: 0x20
+    resetValue: 0xb0
+    fields:
+      VSEL: {description: "threshold select 00000 - 0.473V 00001 - 0.516V 00010 - 0.559V 00011 - 0.602V 00100 - 0.645VS 00101 - 0.688V 00110 - 0.731V 00111 - 0.774V 01000 - 0.817V 01001 - 0.860V (default) 01010 - 0.903V 01011 - 0.946V 01100 - 0.989V 01101 - 1.032V 01110 - 1.075V 01111 - 1.118V 10000 - 1.161 10001 - 1.204V", bitOffset: 4, bitWidth: 5, access: read-write}
+      EN: {description: "enable brown-out detection 0=not enabled, 1=enabled", bitOffset: 0, bitWidth: 1, access: read-write}
+  BOD_LP_EXIT:
+    description: Brown-out Detection Low Power Exit Settings
+    addressOffset: 0x24
+    resetValue: 0xb1
+    fields:
+      VSEL: {description: "threshold select 00000 - 0.473V 00001 - 0.516V 00010 - 0.559V 00011 - 0.602V 00100 - 0.645VS 00101 - 0.688V 00110 - 0.731V 00111 - 0.774V 01000 - 0.817V 01001 - 0.860V (default) 01010 - 0.903V 01011 - 0.946V 01100 - 0.989V 01101 - 1.032V 01110 - 1.075V 01111 - 1.118V 10000 - 1.161 10001 - 1.204V", bitOffset: 4, bitWidth: 5, access: read-write}
+      EN: {description: "enable brown-out detection 0=not enabled, 1=enabled", bitOffset: 0, bitWidth: 1, access: read-write}
+  LPOSC:
+    description: Low power oscillator control register.
+    addressOffset: 0x28
+    resetValue: 0x203
+    fields:
+      TRIM: {description: "Frequency trim - the trim step is typically 1% of the reset frequency, but can be up to 3%", bitOffset: 4, bitWidth: 6, access: read-write}
+      MODE: {description: This feature has been removed, bitOffset: 0, bitWidth: 2, access: read-write}
+  CHIP_RESET:
+    description: Chip reset control and status
+    addressOffset: 0x2c
+    resetValue: 0x0
+    fields:
+      HAD_WATCHDOG_RESET_PSM: {description: "Last reset was a watchdog timeout which was configured to reset the power-on state machine This resets: double_tap flag no DP no RPAP no rescue_flag no timer no powman no swcore no psm yes and does not change the power state", bitOffset: 28, bitWidth: 1, access: read-only}
+      HAD_HZD_SYS_RESET_REQ: {description: "Last reset was a system reset from the hazard debugger This resets: double_tap flag no DP no RPAP no rescue_flag no timer no powman no swcore no psm yes and does not change the power state", bitOffset: 27, bitWidth: 1, access: read-only}
+      HAD_GLITCH_DETECT: {description: "Last reset was due to a power supply glitch This resets: double_tap flag no DP no RPAP no rescue_flag no timer no powman no swcore no psm yes and does not change the power state", bitOffset: 26, bitWidth: 1, access: read-only}
+      HAD_SWCORE_PD: {description: "Last reset was a switched core powerdown This resets: double_tap flag no DP no RPAP no rescue_flag no timer no powman no swcore yes psm yes then starts the power sequencer", bitOffset: 25, bitWidth: 1, access: read-only}
+      HAD_WATCHDOG_RESET_SWCORE: {description: "Last reset was a watchdog timeout which was configured to reset the switched-core This resets: double_tap flag no DP no RPAP no rescue_flag no timer no powman no swcore yes psm yes then starts the power sequencer", bitOffset: 24, bitWidth: 1, access: read-only}
+      HAD_WATCHDOG_RESET_POWMAN: {description: "Last reset was a watchdog timeout which was configured to reset the power manager This resets: double_tap flag no DP no RPAP no rescue_flag no timer yes powman yes swcore yes psm yes then starts the power sequencer", bitOffset: 23, bitWidth: 1, access: read-only}
+      HAD_WATCHDOG_RESET_POWMAN_ASYNC: {description: "Last reset was a watchdog timeout which was configured to reset the power manager asynchronously This resets: double_tap flag no DP no RPAP no rescue_flag no timer yes powman yes swcore yes psm yes then starts the power sequencer", bitOffset: 22, bitWidth: 1, access: read-only}
+      HAD_RESCUE: {description: "Last reset was a rescue reset from the debugger This resets: double_tap flag no DP no RPAP no rescue_flag no, it sets this flag timer yes powman yes swcore yes psm yes then starts the power sequencer", bitOffset: 21, bitWidth: 1, access: read-only}
+      HAD_DP_RESET_REQ: {description: "Last reset was an reset request from the arm debugger This resets: double_tap flag no DP no RPAP no rescue_flag yes timer yes powman yes swcore yes psm yes then starts the power sequencer", bitOffset: 19, bitWidth: 1, access: read-only}
+      HAD_RUN_LOW: {description: "Last reset was from the RUN pin This resets: double_tap flag no DP yes RPAP yes rescue_flag yes timer yes powman yes swcore yes psm yes then starts the power sequencer", bitOffset: 18, bitWidth: 1, access: read-only}
+      HAD_BOR: {description: "Last reset was from the brown-out detection block This resets: double_tap flag yes DP yes RPAP yes rescue_flag yes timer yes powman yes swcore yes psm yes then starts the power sequencer", bitOffset: 17, bitWidth: 1, access: read-only}
+      HAD_POR: {description: "Last reset was from the power-on reset This resets: double_tap flag yes DP yes RPAP yes rescue_flag yes timer yes powman yes swcore yes psm yes then starts the power sequencer", bitOffset: 16, bitWidth: 1, access: read-only}
+      RESCUE_FLAG: {description: This is set by a rescue reset from the RP-AP. Its purpose is to halt before the bootrom before booting from flash in order to recover from a boot lock-up. The debugger can then attach once the bootrom has been halted and flash some working code that does not lock up., bitOffset: 4, bitWidth: 1, access: read-write, modifiedWriteValues: oneToClear}
+      DOUBLE_TAP: {description: This flag is set by double-tapping RUN. It tells bootcode to go into the bootloader., bitOffset: 0, bitWidth: 1, access: read-write}
+  WDSEL:
+    description: "Allows a watchdog reset to reset the internal state of powman in addition to the power-on state machine (PSM). Note that powman ignores watchdog resets that do not select at least the CLOCKS stage or earlier stages in the PSM. If using these bits, it's recommended to set PSM_WDSEL to all-ones in addition to the desired bits in this register. Failing to select CLOCKS or earlier will result in the POWMAN_WDSEL register having no effect."
+    addressOffset: 0x30
+    resetValue: 0x0
+    fields:
+      RESET_PSM: {description: "If set to 1, a watchdog reset will run the full power-on state machine (PSM) sequence From a user perspective it is the same as setting PSM_WDSEL_PROC_COLD From a hardware debug perspective it has the same effect as a reset from a glitch detector", bitOffset: 12, bitWidth: 1, access: read-write}
+      RESET_SWCORE: {description: "If set to 1, a watchdog reset will reset the switched core power domain and run the full power-on state machine (PSM) sequence From a user perspective it is the same as setting PSM_WDSEL_PROC_COLD From a hardware debug perspective it has the same effect as a power-on reset for the switched core power domain", bitOffset: 8, bitWidth: 1, access: read-write}
+      RESET_POWMAN: {description: "If set to 1, a watchdog reset will restore powman defaults, reset the timer, reset the switched core power domain and run the full power-on state machine (PSM) sequence This relies on clk_ref running. Use reset_powman_async if that may not be true", bitOffset: 4, bitWidth: 1, access: read-write}
+      RESET_POWMAN_ASYNC: {description: "If set to 1, a watchdog reset will restore powman defaults, reset the timer, reset the switched core domain and run the full power-on state machine (PSM) sequence This does not rely on clk_ref running", bitOffset: 0, bitWidth: 1, access: read-write}
+  SEQ_CFG:
+    description: "For configuration of the power sequencer Writes are ignored while POWMAN_STATE_CHANGING=1"
+    addressOffset: 0x34
+    resetValue: 0x1011f0
+    fields:
+      USING_FAST_POWCK: {description: "0 indicates the POWMAN clock is running from the low power oscillator (32kHz) 1 indicates the POWMAN clock is running from the reference clock (2-50MHz)", bitOffset: 20, bitWidth: 1, access: read-only}
+      USING_BOD_LP: {description: "Indicates the brown-out detector (BOD) mode 0 = BOD high power mode which is the default 1 = BOD low power mode", bitOffset: 17, bitWidth: 1, access: read-only}
+      USING_VREG_LP: {description: "Indicates the voltage regulator (VREG) mode 0 = VREG high power mode which is the default 1 = VREG low power mode", bitOffset: 16, bitWidth: 1, access: read-only}
+      USE_FAST_POWCK: {description: selects the reference clock (clk_ref) as the source of the POWMAN clock when switched-core is powered. The POWMAN clock always switches to the slow clock (lposc) when switched-core is powered down because the fast clock stops running. 0 always run the POWMAN clock from the slow clock (lposc) 1 run the POWMAN clock from the fast clock when available This setting takes effect when a power up sequence is next run, bitOffset: 12, bitWidth: 1, access: read-write}
+      RUN_LPOSC_IN_LP: {description: "Set to 0 to stop the low power osc when the switched-core is powered down, which is unwise if using it to clock the timer This setting takes effect when the swcore is next powered down", bitOffset: 8, bitWidth: 1, access: read-write}
+      USE_BOD_HP: {description: Set to 0 to prevent automatic switching to bod high power mode when switched-core is powered up This setting takes effect when the swcore is next powered up, bitOffset: 7, bitWidth: 1, access: read-write}
+      USE_BOD_LP: {description: Set to 0 to prevent automatic switching to bod low power mode when switched-core is powered down This setting takes effect when the swcore is next powered down, bitOffset: 6, bitWidth: 1, access: read-write}
+      USE_VREG_HP: {description: Set to 0 to prevent automatic switching to vreg high power mode when switched-core is powered up This setting takes effect when the swcore is next powered up, bitOffset: 5, bitWidth: 1, access: read-write}
+      USE_VREG_LP: {description: Set to 0 to prevent automatic switching to vreg low power mode when switched-core is powered down This setting takes effect when the swcore is next powered down, bitOffset: 4, bitWidth: 1, access: read-write}
+      HW_PWRUP_SRAM0: {description: "Specifies the power state of SRAM0 when powering up swcore from a low power state (P1.xxx) to a high power state (P0.0xx). 0=power-up 1=no change", bitOffset: 1, bitWidth: 1, access: read-write}
+      HW_PWRUP_SRAM1: {description: "Specifies the power state of SRAM1 when powering up swcore from a low power state (P1.xxx) to a high power state (P0.0xx). 0=power-up 1=no change", bitOffset: 0, bitWidth: 1, access: read-write}
+  STATE:
+    description: "This register controls the power state of the 4 power domains. The current power state is indicated in POWMAN_STATE_CURRENT which is read-only. To change the state, write to POWMAN_STATE_REQ. The coding of POWMAN_STATE_CURRENT & POWMAN_STATE_REQ corresponds to the power states defined in the datasheet: bit 3 = SWCORE bit 2 = XIP cache bit 1 = SRAM0 bit 0 = SRAM1 0 = powered up 1 = powered down When POWMAN_STATE_REQ is written, the POWMAN_STATE_WAITING flag is set while the Power Manager determines what is required. If an invalid transition is requested the Power Manager will still register the request in POWMAN_STATE_REQ but will also set the POWMAN_BAD_REQ flag. It will then implement the power-up requests and ignore the power down requests. To do nothing would risk entering an unrecoverable lock-up state. Invalid requests are: any combination of power up and power down requests any request that results in swcore being powered and xip unpowered If the request is to power down the switched-core domain then POWMAN_STATE_WAITING stays active until the processors halt. During this time the POWMAN_STATE_REQ field can be re-written to change or cancel the request. When the power state transition begins the POWMAN_STATE_WAITING_flag is cleared, the POWMAN_STATE_CHANGING flag is set and POWMAN register writes are ignored until the transition completes."
+    addressOffset: 0x38
+    resetValue: 0xf
+    fields:
+      CHANGING: {description: Indicates a power state change is in progress, bitOffset: 13, bitWidth: 1, access: read-only}
+      WAITING: {description: Indicates the power manager has received a state change request and is waiting for other actions to complete before executing it, bitOffset: 12, bitWidth: 1, access: read-only}
+      BAD_HW_REQ: {description: "Invalid hardware initiated state request, power up requests actioned, power down requests ignored", bitOffset: 11, bitWidth: 1, access: read-only}
+      BAD_SW_REQ: {description: Invalid software initiated state request ignored, bitOffset: 10, bitWidth: 1, access: read-only}
+      PWRUP_WHILE_WAITING: {description: Indicates that a power state change request was ignored because of a pending power state change request, bitOffset: 9, bitWidth: 1, access: read-write, modifiedWriteValues: oneToClear}
+      REQ_IGNORED: {description: Indicates that a software state change request was ignored because it clashed with an ongoing hardware or debugger request, bitOffset: 8, bitWidth: 1, access: read-write, modifiedWriteValues: oneToClear}
+      REQ: {description: This is written by software or hardware to request a new power state, bitOffset: 4, bitWidth: 4, access: read-write}
+      CURRENT: {description: Indicates the current power state, bitOffset: 0, bitWidth: 4, access: read-only}
+  POW_FASTDIV:
+    addressOffset: 0x3c
+    resetValue: 0x40
+    fields:
+      POW_FASTDIV: {description: divides the POWMAN clock to provide a tick for the delay module and state machines when clk_pow is running from the slow clock it is not divided when clk_pow is running from the fast clock it is divided by tick_div, bitOffset: 0, bitWidth: 11, access: read-write}
+  POW_DELAY:
+    description: power state machine delays
+    addressOffset: 0x40
+    resetValue: 0x2011
+    fields:
+      SRAM_STEP: {description: "timing between the sram0 and sram1 power state machine steps measured in units of the powman tick period (>=1us), 0 gives a delay of 1 unit", bitOffset: 8, bitWidth: 8, access: read-write}
+      XIP_STEP: {description: "timing between the xip power state machine steps measured in units of the lposc period, 0 gives a delay of 1 unit", bitOffset: 4, bitWidth: 4, access: read-write}
+      SWCORE_STEP: {description: "timing between the swcore power state machine steps measured in units of the lposc period, 0 gives a delay of 1 unit", bitOffset: 0, bitWidth: 4, access: read-write}
+  EXT_CTRL0:
+    description: Configures a gpio as a power mode aware control output
+    addressOffset: 0x44
+    resetValue: 0x3f
+    fields:
+      LP_EXIT_STATE: {description: output level when exiting the low power state, bitOffset: 14, bitWidth: 1, access: read-write}
+      LP_ENTRY_STATE: {description: output level when entering the low power state, bitOffset: 13, bitWidth: 1, access: read-write}
+      INIT_STATE: {bitOffset: 12, bitWidth: 1, access: read-write}
+      INIT: {bitOffset: 8, bitWidth: 1, access: read-write}
+      GPIO_SELECT: {description: "selects from gpio 0->30 set to 31 to disable this feature", bitOffset: 0, bitWidth: 6, access: read-write}
+  EXT_CTRL1:
+    description: Configures a gpio as a power mode aware control output
+    addressOffset: 0x48
+    resetValue: 0x3f
+    fields:
+      LP_EXIT_STATE: {description: output level when exiting the low power state, bitOffset: 14, bitWidth: 1, access: read-write}
+      LP_ENTRY_STATE: {description: output level when entering the low power state, bitOffset: 13, bitWidth: 1, access: read-write}
+      INIT_STATE: {bitOffset: 12, bitWidth: 1, access: read-write}
+      INIT: {bitOffset: 8, bitWidth: 1, access: read-write}
+      GPIO_SELECT: {description: "selects from gpio 0->30 set to 31 to disable this feature", bitOffset: 0, bitWidth: 6, access: read-write}
+  EXT_TIME_REF:
+    description: "Select a GPIO to use as a time reference, the source can be used to drive the low power clock at 32kHz, or to provide a 1ms tick to the timer, or provide a 1Hz tick to the timer. The tick selection is controlled by the POWMAN_TIMER register."
+    addressOffset: 0x4c
+    resetValue: 0x0
+    fields:
+      DRIVE_LPCK: {description: "Use the selected GPIO to drive the 32kHz low power clock, in place of LPOSC. This field must only be written when POWMAN_TIMER_RUN=0", bitOffset: 4, bitWidth: 1, access: read-write}
+      SOURCE_SEL: {bitOffset: 0, bitWidth: 2, access: read-write}
+  LPOSC_FREQ_KHZ_INT:
+    description: Informs the AON Timer of the integer component of the clock frequency when running off the LPOSC.
+    addressOffset: 0x50
+    resetValue: 0x20
+    fields:
+      LPOSC_FREQ_KHZ_INT: {description: "Integer component of the LPOSC or GPIO clock source frequency in kHz. Default = 32 This field must only be written when POWMAN_TIMER_RUN=0 or POWMAN_TIMER_USING_XOSC=1", bitOffset: 0, bitWidth: 6, access: read-write}
+  LPOSC_FREQ_KHZ_FRAC:
+    description: Informs the AON Timer of the fractional component of the clock frequency when running off the LPOSC.
+    addressOffset: 0x54
+    resetValue: 0xc49c
+    fields:
+      LPOSC_FREQ_KHZ_FRAC: {description: "Fractional component of the LPOSC or GPIO clock source frequency in kHz. Default = 0.768 This field must only be written when POWMAN_TIMER_RUN=0 or POWMAN_TIMER_USING_XOSC=1", bitOffset: 0, bitWidth: 16, access: read-write}
+  XOSC_FREQ_KHZ_INT:
+    description: Informs the AON Timer of the integer component of the clock frequency when running off the XOSC.
+    addressOffset: 0x58
+    resetValue: 0x2ee0
+    fields:
+      XOSC_FREQ_KHZ_INT: {description: "Integer component of the XOSC frequency in kHz. Default = 12000 Must be >1 This field must only be written when POWMAN_TIMER_RUN=0 or POWMAN_TIMER_USING_XOSC=0", bitOffset: 0, bitWidth: 16, access: read-write}
+  XOSC_FREQ_KHZ_FRAC:
+    description: Informs the AON Timer of the fractional component of the clock frequency when running off the XOSC.
+    addressOffset: 0x5c
+    resetValue: 0x0
+    fields:
+      XOSC_FREQ_KHZ_FRAC: {description: "Fractional component of the XOSC frequency in kHz. This field must only be written when POWMAN_TIMER_RUN=0 or POWMAN_TIMER_USING_XOSC=0", bitOffset: 0, bitWidth: 16, access: read-write}
+  SET_TIME_63TO48:
+    addressOffset: 0x60
+    resetValue: 0x0
+    fields:
+      SET_TIME_63TO48: {description: "For setting the time, do not use for reading the time, use POWMAN_READ_TIME_UPPER and POWMAN_READ_TIME_LOWER. This field must only be written when POWMAN_TIMER_RUN=0", bitOffset: 0, bitWidth: 16, access: read-write}
+  SET_TIME_47TO32:
+    addressOffset: 0x64
+    resetValue: 0x0
+    fields:
+      SET_TIME_47TO32: {description: "For setting the time, do not use for reading the time, use POWMAN_READ_TIME_UPPER and POWMAN_READ_TIME_LOWER. This field must only be written when POWMAN_TIMER_RUN=0", bitOffset: 0, bitWidth: 16, access: read-write}
+  SET_TIME_31TO16:
+    addressOffset: 0x68
+    resetValue: 0x0
+    fields:
+      SET_TIME_31TO16: {description: "For setting the time, do not use for reading the time, use POWMAN_READ_TIME_UPPER and POWMAN_READ_TIME_LOWER. This field must only be written when POWMAN_TIMER_RUN=0", bitOffset: 0, bitWidth: 16, access: read-write}
+  SET_TIME_15TO0:
+    addressOffset: 0x6c
+    resetValue: 0x0
+    fields:
+      SET_TIME_15TO0: {description: "For setting the time, do not use for reading the time, use POWMAN_READ_TIME_UPPER and POWMAN_READ_TIME_LOWER. This field must only be written when POWMAN_TIMER_RUN=0", bitOffset: 0, bitWidth: 16, access: read-write}
+  READ_TIME_UPPER:
+    addressOffset: 0x70
+    resetValue: 0x0
+    fields:
+      READ_TIME_UPPER: {description: "For reading bits 63:32 of the timer. When reading all 64 bits it is possible for the LOWER count to rollover during the read. It is recommended to read UPPER, then LOWER, then re-read UPPER and, if it has changed, re-read LOWER.", bitOffset: 0, bitWidth: 32, access: read-only}
+  READ_TIME_LOWER:
+    addressOffset: 0x74
+    resetValue: 0x0
+    fields:
+      READ_TIME_LOWER: {description: "For reading bits 31:0 of the timer.", bitOffset: 0, bitWidth: 32, access: read-only}
+  ALARM_TIME_63TO48:
+    addressOffset: 0x78
+    resetValue: 0x0
+    fields:
+      ALARM_TIME_63TO48: {description: "This field must only be written when POWMAN_ALARM_ENAB=0", bitOffset: 0, bitWidth: 16, access: read-write}
+  ALARM_TIME_47TO32:
+    addressOffset: 0x7c
+    resetValue: 0x0
+    fields:
+      ALARM_TIME_47TO32: {description: "This field must only be written when POWMAN_ALARM_ENAB=0", bitOffset: 0, bitWidth: 16, access: read-write}
+  ALARM_TIME_31TO16:
+    addressOffset: 0x80
+    resetValue: 0x0
+    fields:
+      ALARM_TIME_31TO16: {description: "This field must only be written when POWMAN_ALARM_ENAB=0", bitOffset: 0, bitWidth: 16, access: read-write}
+  ALARM_TIME_15TO0:
+    addressOffset: 0x84
+    resetValue: 0x0
+    fields:
+      ALARM_TIME_15TO0: {description: "This field must only be written when POWMAN_ALARM_ENAB=0", bitOffset: 0, bitWidth: 16, access: read-write}
+  TIMER:
+    addressOffset: 0x88
+    resetValue: 0x0
+    fields:
+      USING_GPIO_1HZ: {description: Timer is synchronised to a 1hz gpio source, bitOffset: 19, bitWidth: 1, access: read-only}
+      USING_GPIO_1KHZ: {description: Timer is running from a 1khz gpio source, bitOffset: 18, bitWidth: 1, access: read-only}
+      USING_LPOSC: {description: Timer is running from lposc, bitOffset: 17, bitWidth: 1, access: read-only}
+      USING_XOSC: {description: Timer is running from xosc, bitOffset: 16, bitWidth: 1, access: read-only}
+      USE_GPIO_1HZ: {description: Selects the gpio source as the reference for the sec counter. The msec counter will continue to use the lposc or xosc reference., bitOffset: 13, bitWidth: 1, access: read-write}
+      USE_GPIO_1KHZ: {description: switch to gpio as the source of the 1kHz timer tick, bitOffset: 10, bitWidth: 1, access: read-write, modifiedWriteValues: oneToClear}
+      USE_XOSC: {description: switch to xosc as the source of the 1kHz timer tick, bitOffset: 9, bitWidth: 1, access: read-write, modifiedWriteValues: oneToClear}
+      USE_LPOSC: {description: Switch to lposc as the source of the 1kHz timer tick, bitOffset: 8, bitWidth: 1, access: read-write, modifiedWriteValues: oneToClear}
+      ALARM: {description: Alarm has fired. Write to 1 to clear the alarm., bitOffset: 6, bitWidth: 1, access: read-write, modifiedWriteValues: oneToClear}
+      PWRUP_ON_ALARM: {description: Alarm wakes the chip from low power mode, bitOffset: 5, bitWidth: 1, access: read-write}
+      ALARM_ENAB: {description: Enables the alarm. The alarm must be disabled while writing the alarm time., bitOffset: 4, bitWidth: 1, access: read-write}
+      CLEAR: {description: "Clears the timer, does not disable the timer and does not affect the alarm. This control can be written at any time.", bitOffset: 2, bitWidth: 1, access: read-write, modifiedWriteValues: oneToClear}
+      RUN: {description: "Timer enable. Setting this bit loads the timer with the values within the SET_TIME registers, and causes the timer to begin counting up. Clearing this bit stops the timer from counting. Before enabling the timer, set the POWMAN_LPOSC_FREQ* and POWMAN_XOSC_FREQ* registers to configure the count rate, and initialise the current time by writing to SET_TIME_63TO48 through SET_TIME_15TO0. You must not write to the SET_TIME_x registers when the timer is running. Once configured, start the timer by setting POWMAN_TIMER_RUN=1. This will start the timer running from the LPOSC. When the XOSC is available switch the reference clock to XOSC then select it as the timer clock by setting POWMAN_TIMER_USE_XOSC=1", bitOffset: 1, bitWidth: 1, access: read-write}
+      NONSEC_WRITE: {description: Control whether Non-secure software can write to the timer registers. All other registers are hardwired to be inaccessible to Non-secure., bitOffset: 0, bitWidth: 1, access: read-write}
+  PWRUP0:
+    description: "4 GPIO powerup events can be configured to wake the chip up from a low power state. The pwrups are level/edge sensitive and can be set to trigger on a high/rising or low/falling event The number of gpios available depends on the package option. An invalid selection will be ignored source = 0 selects gpio0 . . source = 47 selects gpio47 source = 48 selects qspi_ss source = 49 selects qspi_sd0 source = 50 selects qspi_sd1 source = 51 selects qspi_sd2 source = 52 selects qspi_sd3 source = 53 selects qspi_sclk level = 0 triggers the pwrup when the source is low level = 1 triggers the pwrup when the source is high"
+    addressOffset: 0x8c
+    resetValue: 0x3f
+    fields:
+      RAW_STATUS: {description: "Value of selected gpio pin (only if enable == 1)", bitOffset: 10, bitWidth: 1, access: read-only}
+      STATUS: {description: Status of gpio wakeup. Write to 1 to clear a latched edge detect., bitOffset: 9, bitWidth: 1, access: read-write, modifiedWriteValues: oneToClear}
+      MODE: {description: Edge or level detect. Edge will detect a 0 to 1 transition (or 1 to 0 transition). Level will detect a 1 or 0. Both types of event get latched into the current_pwrup_req register., bitOffset: 8, bitWidth: 1, access: read-write}
+      DIRECTION: {bitOffset: 7, bitWidth: 1, access: read-write}
+      ENABLE: {description: Set to 1 to enable the wakeup source. Set to 0 to disable the wakeup source and clear a pending wakeup event. If using edge detect a latched edge needs to be cleared by writing 1 to the status register also., bitOffset: 6, bitWidth: 1, access: read-write}
+      SOURCE: {bitOffset: 0, bitWidth: 6, access: read-write}
+  PWRUP1:
+    description: "4 GPIO powerup events can be configured to wake the chip up from a low power state. The pwrups are level/edge sensitive and can be set to trigger on a high/rising or low/falling event The number of gpios available depends on the package option. An invalid selection will be ignored source = 0 selects gpio0 . . source = 47 selects gpio47 source = 48 selects qspi_ss source = 49 selects qspi_sd0 source = 50 selects qspi_sd1 source = 51 selects qspi_sd2 source = 52 selects qspi_sd3 source = 53 selects qspi_sclk level = 0 triggers the pwrup when the source is low level = 1 triggers the pwrup when the source is high"
+    addressOffset: 0x90
+    resetValue: 0x3f
+    fields:
+      RAW_STATUS: {description: "Value of selected gpio pin (only if enable == 1)", bitOffset: 10, bitWidth: 1, access: read-only}
+      STATUS: {description: Status of gpio wakeup. Write to 1 to clear a latched edge detect., bitOffset: 9, bitWidth: 1, access: read-write, modifiedWriteValues: oneToClear}
+      MODE: {description: Edge or level detect. Edge will detect a 0 to 1 transition (or 1 to 0 transition). Level will detect a 1 or 0. Both types of event get latched into the current_pwrup_req register., bitOffset: 8, bitWidth: 1, access: read-write}
+      DIRECTION: {bitOffset: 7, bitWidth: 1, access: read-write}
+      ENABLE: {description: Set to 1 to enable the wakeup source. Set to 0 to disable the wakeup source and clear a pending wakeup event. If using edge detect a latched edge needs to be cleared by writing 1 to the status register also., bitOffset: 6, bitWidth: 1, access: read-write}
+      SOURCE: {bitOffset: 0, bitWidth: 6, access: read-write}
+  PWRUP2:
+    description: "4 GPIO powerup events can be configured to wake the chip up from a low power state. The pwrups are level/edge sensitive and can be set to trigger on a high/rising or low/falling event The number of gpios available depends on the package option. An invalid selection will be ignored source = 0 selects gpio0 . . source = 47 selects gpio47 source = 48 selects qspi_ss source = 49 selects qspi_sd0 source = 50 selects qspi_sd1 source = 51 selects qspi_sd2 source = 52 selects qspi_sd3 source = 53 selects qspi_sclk level = 0 triggers the pwrup when the source is low level = 1 triggers the pwrup when the source is high"
+    addressOffset: 0x94
+    resetValue: 0x3f
+    fields:
+      RAW_STATUS: {description: "Value of selected gpio pin (only if enable == 1)", bitOffset: 10, bitWidth: 1, access: read-only}
+      STATUS: {description: Status of gpio wakeup. Write to 1 to clear a latched edge detect., bitOffset: 9, bitWidth: 1, access: read-write, modifiedWriteValues: oneToClear}
+      MODE: {description: Edge or level detect. Edge will detect a 0 to 1 transition (or 1 to 0 transition). Level will detect a 1 or 0. Both types of event get latched into the current_pwrup_req register., bitOffset: 8, bitWidth: 1, access: read-write}
+      DIRECTION: {bitOffset: 7, bitWidth: 1, access: read-write}
+      ENABLE: {description: Set to 1 to enable the wakeup source. Set to 0 to disable the wakeup source and clear a pending wakeup event. If using edge detect a latched edge needs to be cleared by writing 1 to the status register also., bitOffset: 6, bitWidth: 1, access: read-write}
+      SOURCE: {bitOffset: 0, bitWidth: 6, access: read-write}
+  PWRUP3:
+    description: "4 GPIO powerup events can be configured to wake the chip up from a low power state. The pwrups are level/edge sensitive and can be set to trigger on a high/rising or low/falling event The number of gpios available depends on the package option. An invalid selection will be ignored source = 0 selects gpio0 . . source = 47 selects gpio47 source = 48 selects qspi_ss source = 49 selects qspi_sd0 source = 50 selects qspi_sd1 source = 51 selects qspi_sd2 source = 52 selects qspi_sd3 source = 53 selects qspi_sclk level = 0 triggers the pwrup when the source is low level = 1 triggers the pwrup when the source is high"
+    addressOffset: 0x98
+    resetValue: 0x3f
+    fields:
+      RAW_STATUS: {description: "Value of selected gpio pin (only if enable == 1)", bitOffset: 10, bitWidth: 1, access: read-only}
+      STATUS: {description: Status of gpio wakeup. Write to 1 to clear a latched edge detect., bitOffset: 9, bitWidth: 1, access: read-write, modifiedWriteValues: oneToClear}
+      MODE: {description: Edge or level detect. Edge will detect a 0 to 1 transition (or 1 to 0 transition). Level will detect a 1 or 0. Both types of event get latched into the current_pwrup_req register., bitOffset: 8, bitWidth: 1, access: read-write}
+      DIRECTION: {bitOffset: 7, bitWidth: 1, access: read-write}
+      ENABLE: {description: Set to 1 to enable the wakeup source. Set to 0 to disable the wakeup source and clear a pending wakeup event. If using edge detect a latched edge needs to be cleared by writing 1 to the status register also., bitOffset: 6, bitWidth: 1, access: read-write}
+      SOURCE: {bitOffset: 0, bitWidth: 6, access: read-write}
+  CURRENT_PWRUP_REQ:
+    description: "Indicates current powerup request state pwrup events can be cleared by removing the enable from the pwrup register. The alarm pwrup req can be cleared by clearing timer.alarm_enab 0 = chip reset, for the source of the last reset see POWMAN_CHIP_RESET 1 = pwrup0 2 = pwrup1 3 = pwrup2 4 = pwrup3 5 = coresight_pwrup 6 = alarm_pwrup"
+    addressOffset: 0x9c
+    resetValue: 0x0
+    fields:
+      CURRENT_PWRUP_REQ: {bitOffset: 0, bitWidth: 7, access: read-only}
+  LAST_SWCORE_PWRUP:
+    description: "Indicates which pwrup source triggered the last switched-core power up 0 = chip reset, for the source of the last reset see POWMAN_CHIP_RESET 1 = pwrup0 2 = pwrup1 3 = pwrup2 4 = pwrup3 5 = coresight_pwrup 6 = alarm_pwrup"
+    addressOffset: 0xa0
+    resetValue: 0x0
+    fields:
+      LAST_SWCORE_PWRUP: {bitOffset: 0, bitWidth: 7, access: read-only}
+  DBG_PWRCFG:
+    addressOffset: 0xa4
+    resetValue: 0x0
+    fields:
+      IGNORE: {description: Ignore pwrup req from debugger. If pwrup req is asserted then this will prevent power down and set powerdown blocked. Set ignore to stop paying attention to pwrup_req, bitOffset: 0, bitWidth: 1, access: read-write}
+  BOOTDIS:
+    description: "Tell the bootrom to ignore the BOOT0..3 registers following the next PSM reset (e.g. the next core power down/up). If an early boot stage has soft-locked some OTP pages in order to protect their contents from later stages, there is a risk that Secure code running at a later stage can unlock the pages by powering the core up and down. This register can be used to ensure that the bootloader runs as normal on the next power up, preventing Secure code at a later stage from accessing OTP in its unlocked state. Should be used in conjunction with the OTP BOOTDIS register."
+    addressOffset: 0xa8
+    resetValue: 0x0
+    fields:
+      NEXT: {description: "This flag always ORs writes into its current contents. It can be set but not cleared by software. The BOOTDIS_NEXT bit is OR'd into the BOOTDIS_NOW bit when the core is powered down. Simultaneously, the BOOTDIS_NEXT bit is cleared. Setting this bit means that the BOOT0..3 registers will be ignored following the next reset of the PSM by powman. This flag should be set by an early boot stage that has soft-locked OTP pages, to prevent later stages from unlocking it by power cycling.", bitOffset: 1, bitWidth: 1, access: read-write}
+      NOW: {description: "When powman resets the PSM, the current value of BOOTDIS_NEXT is OR'd into BOOTDIS_NOW, and BOOTDIS_NEXT is cleared. The bootrom checks this flag before reading the BOOT0..3 registers. If it is set, the bootrom clears it, and ignores the BOOT registers. This prevents Secure software from diverting the boot path before a bootloader has had the chance to soft lock OTP pages containing sensitive data.", bitOffset: 0, bitWidth: 1, access: read-write, modifiedWriteValues: oneToClear}
+  DBGCONFIG:
+    addressOffset: 0xac
+    resetValue: 0x0
+    fields:
+      DP_INSTID: {description: Configure DP instance ID for SWD multidrop selection. Recommend that this is NOT changed until you require debug access in multi-chip environment, bitOffset: 0, bitWidth: 4, access: read-write}
+  SCRATCH0:
+    description: Scratch register. Information persists in low power mode
+    addressOffset: 0xb0
+    resetValue: 0x0
+    fields:
+      SCRATCH0: {bitOffset: 0, bitWidth: 32, access: read-write}
+  SCRATCH1:
+    description: Scratch register. Information persists in low power mode
+    addressOffset: 0xb4
+    resetValue: 0x0
+    fields:
+      SCRATCH1: {bitOffset: 0, bitWidth: 32, access: read-write}
+  SCRATCH2:
+    description: Scratch register. Information persists in low power mode
+    addressOffset: 0xb8
+    resetValue: 0x0
+    fields:
+      SCRATCH2: {bitOffset: 0, bitWidth: 32, access: read-write}
+  SCRATCH3:
+    description: Scratch register. Information persists in low power mode
+    addressOffset: 0xbc
+    resetValue: 0x0
+    fields:
+      SCRATCH3: {bitOffset: 0, bitWidth: 32, access: read-write}
+  SCRATCH4:
+    description: Scratch register. Information persists in low power mode
+    addressOffset: 0xc0
+    resetValue: 0x0
+    fields:
+      SCRATCH4: {bitOffset: 0, bitWidth: 32, access: read-write}
+  SCRATCH5:
+    description: Scratch register. Information persists in low power mode
+    addressOffset: 0xc4
+    resetValue: 0x0
+    fields:
+      SCRATCH5: {bitOffset: 0, bitWidth: 32, access: read-write}
+  SCRATCH6:
+    description: Scratch register. Information persists in low power mode
+    addressOffset: 0xc8
+    resetValue: 0x0
+    fields:
+      SCRATCH6: {bitOffset: 0, bitWidth: 32, access: read-write}
+  SCRATCH7:
+    description: Scratch register. Information persists in low power mode
+    addressOffset: 0xcc
+    resetValue: 0x0
+    fields:
+      SCRATCH7: {bitOffset: 0, bitWidth: 32, access: read-write}
+  BOOT0:
+    description: Scratch register. Information persists in low power mode
+    addressOffset: 0xd0
+    resetValue: 0x0
+    fields:
+      BOOT0: {bitOffset: 0, bitWidth: 32, access: read-write}
+  BOOT1:
+    description: Scratch register. Information persists in low power mode
+    addressOffset: 0xd4
+    resetValue: 0x0
+    fields:
+      BOOT1: {bitOffset: 0, bitWidth: 32, access: read-write}
+  BOOT2:
+    description: Scratch register. Information persists in low power mode
+    addressOffset: 0xd8
+    resetValue: 0x0
+    fields:
+      BOOT2: {bitOffset: 0, bitWidth: 32, access: read-write}
+  BOOT3:
+    description: Scratch register. Information persists in low power mode
+    addressOffset: 0xdc
+    resetValue: 0x0
+    fields:
+      BOOT3: {bitOffset: 0, bitWidth: 32, access: read-write}
+  INTR:
+    description: Raw Interrupts
+    addressOffset: 0xe0
+    resetValue: 0x0
+    fields:
+      PWRUP_WHILE_WAITING: {description: Source is state.pwrup_while_waiting, bitOffset: 3, bitWidth: 1, access: read-only}
+      STATE_REQ_IGNORED: {description: Source is state.req_ignored, bitOffset: 2, bitWidth: 1, access: read-only}
+      TIMER: {bitOffset: 1, bitWidth: 1, access: read-only}
+      VREG_OUTPUT_LOW: {bitOffset: 0, bitWidth: 1, access: read-write, modifiedWriteValues: oneToClear}
+  INTE:
+    description: Interrupt Enable
+    addressOffset: 0xe4
+    resetValue: 0x0
+    fields:
+      PWRUP_WHILE_WAITING: {description: Source is state.pwrup_while_waiting, bitOffset: 3, bitWidth: 1, access: read-write}
+      STATE_REQ_IGNORED: {description: Source is state.req_ignored, bitOffset: 2, bitWidth: 1, access: read-write}
+      TIMER: {bitOffset: 1, bitWidth: 1, access: read-write}
+      VREG_OUTPUT_LOW: {bitOffset: 0, bitWidth: 1, access: read-write}
+  INTF:
+    description: Interrupt Force
+    addressOffset: 0xe8
+    resetValue: 0x0
+    fields:
+      PWRUP_WHILE_WAITING: {description: Source is state.pwrup_while_waiting, bitOffset: 3, bitWidth: 1, access: read-write}
+      STATE_REQ_IGNORED: {description: Source is state.req_ignored, bitOffset: 2, bitWidth: 1, access: read-write}
+      TIMER: {bitOffset: 1, bitWidth: 1, access: read-write}
+      VREG_OUTPUT_LOW: {bitOffset: 0, bitWidth: 1, access: read-write}
+  INTS:
+    description: "Interrupt status after masking & forcing"
+    addressOffset: 0xec
+    resetValue: 0x0
+    fields:
+      PWRUP_WHILE_WAITING: {description: Source is state.pwrup_while_waiting, bitOffset: 3, bitWidth: 1, access: read-only}
+      STATE_REQ_IGNORED: {description: Source is state.req_ignored, bitOffset: 2, bitWidth: 1, access: read-only}
+      TIMER: {bitOffset: 1, bitWidth: 1, access: read-only}
+      VREG_OUTPUT_LOW: {bitOffset: 0, bitWidth: 1, access: read-only}
+EXT_TIME_REF:
+  SOURCE_SEL:
+    gpio12: [0, ""]
+    gpio20: [1, ""]
+    gpio14: [2, ""]
+    gpio22: [3, ""]
+"PWRUP0,PWRUP1,PWRUP2,PWRUP3":
+  MODE:
+    level: [0, ""]
+    edge: [1, ""]
+  DIRECTION:
+    low_falling: [0, ""]
+    high_rising: [1, ""]

@@ -1,0 +1,14 @@
+# SPDX-License-Identifier: BSD-3-Clause
+# source: pico-sdk 2.3.1, hardware/regs/intctrl.h: "PROC0's CTI IRQ output". The cross-trigger interface of the core
+#   is a part of PPB (hardware/regs/m33.h, CTIOUTEN and CTIINTACK). Each core sees its own at the same address.
+# status: unverified
+# owner: Ada-Machine-Org
+# devices: rp2350
+VIRTUAL:
+  _delete:
+    _interrupts: [PROC0_IRQ_CTI, PROC1_IRQ_CTI]
+PPB:
+  _add:
+    _interrupts:
+      PROC0_IRQ_CTI: {description: Cross-trigger interface of core 0, value: 40}
+      PROC1_IRQ_CTI: {description: Cross-trigger interface of core 1, value: 41}

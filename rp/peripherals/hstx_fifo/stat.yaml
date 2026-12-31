@@ -1,0 +1,18 @@
+# SPDX-License-Identifier: BSD-3-Clause
+# Made by tools/import_svd.py. Do not edit: corrections go into patches/.
+_add:
+  STAT:
+    description: FIFO status
+    addressOffset: 0x0
+    resetValue: 0x0
+    fields:
+      WOF: {description: FIFO was written when full. Write 1 to clear., bitOffset: 10, bitWidth: 1, access: read-write, modifiedWriteValues: oneToClear}
+      EMPTY: {bitOffset: 9, bitWidth: 1, access: read-only}
+      FULL: {bitOffset: 8, bitWidth: 1, access: read-only}
+      LEVEL: {bitOffset: 0, bitWidth: 8, access: read-only}
+  FIFO:
+    description: Write access to FIFO
+    addressOffset: 0x4
+    resetValue: 0x0
+    fields:
+      FIFO: {bitOffset: 0, bitWidth: 32, access: write-only}

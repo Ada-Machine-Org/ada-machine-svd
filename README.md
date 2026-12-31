@@ -8,6 +8,7 @@ for those whose vendor publishes no SVD. Register packages in Ada are generated 
 | Family | Devices | Made from |
 |---|---|---|
 | `avr` | 208 ATmega and ATtiny | 196 from the device files (ATDF) of Microchip, 12 by hand |
+| `rp` | RP2040 and RP2350 | the SVDs in the SDK of Raspberry Pi |
 
 ## What is shared is there once
 
@@ -54,10 +55,15 @@ without them and without the patches.
 
 ## Changing it
 
-`devices/`, `peripherals/` and `memories.yaml` of the AVRs are made from the packs of Microchip and never edited:
+`devices/`, `peripherals/` and `memories.yaml` are made from the files of the vendor and never edited.
+After a change in `FAMILY/sources.json` or `avr/interrupts.yaml`:
 
 ```bash
-python3 tools/import_avr.py               # again, after a change in avr/sources.json or avr/interrupts.yaml
+python3 tools/import_avr.py               # avr, from the packs of Microchip
+```
+
+```bash
+python3 tools/import_svd.py rp            # a family whose vendor has SVDs
 ```
 
 - **The vendor is wrong:** add a patch. It names its devices, so one file corrects all of them.
@@ -104,6 +110,15 @@ register in both directions. For those with UPDI it only compares the masks that
 name. `avr/differences.txt` has the differences that are known, and who is right. A new difference
 fails, and so does one that no longer exists.
 
+For the RPs, CI does the same with the SVDs of the vendor, and compares every register, field, value,
+access, reset value and interrupt with the C headers of the
+[pico-sdk](https://github.com/raspberrypi/pico-sdk). They come from the same source, so this finds
+mistakes of the conversion, but hardly any of the vendor. The headers know which bits clear themselves,
+though, and the SVD doesn't: `rp/patches` has these, what a read changes, and which flags are cleared by
+writing. Where the headers are wrong as well, the script has a list. The SVD of the RP2350 has no
+registers that only a RISC-V core can reach with CSR instructions, and none of them has the aliases for
+atomic access (XOR at 0x1000, SET at 0x2000, CLR at 0x3000).
+
 A change of a SVD can also break the packages made from it, so CI makes and compiles those of every
 chip.
 
@@ -114,11 +129,12 @@ a date and a number: `yyyy.mm.nnn`, for example `2027.01.001`. `nnn` counts the 
 
 ## Licence
 
-Apache-2.0, see `LICENSE`. Sources of the data:
+Apache-2.0, see `LICENSE`, except for the data in `rp`. Sources of the data:
 
 | Part | From | Licence |
 |---|---|---|
 | `avr/peripherals`, `avr/devices` | ATmega_DFP and ATtiny_DFP of Microchip, versions and SHA-256 in `avr/sources.json` | Apache-2.0 |
 | `avr/additions` | fragments of the above; addresses, bits and vectors after avr-libc (Modified BSD) | Apache-2.0 |
 | `avr/patches` | what the header of each file names | Apache-2.0 |
+| `rp` | pico-sdk of Raspberry Pi, commit and SHA-256 in `rp/sources.json` | BSD-3-Clause, see `rp/LICENSE` |
 | `schema/CMSIS-SVD.xsd` | Arm, CMSIS 1.3.9 | Apache-2.0 |

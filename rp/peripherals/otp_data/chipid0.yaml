@@ -1,0 +1,1058 @@
+# SPDX-License-Identifier: BSD-3-Clause
+# Made by tools/import_svd.py. Do not edit: corrections go into patches/.
+_add:
+  CHIPID0:
+    description: "Bits 15:0 of public device ID. (ECC) The CHIPID0..3 rows contain a 64-bit random identifier for this chip, which can be read from the USB bootloader PICOBOOT interface or from the get_sys_info ROM API. The number of random bits makes the occurrence of twins exceedingly unlikely: for example, a fleet of a hundred million devices has a 99.97% probability of no twinned IDs. This is estimated to be lower than the occurrence of process errors in the assignment of sequential random IDs, and for practical purposes CHIPID may be treated as unique."
+    addressOffset: 0x0
+    size: 16
+    resetMask: 0x0
+    fields:
+      CHIPID0: {bitOffset: 0, bitWidth: 16, access: read-only}
+  CHIPID1:
+    description: "Bits 31:16 of public device ID (ECC)"
+    addressOffset: 0x2
+    size: 16
+    resetMask: 0x0
+    fields:
+      CHIPID1: {bitOffset: 0, bitWidth: 16, access: read-only}
+  CHIPID2:
+    description: "Bits 47:32 of public device ID (ECC)"
+    addressOffset: 0x4
+    size: 16
+    resetMask: 0x0
+    fields:
+      CHIPID2: {bitOffset: 0, bitWidth: 16, access: read-only}
+  CHIPID3:
+    description: "Bits 63:48 of public device ID (ECC)"
+    addressOffset: 0x6
+    size: 16
+    resetMask: 0x0
+    fields:
+      CHIPID3: {bitOffset: 0, bitWidth: 16, access: read-only}
+  RANDID0:
+    description: "Bits 15:0 of private per-device random number (ECC) The RANDID0..7 rows form a 128-bit random number generated during device test. This ID is not exposed through the USB PICOBOOT GET_INFO command or the ROM `get_sys_info()` API. However note that the USB PICOBOOT OTP access point can read the entirety of page 0, so this value is not meaningfully private unless the USB PICOBOOT interface is disabled via the DISABLE_BOOTSEL_USB_PICOBOOT_IFC flag in BOOT_FLAGS0."
+    addressOffset: 0x8
+    size: 16
+    resetMask: 0x0
+    fields:
+      RANDID0: {bitOffset: 0, bitWidth: 16, access: read-only}
+  RANDID1:
+    description: "Bits 31:16 of private per-device random number (ECC)"
+    addressOffset: 0xa
+    size: 16
+    resetMask: 0x0
+    fields:
+      RANDID1: {bitOffset: 0, bitWidth: 16, access: read-only}
+  RANDID2:
+    description: "Bits 47:32 of private per-device random number (ECC)"
+    addressOffset: 0xc
+    size: 16
+    resetMask: 0x0
+    fields:
+      RANDID2: {bitOffset: 0, bitWidth: 16, access: read-only}
+  RANDID3:
+    description: "Bits 63:48 of private per-device random number (ECC)"
+    addressOffset: 0xe
+    size: 16
+    resetMask: 0x0
+    fields:
+      RANDID3: {bitOffset: 0, bitWidth: 16, access: read-only}
+  RANDID4:
+    description: "Bits 79:64 of private per-device random number (ECC)"
+    addressOffset: 0x10
+    size: 16
+    resetMask: 0x0
+    fields:
+      RANDID4: {bitOffset: 0, bitWidth: 16, access: read-only}
+  RANDID5:
+    description: "Bits 95:80 of private per-device random number (ECC)"
+    addressOffset: 0x12
+    size: 16
+    resetMask: 0x0
+    fields:
+      RANDID5: {bitOffset: 0, bitWidth: 16, access: read-only}
+  RANDID6:
+    description: "Bits 111:96 of private per-device random number (ECC)"
+    addressOffset: 0x14
+    size: 16
+    resetMask: 0x0
+    fields:
+      RANDID6: {bitOffset: 0, bitWidth: 16, access: read-only}
+  RANDID7:
+    description: "Bits 127:112 of private per-device random number (ECC)"
+    addressOffset: 0x16
+    size: 16
+    resetMask: 0x0
+    fields:
+      RANDID7: {bitOffset: 0, bitWidth: 16, access: read-only}
+  ROSC_CALIB:
+    description: "Ring oscillator frequency in kHz, measured during manufacturing (ECC) This is measured at 1.1 V, at room temperature, with the ROSC configuration registers in their reset state."
+    addressOffset: 0x20
+    size: 16
+    resetMask: 0x0
+    fields:
+      ROSC_CALIB: {bitOffset: 0, bitWidth: 16, access: read-only}
+  LPOSC_CALIB:
+    description: "Low-power oscillator frequency in Hz, measured during manufacturing (ECC) This is measured at 1.1V, at room temperature, with the LPOSC trim register in its reset state."
+    addressOffset: 0x22
+    size: 16
+    resetMask: 0x0
+    fields:
+      LPOSC_CALIB: {bitOffset: 0, bitWidth: 16, access: read-only}
+  NUM_GPIOS:
+    description: "The number of main user GPIOs (bank 0). Should read 48 in the QFN80 package, and 30 in the QFN60 package. (ECC)"
+    addressOffset: 0x30
+    size: 16
+    resetMask: 0x0
+    fields:
+      NUM_GPIOS: {bitOffset: 0, bitWidth: 8, access: read-only}
+  INFO_CRC0:
+    description: "Lower 16 bits of CRC32 of OTP addresses 0x00 through 0x6b (polynomial 0x4c11db7, input reflected, output reflected, seed all-ones, final XOR all-ones) (ECC)"
+    addressOffset: 0x6c
+    size: 16
+    resetMask: 0x0
+    fields:
+      INFO_CRC0: {bitOffset: 0, bitWidth: 16, access: read-only}
+  INFO_CRC1:
+    description: Upper 16 bits of CRC32 of OTP addresses 0x00 through 0x6b (ECC)
+    addressOffset: 0x6e
+    size: 16
+    resetMask: 0x0
+    fields:
+      INFO_CRC1: {bitOffset: 0, bitWidth: 16, access: read-only}
+  FLASH_DEVINFO:
+    description: Stores information about external flash device(s). (ECC) Assumed to be valid if BOOT_FLAGS0_FLASH_DEVINFO_ENABLE is set.
+    addressOffset: 0xa8
+    size: 16
+    resetValue: 0x0
+    fields:
+      CS1_SIZE: {description: "The size of the flash/PSRAM device on chip select 1 (addressable at 0x11000000 through 0x11ffffff). A value of zero is decoded as a size of zero (no device). Nonzero values are decoded as 4kiB << CS1_SIZE. For example, four megabytes is encoded with a CS1_SIZE value of 10, and 16 megabytes is encoded with a CS1_SIZE value of 12. When BOOT_FLAGS0_FLASH_DEVINFO_ENABLE is not set, a default of zero is used.", bitOffset: 12, bitWidth: 4, access: read-only}
+      CS0_SIZE: {description: "The size of the flash/PSRAM device on chip select 0 (addressable at 0x10000000 through 0x10ffffff). A value of zero is decoded as a size of zero (no device). Nonzero values are decoded as 4kiB << CS0_SIZE. For example, four megabytes is encoded with a CS0_SIZE value of 10, and 16 megabytes is encoded with a CS0_SIZE value of 12. When BOOT_FLAGS0_FLASH_DEVINFO_ENABLE is not set, a default of 12 (16 MiB) is used.", bitOffset: 8, bitWidth: 4, access: read-only}
+      D8H_ERASE_SUPPORTED: {description: "If true, all attached devices are assumed to support (or ignore, in the case of PSRAM) a block erase command with a command prefix of D8h, an erase size of 64 kiB, and a 24-bit address. Almost all 25-series flash devices support this command. If set, the bootrom will use the D8h erase command where it is able, to accelerate bulk erase operations. This makes flash programming faster. When BOOT_FLAGS0_FLASH_DEVINFO_ENABLE is not set, this field defaults to false.", bitOffset: 7, bitWidth: 1, access: read-only}
+      CS1_GPIO: {description: "Indicate a GPIO number to be used for the secondary flash chip select (CS1), which selects the external QSPI device mapped at system addresses 0x11000000 through 0x11ffffff. There is no such configuration for CS0, as the primary chip select has a dedicated pin. On RP2350 the permissible GPIO numbers are 0, 8, 19 and 47. Ignored if CS1_size is zero. If CS1_SIZE is nonzero, the bootrom will automatically configure this GPIO as a second chip select upon entering the flash boot path, or entering any other path that may use the QSPI flash interface, such as BOOTSEL mode (nsboot).", bitOffset: 0, bitWidth: 6, access: read-only}
+  FLASH_PARTITION_SLOT_SIZE:
+    description: "Gap between partition table slot 0 and slot 1 at the start of flash (the default size is 4096 bytes) (ECC) Enabled by the OVERRIDE_FLASH_PARTITION_SLOT_SIZE bit in BOOT_FLAGS, the size is 4096 * (value + 1)"
+    addressOffset: 0xaa
+    size: 16
+    resetMask: 0x0
+    fields:
+      FLASH_PARTITION_SLOT_SIZE: {bitOffset: 0, bitWidth: 16, access: read-only}
+  BOOTSEL_LED_CFG:
+    description: "Pin configuration for LED status, used by USB bootloader. (ECC) Must be valid if BOOT_FLAGS0_ENABLE_BOOTSEL_LED is set."
+    addressOffset: 0xac
+    size: 16
+    resetValue: 0x0
+    fields:
+      ACTIVELOW: {description: "LED is active-low. (Default: active-high.)", bitOffset: 8, bitWidth: 1, access: read-only}
+      PIN: {description: GPIO index to use for bootloader activity LED., bitOffset: 0, bitWidth: 6, access: read-only}
+  BOOTSEL_PLL_CFG:
+    description: "Optional PLL configuration for BOOTSEL mode. (ECC) This should be configured to produce an exact 48 MHz based on the crystal oscillator frequency. User mode software may also use this value to calculate the expected crystal frequency based on an assumed 48 MHz PLL output. If no configuration is given, the crystal is assumed to be 12 MHz. The PLL frequency can be calculated as: PLL out = (XOSC frequency / (REFDIV+1)) x FBDIV / (POSTDIV1 x POSTDIV2) Conversely the crystal frequency can be calculated as: XOSC frequency = 48 MHz x (REFDIV+1) x (POSTDIV1 x POSTDIV2) / FBDIV (Note the +1 on REFDIV is because the value stored in this OTP location is the actual divisor value minus one.) Used if and only if ENABLE_BOOTSEL_NON_DEFAULT_PLL_XOSC_CFG is set in BOOT_FLAGS0. That bit should be set only after this row and BOOTSEL_XOSC_CFG are both correctly programmed."
+    addressOffset: 0xae
+    size: 16
+    resetValue: 0x0
+    fields:
+      REFDIV: {description: "PLL reference divisor, minus one. Programming a value of 0 means a reference divisor of 1. Programming a value of 1 means a reference divisor of 2 (for exceptionally fast XIN inputs)", bitOffset: 15, bitWidth: 1, access: read-only}
+      POSTDIV2: {description: "PLL post-divide 2 divisor, in the range 1..7 inclusive.", bitOffset: 12, bitWidth: 3, access: read-only}
+      POSTDIV1: {description: "PLL post-divide 1 divisor, in the range 1..7 inclusive.", bitOffset: 9, bitWidth: 3, access: read-only}
+      FBDIV: {description: "PLL feedback divisor, in the range 16..320 inclusive.", bitOffset: 0, bitWidth: 9, access: read-only}
+  BOOTSEL_XOSC_CFG:
+    description: Non-default crystal oscillator configuration for the USB bootloader. (ECC) These values may also be used by user code configuring the crystal oscillator. Used if and only if ENABLE_BOOTSEL_NON_DEFAULT_PLL_XOSC_CFG is set in BOOT_FLAGS0. That bit should be set only after this row and BOOTSEL_PLL_CFG are both correctly programmed.
+    addressOffset: 0xb0
+    size: 16
+    resetValue: 0x0
+    fields:
+      RANGE: {description: Value of the XOSC_CTRL_FREQ_RANGE register., bitOffset: 14, bitWidth: 2, access: read-only}
+      STARTUP: {description: Value of the XOSC_STARTUP register, bitOffset: 0, bitWidth: 14, access: read-only}
+  USB_WHITE_LABEL_ADDR:
+    description: "Row index of the USB_WHITE_LABEL structure within OTP (ECC) The table has 16 rows, each of which are also ECC and marked valid by the corresponding valid bit in USB_BOOT_FLAGS (ECC). The entries are either _VALUEs where the 16 bit value is used as is, or _STRDEFs which acts as a pointers to a string value. The value stored in a _STRDEF is two separate bytes: The low seven bits of the first (LSB) byte indicates the number of characters in the string, and the top bit of the first (LSB) byte if set to indicate that each character in the string is two bytes (Unicode) versus one byte if unset. The second (MSB) byte represents the location of the string data, and is encoded as the number of rows from this USB_WHITE_LABEL_ADDR; i.e. the row of the start of the string is USB_WHITE_LABEL_ADDR value + msb_byte. In each case, the corresponding valid bit enables replacing the default value for the corresponding item provided by the boot rom. Note that Unicode _STRDEFs are only supported for USB_DEVICE_PRODUCT_STRDEF, USB_DEVICE_SERIAL_NUMBER_STRDEF and USB_DEVICE_MANUFACTURER_STRDEF. Unicode values will be ignored if specified for other fields, and non-unicode values for these three items will be converted to Unicode characters by setting the upper 8 bits to zero. Note that if the USB_WHITE_LABEL structure or the corresponding strings are not readable by BOOTSEL mode based on OTP permissions, or if alignment requirements are not met, then the corresponding default values are used. The index values indicate where each field is located (row USB_WHITE_LABEL_ADDR value + index):"
+    addressOffset: 0xb8
+    size: 16
+    resetMask: 0x0
+    fields:
+      USB_WHITE_LABEL_ADDR: {bitOffset: 0, bitWidth: 16, access: read-only}
+  OTPBOOT_SRC:
+    description: "OTP start row for the OTP boot image. (ECC) If OTP boot is enabled, the bootrom will load from this location into SRAM and then directly enter the loaded image. Note that the image must be signed if SECURE_BOOT_ENABLE is set. The image itself is assumed to be ECC-protected. This must be an even number. Equivalently, the OTP boot image must start at a word-aligned location in the ECC read data address window."
+    addressOffset: 0xbc
+    size: 16
+    resetMask: 0x0
+    fields:
+      OTPBOOT_SRC: {bitOffset: 0, bitWidth: 16, access: read-only}
+  OTPBOOT_LEN:
+    description: Length in rows of the OTP boot image. (ECC) OTPBOOT_LEN must be even. The total image size must be a multiple of 4 bytes (32 bits).
+    addressOffset: 0xbe
+    size: 16
+    resetMask: 0x0
+    fields:
+      OTPBOOT_LEN: {bitOffset: 0, bitWidth: 16, access: read-only}
+  OTPBOOT_DST0:
+    description: "Bits 15:0 of the OTP boot image load destination (and entry point). (ECC) This must be a location in main SRAM (main SRAM is addresses 0x20000000 through 0x20082000) and must be word-aligned."
+    addressOffset: 0xc0
+    size: 16
+    resetMask: 0x0
+    fields:
+      OTPBOOT_DST0: {bitOffset: 0, bitWidth: 16, access: read-only}
+  OTPBOOT_DST1:
+    description: "Bits 31:16 of the OTP boot image load destination (and entry point). (ECC) This must be a location in main SRAM (main SRAM is addresses 0x20000000 through 0x20082000) and must be word-aligned."
+    addressOffset: 0xc2
+    size: 16
+    resetMask: 0x0
+    fields:
+      OTPBOOT_DST1: {bitOffset: 0, bitWidth: 16, access: read-only}
+  MAC0:
+    description: "Bytes 0 and 1 of MAC address (ECC) The MAC is stored as bytes in network order, so bits 7:0 of this register are the aa in aa:bb:cc:dd:ee:ff, and bits 15:8 are the bb. Multiple interfaces are assigned consecutive addresses from the single MAC stored in OTP."
+    addressOffset: 0xc4
+    size: 16
+    resetMask: 0x0
+    fields:
+      MAC0: {bitOffset: 0, bitWidth: 16, access: read-only}
+  MAC1:
+    description: "Bytes 2 and 3 of MAC address (ECC) The MAC is stored as bytes in network order, so bits 7:0 of this register are the cc in aa:bb:cc:dd:ee:ff, and bits 15:8 are the dd."
+    addressOffset: 0xc6
+    size: 16
+    resetMask: 0x0
+    fields:
+      MAC1: {bitOffset: 0, bitWidth: 16, access: read-only}
+  MAC2:
+    description: "Bytes 4 and 5 of MAC address (ECC) The MAC is stored as bytes in network order, so bits 7:0 of this register are the ee in aa:bb:cc:dd:ee:ff, and bits 15:8 are the ff."
+    addressOffset: 0xc8
+    size: 16
+    resetMask: 0x0
+    fields:
+      MAC2: {bitOffset: 0, bitWidth: 16, access: read-only}
+  BOOTKEY0_0:
+    description: "Bits 15:0 of SHA-256 hash of boot key 0 (ECC)"
+    addressOffset: 0x100
+    size: 16
+    resetMask: 0x0
+    fields:
+      BOOTKEY0_0: {bitOffset: 0, bitWidth: 16, access: read-only}
+  BOOTKEY0_1:
+    description: "Bits 31:16 of SHA-256 hash of boot key 0 (ECC)"
+    addressOffset: 0x102
+    size: 16
+    resetMask: 0x0
+    fields:
+      BOOTKEY0_1: {bitOffset: 0, bitWidth: 16, access: read-only}
+  BOOTKEY0_2:
+    description: "Bits 47:32 of SHA-256 hash of boot key 0 (ECC)"
+    addressOffset: 0x104
+    size: 16
+    resetMask: 0x0
+    fields:
+      BOOTKEY0_2: {bitOffset: 0, bitWidth: 16, access: read-only}
+  BOOTKEY0_3:
+    description: "Bits 63:48 of SHA-256 hash of boot key 0 (ECC)"
+    addressOffset: 0x106
+    size: 16
+    resetMask: 0x0
+    fields:
+      BOOTKEY0_3: {bitOffset: 0, bitWidth: 16, access: read-only}
+  BOOTKEY0_4:
+    description: "Bits 79:64 of SHA-256 hash of boot key 0 (ECC)"
+    addressOffset: 0x108
+    size: 16
+    resetMask: 0x0
+    fields:
+      BOOTKEY0_4: {bitOffset: 0, bitWidth: 16, access: read-only}
+  BOOTKEY0_5:
+    description: "Bits 95:80 of SHA-256 hash of boot key 0 (ECC)"
+    addressOffset: 0x10a
+    size: 16
+    resetMask: 0x0
+    fields:
+      BOOTKEY0_5: {bitOffset: 0, bitWidth: 16, access: read-only}
+  BOOTKEY0_6:
+    description: "Bits 111:96 of SHA-256 hash of boot key 0 (ECC)"
+    addressOffset: 0x10c
+    size: 16
+    resetMask: 0x0
+    fields:
+      BOOTKEY0_6: {bitOffset: 0, bitWidth: 16, access: read-only}
+  BOOTKEY0_7:
+    description: "Bits 127:112 of SHA-256 hash of boot key 0 (ECC)"
+    addressOffset: 0x10e
+    size: 16
+    resetMask: 0x0
+    fields:
+      BOOTKEY0_7: {bitOffset: 0, bitWidth: 16, access: read-only}
+  BOOTKEY0_8:
+    description: "Bits 143:128 of SHA-256 hash of boot key 0 (ECC)"
+    addressOffset: 0x110
+    size: 16
+    resetMask: 0x0
+    fields:
+      BOOTKEY0_8: {bitOffset: 0, bitWidth: 16, access: read-only}
+  BOOTKEY0_9:
+    description: "Bits 159:144 of SHA-256 hash of boot key 0 (ECC)"
+    addressOffset: 0x112
+    size: 16
+    resetMask: 0x0
+    fields:
+      BOOTKEY0_9: {bitOffset: 0, bitWidth: 16, access: read-only}
+  BOOTKEY0_10:
+    description: "Bits 175:160 of SHA-256 hash of boot key 0 (ECC)"
+    addressOffset: 0x114
+    size: 16
+    resetMask: 0x0
+    fields:
+      BOOTKEY0_10: {bitOffset: 0, bitWidth: 16, access: read-only}
+  BOOTKEY0_11:
+    description: "Bits 191:176 of SHA-256 hash of boot key 0 (ECC)"
+    addressOffset: 0x116
+    size: 16
+    resetMask: 0x0
+    fields:
+      BOOTKEY0_11: {bitOffset: 0, bitWidth: 16, access: read-only}
+  BOOTKEY0_12:
+    description: "Bits 207:192 of SHA-256 hash of boot key 0 (ECC)"
+    addressOffset: 0x118
+    size: 16
+    resetMask: 0x0
+    fields:
+      BOOTKEY0_12: {bitOffset: 0, bitWidth: 16, access: read-only}
+  BOOTKEY0_13:
+    description: "Bits 223:208 of SHA-256 hash of boot key 0 (ECC)"
+    addressOffset: 0x11a
+    size: 16
+    resetMask: 0x0
+    fields:
+      BOOTKEY0_13: {bitOffset: 0, bitWidth: 16, access: read-only}
+  BOOTKEY0_14:
+    description: "Bits 239:224 of SHA-256 hash of boot key 0 (ECC)"
+    addressOffset: 0x11c
+    size: 16
+    resetMask: 0x0
+    fields:
+      BOOTKEY0_14: {bitOffset: 0, bitWidth: 16, access: read-only}
+  BOOTKEY0_15:
+    description: "Bits 255:240 of SHA-256 hash of boot key 0 (ECC)"
+    addressOffset: 0x11e
+    size: 16
+    resetMask: 0x0
+    fields:
+      BOOTKEY0_15: {bitOffset: 0, bitWidth: 16, access: read-only}
+  BOOTKEY1_0:
+    description: "Bits 15:0 of SHA-256 hash of boot key 1 (ECC)"
+    addressOffset: 0x120
+    size: 16
+    resetMask: 0x0
+    fields:
+      BOOTKEY1_0: {bitOffset: 0, bitWidth: 16, access: read-only}
+  BOOTKEY1_1:
+    description: "Bits 31:16 of SHA-256 hash of boot key 1 (ECC)"
+    addressOffset: 0x122
+    size: 16
+    resetMask: 0x0
+    fields:
+      BOOTKEY1_1: {bitOffset: 0, bitWidth: 16, access: read-only}
+  BOOTKEY1_2:
+    description: "Bits 47:32 of SHA-256 hash of boot key 1 (ECC)"
+    addressOffset: 0x124
+    size: 16
+    resetMask: 0x0
+    fields:
+      BOOTKEY1_2: {bitOffset: 0, bitWidth: 16, access: read-only}
+  BOOTKEY1_3:
+    description: "Bits 63:48 of SHA-256 hash of boot key 1 (ECC)"
+    addressOffset: 0x126
+    size: 16
+    resetMask: 0x0
+    fields:
+      BOOTKEY1_3: {bitOffset: 0, bitWidth: 16, access: read-only}
+  BOOTKEY1_4:
+    description: "Bits 79:64 of SHA-256 hash of boot key 1 (ECC)"
+    addressOffset: 0x128
+    size: 16
+    resetMask: 0x0
+    fields:
+      BOOTKEY1_4: {bitOffset: 0, bitWidth: 16, access: read-only}
+  BOOTKEY1_5:
+    description: "Bits 95:80 of SHA-256 hash of boot key 1 (ECC)"
+    addressOffset: 0x12a
+    size: 16
+    resetMask: 0x0
+    fields:
+      BOOTKEY1_5: {bitOffset: 0, bitWidth: 16, access: read-only}
+  BOOTKEY1_6:
+    description: "Bits 111:96 of SHA-256 hash of boot key 1 (ECC)"
+    addressOffset: 0x12c
+    size: 16
+    resetMask: 0x0
+    fields:
+      BOOTKEY1_6: {bitOffset: 0, bitWidth: 16, access: read-only}
+  BOOTKEY1_7:
+    description: "Bits 127:112 of SHA-256 hash of boot key 1 (ECC)"
+    addressOffset: 0x12e
+    size: 16
+    resetMask: 0x0
+    fields:
+      BOOTKEY1_7: {bitOffset: 0, bitWidth: 16, access: read-only}
+  BOOTKEY1_8:
+    description: "Bits 143:128 of SHA-256 hash of boot key 1 (ECC)"
+    addressOffset: 0x130
+    size: 16
+    resetMask: 0x0
+    fields:
+      BOOTKEY1_8: {bitOffset: 0, bitWidth: 16, access: read-only}
+  BOOTKEY1_9:
+    description: "Bits 159:144 of SHA-256 hash of boot key 1 (ECC)"
+    addressOffset: 0x132
+    size: 16
+    resetMask: 0x0
+    fields:
+      BOOTKEY1_9: {bitOffset: 0, bitWidth: 16, access: read-only}
+  BOOTKEY1_10:
+    description: "Bits 175:160 of SHA-256 hash of boot key 1 (ECC)"
+    addressOffset: 0x134
+    size: 16
+    resetMask: 0x0
+    fields:
+      BOOTKEY1_10: {bitOffset: 0, bitWidth: 16, access: read-only}
+  BOOTKEY1_11:
+    description: "Bits 191:176 of SHA-256 hash of boot key 1 (ECC)"
+    addressOffset: 0x136
+    size: 16
+    resetMask: 0x0
+    fields:
+      BOOTKEY1_11: {bitOffset: 0, bitWidth: 16, access: read-only}
+  BOOTKEY1_12:
+    description: "Bits 207:192 of SHA-256 hash of boot key 1 (ECC)"
+    addressOffset: 0x138
+    size: 16
+    resetMask: 0x0
+    fields:
+      BOOTKEY1_12: {bitOffset: 0, bitWidth: 16, access: read-only}
+  BOOTKEY1_13:
+    description: "Bits 223:208 of SHA-256 hash of boot key 1 (ECC)"
+    addressOffset: 0x13a
+    size: 16
+    resetMask: 0x0
+    fields:
+      BOOTKEY1_13: {bitOffset: 0, bitWidth: 16, access: read-only}
+  BOOTKEY1_14:
+    description: "Bits 239:224 of SHA-256 hash of boot key 1 (ECC)"
+    addressOffset: 0x13c
+    size: 16
+    resetMask: 0x0
+    fields:
+      BOOTKEY1_14: {bitOffset: 0, bitWidth: 16, access: read-only}
+  BOOTKEY1_15:
+    description: "Bits 255:240 of SHA-256 hash of boot key 1 (ECC)"
+    addressOffset: 0x13e
+    size: 16
+    resetMask: 0x0
+    fields:
+      BOOTKEY1_15: {bitOffset: 0, bitWidth: 16, access: read-only}
+  BOOTKEY2_0:
+    description: "Bits 15:0 of SHA-256 hash of boot key 2 (ECC)"
+    addressOffset: 0x140
+    size: 16
+    resetMask: 0x0
+    fields:
+      BOOTKEY2_0: {bitOffset: 0, bitWidth: 16, access: read-only}
+  BOOTKEY2_1:
+    description: "Bits 31:16 of SHA-256 hash of boot key 2 (ECC)"
+    addressOffset: 0x142
+    size: 16
+    resetMask: 0x0
+    fields:
+      BOOTKEY2_1: {bitOffset: 0, bitWidth: 16, access: read-only}
+  BOOTKEY2_2:
+    description: "Bits 47:32 of SHA-256 hash of boot key 2 (ECC)"
+    addressOffset: 0x144
+    size: 16
+    resetMask: 0x0
+    fields:
+      BOOTKEY2_2: {bitOffset: 0, bitWidth: 16, access: read-only}
+  BOOTKEY2_3:
+    description: "Bits 63:48 of SHA-256 hash of boot key 2 (ECC)"
+    addressOffset: 0x146
+    size: 16
+    resetMask: 0x0
+    fields:
+      BOOTKEY2_3: {bitOffset: 0, bitWidth: 16, access: read-only}
+  BOOTKEY2_4:
+    description: "Bits 79:64 of SHA-256 hash of boot key 2 (ECC)"
+    addressOffset: 0x148
+    size: 16
+    resetMask: 0x0
+    fields:
+      BOOTKEY2_4: {bitOffset: 0, bitWidth: 16, access: read-only}
+  BOOTKEY2_5:
+    description: "Bits 95:80 of SHA-256 hash of boot key 2 (ECC)"
+    addressOffset: 0x14a
+    size: 16
+    resetMask: 0x0
+    fields:
+      BOOTKEY2_5: {bitOffset: 0, bitWidth: 16, access: read-only}
+  BOOTKEY2_6:
+    description: "Bits 111:96 of SHA-256 hash of boot key 2 (ECC)"
+    addressOffset: 0x14c
+    size: 16
+    resetMask: 0x0
+    fields:
+      BOOTKEY2_6: {bitOffset: 0, bitWidth: 16, access: read-only}
+  BOOTKEY2_7:
+    description: "Bits 127:112 of SHA-256 hash of boot key 2 (ECC)"
+    addressOffset: 0x14e
+    size: 16
+    resetMask: 0x0
+    fields:
+      BOOTKEY2_7: {bitOffset: 0, bitWidth: 16, access: read-only}
+  BOOTKEY2_8:
+    description: "Bits 143:128 of SHA-256 hash of boot key 2 (ECC)"
+    addressOffset: 0x150
+    size: 16
+    resetMask: 0x0
+    fields:
+      BOOTKEY2_8: {bitOffset: 0, bitWidth: 16, access: read-only}
+  BOOTKEY2_9:
+    description: "Bits 159:144 of SHA-256 hash of boot key 2 (ECC)"
+    addressOffset: 0x152
+    size: 16
+    resetMask: 0x0
+    fields:
+      BOOTKEY2_9: {bitOffset: 0, bitWidth: 16, access: read-only}
+  BOOTKEY2_10:
+    description: "Bits 175:160 of SHA-256 hash of boot key 2 (ECC)"
+    addressOffset: 0x154
+    size: 16
+    resetMask: 0x0
+    fields:
+      BOOTKEY2_10: {bitOffset: 0, bitWidth: 16, access: read-only}
+  BOOTKEY2_11:
+    description: "Bits 191:176 of SHA-256 hash of boot key 2 (ECC)"
+    addressOffset: 0x156
+    size: 16
+    resetMask: 0x0
+    fields:
+      BOOTKEY2_11: {bitOffset: 0, bitWidth: 16, access: read-only}
+  BOOTKEY2_12:
+    description: "Bits 207:192 of SHA-256 hash of boot key 2 (ECC)"
+    addressOffset: 0x158
+    size: 16
+    resetMask: 0x0
+    fields:
+      BOOTKEY2_12: {bitOffset: 0, bitWidth: 16, access: read-only}
+  BOOTKEY2_13:
+    description: "Bits 223:208 of SHA-256 hash of boot key 2 (ECC)"
+    addressOffset: 0x15a
+    size: 16
+    resetMask: 0x0
+    fields:
+      BOOTKEY2_13: {bitOffset: 0, bitWidth: 16, access: read-only}
+  BOOTKEY2_14:
+    description: "Bits 239:224 of SHA-256 hash of boot key 2 (ECC)"
+    addressOffset: 0x15c
+    size: 16
+    resetMask: 0x0
+    fields:
+      BOOTKEY2_14: {bitOffset: 0, bitWidth: 16, access: read-only}
+  BOOTKEY2_15:
+    description: "Bits 255:240 of SHA-256 hash of boot key 2 (ECC)"
+    addressOffset: 0x15e
+    size: 16
+    resetMask: 0x0
+    fields:
+      BOOTKEY2_15: {bitOffset: 0, bitWidth: 16, access: read-only}
+  BOOTKEY3_0:
+    description: "Bits 15:0 of SHA-256 hash of boot key 3 (ECC)"
+    addressOffset: 0x160
+    size: 16
+    resetMask: 0x0
+    fields:
+      BOOTKEY3_0: {bitOffset: 0, bitWidth: 16, access: read-only}
+  BOOTKEY3_1:
+    description: "Bits 31:16 of SHA-256 hash of boot key 3 (ECC)"
+    addressOffset: 0x162
+    size: 16
+    resetMask: 0x0
+    fields:
+      BOOTKEY3_1: {bitOffset: 0, bitWidth: 16, access: read-only}
+  BOOTKEY3_2:
+    description: "Bits 47:32 of SHA-256 hash of boot key 3 (ECC)"
+    addressOffset: 0x164
+    size: 16
+    resetMask: 0x0
+    fields:
+      BOOTKEY3_2: {bitOffset: 0, bitWidth: 16, access: read-only}
+  BOOTKEY3_3:
+    description: "Bits 63:48 of SHA-256 hash of boot key 3 (ECC)"
+    addressOffset: 0x166
+    size: 16
+    resetMask: 0x0
+    fields:
+      BOOTKEY3_3: {bitOffset: 0, bitWidth: 16, access: read-only}
+  BOOTKEY3_4:
+    description: "Bits 79:64 of SHA-256 hash of boot key 3 (ECC)"
+    addressOffset: 0x168
+    size: 16
+    resetMask: 0x0
+    fields:
+      BOOTKEY3_4: {bitOffset: 0, bitWidth: 16, access: read-only}
+  BOOTKEY3_5:
+    description: "Bits 95:80 of SHA-256 hash of boot key 3 (ECC)"
+    addressOffset: 0x16a
+    size: 16
+    resetMask: 0x0
+    fields:
+      BOOTKEY3_5: {bitOffset: 0, bitWidth: 16, access: read-only}
+  BOOTKEY3_6:
+    description: "Bits 111:96 of SHA-256 hash of boot key 3 (ECC)"
+    addressOffset: 0x16c
+    size: 16
+    resetMask: 0x0
+    fields:
+      BOOTKEY3_6: {bitOffset: 0, bitWidth: 16, access: read-only}
+  BOOTKEY3_7:
+    description: "Bits 127:112 of SHA-256 hash of boot key 3 (ECC)"
+    addressOffset: 0x16e
+    size: 16
+    resetMask: 0x0
+    fields:
+      BOOTKEY3_7: {bitOffset: 0, bitWidth: 16, access: read-only}
+  BOOTKEY3_8:
+    description: "Bits 143:128 of SHA-256 hash of boot key 3 (ECC)"
+    addressOffset: 0x170
+    size: 16
+    resetMask: 0x0
+    fields:
+      BOOTKEY3_8: {bitOffset: 0, bitWidth: 16, access: read-only}
+  BOOTKEY3_9:
+    description: "Bits 159:144 of SHA-256 hash of boot key 3 (ECC)"
+    addressOffset: 0x172
+    size: 16
+    resetMask: 0x0
+    fields:
+      BOOTKEY3_9: {bitOffset: 0, bitWidth: 16, access: read-only}
+  BOOTKEY3_10:
+    description: "Bits 175:160 of SHA-256 hash of boot key 3 (ECC)"
+    addressOffset: 0x174
+    size: 16
+    resetMask: 0x0
+    fields:
+      BOOTKEY3_10: {bitOffset: 0, bitWidth: 16, access: read-only}
+  BOOTKEY3_11:
+    description: "Bits 191:176 of SHA-256 hash of boot key 3 (ECC)"
+    addressOffset: 0x176
+    size: 16
+    resetMask: 0x0
+    fields:
+      BOOTKEY3_11: {bitOffset: 0, bitWidth: 16, access: read-only}
+  BOOTKEY3_12:
+    description: "Bits 207:192 of SHA-256 hash of boot key 3 (ECC)"
+    addressOffset: 0x178
+    size: 16
+    resetMask: 0x0
+    fields:
+      BOOTKEY3_12: {bitOffset: 0, bitWidth: 16, access: read-only}
+  BOOTKEY3_13:
+    description: "Bits 223:208 of SHA-256 hash of boot key 3 (ECC)"
+    addressOffset: 0x17a
+    size: 16
+    resetMask: 0x0
+    fields:
+      BOOTKEY3_13: {bitOffset: 0, bitWidth: 16, access: read-only}
+  BOOTKEY3_14:
+    description: "Bits 239:224 of SHA-256 hash of boot key 3 (ECC)"
+    addressOffset: 0x17c
+    size: 16
+    resetMask: 0x0
+    fields:
+      BOOTKEY3_14: {bitOffset: 0, bitWidth: 16, access: read-only}
+  BOOTKEY3_15:
+    description: "Bits 255:240 of SHA-256 hash of boot key 3 (ECC)"
+    addressOffset: 0x17e
+    size: 16
+    resetMask: 0x0
+    fields:
+      BOOTKEY3_15: {bitOffset: 0, bitWidth: 16, access: read-only}
+  KEY1_0:
+    description: "Bits 15:0 of OTP access key 1 (ECC)"
+    addressOffset: 0x1e90
+    size: 16
+    resetMask: 0x0
+    fields:
+      KEY1_0: {bitOffset: 0, bitWidth: 16, access: read-only}
+  KEY1_1:
+    description: "Bits 31:16 of OTP access key 1 (ECC)"
+    addressOffset: 0x1e92
+    size: 16
+    resetMask: 0x0
+    fields:
+      KEY1_1: {bitOffset: 0, bitWidth: 16, access: read-only}
+  KEY1_2:
+    description: "Bits 47:32 of OTP access key 1 (ECC)"
+    addressOffset: 0x1e94
+    size: 16
+    resetMask: 0x0
+    fields:
+      KEY1_2: {bitOffset: 0, bitWidth: 16, access: read-only}
+  KEY1_3:
+    description: "Bits 63:48 of OTP access key 1 (ECC)"
+    addressOffset: 0x1e96
+    size: 16
+    resetMask: 0x0
+    fields:
+      KEY1_3: {bitOffset: 0, bitWidth: 16, access: read-only}
+  KEY1_4:
+    description: "Bits 79:64 of OTP access key 1 (ECC)"
+    addressOffset: 0x1e98
+    size: 16
+    resetMask: 0x0
+    fields:
+      KEY1_4: {bitOffset: 0, bitWidth: 16, access: read-only}
+  KEY1_5:
+    description: "Bits 95:80 of OTP access key 1 (ECC)"
+    addressOffset: 0x1e9a
+    size: 16
+    resetMask: 0x0
+    fields:
+      KEY1_5: {bitOffset: 0, bitWidth: 16, access: read-only}
+  KEY1_6:
+    description: "Bits 111:96 of OTP access key 1 (ECC)"
+    addressOffset: 0x1e9c
+    size: 16
+    resetMask: 0x0
+    fields:
+      KEY1_6: {bitOffset: 0, bitWidth: 16, access: read-only}
+  KEY1_7:
+    description: "Bits 127:112 of OTP access key 1 (ECC)"
+    addressOffset: 0x1e9e
+    size: 16
+    resetMask: 0x0
+    fields:
+      KEY1_7: {bitOffset: 0, bitWidth: 16, access: read-only}
+  KEY2_0:
+    description: "Bits 15:0 of OTP access key 2 (ECC)"
+    addressOffset: 0x1ea0
+    size: 16
+    resetMask: 0x0
+    fields:
+      KEY2_0: {bitOffset: 0, bitWidth: 16, access: read-only}
+  KEY2_1:
+    description: "Bits 31:16 of OTP access key 2 (ECC)"
+    addressOffset: 0x1ea2
+    size: 16
+    resetMask: 0x0
+    fields:
+      KEY2_1: {bitOffset: 0, bitWidth: 16, access: read-only}
+  KEY2_2:
+    description: "Bits 47:32 of OTP access key 2 (ECC)"
+    addressOffset: 0x1ea4
+    size: 16
+    resetMask: 0x0
+    fields:
+      KEY2_2: {bitOffset: 0, bitWidth: 16, access: read-only}
+  KEY2_3:
+    description: "Bits 63:48 of OTP access key 2 (ECC)"
+    addressOffset: 0x1ea6
+    size: 16
+    resetMask: 0x0
+    fields:
+      KEY2_3: {bitOffset: 0, bitWidth: 16, access: read-only}
+  KEY2_4:
+    description: "Bits 79:64 of OTP access key 2 (ECC)"
+    addressOffset: 0x1ea8
+    size: 16
+    resetMask: 0x0
+    fields:
+      KEY2_4: {bitOffset: 0, bitWidth: 16, access: read-only}
+  KEY2_5:
+    description: "Bits 95:80 of OTP access key 2 (ECC)"
+    addressOffset: 0x1eaa
+    size: 16
+    resetMask: 0x0
+    fields:
+      KEY2_5: {bitOffset: 0, bitWidth: 16, access: read-only}
+  KEY2_6:
+    description: "Bits 111:96 of OTP access key 2 (ECC)"
+    addressOffset: 0x1eac
+    size: 16
+    resetMask: 0x0
+    fields:
+      KEY2_6: {bitOffset: 0, bitWidth: 16, access: read-only}
+  KEY2_7:
+    description: "Bits 127:112 of OTP access key 2 (ECC)"
+    addressOffset: 0x1eae
+    size: 16
+    resetMask: 0x0
+    fields:
+      KEY2_7: {bitOffset: 0, bitWidth: 16, access: read-only}
+  KEY3_0:
+    description: "Bits 15:0 of OTP access key 3 (ECC)"
+    addressOffset: 0x1eb0
+    size: 16
+    resetMask: 0x0
+    fields:
+      KEY3_0: {bitOffset: 0, bitWidth: 16, access: read-only}
+  KEY3_1:
+    description: "Bits 31:16 of OTP access key 3 (ECC)"
+    addressOffset: 0x1eb2
+    size: 16
+    resetMask: 0x0
+    fields:
+      KEY3_1: {bitOffset: 0, bitWidth: 16, access: read-only}
+  KEY3_2:
+    description: "Bits 47:32 of OTP access key 3 (ECC)"
+    addressOffset: 0x1eb4
+    size: 16
+    resetMask: 0x0
+    fields:
+      KEY3_2: {bitOffset: 0, bitWidth: 16, access: read-only}
+  KEY3_3:
+    description: "Bits 63:48 of OTP access key 3 (ECC)"
+    addressOffset: 0x1eb6
+    size: 16
+    resetMask: 0x0
+    fields:
+      KEY3_3: {bitOffset: 0, bitWidth: 16, access: read-only}
+  KEY3_4:
+    description: "Bits 79:64 of OTP access key 3 (ECC)"
+    addressOffset: 0x1eb8
+    size: 16
+    resetMask: 0x0
+    fields:
+      KEY3_4: {bitOffset: 0, bitWidth: 16, access: read-only}
+  KEY3_5:
+    description: "Bits 95:80 of OTP access key 3 (ECC)"
+    addressOffset: 0x1eba
+    size: 16
+    resetMask: 0x0
+    fields:
+      KEY3_5: {bitOffset: 0, bitWidth: 16, access: read-only}
+  KEY3_6:
+    description: "Bits 111:96 of OTP access key 3 (ECC)"
+    addressOffset: 0x1ebc
+    size: 16
+    resetMask: 0x0
+    fields:
+      KEY3_6: {bitOffset: 0, bitWidth: 16, access: read-only}
+  KEY3_7:
+    description: "Bits 127:112 of OTP access key 3 (ECC)"
+    addressOffset: 0x1ebe
+    size: 16
+    resetMask: 0x0
+    fields:
+      KEY3_7: {bitOffset: 0, bitWidth: 16, access: read-only}
+  KEY4_0:
+    description: "Bits 15:0 of OTP access key 4 (ECC)"
+    addressOffset: 0x1ec0
+    size: 16
+    resetMask: 0x0
+    fields:
+      KEY4_0: {bitOffset: 0, bitWidth: 16, access: read-only}
+  KEY4_1:
+    description: "Bits 31:16 of OTP access key 4 (ECC)"
+    addressOffset: 0x1ec2
+    size: 16
+    resetMask: 0x0
+    fields:
+      KEY4_1: {bitOffset: 0, bitWidth: 16, access: read-only}
+  KEY4_2:
+    description: "Bits 47:32 of OTP access key 4 (ECC)"
+    addressOffset: 0x1ec4
+    size: 16
+    resetMask: 0x0
+    fields:
+      KEY4_2: {bitOffset: 0, bitWidth: 16, access: read-only}
+  KEY4_3:
+    description: "Bits 63:48 of OTP access key 4 (ECC)"
+    addressOffset: 0x1ec6
+    size: 16
+    resetMask: 0x0
+    fields:
+      KEY4_3: {bitOffset: 0, bitWidth: 16, access: read-only}
+  KEY4_4:
+    description: "Bits 79:64 of OTP access key 4 (ECC)"
+    addressOffset: 0x1ec8
+    size: 16
+    resetMask: 0x0
+    fields:
+      KEY4_4: {bitOffset: 0, bitWidth: 16, access: read-only}
+  KEY4_5:
+    description: "Bits 95:80 of OTP access key 4 (ECC)"
+    addressOffset: 0x1eca
+    size: 16
+    resetMask: 0x0
+    fields:
+      KEY4_5: {bitOffset: 0, bitWidth: 16, access: read-only}
+  KEY4_6:
+    description: "Bits 111:96 of OTP access key 4 (ECC)"
+    addressOffset: 0x1ecc
+    size: 16
+    resetMask: 0x0
+    fields:
+      KEY4_6: {bitOffset: 0, bitWidth: 16, access: read-only}
+  KEY4_7:
+    description: "Bits 127:112 of OTP access key 4 (ECC)"
+    addressOffset: 0x1ece
+    size: 16
+    resetMask: 0x0
+    fields:
+      KEY4_7: {bitOffset: 0, bitWidth: 16, access: read-only}
+  KEY5_0:
+    description: "Bits 15:0 of OTP access key 5 (ECC)"
+    addressOffset: 0x1ed0
+    size: 16
+    resetMask: 0x0
+    fields:
+      KEY5_0: {bitOffset: 0, bitWidth: 16, access: read-only}
+  KEY5_1:
+    description: "Bits 31:16 of OTP access key 5 (ECC)"
+    addressOffset: 0x1ed2
+    size: 16
+    resetMask: 0x0
+    fields:
+      KEY5_1: {bitOffset: 0, bitWidth: 16, access: read-only}
+  KEY5_2:
+    description: "Bits 47:32 of OTP access key 5 (ECC)"
+    addressOffset: 0x1ed4
+    size: 16
+    resetMask: 0x0
+    fields:
+      KEY5_2: {bitOffset: 0, bitWidth: 16, access: read-only}
+  KEY5_3:
+    description: "Bits 63:48 of OTP access key 5 (ECC)"
+    addressOffset: 0x1ed6
+    size: 16
+    resetMask: 0x0
+    fields:
+      KEY5_3: {bitOffset: 0, bitWidth: 16, access: read-only}
+  KEY5_4:
+    description: "Bits 79:64 of OTP access key 5 (ECC)"
+    addressOffset: 0x1ed8
+    size: 16
+    resetMask: 0x0
+    fields:
+      KEY5_4: {bitOffset: 0, bitWidth: 16, access: read-only}
+  KEY5_5:
+    description: "Bits 95:80 of OTP access key 5 (ECC)"
+    addressOffset: 0x1eda
+    size: 16
+    resetMask: 0x0
+    fields:
+      KEY5_5: {bitOffset: 0, bitWidth: 16, access: read-only}
+  KEY5_6:
+    description: "Bits 111:96 of OTP access key 5 (ECC)"
+    addressOffset: 0x1edc
+    size: 16
+    resetMask: 0x0
+    fields:
+      KEY5_6: {bitOffset: 0, bitWidth: 16, access: read-only}
+  KEY5_7:
+    description: "Bits 127:112 of OTP access key 5 (ECC)"
+    addressOffset: 0x1ede
+    size: 16
+    resetMask: 0x0
+    fields:
+      KEY5_7: {bitOffset: 0, bitWidth: 16, access: read-only}
+  KEY6_0:
+    description: "Bits 15:0 of OTP access key 6 (ECC)"
+    addressOffset: 0x1ee0
+    size: 16
+    resetMask: 0x0
+    fields:
+      KEY6_0: {bitOffset: 0, bitWidth: 16, access: read-only}
+  KEY6_1:
+    description: "Bits 31:16 of OTP access key 6 (ECC)"
+    addressOffset: 0x1ee2
+    size: 16
+    resetMask: 0x0
+    fields:
+      KEY6_1: {bitOffset: 0, bitWidth: 16, access: read-only}
+  KEY6_2:
+    description: "Bits 47:32 of OTP access key 6 (ECC)"
+    addressOffset: 0x1ee4
+    size: 16
+    resetMask: 0x0
+    fields:
+      KEY6_2: {bitOffset: 0, bitWidth: 16, access: read-only}
+  KEY6_3:
+    description: "Bits 63:48 of OTP access key 6 (ECC)"
+    addressOffset: 0x1ee6
+    size: 16
+    resetMask: 0x0
+    fields:
+      KEY6_3: {bitOffset: 0, bitWidth: 16, access: read-only}
+  KEY6_4:
+    description: "Bits 79:64 of OTP access key 6 (ECC)"
+    addressOffset: 0x1ee8
+    size: 16
+    resetMask: 0x0
+    fields:
+      KEY6_4: {bitOffset: 0, bitWidth: 16, access: read-only}
+  KEY6_5:
+    description: "Bits 95:80 of OTP access key 6 (ECC)"
+    addressOffset: 0x1eea
+    size: 16
+    resetMask: 0x0
+    fields:
+      KEY6_5: {bitOffset: 0, bitWidth: 16, access: read-only}
+  KEY6_6:
+    description: "Bits 111:96 of OTP access key 6 (ECC)"
+    addressOffset: 0x1eec
+    size: 16
+    resetMask: 0x0
+    fields:
+      KEY6_6: {bitOffset: 0, bitWidth: 16, access: read-only}
+  KEY6_7:
+    description: "Bits 127:112 of OTP access key 6 (ECC)"
+    addressOffset: 0x1eee
+    size: 16
+    resetMask: 0x0
+    fields:
+      KEY6_7: {bitOffset: 0, bitWidth: 16, access: read-only}
+FLASH_DEVINFO:
+  CS1_SIZE:
+    NONE: [0, ""]
+    V8K: [1, ""]
+    V16K: [2, ""]
+    V32K: [3, ""]
+    V64k: [4, ""]
+    V128K: [5, ""]
+    V256K: [6, ""]
+    V512K: [7, ""]
+    V1M: [8, ""]
+    V2M: [9, ""]
+    V4M: [10, ""]
+    V8M: [11, ""]
+    V16M: [12, ""]
+  CS0_SIZE:
+    NONE: [0, ""]
+    V8K: [1, ""]
+    V16K: [2, ""]
+    V32K: [3, ""]
+    V64k: [4, ""]
+    V128K: [5, ""]
+    V256K: [6, ""]
+    V512K: [7, ""]
+    V1M: [8, ""]
+    V2M: [9, ""]
+    V4M: [10, ""]
+    V8M: [11, ""]
+    V16M: [12, ""]
+BOOTSEL_XOSC_CFG:
+  RANGE:
+    V1_15MHZ: [0, ""]
+    V10_30MHZ: [1, ""]
+    V25_60MHZ: [2, ""]
+    V40_100MHZ: [3, ""]
+USB_WHITE_LABEL_ADDR:
+  USB_WHITE_LABEL_ADDR:
+    INDEX_USB_DEVICE_VID_VALUE: [0, ""]
+    INDEX_USB_DEVICE_PID_VALUE: [1, ""]
+    INDEX_USB_DEVICE_BCD_DEVICE_VALUE: [2, ""]
+    INDEX_USB_DEVICE_LANG_ID_VALUE: [3, ""]
+    INDEX_USB_DEVICE_MANUFACTURER_STRDEF: [4, ""]
+    INDEX_USB_DEVICE_PRODUCT_STRDEF: [5, ""]
+    INDEX_USB_DEVICE_SERIAL_NUMBER_STRDEF: [6, ""]
+    INDEX_USB_CONFIG_ATTRIBUTES_MAX_POWER_VALUES: [7, ""]
+    INDEX_VOLUME_LABEL_STRDEF: [8, ""]
+    INDEX_SCSI_INQUIRY_VENDOR_STRDEF: [9, ""]
+    INDEX_SCSI_INQUIRY_PRODUCT_STRDEF: [10, ""]
+    INDEX_SCSI_INQUIRY_VERSION_STRDEF: [11, ""]
+    INDEX_INDEX_HTM_REDIRECT_URL_STRDEF: [12, ""]
+    INDEX_INDEX_HTM_REDIRECT_NAME_STRDEF: [13, ""]
+    INDEX_INFO_UF2_TXT_MODEL_STRDEF: [14, ""]
+    INDEX_INFO_UF2_TXT_BOARD_ID_STRDEF: [15, ""]

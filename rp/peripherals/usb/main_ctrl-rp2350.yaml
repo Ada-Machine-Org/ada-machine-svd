@@ -1,0 +1,356 @@
+# SPDX-License-Identifier: BSD-3-Clause
+# Made by tools/import_svd.py. Do not edit: corrections go into patches/.
+_add:
+  MAIN_CTRL:
+    description: Main control register
+    addressOffset: 0x40
+    resetValue: 0x4
+    fields:
+      SIM_TIMING: {description: Reduced timings for simulation, bitOffset: 31, bitWidth: 1, access: read-write}
+      PHY_ISO: {description: "Isolates USB phy after controller power-up Remove isolation once software has configured the controller Not isolated = 0, Isolated = 1", bitOffset: 2, bitWidth: 1, access: read-write}
+      HOST_NDEVICE: {description: "Device mode = 0, Host mode = 1", bitOffset: 1, bitWidth: 1, access: read-write}
+      CONTROLLER_EN: {description: Enable controller, bitOffset: 0, bitWidth: 1, access: read-write}
+  SIE_CTRL:
+    description: SIE control register
+    addressOffset: 0x4c
+    resetValue: 0x8000
+    fields:
+      EP0_INT_STALL: {description: "Device: Set bit in EP_STATUS_STALL_NAK when EP0 sends a STALL", bitOffset: 31, bitWidth: 1, access: read-write}
+      EP0_DOUBLE_BUF: {description: "Device: EP0 single buffered = 0, double buffered = 1", bitOffset: 30, bitWidth: 1, access: read-write}
+      EP0_INT_1BUF: {description: "Device: Set bit in BUFF_STATUS for every buffer completed on EP0", bitOffset: 29, bitWidth: 1, access: read-write}
+      EP0_INT_2BUF: {description: "Device: Set bit in BUFF_STATUS for every 2 buffers completed on EP0", bitOffset: 28, bitWidth: 1, access: read-write}
+      EP0_INT_NAK: {description: "Device: Set bit in EP_STATUS_STALL_NAK when EP0 sends a NAK", bitOffset: 27, bitWidth: 1, access: read-write}
+      DIRECT_EN: {description: Direct bus drive enable, bitOffset: 26, bitWidth: 1, access: read-write}
+      DIRECT_DP: {description: Direct control of DP, bitOffset: 25, bitWidth: 1, access: read-write}
+      DIRECT_DM: {description: Direct control of DM, bitOffset: 24, bitWidth: 1, access: read-write}
+      EP0_STOP_ON_SHORT_PACKET: {description: "Device: Stop EP0 on a short packet.", bitOffset: 19, bitWidth: 1, access: read-write}
+      TRANSCEIVER_PD: {description: Power down bus transceiver, bitOffset: 18, bitWidth: 1, access: read-write}
+      RPU_OPT: {description: "Device: Pull-up strength (0=1K2, 1=2k3)", bitOffset: 17, bitWidth: 1, access: read-write}
+      PULLUP_EN: {description: "Device: Enable pull up resistor", bitOffset: 16, bitWidth: 1, access: read-write}
+      PULLDOWN_EN: {description: "Host: Enable pull down resistors", bitOffset: 15, bitWidth: 1, access: read-write}
+      RESET_BUS: {description: "Host: Reset bus", bitOffset: 13, bitWidth: 1, access: read-write, modifiedWriteValues: oneToClear}
+      RESUME: {description: "Device: Remote wakeup. Device can initiate its own resume after suspend.", bitOffset: 12, bitWidth: 1, access: read-write, modifiedWriteValues: oneToClear}
+      VBUS_EN: {description: "Host: Enable VBUS", bitOffset: 11, bitWidth: 1, access: read-write}
+      KEEP_ALIVE_EN: {description: "Host: Enable keep alive packet (for low speed bus)", bitOffset: 10, bitWidth: 1, access: read-write}
+      SOF_EN: {description: "Host: Enable SOF generation (for full speed bus)", bitOffset: 9, bitWidth: 1, access: read-write}
+      SOF_SYNC: {description: "Host: Delay packet(s) until after SOF", bitOffset: 8, bitWidth: 1, access: read-write}
+      PREAMBLE_EN: {description: "Host: Preable enable for LS device on FS hub", bitOffset: 6, bitWidth: 1, access: read-write}
+      STOP_TRANS: {description: "Host: Stop transaction", bitOffset: 4, bitWidth: 1, access: read-write, modifiedWriteValues: oneToClear}
+      RECEIVE_DATA: {description: "Host: Receive transaction (IN to host)", bitOffset: 3, bitWidth: 1, access: read-write}
+      SEND_DATA: {description: "Host: Send transaction (OUT from host)", bitOffset: 2, bitWidth: 1, access: read-write}
+      SEND_SETUP: {description: "Host: Send Setup packet", bitOffset: 1, bitWidth: 1, access: read-write}
+      START_TRANS: {description: "Host: Start transaction", bitOffset: 0, bitWidth: 1, access: read-write, modifiedWriteValues: oneToClear}
+  SIE_STATUS:
+    description: SIE status register
+    addressOffset: 0x50
+    resetValue: 0x0
+    fields:
+      DATA_SEQ_ERROR: {description: "Data Sequence Error. The device can raise a sequence error in the following conditions: * A SETUP packet is received followed by a DATA1 packet (data phase should always be DATA0) * An OUT packet is received from the host but doesn't match the data pid in the buffer control register read from DPSRAM The host can raise a data sequence error in the following conditions: * An IN packet from the device has the wrong data PID", bitOffset: 31, bitWidth: 1, access: read-write, modifiedWriteValues: oneToClear}
+      ACK_REC: {description: ACK received. Raised by both host and device., bitOffset: 30, bitWidth: 1, access: read-write, modifiedWriteValues: oneToClear}
+      STALL_REC: {description: "Host: STALL received", bitOffset: 29, bitWidth: 1, access: read-write, modifiedWriteValues: oneToClear}
+      NAK_REC: {description: "Host: NAK received", bitOffset: 28, bitWidth: 1, access: read-write, modifiedWriteValues: oneToClear}
+      RX_TIMEOUT: {description: RX timeout is raised by both the host and device if an ACK is not received in the maximum time specified by the USB spec., bitOffset: 27, bitWidth: 1, access: read-write, modifiedWriteValues: oneToClear}
+      RX_OVERFLOW: {description: RX overflow is raised by the Serial RX engine if the incoming data is too fast., bitOffset: 26, bitWidth: 1, access: read-write, modifiedWriteValues: oneToClear}
+      BIT_STUFF_ERROR: {description: Bit Stuff Error. Raised by the Serial RX engine., bitOffset: 25, bitWidth: 1, access: read-write, modifiedWriteValues: oneToClear}
+      CRC_ERROR: {description: CRC Error. Raised by the Serial RX engine., bitOffset: 24, bitWidth: 1, access: read-write, modifiedWriteValues: oneToClear}
+      ENDPOINT_ERROR: {description: An endpoint has encountered an error. Read the ep_rx_error and ep_tx_error registers to find out which endpoint had an error., bitOffset: 23, bitWidth: 1, access: read-write, modifiedWriteValues: oneToClear}
+      BUS_RESET: {description: "Device: bus reset received", bitOffset: 19, bitWidth: 1, access: read-write, modifiedWriteValues: oneToClear}
+      TRANS_COMPLETE: {description: "Transaction complete. Raised by device if: * An IN or OUT packet is sent with the `LAST_BUFF` bit set in the buffer control register Raised by host if: * A setup packet is sent when no data in or data out transaction follows * An IN packet is received and the `LAST_BUFF` bit is set in the buffer control register * An IN packet is received with zero length * An OUT packet is sent and the `LAST_BUFF` bit is set", bitOffset: 18, bitWidth: 1, access: read-write, modifiedWriteValues: oneToClear}
+      SETUP_REC: {description: "Device: Setup packet received", bitOffset: 17, bitWidth: 1, access: read-write, modifiedWriteValues: oneToClear}
+      CONNECTED: {description: "Device: connected", bitOffset: 16, bitWidth: 1, access: read-only}
+      RX_SHORT_PACKET: {description: "Device or Host has received a short packet. This is when the data received is less than configured in the buffer control register. Device: If using double buffered mode on device the buffer select will not be toggled after writing status back to the buffer control register. This is to prevent any further transactions on that endpoint until the user has reset the buffer control registers. Host: the current transfer will be stopped early.", bitOffset: 12, bitWidth: 1, access: read-write, modifiedWriteValues: oneToClear}
+      RESUME: {description: "Host: Device has initiated a remote resume. Device: host has initiated a resume.", bitOffset: 11, bitWidth: 1, access: read-write, modifiedWriteValues: oneToClear}
+      VBUS_OVER_CURR: {description: VBUS over current detected, bitOffset: 10, bitWidth: 1, access: read-only}
+      SPEED: {description: "Host: device speed. Disconnected = 00, LS = 01, FS = 10", bitOffset: 8, bitWidth: 2, access: read-only}
+      SUSPENDED: {description: "Bus in suspended state. Valid for device and host. Host and device will go into suspend if neither Keep Alive / SOF frames are enabled.", bitOffset: 4, bitWidth: 1, access: read-only}
+      LINE_STATE: {description: USB bus line state, bitOffset: 2, bitWidth: 2, access: read-only}
+      VBUS_DETECTED: {description: "Device: VBUS Detected", bitOffset: 0, bitWidth: 1, access: read-only}
+  NAK_POLL:
+    description: Used by the host controller. Sets the wait time in microseconds before trying again if the device replies with a NAK.
+    addressOffset: 0x6c
+    resetValue: 0x100010
+    fields:
+      RETRY_COUNT_HI: {description: "Bits 9:6 of nak_retry count", bitOffset: 28, bitWidth: 4, access: read-only}
+      EPX_STOPPED_ON_NAK: {description: EPX polling has stopped because a nak was received, bitOffset: 27, bitWidth: 1, access: read-write, modifiedWriteValues: oneToClear}
+      STOP_EPX_ON_NAK: {description: Stop polling epx when a nak is received, bitOffset: 26, bitWidth: 1, access: read-write}
+      DELAY_FS: {description: NAK polling interval for a full speed device, bitOffset: 16, bitWidth: 10, access: read-write}
+      RETRY_COUNT_LO: {description: "Bits 5:0 of nak_retry_count", bitOffset: 10, bitWidth: 6, access: read-only}
+      DELAY_LS: {description: NAK polling interval for a low speed device, bitOffset: 0, bitWidth: 10, access: read-write}
+  USB_MUXING:
+    description: Where to connect the USB controller. Should be to_phy by default.
+    addressOffset: 0x74
+    resetValue: 0x1
+    fields:
+      SWAP_DPDM: {description: Swap the USB PHY DP and DM pins and all related controls and flip receive differential data. Can be used to switch USB DP/DP on the PCB. This is done at a low level so overrides all other controls., bitOffset: 31, bitWidth: 1, access: read-write}
+      USBPHY_AS_GPIO: {description: Use the usb DP and DM pins as GPIO pins instead of connecting them to the USB controller., bitOffset: 4, bitWidth: 1, access: read-write}
+      SOFTCON: {bitOffset: 3, bitWidth: 1, access: read-write}
+      TO_DIGITAL_PAD: {bitOffset: 2, bitWidth: 1, access: read-write}
+      TO_EXTPHY: {bitOffset: 1, bitWidth: 1, access: read-write}
+      TO_PHY: {bitOffset: 0, bitWidth: 1, access: read-write}
+  USBPHY_DIRECT:
+    description: This register allows for direct control of the USB phy. Use in conjunction with usbphy_direct_override register to enable each override bit.
+    addressOffset: 0x7c
+    resetValue: 0x0
+    fields:
+      RX_DM_OVERRIDE: {description: Override rx_dm value into controller, bitOffset: 25, bitWidth: 1, access: read-write}
+      RX_DP_OVERRIDE: {description: Override rx_dp value into controller, bitOffset: 24, bitWidth: 1, access: read-write}
+      RX_DD_OVERRIDE: {description: Override rx_dd value into controller, bitOffset: 23, bitWidth: 1, access: read-write}
+      DM_OVV: {description: DM over voltage, bitOffset: 22, bitWidth: 1, access: read-only}
+      DP_OVV: {description: DP over voltage, bitOffset: 21, bitWidth: 1, access: read-only}
+      DM_OVCN: {description: DM overcurrent, bitOffset: 20, bitWidth: 1, access: read-only}
+      DP_OVCN: {description: DP overcurrent, bitOffset: 19, bitWidth: 1, access: read-only}
+      RX_DM: {description: DPM pin state, bitOffset: 18, bitWidth: 1, access: read-only}
+      RX_DP: {description: DPP pin state, bitOffset: 17, bitWidth: 1, access: read-only}
+      RX_DD: {description: Differential RX, bitOffset: 16, bitWidth: 1, access: read-only}
+      TX_DIFFMODE: {description: "TX_DIFFMODE=0: Single ended mode TX_DIFFMODE=1: Differential drive mode (TX_DM, TX_DM_OE ignored)", bitOffset: 15, bitWidth: 1, access: read-write}
+      TX_FSSLEW: {description: "TX_FSSLEW=0: Low speed slew rate TX_FSSLEW=1: Full speed slew rate", bitOffset: 14, bitWidth: 1, access: read-write}
+      TX_PD: {description: "TX power down override (if override enable is set). 1 = powered down.", bitOffset: 13, bitWidth: 1, access: read-write}
+      RX_PD: {description: "RX power down override (if override enable is set). 1 = powered down.", bitOffset: 12, bitWidth: 1, access: read-write}
+      TX_DM: {description: "Output data. TX_DIFFMODE=1, Ignored TX_DIFFMODE=0, Drives DPM only. TX_DM_OE=1 to enable drive. DPM=TX_DM", bitOffset: 11, bitWidth: 1, access: read-write}
+      TX_DP: {description: "Output data. If TX_DIFFMODE=1, Drives DPP/DPM diff pair. TX_DP_OE=1 to enable drive. DPP=TX_DP, DPM=~TX_DP If TX_DIFFMODE=0, Drives DPP only. TX_DP_OE=1 to enable drive. DPP=TX_DP", bitOffset: 10, bitWidth: 1, access: read-write}
+      TX_DM_OE: {description: "Output enable. If TX_DIFFMODE=1, Ignored. If TX_DIFFMODE=0, OE for DPM only. 0 - DPM in Hi-Z state; 1 - DPM driving", bitOffset: 9, bitWidth: 1, access: read-write}
+      TX_DP_OE: {description: "Output enable. If TX_DIFFMODE=1, OE for DPP/DPM diff pair. 0 - DPP/DPM in Hi-Z state; 1 - DPP/DPM driving If TX_DIFFMODE=0, OE for DPP only. 0 - DPP in Hi-Z state; 1 - DPP driving", bitOffset: 8, bitWidth: 1, access: read-write}
+      DM_PULLDN_EN: {description: DM pull down enable, bitOffset: 6, bitWidth: 1, access: read-write}
+      DM_PULLUP_EN: {description: DM pull up enable, bitOffset: 5, bitWidth: 1, access: read-write}
+      DM_PULLUP_HISEL: {description: "Enable the second DM pull up resistor. 0 - Pull = Rpu2; 1 - Pull = Rpu1 + Rpu2", bitOffset: 4, bitWidth: 1, access: read-write}
+      DP_PULLDN_EN: {description: DP pull down enable, bitOffset: 2, bitWidth: 1, access: read-write}
+      DP_PULLUP_EN: {description: DP pull up enable, bitOffset: 1, bitWidth: 1, access: read-write}
+      DP_PULLUP_HISEL: {description: "Enable the second DP pull up resistor. 0 - Pull = Rpu2; 1 - Pull = Rpu1 + Rpu2", bitOffset: 0, bitWidth: 1, access: read-write}
+  USBPHY_DIRECT_OVERRIDE:
+    description: Override enable for each control in usbphy_direct
+    addressOffset: 0x80
+    resetValue: 0x0
+    fields:
+      RX_DM_OVERRIDE_EN: {bitOffset: 18, bitWidth: 1, access: read-write}
+      RX_DP_OVERRIDE_EN: {bitOffset: 17, bitWidth: 1, access: read-write}
+      RX_DD_OVERRIDE_EN: {bitOffset: 16, bitWidth: 1, access: read-write}
+      TX_DIFFMODE_OVERRIDE_EN: {bitOffset: 15, bitWidth: 1, access: read-write}
+      DM_PULLUP_OVERRIDE_EN: {bitOffset: 12, bitWidth: 1, access: read-write}
+      TX_FSSLEW_OVERRIDE_EN: {bitOffset: 11, bitWidth: 1, access: read-write}
+      TX_PD_OVERRIDE_EN: {bitOffset: 10, bitWidth: 1, access: read-write}
+      RX_PD_OVERRIDE_EN: {bitOffset: 9, bitWidth: 1, access: read-write}
+      TX_DM_OVERRIDE_EN: {bitOffset: 8, bitWidth: 1, access: read-write}
+      TX_DP_OVERRIDE_EN: {bitOffset: 7, bitWidth: 1, access: read-write}
+      TX_DM_OE_OVERRIDE_EN: {bitOffset: 6, bitWidth: 1, access: read-write}
+      TX_DP_OE_OVERRIDE_EN: {bitOffset: 5, bitWidth: 1, access: read-write}
+      DM_PULLDN_EN_OVERRIDE_EN: {bitOffset: 4, bitWidth: 1, access: read-write}
+      DP_PULLDN_EN_OVERRIDE_EN: {bitOffset: 3, bitWidth: 1, access: read-write}
+      DP_PULLUP_EN_OVERRIDE_EN: {bitOffset: 2, bitWidth: 1, access: read-write}
+      DM_PULLUP_HISEL_OVERRIDE_EN: {bitOffset: 1, bitWidth: 1, access: read-write}
+      DP_PULLUP_HISEL_OVERRIDE_EN: {bitOffset: 0, bitWidth: 1, access: read-write}
+  LINESTATE_TUNING:
+    description: Used for debug only.
+    addressOffset: 0x88
+    resetValue: 0xf8
+    fields:
+      SPARE_FIX: {bitOffset: 8, bitWidth: 4, access: read-write}
+      DEV_LS_WAKE_FIX: {description: "Device - exit suspend on any non-idle signalling, not qualified with a 1ms timer", bitOffset: 7, bitWidth: 1, access: read-write}
+      DEV_RX_ERR_QUIESCE: {description: "Device - suppress repeated errors until the device FSM is next in the process of decoding an inbound packet.", bitOffset: 6, bitWidth: 1, access: read-write}
+      SIE_RX_CHATTER_SE0_FIX: {description: "RX - when recovering from line chatter or bitstuff errors, treat SE0 as the end of chatter as well as 8 consecutive idle bits.", bitOffset: 5, bitWidth: 1, access: read-write}
+      SIE_RX_BITSTUFF_FIX: {description: "RX - when a bitstuff error is signalled by rx_dasm, unconditionally terminate RX decode to avoid a hang during certain packet phases.", bitOffset: 4, bitWidth: 1, access: read-write}
+      DEV_BUFF_CONTROL_DOUBLE_READ_FIX: {description: "Device - the controller FSM performs two reads of the buffer status memory address to avoid sampling metastable data. An enabled buffer is only used if both reads match.", bitOffset: 3, bitWidth: 1, access: read-write}
+      MULTI_HUB_FIX: {description: "Host - increase inter-packet and turnaround timeouts to accommodate worst-case hub delays.", bitOffset: 2, bitWidth: 1, access: read-write}
+      LINESTATE_DELAY: {description: "Device/Host - add an extra 1-bit debounce of linestate sampling.", bitOffset: 1, bitWidth: 1, access: read-write}
+      RCV_DELAY: {description: "Device - register the received data to account for hub bit dribble before EOP. Only affects certain hubs.", bitOffset: 0, bitWidth: 1, access: read-write}
+  INTR:
+    description: Raw Interrupts
+    addressOffset: 0x8c
+    resetValue: 0x0
+    fields:
+      EPX_STOPPED_ON_NAK: {description: "Source: NAK_POLL.EPX_STOPPED_ON_NAK", bitOffset: 23, bitWidth: 1, access: read-only}
+      DEV_SM_WATCHDOG_FIRED: {description: "Source: DEV_SM_WATCHDOG.FIRED", bitOffset: 22, bitWidth: 1, access: read-only}
+      ENDPOINT_ERROR: {description: "Source: SIE_STATUS.ENDPOINT_ERROR", bitOffset: 21, bitWidth: 1, access: read-only}
+      RX_SHORT_PACKET: {description: "Source: SIE_STATUS.RX_SHORT_PACKET", bitOffset: 20, bitWidth: 1, access: read-only}
+      EP_STALL_NAK: {description: Raised when any bit in EP_STATUS_STALL_NAK is set. Clear by clearing all bits in EP_STATUS_STALL_NAK., bitOffset: 19, bitWidth: 1, access: read-only}
+      ABORT_DONE: {description: Raised when any bit in ABORT_DONE is set. Clear by clearing all bits in ABORT_DONE., bitOffset: 18, bitWidth: 1, access: read-only}
+      DEV_SOF: {description: Set every time the device receives a SOF (Start of Frame) packet. Cleared by reading SOF_RD, bitOffset: 17, bitWidth: 1, access: read-only}
+      SETUP_REQ: {description: "Device. Source: SIE_STATUS.SETUP_REC", bitOffset: 16, bitWidth: 1, access: read-only}
+      DEV_RESUME_FROM_HOST: {description: Set when the device receives a resume from the host. Cleared by writing to SIE_STATUS.RESUME, bitOffset: 15, bitWidth: 1, access: read-only}
+      DEV_SUSPEND: {description: Set when the device suspend state changes. Cleared by writing to SIE_STATUS.SUSPENDED, bitOffset: 14, bitWidth: 1, access: read-only}
+      DEV_CONN_DIS: {description: Set when the device connection state changes. Cleared by writing to SIE_STATUS.CONNECTED, bitOffset: 13, bitWidth: 1, access: read-only}
+      BUS_RESET: {description: "Source: SIE_STATUS.BUS_RESET", bitOffset: 12, bitWidth: 1, access: read-only}
+      VBUS_DETECT: {description: "Source: SIE_STATUS.VBUS_DETECTED", bitOffset: 11, bitWidth: 1, access: read-only}
+      STALL: {description: "Source: SIE_STATUS.STALL_REC", bitOffset: 10, bitWidth: 1, access: read-only}
+      ERROR_CRC: {description: "Source: SIE_STATUS.CRC_ERROR", bitOffset: 9, bitWidth: 1, access: read-only}
+      ERROR_BIT_STUFF: {description: "Source: SIE_STATUS.BIT_STUFF_ERROR", bitOffset: 8, bitWidth: 1, access: read-only}
+      ERROR_RX_OVERFLOW: {description: "Source: SIE_STATUS.RX_OVERFLOW", bitOffset: 7, bitWidth: 1, access: read-only}
+      ERROR_RX_TIMEOUT: {description: "Source: SIE_STATUS.RX_TIMEOUT", bitOffset: 6, bitWidth: 1, access: read-only}
+      ERROR_DATA_SEQ: {description: "Source: SIE_STATUS.DATA_SEQ_ERROR", bitOffset: 5, bitWidth: 1, access: read-only}
+      BUFF_STATUS: {description: Raised when any bit in BUFF_STATUS is set. Clear by clearing all bits in BUFF_STATUS., bitOffset: 4, bitWidth: 1, access: read-only}
+      TRANS_COMPLETE: {description: Raised every time SIE_STATUS.TRANS_COMPLETE is set. Clear by writing to this bit., bitOffset: 3, bitWidth: 1, access: read-only}
+      HOST_SOF: {description: "Host: raised every time the host sends a SOF (Start of Frame). Cleared by reading SOF_RD", bitOffset: 2, bitWidth: 1, access: read-only}
+      HOST_RESUME: {description: "Host: raised when a device wakes up the host. Cleared by writing to SIE_STATUS.RESUME", bitOffset: 1, bitWidth: 1, access: read-only}
+      HOST_CONN_DIS: {description: "Host: raised when a device is connected or disconnected (i.e. when SIE_STATUS.SPEED changes). Cleared by writing to SIE_STATUS.SPEED", bitOffset: 0, bitWidth: 1, access: read-only}
+  INTE:
+    description: Interrupt Enable
+    addressOffset: 0x90
+    resetValue: 0x0
+    fields:
+      EPX_STOPPED_ON_NAK: {description: "Source: NAK_POLL.EPX_STOPPED_ON_NAK", bitOffset: 23, bitWidth: 1, access: read-write}
+      DEV_SM_WATCHDOG_FIRED: {description: "Source: DEV_SM_WATCHDOG.FIRED", bitOffset: 22, bitWidth: 1, access: read-write}
+      ENDPOINT_ERROR: {description: "Source: SIE_STATUS.ENDPOINT_ERROR", bitOffset: 21, bitWidth: 1, access: read-write}
+      RX_SHORT_PACKET: {description: "Source: SIE_STATUS.RX_SHORT_PACKET", bitOffset: 20, bitWidth: 1, access: read-write}
+      EP_STALL_NAK: {description: Raised when any bit in EP_STATUS_STALL_NAK is set. Clear by clearing all bits in EP_STATUS_STALL_NAK., bitOffset: 19, bitWidth: 1, access: read-write}
+      ABORT_DONE: {description: Raised when any bit in ABORT_DONE is set. Clear by clearing all bits in ABORT_DONE., bitOffset: 18, bitWidth: 1, access: read-write}
+      DEV_SOF: {description: Set every time the device receives a SOF (Start of Frame) packet. Cleared by reading SOF_RD, bitOffset: 17, bitWidth: 1, access: read-write}
+      SETUP_REQ: {description: "Device. Source: SIE_STATUS.SETUP_REC", bitOffset: 16, bitWidth: 1, access: read-write}
+      DEV_RESUME_FROM_HOST: {description: Set when the device receives a resume from the host. Cleared by writing to SIE_STATUS.RESUME, bitOffset: 15, bitWidth: 1, access: read-write}
+      DEV_SUSPEND: {description: Set when the device suspend state changes. Cleared by writing to SIE_STATUS.SUSPENDED, bitOffset: 14, bitWidth: 1, access: read-write}
+      DEV_CONN_DIS: {description: Set when the device connection state changes. Cleared by writing to SIE_STATUS.CONNECTED, bitOffset: 13, bitWidth: 1, access: read-write}
+      BUS_RESET: {description: "Source: SIE_STATUS.BUS_RESET", bitOffset: 12, bitWidth: 1, access: read-write}
+      VBUS_DETECT: {description: "Source: SIE_STATUS.VBUS_DETECTED", bitOffset: 11, bitWidth: 1, access: read-write}
+      STALL: {description: "Source: SIE_STATUS.STALL_REC", bitOffset: 10, bitWidth: 1, access: read-write}
+      ERROR_CRC: {description: "Source: SIE_STATUS.CRC_ERROR", bitOffset: 9, bitWidth: 1, access: read-write}
+      ERROR_BIT_STUFF: {description: "Source: SIE_STATUS.BIT_STUFF_ERROR", bitOffset: 8, bitWidth: 1, access: read-write}
+      ERROR_RX_OVERFLOW: {description: "Source: SIE_STATUS.RX_OVERFLOW", bitOffset: 7, bitWidth: 1, access: read-write}
+      ERROR_RX_TIMEOUT: {description: "Source: SIE_STATUS.RX_TIMEOUT", bitOffset: 6, bitWidth: 1, access: read-write}
+      ERROR_DATA_SEQ: {description: "Source: SIE_STATUS.DATA_SEQ_ERROR", bitOffset: 5, bitWidth: 1, access: read-write}
+      BUFF_STATUS: {description: Raised when any bit in BUFF_STATUS is set. Clear by clearing all bits in BUFF_STATUS., bitOffset: 4, bitWidth: 1, access: read-write}
+      TRANS_COMPLETE: {description: Raised every time SIE_STATUS.TRANS_COMPLETE is set. Clear by writing to this bit., bitOffset: 3, bitWidth: 1, access: read-write}
+      HOST_SOF: {description: "Host: raised every time the host sends a SOF (Start of Frame). Cleared by reading SOF_RD", bitOffset: 2, bitWidth: 1, access: read-write}
+      HOST_RESUME: {description: "Host: raised when a device wakes up the host. Cleared by writing to SIE_STATUS.RESUME", bitOffset: 1, bitWidth: 1, access: read-write}
+      HOST_CONN_DIS: {description: "Host: raised when a device is connected or disconnected (i.e. when SIE_STATUS.SPEED changes). Cleared by writing to SIE_STATUS.SPEED", bitOffset: 0, bitWidth: 1, access: read-write}
+  INTF:
+    description: Interrupt Force
+    addressOffset: 0x94
+    resetValue: 0x0
+    fields:
+      EPX_STOPPED_ON_NAK: {description: "Source: NAK_POLL.EPX_STOPPED_ON_NAK", bitOffset: 23, bitWidth: 1, access: read-write}
+      DEV_SM_WATCHDOG_FIRED: {description: "Source: DEV_SM_WATCHDOG.FIRED", bitOffset: 22, bitWidth: 1, access: read-write}
+      ENDPOINT_ERROR: {description: "Source: SIE_STATUS.ENDPOINT_ERROR", bitOffset: 21, bitWidth: 1, access: read-write}
+      RX_SHORT_PACKET: {description: "Source: SIE_STATUS.RX_SHORT_PACKET", bitOffset: 20, bitWidth: 1, access: read-write}
+      EP_STALL_NAK: {description: Raised when any bit in EP_STATUS_STALL_NAK is set. Clear by clearing all bits in EP_STATUS_STALL_NAK., bitOffset: 19, bitWidth: 1, access: read-write}
+      ABORT_DONE: {description: Raised when any bit in ABORT_DONE is set. Clear by clearing all bits in ABORT_DONE., bitOffset: 18, bitWidth: 1, access: read-write}
+      DEV_SOF: {description: Set every time the device receives a SOF (Start of Frame) packet. Cleared by reading SOF_RD, bitOffset: 17, bitWidth: 1, access: read-write}
+      SETUP_REQ: {description: "Device. Source: SIE_STATUS.SETUP_REC", bitOffset: 16, bitWidth: 1, access: read-write}
+      DEV_RESUME_FROM_HOST: {description: Set when the device receives a resume from the host. Cleared by writing to SIE_STATUS.RESUME, bitOffset: 15, bitWidth: 1, access: read-write}
+      DEV_SUSPEND: {description: Set when the device suspend state changes. Cleared by writing to SIE_STATUS.SUSPENDED, bitOffset: 14, bitWidth: 1, access: read-write}
+      DEV_CONN_DIS: {description: Set when the device connection state changes. Cleared by writing to SIE_STATUS.CONNECTED, bitOffset: 13, bitWidth: 1, access: read-write}
+      BUS_RESET: {description: "Source: SIE_STATUS.BUS_RESET", bitOffset: 12, bitWidth: 1, access: read-write}
+      VBUS_DETECT: {description: "Source: SIE_STATUS.VBUS_DETECTED", bitOffset: 11, bitWidth: 1, access: read-write}
+      STALL: {description: "Source: SIE_STATUS.STALL_REC", bitOffset: 10, bitWidth: 1, access: read-write}
+      ERROR_CRC: {description: "Source: SIE_STATUS.CRC_ERROR", bitOffset: 9, bitWidth: 1, access: read-write}
+      ERROR_BIT_STUFF: {description: "Source: SIE_STATUS.BIT_STUFF_ERROR", bitOffset: 8, bitWidth: 1, access: read-write}
+      ERROR_RX_OVERFLOW: {description: "Source: SIE_STATUS.RX_OVERFLOW", bitOffset: 7, bitWidth: 1, access: read-write}
+      ERROR_RX_TIMEOUT: {description: "Source: SIE_STATUS.RX_TIMEOUT", bitOffset: 6, bitWidth: 1, access: read-write}
+      ERROR_DATA_SEQ: {description: "Source: SIE_STATUS.DATA_SEQ_ERROR", bitOffset: 5, bitWidth: 1, access: read-write}
+      BUFF_STATUS: {description: Raised when any bit in BUFF_STATUS is set. Clear by clearing all bits in BUFF_STATUS., bitOffset: 4, bitWidth: 1, access: read-write}
+      TRANS_COMPLETE: {description: Raised every time SIE_STATUS.TRANS_COMPLETE is set. Clear by writing to this bit., bitOffset: 3, bitWidth: 1, access: read-write}
+      HOST_SOF: {description: "Host: raised every time the host sends a SOF (Start of Frame). Cleared by reading SOF_RD", bitOffset: 2, bitWidth: 1, access: read-write}
+      HOST_RESUME: {description: "Host: raised when a device wakes up the host. Cleared by writing to SIE_STATUS.RESUME", bitOffset: 1, bitWidth: 1, access: read-write}
+      HOST_CONN_DIS: {description: "Host: raised when a device is connected or disconnected (i.e. when SIE_STATUS.SPEED changes). Cleared by writing to SIE_STATUS.SPEED", bitOffset: 0, bitWidth: 1, access: read-write}
+  INTS:
+    description: "Interrupt status after masking & forcing"
+    addressOffset: 0x98
+    resetValue: 0x0
+    fields:
+      EPX_STOPPED_ON_NAK: {description: "Source: NAK_POLL.EPX_STOPPED_ON_NAK", bitOffset: 23, bitWidth: 1, access: read-only}
+      DEV_SM_WATCHDOG_FIRED: {description: "Source: DEV_SM_WATCHDOG.FIRED", bitOffset: 22, bitWidth: 1, access: read-only}
+      ENDPOINT_ERROR: {description: "Source: SIE_STATUS.ENDPOINT_ERROR", bitOffset: 21, bitWidth: 1, access: read-only}
+      RX_SHORT_PACKET: {description: "Source: SIE_STATUS.RX_SHORT_PACKET", bitOffset: 20, bitWidth: 1, access: read-only}
+      EP_STALL_NAK: {description: Raised when any bit in EP_STATUS_STALL_NAK is set. Clear by clearing all bits in EP_STATUS_STALL_NAK., bitOffset: 19, bitWidth: 1, access: read-only}
+      ABORT_DONE: {description: Raised when any bit in ABORT_DONE is set. Clear by clearing all bits in ABORT_DONE., bitOffset: 18, bitWidth: 1, access: read-only}
+      DEV_SOF: {description: Set every time the device receives a SOF (Start of Frame) packet. Cleared by reading SOF_RD, bitOffset: 17, bitWidth: 1, access: read-only}
+      SETUP_REQ: {description: "Device. Source: SIE_STATUS.SETUP_REC", bitOffset: 16, bitWidth: 1, access: read-only}
+      DEV_RESUME_FROM_HOST: {description: Set when the device receives a resume from the host. Cleared by writing to SIE_STATUS.RESUME, bitOffset: 15, bitWidth: 1, access: read-only}
+      DEV_SUSPEND: {description: Set when the device suspend state changes. Cleared by writing to SIE_STATUS.SUSPENDED, bitOffset: 14, bitWidth: 1, access: read-only}
+      DEV_CONN_DIS: {description: Set when the device connection state changes. Cleared by writing to SIE_STATUS.CONNECTED, bitOffset: 13, bitWidth: 1, access: read-only}
+      BUS_RESET: {description: "Source: SIE_STATUS.BUS_RESET", bitOffset: 12, bitWidth: 1, access: read-only}
+      VBUS_DETECT: {description: "Source: SIE_STATUS.VBUS_DETECTED", bitOffset: 11, bitWidth: 1, access: read-only}
+      STALL: {description: "Source: SIE_STATUS.STALL_REC", bitOffset: 10, bitWidth: 1, access: read-only}
+      ERROR_CRC: {description: "Source: SIE_STATUS.CRC_ERROR", bitOffset: 9, bitWidth: 1, access: read-only}
+      ERROR_BIT_STUFF: {description: "Source: SIE_STATUS.BIT_STUFF_ERROR", bitOffset: 8, bitWidth: 1, access: read-only}
+      ERROR_RX_OVERFLOW: {description: "Source: SIE_STATUS.RX_OVERFLOW", bitOffset: 7, bitWidth: 1, access: read-only}
+      ERROR_RX_TIMEOUT: {description: "Source: SIE_STATUS.RX_TIMEOUT", bitOffset: 6, bitWidth: 1, access: read-only}
+      ERROR_DATA_SEQ: {description: "Source: SIE_STATUS.DATA_SEQ_ERROR", bitOffset: 5, bitWidth: 1, access: read-only}
+      BUFF_STATUS: {description: Raised when any bit in BUFF_STATUS is set. Clear by clearing all bits in BUFF_STATUS., bitOffset: 4, bitWidth: 1, access: read-only}
+      TRANS_COMPLETE: {description: Raised every time SIE_STATUS.TRANS_COMPLETE is set. Clear by writing to this bit., bitOffset: 3, bitWidth: 1, access: read-only}
+      HOST_SOF: {description: "Host: raised every time the host sends a SOF (Start of Frame). Cleared by reading SOF_RD", bitOffset: 2, bitWidth: 1, access: read-only}
+      HOST_RESUME: {description: "Host: raised when a device wakes up the host. Cleared by writing to SIE_STATUS.RESUME", bitOffset: 1, bitWidth: 1, access: read-only}
+      HOST_CONN_DIS: {description: "Host: raised when a device is connected or disconnected (i.e. when SIE_STATUS.SPEED changes). Cleared by writing to SIE_STATUS.SPEED", bitOffset: 0, bitWidth: 1, access: read-only}
+  SOF_TIMESTAMP_RAW:
+    description: "Device only. Raw value of free-running PHY clock counter @48MHz. Used to calculate time between SOF events."
+    addressOffset: 0x100
+    resetValue: 0x0
+    fields:
+      SOF_TIMESTAMP_RAW: {bitOffset: 0, bitWidth: 21, access: read-only}
+  SOF_TIMESTAMP_LAST:
+    description: "Device only. Value of free-running PHY clock counter @48MHz when last SOF event occurred."
+    addressOffset: 0x104
+    resetValue: 0x0
+    fields:
+      SOF_TIMESTAMP_LAST: {bitOffset: 0, bitWidth: 21, access: read-only}
+  SM_STATE:
+    addressOffset: 0x108
+    resetValue: 0x0
+    fields:
+      RX_DASM: {bitOffset: 8, bitWidth: 4, access: read-only}
+      BC_STATE: {bitOffset: 5, bitWidth: 3, access: read-only}
+      STATE: {bitOffset: 0, bitWidth: 5, access: read-only}
+  EP_TX_ERROR:
+    description: TX error count for each endpoint. Write to each field to reset the counter to 0.
+    addressOffset: 0x10c
+    resetValue: 0x0
+    fields:
+      EP15: {bitOffset: 30, bitWidth: 2, access: read-write, modifiedWriteValues: oneToClear}
+      EP14: {bitOffset: 28, bitWidth: 2, access: read-write, modifiedWriteValues: oneToClear}
+      EP13: {bitOffset: 26, bitWidth: 2, access: read-write, modifiedWriteValues: oneToClear}
+      EP12: {bitOffset: 24, bitWidth: 2, access: read-write, modifiedWriteValues: oneToClear}
+      EP11: {bitOffset: 22, bitWidth: 2, access: read-write, modifiedWriteValues: oneToClear}
+      EP10: {bitOffset: 20, bitWidth: 2, access: read-write, modifiedWriteValues: oneToClear}
+      EP9: {bitOffset: 18, bitWidth: 2, access: read-write, modifiedWriteValues: oneToClear}
+      EP8: {bitOffset: 16, bitWidth: 2, access: read-write, modifiedWriteValues: oneToClear}
+      EP7: {bitOffset: 14, bitWidth: 2, access: read-write, modifiedWriteValues: oneToClear}
+      EP6: {bitOffset: 12, bitWidth: 2, access: read-write, modifiedWriteValues: oneToClear}
+      EP5: {bitOffset: 10, bitWidth: 2, access: read-write, modifiedWriteValues: oneToClear}
+      EP4: {bitOffset: 8, bitWidth: 2, access: read-write, modifiedWriteValues: oneToClear}
+      EP3: {bitOffset: 6, bitWidth: 2, access: read-write, modifiedWriteValues: oneToClear}
+      EP2: {bitOffset: 4, bitWidth: 2, access: read-write, modifiedWriteValues: oneToClear}
+      EP1: {bitOffset: 2, bitWidth: 2, access: read-write, modifiedWriteValues: oneToClear}
+      EP0: {bitOffset: 0, bitWidth: 2, access: read-write, modifiedWriteValues: oneToClear}
+  EP_RX_ERROR:
+    description: RX error count for each endpoint. Write to each field to reset the counter to 0.
+    addressOffset: 0x110
+    resetValue: 0x0
+    fields:
+      EP15_SEQ: {bitOffset: 31, bitWidth: 1, access: read-write, modifiedWriteValues: oneToClear}
+      EP15_TRANSACTION: {bitOffset: 30, bitWidth: 1, access: read-write, modifiedWriteValues: oneToClear}
+      EP14_SEQ: {bitOffset: 29, bitWidth: 1, access: read-write, modifiedWriteValues: oneToClear}
+      EP14_TRANSACTION: {bitOffset: 28, bitWidth: 1, access: read-write, modifiedWriteValues: oneToClear}
+      EP13_SEQ: {bitOffset: 27, bitWidth: 1, access: read-write, modifiedWriteValues: oneToClear}
+      EP13_TRANSACTION: {bitOffset: 26, bitWidth: 1, access: read-write, modifiedWriteValues: oneToClear}
+      EP12_SEQ: {bitOffset: 25, bitWidth: 1, access: read-write, modifiedWriteValues: oneToClear}
+      EP12_TRANSACTION: {bitOffset: 24, bitWidth: 1, access: read-write, modifiedWriteValues: oneToClear}
+      EP11_SEQ: {bitOffset: 23, bitWidth: 1, access: read-write, modifiedWriteValues: oneToClear}
+      EP11_TRANSACTION: {bitOffset: 22, bitWidth: 1, access: read-write, modifiedWriteValues: oneToClear}
+      EP10_SEQ: {bitOffset: 21, bitWidth: 1, access: read-write, modifiedWriteValues: oneToClear}
+      EP10_TRANSACTION: {bitOffset: 20, bitWidth: 1, access: read-write, modifiedWriteValues: oneToClear}
+      EP9_SEQ: {bitOffset: 19, bitWidth: 1, access: read-write, modifiedWriteValues: oneToClear}
+      EP9_TRANSACTION: {bitOffset: 18, bitWidth: 1, access: read-write, modifiedWriteValues: oneToClear}
+      EP8_SEQ: {bitOffset: 17, bitWidth: 1, access: read-write, modifiedWriteValues: oneToClear}
+      EP8_TRANSACTION: {bitOffset: 16, bitWidth: 1, access: read-write, modifiedWriteValues: oneToClear}
+      EP7_SEQ: {bitOffset: 15, bitWidth: 1, access: read-write, modifiedWriteValues: oneToClear}
+      EP7_TRANSACTION: {bitOffset: 14, bitWidth: 1, access: read-write, modifiedWriteValues: oneToClear}
+      EP6_SEQ: {bitOffset: 13, bitWidth: 1, access: read-write, modifiedWriteValues: oneToClear}
+      EP6_TRANSACTION: {bitOffset: 12, bitWidth: 1, access: read-write, modifiedWriteValues: oneToClear}
+      EP5_SEQ: {bitOffset: 11, bitWidth: 1, access: read-write, modifiedWriteValues: oneToClear}
+      EP5_TRANSACTION: {bitOffset: 10, bitWidth: 1, access: read-write, modifiedWriteValues: oneToClear}
+      EP4_SEQ: {bitOffset: 9, bitWidth: 1, access: read-write, modifiedWriteValues: oneToClear}
+      EP4_TRANSACTION: {bitOffset: 8, bitWidth: 1, access: read-write, modifiedWriteValues: oneToClear}
+      EP3_SEQ: {bitOffset: 7, bitWidth: 1, access: read-write, modifiedWriteValues: oneToClear}
+      EP3_TRANSACTION: {bitOffset: 6, bitWidth: 1, access: read-write, modifiedWriteValues: oneToClear}
+      EP2_SEQ: {bitOffset: 5, bitWidth: 1, access: read-write, modifiedWriteValues: oneToClear}
+      EP2_TRANSACTION: {bitOffset: 4, bitWidth: 1, access: read-write, modifiedWriteValues: oneToClear}
+      EP1_SEQ: {bitOffset: 3, bitWidth: 1, access: read-write, modifiedWriteValues: oneToClear}
+      EP1_TRANSACTION: {bitOffset: 2, bitWidth: 1, access: read-write, modifiedWriteValues: oneToClear}
+      EP0_SEQ: {bitOffset: 1, bitWidth: 1, access: read-write, modifiedWriteValues: oneToClear}
+      EP0_TRANSACTION: {bitOffset: 0, bitWidth: 1, access: read-write, modifiedWriteValues: oneToClear}
+  DEV_SM_WATCHDOG:
+    description: "Watchdog that forces the device state machine to idle and raises an interrupt if the device stays in a state that isn't idle for the configured limit. The counter is reset on every state transition. Set limit while enable is low and then set the enable."
+    addressOffset: 0x114
+    resetValue: 0x0
+    fields:
+      FIRED: {bitOffset: 20, bitWidth: 1, access: read-write, modifiedWriteValues: oneToClear}
+      RESET: {description: Set to 1 to forcibly reset the device state machine on watchdog expiry, bitOffset: 19, bitWidth: 1, access: read-write}
+      ENABLE: {bitOffset: 18, bitWidth: 1, access: read-write}
+      LIMIT: {bitOffset: 0, bitWidth: 18, access: read-write}

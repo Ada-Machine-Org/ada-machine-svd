@@ -1,0 +1,15 @@
+# SPDX-License-Identifier: BSD-3-Clause
+# source: Access "SC" (self-clearing) in the headers hardware/regs/*.h of pico-sdk 2.3.1.
+#   Writing 1 starts something, and the hardware clears the bit. The SVD says
+#   oneToClear, as for a flag that writing 1 clears.
+# status: unverified
+# owner: Ada-Machine-Org
+# devices: rp2040
+RTC:
+  CTRL:
+    _modify:
+      LOAD: {modifiedWriteValues: modify}
+XIP_CTRL:
+  FLUSH:
+    _modify:
+      FLUSH: {modifiedWriteValues: modify}

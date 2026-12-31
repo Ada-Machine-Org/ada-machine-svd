@@ -1,0 +1,212 @@
+# SPDX-License-Identifier: BSD-3-Clause
+# Made by tools/import_svd.py. Do not edit: corrections go into patches/.
+_add:
+  UARTDR:
+    description: "Data Register, UARTDR"
+    addressOffset: 0x0
+    resetValue: 0x0
+    fields:
+      OE: {description: Overrun error. This bit is set to 1 if data is received and the receive FIFO is already full. This is cleared to 0 once there is an empty space in the FIFO and a new character can be written to it., bitOffset: 11, bitWidth: 1, access: read-only}
+      BE: {description: "Break error. This bit is set to 1 if a break condition was detected, indicating that the received data input was held LOW for longer than a full-word transmission time (defined as start, data, parity and stop bits). In FIFO mode, this error is associated with the character at the top of the FIFO. When a break occurs, only one 0 character is loaded into the FIFO. The next character is only enabled after the receive data input goes to a 1 (marking state), and the next valid start bit is received.", bitOffset: 10, bitWidth: 1, access: read-only}
+      PE: {description: "Parity error. When set to 1, it indicates that the parity of the received data character does not match the parity that the EPS and SPS bits in the Line Control Register, UARTLCR_H. In FIFO mode, this error is associated with the character at the top of the FIFO.", bitOffset: 9, bitWidth: 1, access: read-only}
+      FE: {description: "Framing error. When set to 1, it indicates that the received character did not have a valid stop bit (a valid stop bit is 1). In FIFO mode, this error is associated with the character at the top of the FIFO.", bitOffset: 8, bitWidth: 1, access: read-only}
+      DATA: {description: Receive (read) data character. Transmit (write) data character., bitOffset: 0, bitWidth: 8, access: read-write, readAction: modify}
+  UARTRSR:
+    description: "Receive Status Register/Error Clear Register, UARTRSR/UARTECR"
+    addressOffset: 0x4
+    resetValue: 0x0
+    fields:
+      OE: {description: "Overrun error. This bit is set to 1 if data is received and the FIFO is already full. This bit is cleared to 0 by a write to UARTECR. The FIFO contents remain valid because no more data is written when the FIFO is full, only the contents of the shift register are overwritten. The CPU must now read the data, to empty the FIFO.", bitOffset: 3, bitWidth: 1, access: read-write, modifiedWriteValues: oneToClear}
+      BE: {description: "Break error. This bit is set to 1 if a break condition was detected, indicating that the received data input was held LOW for longer than a full-word transmission time (defined as start, data, parity, and stop bits). This bit is cleared to 0 after a write to UARTECR. In FIFO mode, this error is associated with the character at the top of the FIFO. When a break occurs, only one 0 character is loaded into the FIFO. The next character is only enabled after the receive data input goes to a 1 (marking state) and the next valid start bit is received.", bitOffset: 2, bitWidth: 1, access: read-write, modifiedWriteValues: oneToClear}
+      PE: {description: "Parity error. When set to 1, it indicates that the parity of the received data character does not match the parity that the EPS and SPS bits in the Line Control Register, UARTLCR_H. This bit is cleared to 0 by a write to UARTECR. In FIFO mode, this error is associated with the character at the top of the FIFO.", bitOffset: 1, bitWidth: 1, access: read-write, modifiedWriteValues: oneToClear}
+      FE: {description: "Framing error. When set to 1, it indicates that the received character did not have a valid stop bit (a valid stop bit is 1). This bit is cleared to 0 by a write to UARTECR. In FIFO mode, this error is associated with the character at the top of the FIFO.", bitOffset: 0, bitWidth: 1, access: read-write, modifiedWriteValues: oneToClear}
+  UARTFR:
+    description: "Flag Register, UARTFR"
+    addressOffset: 0x18
+    resetValue: 0x90
+    fields:
+      RI: {description: "Ring indicator. This bit is the complement of the UART ring indicator, nUARTRI, modem status input. That is, the bit is 1 when nUARTRI is LOW.", bitOffset: 8, bitWidth: 1, access: read-only}
+      TXFE: {description: "Transmit FIFO empty. The meaning of this bit depends on the state of the FEN bit in the Line Control Register, UARTLCR_H. If the FIFO is disabled, this bit is set when the transmit holding register is empty. If the FIFO is enabled, the TXFE bit is set when the transmit FIFO is empty. This bit does not indicate if there is data in the transmit shift register.", bitOffset: 7, bitWidth: 1, access: read-only}
+      RXFF: {description: "Receive FIFO full. The meaning of this bit depends on the state of the FEN bit in the UARTLCR_H Register. If the FIFO is disabled, this bit is set when the receive holding register is full. If the FIFO is enabled, the RXFF bit is set when the receive FIFO is full.", bitOffset: 6, bitWidth: 1, access: read-only}
+      TXFF: {description: "Transmit FIFO full. The meaning of this bit depends on the state of the FEN bit in the UARTLCR_H Register. If the FIFO is disabled, this bit is set when the transmit holding register is full. If the FIFO is enabled, the TXFF bit is set when the transmit FIFO is full.", bitOffset: 5, bitWidth: 1, access: read-only}
+      RXFE: {description: "Receive FIFO empty. The meaning of this bit depends on the state of the FEN bit in the UARTLCR_H Register. If the FIFO is disabled, this bit is set when the receive holding register is empty. If the FIFO is enabled, the RXFE bit is set when the receive FIFO is empty.", bitOffset: 4, bitWidth: 1, access: read-only}
+      BUSY: {description: "UART busy. If this bit is set to 1, the UART is busy transmitting data. This bit remains set until the complete byte, including all the stop bits, has been sent from the shift register. This bit is set as soon as the transmit FIFO becomes non-empty, regardless of whether the UART is enabled or not.", bitOffset: 3, bitWidth: 1, access: read-only}
+      DCD: {description: "Data carrier detect. This bit is the complement of the UART data carrier detect, nUARTDCD, modem status input. That is, the bit is 1 when nUARTDCD is LOW.", bitOffset: 2, bitWidth: 1, access: read-only}
+      DSR: {description: "Data set ready. This bit is the complement of the UART data set ready, nUARTDSR, modem status input. That is, the bit is 1 when nUARTDSR is LOW.", bitOffset: 1, bitWidth: 1, access: read-only}
+      CTS: {description: "Clear to send. This bit is the complement of the UART clear to send, nUARTCTS, modem status input. That is, the bit is 1 when nUARTCTS is LOW.", bitOffset: 0, bitWidth: 1, access: read-only}
+  UARTILPR:
+    description: "IrDA Low-Power Counter Register, UARTILPR"
+    addressOffset: 0x20
+    resetValue: 0x0
+    fields:
+      ILPDVSR: {description: "8-bit low-power divisor value. These bits are cleared to 0 at reset.", bitOffset: 0, bitWidth: 8, access: read-write}
+  UARTIBRD:
+    description: "Integer Baud Rate Register, UARTIBRD"
+    addressOffset: 0x24
+    resetValue: 0x0
+    fields:
+      BAUD_DIVINT: {description: The integer baud rate divisor. These bits are cleared to 0 on reset., bitOffset: 0, bitWidth: 16, access: read-write}
+  UARTFBRD:
+    description: "Fractional Baud Rate Register, UARTFBRD"
+    addressOffset: 0x28
+    resetValue: 0x0
+    fields:
+      BAUD_DIVFRAC: {description: The fractional baud rate divisor. These bits are cleared to 0 on reset., bitOffset: 0, bitWidth: 6, access: read-write}
+  UARTLCR_H:
+    description: "Line Control Register, UARTLCR_H"
+    addressOffset: 0x2c
+    resetValue: 0x0
+    fields:
+      SPS: {description: "Stick parity select. 0 = stick parity is disabled 1 = either: * if the EPS bit is 0 then the parity bit is transmitted and checked as a 1 * if the EPS bit is 1 then the parity bit is transmitted and checked as a 0. This bit has no effect when the PEN bit disables parity checking and generation.", bitOffset: 7, bitWidth: 1, access: read-write}
+      WLEN: {description: "Word length. These bits indicate the number of data bits transmitted or received in a frame as follows: b11 = 8 bits b10 = 7 bits b01 = 6 bits b00 = 5 bits.", bitOffset: 5, bitWidth: 2, access: read-write}
+      FEN: {description: "Enable FIFOs: 0 = FIFOs are disabled (character mode) that is, the FIFOs become 1-byte-deep holding registers 1 = transmit and receive FIFO buffers are enabled (FIFO mode).", bitOffset: 4, bitWidth: 1, access: read-write}
+      STP2: {description: "Two stop bits select. If this bit is set to 1, two stop bits are transmitted at the end of the frame. The receive logic does not check for two stop bits being received.", bitOffset: 3, bitWidth: 1, access: read-write}
+      EPS: {description: "Even parity select. Controls the type of parity the UART uses during transmission and reception: 0 = odd parity. The UART generates or checks for an odd number of 1s in the data and parity bits. 1 = even parity. The UART generates or checks for an even number of 1s in the data and parity bits. This bit has no effect when the PEN bit disables parity checking and generation.", bitOffset: 2, bitWidth: 1, access: read-write}
+      PEN: {description: "Parity enable: 0 = parity is disabled and no parity bit added to the data frame 1 = parity checking and generation is enabled.", bitOffset: 1, bitWidth: 1, access: read-write}
+      BRK: {description: "Send break. If this bit is set to 1, a low-level is continually output on the UARTTXD output, after completing transmission of the current character. For the proper execution of the break command, the software must set this bit for at least two complete frames. For normal use, this bit must be cleared to 0.", bitOffset: 0, bitWidth: 1, access: read-write}
+  UARTCR:
+    description: "Control Register, UARTCR"
+    addressOffset: 0x30
+    resetValue: 0x300
+    fields:
+      CTSEN: {description: "CTS hardware flow control enable. If this bit is set to 1, CTS hardware flow control is enabled. Data is only transmitted when the nUARTCTS signal is asserted.", bitOffset: 15, bitWidth: 1, access: read-write}
+      RTSEN: {description: "RTS hardware flow control enable. If this bit is set to 1, RTS hardware flow control is enabled. Data is only requested when there is space in the receive FIFO for it to be received.", bitOffset: 14, bitWidth: 1, access: read-write}
+      OUT2: {description: "This bit is the complement of the UART Out2 (nUARTOut2) modem status output. That is, when the bit is programmed to a 1, the output is 0. For DTE this can be used as Ring Indicator (RI).", bitOffset: 13, bitWidth: 1, access: read-write}
+      OUT1: {description: "This bit is the complement of the UART Out1 (nUARTOut1) modem status output. That is, when the bit is programmed to a 1 the output is 0. For DTE this can be used as Data Carrier Detect (DCD).", bitOffset: 12, bitWidth: 1, access: read-write}
+      RTS: {description: "Request to send. This bit is the complement of the UART request to send, nUARTRTS, modem status output. That is, when the bit is programmed to a 1 then nUARTRTS is LOW.", bitOffset: 11, bitWidth: 1, access: read-write}
+      DTR: {description: "Data transmit ready. This bit is the complement of the UART data transmit ready, nUARTDTR, modem status output. That is, when the bit is programmed to a 1 then nUARTDTR is LOW.", bitOffset: 10, bitWidth: 1, access: read-write}
+      RXE: {description: "Receive enable. If this bit is set to 1, the receive section of the UART is enabled. Data reception occurs for either UART signals or SIR signals depending on the setting of the SIREN bit. When the UART is disabled in the middle of reception, it completes the current character before stopping.", bitOffset: 9, bitWidth: 1, access: read-write}
+      TXE: {description: "Transmit enable. If this bit is set to 1, the transmit section of the UART is enabled. Data transmission occurs for either UART signals, or SIR signals depending on the setting of the SIREN bit. When the UART is disabled in the middle of transmission, it completes the current character before stopping.", bitOffset: 8, bitWidth: 1, access: read-write}
+      LBE: {description: "Loopback enable. If this bit is set to 1 and the SIREN bit is set to 1 and the SIRTEST bit in the Test Control Register, UARTTCR is set to 1, then the nSIROUT path is inverted, and fed through to the SIRIN path. The SIRTEST bit in the test register must be set to 1 to override the normal half-duplex SIR operation. This must be the requirement for accessing the test registers during normal operation, and SIRTEST must be cleared to 0 when loopback testing is finished. This feature reduces the amount of external coupling required during system test. If this bit is set to 1, and the SIRTEST bit is set to 0, the UARTTXD path is fed through to the UARTRXD path. In either SIR mode or UART mode, when this bit is set, the modem outputs are also fed through to the modem inputs. This bit is cleared to 0 on reset, to disable loopback.", bitOffset: 7, bitWidth: 1, access: read-write}
+      SIRLP: {description: "SIR low-power IrDA mode. This bit selects the IrDA encoding mode. If this bit is cleared to 0, low-level bits are transmitted as an active high pulse with a width of 3 / 16th of the bit period. If this bit is set to 1, low-level bits are transmitted with a pulse width that is 3 times the period of the IrLPBaud16 input signal, regardless of the selected bit rate. Setting this bit uses less power, but might reduce transmission distances.", bitOffset: 2, bitWidth: 1, access: read-write}
+      SIREN: {description: "SIR enable: 0 = IrDA SIR ENDEC is disabled. nSIROUT remains LOW (no light pulse generated), and signal transitions on SIRIN have no effect. 1 = IrDA SIR ENDEC is enabled. Data is transmitted and received on nSIROUT and SIRIN. UARTTXD remains HIGH, in the marking state. Signal transitions on UARTRXD or modem status inputs have no effect. This bit has no effect if the UARTEN bit disables the UART.", bitOffset: 1, bitWidth: 1, access: read-write}
+      UARTEN: {description: "UART enable: 0 = UART is disabled. If the UART is disabled in the middle of transmission or reception, it completes the current character before stopping. 1 = the UART is enabled. Data transmission and reception occurs for either UART signals or SIR signals depending on the setting of the SIREN bit.", bitOffset: 0, bitWidth: 1, access: read-write}
+  UARTIFLS:
+    description: "Interrupt FIFO Level Select Register, UARTIFLS"
+    addressOffset: 0x34
+    resetValue: 0x12
+    fields:
+      RXIFLSEL: {description: "Receive interrupt FIFO level select. The trigger points for the receive interrupt are as follows: b000 = Receive FIFO becomes >= 1 / 8 full b001 = Receive FIFO becomes >= 1 / 4 full b010 = Receive FIFO becomes >= 1 / 2 full b011 = Receive FIFO becomes >= 3 / 4 full b100 = Receive FIFO becomes >= 7 / 8 full b101-b111 = reserved.", bitOffset: 3, bitWidth: 3, access: read-write}
+      TXIFLSEL: {description: "Transmit interrupt FIFO level select. The trigger points for the transmit interrupt are as follows: b000 = Transmit FIFO becomes <= 1 / 8 full b001 = Transmit FIFO becomes <= 1 / 4 full b010 = Transmit FIFO becomes <= 1 / 2 full b011 = Transmit FIFO becomes <= 3 / 4 full b100 = Transmit FIFO becomes <= 7 / 8 full b101-b111 = reserved.", bitOffset: 0, bitWidth: 3, access: read-write}
+  UARTIMSC:
+    description: "Interrupt Mask Set/Clear Register, UARTIMSC"
+    addressOffset: 0x38
+    resetValue: 0x0
+    fields:
+      OEIM: {description: "Overrun error interrupt mask. A read returns the current mask for the UARTOEINTR interrupt. On a write of 1, the mask of the UARTOEINTR interrupt is set. A write of 0 clears the mask.", bitOffset: 10, bitWidth: 1, access: read-write}
+      BEIM: {description: "Break error interrupt mask. A read returns the current mask for the UARTBEINTR interrupt. On a write of 1, the mask of the UARTBEINTR interrupt is set. A write of 0 clears the mask.", bitOffset: 9, bitWidth: 1, access: read-write}
+      PEIM: {description: "Parity error interrupt mask. A read returns the current mask for the UARTPEINTR interrupt. On a write of 1, the mask of the UARTPEINTR interrupt is set. A write of 0 clears the mask.", bitOffset: 8, bitWidth: 1, access: read-write}
+      FEIM: {description: "Framing error interrupt mask. A read returns the current mask for the UARTFEINTR interrupt. On a write of 1, the mask of the UARTFEINTR interrupt is set. A write of 0 clears the mask.", bitOffset: 7, bitWidth: 1, access: read-write}
+      RTIM: {description: "Receive timeout interrupt mask. A read returns the current mask for the UARTRTINTR interrupt. On a write of 1, the mask of the UARTRTINTR interrupt is set. A write of 0 clears the mask.", bitOffset: 6, bitWidth: 1, access: read-write}
+      TXIM: {description: "Transmit interrupt mask. A read returns the current mask for the UARTTXINTR interrupt. On a write of 1, the mask of the UARTTXINTR interrupt is set. A write of 0 clears the mask.", bitOffset: 5, bitWidth: 1, access: read-write}
+      RXIM: {description: "Receive interrupt mask. A read returns the current mask for the UARTRXINTR interrupt. On a write of 1, the mask of the UARTRXINTR interrupt is set. A write of 0 clears the mask.", bitOffset: 4, bitWidth: 1, access: read-write}
+      DSRMIM: {description: "nUARTDSR modem interrupt mask. A read returns the current mask for the UARTDSRINTR interrupt. On a write of 1, the mask of the UARTDSRINTR interrupt is set. A write of 0 clears the mask.", bitOffset: 3, bitWidth: 1, access: read-write}
+      DCDMIM: {description: "nUARTDCD modem interrupt mask. A read returns the current mask for the UARTDCDINTR interrupt. On a write of 1, the mask of the UARTDCDINTR interrupt is set. A write of 0 clears the mask.", bitOffset: 2, bitWidth: 1, access: read-write}
+      CTSMIM: {description: "nUARTCTS modem interrupt mask. A read returns the current mask for the UARTCTSINTR interrupt. On a write of 1, the mask of the UARTCTSINTR interrupt is set. A write of 0 clears the mask.", bitOffset: 1, bitWidth: 1, access: read-write}
+      RIMIM: {description: "nUARTRI modem interrupt mask. A read returns the current mask for the UARTRIINTR interrupt. On a write of 1, the mask of the UARTRIINTR interrupt is set. A write of 0 clears the mask.", bitOffset: 0, bitWidth: 1, access: read-write}
+  UARTRIS:
+    description: "Raw Interrupt Status Register, UARTRIS"
+    addressOffset: 0x3c
+    resetValue: 0x0
+    fields:
+      OERIS: {description: Overrun error interrupt status. Returns the raw interrupt state of the UARTOEINTR interrupt., bitOffset: 10, bitWidth: 1, access: read-only}
+      BERIS: {description: Break error interrupt status. Returns the raw interrupt state of the UARTBEINTR interrupt., bitOffset: 9, bitWidth: 1, access: read-only}
+      PERIS: {description: Parity error interrupt status. Returns the raw interrupt state of the UARTPEINTR interrupt., bitOffset: 8, bitWidth: 1, access: read-only}
+      FERIS: {description: Framing error interrupt status. Returns the raw interrupt state of the UARTFEINTR interrupt., bitOffset: 7, bitWidth: 1, access: read-only}
+      RTRIS: {description: Receive timeout interrupt status. Returns the raw interrupt state of the UARTRTINTR interrupt. a, bitOffset: 6, bitWidth: 1, access: read-only}
+      TXRIS: {description: Transmit interrupt status. Returns the raw interrupt state of the UARTTXINTR interrupt., bitOffset: 5, bitWidth: 1, access: read-only}
+      RXRIS: {description: Receive interrupt status. Returns the raw interrupt state of the UARTRXINTR interrupt., bitOffset: 4, bitWidth: 1, access: read-only}
+      DSRRMIS: {description: nUARTDSR modem interrupt status. Returns the raw interrupt state of the UARTDSRINTR interrupt., bitOffset: 3, bitWidth: 1, access: read-only}
+      DCDRMIS: {description: nUARTDCD modem interrupt status. Returns the raw interrupt state of the UARTDCDINTR interrupt., bitOffset: 2, bitWidth: 1, access: read-only}
+      CTSRMIS: {description: nUARTCTS modem interrupt status. Returns the raw interrupt state of the UARTCTSINTR interrupt., bitOffset: 1, bitWidth: 1, access: read-only}
+      RIRMIS: {description: nUARTRI modem interrupt status. Returns the raw interrupt state of the UARTRIINTR interrupt., bitOffset: 0, bitWidth: 1, access: read-only}
+  UARTMIS:
+    description: "Masked Interrupt Status Register, UARTMIS"
+    addressOffset: 0x40
+    resetValue: 0x0
+    fields:
+      OEMIS: {description: Overrun error masked interrupt status. Returns the masked interrupt state of the UARTOEINTR interrupt., bitOffset: 10, bitWidth: 1, access: read-only}
+      BEMIS: {description: Break error masked interrupt status. Returns the masked interrupt state of the UARTBEINTR interrupt., bitOffset: 9, bitWidth: 1, access: read-only}
+      PEMIS: {description: Parity error masked interrupt status. Returns the masked interrupt state of the UARTPEINTR interrupt., bitOffset: 8, bitWidth: 1, access: read-only}
+      FEMIS: {description: Framing error masked interrupt status. Returns the masked interrupt state of the UARTFEINTR interrupt., bitOffset: 7, bitWidth: 1, access: read-only}
+      RTMIS: {description: Receive timeout masked interrupt status. Returns the masked interrupt state of the UARTRTINTR interrupt., bitOffset: 6, bitWidth: 1, access: read-only}
+      TXMIS: {description: Transmit masked interrupt status. Returns the masked interrupt state of the UARTTXINTR interrupt., bitOffset: 5, bitWidth: 1, access: read-only}
+      RXMIS: {description: Receive masked interrupt status. Returns the masked interrupt state of the UARTRXINTR interrupt., bitOffset: 4, bitWidth: 1, access: read-only}
+      DSRMMIS: {description: nUARTDSR modem masked interrupt status. Returns the masked interrupt state of the UARTDSRINTR interrupt., bitOffset: 3, bitWidth: 1, access: read-only}
+      DCDMMIS: {description: nUARTDCD modem masked interrupt status. Returns the masked interrupt state of the UARTDCDINTR interrupt., bitOffset: 2, bitWidth: 1, access: read-only}
+      CTSMMIS: {description: nUARTCTS modem masked interrupt status. Returns the masked interrupt state of the UARTCTSINTR interrupt., bitOffset: 1, bitWidth: 1, access: read-only}
+      RIMMIS: {description: nUARTRI modem masked interrupt status. Returns the masked interrupt state of the UARTRIINTR interrupt., bitOffset: 0, bitWidth: 1, access: read-only}
+  UARTICR:
+    description: "Interrupt Clear Register, UARTICR"
+    addressOffset: 0x44
+    resetValue: 0x0
+    fields:
+      OEIC: {description: Overrun error interrupt clear. Clears the UARTOEINTR interrupt., bitOffset: 10, bitWidth: 1, access: read-write, modifiedWriteValues: oneToClear}
+      BEIC: {description: Break error interrupt clear. Clears the UARTBEINTR interrupt., bitOffset: 9, bitWidth: 1, access: read-write, modifiedWriteValues: oneToClear}
+      PEIC: {description: Parity error interrupt clear. Clears the UARTPEINTR interrupt., bitOffset: 8, bitWidth: 1, access: read-write, modifiedWriteValues: oneToClear}
+      FEIC: {description: Framing error interrupt clear. Clears the UARTFEINTR interrupt., bitOffset: 7, bitWidth: 1, access: read-write, modifiedWriteValues: oneToClear}
+      RTIC: {description: Receive timeout interrupt clear. Clears the UARTRTINTR interrupt., bitOffset: 6, bitWidth: 1, access: read-write, modifiedWriteValues: oneToClear}
+      TXIC: {description: Transmit interrupt clear. Clears the UARTTXINTR interrupt., bitOffset: 5, bitWidth: 1, access: read-write, modifiedWriteValues: oneToClear}
+      RXIC: {description: Receive interrupt clear. Clears the UARTRXINTR interrupt., bitOffset: 4, bitWidth: 1, access: read-write, modifiedWriteValues: oneToClear}
+      DSRMIC: {description: nUARTDSR modem interrupt clear. Clears the UARTDSRINTR interrupt., bitOffset: 3, bitWidth: 1, access: read-write, modifiedWriteValues: oneToClear}
+      DCDMIC: {description: nUARTDCD modem interrupt clear. Clears the UARTDCDINTR interrupt., bitOffset: 2, bitWidth: 1, access: read-write, modifiedWriteValues: oneToClear}
+      CTSMIC: {description: nUARTCTS modem interrupt clear. Clears the UARTCTSINTR interrupt., bitOffset: 1, bitWidth: 1, access: read-write, modifiedWriteValues: oneToClear}
+      RIMIC: {description: nUARTRI modem interrupt clear. Clears the UARTRIINTR interrupt., bitOffset: 0, bitWidth: 1, access: read-write, modifiedWriteValues: oneToClear}
+  UARTDMACR:
+    description: "DMA Control Register, UARTDMACR"
+    addressOffset: 0x48
+    resetValue: 0x0
+    fields:
+      DMAONERR: {description: "DMA on error. If this bit is set to 1, the DMA receive request outputs, UARTRXDMASREQ or UARTRXDMABREQ, are disabled when the UART error interrupt is asserted.", bitOffset: 2, bitWidth: 1, access: read-write}
+      TXDMAE: {description: "Transmit DMA enable. If this bit is set to 1, DMA for the transmit FIFO is enabled.", bitOffset: 1, bitWidth: 1, access: read-write}
+      RXDMAE: {description: "Receive DMA enable. If this bit is set to 1, DMA for the receive FIFO is enabled.", bitOffset: 0, bitWidth: 1, access: read-write}
+  UARTPERIPHID0:
+    description: UARTPeriphID0 Register
+    addressOffset: 0xfe0
+    resetValue: 0x11
+    fields:
+      PARTNUMBER0: {description: These bits read back as 0x11, bitOffset: 0, bitWidth: 8, access: read-only}
+  UARTPERIPHID1:
+    description: UARTPeriphID1 Register
+    addressOffset: 0xfe4
+    resetValue: 0x10
+    fields:
+      DESIGNER0: {description: These bits read back as 0x1, bitOffset: 4, bitWidth: 4, access: read-only}
+      PARTNUMBER1: {description: These bits read back as 0x0, bitOffset: 0, bitWidth: 4, access: read-only}
+  UARTPERIPHID2:
+    description: UARTPeriphID2 Register
+    addressOffset: 0xfe8
+    resetValue: 0x34
+    fields:
+      REVISION: {description: "This field depends on the revision of the UART: r1p0 0x0 r1p1 0x1 r1p3 0x2 r1p4 0x2 r1p5 0x3", bitOffset: 4, bitWidth: 4, access: read-only}
+      DESIGNER1: {description: These bits read back as 0x4, bitOffset: 0, bitWidth: 4, access: read-only}
+  UARTPERIPHID3:
+    description: UARTPeriphID3 Register
+    addressOffset: 0xfec
+    resetValue: 0x0
+    fields:
+      CONFIGURATION: {description: These bits read back as 0x00, bitOffset: 0, bitWidth: 8, access: read-only}
+  UARTPCELLID0:
+    description: UARTPCellID0 Register
+    addressOffset: 0xff0
+    resetValue: 0xd
+    fields:
+      UARTPCELLID0: {description: These bits read back as 0x0D, bitOffset: 0, bitWidth: 8, access: read-only}
+  UARTPCELLID1:
+    description: UARTPCellID1 Register
+    addressOffset: 0xff4
+    resetValue: 0xf0
+    fields:
+      UARTPCELLID1: {description: These bits read back as 0xF0, bitOffset: 0, bitWidth: 8, access: read-only}
+  UARTPCELLID2:
+    description: UARTPCellID2 Register
+    addressOffset: 0xff8
+    resetValue: 0x5
+    fields:
+      UARTPCELLID2: {description: These bits read back as 0x05, bitOffset: 0, bitWidth: 8, access: read-only}
+  UARTPCELLID3:
+    description: UARTPCellID3 Register
+    addressOffset: 0xffc
+    resetValue: 0xb1
+    fields:
+      UARTPCELLID3: {description: These bits read back as 0xB1, bitOffset: 0, bitWidth: 8, access: read-only}

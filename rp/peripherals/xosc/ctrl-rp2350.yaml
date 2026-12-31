@@ -1,0 +1,47 @@
+# SPDX-License-Identifier: BSD-3-Clause
+# Made by tools/import_svd.py. Do not edit: corrections go into patches/.
+_add:
+  CTRL:
+    description: Crystal Oscillator Control
+    addressOffset: 0x0
+    resetValue: 0x0
+    fields:
+      ENABLE: {description: On power-up this field is initialised to DISABLE and the chip runs from the ROSC. If the chip has subsequently been programmed to run from the XOSC then setting this field to DISABLE may lock-up the chip. If this is a concern then run the clk_ref from the ROSC and enable the clk_sys RESUS feature. The 12-bit code is intended to give some protection against accidental writes. An invalid setting will retain the previous value. The actual value being used can be read from STATUS_ENABLED, bitOffset: 12, bitWidth: 12, access: read-write}
+      FREQ_RANGE: {description: The 12-bit code is intended to give some protection against accidental writes. An invalid setting will retain the previous value. The actual value being used can be read from STATUS_FREQ_RANGE, bitOffset: 0, bitWidth: 12, access: read-write}
+  STATUS:
+    description: Crystal Oscillator Status
+    addressOffset: 0x4
+    resetValue: 0x0
+    fields:
+      STABLE: {description: Oscillator is running and stable, bitOffset: 31, bitWidth: 1, access: read-only}
+      BADWRITE: {description: An invalid value has been written to CTRL_ENABLE or CTRL_FREQ_RANGE or DORMANT, bitOffset: 24, bitWidth: 1, access: read-write, modifiedWriteValues: oneToClear}
+      ENABLED: {description: "Oscillator is enabled but not necessarily running and stable, resets to 0", bitOffset: 12, bitWidth: 1, access: read-only}
+      FREQ_RANGE: {description: The current frequency range setting, bitOffset: 0, bitWidth: 2, access: read-only}
+  STARTUP:
+    description: Controls the startup delay
+    addressOffset: 0xc
+    resetValue: 0x0
+    fields:
+      X4: {description: "Multiplies the startup_delay by 4, just in case. The reset value is controlled by a mask-programmable tiecell and is provided in case we are booting from XOSC and the default startup delay is insufficient", bitOffset: 20, bitWidth: 1, access: read-write}
+      DELAY: {description: "in multiples of 256*xtal_period. The reset value of 0xc4 corresponds to approx 50 000 cycles.", bitOffset: 0, bitWidth: 14, access: read-write}
+  COUNT:
+    description: "A down counter running at the xosc frequency which counts to zero and stops. Can be used for short software pauses when setting up time sensitive hardware. To start the counter, write a non-zero value. Reads will return 1 while the count is running and 0 when it has finished. Minimum count value is 4. Count values <4 will be treated as count value =4. Note that synchronisation to the register clock domain costs 2 register clock cycles and the counter cannot compensate for that."
+    addressOffset: 0x10
+    resetValue: 0x0
+    fields:
+      COUNT: {bitOffset: 0, bitWidth: 16, access: read-write}
+CTRL:
+  ENABLE:
+    DISABLE: [3358, ""]
+    ENABLE: [4011, ""]
+  FREQ_RANGE:
+    V1_15MHZ: [2720, ""]
+    V10_30MHZ: [2721, ""]
+    V25_60MHZ: [2722, ""]
+    V40_100MHZ: [2723, ""]
+STATUS:
+  FREQ_RANGE:
+    V1_15MHZ: [0, ""]
+    V10_30MHZ: [1, ""]
+    V25_60MHZ: [2, ""]
+    V40_100MHZ: [3, ""]

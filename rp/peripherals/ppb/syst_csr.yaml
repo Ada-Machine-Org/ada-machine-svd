@@ -1,0 +1,32 @@
+# SPDX-License-Identifier: BSD-3-Clause
+# Made by tools/import_svd.py. Do not edit: corrections go into patches/.
+_add:
+  SYST_CSR:
+    description: Use the SysTick Control and Status Register to enable the SysTick features.
+    addressOffset: 0xe010
+    resetValue: 0x0
+    fields:
+      COUNTFLAG: {description: Returns 1 if timer counted to 0 since last time this was read. Clears on read by application or debugger., bitOffset: 16, bitWidth: 1, access: read-only}
+      CLKSOURCE: {description: "SysTick clock source. Always reads as one if SYST_CALIB reports NOREF. Selects the SysTick timer clock source: 0 = External reference clock. 1 = Processor clock.", bitOffset: 2, bitWidth: 1, access: read-write}
+      TICKINT: {description: "Enables SysTick exception request: 0 = Counting down to zero does not assert the SysTick exception request. 1 = Counting down to zero to asserts the SysTick exception request.", bitOffset: 1, bitWidth: 1, access: read-write}
+      ENABLE: {description: "Enable SysTick counter: 0 = Counter disabled. 1 = Counter enabled.", bitOffset: 0, bitWidth: 1, access: read-write}
+  SYST_RVR:
+    description: "Use the SysTick Reload Value Register to specify the start value to load into the current value register when the counter reaches 0. It can be any value between 0 and 0x00FFFFFF. A start value of 0 is possible, but has no effect because the SysTick interrupt and COUNTFLAG are activated when counting from 1 to 0. The reset value of this register is UNKNOWN. To generate a multi-shot timer with a period of N processor clock cycles, use a RELOAD value of N-1. For example, if the SysTick interrupt is required every 100 clock pulses, set RELOAD to 99."
+    addressOffset: 0xe014
+    resetValue: 0x0
+    fields:
+      RELOAD: {description: Value to load into the SysTick Current Value Register when the counter reaches 0., bitOffset: 0, bitWidth: 24, access: read-write}
+  SYST_CVR:
+    description: Use the SysTick Current Value Register to find the current value in the register. The reset value of this register is UNKNOWN.
+    addressOffset: 0xe018
+    resetValue: 0x0
+    fields:
+      CURRENT: {description: Reads return the current value of the SysTick counter. This register is write-clear. Writing to it with any value clears the register to 0. Clearing this register also clears the COUNTFLAG bit of the SysTick Control and Status Register., bitOffset: 0, bitWidth: 24, access: read-write}
+  SYST_CALIB:
+    description: Use the SysTick Calibration Value Register to enable software to scale to any required speed using divide and multiply.
+    addressOffset: 0xe01c
+    resetValue: 0x0
+    fields:
+      NOREF: {description: "If reads as 1, the Reference clock is not provided - the CLKSOURCE bit of the SysTick Control and Status register will be forced to 1 and cannot be cleared to 0.", bitOffset: 31, bitWidth: 1, access: read-only}
+      SKEW: {description: "If reads as 1, the calibration value for 10ms is inexact (due to clock frequency).", bitOffset: 30, bitWidth: 1, access: read-only}
+      TENMS: {description: "An optional Reload value to be used for 10ms (100Hz) timing, subject to system clock skew errors. If the value reads as 0, the calibration value is not known.", bitOffset: 0, bitWidth: 24, access: read-only}

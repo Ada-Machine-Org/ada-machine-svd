@@ -1,0 +1,321 @@
+# SPDX-License-Identifier: BSD-3-Clause
+# Made by tools/import_svd.py. Do not edit: corrections go into patches/.
+_svd: ../device.svd
+_modify:
+  name: RP2350
+  series: RP
+  version: "0.1"
+  description: "Dual Cortex-M33 or Hazard3 processors at 150MHz 520kB on-chip SRAM, in 10 independent banks Extended low-power sleep states with optional SRAM retention: as low as 10uA DVDD 8kB of one-time-programmable storage (OTP) Up to 16MB of external QSPI flash/PSRAM via dedicated QSPI bus Additional 16MB flash/PSRAM accessible via optional second chip-select On-chip switched-mode power supply to generate core voltage Low-quiescent-current LDO mode can be enabled for sleep states 2x on-chip PLLs for internal or external clock generation GPIOs are 5V-tolerant (powered), and 3.3V-failsafe (unpowered) Security features: Optional boot signing, enforced by on-chip mask ROM, with key fingerprint in OTP Protected OTP storage for optional boot decryption key Global bus filtering based on Arm or RISC-V security/privilege levels Peripherals, GPIOs and DMA channels individually assignable to security domains Hardware mitigations for fault injection attacks Hardware SHA-256 accelerator Peripherals: 2x UARTs 2x SPI controllers 2x I2C controllers 24x PWM channels USB 1.1 controller and PHY, with host and device support 12x PIO state machines 1x HSTX peripheral"
+  cpu: {name: CM33, revision: r1p0, endian: little, mpuPresent: true, fpuPresent: true, sauNumRegions: 8, nvicPrioBits: 4, vtorPresent: true, dspPresent: true, vendorSystickConfig: false, deviceNumInterrupts: 52}
+_add:
+  ACCESSCTRL: {description: Hardware access control registers, groupName: ACCESSCTRL, baseAddress: 0x40060000, addressBlock: {offset: 0x0, size: 0xec, usage: registers}}
+  ADC:
+    description: Control and data interface to SAR ADC
+    groupName: ADC
+    baseAddress: 0x400a0000
+    addressBlock: {offset: 0x0, size: 0x24, usage: registers}
+    interrupts:
+      ADC_IRQ_FIFO: {value: 35}
+  BOOTRAM: {description: "Additional registers mapped adjacent to the bootram, for use by the bootrom.", groupName: BOOTRAM, baseAddress: 0x400e0000, addressBlock: {offset: 0x0, size: 0x82c, usage: registers}}
+  BUSCTRL: {description: Register block for busfabric control signals and performance counters, groupName: BUSCTRL, baseAddress: 0x40068000, addressBlock: {offset: 0x0, size: 0x2c, usage: registers}}
+  CLOCKS:
+    groupName: CLOCKS
+    baseAddress: 0x40010000
+    addressBlock: {offset: 0x0, size: 0xd4, usage: registers}
+    interrupts:
+      CLOCKS_IRQ: {value: 30}
+  CORESIGHT_TRACE: {description: "Coresight block - RP specific registers", groupName: CORESIGHT_TRACE, baseAddress: 0x50700000, addressBlock: {offset: 0x0, size: 0x8, usage: registers}}
+  DMA: {description: DMA with separate read and write masters, groupName: DMA, baseAddress: 0x50000000, addressBlock: {offset: 0x0, size: 0xbc8, usage: registers}}
+  EPPB: {description: Cortex-M33 EPPB vendor register block for RP2350, groupName: EPPB, baseAddress: 0xe0080000, addressBlock: {offset: 0x0, size: 0xc, usage: registers}}
+  GLITCH_DETECTOR: {description: Glitch detector controls, groupName: GLITCH_DETECTOR, baseAddress: 0x40158000, addressBlock: {offset: 0x0, size: 0x18, usage: registers}}
+  HSTX_CTRL: {description: "Control interface to HSTX. For FIFO write access and status, see the HSTX_FIFO register block.", groupName: HSTX_CTRL, baseAddress: 0x400c0000, addressBlock: {offset: 0x0, size: 0x2c, usage: registers}}
+  HSTX_FIFO: {description: FIFO status and write access for HSTX, groupName: HSTX_FIFO, baseAddress: 0x50600000, addressBlock: {offset: 0x0, size: 0x8, usage: registers}}
+  I2C0:
+    description: "DW_apb_i2c address block List of configuration constants for the Synopsys I2C hardware (you may see references to these in I2C register header; these are *fixed* values, set at hardware design time): IC_ULTRA_FAST_MODE ................ 0x0 IC_UFM_TBUF_CNT_DEFAULT ........... 0x8 IC_UFM_SCL_LOW_COUNT .............. 0x0008 IC_UFM_SCL_HIGH_COUNT ............. 0x0006 IC_TX_TL .......................... 0x0 IC_TX_CMD_BLOCK ................... 0x1 IC_HAS_DMA ........................ 0x1 IC_HAS_ASYNC_FIFO ................. 0x0 IC_SMBUS_ARP ...................... 0x0 IC_FIRST_DATA_BYTE_STATUS ......... 0x1 IC_INTR_IO ........................ 0x1 IC_MASTER_MODE .................... 0x1 IC_DEFAULT_ACK_GENERAL_CALL ....... 0x1 IC_INTR_POL ....................... 0x1 IC_OPTIONAL_SAR ................... 0x0 IC_DEFAULT_TAR_SLAVE_ADDR ......... 0x055 IC_DEFAULT_SLAVE_ADDR ............. 0x055 IC_DEFAULT_HS_SPKLEN .............. 0x1 IC_FS_SCL_HIGH_COUNT .............. 0x0006 IC_HS_SCL_LOW_COUNT ............... 0x0008 IC_DEVICE_ID_VALUE ................ 0x0 IC_10BITADDR_MASTER ............... 0x0 IC_CLK_FREQ_OPTIMIZATION .......... 0x0 IC_DEFAULT_FS_SPKLEN .............. 0x7 IC_ADD_ENCODED_PARAMS ............. 0x0 IC_DEFAULT_SDA_HOLD ............... 0x000001 IC_DEFAULT_SDA_SETUP .............. 0x64 IC_AVOID_RX_FIFO_FLUSH_ON_TX_ABRT . 0x0 IC_CLOCK_PERIOD ................... 100 IC_EMPTYFIFO_HOLD_MASTER_EN ....... 1 IC_RESTART_EN ..................... 0x1 IC_TX_CMD_BLOCK_DEFAULT ........... 0x0 IC_BUS_CLEAR_FEATURE .............. 0x0 IC_CAP_LOADING .................... 100 IC_FS_SCL_LOW_COUNT ............... 0x000d APB_DATA_WIDTH .................... 32 IC_SDA_STUCK_TIMEOUT_DEFAULT ...... 0xffffffff IC_SLV_DATA_NACK_ONLY ............. 0x1 IC_10BITADDR_SLAVE ................ 0x0 IC_CLK_TYPE ....................... 0x0 IC_SMBUS_UDID_MSB ................. 0x0 IC_SMBUS_SUSPEND_ALERT ............ 0x0 IC_HS_SCL_HIGH_COUNT .............. 0x0006 IC_SLV_RESTART_DET_EN ............. 0x1 IC_SMBUS .......................... 0x0 IC_OPTIONAL_SAR_DEFAULT ........... 0x0 IC_PERSISTANT_SLV_ADDR_DEFAULT .... 0x0 IC_USE_COUNTS ..................... 0x0 IC_RX_BUFFER_DEPTH ................ 16 IC_SCL_STUCK_TIMEOUT_DEFAULT ...... 0xffffffff IC_RX_FULL_HLD_BUS_EN ............. 0x1 IC_SLAVE_DISABLE .................. 0x1 IC_RX_TL .......................... 0x0 IC_DEVICE_ID ...................... 0x0 IC_HC_COUNT_VALUES ................ 0x0 I2C_DYNAMIC_TAR_UPDATE ............ 0 IC_SMBUS_CLK_LOW_MEXT_DEFAULT ..... 0xffffffff IC_SMBUS_CLK_LOW_SEXT_DEFAULT ..... 0xffffffff IC_HS_MASTER_CODE ................. 0x1 IC_SMBUS_RST_IDLE_CNT_DEFAULT ..... 0xffff IC_SMBUS_UDID_LSB_DEFAULT ......... 0xffffffff IC_SS_SCL_HIGH_COUNT .............. 0x0028 IC_SS_SCL_LOW_COUNT ............... 0x002f IC_MAX_SPEED_MODE ................. 0x2 IC_STAT_FOR_CLK_STRETCH ........... 0x0 IC_STOP_DET_IF_MASTER_ACTIVE ...... 0x0 IC_DEFAULT_UFM_SPKLEN ............. 0x1 IC_TX_BUFFER_DEPTH ................ 16"
+    groupName: I2C
+    baseAddress: 0x40090000
+    addressBlock: {offset: 0x0, size: 0x100, usage: registers}
+    interrupts:
+      I2C0_IRQ: {value: 36}
+  I2C1:
+    groupName: I2C
+    derivedFrom: I2C0
+    baseAddress: 0x40098000
+    interrupts:
+      I2C1_IRQ: {value: 37}
+  IO_BANK0: {groupName: IO_BANK0, baseAddress: 0x40028000, addressBlock: {offset: 0x0, size: 0x320, usage: registers}}
+  IO_QSPI: {groupName: IO_QSPI, baseAddress: 0x40030000, addressBlock: {offset: 0x0, size: 0x240, usage: registers}}
+  OTP:
+    description: SNPS OTP control IF (SBPI and RPi wrapper control)
+    groupName: OTP
+    baseAddress: 0x40120000
+    addressBlock: {offset: 0x0, size: 0x174, usage: registers}
+    interrupts:
+      OTP_IRQ: {value: 38}
+  OTP_DATA: {description: Predefined OTP data layout for RP2350, groupName: OTP_DATA, baseAddress: 0x40130000, addressBlock: {offset: 0x0, size: 0x1ef0, usage: registers}}
+  OTP_DATA_RAW: {description: Predefined OTP data layout for RP2350, groupName: OTP_DATA_RAW, baseAddress: 0x40134000, addressBlock: {offset: 0x0, size: 0x4000, usage: registers}}
+  PADS_BANK0: {groupName: PADS_BANK0, baseAddress: 0x40038000, addressBlock: {offset: 0x0, size: 0xcc, usage: registers}}
+  PADS_QSPI: {groupName: PADS_QSPI, baseAddress: 0x40040000, addressBlock: {offset: 0x0, size: 0x1c, usage: registers}}
+  PIO0: {description: Programmable IO block, groupName: PIO, baseAddress: 0x50200000, addressBlock: {offset: 0x0, size: 0x188, usage: registers}}
+  PIO1:
+    groupName: PIO
+    derivedFrom: PIO0
+    baseAddress: 0x50300000
+    interrupts:
+      PIO1_IRQ_0: {value: 17}
+      PIO1_IRQ_1: {value: 18}
+  PIO2:
+    groupName: PIO
+    derivedFrom: PIO0
+    baseAddress: 0x50400000
+    interrupts:
+      PIO2_IRQ_0: {value: 19}
+      PIO2_IRQ_1: {value: 20}
+  PLL_SYS:
+    groupName: PLL_SYS
+    baseAddress: 0x40050000
+    addressBlock: {offset: 0x0, size: 0x20, usage: registers}
+    interrupts:
+      PLL_SYS_IRQ: {value: 42}
+  PLL_USB:
+    groupName: PLL_SYS
+    derivedFrom: PLL_SYS
+    baseAddress: 0x40058000
+    interrupts:
+      PLL_USB_IRQ: {value: 43}
+  POWMAN: {description: "Controls vreg, bor, lposc, chip resets & xosc startup, powman and provides scratch register for general use and for bootcode use", groupName: POWMAN, baseAddress: 0x40100000, addressBlock: {offset: 0x0, size: 0xf0, usage: registers}}
+  PPB: {description: TEAL registers accessible through the debug interface, groupName: PPB, baseAddress: 0xe0000000, addressBlock: {offset: 0x0, size: 0x43000, usage: registers}}
+  PPB_NS: {groupName: PPB, derivedFrom: PPB, baseAddress: 0xe0020000}
+  PSM: {groupName: PSM, baseAddress: 0x40018000, addressBlock: {offset: 0x0, size: 0x10, usage: registers}}
+  PWM: {description: Simple PWM, groupName: PWM, baseAddress: 0x400a8000, addressBlock: {offset: 0x0, size: 0x110, usage: registers}}
+  QMI: {description: QSPI Memory Interface. Provides a memory-mapped interface to up to two SPI/DSPI/QSPI flash or PSRAM devices. Also provides a serial interface for programming and configuration of the external device., groupName: QMI, baseAddress: 0x400d0000, addressBlock: {offset: 0x0, size: 0x54, usage: registers}}
+  RESETS: {groupName: RESETS, baseAddress: 0x40020000, addressBlock: {offset: 0x0, size: 0xc, usage: registers}}
+  ROSC: {groupName: ROSC, baseAddress: 0x400e8000, addressBlock: {offset: 0x0, size: 0x28, usage: registers}}
+  SHA256: {description: SHA-256 hash function implementation, groupName: SHA256, baseAddress: 0x400f8000, addressBlock: {offset: 0x0, size: 0x28, usage: registers}}
+  SIO: {description: "Single-cycle IO block Provides core-local and inter-core hardware for the two processors, with single-cycle access.", groupName: SIO, baseAddress: 0xd0000000, addressBlock: {offset: 0x0, size: 0x1e8, usage: registers}}
+  SIO_NS:
+    groupName: SIO
+    derivedFrom: SIO
+    baseAddress: 0xd0020000
+    interrupts:
+      SIO_IRQ_FIFO_NS: {value: 27}
+      SIO_IRQ_BELL_NS: {value: 28}
+  SPI0:
+    groupName: SPI
+    baseAddress: 0x40080000
+    addressBlock: {offset: 0x0, size: 0x1000, usage: registers}
+    interrupts:
+      SPI0_IRQ: {value: 31}
+  SPI1:
+    groupName: SPI
+    derivedFrom: SPI0
+    baseAddress: 0x40088000
+    interrupts:
+      SPI1_IRQ: {value: 32}
+  SYSCFG: {description: Register block for various chip control signals, groupName: SYSCFG, baseAddress: 0x40008000, addressBlock: {offset: 0x0, size: 0x18, usage: registers}}
+  SYSINFO: {groupName: SYSINFO, baseAddress: 0x40000000, addressBlock: {offset: 0x0, size: 0x18, usage: registers}}
+  TBMAN: {description: Testbench manager. Allows the programmer to know what platform their software is running on., groupName: TBMAN, baseAddress: 0x40160000, addressBlock: {offset: 0x0, size: 0x4, usage: registers}}
+  TICKS: {groupName: TICKS, baseAddress: 0x40108000, addressBlock: {offset: 0x0, size: 0x48, usage: registers}}
+  TIMER0: {description: "Controls time and alarms time is a 64 bit value indicating the time since power-on timeh is the top 32 bits of time & timel is the bottom 32 bits to change time write to timelw before timehw to read time read from timelr before timehr An alarm is set by setting alarm_enable and writing to the corresponding alarm register When an alarm is pending, the corresponding alarm_running signal will be high An alarm can be cancelled before it has finished by clearing the alarm_enable When an alarm fires, the corresponding alarm_irq is set and alarm_running is cleared To clear the interrupt write a 1 to the corresponding alarm_irq The timer can be locked to prevent writing", groupName: TIMER, baseAddress: 0x400b0000, addressBlock: {offset: 0x0, size: 0x4c, usage: registers}}
+  TIMER1:
+    groupName: TIMER
+    derivedFrom: TIMER0
+    baseAddress: 0x400b8000
+    interrupts:
+      TIMER1_IRQ_0: {value: 4}
+      TIMER1_IRQ_1: {value: 5}
+      TIMER1_IRQ_2: {value: 6}
+      TIMER1_IRQ_3: {value: 7}
+  TRNG:
+    description: Arm TrustZone RNG register block
+    groupName: TRNG
+    baseAddress: 0x400f0000
+    addressBlock: {offset: 0x0, size: 0x1ec, usage: registers}
+    interrupts:
+      TRNG_IRQ: {value: 39}
+  UART0:
+    groupName: UART
+    baseAddress: 0x40070000
+    addressBlock: {offset: 0x0, size: 0x1000, usage: registers}
+    interrupts:
+      UART0_IRQ: {value: 33}
+  UART1:
+    groupName: UART
+    derivedFrom: UART0
+    baseAddress: 0x40078000
+    interrupts:
+      UART1_IRQ: {value: 34}
+  USB:
+    description: USB FS/LS controller device registers
+    groupName: USB
+    baseAddress: 0x50110000
+    addressBlock: {offset: 0x0, size: 0x118, usage: registers}
+    interrupts:
+      USBCTRL_IRQ: {value: 14}
+  USB_DEVICE_DPRAM: {description: DPRAM layout for USB device., groupName: USB_DEVICE_DPRAM, baseAddress: 0x50100000, addressBlock: {offset: 0x0, size: 0x100, usage: registers}}
+  WATCHDOG: {groupName: WATCHDOG, baseAddress: 0x400d8000, addressBlock: {offset: 0x0, size: 0x2c, usage: registers}}
+  XIP_AUX: {description: "Auxiliary DMA access to XIP FIFOs, via fast AHB bus access", groupName: XIP_AUX, baseAddress: 0x50500000, addressBlock: {offset: 0x0, size: 0xc, usage: registers}}
+  XIP_CTRL: {description: QSPI flash execute-in-place block, groupName: XIP_CTRL, baseAddress: 0x400c8000, addressBlock: {offset: 0x0, size: 0x20, usage: registers}}
+  XOSC: {description: Controls the crystal oscillator, groupName: XOSC, baseAddress: 0x40048000, addressBlock: {offset: 0x0, size: 0x14, usage: registers}}
+  VIRTUAL: {groupName: VIRTUAL, baseAddress: 0x0000, addressBlock: {offset: 0x0, size: 0x4, usage: registers}}
+ACCESSCTRL:
+  _include:
+    - ../peripherals/accessctrl/lock.yaml
+ADC:
+  _include:
+    - ../peripherals/adc/result.yaml
+    - ../peripherals/adc/cs-rp2350.yaml
+BOOTRAM:
+  _include:
+    - ../peripherals/bootram/write_once0.yaml
+BUSCTRL:
+  _include:
+    - ../peripherals/busctrl/bus_priority.yaml
+    - ../peripherals/busctrl/perfctr_en.yaml
+CLOCKS:
+  _include:
+    - ../peripherals/clocks/clk_gpout0_ctrl-rp2350.yaml
+CORESIGHT_TRACE:
+  _include:
+    - ../peripherals/coresight_trace/ctrl_status.yaml
+DMA:
+  _include:
+    - ../peripherals/dma/ch0_read_addr.yaml
+    - ../peripherals/dma/ch0_trans_count-rp2350.yaml
+    - ../peripherals/dma/interrupts-rp2350.yaml
+EPPB:
+  _include:
+    - ../peripherals/eppb/nmi_mask0.yaml
+GLITCH_DETECTOR:
+  _include:
+    - ../peripherals/glitch_detector/arm.yaml
+HSTX_CTRL:
+  _include:
+    - ../peripherals/hstx_ctrl/csr.yaml
+HSTX_FIFO:
+  _include:
+    - ../peripherals/hstx_fifo/stat.yaml
+I2C0:
+  _include:
+    - ../peripherals/i2c/ic_con.yaml
+IO_BANK0:
+  _include:
+    - ../peripherals/io_bank0/gpio0_status-rp2350.yaml
+    - ../peripherals/io_bank0/interrupts.yaml
+IO_QSPI:
+  _include:
+    - ../peripherals/io_qspi/usbphy_dp_status.yaml
+    - ../peripherals/io_qspi/interrupts.yaml
+OTP:
+  _include:
+    - ../peripherals/otp/sw_lock0.yaml
+OTP_DATA:
+  _include:
+    - ../peripherals/otp_data/chipid0.yaml
+OTP_DATA_RAW:
+  _include:
+    - ../peripherals/otp_data_raw/chipid0.yaml
+PADS_BANK0:
+  _include:
+    - ../peripherals/pads_bank0/voltage_select.yaml
+    - ../peripherals/pads_bank0/gpio0-rp2350.yaml
+PADS_QSPI:
+  _include:
+    - ../peripherals/pads_qspi/voltage_select.yaml
+    - ../peripherals/pads_qspi/gpio_qspi_sclk-rp2350.yaml
+PIO0:
+  _include:
+    - ../peripherals/pio/fstat.yaml
+    - ../peripherals/pio/ctrl-rp2350.yaml
+    - ../peripherals/pio/interrupts-rp2350.yaml
+PLL_SYS:
+  _include:
+    - ../peripherals/pll_sys/pwr.yaml
+    - ../peripherals/pll_sys/cs-rp2350.yaml
+POWMAN:
+  _include:
+    - ../peripherals/powman/badpasswd.yaml
+    - ../peripherals/powman/interrupts.yaml
+PPB:
+  _include:
+    - ../peripherals/ppb/syst_csr.yaml
+    - ../peripherals/ppb/itm_stim0.yaml
+PSM:
+  _include:
+    - ../peripherals/psm/frce_on-rp2350.yaml
+PWM:
+  _include:
+    - ../peripherals/pwm/ch0_csr.yaml
+    - ../peripherals/pwm/ch8_csr.yaml
+    - ../peripherals/pwm/interrupts.yaml
+QMI:
+  _include:
+    - ../peripherals/qmi/direct_csr.yaml
+RESETS:
+  _include:
+    - ../peripherals/resets/reset-rp2350.yaml
+ROSC:
+  _include:
+    - ../peripherals/rosc/freqb.yaml
+    - ../peripherals/rosc/ctrl-rp2350.yaml
+SHA256:
+  _include:
+    - ../peripherals/sha256/csr.yaml
+SIO:
+  _include:
+    - ../peripherals/sio/cpuid.yaml
+    - ../peripherals/sio/gpio_in-rp2350.yaml
+    - ../peripherals/sio/interrupts-rp2350.yaml
+SPI0:
+  _include:
+    - ../peripherals/spi/sspcr0.yaml
+SYSCFG:
+  _include:
+    - ../peripherals/syscfg/proc_config.yaml
+SYSINFO:
+  _include:
+    - ../peripherals/sysinfo/chip_id-rp2350.yaml
+TBMAN:
+  _include:
+    - ../peripherals/tbman/platform-rp2350.yaml
+TICKS:
+  _include:
+    - ../peripherals/ticks/proc0_ctrl.yaml
+TIMER0:
+  _include:
+    - ../peripherals/timer/timehw.yaml
+    - ../peripherals/timer/locked.yaml
+    - ../peripherals/timer/interrupts-rp2350.yaml
+TRNG:
+  _include:
+    - ../peripherals/trng/rng_imr.yaml
+UART0:
+  _include:
+    - ../peripherals/uart/uartdr.yaml
+USB:
+  _include:
+    - ../peripherals/usb/addr_endp.yaml
+    - ../peripherals/usb/main_ctrl-rp2350.yaml
+USB_DEVICE_DPRAM:
+  _include:
+    - ../peripherals/usb_device_dpram/setup_packet_low.yaml
+    - ../peripherals/usb_device_dpram/ep0_in_buffer_control-rp2350.yaml
+WATCHDOG:
+  _include:
+    - ../peripherals/watchdog/scratch0.yaml
+    - ../peripherals/watchdog/ctrl-rp2350.yaml
+XIP_AUX:
+  _include:
+    - ../peripherals/xip_aux/stream.yaml
+XIP_CTRL:
+  _include:
+    - ../peripherals/xip_ctrl/ctr_hit.yaml
+    - ../peripherals/xip_ctrl/ctrl-rp2350.yaml
+XOSC:
+  _include:
+    - ../peripherals/xosc/dormant.yaml
+    - ../peripherals/xosc/ctrl-rp2350.yaml
+VIRTUAL:
+  _include:
+    - ../peripherals/virtual/dummy.yaml
+    - ../peripherals/virtual/interrupts-rp2350.yaml

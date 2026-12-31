@@ -1,0 +1,30 @@
+# SPDX-License-Identifier: BSD-3-Clause
+# source: The descriptions in the SVD itself: reading clears DIRTY in DIV_CSR, takes a word
+#   from the FIFO of the SSI, or clears an interrupt.
+#   The SVD has no readAction for them, so SPARK could take a read for one without effect.
+# status: unverified
+# owner: Ada-Machine-Org
+# devices: rp2040
+SIO:
+  DIV_QUOTIENT:
+    _modify:
+      DIV_QUOTIENT: {readAction: modifyExternal}
+SSI:
+  DR0:
+    _modify:
+      DR: {readAction: modify}
+  TXOICR:
+    _modify:
+      TXOICR: {readAction: modifyExternal}
+  RXOICR:
+    _modify:
+      RXOICR: {readAction: modifyExternal}
+  RXUICR:
+    _modify:
+      RXUICR: {readAction: modifyExternal}
+  MSTICR:
+    _modify:
+      MSTICR: {readAction: modifyExternal}
+  ICR:
+    _modify:
+      ICR: {readAction: modifyExternal}

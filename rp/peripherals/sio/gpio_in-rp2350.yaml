@@ -1,0 +1,367 @@
+# SPDX-License-Identifier: BSD-3-Clause
+# Made by tools/import_svd.py. Do not edit: corrections go into patches/.
+_add:
+  GPIO_IN:
+    description: "Input value for GPIO0...31. In the Non-secure SIO, Secure-only GPIOs (as per ACCESSCTRL) appear as zero."
+    addressOffset: 0x4
+    resetValue: 0x0
+    fields:
+      GPIO_IN: {bitOffset: 0, bitWidth: 32, access: read-only}
+  GPIO_HI_IN:
+    description: "Input value on GPIO32...47, QSPI IOs and USB pins In the Non-secure SIO, Secure-only GPIOs (as per ACCESSCTRL) appear as zero."
+    addressOffset: 0x8
+    resetValue: 0x0
+    fields:
+      QSPI_SD: {description: "Input value on QSPI SD0 (MOSI), SD1 (MISO), SD2 and SD3 pins", bitOffset: 28, bitWidth: 4, access: read-only}
+      QSPI_CSN: {description: Input value on QSPI CSn pin, bitOffset: 27, bitWidth: 1, access: read-only}
+      QSPI_SCK: {description: Input value on QSPI SCK pin, bitOffset: 26, bitWidth: 1, access: read-only}
+      USB_DM: {description: Input value on USB D- pin, bitOffset: 25, bitWidth: 1, access: read-only}
+      USB_DP: {description: "Input value on USB D+ pin", bitOffset: 24, bitWidth: 1, access: read-only}
+      GPIO: {description: Input value on GPIO32...47, bitOffset: 0, bitWidth: 16, access: read-only}
+  GPIO_OUT:
+    description: GPIO0...31 output value
+    addressOffset: 0x10
+    resetValue: 0x0
+    fields:
+      GPIO_OUT: {description: "Set output level (1/0 -> high/low) for GPIO0...31. Reading back gives the last value written, NOT the input value from the pins. If core 0 and core 1 both write to GPIO_OUT simultaneously (or to a SET/CLR/XOR alias), the result is as though the write from core 0 took place first, and the write from core 1 was then applied to that intermediate result. In the Non-secure SIO, Secure-only GPIOs (as per ACCESSCTRL) ignore writes, and their output status reads back as zero. This is also true for SET/CLR/XOR aliases of this register.", bitOffset: 0, bitWidth: 32, access: read-write}
+  GPIO_HI_OUT:
+    description: "Output value for GPIO32...47, QSPI IOs and USB pins. Write to set output level (1/0 -> high/low). Reading back gives the last value written, NOT the input value from the pins. If core 0 and core 1 both write to GPIO_HI_OUT simultaneously (or to a SET/CLR/XOR alias), the result is as though the write from core 0 took place first, and the write from core 1 was then applied to that intermediate result. In the Non-secure SIO, Secure-only GPIOs (as per ACCESSCTRL) ignore writes, and their output status reads back as zero. This is also true for SET/CLR/XOR aliases of this register."
+    addressOffset: 0x14
+    resetValue: 0x0
+    fields:
+      QSPI_SD: {description: "Output value for QSPI SD0 (MOSI), SD1 (MISO), SD2 and SD3 pins", bitOffset: 28, bitWidth: 4, access: read-write}
+      QSPI_CSN: {description: Output value for QSPI CSn pin, bitOffset: 27, bitWidth: 1, access: read-write}
+      QSPI_SCK: {description: Output value for QSPI SCK pin, bitOffset: 26, bitWidth: 1, access: read-write}
+      USB_DM: {description: Output value for USB D- pin, bitOffset: 25, bitWidth: 1, access: read-write}
+      USB_DP: {description: "Output value for USB D+ pin", bitOffset: 24, bitWidth: 1, access: read-write}
+      GPIO: {description: Output value for GPIO32...47, bitOffset: 0, bitWidth: 16, access: read-write}
+  GPIO_OUT_SET:
+    description: GPIO0...31 output value set
+    addressOffset: 0x18
+    resetValue: 0x0
+    fields:
+      GPIO_OUT_SET: {description: "Perform an atomic bit-set on GPIO_OUT, i.e. `GPIO_OUT |= wdata`", bitOffset: 0, bitWidth: 32, access: write-only}
+  GPIO_HI_OUT_SET:
+    description: "Output value set for GPIO32..47, QSPI IOs and USB pins. Perform an atomic bit-set on GPIO_HI_OUT, i.e. `GPIO_HI_OUT |= wdata`"
+    addressOffset: 0x1c
+    resetValue: 0x0
+    fields:
+      QSPI_SD: {bitOffset: 28, bitWidth: 4, access: write-only}
+      QSPI_CSN: {bitOffset: 27, bitWidth: 1, access: write-only}
+      QSPI_SCK: {bitOffset: 26, bitWidth: 1, access: write-only}
+      USB_DM: {bitOffset: 25, bitWidth: 1, access: write-only}
+      USB_DP: {bitOffset: 24, bitWidth: 1, access: write-only}
+      GPIO: {bitOffset: 0, bitWidth: 16, access: write-only}
+  GPIO_OUT_CLR:
+    description: GPIO0...31 output value clear
+    addressOffset: 0x20
+    resetValue: 0x0
+    fields:
+      GPIO_OUT_CLR: {description: "Perform an atomic bit-clear on GPIO_OUT, i.e. `GPIO_OUT &= ~wdata`", bitOffset: 0, bitWidth: 32, access: write-only}
+  GPIO_HI_OUT_CLR:
+    description: "Output value clear for GPIO32..47, QSPI IOs and USB pins. Perform an atomic bit-clear on GPIO_HI_OUT, i.e. `GPIO_HI_OUT &= ~wdata`"
+    addressOffset: 0x24
+    resetValue: 0x0
+    fields:
+      QSPI_SD: {bitOffset: 28, bitWidth: 4, access: write-only}
+      QSPI_CSN: {bitOffset: 27, bitWidth: 1, access: write-only}
+      QSPI_SCK: {bitOffset: 26, bitWidth: 1, access: write-only}
+      USB_DM: {bitOffset: 25, bitWidth: 1, access: write-only}
+      USB_DP: {bitOffset: 24, bitWidth: 1, access: write-only}
+      GPIO: {bitOffset: 0, bitWidth: 16, access: write-only}
+  GPIO_OUT_XOR:
+    description: GPIO0...31 output value XOR
+    addressOffset: 0x28
+    resetValue: 0x0
+    fields:
+      GPIO_OUT_XOR: {description: "Perform an atomic bitwise XOR on GPIO_OUT, i.e. `GPIO_OUT ^= wdata`", bitOffset: 0, bitWidth: 32, access: write-only}
+  GPIO_HI_OUT_XOR:
+    description: "Output value XOR for GPIO32..47, QSPI IOs and USB pins. Perform an atomic bitwise XOR on GPIO_HI_OUT, i.e. `GPIO_HI_OUT ^= wdata`"
+    addressOffset: 0x2c
+    resetValue: 0x0
+    fields:
+      QSPI_SD: {bitOffset: 28, bitWidth: 4, access: write-only}
+      QSPI_CSN: {bitOffset: 27, bitWidth: 1, access: write-only}
+      QSPI_SCK: {bitOffset: 26, bitWidth: 1, access: write-only}
+      USB_DM: {bitOffset: 25, bitWidth: 1, access: write-only}
+      USB_DP: {bitOffset: 24, bitWidth: 1, access: write-only}
+      GPIO: {bitOffset: 0, bitWidth: 16, access: write-only}
+  GPIO_OE:
+    description: GPIO0...31 output enable
+    addressOffset: 0x30
+    resetValue: 0x0
+    fields:
+      GPIO_OE: {description: "Set output enable (1/0 -> output/input) for GPIO0...31. Reading back gives the last value written. If core 0 and core 1 both write to GPIO_OE simultaneously (or to a SET/CLR/XOR alias), the result is as though the write from core 0 took place first, and the write from core 1 was then applied to that intermediate result. In the Non-secure SIO, Secure-only GPIOs (as per ACCESSCTRL) ignore writes, and their output status reads back as zero. This is also true for SET/CLR/XOR aliases of this register.", bitOffset: 0, bitWidth: 32, access: read-write}
+  GPIO_HI_OE:
+    description: "Output enable value for GPIO32...47, QSPI IOs and USB pins. Write output enable (1/0 -> output/input). Reading back gives the last value written. If core 0 and core 1 both write to GPIO_HI_OE simultaneously (or to a SET/CLR/XOR alias), the result is as though the write from core 0 took place first, and the write from core 1 was then applied to that intermediate result. In the Non-secure SIO, Secure-only GPIOs (as per ACCESSCTRL) ignore writes, and their output status reads back as zero. This is also true for SET/CLR/XOR aliases of this register."
+    addressOffset: 0x34
+    resetValue: 0x0
+    fields:
+      QSPI_SD: {description: "Output enable value for QSPI SD0 (MOSI), SD1 (MISO), SD2 and SD3 pins", bitOffset: 28, bitWidth: 4, access: read-write}
+      QSPI_CSN: {description: Output enable value for QSPI CSn pin, bitOffset: 27, bitWidth: 1, access: read-write}
+      QSPI_SCK: {description: Output enable value for QSPI SCK pin, bitOffset: 26, bitWidth: 1, access: read-write}
+      USB_DM: {description: Output enable value for USB D- pin, bitOffset: 25, bitWidth: 1, access: read-write}
+      USB_DP: {description: "Output enable value for USB D+ pin", bitOffset: 24, bitWidth: 1, access: read-write}
+      GPIO: {description: Output enable value for GPIO32...47, bitOffset: 0, bitWidth: 16, access: read-write}
+  GPIO_OE_SET:
+    description: GPIO0...31 output enable set
+    addressOffset: 0x38
+    resetValue: 0x0
+    fields:
+      GPIO_OE_SET: {description: "Perform an atomic bit-set on GPIO_OE, i.e. `GPIO_OE |= wdata`", bitOffset: 0, bitWidth: 32, access: write-only}
+  GPIO_HI_OE_SET:
+    description: "Output enable set for GPIO32...47, QSPI IOs and USB pins. Perform an atomic bit-set on GPIO_HI_OE, i.e. `GPIO_HI_OE |= wdata`"
+    addressOffset: 0x3c
+    resetValue: 0x0
+    fields:
+      QSPI_SD: {bitOffset: 28, bitWidth: 4, access: write-only}
+      QSPI_CSN: {bitOffset: 27, bitWidth: 1, access: write-only}
+      QSPI_SCK: {bitOffset: 26, bitWidth: 1, access: write-only}
+      USB_DM: {bitOffset: 25, bitWidth: 1, access: write-only}
+      USB_DP: {bitOffset: 24, bitWidth: 1, access: write-only}
+      GPIO: {bitOffset: 0, bitWidth: 16, access: write-only}
+  GPIO_OE_CLR:
+    description: GPIO0...31 output enable clear
+    addressOffset: 0x40
+    resetValue: 0x0
+    fields:
+      GPIO_OE_CLR: {description: "Perform an atomic bit-clear on GPIO_OE, i.e. `GPIO_OE &= ~wdata`", bitOffset: 0, bitWidth: 32, access: write-only}
+  GPIO_HI_OE_CLR:
+    description: "Output enable clear for GPIO32...47, QSPI IOs and USB pins. Perform an atomic bit-clear on GPIO_HI_OE, i.e. `GPIO_HI_OE &= ~wdata`"
+    addressOffset: 0x44
+    resetValue: 0x0
+    fields:
+      QSPI_SD: {bitOffset: 28, bitWidth: 4, access: write-only}
+      QSPI_CSN: {bitOffset: 27, bitWidth: 1, access: write-only}
+      QSPI_SCK: {bitOffset: 26, bitWidth: 1, access: write-only}
+      USB_DM: {bitOffset: 25, bitWidth: 1, access: write-only}
+      USB_DP: {bitOffset: 24, bitWidth: 1, access: write-only}
+      GPIO: {bitOffset: 0, bitWidth: 16, access: write-only}
+  GPIO_OE_XOR:
+    description: GPIO0...31 output enable XOR
+    addressOffset: 0x48
+    resetValue: 0x0
+    fields:
+      GPIO_OE_XOR: {description: "Perform an atomic bitwise XOR on GPIO_OE, i.e. `GPIO_OE ^= wdata`", bitOffset: 0, bitWidth: 32, access: write-only}
+  GPIO_HI_OE_XOR:
+    description: "Output enable XOR for GPIO32...47, QSPI IOs and USB pins. Perform an atomic bitwise XOR on GPIO_HI_OE, i.e. `GPIO_HI_OE ^= wdata`"
+    addressOffset: 0x4c
+    resetValue: 0x0
+    fields:
+      QSPI_SD: {bitOffset: 28, bitWidth: 4, access: write-only}
+      QSPI_CSN: {bitOffset: 27, bitWidth: 1, access: write-only}
+      QSPI_SCK: {bitOffset: 26, bitWidth: 1, access: write-only}
+      USB_DM: {bitOffset: 25, bitWidth: 1, access: write-only}
+      USB_DP: {bitOffset: 24, bitWidth: 1, access: write-only}
+      GPIO: {bitOffset: 0, bitWidth: 16, access: write-only}
+  INTERP0_CTRL_LANE0:
+    description: Control register for lane 0
+    addressOffset: 0xac
+    resetValue: 0x0
+    fields:
+      OVERF: {description: Set if either OVERF0 or OVERF1 is set., bitOffset: 25, bitWidth: 1, access: read-only}
+      OVERF1: {description: Indicates if any masked-off MSBs in ACCUM1 are set., bitOffset: 24, bitWidth: 1, access: read-only}
+      OVERF0: {description: Indicates if any masked-off MSBs in ACCUM0 are set., bitOffset: 23, bitWidth: 1, access: read-only}
+      BLEND: {description: "Only present on INTERP0 on each core. If BLEND mode is enabled: - LANE1 result is a linear interpolation between BASE0 and BASE1, controlled by the 8 LSBs of lane 1 shift and mask value (a fractional number between 0 and 255/256ths) - LANE0 result does not have BASE0 added (yields only the 8 LSBs of lane 1 shift+mask value) - FULL result does not have lane 1 shift+mask value added (BASE2 + lane 0 shift+mask) LANE1 SIGNED flag controls whether the interpolation is signed or unsigned.", bitOffset: 21, bitWidth: 1, access: read-write}
+      FORCE_MSB: {description: "ORed into bits 29:28 of the lane result presented to the processor on the bus. No effect on the internal 32-bit datapath. Handy for using a lane to generate sequence of pointers into flash or SRAM.", bitOffset: 19, bitWidth: 2, access: read-write}
+      ADD_RAW: {description: "If 1, mask + shift is bypassed for LANE0 result. This does not affect FULL result.", bitOffset: 18, bitWidth: 1, access: read-write}
+      CROSS_RESULT: {description: "If 1, feed the opposite lane's result into this lane's accumulator on POP.", bitOffset: 17, bitWidth: 1, access: read-write}
+      CROSS_INPUT: {description: "If 1, feed the opposite lane's accumulator into this lane's shift + mask hardware. Takes effect even if ADD_RAW is set (the CROSS_INPUT mux is before the shift+mask bypass)", bitOffset: 16, bitWidth: 1, access: read-write}
+      SIGNED: {description: "If SIGNED is set, the shifted and masked accumulator value is sign-extended to 32 bits before adding to BASE0, and LANE0 PEEK/POP appear extended to 32 bits when read by processor.", bitOffset: 15, bitWidth: 1, access: read-write}
+      MASK_MSB: {description: "The most-significant bit allowed to pass by the mask (inclusive) Setting MSB < LSB may cause chip to turn inside-out", bitOffset: 10, bitWidth: 5, access: read-write}
+      MASK_LSB: {description: The least-significant bit allowed to pass by the mask (inclusive), bitOffset: 5, bitWidth: 5, access: read-write}
+      SHIFT: {description: "Right-rotate applied to accumulator before masking. By appropriately configuring the masks, left and right shifts can be synthesised.", bitOffset: 0, bitWidth: 5, access: read-write}
+  INTERP0_CTRL_LANE1:
+    description: Control register for lane 1
+    addressOffset: 0xb0
+    resetValue: 0x0
+    fields:
+      FORCE_MSB: {description: "ORed into bits 29:28 of the lane result presented to the processor on the bus. No effect on the internal 32-bit datapath. Handy for using a lane to generate sequence of pointers into flash or SRAM.", bitOffset: 19, bitWidth: 2, access: read-write}
+      ADD_RAW: {description: "If 1, mask + shift is bypassed for LANE1 result. This does not affect FULL result.", bitOffset: 18, bitWidth: 1, access: read-write}
+      CROSS_RESULT: {description: "If 1, feed the opposite lane's result into this lane's accumulator on POP.", bitOffset: 17, bitWidth: 1, access: read-write}
+      CROSS_INPUT: {description: "If 1, feed the opposite lane's accumulator into this lane's shift + mask hardware. Takes effect even if ADD_RAW is set (the CROSS_INPUT mux is before the shift+mask bypass)", bitOffset: 16, bitWidth: 1, access: read-write}
+      SIGNED: {description: "If SIGNED is set, the shifted and masked accumulator value is sign-extended to 32 bits before adding to BASE1, and LANE1 PEEK/POP appear extended to 32 bits when read by processor.", bitOffset: 15, bitWidth: 1, access: read-write}
+      MASK_MSB: {description: "The most-significant bit allowed to pass by the mask (inclusive) Setting MSB < LSB may cause chip to turn inside-out", bitOffset: 10, bitWidth: 5, access: read-write}
+      MASK_LSB: {description: The least-significant bit allowed to pass by the mask (inclusive), bitOffset: 5, bitWidth: 5, access: read-write}
+      SHIFT: {description: "Right-rotate applied to accumulator before masking. By appropriately configuring the masks, left and right shifts can be synthesised.", bitOffset: 0, bitWidth: 5, access: read-write}
+  INTERP1_CTRL_LANE0:
+    description: Control register for lane 0
+    addressOffset: 0xec
+    resetValue: 0x0
+    fields:
+      OVERF: {description: Set if either OVERF0 or OVERF1 is set., bitOffset: 25, bitWidth: 1, access: read-only}
+      OVERF1: {description: Indicates if any masked-off MSBs in ACCUM1 are set., bitOffset: 24, bitWidth: 1, access: read-only}
+      OVERF0: {description: Indicates if any masked-off MSBs in ACCUM0 are set., bitOffset: 23, bitWidth: 1, access: read-only}
+      CLAMP: {description: "Only present on INTERP1 on each core. If CLAMP mode is enabled: - LANE0 result is shifted and masked ACCUM0, clamped by a lower bound of BASE0 and an upper bound of BASE1. - Signedness of these comparisons is determined by LANE0_CTRL_SIGNED", bitOffset: 22, bitWidth: 1, access: read-write}
+      FORCE_MSB: {description: "ORed into bits 29:28 of the lane result presented to the processor on the bus. No effect on the internal 32-bit datapath. Handy for using a lane to generate sequence of pointers into flash or SRAM.", bitOffset: 19, bitWidth: 2, access: read-write}
+      ADD_RAW: {description: "If 1, mask + shift is bypassed for LANE0 result. This does not affect FULL result.", bitOffset: 18, bitWidth: 1, access: read-write}
+      CROSS_RESULT: {description: "If 1, feed the opposite lane's result into this lane's accumulator on POP.", bitOffset: 17, bitWidth: 1, access: read-write}
+      CROSS_INPUT: {description: "If 1, feed the opposite lane's accumulator into this lane's shift + mask hardware. Takes effect even if ADD_RAW is set (the CROSS_INPUT mux is before the shift+mask bypass)", bitOffset: 16, bitWidth: 1, access: read-write}
+      SIGNED: {description: "If SIGNED is set, the shifted and masked accumulator value is sign-extended to 32 bits before adding to BASE0, and LANE0 PEEK/POP appear extended to 32 bits when read by processor.", bitOffset: 15, bitWidth: 1, access: read-write}
+      MASK_MSB: {description: "The most-significant bit allowed to pass by the mask (inclusive) Setting MSB < LSB may cause chip to turn inside-out", bitOffset: 10, bitWidth: 5, access: read-write}
+      MASK_LSB: {description: The least-significant bit allowed to pass by the mask (inclusive), bitOffset: 5, bitWidth: 5, access: read-write}
+      SHIFT: {description: "Right-rotate applied to accumulator before masking. By appropriately configuring the masks, left and right shifts can be synthesised.", bitOffset: 0, bitWidth: 5, access: read-write}
+  INTERP1_CTRL_LANE1:
+    description: Control register for lane 1
+    addressOffset: 0xf0
+    resetValue: 0x0
+    fields:
+      FORCE_MSB: {description: "ORed into bits 29:28 of the lane result presented to the processor on the bus. No effect on the internal 32-bit datapath. Handy for using a lane to generate sequence of pointers into flash or SRAM.", bitOffset: 19, bitWidth: 2, access: read-write}
+      ADD_RAW: {description: "If 1, mask + shift is bypassed for LANE1 result. This does not affect FULL result.", bitOffset: 18, bitWidth: 1, access: read-write}
+      CROSS_RESULT: {description: "If 1, feed the opposite lane's result into this lane's accumulator on POP.", bitOffset: 17, bitWidth: 1, access: read-write}
+      CROSS_INPUT: {description: "If 1, feed the opposite lane's accumulator into this lane's shift + mask hardware. Takes effect even if ADD_RAW is set (the CROSS_INPUT mux is before the shift+mask bypass)", bitOffset: 16, bitWidth: 1, access: read-write}
+      SIGNED: {description: "If SIGNED is set, the shifted and masked accumulator value is sign-extended to 32 bits before adding to BASE1, and LANE1 PEEK/POP appear extended to 32 bits when read by processor.", bitOffset: 15, bitWidth: 1, access: read-write}
+      MASK_MSB: {description: "The most-significant bit allowed to pass by the mask (inclusive) Setting MSB < LSB may cause chip to turn inside-out", bitOffset: 10, bitWidth: 5, access: read-write}
+      MASK_LSB: {description: The least-significant bit allowed to pass by the mask (inclusive), bitOffset: 5, bitWidth: 5, access: read-write}
+      SHIFT: {description: "Right-rotate applied to accumulator before masking. By appropriately configuring the masks, left and right shifts can be synthesised.", bitOffset: 0, bitWidth: 5, access: read-write}
+  DOORBELL_OUT_SET:
+    description: "Trigger a doorbell interrupt on the opposite core. Write 1 to a bit to set the corresponding bit in DOORBELL_IN on the opposite core. This raises the opposite core's doorbell interrupt. Read to get the status of the doorbells currently asserted on the opposite core. This is equivalent to that core reading its own DOORBELL_IN status."
+    addressOffset: 0x180
+    resetValue: 0x0
+    fields:
+      DOORBELL_OUT_SET: {bitOffset: 0, bitWidth: 8, access: read-write}
+  DOORBELL_OUT_CLR:
+    description: "Clear doorbells which have been posted to the opposite core. This register is intended for debugging and initialisation purposes. Writing 1 to a bit in DOORBELL_OUT_CLR clears the corresponding bit in DOORBELL_IN on the opposite core. Clearing all bits will cause that core's doorbell interrupt to deassert. Since the usual order of events is for software to send events using DOORBELL_OUT_SET, and acknowledge incoming events by writing to DOORBELL_IN_CLR, this register should be used with caution to avoid race conditions. Reading returns the status of the doorbells currently asserted on the other core, i.e. is equivalent to that core reading its own DOORBELL_IN status."
+    addressOffset: 0x184
+    resetValue: 0x0
+    fields:
+      DOORBELL_OUT_CLR: {bitOffset: 0, bitWidth: 8, access: read-write, modifiedWriteValues: oneToClear}
+  DOORBELL_IN_SET:
+    description: Write 1s to trigger doorbell interrupts on this core. Read to get status of doorbells currently asserted on this core.
+    addressOffset: 0x188
+    resetValue: 0x0
+    fields:
+      DOORBELL_IN_SET: {bitOffset: 0, bitWidth: 8, access: read-write}
+  DOORBELL_IN_CLR:
+    description: "Check and acknowledge doorbells posted to this core. This core's doorbell interrupt is asserted when any bit in this register is 1. Write 1 to each bit to clear that bit. The doorbell interrupt deasserts once all bits are cleared. Read to get status of doorbells currently asserted on this core."
+    addressOffset: 0x18c
+    resetValue: 0x0
+    fields:
+      DOORBELL_IN_CLR: {bitOffset: 0, bitWidth: 8, access: read-write, modifiedWriteValues: oneToClear}
+  PERI_NONSEC:
+    description: "Detach certain core-local peripherals from Secure SIO, and attach them to Non-secure SIO, so that Non-secure software can use them. Attempting to access one of these peripherals from the Secure SIO when it is attached to the Non-secure SIO, or vice versa, will generate a bus error. This register is per-core, and is only present on the Secure SIO. Most SIO hardware is duplicated across the Secure and Non-secure SIO, so is not listed in this register."
+    addressOffset: 0x190
+    resetValue: 0x0
+    fields:
+      TMDS: {description: "IF 1, detach TMDS encoder (of this core) from the Secure SIO, and attach to the Non-secure SIO.", bitOffset: 5, bitWidth: 1, access: read-write}
+      INTERP1: {description: "If 1, detach interpolator 1 (of this core) from the Secure SIO, and attach to the Non-secure SIO.", bitOffset: 1, bitWidth: 1, access: read-write}
+      INTERP0: {description: "If 1, detach interpolator 0 (of this core) from the Secure SIO, and attach to the Non-secure SIO.", bitOffset: 0, bitWidth: 1, access: read-write}
+  RISCV_SOFTIRQ:
+    description: "Control the assertion of the standard software interrupt (MIP.MSIP) on the RISC-V cores. Unlike the RISC-V timer, this interrupt is not routed to a normal system-level interrupt line, so can not be used by the Arm cores. It is safe for both cores to write to this register on the same cycle. The set/clear effect is accumulated across both cores, and then applied. If a flag is both set and cleared on the same cycle, only the set takes effect."
+    addressOffset: 0x1a0
+    resetValue: 0x0
+    fields:
+      CORE1_CLR: {description: Write 1 to atomically clear the core 1 software interrupt flag. Read to get the status of this flag., bitOffset: 9, bitWidth: 1, access: read-write}
+      CORE0_CLR: {description: Write 1 to atomically clear the core 0 software interrupt flag. Read to get the status of this flag., bitOffset: 8, bitWidth: 1, access: read-write}
+      CORE1_SET: {description: Write 1 to atomically set the core 1 software interrupt flag. Read to get the status of this flag., bitOffset: 1, bitWidth: 1, access: read-write}
+      CORE0_SET: {description: Write 1 to atomically set the core 0 software interrupt flag. Read to get the status of this flag., bitOffset: 0, bitWidth: 1, access: read-write}
+  MTIME_CTRL:
+    description: "Control register for the RISC-V 64-bit Machine-mode timer. This timer is only present in the Secure SIO, so is only accessible to an Arm core in Secure mode or a RISC-V core in Machine mode. Note whilst this timer follows the RISC-V privileged specification, it is equally usable by the Arm cores. The interrupts are routed to normal system-level interrupt lines as well as to the MIP.MTIP inputs on the RISC-V cores."
+    addressOffset: 0x1a4
+    resetValue: 0xd
+    fields:
+      DBGPAUSE_CORE1: {description: "If 1, the timer pauses when core 1 is in the debug halt state.", bitOffset: 3, bitWidth: 1, access: read-write}
+      DBGPAUSE_CORE0: {description: "If 1, the timer pauses when core 0 is in the debug halt state.", bitOffset: 2, bitWidth: 1, access: read-write}
+      FULLSPEED: {description: "If 1, increment the timer every cycle (i.e. run directly from the system clock), rather than incrementing on the system-level timer tick input.", bitOffset: 1, bitWidth: 1, access: read-write}
+      EN: {description: "Timer enable bit. When 0, the timer will not increment automatically.", bitOffset: 0, bitWidth: 1, access: read-write}
+  MTIME:
+    description: "Read/write access to the low half of RISC-V Machine-mode timer. This register is shared between both cores. If both cores write on the same cycle, core 1 takes precedence."
+    addressOffset: 0x1b0
+    resetValue: 0x0
+    fields:
+      MTIME: {bitOffset: 0, bitWidth: 32, access: read-write}
+  MTIMEH:
+    description: "Read/write access to the high half of RISC-V Machine-mode timer. This register is shared between both cores. If both cores write on the same cycle, core 1 takes precedence."
+    addressOffset: 0x1b4
+    resetValue: 0x0
+    fields:
+      MTIMEH: {bitOffset: 0, bitWidth: 32, access: read-write}
+  MTIMECMP:
+    description: "Low half of RISC-V Machine-mode timer comparator. This register is core-local, i.e., each core gets a copy of this register, with the comparison result routed to its own interrupt line. The timer interrupt is asserted whenever MTIME is greater than or equal to MTIMECMP. This comparison is unsigned, and performed on the full 64-bit values."
+    addressOffset: 0x1b8
+    resetValue: 0xffffffff
+    fields:
+      MTIMECMP: {bitOffset: 0, bitWidth: 32, access: read-write}
+  MTIMECMPH:
+    description: "High half of RISC-V Machine-mode timer comparator. This register is core-local. The timer interrupt is asserted whenever MTIME is greater than or equal to MTIMECMP. This comparison is unsigned, and performed on the full 64-bit values."
+    addressOffset: 0x1bc
+    resetValue: 0xffffffff
+    fields:
+      MTIMECMPH: {bitOffset: 0, bitWidth: 32, access: read-write}
+  TMDS_CTRL:
+    description: Control register for TMDS encoder.
+    addressOffset: 0x1c0
+    resetValue: 0x0
+    fields:
+      CLEAR_BALANCE: {description: Clear the running DC balance state of the TMDS encoders. This bit should be written once at the beginning of each scanline., bitOffset: 28, bitWidth: 1, access: read-write, modifiedWriteValues: oneToClear}
+      PIX2_NOSHIFT: {description: "When encoding two pixels's worth of symbols in one cycle (a read of a PEEK/POP_DOUBLE register), the second encoder sees a shifted version of the colour data register. This control disables that shift, so that both encoder layers see the same pixel data. This is used for pixel doubling.", bitOffset: 27, bitWidth: 1, access: read-write}
+      PIX_SHIFT: {description: "Shift applied to the colour data register with each read of a POP alias register. Reading from the POP_SINGLE register, or reading from the POP_DOUBLE register with PIX2_NOSHIFT set (for pixel doubling), shifts by the indicated amount. Reading from a POP_DOUBLE register when PIX2_NOSHIFT is clear will shift by double the indicated amount. (Shift by 32 means no shift.)", bitOffset: 24, bitWidth: 3, access: read-write}
+      INTERLEAVE: {description: "Enable lane interleaving for reads of PEEK_SINGLE/POP_SINGLE. When interleaving is disabled, each of the 3 symbols appears as a contiguous 10-bit field, with lane 0 being the least-significant and starting at bit 0 of the register. When interleaving is enabled, the symbols are packed into 5 chunks of 3 lanes times 2 bits (30 bits total). Each chunk contains two bits of a TMDS symbol per lane, with lane 0 being the least significant.", bitOffset: 23, bitWidth: 1, access: read-write}
+      L2_NBITS: {description: "Number of valid colour MSBs for lane 2 (1-8 bits, encoded as 0 through 7). Remaining LSBs are masked to 0 after the rotate.", bitOffset: 18, bitWidth: 3, access: read-write}
+      L1_NBITS: {description: "Number of valid colour MSBs for lane 1 (1-8 bits, encoded as 0 through 7). Remaining LSBs are masked to 0 after the rotate.", bitOffset: 15, bitWidth: 3, access: read-write}
+      L0_NBITS: {description: "Number of valid colour MSBs for lane 0 (1-8 bits, encoded as 0 through 7). Remaining LSBs are masked to 0 after the rotate.", bitOffset: 12, bitWidth: 3, access: read-write}
+      L2_ROT: {description: "Right-rotate the 16 LSBs of the colour accumulator by 0-15 bits, in order to get the MSB of the lane 2 (red) colour data aligned with the MSB of the 8-bit encoder input. For example, for RGB565 (red most significant), red is bits 15:11, so should be right-rotated by 8 bits to align with bits 7:3 of the encoder input.", bitOffset: 8, bitWidth: 4, access: read-write}
+      L1_ROT: {description: "Right-rotate the 16 LSBs of the colour accumulator by 0-15 bits, in order to get the MSB of the lane 1 (green) colour data aligned with the MSB of the 8-bit encoder input. For example, for RGB565, green is bits 10:5, so should be right-rotated by 3 bits to align with bits 7:2 of the encoder input.", bitOffset: 4, bitWidth: 4, access: read-write}
+      L0_ROT: {description: "Right-rotate the 16 LSBs of the colour accumulator by 0-15 bits, in order to get the MSB of the lane 0 (blue) colour data aligned with the MSB of the 8-bit encoder input. For example, for RGB565 (red most significant), blue is bits 4:0, so should be right-rotated by 13 to align with bits 7:3 of the encoder input.", bitOffset: 0, bitWidth: 4, access: read-write}
+  TMDS_WDATA:
+    description: Write-only access to the TMDS colour data register.
+    addressOffset: 0x1c4
+    resetValue: 0x0
+    fields:
+      TMDS_WDATA: {bitOffset: 0, bitWidth: 32, access: write-only}
+  TMDS_PEEK_SINGLE:
+    description: "Get the encoding of one pixel's worth of colour data, packed into a 32-bit value (3x10-bit symbols). The PEEK alias does not shift the colour register when read, but still advances the running DC balance state of each encoder. This is useful for pixel doubling."
+    addressOffset: 0x1c8
+    resetValue: 0x0
+    fields:
+      TMDS_PEEK_SINGLE: {bitOffset: 0, bitWidth: 32, access: read-only, readAction: modify}
+  TMDS_POP_SINGLE:
+    description: "Get the encoding of one pixel's worth of colour data, packed into a 32-bit value. The packing is 5 chunks of 3 lanes times 2 bits (30 bits total). Each chunk contains two bits of a TMDS symbol per lane. This format is intended for shifting out with the HSTX peripheral on RP2350. The POP alias shifts the colour register when read, as well as advancing the running DC balance state of each encoder."
+    addressOffset: 0x1cc
+    resetValue: 0x0
+    fields:
+      TMDS_POP_SINGLE: {bitOffset: 0, bitWidth: 32, access: read-only, readAction: modify}
+  TMDS_PEEK_DOUBLE_L0:
+    description: "Get lane 0 of the encoding of two pixels' worth of colour data. Two 10-bit TMDS symbols are packed at the bottom of a 32-bit word. The PEEK alias does not shift the colour register when read, but still advances the lane 0 DC balance state. This is useful if all 3 lanes' worth of encode are to be read at once, rather than processing the entire scanline for one lane before moving to the next lane."
+    addressOffset: 0x1d0
+    resetValue: 0x0
+    fields:
+      TMDS_PEEK_DOUBLE_L0: {bitOffset: 0, bitWidth: 32, access: read-only, readAction: modify}
+  TMDS_POP_DOUBLE_L0:
+    description: "Get lane 0 of the encoding of two pixels' worth of colour data. Two 10-bit TMDS symbols are packed at the bottom of a 32-bit word. The POP alias shifts the colour register when read, according to the values of PIX_SHIFT and PIX2_NOSHIFT."
+    addressOffset: 0x1d4
+    resetValue: 0x0
+    fields:
+      TMDS_POP_DOUBLE_L0: {bitOffset: 0, bitWidth: 32, access: read-only, readAction: modify}
+  TMDS_PEEK_DOUBLE_L1:
+    description: "Get lane 1 of the encoding of two pixels' worth of colour data. Two 10-bit TMDS symbols are packed at the bottom of a 32-bit word. The PEEK alias does not shift the colour register when read, but still advances the lane 1 DC balance state. This is useful if all 3 lanes' worth of encode are to be read at once, rather than processing the entire scanline for one lane before moving to the next lane."
+    addressOffset: 0x1d8
+    resetValue: 0x0
+    fields:
+      TMDS_PEEK_DOUBLE_L1: {bitOffset: 0, bitWidth: 32, access: read-only, readAction: modify}
+  TMDS_POP_DOUBLE_L1:
+    description: "Get lane 1 of the encoding of two pixels' worth of colour data. Two 10-bit TMDS symbols are packed at the bottom of a 32-bit word. The POP alias shifts the colour register when read, according to the values of PIX_SHIFT and PIX2_NOSHIFT."
+    addressOffset: 0x1dc
+    resetValue: 0x0
+    fields:
+      TMDS_POP_DOUBLE_L1: {bitOffset: 0, bitWidth: 32, access: read-only, readAction: modify}
+  TMDS_PEEK_DOUBLE_L2:
+    description: "Get lane 2 of the encoding of two pixels' worth of colour data. Two 10-bit TMDS symbols are packed at the bottom of a 32-bit word. The PEEK alias does not shift the colour register when read, but still advances the lane 2 DC balance state. This is useful if all 3 lanes' worth of encode are to be read at once, rather than processing the entire scanline for one lane before moving to the next lane."
+    addressOffset: 0x1e0
+    resetValue: 0x0
+    fields:
+      TMDS_PEEK_DOUBLE_L2: {bitOffset: 0, bitWidth: 32, access: read-only, readAction: modify}
+  TMDS_POP_DOUBLE_L2:
+    description: "Get lane 2 of the encoding of two pixels' worth of colour data. Two 10-bit TMDS symbols are packed at the bottom of a 32-bit word. The POP alias shifts the colour register when read, according to the values of PIX_SHIFT and PIX2_NOSHIFT."
+    addressOffset: 0x1e4
+    resetValue: 0x0
+    fields:
+      TMDS_POP_DOUBLE_L2: {bitOffset: 0, bitWidth: 32, access: read-only, readAction: modify}
+TMDS_CTRL:
+  PIX_SHIFT:
+    V0: [0, Do not shift the colour data register.]
+    V1: [1, Shift the colour data register by 1 bit]
+    V2: [2, Shift the colour data register by 2 bits]
+    V4: [3, Shift the colour data register by 4 bits]
+    V8: [4, Shift the colour data register by 8 bits]
+    V16: [5, Shift the colour data register by 16 bits]

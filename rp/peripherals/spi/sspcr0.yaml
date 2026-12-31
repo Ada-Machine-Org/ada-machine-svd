@@ -1,0 +1,135 @@
+# SPDX-License-Identifier: BSD-3-Clause
+# Made by tools/import_svd.py. Do not edit: corrections go into patches/.
+_add:
+  SSPCR0:
+    description: "Control register 0, SSPCR0 on page 3-4"
+    addressOffset: 0x0
+    resetValue: 0x0
+    fields:
+      SCR: {description: "Serial clock rate. The value SCR is used to generate the transmit and receive bit rate of the PrimeCell SSP. The bit rate is: F SSPCLK CPSDVSR x (1+SCR) where CPSDVSR is an even value from 2-254, programmed through the SSPCPSR register and SCR is a value from 0-255.", bitOffset: 8, bitWidth: 8, access: read-write}
+      SPH: {description: "SSPCLKOUT phase, applicable to Motorola SPI frame format only. See Motorola SPI frame format on page 2-10.", bitOffset: 7, bitWidth: 1, access: read-write}
+      SPO: {description: "SSPCLKOUT polarity, applicable to Motorola SPI frame format only. See Motorola SPI frame format on page 2-10.", bitOffset: 6, bitWidth: 1, access: read-write}
+      FRF: {description: "Frame format: 00 Motorola SPI frame format. 01 TI synchronous serial frame format. 10 National Microwire frame format. 11 Reserved, undefined operation.", bitOffset: 4, bitWidth: 2, access: read-write}
+      DSS: {description: "Data Size Select: 0000 Reserved, undefined operation. 0001 Reserved, undefined operation. 0010 Reserved, undefined operation. 0011 4-bit data. 0100 5-bit data. 0101 6-bit data. 0110 7-bit data. 0111 8-bit data. 1000 9-bit data. 1001 10-bit data. 1010 11-bit data. 1011 12-bit data. 1100 13-bit data. 1101 14-bit data. 1110 15-bit data. 1111 16-bit data.", bitOffset: 0, bitWidth: 4, access: read-write}
+  SSPCR1:
+    description: "Control register 1, SSPCR1 on page 3-5"
+    addressOffset: 0x4
+    resetValue: 0x0
+    fields:
+      SOD: {description: "Slave-mode output disable. This bit is relevant only in the slave mode, MS=1. In multiple-slave systems, it is possible for an PrimeCell SSP master to broadcast a message to all slaves in the system while ensuring that only one slave drives data onto its serial output line. In such systems the RXD lines from multiple slaves could be tied together. To operate in such systems, the SOD bit can be set if the PrimeCell SSP slave is not supposed to drive the SSPTXD line: 0 SSP can drive the SSPTXD output in slave mode. 1 SSP must not drive the SSPTXD output in slave mode.", bitOffset: 3, bitWidth: 1, access: read-write}
+      MS: {description: "Master or slave mode select. This bit can be modified only when the PrimeCell SSP is disabled, SSE=0: 0 Device configured as master, default. 1 Device configured as slave.", bitOffset: 2, bitWidth: 1, access: read-write}
+      SSE: {description: "Synchronous serial port enable: 0 SSP operation disabled. 1 SSP operation enabled.", bitOffset: 1, bitWidth: 1, access: read-write}
+      LBM: {description: "Loop back mode: 0 Normal serial port operation enabled. 1 Output of transmit serial shifter is connected to input of receive serial shifter internally.", bitOffset: 0, bitWidth: 1, access: read-write}
+  SSPDR:
+    description: "Data register, SSPDR on page 3-6"
+    addressOffset: 0x8
+    resetMask: 0x0
+    fields:
+      DATA: {description: "Transmit/Receive FIFO: Read Receive FIFO. Write Transmit FIFO. You must right-justify data when the PrimeCell SSP is programmed for a data size that is less than 16 bits. Unused bits at the top are ignored by transmit logic. The receive logic automatically right-justifies.", bitOffset: 0, bitWidth: 16, access: read-write, readAction: modify}
+  SSPSR:
+    description: "Status register, SSPSR on page 3-7"
+    addressOffset: 0xc
+    resetValue: 0x3
+    fields:
+      BSY: {description: "PrimeCell SSP busy flag, RO: 0 SSP is idle. 1 SSP is currently transmitting and/or receiving a frame or the transmit FIFO is not empty.", bitOffset: 4, bitWidth: 1, access: read-only}
+      RFF: {description: "Receive FIFO full, RO: 0 Receive FIFO is not full. 1 Receive FIFO is full.", bitOffset: 3, bitWidth: 1, access: read-only}
+      RNE: {description: "Receive FIFO not empty, RO: 0 Receive FIFO is empty. 1 Receive FIFO is not empty.", bitOffset: 2, bitWidth: 1, access: read-only}
+      TNF: {description: "Transmit FIFO not full, RO: 0 Transmit FIFO is full. 1 Transmit FIFO is not full.", bitOffset: 1, bitWidth: 1, access: read-only}
+      TFE: {description: "Transmit FIFO empty, RO: 0 Transmit FIFO is not empty. 1 Transmit FIFO is empty.", bitOffset: 0, bitWidth: 1, access: read-only}
+  SSPCPSR:
+    description: "Clock prescale register, SSPCPSR on page 3-8"
+    addressOffset: 0x10
+    resetValue: 0x0
+    fields:
+      CPSDVSR: {description: "Clock prescale divisor. Must be an even number from 2-254, depending on the frequency of SSPCLK. The least significant bit always returns zero on reads.", bitOffset: 0, bitWidth: 8, access: read-write}
+  SSPIMSC:
+    description: "Interrupt mask set or clear register, SSPIMSC on page 3-9"
+    addressOffset: 0x14
+    resetValue: 0x0
+    fields:
+      TXIM: {description: "Transmit FIFO interrupt mask: 0 Transmit FIFO half empty or less condition interrupt is masked. 1 Transmit FIFO half empty or less condition interrupt is not masked.", bitOffset: 3, bitWidth: 1, access: read-write}
+      RXIM: {description: "Receive FIFO interrupt mask: 0 Receive FIFO half full or less condition interrupt is masked. 1 Receive FIFO half full or less condition interrupt is not masked.", bitOffset: 2, bitWidth: 1, access: read-write}
+      RTIM: {description: "Receive timeout interrupt mask: 0 Receive FIFO not empty and no read prior to timeout period interrupt is masked. 1 Receive FIFO not empty and no read prior to timeout period interrupt is not masked.", bitOffset: 1, bitWidth: 1, access: read-write}
+      RORIM: {description: "Receive overrun interrupt mask: 0 Receive FIFO written to while full condition interrupt is masked. 1 Receive FIFO written to while full condition interrupt is not masked.", bitOffset: 0, bitWidth: 1, access: read-write}
+  SSPRIS:
+    description: "Raw interrupt status register, SSPRIS on page 3-10"
+    addressOffset: 0x18
+    resetValue: 0x8
+    fields:
+      TXRIS: {description: "Gives the raw interrupt state, prior to masking, of the SSPTXINTR interrupt", bitOffset: 3, bitWidth: 1, access: read-only}
+      RXRIS: {description: "Gives the raw interrupt state, prior to masking, of the SSPRXINTR interrupt", bitOffset: 2, bitWidth: 1, access: read-only}
+      RTRIS: {description: "Gives the raw interrupt state, prior to masking, of the SSPRTINTR interrupt", bitOffset: 1, bitWidth: 1, access: read-only}
+      RORRIS: {description: "Gives the raw interrupt state, prior to masking, of the SSPRORINTR interrupt", bitOffset: 0, bitWidth: 1, access: read-only}
+  SSPMIS:
+    description: "Masked interrupt status register, SSPMIS on page 3-11"
+    addressOffset: 0x1c
+    resetValue: 0x0
+    fields:
+      TXMIS: {description: "Gives the transmit FIFO masked interrupt state, after masking, of the SSPTXINTR interrupt", bitOffset: 3, bitWidth: 1, access: read-only}
+      RXMIS: {description: "Gives the receive FIFO masked interrupt state, after masking, of the SSPRXINTR interrupt", bitOffset: 2, bitWidth: 1, access: read-only}
+      RTMIS: {description: "Gives the receive timeout masked interrupt state, after masking, of the SSPRTINTR interrupt", bitOffset: 1, bitWidth: 1, access: read-only}
+      RORMIS: {description: "Gives the receive over run masked interrupt status, after masking, of the SSPRORINTR interrupt", bitOffset: 0, bitWidth: 1, access: read-only}
+  SSPICR:
+    description: "Interrupt clear register, SSPICR on page 3-11"
+    addressOffset: 0x20
+    resetValue: 0x0
+    fields:
+      RTIC: {description: Clears the SSPRTINTR interrupt, bitOffset: 1, bitWidth: 1, access: read-write, modifiedWriteValues: oneToClear}
+      RORIC: {description: Clears the SSPRORINTR interrupt, bitOffset: 0, bitWidth: 1, access: read-write, modifiedWriteValues: oneToClear}
+  SSPDMACR:
+    description: "DMA control register, SSPDMACR on page 3-12"
+    addressOffset: 0x24
+    resetValue: 0x0
+    fields:
+      TXDMAE: {description: "Transmit DMA Enable. If this bit is set to 1, DMA for the transmit FIFO is enabled.", bitOffset: 1, bitWidth: 1, access: read-write}
+      RXDMAE: {description: "Receive DMA Enable. If this bit is set to 1, DMA for the receive FIFO is enabled.", bitOffset: 0, bitWidth: 1, access: read-write}
+  SSPPERIPHID0:
+    description: "Peripheral identification registers, SSPPeriphID0-3 on page 3-13"
+    addressOffset: 0xfe0
+    resetValue: 0x22
+    fields:
+      PARTNUMBER0: {description: These bits read back as 0x22, bitOffset: 0, bitWidth: 8, access: read-only}
+  SSPPERIPHID1:
+    description: "Peripheral identification registers, SSPPeriphID0-3 on page 3-13"
+    addressOffset: 0xfe4
+    resetValue: 0x10
+    fields:
+      DESIGNER0: {description: These bits read back as 0x1, bitOffset: 4, bitWidth: 4, access: read-only}
+      PARTNUMBER1: {description: These bits read back as 0x0, bitOffset: 0, bitWidth: 4, access: read-only}
+  SSPPERIPHID2:
+    description: "Peripheral identification registers, SSPPeriphID0-3 on page 3-13"
+    addressOffset: 0xfe8
+    resetValue: 0x34
+    fields:
+      REVISION: {description: These bits return the peripheral revision, bitOffset: 4, bitWidth: 4, access: read-only}
+      DESIGNER1: {description: These bits read back as 0x4, bitOffset: 0, bitWidth: 4, access: read-only}
+  SSPPERIPHID3:
+    description: "Peripheral identification registers, SSPPeriphID0-3 on page 3-13"
+    addressOffset: 0xfec
+    resetValue: 0x0
+    fields:
+      CONFIGURATION: {description: These bits read back as 0x00, bitOffset: 0, bitWidth: 8, access: read-only}
+  SSPPCELLID0:
+    description: "PrimeCell identification registers, SSPPCellID0-3 on page 3-16"
+    addressOffset: 0xff0
+    resetValue: 0xd
+    fields:
+      SSPPCELLID0: {description: These bits read back as 0x0D, bitOffset: 0, bitWidth: 8, access: read-only}
+  SSPPCELLID1:
+    description: "PrimeCell identification registers, SSPPCellID0-3 on page 3-16"
+    addressOffset: 0xff4
+    resetValue: 0xf0
+    fields:
+      SSPPCELLID1: {description: These bits read back as 0xF0, bitOffset: 0, bitWidth: 8, access: read-only}
+  SSPPCELLID2:
+    description: "PrimeCell identification registers, SSPPCellID0-3 on page 3-16"
+    addressOffset: 0xff8
+    resetValue: 0x5
+    fields:
+      SSPPCELLID2: {description: These bits read back as 0x05, bitOffset: 0, bitWidth: 8, access: read-only}
+  SSPPCELLID3:
+    description: "PrimeCell identification registers, SSPPCellID0-3 on page 3-16"
+    addressOffset: 0xffc
+    resetValue: 0xb1
+    fields:
+      SSPPCELLID3: {description: These bits read back as 0xB1, bitOffset: 0, bitWidth: 8, access: read-only}

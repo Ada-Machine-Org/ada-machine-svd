@@ -1,0 +1,48 @@
+# SPDX-License-Identifier: BSD-3-Clause
+# source: The descriptions in the SVD itself for CORESIGHT_TRACE ("Write 1 to acknowledge and
+#   clear the bit"), RISCV_SOFTIRQ ("Write 1 to atomically clear") and TRNG ("Write 1 to
+#   clear corresponding bit in RNG_ISR"). Armv8-M Architecture Reference Manual for PPB.
+#   The SVD has plain bits, and says that PENDNMISET, PENDSVSET and PENDSTSET can't be
+#   written, although that is how these exceptions are requested.
+# status: unverified
+# owner: Ada-Machine-Org
+# devices: rp2350
+CORESIGHT_TRACE:
+  CTRL_STATUS:
+    _modify:
+      TRACE_CAPTURE_FIFO_OVERFLOW: {modifiedWriteValues: oneToClear}
+PPB:
+  "NVIC_ISER?":
+    _modify:
+      SETENA: {modifiedWriteValues: oneToSet}
+  "NVIC_ICER?":
+    _modify:
+      CLRENA: {modifiedWriteValues: oneToClear}
+  "NVIC_ISPR?":
+    _modify:
+      SETPEND: {modifiedWriteValues: oneToSet}
+  "NVIC_ICPR?":
+    _modify:
+      CLRPEND: {modifiedWriteValues: oneToClear}
+  ICSR:
+    _modify:
+      PENDNMISET: {access: read-write, modifiedWriteValues: oneToSet}
+      PENDNMICLR: {modifiedWriteValues: oneToClear}
+      PENDSVSET: {access: read-write, modifiedWriteValues: oneToSet}
+      PENDSVCLR: {modifiedWriteValues: oneToClear}
+      PENDSTSET: {access: read-write, modifiedWriteValues: oneToSet}
+      PENDSTCLR: {modifiedWriteValues: oneToClear}
+  "[CHDS]FSR":
+    _modify:
+      "*": {modifiedWriteValues: oneToClear}
+SIO:
+  RISCV_SOFTIRQ:
+    _modify:
+      "CORE?_CLR": {modifiedWriteValues: oneToClear}
+      "CORE?_SET": {modifiedWriteValues: oneToSet}
+TRNG:
+  RNG_ICR:
+    _modify:
+      EHR_VALID: {modifiedWriteValues: oneToClear}
+      CRNGT_ERR: {modifiedWriteValues: oneToClear}
+      VN_ERR: {modifiedWriteValues: oneToClear}

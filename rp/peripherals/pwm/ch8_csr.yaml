@@ -1,0 +1,297 @@
+# SPDX-License-Identifier: BSD-3-Clause
+# Made by tools/import_svd.py. Do not edit: corrections go into patches/.
+_add:
+  CH8_CSR:
+    description: Control and status register
+    addressOffset: 0xa0
+    resetValue: 0x0
+    fields:
+      PH_ADV: {description: "Advance the phase of the counter by 1 count, while it is running. Self-clearing. Write a 1, and poll until low. Counter must be running at less than full speed (div_int + div_frac / 16 > 1)", bitOffset: 7, bitWidth: 1, access: read-write, modifiedWriteValues: oneToClear}
+      PH_RET: {description: "Retard the phase of the counter by 1 count, while it is running. Self-clearing. Write a 1, and poll until low. Counter must be running.", bitOffset: 6, bitWidth: 1, access: read-write, modifiedWriteValues: oneToClear}
+      DIVMODE: {bitOffset: 4, bitWidth: 2, access: read-write}
+      B_INV: {description: Invert output B, bitOffset: 3, bitWidth: 1, access: read-write}
+      A_INV: {description: Invert output A, bitOffset: 2, bitWidth: 1, access: read-write}
+      PH_CORRECT: {description: "1: Enable phase-correct modulation. 0: Trailing-edge", bitOffset: 1, bitWidth: 1, access: read-write}
+      EN: {description: Enable the PWM channel., bitOffset: 0, bitWidth: 1, access: read-write}
+  CH8_DIV:
+    description: INT and FRAC form a fixed-point fractional number. Counting rate is system clock frequency divided by this number. Fractional division uses simple 1st-order sigma-delta.
+    addressOffset: 0xa4
+    resetValue: 0x10
+    fields:
+      INT: {bitOffset: 4, bitWidth: 8, access: read-write}
+      FRAC: {bitOffset: 0, bitWidth: 4, access: read-write}
+  CH8_CTR:
+    description: Direct access to the PWM counter
+    addressOffset: 0xa8
+    resetValue: 0x0
+    fields:
+      CH8_CTR: {bitOffset: 0, bitWidth: 16, access: read-write}
+  CH8_CC:
+    description: Counter compare values
+    addressOffset: 0xac
+    resetValue: 0x0
+    fields:
+      B: {bitOffset: 16, bitWidth: 16, access: read-write}
+      A: {bitOffset: 0, bitWidth: 16, access: read-write}
+  CH8_TOP:
+    description: Counter wrap value
+    addressOffset: 0xb0
+    resetValue: 0xffff
+    fields:
+      CH8_TOP: {bitOffset: 0, bitWidth: 16, access: read-write}
+  CH9_CSR:
+    description: Control and status register
+    addressOffset: 0xb4
+    resetValue: 0x0
+    fields:
+      PH_ADV: {description: "Advance the phase of the counter by 1 count, while it is running. Self-clearing. Write a 1, and poll until low. Counter must be running at less than full speed (div_int + div_frac / 16 > 1)", bitOffset: 7, bitWidth: 1, access: read-write, modifiedWriteValues: oneToClear}
+      PH_RET: {description: "Retard the phase of the counter by 1 count, while it is running. Self-clearing. Write a 1, and poll until low. Counter must be running.", bitOffset: 6, bitWidth: 1, access: read-write, modifiedWriteValues: oneToClear}
+      DIVMODE: {bitOffset: 4, bitWidth: 2, access: read-write}
+      B_INV: {description: Invert output B, bitOffset: 3, bitWidth: 1, access: read-write}
+      A_INV: {description: Invert output A, bitOffset: 2, bitWidth: 1, access: read-write}
+      PH_CORRECT: {description: "1: Enable phase-correct modulation. 0: Trailing-edge", bitOffset: 1, bitWidth: 1, access: read-write}
+      EN: {description: Enable the PWM channel., bitOffset: 0, bitWidth: 1, access: read-write}
+  CH9_DIV:
+    description: INT and FRAC form a fixed-point fractional number. Counting rate is system clock frequency divided by this number. Fractional division uses simple 1st-order sigma-delta.
+    addressOffset: 0xb8
+    resetValue: 0x10
+    fields:
+      INT: {bitOffset: 4, bitWidth: 8, access: read-write}
+      FRAC: {bitOffset: 0, bitWidth: 4, access: read-write}
+  CH9_CTR:
+    description: Direct access to the PWM counter
+    addressOffset: 0xbc
+    resetValue: 0x0
+    fields:
+      CH9_CTR: {bitOffset: 0, bitWidth: 16, access: read-write}
+  CH9_CC:
+    description: Counter compare values
+    addressOffset: 0xc0
+    resetValue: 0x0
+    fields:
+      B: {bitOffset: 16, bitWidth: 16, access: read-write}
+      A: {bitOffset: 0, bitWidth: 16, access: read-write}
+  CH9_TOP:
+    description: Counter wrap value
+    addressOffset: 0xc4
+    resetValue: 0xffff
+    fields:
+      CH9_TOP: {bitOffset: 0, bitWidth: 16, access: read-write}
+  CH10_CSR:
+    description: Control and status register
+    addressOffset: 0xc8
+    resetValue: 0x0
+    fields:
+      PH_ADV: {description: "Advance the phase of the counter by 1 count, while it is running. Self-clearing. Write a 1, and poll until low. Counter must be running at less than full speed (div_int + div_frac / 16 > 1)", bitOffset: 7, bitWidth: 1, access: read-write, modifiedWriteValues: oneToClear}
+      PH_RET: {description: "Retard the phase of the counter by 1 count, while it is running. Self-clearing. Write a 1, and poll until low. Counter must be running.", bitOffset: 6, bitWidth: 1, access: read-write, modifiedWriteValues: oneToClear}
+      DIVMODE: {bitOffset: 4, bitWidth: 2, access: read-write}
+      B_INV: {description: Invert output B, bitOffset: 3, bitWidth: 1, access: read-write}
+      A_INV: {description: Invert output A, bitOffset: 2, bitWidth: 1, access: read-write}
+      PH_CORRECT: {description: "1: Enable phase-correct modulation. 0: Trailing-edge", bitOffset: 1, bitWidth: 1, access: read-write}
+      EN: {description: Enable the PWM channel., bitOffset: 0, bitWidth: 1, access: read-write}
+  CH10_DIV:
+    description: INT and FRAC form a fixed-point fractional number. Counting rate is system clock frequency divided by this number. Fractional division uses simple 1st-order sigma-delta.
+    addressOffset: 0xcc
+    resetValue: 0x10
+    fields:
+      INT: {bitOffset: 4, bitWidth: 8, access: read-write}
+      FRAC: {bitOffset: 0, bitWidth: 4, access: read-write}
+  CH10_CTR:
+    description: Direct access to the PWM counter
+    addressOffset: 0xd0
+    resetValue: 0x0
+    fields:
+      CH10_CTR: {bitOffset: 0, bitWidth: 16, access: read-write}
+  CH10_CC:
+    description: Counter compare values
+    addressOffset: 0xd4
+    resetValue: 0x0
+    fields:
+      B: {bitOffset: 16, bitWidth: 16, access: read-write}
+      A: {bitOffset: 0, bitWidth: 16, access: read-write}
+  CH10_TOP:
+    description: Counter wrap value
+    addressOffset: 0xd8
+    resetValue: 0xffff
+    fields:
+      CH10_TOP: {bitOffset: 0, bitWidth: 16, access: read-write}
+  CH11_CSR:
+    description: Control and status register
+    addressOffset: 0xdc
+    resetValue: 0x0
+    fields:
+      PH_ADV: {description: "Advance the phase of the counter by 1 count, while it is running. Self-clearing. Write a 1, and poll until low. Counter must be running at less than full speed (div_int + div_frac / 16 > 1)", bitOffset: 7, bitWidth: 1, access: read-write, modifiedWriteValues: oneToClear}
+      PH_RET: {description: "Retard the phase of the counter by 1 count, while it is running. Self-clearing. Write a 1, and poll until low. Counter must be running.", bitOffset: 6, bitWidth: 1, access: read-write, modifiedWriteValues: oneToClear}
+      DIVMODE: {bitOffset: 4, bitWidth: 2, access: read-write}
+      B_INV: {description: Invert output B, bitOffset: 3, bitWidth: 1, access: read-write}
+      A_INV: {description: Invert output A, bitOffset: 2, bitWidth: 1, access: read-write}
+      PH_CORRECT: {description: "1: Enable phase-correct modulation. 0: Trailing-edge", bitOffset: 1, bitWidth: 1, access: read-write}
+      EN: {description: Enable the PWM channel., bitOffset: 0, bitWidth: 1, access: read-write}
+  CH11_DIV:
+    description: INT and FRAC form a fixed-point fractional number. Counting rate is system clock frequency divided by this number. Fractional division uses simple 1st-order sigma-delta.
+    addressOffset: 0xe0
+    resetValue: 0x10
+    fields:
+      INT: {bitOffset: 4, bitWidth: 8, access: read-write}
+      FRAC: {bitOffset: 0, bitWidth: 4, access: read-write}
+  CH11_CTR:
+    description: Direct access to the PWM counter
+    addressOffset: 0xe4
+    resetValue: 0x0
+    fields:
+      CH11_CTR: {bitOffset: 0, bitWidth: 16, access: read-write}
+  CH11_CC:
+    description: Counter compare values
+    addressOffset: 0xe8
+    resetValue: 0x0
+    fields:
+      B: {bitOffset: 16, bitWidth: 16, access: read-write}
+      A: {bitOffset: 0, bitWidth: 16, access: read-write}
+  CH11_TOP:
+    description: Counter wrap value
+    addressOffset: 0xec
+    resetValue: 0xffff
+    fields:
+      CH11_TOP: {bitOffset: 0, bitWidth: 16, access: read-write}
+  EN:
+    description: "This register aliases the CSR_EN bits for all channels. Writing to this register allows multiple channels to be enabled or disabled simultaneously, so they can run in perfect sync. For each channel, there is only one physical EN register bit, which can be accessed through here or CHx_CSR."
+    addressOffset: 0xf0
+    resetValue: 0x0
+    fields:
+      CH11: {bitOffset: 11, bitWidth: 1, access: read-write}
+      CH10: {bitOffset: 10, bitWidth: 1, access: read-write}
+      CH9: {bitOffset: 9, bitWidth: 1, access: read-write}
+      CH8: {bitOffset: 8, bitWidth: 1, access: read-write}
+      CH7: {bitOffset: 7, bitWidth: 1, access: read-write}
+      CH6: {bitOffset: 6, bitWidth: 1, access: read-write}
+      CH5: {bitOffset: 5, bitWidth: 1, access: read-write}
+      CH4: {bitOffset: 4, bitWidth: 1, access: read-write}
+      CH3: {bitOffset: 3, bitWidth: 1, access: read-write}
+      CH2: {bitOffset: 2, bitWidth: 1, access: read-write}
+      CH1: {bitOffset: 1, bitWidth: 1, access: read-write}
+      CH0: {bitOffset: 0, bitWidth: 1, access: read-write}
+  INTR:
+    description: Raw Interrupts
+    addressOffset: 0xf4
+    resetValue: 0x0
+    fields:
+      CH11: {bitOffset: 11, bitWidth: 1, access: read-write, modifiedWriteValues: oneToClear}
+      CH10: {bitOffset: 10, bitWidth: 1, access: read-write, modifiedWriteValues: oneToClear}
+      CH9: {bitOffset: 9, bitWidth: 1, access: read-write, modifiedWriteValues: oneToClear}
+      CH8: {bitOffset: 8, bitWidth: 1, access: read-write, modifiedWriteValues: oneToClear}
+      CH7: {bitOffset: 7, bitWidth: 1, access: read-write, modifiedWriteValues: oneToClear}
+      CH6: {bitOffset: 6, bitWidth: 1, access: read-write, modifiedWriteValues: oneToClear}
+      CH5: {bitOffset: 5, bitWidth: 1, access: read-write, modifiedWriteValues: oneToClear}
+      CH4: {bitOffset: 4, bitWidth: 1, access: read-write, modifiedWriteValues: oneToClear}
+      CH3: {bitOffset: 3, bitWidth: 1, access: read-write, modifiedWriteValues: oneToClear}
+      CH2: {bitOffset: 2, bitWidth: 1, access: read-write, modifiedWriteValues: oneToClear}
+      CH1: {bitOffset: 1, bitWidth: 1, access: read-write, modifiedWriteValues: oneToClear}
+      CH0: {bitOffset: 0, bitWidth: 1, access: read-write, modifiedWriteValues: oneToClear}
+  IRQ0_INTE:
+    description: Interrupt Enable for irq0
+    addressOffset: 0xf8
+    resetValue: 0x0
+    fields:
+      CH11: {bitOffset: 11, bitWidth: 1, access: read-write}
+      CH10: {bitOffset: 10, bitWidth: 1, access: read-write}
+      CH9: {bitOffset: 9, bitWidth: 1, access: read-write}
+      CH8: {bitOffset: 8, bitWidth: 1, access: read-write}
+      CH7: {bitOffset: 7, bitWidth: 1, access: read-write}
+      CH6: {bitOffset: 6, bitWidth: 1, access: read-write}
+      CH5: {bitOffset: 5, bitWidth: 1, access: read-write}
+      CH4: {bitOffset: 4, bitWidth: 1, access: read-write}
+      CH3: {bitOffset: 3, bitWidth: 1, access: read-write}
+      CH2: {bitOffset: 2, bitWidth: 1, access: read-write}
+      CH1: {bitOffset: 1, bitWidth: 1, access: read-write}
+      CH0: {bitOffset: 0, bitWidth: 1, access: read-write}
+  IRQ0_INTF:
+    description: Interrupt Force for irq0
+    addressOffset: 0xfc
+    resetValue: 0x0
+    fields:
+      CH11: {bitOffset: 11, bitWidth: 1, access: read-write}
+      CH10: {bitOffset: 10, bitWidth: 1, access: read-write}
+      CH9: {bitOffset: 9, bitWidth: 1, access: read-write}
+      CH8: {bitOffset: 8, bitWidth: 1, access: read-write}
+      CH7: {bitOffset: 7, bitWidth: 1, access: read-write}
+      CH6: {bitOffset: 6, bitWidth: 1, access: read-write}
+      CH5: {bitOffset: 5, bitWidth: 1, access: read-write}
+      CH4: {bitOffset: 4, bitWidth: 1, access: read-write}
+      CH3: {bitOffset: 3, bitWidth: 1, access: read-write}
+      CH2: {bitOffset: 2, bitWidth: 1, access: read-write}
+      CH1: {bitOffset: 1, bitWidth: 1, access: read-write}
+      CH0: {bitOffset: 0, bitWidth: 1, access: read-write}
+  IRQ0_INTS:
+    description: "Interrupt status after masking & forcing for irq0"
+    addressOffset: 0x100
+    resetValue: 0x0
+    fields:
+      CH11: {bitOffset: 11, bitWidth: 1, access: read-only}
+      CH10: {bitOffset: 10, bitWidth: 1, access: read-only}
+      CH9: {bitOffset: 9, bitWidth: 1, access: read-only}
+      CH8: {bitOffset: 8, bitWidth: 1, access: read-only}
+      CH7: {bitOffset: 7, bitWidth: 1, access: read-only}
+      CH6: {bitOffset: 6, bitWidth: 1, access: read-only}
+      CH5: {bitOffset: 5, bitWidth: 1, access: read-only}
+      CH4: {bitOffset: 4, bitWidth: 1, access: read-only}
+      CH3: {bitOffset: 3, bitWidth: 1, access: read-only}
+      CH2: {bitOffset: 2, bitWidth: 1, access: read-only}
+      CH1: {bitOffset: 1, bitWidth: 1, access: read-only}
+      CH0: {bitOffset: 0, bitWidth: 1, access: read-only}
+  IRQ1_INTE:
+    description: Interrupt Enable for irq1
+    addressOffset: 0x104
+    resetValue: 0x0
+    fields:
+      CH11: {bitOffset: 11, bitWidth: 1, access: read-write}
+      CH10: {bitOffset: 10, bitWidth: 1, access: read-write}
+      CH9: {bitOffset: 9, bitWidth: 1, access: read-write}
+      CH8: {bitOffset: 8, bitWidth: 1, access: read-write}
+      CH7: {bitOffset: 7, bitWidth: 1, access: read-write}
+      CH6: {bitOffset: 6, bitWidth: 1, access: read-write}
+      CH5: {bitOffset: 5, bitWidth: 1, access: read-write}
+      CH4: {bitOffset: 4, bitWidth: 1, access: read-write}
+      CH3: {bitOffset: 3, bitWidth: 1, access: read-write}
+      CH2: {bitOffset: 2, bitWidth: 1, access: read-write}
+      CH1: {bitOffset: 1, bitWidth: 1, access: read-write}
+      CH0: {bitOffset: 0, bitWidth: 1, access: read-write}
+  IRQ1_INTF:
+    description: Interrupt Force for irq1
+    addressOffset: 0x108
+    resetValue: 0x0
+    fields:
+      CH11: {bitOffset: 11, bitWidth: 1, access: read-write}
+      CH10: {bitOffset: 10, bitWidth: 1, access: read-write}
+      CH9: {bitOffset: 9, bitWidth: 1, access: read-write}
+      CH8: {bitOffset: 8, bitWidth: 1, access: read-write}
+      CH7: {bitOffset: 7, bitWidth: 1, access: read-write}
+      CH6: {bitOffset: 6, bitWidth: 1, access: read-write}
+      CH5: {bitOffset: 5, bitWidth: 1, access: read-write}
+      CH4: {bitOffset: 4, bitWidth: 1, access: read-write}
+      CH3: {bitOffset: 3, bitWidth: 1, access: read-write}
+      CH2: {bitOffset: 2, bitWidth: 1, access: read-write}
+      CH1: {bitOffset: 1, bitWidth: 1, access: read-write}
+      CH0: {bitOffset: 0, bitWidth: 1, access: read-write}
+  IRQ1_INTS:
+    description: "Interrupt status after masking & forcing for irq1"
+    addressOffset: 0x10c
+    resetValue: 0x0
+    fields:
+      CH11: {bitOffset: 11, bitWidth: 1, access: read-only}
+      CH10: {bitOffset: 10, bitWidth: 1, access: read-only}
+      CH9: {bitOffset: 9, bitWidth: 1, access: read-only}
+      CH8: {bitOffset: 8, bitWidth: 1, access: read-only}
+      CH7: {bitOffset: 7, bitWidth: 1, access: read-only}
+      CH6: {bitOffset: 6, bitWidth: 1, access: read-only}
+      CH5: {bitOffset: 5, bitWidth: 1, access: read-only}
+      CH4: {bitOffset: 4, bitWidth: 1, access: read-only}
+      CH3: {bitOffset: 3, bitWidth: 1, access: read-only}
+      CH2: {bitOffset: 2, bitWidth: 1, access: read-only}
+      CH1: {bitOffset: 1, bitWidth: 1, access: read-only}
+      CH0: {bitOffset: 0, bitWidth: 1, access: read-only}
+"CH8_CSR,CH9_CSR,CH10_CSR,CH11_CSR":
+  DIVMODE:
+    div: [0, Free-running counting at rate dictated by fractional divider]
+    level: [1, Fractional divider operation is gated by the PWM B pin.]
+    rise: [2, Counter advances with each rising edge of the PWM B pin.]
+    fall: [3, Counter advances with each falling edge of the PWM B pin.]

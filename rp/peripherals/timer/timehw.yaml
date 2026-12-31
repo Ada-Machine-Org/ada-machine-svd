@@ -1,0 +1,82 @@
+# SPDX-License-Identifier: BSD-3-Clause
+# Made by tools/import_svd.py. Do not edit: corrections go into patches/.
+_add:
+  TIMEHW:
+    description: "Write to bits 63:32 of time always write timelw before timehw"
+    addressOffset: 0x0
+    resetValue: 0x0
+    fields:
+      TIMEHW: {bitOffset: 0, bitWidth: 32, access: write-only}
+  TIMELW:
+    description: "Write to bits 31:0 of time writes do not get copied to time until timehw is written"
+    addressOffset: 0x4
+    resetValue: 0x0
+    fields:
+      TIMELW: {bitOffset: 0, bitWidth: 32, access: write-only}
+  TIMEHR:
+    description: "Read from bits 63:32 of time always read timelr before timehr"
+    addressOffset: 0x8
+    resetValue: 0x0
+    fields:
+      TIMEHR: {bitOffset: 0, bitWidth: 32, access: read-only}
+  TIMELR:
+    description: "Read from bits 31:0 of time"
+    addressOffset: 0xc
+    resetValue: 0x0
+    fields:
+      TIMELR: {bitOffset: 0, bitWidth: 32, access: read-only, readAction: modify}
+  ALARM0:
+    description: "Arm alarm 0, and configure the time it will fire. Once armed, the alarm fires when TIMER_ALARM0 == TIMELR. The alarm will disarm itself once it fires, and can be disarmed early using the ARMED status register."
+    addressOffset: 0x10
+    resetValue: 0x0
+    fields:
+      ALARM0: {bitOffset: 0, bitWidth: 32, access: read-write}
+  ALARM1:
+    description: "Arm alarm 1, and configure the time it will fire. Once armed, the alarm fires when TIMER_ALARM1 == TIMELR. The alarm will disarm itself once it fires, and can be disarmed early using the ARMED status register."
+    addressOffset: 0x14
+    resetValue: 0x0
+    fields:
+      ALARM1: {bitOffset: 0, bitWidth: 32, access: read-write}
+  ALARM2:
+    description: "Arm alarm 2, and configure the time it will fire. Once armed, the alarm fires when TIMER_ALARM2 == TIMELR. The alarm will disarm itself once it fires, and can be disarmed early using the ARMED status register."
+    addressOffset: 0x18
+    resetValue: 0x0
+    fields:
+      ALARM2: {bitOffset: 0, bitWidth: 32, access: read-write}
+  ALARM3:
+    description: "Arm alarm 3, and configure the time it will fire. Once armed, the alarm fires when TIMER_ALARM3 == TIMELR. The alarm will disarm itself once it fires, and can be disarmed early using the ARMED status register."
+    addressOffset: 0x1c
+    resetValue: 0x0
+    fields:
+      ALARM3: {bitOffset: 0, bitWidth: 32, access: read-write}
+  ARMED:
+    description: "Indicates the armed/disarmed status of each alarm. A write to the corresponding ALARMx register arms the alarm. Alarms automatically disarm upon firing, but writing ones here will disarm immediately without waiting to fire."
+    addressOffset: 0x20
+    resetValue: 0x0
+    fields:
+      ARMED: {bitOffset: 0, bitWidth: 4, access: read-write, modifiedWriteValues: oneToClear}
+  TIMERAWH:
+    description: "Raw read from bits 63:32 of time (no side effects)"
+    addressOffset: 0x24
+    resetValue: 0x0
+    fields:
+      TIMERAWH: {bitOffset: 0, bitWidth: 32, access: read-only}
+  TIMERAWL:
+    description: "Raw read from bits 31:0 of time (no side effects)"
+    addressOffset: 0x28
+    resetValue: 0x0
+    fields:
+      TIMERAWL: {bitOffset: 0, bitWidth: 32, access: read-only}
+  DBGPAUSE:
+    description: Set bits high to enable pause when the corresponding debug ports are active
+    addressOffset: 0x2c
+    resetValue: 0x7
+    fields:
+      DBG1: {description: Pause when processor 1 is in debug mode, bitOffset: 2, bitWidth: 1, access: read-write}
+      DBG0: {description: Pause when processor 0 is in debug mode, bitOffset: 1, bitWidth: 1, access: read-write}
+  PAUSE:
+    description: Set high to pause the timer
+    addressOffset: 0x30
+    resetValue: 0x0
+    fields:
+      PAUSE: {bitOffset: 0, bitWidth: 1, access: read-write}

@@ -1,0 +1,24 @@
+# SPDX-License-Identifier: BSD-3-Clause
+# Made by tools/import_svd.py. Do not edit: corrections go into patches/.
+_add:
+  CHIP_ID:
+    description: JEDEC JEP-106 compliant chip identifier.
+    addressOffset: 0x0
+    resetValue: 0x20002927
+    fields:
+      REVISION: {bitOffset: 28, bitWidth: 4, access: read-only}
+      PART: {bitOffset: 12, bitWidth: 16, access: read-only}
+      MANUFACTURER: {bitOffset: 0, bitWidth: 12, access: read-only}
+  PLATFORM:
+    description: Platform register. Allows software to know what environment it is running in.
+    addressOffset: 0x4
+    resetValue: 0x0
+    fields:
+      ASIC: {bitOffset: 1, bitWidth: 1, access: read-only}
+      FPGA: {bitOffset: 0, bitWidth: 1, access: read-only}
+  GITREF_RP2040:
+    description: Git hash of the chip source. Used to identify chip version.
+    addressOffset: 0x40
+    resetMask: 0x0
+    fields:
+      GITREF_RP2040: {bitOffset: 0, bitWidth: 32, access: read-only}

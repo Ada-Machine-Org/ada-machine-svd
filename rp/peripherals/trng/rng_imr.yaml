@@ -1,0 +1,160 @@
+# SPDX-License-Identifier: BSD-3-Clause
+# Made by tools/import_svd.py. Do not edit: corrections go into patches/.
+_add:
+  RNG_IMR:
+    description: Interrupt masking.
+    addressOffset: 0x100
+    resetValue: 0xf
+    fields:
+      VN_ERR_INT_MASK: {description: "Set to 1 to mask (disable) this interrupt: no interrupt will be generated. See RNG_ISR for an explanation on this interrupt.", bitOffset: 3, bitWidth: 1, access: read-write}
+      CRNGT_ERR_INT_MASK: {description: "Set to 1 to mask (disable) this interrupt: no interrupt will be generated. See RNG_ISR for an explanation on this interrupt.", bitOffset: 2, bitWidth: 1, access: read-write}
+      AUTOCORR_ERR_INT_MASK: {description: "Set to 1 to mask (disable) this interrupt: no interrupt will be generated. See RNG_ISR for an explanation on this interrupt.", bitOffset: 1, bitWidth: 1, access: read-write}
+      EHR_VALID_INT_MASK: {description: "Set to 1 to mask (disable) this interrupt: no interrupt will be generated. See RNG_ISR for an explanation on this interrupt.", bitOffset: 0, bitWidth: 1, access: read-write}
+  RNG_ISR:
+    description: "RNG status register. If corresponding RNG_IMR bit is unmasked, an interrupt will be generated."
+    addressOffset: 0x104
+    resetValue: 0x0
+    fields:
+      VN_ERR: {description: "1 indicates von Neumann error. Error in von Neumann occurs if 32 consecutive collected bits are identical, ZERO or ONE.", bitOffset: 3, bitWidth: 1, access: read-only}
+      CRNGT_ERR: {description: "1 indicates CRNGT in the RNG test failed. Failure occurs when two consecutive blocks of 16 collected bits are equal.", bitOffset: 2, bitWidth: 1, access: read-only}
+      AUTOCORR_ERR: {description: "1 indicates Autocorrelation test failed four times in a row. When set, RNG ceases functioning until next reset.", bitOffset: 1, bitWidth: 1, access: read-only}
+      EHR_VALID: {description: "1 indicates that 192 bits have been collected in the RNG, and are ready to be read.", bitOffset: 0, bitWidth: 1, access: read-only}
+  RNG_ICR:
+    description: Interrupt/status bit clear Register.
+    addressOffset: 0x108
+    resetValue: 0x0
+    fields:
+      VN_ERR: {description: Write 1 to clear corresponding bit in RNG_ISR., bitOffset: 3, bitWidth: 1, access: read-write}
+      CRNGT_ERR: {description: Write 1 to clear corresponding bit in RNG_ISR., bitOffset: 2, bitWidth: 1, access: read-write}
+      AUTOCORR_ERR: {description: "Cannot be cleared by SW! Only RNG reset clears this bit.", bitOffset: 1, bitWidth: 1, access: read-write}
+      EHR_VALID: {description: "Write 1 - clear corresponding bit in RNG_ISR.", bitOffset: 0, bitWidth: 1, access: read-write}
+  TRNG_CONFIG:
+    description: Selecting the inverter-chain length.
+    addressOffset: 0x10c
+    resetValue: 0x0
+    fields:
+      RND_SRC_SEL: {description: Selects the number of inverters (out of four possible selections) in the ring oscillator (the entropy source). Higher values select longer inverter chain lengths., bitOffset: 0, bitWidth: 2, access: read-write}
+  TRNG_VALID:
+    description: "192 bit collection indication."
+    addressOffset: 0x110
+    resetValue: 0x0
+    fields:
+      EHR_VALID: {description: "1 indicates that collection of bits in the RNG is completed, and data can be read from EHR_DATA register.", bitOffset: 0, bitWidth: 1, access: read-only}
+  EHR_DATA0:
+    description: RNG collected bits.
+    addressOffset: 0x114
+    resetValue: 0x0
+    fields:
+      EHR_DATA0: {description: "Bits [31:0] of Entropy Holding Register (EHR) - RNG output register", bitOffset: 0, bitWidth: 32, access: read-only}
+  EHR_DATA1:
+    description: RNG collected bits.
+    addressOffset: 0x118
+    resetValue: 0x0
+    fields:
+      EHR_DATA1: {description: "Bits [63:32] of Entropy Holding Register (EHR) - RNG output register", bitOffset: 0, bitWidth: 32, access: read-only}
+  EHR_DATA2:
+    description: RNG collected bits.
+    addressOffset: 0x11c
+    resetValue: 0x0
+    fields:
+      EHR_DATA2: {description: "Bits [95:64] of Entropy Holding Register (EHR) - RNG output register", bitOffset: 0, bitWidth: 32, access: read-only}
+  EHR_DATA3:
+    description: RNG collected bits.
+    addressOffset: 0x120
+    resetValue: 0x0
+    fields:
+      EHR_DATA3: {description: "Bits [127:96] of Entropy Holding Register (EHR) - RNG output register", bitOffset: 0, bitWidth: 32, access: read-only}
+  EHR_DATA4:
+    description: RNG collected bits.
+    addressOffset: 0x124
+    resetValue: 0x0
+    fields:
+      EHR_DATA4: {description: "Bits [159:128] of Entropy Holding Register (EHR) - RNG output register", bitOffset: 0, bitWidth: 32, access: read-only}
+  EHR_DATA5:
+    description: RNG collected bits.
+    addressOffset: 0x128
+    resetValue: 0x0
+    fields:
+      EHR_DATA5: {description: "Bits [191:160] of Entropy Holding Register (EHR) - RNG output register", bitOffset: 0, bitWidth: 32, access: read-only}
+  RND_SOURCE_ENABLE:
+    description: Enable signal for the random source.
+    addressOffset: 0x12c
+    resetValue: 0x0
+    fields:
+      RND_SRC_EN: {description: "* 1 - entropy source is enabled. * 0 - entropy source is disabled", bitOffset: 0, bitWidth: 1, access: read-write}
+  SAMPLE_CNT1:
+    description: Counts clocks between sampling of random bit.
+    addressOffset: 0x130
+    resetValue: 0xffff
+    fields:
+      SAMPLE_CNTR1: {description: "Sets the number of rng_clk cycles between two consecutive ring oscillator samples. Note: If the von Neumann decorrelator is bypassed, the minimum value for sample counter must not be less than seventeen", bitOffset: 0, bitWidth: 32, access: read-write}
+  AUTOCORR_STATISTIC:
+    description: Statistics about autocorrelation test activations.
+    addressOffset: 0x134
+    resetValue: 0x0
+    fields:
+      AUTOCORR_FAILS: {description: Count each time an autocorrelation test fails. Any write to the register reset the counter. Stop collecting statistic if one of the counters reached the limit., bitOffset: 14, bitWidth: 8, access: read-write}
+      AUTOCORR_TRYS: {description: Count each time an autocorrelation test starts. Any write to the register reset the counter. Stop collecting statistic if one of the counters reached the limit., bitOffset: 0, bitWidth: 14, access: read-write}
+  TRNG_DEBUG_CONTROL:
+    description: Debug register.
+    addressOffset: 0x138
+    resetValue: 0x0
+    fields:
+      AUTO_CORRELATE_BYPASS: {description: "When set, the autocorrelation test in the TRNG module is bypassed.", bitOffset: 3, bitWidth: 1, access: read-write}
+      TRNG_CRNGT_BYPASS: {description: "When set, the CRNGT test in the RNG is bypassed.", bitOffset: 2, bitWidth: 1, access: read-write}
+      VNC_BYPASS: {description: "When set, the Von-Neuman balancer is bypassed (including the 32 consecutive bits test). N/A", bitOffset: 1, bitWidth: 1, access: read-write}
+  TRNG_SW_RESET:
+    description: Generate internal SW reset within the RNG block.
+    addressOffset: 0x140
+    resetValue: 0x0
+    fields:
+      TRNG_SW_RESET: {description: Writing 1 to this register causes an internal RNG reset., bitOffset: 0, bitWidth: 1, access: read-write}
+  RNG_DEBUG_EN_INPUT:
+    description: Enable the RNG debug mode
+    addressOffset: 0x1b4
+    resetValue: 0x0
+    fields:
+      RNG_DEBUG_EN: {description: "* 1 - debug mode is enabled. * 0 - debug mode is disabled", bitOffset: 0, bitWidth: 1, access: read-write}
+  TRNG_BUSY:
+    description: RNG Busy indication.
+    addressOffset: 0x1b8
+    resetValue: 0x0
+    fields:
+      TRNG_BUSY: {description: Reflects rng_busy status., bitOffset: 0, bitWidth: 1, access: read-only}
+  RST_BITS_COUNTER:
+    description: Reset the counter of collected bits in the RNG.
+    addressOffset: 0x1bc
+    resetValue: 0x0
+    fields:
+      RST_BITS_COUNTER: {description: Writing any value to this address will reset the bits counter and RNG valid registers. RND_SORCE_ENABLE register must be unset in order for the reset to take place., bitOffset: 0, bitWidth: 1, access: read-write}
+  RNG_VERSION:
+    description: Displays the version settings of the TRNG.
+    addressOffset: 0x1c0
+    resetValue: 0x0
+    fields:
+      RNG_USE_5_SBOXES: {description: "* 1 - 5 SBOX AES. * 0 - 20 SBOX AES", bitOffset: 7, bitWidth: 1, access: read-only}
+      RESEEDING_EXISTS: {description: "* 1 - Exists. * 0 - Does not exist", bitOffset: 6, bitWidth: 1, access: read-only}
+      KAT_EXISTS: {description: "* 1 - Exists. * 0 - Does not exist", bitOffset: 5, bitWidth: 1, access: read-only}
+      PRNG_EXISTS: {description: "* 1 - Exists. * 0 - Does not exist", bitOffset: 4, bitWidth: 1, access: read-only}
+      TRNG_TESTS_BYPASS_EN: {description: "* 1 - Exists. * 0 - Does not exist", bitOffset: 3, bitWidth: 1, access: read-only}
+      AUTOCORR_EXISTS: {description: "* 1 - Exists. * 0 - Does not exist", bitOffset: 2, bitWidth: 1, access: read-only}
+      CRNGT_EXISTS: {description: "* 1 - Exists. * 0 - Does not exist", bitOffset: 1, bitWidth: 1, access: read-only}
+      EHR_WIDTH_192: {description: "* 1 - 192-bit EHR. * 0 - 128-bit EHR", bitOffset: 0, bitWidth: 1, access: read-only}
+  RNG_BIST_CNTR_0:
+    description: Collected BIST results.
+    addressOffset: 0x1e0
+    resetValue: 0x0
+    fields:
+      ROSC_CNTR_VAL: {description: Reflects the results of RNG BIST counter., bitOffset: 0, bitWidth: 22, access: read-only}
+  RNG_BIST_CNTR_1:
+    description: Collected BIST results.
+    addressOffset: 0x1e4
+    resetValue: 0x0
+    fields:
+      ROSC_CNTR_VAL: {description: Reflects the results of RNG BIST counter., bitOffset: 0, bitWidth: 22, access: read-only}
+  RNG_BIST_CNTR_2:
+    description: Collected BIST results.
+    addressOffset: 0x1e8
+    resetValue: 0x0
+    fields:
+      ROSC_CNTR_VAL: {description: Reflects the results of RNG BIST counter., bitOffset: 0, bitWidth: 22, access: read-only}

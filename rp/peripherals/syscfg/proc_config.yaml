@@ -1,0 +1,60 @@
+# SPDX-License-Identifier: BSD-3-Clause
+# Made by tools/import_svd.py. Do not edit: corrections go into patches/.
+_add:
+  PROC_CONFIG:
+    description: Configuration for processors
+    addressOffset: 0x0
+    resetValue: 0x0
+    fields:
+      PROC1_HALTED: {description: Indication that proc1 has halted, bitOffset: 1, bitWidth: 1, access: read-only}
+      PROC0_HALTED: {description: Indication that proc0 has halted, bitOffset: 0, bitWidth: 1, access: read-only}
+  PROC_IN_SYNC_BYPASS:
+    description: "For each bit, if 1, bypass the input synchronizer between that GPIO and the GPIO input register in the SIO. The input synchronizers should generally be unbypassed, to avoid injecting metastabilities into processors. If you're feeling brave, you can bypass to save two cycles of input latency. This register applies to GPIO 0...31."
+    addressOffset: 0x4
+    resetValue: 0x0
+    fields:
+      GPIO: {bitOffset: 0, bitWidth: 32, access: read-write}
+  PROC_IN_SYNC_BYPASS_HI:
+    description: "For each bit, if 1, bypass the input synchronizer between that GPIO and the GPIO input register in the SIO. The input synchronizers should generally be unbypassed, to avoid injecting metastabilities into processors. If you're feeling brave, you can bypass to save two cycles of input latency. This register applies to GPIO 32...47. USB GPIO 56..57 QSPI GPIO 58..63"
+    addressOffset: 0x8
+    resetValue: 0x0
+    fields:
+      QSPI_SD: {bitOffset: 28, bitWidth: 4, access: read-write}
+      QSPI_CSN: {bitOffset: 27, bitWidth: 1, access: read-write}
+      QSPI_SCK: {bitOffset: 26, bitWidth: 1, access: read-write}
+      USB_DM: {bitOffset: 25, bitWidth: 1, access: read-write}
+      USB_DP: {bitOffset: 24, bitWidth: 1, access: read-write}
+      GPIO: {bitOffset: 0, bitWidth: 16, access: read-write}
+  DBGFORCE:
+    description: Directly control the chip SWD debug port
+    addressOffset: 0xc
+    resetValue: 0x6
+    fields:
+      ATTACH: {description: "Attach chip debug port to syscfg controls, and disconnect it from external SWD pads.", bitOffset: 3, bitWidth: 1, access: read-write}
+      SWCLK: {description: "Directly drive SWCLK, if ATTACH is set", bitOffset: 2, bitWidth: 1, access: read-write}
+      SWDI: {description: "Directly drive SWDIO input, if ATTACH is set", bitOffset: 1, bitWidth: 1, access: read-write}
+      SWDO: {description: Observe the value of SWDIO output., bitOffset: 0, bitWidth: 1, access: read-only}
+  MEMPOWERDOWN:
+    description: Control PD pins to memories. Set high to put memories to a low power state. In this state the memories will retain contents but not be accessible Use with caution
+    addressOffset: 0x10
+    resetValue: 0x0
+    fields:
+      BOOTRAM: {bitOffset: 12, bitWidth: 1, access: read-write}
+      ROM: {bitOffset: 11, bitWidth: 1, access: read-write}
+      USB: {bitOffset: 10, bitWidth: 1, access: read-write}
+      SRAM9: {bitOffset: 9, bitWidth: 1, access: read-write}
+      SRAM8: {bitOffset: 8, bitWidth: 1, access: read-write}
+      SRAM7: {bitOffset: 7, bitWidth: 1, access: read-write}
+      SRAM6: {bitOffset: 6, bitWidth: 1, access: read-write}
+      SRAM5: {bitOffset: 5, bitWidth: 1, access: read-write}
+      SRAM4: {bitOffset: 4, bitWidth: 1, access: read-write}
+      SRAM3: {bitOffset: 3, bitWidth: 1, access: read-write}
+      SRAM2: {bitOffset: 2, bitWidth: 1, access: read-write}
+      SRAM1: {bitOffset: 1, bitWidth: 1, access: read-write}
+      SRAM0: {bitOffset: 0, bitWidth: 1, access: read-write}
+  AUXCTRL:
+    description: Auxiliary system control register
+    addressOffset: 0x14
+    resetValue: 0x0
+    fields:
+      AUXCTRL: {description: "* Bits 7:3: Reserved * Bit 2: Set to mask OTP power analogue power supply detection from resetting OTP controller and PSM * Bit 1: When clear, the LPOSC output is XORed into the TRNG ROSC output as an additional, uncorrelated entropy source. When set, this behaviour is disabled. * Bit 0: Force POWMAN clock to switch to LPOSC, by asserting its WDRESET input. This must be set before initiating a watchdog reset of the RSM from a stage that includes CLOCKS, if POWMAN is running from clk_ref at the point that the watchdog reset takes place. Otherwise, the short pulse generated on clk_ref by the reset of the CLOCKS block may affect POWMAN register state.", bitOffset: 0, bitWidth: 8, access: read-write}

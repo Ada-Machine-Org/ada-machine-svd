@@ -23,8 +23,9 @@ import sys
 import tempfile
 
 import fragments
+import svd
 
-ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
+ROOT = svd.ROOT
 KNOWN = f'{ROOT}/avr/differences.txt'
 
 
@@ -320,7 +321,7 @@ def compare(libc, directory, dev, stubs):
 
 def main(argv):
     libc, directory = argv[:2]
-    devs = argv[2:] or sorted(f[:-4] for f in os.listdir(directory) if f.endswith('.svd'))
+    devs = argv[2:] or sorted(svd.Family(f'{ROOT}/avr').devices)
     known = set()
     if os.path.exists(KNOWN):
         with open(KNOWN, encoding='utf-8') as f:
