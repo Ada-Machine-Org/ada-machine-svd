@@ -1,0 +1,29 @@
+# SPDX-License-Identifier: Apache-2.0
+# Made by tools/import_avr.py. Do not edit: corrections go into patches/.
+_add:
+  USICR:
+    description: USI Control Register
+    addressOffset: 0x0
+    fields:
+      USITC: {description: Toggle Clock Port Pin, bitOffset: 0, bitWidth: 1}
+      USICLK: {description: Clock Strobe, bitOffset: 1, bitWidth: 1}
+      USICS: {description: USI Clock Source Select Bits, bitOffset: 2, bitWidth: 2}
+      USIWM: {description: USI Wire Mode Bits, bitOffset: 4, bitWidth: 2}
+      USIOIE: {description: Counter Overflow Interrupt Enable, bitOffset: 6, bitWidth: 1}
+      USISIE: {description: Start Condition Interrupt Enable, bitOffset: 7, bitWidth: 1}
+  USISR:
+    description: USI Status Register
+    addressOffset: 0x1
+    fields:
+      USICNT: {description: USI Counter Value Bits, bitOffset: 0, bitWidth: 4}
+      USIDC: {description: Data Output Collision, bitOffset: 4, bitWidth: 1}
+      USIPF: {description: Stop Condition Flag, bitOffset: 5, bitWidth: 1}
+      USIOIF: {description: Counter Overflow Interrupt Flag, bitOffset: 6, bitWidth: 1}
+      USISIF: {description: Start Condition Interrupt Flag, bitOffset: 7, bitWidth: 1}
+  USIDR: {description: USI Data Register, addressOffset: 0x2}
+USICR:
+  USIWM:
+    NORMAL_OPERATION: [0, Normal Operation]
+    THREE_WIRE_MODE: [1, Three-Wire Mode]
+    TWO_WIRE_MODE: [2, Two-Wire Mode]
+    TWO_WIRE_MODE_HELD_LOW: [3, Two-Wire Mode Held Low]

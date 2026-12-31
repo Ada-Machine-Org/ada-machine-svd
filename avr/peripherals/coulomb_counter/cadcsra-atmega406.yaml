@@ -1,0 +1,25 @@
+# SPDX-License-Identifier: Apache-2.0
+# Made by tools/import_avr.py. Do not edit: corrections go into patches/.
+_add:
+  CADCSRA:
+    description: CC-ADC Control and Status Register A
+    addressOffset: 0x4
+    fields:
+      CADSE: {description: "When the CADSE bit is written to one, the ongoing CC-ADC conversion is aborted, and the CC-ADC enters Regular Current detection mode.", bitOffset: 0, bitWidth: 1}
+      CADSI: {description: The CADSI bits determine the current sampling interval for the Regular Current detection in Power-down mode. The actual settings remain to be determined., bitOffset: 1, bitWidth: 2}
+      CADAS: {description: CC_ADC Accumulate Current Select Bits, bitOffset: 3, bitWidth: 2}
+      CADUB: {description: CC_ADC Update Busy, bitOffset: 5, bitWidth: 1}
+      CADEN: {description: "When the CADEN bit is cleared (zero), the CC-ADC is disabled. When the CADEN bit is set (one), the CC-ADC will continuously measure the voltage drop over the external sense resistor RSENSE. In Power-down, only the Regular Current detection is active. In Power-off, the CC-ADC is always disabled.", bitOffset: 7, bitWidth: 1}
+  CADRCC: {description: CC-ADC Regular Charge Current, addressOffset: 0x6}
+  CADRDC: {description: CC-ADC Regular Discharge Current, addressOffset: 0x7}
+CADCSRA:
+  CADSI:
+    V125MS: [0, "125ms"]
+    V250MS: [1, "250ms"]
+    V500MS: [2, "500ms"]
+    V1000MS: [3, "1000ms"]
+  CADAS:
+    V125MS: [0, "125ms"]
+    V250MS: [1, "250ms"]
+    V500MS: [2, "500ms"]
+    V1000MS: [3, "1000ms"]

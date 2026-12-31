@@ -1,0 +1,60 @@
+# SPDX-License-Identifier: Apache-2.0
+# Made by tools/import_avr.py. Do not edit: corrections go into patches/.
+_add:
+  TIFR2:
+    description: Timer/Counter Interrupt Flag register
+    addressOffset: 0x0
+    fields:
+      TOV2: {description: Timer/Counter2 Overflow Flag, bitOffset: 0, bitWidth: 1}
+      OCF2A: {description: Timer/Counter2 Output Compare A Match Flag, bitOffset: 1, bitWidth: 1}
+      OCF2B: {description: Timer/Counter2 Output Compare B Match Flag, bitOffset: 2, bitWidth: 1}
+      ICF2: {description: Timer/Counter2 Input Capture Flag, bitOffset: 5, bitWidth: 1}
+  TIMSK2:
+    description: Timer/Counter2 Interrupt Mask Register
+    addressOffset: 0x1
+    fields:
+      TOIE2: {description: Timer/Counter2 Overflow Interrupt Enable, bitOffset: 0, bitWidth: 1}
+      OCIE2A: {description: Timer/Counter2 Output Compare A Match Interrupt Enable, bitOffset: 1, bitWidth: 1}
+      OCIE2B: {description: Timer/Counter2 Output Compare B Match Interrupt Enable, bitOffset: 2, bitWidth: 1}
+      ICIE2: {description: Timer/Counter2 Input Capture Interrupt Enable, bitOffset: 5, bitWidth: 1}
+  GTCCR:
+    description: General Timer/Counter Control Register
+    addressOffset: 0x13
+    fields:
+      PSR: {description: Prescaler Reset Timer/CounterN, bitOffset: 0, bitWidth: 1}
+      TSM: {description: Timer/Counter Synchronization Mode, bitOffset: 7, bitWidth: 1}
+  ICR2: {description: Timer/Counter2 Input Capture Register Bytes, addressOffset: 0x90, size: 16}
+  OCR2B: {description: Timer/Counter2 Output Compare Register B Bytes, addressOffset: 0x92, size: 16}
+  OCR2A: {description: Timer/Counter2 Output Compare Register A Bytes, addressOffset: 0x94, size: 16}
+  TCNT2: {description: Timer/Counter2 Bytes, addressOffset: 0x96, size: 16}
+  TCCR2C:
+    description: Timer/Counter2 Control Register C
+    addressOffset: 0x98
+    fields:
+      FOC2B: {description: Force Output Compare for Channel B, bitOffset: 6, bitWidth: 1}
+      FOC2A: {description: Force Output Compare for Channel A, bitOffset: 7, bitWidth: 1}
+  TCCR2B:
+    description: Timer/Counter2 Control Register B
+    addressOffset: 0x99
+    fields:
+      CS2: {description: Clock Select bits, bitOffset: 0, bitWidth: 3}
+      WGM23_2: {description: Waveform Generation Mode Bits, bitOffset: 3, bitWidth: 2}
+      ICES2: {description: Input Capture 2 Edge Select, bitOffset: 6, bitWidth: 1}
+      ICNC2: {description: Input Capture 2 Noise Canceler, bitOffset: 7, bitWidth: 1}
+  TCCR2A:
+    description: Timer/Counter2 Control Register A
+    addressOffset: 0x9a
+    fields:
+      WGM21_0: {description: Pulse Width Modulator Select Bits, bitOffset: 0, bitWidth: 2}
+      COM2B: {description: "Compare Output Mode 2B, bits", bitOffset: 4, bitWidth: 2}
+      COM2A: {description: "Compare Output Mode 2A, bits", bitOffset: 6, bitWidth: 2}
+TCCR2B:
+  CS2:
+    NO_CLOCK_SOURCE_STOPPED: [0, No Clock Source (Stopped)]
+    RUNNING_NO_PRESCALING: [1, "Running, No Prescaling"]
+    RUNNING_CLK_8: [2, "Running, CLK/8"]
+    RUNNING_CLK_64: [3, "Running, CLK/64"]
+    RUNNING_CLK_256: [4, "Running, CLK/256"]
+    RUNNING_CLK_1024: [5, "Running, CLK/1024"]
+    RUNNING_EXTCLK_TN_FALLING_EDGE: [6, "Running, ExtClk Tn Falling Edge"]
+    RUNNING_EXTCLK_TN_RISING_EDGE: [7, "Running, ExtClk Tn Rising Edge"]

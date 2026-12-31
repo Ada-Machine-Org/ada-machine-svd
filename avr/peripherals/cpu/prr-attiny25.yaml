@@ -1,0 +1,73 @@
+# SPDX-License-Identifier: Apache-2.0
+# Made by tools/import_avr.py. Do not edit: corrections go into patches/.
+_add:
+  _interrupts:
+    INT0: {description: External Interrupt 0, value: 1}
+    PCINT0: {description: Pin change Interrupt Request 0, value: 2}
+    TIMER1_COMPA: {description: Timer/Counter1 Compare Match 1A, value: 3}
+    TIMER1_OVF: {description: Timer/Counter1 Overflow, value: 4}
+    TIMER0_OVF: {description: Timer/Counter0 Overflow, value: 5}
+    EE_RDY: {description: EEPROM Ready, value: 6}
+    ANA_COMP: {description: Analog comparator, value: 7}
+    ADC: {description: ADC Conversion ready, value: 8}
+    TIMER1_COMPB: {description: Timer/Counter1 Compare Match B, value: 9}
+    TIMER0_COMPA: {description: Timer/Counter0 Compare Match A, value: 10}
+    TIMER0_COMPB: {description: Timer/Counter0 Compare Match B, value: 11}
+    WDT: {description: Watchdog Time-out, value: 12}
+    USI_START: {description: USI START, value: 13}
+    USI_OVF: {description: USI Overflow, value: 14}
+  PRR:
+    description: Power Reduction Register
+    addressOffset: 0xf
+    fields:
+      PRADC: {description: Power Reduction ADC, bitOffset: 0, bitWidth: 1}
+      PRUSI: {description: Power Reduction USI, bitOffset: 1, bitWidth: 1}
+      PRTIM0: {description: Power Reduction Timer/Counter0, bitOffset: 2, bitWidth: 1}
+      PRTIM1: {description: Power Reduction Timer/Counter1, bitOffset: 3, bitWidth: 1}
+  DWDR: {description: debugWire data register, addressOffset: 0x11}
+  CLKPR:
+    description: Clock Prescale Register
+    addressOffset: 0x15
+    fields:
+      CLKPS: {description: Clock Prescaler Select Bits, bitOffset: 0, bitWidth: 4}
+      CLKPCE: {description: Clock Prescaler Change Enable, bitOffset: 7, bitWidth: 1}
+  PLLCSR:
+    description: PLL Control and status register
+    addressOffset: 0x16
+    fields:
+      PLOCK: {description: PLL Lock detector, bitOffset: 0, bitWidth: 1}
+      PLLE: {description: PLL Enable, bitOffset: 1, bitWidth: 1}
+      PCKE: {description: PCK Enable, bitOffset: 2, bitWidth: 1}
+      LSM: {description: Low speed mode, bitOffset: 7, bitWidth: 1}
+  OSCCAL: {description: Oscillator Calibration Register, addressOffset: 0x20}
+  MCUSR:
+    description: MCU Status register
+    addressOffset: 0x23
+    fields:
+      PORF: {description: Power-On Reset Flag, bitOffset: 0, bitWidth: 1}
+      EXTRF: {description: External Reset Flag, bitOffset: 1, bitWidth: 1}
+      BORF: {description: Brown-out Reset Flag, bitOffset: 2, bitWidth: 1}
+      WDRF: {description: Watchdog Reset Flag, bitOffset: 3, bitWidth: 1}
+  SREG:
+    description: Status Register
+    addressOffset: 0x2e
+    fields:
+      C: {description: Carry Flag, bitOffset: 0, bitWidth: 1}
+      Z: {description: Zero Flag, bitOffset: 1, bitWidth: 1}
+      N: {description: Negative Flag, bitOffset: 2, bitWidth: 1}
+      V: {description: "Two's Complement Overflow Flag", bitOffset: 3, bitWidth: 1}
+      S: {description: Sign Bit, bitOffset: 4, bitWidth: 1}
+      H: {description: Half Carry Flag, bitOffset: 5, bitWidth: 1}
+      T: {description: Bit Copy Storage, bitOffset: 6, bitWidth: 1}
+      I: {description: Global Interrupt Enable, bitOffset: 7, bitWidth: 1}
+CLKPR:
+  CLKPS:
+    V1: [0, "1"]
+    V2: [1, "2"]
+    V4: [2, "4"]
+    V8: [3, "8"]
+    V16: [4, "16"]
+    V32: [5, "32"]
+    V64: [6, "64"]
+    V128: [7, "128"]
+    V256: [8, "256"]

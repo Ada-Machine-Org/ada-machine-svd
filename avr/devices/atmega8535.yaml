@@ -1,0 +1,98 @@
+# SPDX-License-Identifier: Apache-2.0
+# Made by tools/import_avr.py. Do not edit: corrections go into patches/.
+_svd: ../device.svd
+_modify:
+  name: ATmega8535
+  series: megaAVR
+  version: "3.6.299"
+  description: "ATmega8535, AVR8"
+_add:
+  TWI: {description: Two Wire Serial Interface, groupName: TWI, baseAddress: 0x0020, addressBlock: {offset: 0x0, size: 0x37, usage: registers}}
+  ADC: {description: Analog-to-Digital Converter, groupName: ADC, baseAddress: 0x0024, addressBlock: {offset: 0x0, size: 0x2d, usage: registers}}
+  AC: {description: Analog Comparator, groupName: AC, baseAddress: 0x0028, addressBlock: {offset: 0x0, size: 0x1, usage: registers}}
+  USART: {description: USART, groupName: USART, baseAddress: 0x0029, addressBlock: {offset: 0x0, size: 0x18, usage: registers}}
+  SPI: {description: Serial Peripheral Interface, groupName: SPI, baseAddress: 0x002d, addressBlock: {offset: 0x0, size: 0x3, usage: registers}}
+  PORTD: {description: I/O Port, groupName: PORT, baseAddress: 0x0030, addressBlock: {offset: 0x0, size: 0x3, usage: registers}}
+  PORTC: {description: I/O Port, groupName: PORT, baseAddress: 0x0033, addressBlock: {offset: 0x0, size: 0x3, usage: registers}}
+  PORTB: {description: I/O Port, groupName: PORT, baseAddress: 0x0036, addressBlock: {offset: 0x0, size: 0x3, usage: registers}}
+  PORTA: {description: I/O Port, groupName: PORT, baseAddress: 0x0039, addressBlock: {offset: 0x0, size: 0x3, usage: registers}}
+  EEPROM: {description: EEPROM, groupName: EEPROM, baseAddress: 0x003c, addressBlock: {offset: 0x0, size: 0x4, usage: registers}}
+  WDT: {description: Watchdog Timer, groupName: WDT, baseAddress: 0x0041, addressBlock: {offset: 0x0, size: 0x1, usage: registers}}
+  TC2: {description: "Timer/Counter, 8-bit Async", groupName: TC8_ASYNC, baseAddress: 0x0042, addressBlock: {offset: 0x0, size: 0x18, usage: registers}}
+  TC1: {description: "Timer/Counter, 16-bit", groupName: TC16, baseAddress: 0x0046, addressBlock: {offset: 0x0, size: 0x14, usage: registers}}
+  CPU: {description: CPU Registers, groupName: CPU, baseAddress: 0x0050, addressBlock: {offset: 0x0, size: 0x10, usage: registers}}
+  TC0: {description: "Timer/Counter, 8-bit", groupName: TC8, baseAddress: 0x0050, addressBlock: {offset: 0x0, size: 0xd, usage: registers}}
+  EXINT: {description: External Interrupts, groupName: EXINT, baseAddress: 0x0054, addressBlock: {offset: 0x0, size: 0x8, usage: registers}}
+TWI:
+  _include:
+    - ../peripherals/twi/twbr.yaml
+    - ../peripherals/twi/twsr.yaml
+    - ../peripherals/twi/twdr.yaml
+    - ../peripherals/twi/twcr.yaml
+ADC:
+  _include:
+    - ../peripherals/adc/adc.yaml
+    - ../peripherals/adc/adcsra-atmega16.yaml
+    - ../peripherals/adc/admux-atmega16.yaml
+AC:
+  _include:
+    - ../peripherals/ac/acsr.yaml
+USART:
+  _include:
+    - ../peripherals/usart/ubrrl.yaml
+    - ../peripherals/usart/ucsra.yaml
+    - ../peripherals/usart/ucsrb-atmega8515.yaml
+SPI:
+  _include:
+    - ../peripherals/spi/spcr.yaml
+    - ../peripherals/spi/spsr.yaml
+    - ../peripherals/spi/spdr.yaml
+PORTD:
+  _include:
+    - ../peripherals/port/pind.yaml
+    - ../peripherals/port/ddrd.yaml
+    - ../peripherals/port/portd.yaml
+PORTC:
+  _include:
+    - ../peripherals/port/pinc.yaml
+    - ../peripherals/port/ddrc.yaml
+    - ../peripherals/port/portc.yaml
+PORTB:
+  _include:
+    - ../peripherals/port/pinb.yaml
+    - ../peripherals/port/ddrb.yaml
+    - ../peripherals/port/portb.yaml
+PORTA:
+  _include:
+    - ../peripherals/port/pina.yaml
+    - ../peripherals/port/ddra.yaml
+    - ../peripherals/port/porta.yaml
+EEPROM:
+  _include:
+    - ../peripherals/eeprom/eecr.yaml
+    - ../peripherals/eeprom/eedr.yaml
+    - ../peripherals/eeprom/eear.yaml
+WDT:
+  _include:
+    - ../peripherals/wdt/wdtcr.yaml
+TC2:
+  _include:
+    - ../peripherals/tc8_async/assr.yaml
+    - ../peripherals/tc8_async/tccr2.yaml
+TC1:
+  _include:
+    - ../peripherals/tc16/icr1.yaml
+    - ../peripherals/tc16/ocr1b.yaml
+CPU:
+  _include:
+    - ../peripherals/cpu/osccal.yaml
+    - ../peripherals/cpu/mcucsr.yaml
+    - ../peripherals/cpu/sp.yaml
+    - ../peripherals/cpu/sfior-atmega8535.yaml
+TC0:
+  _include:
+    - ../peripherals/tc8/sfior.yaml
+    - ../peripherals/tc8/tcnt0-atmega16.yaml
+EXINT:
+  _include:
+    - ../peripherals/exint/mcucsr.yaml

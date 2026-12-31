@@ -1,0 +1,20 @@
+# SPDX-License-Identifier: Apache-2.0
+# Made by tools/import_avr.py. Do not edit: corrections go into patches/.
+_add:
+  SYSCFG0:
+    description: System Configuration 0
+    addressOffset: 0x5
+    resetValue: 0xf6
+    fields:
+      EESAVE: {description: EEPROM Save, bitOffset: 0, bitWidth: 1, access: read-write}
+      RSTPINCFG: {description: Reset Pin Configuration, bitOffset: 3, bitWidth: 1, access: read-write}
+      CRCSRC: {description: CRC Source, bitOffset: 6, bitWidth: 2, access: read-write}
+SYSCFG0:
+  RSTPINCFG:
+    GPIO: [0, GPIO mode]
+    RST: [1, Reset mode]
+  CRCSRC:
+    FLASH: [0, "The CRC is performed on the entire Flash (boot, application code and application data section)."]
+    BOOT: [1, The CRC is performed on the boot section of Flash]
+    BOOTAPP: [2, The CRC is performed on the boot and application code section of Flash]
+    NOCRC: [3, Disable CRC.]

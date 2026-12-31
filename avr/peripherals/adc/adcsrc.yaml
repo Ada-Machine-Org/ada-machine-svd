@@ -1,0 +1,92 @@
+# SPDX-License-Identifier: Apache-2.0
+# Made by tools/import_avr.py. Do not edit: corrections go into patches/.
+_add:
+  ADCSRC:
+    description: The ADC Control and Status Register C
+    addressOffset: 0x0
+    fields:
+      ADSUT: {description: ADC Start-up Time, bitOffset: 0, bitWidth: 5}
+      ADTHT: {description: ADC Track-and-Hold Time, bitOffset: 6, bitWidth: 2}
+  ADCSRA:
+    description: The ADC Control and Status Register A
+    addressOffset: 0x3
+    fields:
+      ADPS: {description: ADC Prescaler Select Bits, bitOffset: 0, bitWidth: 3}
+      ADIE: {description: ADC Interrupt Enable, bitOffset: 3, bitWidth: 1}
+      ADIF: {description: ADC Interrupt Flag, bitOffset: 4, bitWidth: 1}
+      ADATE: {description: ADC Auto Trigger Enable, bitOffset: 5, bitWidth: 1}
+      ADSC: {description: ADC Start Conversion, bitOffset: 6, bitWidth: 1}
+      ADEN: {description: ADC Enable, bitOffset: 7, bitWidth: 1}
+  ADCSRB:
+    description: The ADC Control and Status Register B
+    addressOffset: 0x4
+    fields:
+      ADTS: {description: ADC Auto Trigger Source, bitOffset: 0, bitWidth: 3}
+      MUX5: {description: Analog Channel and Gain Selection Bits, bitOffset: 3, bitWidth: 1}
+      ACCH: {description: Analog Channel Change, bitOffset: 4, bitWidth: 1}
+      REFOK: {description: Reference Voltage OK, bitOffset: 5, bitWidth: 1}
+      ACME: {description: Analog Comparator Multiplexer Enable, bitOffset: 6, bitWidth: 1}
+      AVDDOK: {description: AVDD Supply Voltage OK, bitOffset: 7, bitWidth: 1}
+  ADMUX:
+    description: The ADC Multiplexer Selection Register
+    addressOffset: 0x5
+    fields:
+      MUX: {description: Analog Channel and Gain Selection Bits, bitOffset: 0, bitWidth: 5}
+      ADLAR: {description: ADC Left Adjust Result, bitOffset: 5, bitWidth: 1}
+      REFS: {description: Reference Selection Bits, bitOffset: 6, bitWidth: 2}
+  DIDR2:
+    description: Digital Input Disable Register 2
+    addressOffset: 0x6
+    fields:
+      ADC8D: {description: Reserved Bits, bitOffset: 0, bitWidth: 1}
+      ADC9D: {description: Reserved Bits, bitOffset: 1, bitWidth: 1}
+      ADC10D: {description: Reserved Bits, bitOffset: 2, bitWidth: 1}
+      ADC11D: {description: Reserved Bits, bitOffset: 3, bitWidth: 1}
+      ADC12D: {description: Reserved Bits, bitOffset: 4, bitWidth: 1}
+      ADC13D: {description: Reserved Bits, bitOffset: 5, bitWidth: 1}
+      ADC14D: {description: Reserved Bits, bitOffset: 6, bitWidth: 1}
+      ADC15D: {description: Reserved Bits, bitOffset: 7, bitWidth: 1}
+  DIDR0:
+    description: Digital Input Disable Register 0
+    addressOffset: 0x7
+    fields:
+      ADC0D: {description: "Disable ADC7:0 Digital Input", bitOffset: 0, bitWidth: 1}
+      ADC1D: {description: "Disable ADC7:0 Digital Input", bitOffset: 1, bitWidth: 1}
+      ADC2D: {description: "Disable ADC7:0 Digital Input", bitOffset: 2, bitWidth: 1}
+      ADC3D: {description: "Disable ADC7:0 Digital Input", bitOffset: 3, bitWidth: 1}
+      ADC4D: {description: "Disable ADC7:0 Digital Input", bitOffset: 4, bitWidth: 1}
+      ADC5D: {description: "Disable ADC7:0 Digital Input", bitOffset: 5, bitWidth: 1}
+      ADC6D: {description: "Disable ADC7:0 Digital Input", bitOffset: 6, bitWidth: 1}
+      ADC7D: {description: "Disable ADC7:0 Digital Input", bitOffset: 7, bitWidth: 1}
+ADCSRC:
+  ADTHT:
+    SINGLE_ENDED_1_DIFFERENTIAL_3_ADC_CLOCK_CYCLES: [0, "Single ended: 1, differential 3 ADC clock cycles"]
+    SINGLE_ENDED_2_DIFFERENTIAL_5_ADC_CLOCK_CYCLES: [1, "Single ended: 2, differential 5 ADC clock cycles"]
+    SINGLE_ENDED_3_DIFFERENTIAL_7_ADC_CLOCK_CYCLES: [2, "Single ended: 3, differential 7 ADC clock cycles"]
+    SINGLE_ENDED_4_DIFFERENTIAL_9_ADC_CLOCK_CYCLES: [3, "Single ended: 4, differential 9 ADC clock cycles"]
+ADCSRA:
+  ADPS:
+    V2: [0, "2"]
+    V2_V1: [1, "2"]
+    V4: [2, "4"]
+    V8: [3, "8"]
+    V16: [4, "16"]
+    V32: [5, "32"]
+    V64: [6, "64"]
+    V128: [7, "128"]
+ADCSRB:
+  ADTS:
+    FREE_RUNNING_MODE: [0, Free Running mode]
+    ANALOG_COMPARATOR: [1, Analog Comparator]
+    EXTERNAL_INTERRUPT_REQUEST_0: [2, External Interrupt Request 0]
+    TIMER_COUNTER0_COMPARE_MATCH_A: [3, Timer/Counter0 Compare Match A]
+    TIMER_COUNTER0_OVERFLOW: [4, Timer/Counter0 Overflow]
+    TIMER_COUNTER1_COMPARE_MATCH_B: [5, Timer/Counter1 Compare Match B]
+    TIMER_COUNTER1_OVERFLOW: [6, Timer/Counter1 Overflow]
+    TIMER_COUNTER1_CAPTURE_EVENT: [7, Timer/Counter1 Capture Event]
+ADMUX:
+  REFS:
+    AREF_INTERNAL_REFERENCE_VOLTAGE_GENERATION_TURNED_OFF: [0, "AREF, Internal reference voltage generation turned off"]
+    AVDD_WITH_EXTERNAL_CAPACITOR_AT_AREF_PIN: [1, AVDD with external capacitor at AREF pin]
+    INTERNAL_1_5V_VOLTAGE_REFERENCE_NO_EXTERNAL_CAPACITOR_AT_AREF_PIN: [2, Internal 1.5V Voltage Reference (no external capacitor at AREF pin)]
+    INTERNAL_1_6V_VOLTAGE_REFERENCE_NO_EXTERNAL_CAPACITOR_AT_AREF_PIN: [3, Internal 1.6V Voltage Reference (no external capacitor at AREF pin)]

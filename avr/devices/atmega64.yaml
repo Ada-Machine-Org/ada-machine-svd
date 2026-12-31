@@ -1,0 +1,132 @@
+# SPDX-License-Identifier: Apache-2.0
+# Made by tools/import_avr.py. Do not edit: corrections go into patches/.
+_svd: ../device.svd
+_modify:
+  name: ATmega64
+  series: megaAVR
+  version: "3.6.299"
+  description: "ATmega64, AVR8"
+_add:
+  PORTF: {description: I/O Port, groupName: PORT, baseAddress: 0x0020, addressBlock: {offset: 0x0, size: 0x43, usage: registers}}
+  PORTE: {description: I/O Port, groupName: PORT, baseAddress: 0x0021, addressBlock: {offset: 0x0, size: 0x3, usage: registers}}
+  ADC: {description: Analog-to-Digital Converter, groupName: ADC, baseAddress: 0x0024, addressBlock: {offset: 0x0, size: 0x6b, usage: registers}}
+  AC: {description: Analog Comparator, groupName: AC, baseAddress: 0x0028, addressBlock: {offset: 0x0, size: 0x19, usage: registers}}
+  USART0: {description: USART, groupName: USART, baseAddress: 0x0029, addressBlock: {offset: 0x0, size: 0x6d, usage: registers}}
+  SPI: {description: Serial Peripheral Interface, groupName: SPI, baseAddress: 0x002d, addressBlock: {offset: 0x0, size: 0x3, usage: registers}}
+  PORTD: {description: I/O Port, groupName: PORT, baseAddress: 0x0030, addressBlock: {offset: 0x0, size: 0x3, usage: registers}}
+  PORTC: {description: I/O Port, groupName: PORT, baseAddress: 0x0033, addressBlock: {offset: 0x0, size: 0x3, usage: registers}}
+  PORTB: {description: I/O Port, groupName: PORT, baseAddress: 0x0036, addressBlock: {offset: 0x0, size: 0x3, usage: registers}}
+  PORTA: {description: I/O Port, groupName: PORT, baseAddress: 0x0039, addressBlock: {offset: 0x0, size: 0x3, usage: registers}}
+  EEPROM: {description: EEPROM, groupName: EEPROM, baseAddress: 0x003c, addressBlock: {offset: 0x0, size: 0x4, usage: registers}}
+  MISC: {description: Other Registers, groupName: MISC, baseAddress: 0x0040, addressBlock: {offset: 0x0, size: 0x1, usage: registers}}
+  TC0: {description: "Timer/Counter, 8-bit Async", groupName: TC8_ASYNC, baseAddress: 0x0040, addressBlock: {offset: 0x0, size: 0x18, usage: registers}}
+  TC1: {description: "Timer/Counter, 16-bit", groupName: TC16, baseAddress: 0x0040, addressBlock: {offset: 0x0, size: 0x3e, usage: registers}}
+  TC3: {description: "Timer/Counter, 16-bit", groupName: TC16, baseAddress: 0x0040, addressBlock: {offset: 0x0, size: 0x4d, usage: registers}}
+  WDT: {description: Watchdog Timer, groupName: WDT, baseAddress: 0x0041, addressBlock: {offset: 0x0, size: 0x1, usage: registers}}
+  JTAG: {description: JTAG Interface, groupName: JTAG, baseAddress: 0x0042, addressBlock: {offset: 0x0, size: 0x13, usage: registers}}
+  TC2: {description: "Timer/Counter, 8-bit", groupName: TC8, baseAddress: 0x0043, addressBlock: {offset: 0x0, size: 0x15, usage: registers}}
+  CPU: {description: CPU Registers, groupName: CPU, baseAddress: 0x0054, addressBlock: {offset: 0x0, size: 0x1c, usage: registers}}
+  EXINT: {description: External Interrupts, groupName: EXINT, baseAddress: 0x0058, addressBlock: {offset: 0x0, size: 0x13, usage: registers}}
+  PORTG: {description: I/O Port, groupName: PORT, baseAddress: 0x0063, addressBlock: {offset: 0x0, size: 0x3, usage: registers}}
+  BOOT_LOAD: {description: Bootloader, groupName: BOOT_LOAD, baseAddress: 0x0068, addressBlock: {offset: 0x0, size: 0x1, usage: registers}}
+  TWI: {description: Two Wire Serial Interface, groupName: TWI, baseAddress: 0x0070, addressBlock: {offset: 0x0, size: 0x5, usage: registers}}
+  USART1: {description: USART, groupName: USART, baseAddress: 0x0098, addressBlock: {offset: 0x0, size: 0x6, usage: registers}}
+PORTF:
+  _include:
+    - ../peripherals/port/pinf.yaml
+    - ../peripherals/port/ddrf-atmega64.yaml
+PORTE:
+  _include:
+    - ../peripherals/port/pine-atmega16u4.yaml
+ADC:
+  _include:
+    - ../peripherals/adc/adc.yaml
+    - ../peripherals/adc/admux-atmega16.yaml
+    - ../peripherals/adc/adcsra-atmega48.yaml
+    - ../peripherals/adc/adcsrb-atmega64.yaml
+AC:
+  _include:
+    - ../peripherals/ac/acsr.yaml
+    - ../peripherals/ac/sfior-atmega64.yaml
+USART0:
+  _include:
+    - ../peripherals/usart/ucsr0b-atmega48a.yaml
+    - ../peripherals/usart/ubrr0l.yaml
+    - ../peripherals/usart/ucsr0a-atmega64.yaml
+SPI:
+  _include:
+    - ../peripherals/spi/spcr.yaml
+    - ../peripherals/spi/spsr.yaml
+    - ../peripherals/spi/spdr.yaml
+PORTD:
+  _include:
+    - ../peripherals/port/pind.yaml
+    - ../peripherals/port/ddrd.yaml
+    - ../peripherals/port/portd.yaml
+PORTC:
+  _include:
+    - ../peripherals/port/pinc.yaml
+    - ../peripherals/port/ddrc.yaml
+    - ../peripherals/port/portc.yaml
+PORTB:
+  _include:
+    - ../peripherals/port/pinb.yaml
+    - ../peripherals/port/ddrb.yaml
+    - ../peripherals/port/portb.yaml
+PORTA:
+  _include:
+    - ../peripherals/port/pina.yaml
+    - ../peripherals/port/ddra.yaml
+    - ../peripherals/port/porta.yaml
+EEPROM:
+  _include:
+    - ../peripherals/eeprom/eecr.yaml
+    - ../peripherals/eeprom/eedr.yaml
+    - ../peripherals/eeprom/eear-atmega32.yaml
+MISC:
+  _include:
+    - ../peripherals/misc/sfior.yaml
+TC0:
+  _include:
+    - ../peripherals/tc8_async/sfior.yaml
+TC1:
+  _include:
+    - ../peripherals/tc16/sfior.yaml
+    - ../peripherals/tc16/icr1-atmega64.yaml
+TC3:
+  _include:
+    - ../peripherals/tc16/sfior.yaml
+    - ../peripherals/tc16/etifr.yaml
+WDT:
+  _include:
+    - ../peripherals/wdt/wdtcr.yaml
+JTAG:
+  _include:
+    - ../peripherals/jtag/ocdr.yaml
+    - ../peripherals/jtag/mcucsr-atmega64.yaml
+TC2:
+  _include:
+    - ../peripherals/tc8/ocr2.yaml
+CPU:
+  _include:
+    - ../peripherals/cpu/mcucsr-atmega64.yaml
+    - ../peripherals/cpu/xdiv.yaml
+    - ../peripherals/cpu/sreg.yaml
+EXINT:
+  _include:
+    - ../peripherals/exint/eifr-atmega64.yaml
+PORTG:
+  _include:
+    - ../peripherals/port/ping.yaml
+BOOT_LOAD:
+  _include:
+    - ../peripherals/boot_load/spmcsr-atmega16.yaml
+TWI:
+  _include:
+    - ../peripherals/twi/twbr.yaml
+    - ../peripherals/twi/twsr.yaml
+    - ../peripherals/twi/twdr.yaml
+    - ../peripherals/twi/twcr-atmega16hvb.yaml
+USART1:
+  _include:
+    - ../peripherals/usart/ubrr1h.yaml

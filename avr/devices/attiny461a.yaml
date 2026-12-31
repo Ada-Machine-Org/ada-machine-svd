@@ -1,0 +1,72 @@
+# SPDX-License-Identifier: Apache-2.0
+# Made by tools/import_avr.py. Do not edit: corrections go into patches/.
+_svd: ../device.svd
+_modify:
+  name: ATtiny461A
+  series: tinyAVR
+  version: "3.4.278"
+  description: "ATtiny461A, AVR8"
+_add:
+  TC1: {description: "Timer/Counter, 8-bit", groupName: TC8, baseAddress: 0x0020, addressBlock: {offset: 0x0, size: 0x3a, usage: registers}}
+  ADC: {description: Analog-to-Digital Converter, groupName: ADC, baseAddress: 0x0021, addressBlock: {offset: 0x0, size: 0x7, usage: registers}}
+  AC: {description: Analog Comparator, groupName: AC, baseAddress: 0x0028, addressBlock: {offset: 0x0, size: 0x2, usage: registers}}
+  CPU: {description: CPU Registers, groupName: CPU, baseAddress: 0x002a, addressBlock: {offset: 0x0, size: 0x36, usage: registers}}
+  USI: {description: Universal Serial Interface, groupName: USI, baseAddress: 0x002d, addressBlock: {offset: 0x0, size: 0x5, usage: registers}}
+  TC0: {description: "Timer/Counter, 8-bit", groupName: TC8, baseAddress: 0x0032, addressBlock: {offset: 0x0, size: 0x28, usage: registers}}
+  PORTB: {description: I/O Port, groupName: PORT, baseAddress: 0x0036, addressBlock: {offset: 0x0, size: 0x3, usage: registers}}
+  PORTA: {description: I/O Port, groupName: PORT, baseAddress: 0x0039, addressBlock: {offset: 0x0, size: 0x3, usage: registers}}
+  EEPROM: {description: EEPROM, groupName: EEPROM, baseAddress: 0x003c, addressBlock: {offset: 0x0, size: 0x4, usage: registers}}
+  WDT: {description: Watchdog Timer, groupName: WDT, baseAddress: 0x0041, addressBlock: {offset: 0x0, size: 0x1, usage: registers}}
+  EXINT: {description: External Interrupts, groupName: EXINT, baseAddress: 0x0042, addressBlock: {offset: 0x0, size: 0x1a, usage: registers}}
+  BOOT_LOAD: {description: Bootloader, groupName: BOOT_LOAD, baseAddress: 0x0057, addressBlock: {offset: 0x0, size: 0x1, usage: registers}}
+TC1:
+  _include:
+    - ../peripherals/tc8/tccr1e.yaml
+ADC:
+  _include:
+    - ../peripherals/adc/adc-atmega16m1.yaml
+    - ../peripherals/adc/adcsra-attiny20.yaml
+    - ../peripherals/adc/didr0-attiny261.yaml
+    - ../peripherals/adc/adcsrb-attiny261.yaml
+AC:
+  _include:
+    - ../peripherals/ac/acsra-attiny261.yaml
+CPU:
+  _include:
+    - ../peripherals/cpu/gpior0-attiny25.yaml
+    - ../peripherals/cpu/dwdr-attiny261.yaml
+    - ../peripherals/cpu/mcucr-attiny261a.yaml
+    - ../peripherals/cpu/sp-attiny461.yaml
+USI:
+  _include:
+    - ../peripherals/usi/usicr.yaml
+    - ../peripherals/usi/usibr.yaml
+    - ../peripherals/usi/usipp.yaml
+TC0:
+  _include:
+    - ../peripherals/tc8/ocr0b-attiny20.yaml
+    - ../peripherals/tc8/tcnt0h.yaml
+PORTB:
+  _include:
+    - ../peripherals/port/pinb.yaml
+    - ../peripherals/port/ddrb.yaml
+    - ../peripherals/port/portb.yaml
+PORTA:
+  _include:
+    - ../peripherals/port/pina.yaml
+    - ../peripherals/port/ddra.yaml
+    - ../peripherals/port/porta.yaml
+EEPROM:
+  _include:
+    - ../peripherals/eeprom/eedr.yaml
+    - ../peripherals/eeprom/eear.yaml
+    - ../peripherals/eeprom/eecr-atmega8u2.yaml
+WDT:
+  _include:
+    - ../peripherals/wdt/wdtcr-attiny25.yaml
+EXINT:
+  _include:
+    - ../peripherals/exint/pcmsk1-attiny261.yaml
+BOOT_LOAD:
+  _include:
+    - ../peripherals/boot_load/spmcsr-attiny24.yaml

@@ -1,0 +1,35 @@
+# SPDX-License-Identifier: Apache-2.0
+# Made by tools/import_avr.py. Do not edit: corrections go into patches/.
+_add:
+  OCR2: {description: Output Compare Register, addressOffset: 0x0}
+  TCNT2: {description: Timer/Counter Register, addressOffset: 0x1}
+  TCCR2:
+    description: Timer/Counter Control Register
+    addressOffset: 0x2
+    fields:
+      CS2: {description: Clock Select, bitOffset: 0, bitWidth: 3}
+      WGM21: {description: Waveform Generation Mode, bitOffset: 3, bitWidth: 1}
+      COM2: {description: Compare Match Output Mode, bitOffset: 4, bitWidth: 2}
+      WGM20: {description: Waveform Generation Mode, bitOffset: 6, bitWidth: 1}
+      FOC2: {description: Force Output Compare, bitOffset: 7, bitWidth: 1}
+  TIFR:
+    description: Timer/Counter Interrupt Flag Register
+    addressOffset: 0x13
+    fields:
+      TOV2: {description: Timer/Counter2 Overflow Flag, bitOffset: 6, bitWidth: 1}
+      OCF2: {description: Output Compare Flag 2, bitOffset: 7, bitWidth: 1}
+  TIMSK:
+    addressOffset: 0x14
+    fields:
+      TOIE2: {bitOffset: 6, bitWidth: 1}
+      OCIE2: {bitOffset: 7, bitWidth: 1}
+TCCR2:
+  CS2:
+    NO_CLOCK_SOURCE_STOPPED: [0, No Clock Source (Stopped)]
+    RUNNING_NO_PRESCALING: [1, "Running, No Prescaling"]
+    RUNNING_CLK_8: [2, "Running, CLK/8"]
+    RUNNING_CLK_64: [3, "Running, CLK/64"]
+    RUNNING_CLK_256: [4, "Running, CLK/256"]
+    RUNNING_CLK_1024: [5, "Running, CLK/1024"]
+    RUNNING_EXTCLK_TN_FALLING_EDGE: [6, "Running, ExtClk Tn Falling Edge"]
+    RUNNING_EXTCLK_TN_RISING_EDGE: [7, "Running, ExtClk Tn Rising Edge"]

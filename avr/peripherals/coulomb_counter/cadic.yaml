@@ -1,0 +1,31 @@
+# SPDX-License-Identifier: Apache-2.0
+# Made by tools/import_avr.py. Do not edit: corrections go into patches/.
+_add:
+  CADIC: {description: CC-ADC Instantaneous Current, addressOffset: 0x4, size: 16}
+  CADCSRA:
+    description: CC-ADC Control and Status Register A
+    addressOffset: 0x6
+    fields:
+      CADSE: {description: "When the CADSE bit is written to one, the ongoing CC-ADC conversion is aborted, and the CC-ADC enters Regular Current detection mode.", bitOffset: 0, bitWidth: 1}
+      CADSI: {description: The CADSI bits determine the current sampling interval for the Regular Current detection in Power-down mode. The actual settings remain to be determined., bitOffset: 1, bitWidth: 2}
+      CADAS: {description: CC_ADC Accumulate Current Select Bits, bitOffset: 3, bitWidth: 2}
+      CADUB: {description: CC_ADC Update Busy, bitOffset: 5, bitWidth: 1}
+      CADPOL: {bitOffset: 6, bitWidth: 1}
+      CADEN: {description: "When the CADEN bit is cleared (zero), the CC-ADC is disabled. When the CADEN bit is set (one), the CC-ADC will continuously measure the voltage drop over the external sense resistor RSENSE. In Power-down, only the Regular Current detection is active. In Power-off, the CC-ADC is always disabled.", bitOffset: 7, bitWidth: 1}
+  CADCSRB:
+    description: CC-ADC Control and Status Register B
+    addressOffset: 0x7
+    fields:
+      CADICIF: {description: CC-ADC Instantaneous Current Interrupt Flag, bitOffset: 0, bitWidth: 1}
+      CADRCIF: {description: CC-ADC Accumulate Current Interrupt Flag, bitOffset: 1, bitWidth: 1}
+      CADACIF: {description: CC-ADC Accumulate Current Interrupt Flag, bitOffset: 2, bitWidth: 1}
+      CADICIE: {description: CAD Instantaneous Current Interrupt Enable, bitOffset: 4, bitWidth: 1}
+      CADRCIE: {description: Regular Current Interrupt Enable, bitOffset: 5, bitWidth: 1}
+      CADACIE: {bitOffset: 6, bitWidth: 1}
+  CADCSRC:
+    description: CC-ADC Control and Status Register C
+    addressOffset: 0x8
+    fields:
+      CADVSE: {description: CC-ADC Voltage Scaling Enable, bitOffset: 0, bitWidth: 1}
+  CADRCC: {description: CC-ADC Regular Charge Current, addressOffset: 0x9}
+  CADRDC: {description: CC-ADC Regular Discharge Current, addressOffset: 0xa}

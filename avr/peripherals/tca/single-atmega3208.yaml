@@ -1,0 +1,155 @@
+# SPDX-License-Identifier: Apache-2.0
+# Made by tools/import_avr.py. Do not edit: corrections go into patches/.
+_add:
+  _clusters:
+    SINGLE:
+      description: Single Mode
+      addressOffset: 0x0
+      registers:
+        CTRLA:
+          description: Control A
+          addressOffset: 0x0
+          resetValue: 0x0
+          fields:
+            ENABLE: {description: Module Enable, bitOffset: 0, bitWidth: 1, access: read-write}
+            CLKSEL: {description: Clock Selection, bitOffset: 1, bitWidth: 3, access: read-write}
+        CTRLB:
+          description: Control B
+          addressOffset: 0x1
+          resetValue: 0x0
+          fields:
+            WGMODE: {description: Waveform generation mode, bitOffset: 0, bitWidth: 3, access: read-write}
+            ALUPD: {description: Auto Lock Update, bitOffset: 3, bitWidth: 1, access: read-write}
+            CMP0EN: {description: Compare 0 Enable, bitOffset: 4, bitWidth: 1, access: read-write}
+            CMP1EN: {description: Compare 1 Enable, bitOffset: 5, bitWidth: 1, access: read-write}
+            CMP2EN: {description: Compare 2 Enable, bitOffset: 6, bitWidth: 1, access: read-write}
+        CTRLC:
+          description: Control C
+          addressOffset: 0x2
+          resetValue: 0x0
+          fields:
+            CMP0OV: {description: Compare 0 Waveform Output Value, bitOffset: 0, bitWidth: 1, access: read-write}
+            CMP1OV: {description: Compare 1 Waveform Output Value, bitOffset: 1, bitWidth: 1, access: read-write}
+            CMP2OV: {description: Compare 2 Waveform Output Value, bitOffset: 2, bitWidth: 1, access: read-write}
+        CTRLD:
+          description: Control D
+          addressOffset: 0x3
+          resetValue: 0x0
+          fields:
+            SPLITM: {description: Split Mode Enable, bitOffset: 0, bitWidth: 1, access: read-write}
+        CTRLECLR:
+          description: Control E Clear
+          addressOffset: 0x4
+          resetValue: 0x0
+          fields:
+            DIR: {description: Direction, bitOffset: 0, bitWidth: 1, access: read-write}
+            LUPD: {description: Lock Update, bitOffset: 1, bitWidth: 1, access: read-write}
+            CMD: {description: Command, bitOffset: 2, bitWidth: 2, access: read-write}
+        CTRLESET:
+          description: Control E Set
+          addressOffset: 0x5
+          resetValue: 0x0
+          fields:
+            DIR: {description: Direction, bitOffset: 0, bitWidth: 1, access: read-write}
+            LUPD: {description: Lock Update, bitOffset: 1, bitWidth: 1, access: read-write}
+            CMD: {description: Command, bitOffset: 2, bitWidth: 2, access: read-write}
+        CTRLFCLR:
+          description: Control F Clear
+          addressOffset: 0x6
+          resetValue: 0x0
+          fields:
+            PERBV: {description: Period Buffer Valid, bitOffset: 0, bitWidth: 1, access: read-write}
+            CMP0BV: {description: Compare 0 Buffer Valid, bitOffset: 1, bitWidth: 1, access: read-write}
+            CMP1BV: {description: Compare 1 Buffer Valid, bitOffset: 2, bitWidth: 1, access: read-write}
+            CMP2BV: {description: Compare 2 Buffer Valid, bitOffset: 3, bitWidth: 1, access: read-write}
+        CTRLFSET:
+          description: Control F Set
+          addressOffset: 0x7
+          resetValue: 0x0
+          fields:
+            PERBV: {description: Period Buffer Valid, bitOffset: 0, bitWidth: 1, access: read-write}
+            CMP0BV: {description: Compare 0 Buffer Valid, bitOffset: 1, bitWidth: 1, access: read-write}
+            CMP1BV: {description: Compare 1 Buffer Valid, bitOffset: 2, bitWidth: 1, access: read-write}
+            CMP2BV: {description: Compare 2 Buffer Valid, bitOffset: 3, bitWidth: 1, access: read-write}
+        EVCTRL:
+          description: Event Control
+          addressOffset: 0x9
+          resetValue: 0x0
+          fields:
+            CNTEI: {description: Count on Event Input, bitOffset: 0, bitWidth: 1, access: read-write}
+            EVACT: {description: Event Action, bitOffset: 1, bitWidth: 2, access: read-write}
+        INTCTRL:
+          description: Interrupt Control
+          addressOffset: 0xa
+          resetValue: 0x0
+          fields:
+            OVF: {description: Overflow Interrupt, bitOffset: 0, bitWidth: 1, access: read-write}
+            CMP0: {description: Compare 0 Interrupt, bitOffset: 4, bitWidth: 1, access: read-write}
+            CMP1: {description: Compare 1 Interrupt, bitOffset: 5, bitWidth: 1, access: read-write}
+            CMP2: {description: Compare 2 Interrupt, bitOffset: 6, bitWidth: 1, access: read-write}
+        INTFLAGS:
+          description: Interrupt Flags
+          addressOffset: 0xb
+          resetValue: 0x0
+          fields:
+            OVF: {description: Overflow Interrupt, bitOffset: 0, bitWidth: 1, access: read-write}
+            CMP0: {description: Compare 0 Interrupt, bitOffset: 4, bitWidth: 1, access: read-write}
+            CMP1: {description: Compare 1 Interrupt, bitOffset: 5, bitWidth: 1, access: read-write}
+            CMP2: {description: Compare 2 Interrupt, bitOffset: 6, bitWidth: 1, access: read-write}
+        DBGCTRL:
+          description: Degbug Control
+          addressOffset: 0xe
+          resetValue: 0x0
+          fields:
+            DBGRUN: {description: Debug Run, bitOffset: 0, bitWidth: 1, access: read-write}
+        TEMP: {description: Temporary data for 16-bit Access, addressOffset: 0xf}
+        CNT: {description: Count, addressOffset: 0x20, size: 16}
+        PER: {description: Period, addressOffset: 0x26, size: 16, resetValue: 0xffff}
+        CMP0: {description: Compare 0, addressOffset: 0x28, size: 16}
+        CMP1: {description: Compare 1, addressOffset: 0x2a, size: 16, resetValue: 0x0}
+        CMP2: {description: Compare 2, addressOffset: 0x2c, size: 16, resetValue: 0x0}
+        PERBUF: {description: Period Buffer, addressOffset: 0x36, size: 16, resetValue: 0xffff}
+        CMP0BUF: {description: Compare 0 Buffer, addressOffset: 0x38, size: 16}
+        CMP1BUF: {description: Compare 1 Buffer, addressOffset: 0x3a, size: 16, resetValue: 0x0}
+        CMP2BUF: {description: Compare 2 Buffer, addressOffset: 0x3c, size: 16, resetValue: 0x0}
+_clusters:
+  SINGLE:
+    CTRLA:
+      CLKSEL:
+        DIV1: [0, System Clock]
+        DIV2: [1, "System Clock / 2"]
+        DIV4: [2, "System Clock / 4"]
+        DIV8: [3, "System Clock / 8"]
+        DIV16: [4, "System Clock / 16"]
+        DIV64: [5, "System Clock / 64"]
+        DIV256: [6, "System Clock / 256"]
+        DIV1024: [7, "System Clock / 1024"]
+    CTRLB:
+      WGMODE:
+        NORMAL: [0, Normal Mode]
+        FRQ: [1, Frequency Generation Mode]
+        SINGLESLOPE: [3, Single Slope PWM]
+        DSTOP: [5, "Dual Slope PWM, overflow on TOP"]
+        DSBOTH: [6, "Dual Slope PWM, overflow on TOP and BOTTOM"]
+        DSBOTTOM: [7, "Dual Slope PWM, overflow on BOTTOM"]
+    CTRLECLR:
+      CMD:
+        NONE: [0, No Command]
+        UPDATE: [1, Force Update]
+        RESTART: [2, Force Restart]
+        RESET: [3, Force Hard Reset]
+    CTRLESET:
+      DIR:
+        UP: [0, Count up]
+        DOWN: [1, Count down]
+      CMD:
+        NONE: [0, No Command]
+        UPDATE: [1, Force Update]
+        RESTART: [2, Force Restart]
+        RESET: [3, Force Hard Reset]
+    EVCTRL:
+      EVACT:
+        POSEDGE: [0, Count on positive edge event]
+        ANYEDGE: [1, Count on any edge event]
+        HIGHLVL: [2, Count on prescaled clock while event line is 1.]
+        UPDOWN: [3, "Count on prescaled clock. Event controls count direction. Up-count when event line is 0, down-count when event line is 1."]

@@ -1,0 +1,662 @@
+# SPDX-License-Identifier: Apache-2.0
+# Made by tools/import_avr.py. Do not edit: corrections go into patches/.
+_add:
+  IRQ_MASK1:
+    description: Transceiver Interrupt Enable Register 1
+    addressOffset: 0x0
+    fields:
+      TX_START_EN: {description: Transmit Start Interrupt enable, bitOffset: 0, bitWidth: 1}
+      MAF_0_AMI_EN: {description: Address Match Interrupt enable Address filter 0, bitOffset: 1, bitWidth: 1}
+      MAF_1_AMI_EN: {description: Address Match Interrupt enable Address filter 1, bitOffset: 2, bitWidth: 1}
+      MAF_2_AMI_EN: {description: Address Match Interrupt enable Address filter 2, bitOffset: 3, bitWidth: 1}
+      MAF_3_AMI_EN: {description: Address Match Interrupt enable Address filter 3, bitOffset: 4, bitWidth: 1}
+  IRQ_STATUS1:
+    description: Transceiver Interrupt Status Register 1
+    addressOffset: 0x1
+    fields:
+      TX_START: {description: Transmit Start Interrupt Status, bitOffset: 0, bitWidth: 1}
+      MAF_0_AMI: {description: Address Match Interrupt Status Address filter 0, bitOffset: 1, bitWidth: 1}
+      MAF_1_AMI: {description: Address Match Interrupt Status Address filter 1, bitOffset: 2, bitWidth: 1}
+      MAF_2_AMI: {description: Address Match Interrupt Status Address filter 2, bitOffset: 3, bitWidth: 1}
+      MAF_3_AMI: {description: Address Match Interrupt Status Address filter 3, bitOffset: 4, bitWidth: 1}
+  MAFCR0:
+    description: Multiple Address Filter Configuration Register 0
+    addressOffset: 0x4e
+    fields:
+      MAF0EN: {description: Multiple Address Filter 0 Enable, bitOffset: 0, bitWidth: 1}
+      MAF1EN: {description: Multiple Address Filter 1 Enable, bitOffset: 1, bitWidth: 1}
+      MAF2EN: {description: Multiple Address Filter 2 Enable, bitOffset: 2, bitWidth: 1}
+      MAF3EN: {description: Multiple Address Filter 3 Enable, bitOffset: 3, bitWidth: 1}
+  MAFCR1:
+    description: Multiple Address Filter Configuration Register 1
+    addressOffset: 0x4f
+    fields:
+      AACK_0_I_AM_COORD: {description: Enable PAN Coordinator mode for address filter 0., bitOffset: 0, bitWidth: 1}
+      AACK_0_SET_PD: {description: Set Data Pending bit for address filter 0., bitOffset: 1, bitWidth: 1}
+      AACK_1_I_AM_COORD: {description: Enable PAN Coordinator mode for address filter 1., bitOffset: 2, bitWidth: 1}
+      AACK_1_SET_PD: {description: Set Data Pending bit for address filter 1., bitOffset: 3, bitWidth: 1}
+      AACK_2_I_AM_COORD: {description: Enable PAN Coordinator mode for address filter 2., bitOffset: 4, bitWidth: 1}
+      AACK_2_SET_PD: {description: Set Data Pending bit for address filter 2., bitOffset: 5, bitWidth: 1}
+      AACK_3_I_AM_COORD: {description: Enable PAN Coordinator mode for address filter 3., bitOffset: 6, bitWidth: 1}
+      AACK_3_SET_PD: {description: Set Data Pending bit for address filter 3., bitOffset: 7, bitWidth: 1}
+  MAFSA0L: {description: Transceiver MAC Short Address Register for Frame Filter 0 (Low Byte), addressOffset: 0x50}
+  MAFSA0H: {description: Transceiver MAC Short Address Register for Frame Filter 0 (High Byte), addressOffset: 0x51}
+  MAFPA0L: {description: Transceiver Personal Area Network ID Register for Frame Filter 0 (Low Byte), addressOffset: 0x52}
+  MAFPA0H: {description: Transceiver Personal Area Network ID Register for Frame Filter 0 (High Byte), addressOffset: 0x53}
+  MAFSA1L: {description: Transceiver MAC Short Address Register for Frame Filter 1 (Low Byte), addressOffset: 0x54}
+  MAFSA1H: {description: Transceiver MAC Short Address Register for Frame Filter 1 (High Byte), addressOffset: 0x55}
+  MAFPA1L: {description: Transceiver Personal Area Network ID Register for Frame Filter 1 (Low Byte), addressOffset: 0x56}
+  MAFPA1H: {description: Transceiver Personal Area Network ID Register for Frame Filter 1 (High Byte), addressOffset: 0x57}
+  MAFSA2L: {description: Transceiver MAC Short Address Register for Frame Filter 2 (Low Byte), addressOffset: 0x58}
+  MAFSA2H: {description: Transceiver MAC Short Address Register for Frame Filter 2 (High Byte), addressOffset: 0x59}
+  MAFPA2L: {description: Transceiver Personal Area Network ID Register for Frame Filter 2 (Low Byte), addressOffset: 0x5a}
+  MAFPA2H: {description: Transceiver Personal Area Network ID Register for Frame Filter 2 (High Byte), addressOffset: 0x5b}
+  MAFSA3L: {description: Transceiver MAC Short Address Register for Frame Filter 3 (Low Byte), addressOffset: 0x5c}
+  MAFSA3H: {description: Transceiver MAC Short Address Register for Frame Filter 3 (High Byte), addressOffset: 0x5d}
+  MAFPA3L: {description: Transceiver Personal Area Network ID Register for Frame Filter 3 (Low Byte), addressOffset: 0x5e}
+  MAFPA3H: {description: Transceiver Personal Area Network ID Register for Frame Filter 3 (High Byte), addressOffset: 0x5f}
+  PARCR:
+    description: Power Amplifier Ramp up/down Control Register
+    addressOffset: 0x7a
+    fields:
+      PARUFI: {description: Power Amplifier Ramp Up Frequency Inversion, bitOffset: 0, bitWidth: 1}
+      PARDFI: {description: Power Amplifier Ramp Down Frequency Inversion, bitOffset: 1, bitWidth: 1}
+      PALTU: {description: ext. PA Ramp Up Lead Time, bitOffset: 2, bitWidth: 3}
+      PALTD: {description: ext. PA Ramp Down Lead Time, bitOffset: 5, bitWidth: 3}
+  AES_CTRL:
+    description: AES Control Register
+    addressOffset: 0x7e
+    fields:
+      AES_IM: {description: AES Interrupt Enable, bitOffset: 2, bitWidth: 1}
+      AES_DIR: {description: Set AES Operation Direction, bitOffset: 3, bitWidth: 1}
+      AES_MODE: {description: Set AES Operation Mode, bitOffset: 5, bitWidth: 1}
+      AES_REQUEST: {description: Request AES Operation., bitOffset: 7, bitWidth: 1}
+  AES_STATUS:
+    description: AES Status Register
+    addressOffset: 0x7f
+    fields:
+      AES_DONE: {description: AES Operation Finished with Success, bitOffset: 0, bitWidth: 1}
+      AES_ER: {description: AES Operation Finished with Error, bitOffset: 7, bitWidth: 1}
+  AES_STATE: {description: AES Plain and Cipher Text Buffer Register, addressOffset: 0x80}
+  AES_KEY: {description: AES Encryption and Decryption Key Buffer Register, addressOffset: 0x81}
+  TRX_STATUS:
+    description: Transceiver Status Register
+    addressOffset: 0x83
+    fields:
+      TRX_STATUS: {description: Transceiver Main Status, bitOffset: 0, bitWidth: 5}
+      TST_STATUS: {description: Test mode status, bitOffset: 5, bitWidth: 1}
+      CCA_STATUS: {description: CCA Status Result, bitOffset: 6, bitWidth: 1}
+      CCA_DONE: {description: CCA Algorithm Status, bitOffset: 7, bitWidth: 1}
+  TRX_STATE:
+    description: Transceiver State Control Register
+    addressOffset: 0x84
+    fields:
+      TRX_CMD: {description: State Control Command, bitOffset: 0, bitWidth: 5}
+      TRAC_STATUS: {description: Transaction Status, bitOffset: 5, bitWidth: 3}
+  TRX_CTRL_0:
+    description: Reserved
+    addressOffset: 0x85
+    fields:
+      PMU_IF_INV: {description: PMU IF Inverse, bitOffset: 4, bitWidth: 1}
+      PMU_START: {description: Start of Phase Measurement Unit, bitOffset: 5, bitWidth: 1}
+      PMU_EN: {description: Enable Phase Measurement Unit, bitOffset: 6, bitWidth: 1}
+  TRX_CTRL_1:
+    description: Transceiver Control Register 1
+    addressOffset: 0x86
+    fields:
+      PLL_TX_FLT: {description: Enable PLL TX filter, bitOffset: 4, bitWidth: 1}
+      TX_AUTO_CRC_ON: {description: Enable Automatic CRC Calculation, bitOffset: 5, bitWidth: 1}
+      IRQ_2_EXT_EN: {description: Connect Frame Start IRQ to TC1, bitOffset: 6, bitWidth: 1}
+      PA_EXT_EN: {description: External PA support enable, bitOffset: 7, bitWidth: 1}
+  PHY_TX_PWR:
+    description: Transceiver Transmit Power Control Register
+    addressOffset: 0x87
+    fields:
+      TX_PWR: {description: Transmit Power Setting, bitOffset: 0, bitWidth: 4}
+  PHY_RSSI:
+    description: Receiver Signal Strength Indicator Register
+    addressOffset: 0x88
+    fields:
+      RSSI: {description: Receiver Signal Strength Indicator, bitOffset: 0, bitWidth: 5}
+      RND_VALUE: {description: Random Value, bitOffset: 5, bitWidth: 2}
+      RX_CRC_VALID: {description: Received Frame CRC Status, bitOffset: 7, bitWidth: 1}
+  PHY_ED_LEVEL:
+    description: Transceiver Energy Detection Level Register
+    addressOffset: 0x89
+    fields:
+      ED_LEVEL: {description: Energy Detection Level, bitOffset: 0, bitWidth: 8}
+  PHY_CC_CCA:
+    description: Transceiver Clear Channel Assessment (CCA) Control Register
+    addressOffset: 0x8a
+    fields:
+      CHANNEL: {description: RX/TX Channel Selection, bitOffset: 0, bitWidth: 5}
+      CCA_MODE: {description: Select CCA Measurement Mode, bitOffset: 5, bitWidth: 2}
+      CCA_REQUEST: {description: Manual CCA Measurement Request, bitOffset: 7, bitWidth: 1}
+  CCA_THRES:
+    description: Transceiver CCA Threshold Setting Register
+    addressOffset: 0x8b
+    fields:
+      CCA_ED_THRES: {description: ED Threshold Level for CCA Measurement, bitOffset: 0, bitWidth: 4}
+      CCA_CS_THRES: {description: CS Threshold Level for CCA Measurement, bitOffset: 4, bitWidth: 4}
+  RX_CTRL:
+    description: Transceiver Receive Control Register
+    addressOffset: 0x8c
+    fields:
+      PDT_THRES: {description: Receiver Sensitivity Control, bitOffset: 0, bitWidth: 4}
+  SFD_VALUE:
+    description: Start of Frame Delimiter Value Register
+    addressOffset: 0x8d
+    fields:
+      SFD_VALUE: {description: Start of Frame Delimiter Value, bitOffset: 0, bitWidth: 8}
+  TRX_CTRL_2:
+    description: Transceiver Control Register 2
+    addressOffset: 0x8e
+    fields:
+      OQPSK_DATA_RATE: {description: Data Rate Selection, bitOffset: 0, bitWidth: 2}
+      RX_SAFE_MODE: {description: RX Safe Mode, bitOffset: 7, bitWidth: 1}
+  ANT_DIV:
+    description: Antenna Diversity Control Register
+    addressOffset: 0x8f
+    fields:
+      ANT_CTRL: {description: Static Antenna Diversity Switch Control, bitOffset: 0, bitWidth: 2}
+      ANT_EXT_SW_EN: {description: Enable External Antenna Switch Control, bitOffset: 2, bitWidth: 1}
+      ANT_DIV_EN: {description: Enable Antenna Diversity, bitOffset: 3, bitWidth: 1}
+      ANT_SEL: {description: Antenna Diversity Antenna Status, bitOffset: 7, bitWidth: 1}
+  IRQ_MASK:
+    description: Transceiver Interrupt Enable Register
+    addressOffset: 0x90
+    fields:
+      PLL_LOCK_EN: {description: PLL Lock Interrupt Enable, bitOffset: 0, bitWidth: 1}
+      PLL_UNLOCK_EN: {description: PLL Unlock Interrupt Enable, bitOffset: 1, bitWidth: 1}
+      RX_START_EN: {description: RX_START Interrupt Enable, bitOffset: 2, bitWidth: 1}
+      RX_END_EN: {description: RX_END Interrupt Enable, bitOffset: 3, bitWidth: 1}
+      CCA_ED_DONE_EN: {description: End of ED Measurement Interrupt Enable, bitOffset: 4, bitWidth: 1}
+      AMI_EN: {description: Address Match Interrupt Enable, bitOffset: 5, bitWidth: 1}
+      TX_END_EN: {description: TX_END Interrupt Enable, bitOffset: 6, bitWidth: 1}
+      AWAKE_EN: {description: Awake Interrupt Enable, bitOffset: 7, bitWidth: 1}
+  IRQ_STATUS:
+    description: Transceiver Interrupt Status Register
+    addressOffset: 0x91
+    fields:
+      PLL_LOCK: {description: PLL Lock Interrupt Status, bitOffset: 0, bitWidth: 1}
+      PLL_UNLOCK: {description: PLL Unlock Interrupt Status, bitOffset: 1, bitWidth: 1}
+      RX_START: {description: RX_START Interrupt Status, bitOffset: 2, bitWidth: 1}
+      RX_END: {description: RX_END Interrupt Status, bitOffset: 3, bitWidth: 1}
+      CCA_ED_DONE: {description: End of ED Measurement Interrupt Status, bitOffset: 4, bitWidth: 1}
+      AMI: {description: Address Match Interrupt Status, bitOffset: 5, bitWidth: 1}
+      TX_END: {description: TX_END Interrupt Status, bitOffset: 6, bitWidth: 1}
+      AWAKE: {description: Awake Interrupt Status, bitOffset: 7, bitWidth: 1}
+  VREG_CTRL:
+    description: Voltage Regulator Control and Status Register
+    addressOffset: 0x92
+    fields:
+      DVDD_OK: {description: DVDD Supply Voltage Valid, bitOffset: 2, bitWidth: 1}
+      DVREG_EXT: {description: Use External DVDD Regulator, bitOffset: 3, bitWidth: 1}
+      AVDD_OK: {description: AVDD Supply Voltage Valid, bitOffset: 6, bitWidth: 1}
+      AVREG_EXT: {description: Use External AVDD Regulator, bitOffset: 7, bitWidth: 1}
+  BATMON:
+    description: Battery Monitor Control and Status Register
+    addressOffset: 0x93
+    fields:
+      BATMON_VTH: {description: Battery Monitor Threshold Voltage, bitOffset: 0, bitWidth: 4}
+      BATMON_HR: {description: Battery Monitor Voltage Range, bitOffset: 4, bitWidth: 1}
+      BATMON_OK: {description: Battery Monitor Status, bitOffset: 5, bitWidth: 1}
+      BAT_LOW_EN: {description: Battery Monitor Interrupt Enable, bitOffset: 6, bitWidth: 1}
+      BAT_LOW: {description: Battery Monitor Interrupt Status, bitOffset: 7, bitWidth: 1}
+  XOSC_CTRL:
+    description: Crystal Oscillator Control Register
+    addressOffset: 0x94
+    fields:
+      XTAL_TRIM: {description: Crystal Oscillator Load Capacitance Trimming, bitOffset: 0, bitWidth: 4}
+      XTAL_MODE: {description: Crystal Oscillator Operating Mode, bitOffset: 4, bitWidth: 4}
+  CC_CTRL_0:
+    description: Channel Control Register 0
+    addressOffset: 0x95
+    fields:
+      CC_NUMBER: {description: Channel Number, bitOffset: 0, bitWidth: 8}
+  CC_CTRL_1:
+    description: Channel Control Register 1
+    addressOffset: 0x96
+    fields:
+      CC_BAND: {description: Channel Band, bitOffset: 0, bitWidth: 4}
+  RX_SYN:
+    description: Transceiver Receiver Sensitivity Control Register
+    addressOffset: 0x97
+    fields:
+      RX_PDT_LEVEL: {description: Reduce Receiver Sensitivity, bitOffset: 0, bitWidth: 4}
+      RX_OVERRIDE: {description: Receiver Override Function, bitOffset: 6, bitWidth: 1}
+      RX_PDT_DIS: {description: Prevent Frame Reception, bitOffset: 7, bitWidth: 1}
+  TRX_RPC:
+    description: Transceiver Reduced Power Consumption Control
+    addressOffset: 0x98
+    fields:
+      XAH_RPC_EN: {description: Smart Receiving in Extended Operating Modes Enable, bitOffset: 0, bitWidth: 1}
+      IPAN_RPC_EN: {description: Smart Receiving Mode IPAN Handling Enable, bitOffset: 1, bitWidth: 1}
+      PLL_RPC_EN: {description: PLL Smart Receiving Mode Enable, bitOffset: 3, bitWidth: 1}
+      PDT_RPC_EN: {description: Smart Receiving Mode Reduced Sensitivity Enable, bitOffset: 4, bitWidth: 1}
+      RX_RPC_EN: {description: Receiver Smart Receiving Mode Enable, bitOffset: 5, bitWidth: 1}
+      RX_RPC_CTRL: {description: Smart Receiving Mode Timing, bitOffset: 6, bitWidth: 2}
+  XAH_CTRL_1:
+    description: Transceiver Acknowledgment Frame Control Register 1
+    addressOffset: 0x99
+    fields:
+      AACK_PROM_MODE: {description: Enable Promiscuous Mode, bitOffset: 1, bitWidth: 1}
+      AACK_ACK_TIME: {description: Reduce Acknowledgment Time, bitOffset: 2, bitWidth: 1}
+      AACK_UPLD_RES_FT: {description: Process Reserved Frames, bitOffset: 4, bitWidth: 1}
+      AACK_FLTR_RES_FT: {description: Filter Reserved Frames, bitOffset: 5, bitWidth: 1}
+  FTN_CTRL:
+    description: Transceiver Filter Tuning Control Register
+    addressOffset: 0x9a
+    fields:
+      FTN_START: {description: Start Calibration Loop of Filter Tuning Network, bitOffset: 7, bitWidth: 1}
+  PLL_CF:
+    description: Transceiver Center Frequency Calibration Control Register
+    addressOffset: 0x9c
+    fields:
+      PLL_CF_START: {description: Start Center Frequency Calibration, bitOffset: 7, bitWidth: 1}
+  PLL_DCU:
+    description: Transceiver Delay Cell Calibration Control Register
+    addressOffset: 0x9d
+    fields:
+      PLL_DCU_START: {description: Start Delay Cell Calibration, bitOffset: 7, bitWidth: 1}
+  PART_NUM:
+    description: Device Identification Register (Part Number)
+    addressOffset: 0x9e
+    fields:
+      PART_NUM: {description: Part Number, bitOffset: 0, bitWidth: 8}
+  MAN_ID_0:
+    description: Device Identification Register (Manufacture ID Low Byte)
+    addressOffset: 0xa0
+    fields:
+      MAN_ID_00: {description: Manufacturer ID (Low Byte), bitOffset: 0, bitWidth: 1}
+      MAN_ID_01: {description: Manufacturer ID (Low Byte), bitOffset: 1, bitWidth: 1}
+      MAN_ID_02: {description: Manufacturer ID (Low Byte), bitOffset: 2, bitWidth: 1}
+      MAN_ID_03: {description: Manufacturer ID (Low Byte), bitOffset: 3, bitWidth: 1}
+      MAN_ID_04: {description: Manufacturer ID (Low Byte), bitOffset: 4, bitWidth: 1}
+      MAN_ID_05: {description: Manufacturer ID (Low Byte), bitOffset: 5, bitWidth: 1}
+      MAN_ID_06: {description: Manufacturer ID (Low Byte), bitOffset: 6, bitWidth: 1}
+      MAN_ID_07: {description: Manufacturer ID (Low Byte), bitOffset: 7, bitWidth: 1}
+  MAN_ID_1:
+    description: Device Identification Register (Manufacture ID High Byte)
+    addressOffset: 0xa1
+    fields:
+      MAN_ID_17_10: {description: Manufacturer ID (High Byte), bitOffset: 0, bitWidth: 8}
+  SHORT_ADDR_0:
+    description: Transceiver MAC Short Address Register (Low Byte)
+    addressOffset: 0xa2
+    fields:
+      SHORT_ADDR_00: {description: MAC Short Address, bitOffset: 0, bitWidth: 1}
+      SHORT_ADDR_01: {description: MAC Short Address, bitOffset: 1, bitWidth: 1}
+      SHORT_ADDR_02: {description: MAC Short Address, bitOffset: 2, bitWidth: 1}
+      SHORT_ADDR_03: {description: MAC Short Address, bitOffset: 3, bitWidth: 1}
+      SHORT_ADDR_04: {description: MAC Short Address, bitOffset: 4, bitWidth: 1}
+      SHORT_ADDR_05: {description: MAC Short Address, bitOffset: 5, bitWidth: 1}
+      SHORT_ADDR_06: {description: MAC Short Address, bitOffset: 6, bitWidth: 1}
+      SHORT_ADDR_07: {description: MAC Short Address, bitOffset: 7, bitWidth: 1}
+  SHORT_ADDR_1:
+    description: Transceiver MAC Short Address Register (High Byte)
+    addressOffset: 0xa3
+    fields:
+      SHORT_ADDR_17_10: {description: MAC Short Address, bitOffset: 0, bitWidth: 8}
+  PAN_ID_0:
+    description: Transceiver Personal Area Network ID Register (Low Byte)
+    addressOffset: 0xa4
+    fields:
+      PAN_ID_00: {description: MAC Personal Area Network ID, bitOffset: 0, bitWidth: 1}
+      PAN_ID_01: {description: MAC Personal Area Network ID, bitOffset: 1, bitWidth: 1}
+      PAN_ID_02: {description: MAC Personal Area Network ID, bitOffset: 2, bitWidth: 1}
+      PAN_ID_03: {description: MAC Personal Area Network ID, bitOffset: 3, bitWidth: 1}
+      PAN_ID_04: {description: MAC Personal Area Network ID, bitOffset: 4, bitWidth: 1}
+      PAN_ID_05: {description: MAC Personal Area Network ID, bitOffset: 5, bitWidth: 1}
+      PAN_ID_06: {description: MAC Personal Area Network ID, bitOffset: 6, bitWidth: 1}
+      PAN_ID_07: {description: MAC Personal Area Network ID, bitOffset: 7, bitWidth: 1}
+  PAN_ID_1:
+    description: Transceiver Personal Area Network ID Register (High Byte)
+    addressOffset: 0xa5
+    fields:
+      PAN_ID_17_10: {description: MAC Personal Area Network ID, bitOffset: 0, bitWidth: 8}
+  IEEE_ADDR_0:
+    description: Transceiver MAC IEEE Address Register 0
+    addressOffset: 0xa6
+    fields:
+      IEEE_ADDR_00: {description: MAC IEEE Address, bitOffset: 0, bitWidth: 1}
+      IEEE_ADDR_01: {description: MAC IEEE Address, bitOffset: 1, bitWidth: 1}
+      IEEE_ADDR_02: {description: MAC IEEE Address, bitOffset: 2, bitWidth: 1}
+      IEEE_ADDR_03: {description: MAC IEEE Address, bitOffset: 3, bitWidth: 1}
+      IEEE_ADDR_04: {description: MAC IEEE Address, bitOffset: 4, bitWidth: 1}
+      IEEE_ADDR_05: {description: MAC IEEE Address, bitOffset: 5, bitWidth: 1}
+      IEEE_ADDR_06: {description: MAC IEEE Address, bitOffset: 6, bitWidth: 1}
+      IEEE_ADDR_07: {description: MAC IEEE Address, bitOffset: 7, bitWidth: 1}
+  IEEE_ADDR_1:
+    description: Transceiver MAC IEEE Address Register 1
+    addressOffset: 0xa7
+    fields:
+      IEEE_ADDR_17_10: {description: MAC IEEE Address, bitOffset: 0, bitWidth: 8}
+  IEEE_ADDR_2:
+    description: Transceiver MAC IEEE Address Register 2
+    addressOffset: 0xa8
+    fields:
+      IEEE_ADDR_27_20: {description: MAC IEEE Address, bitOffset: 0, bitWidth: 8}
+  IEEE_ADDR_3:
+    description: Transceiver MAC IEEE Address Register 3
+    addressOffset: 0xa9
+    fields:
+      IEEE_ADDR_37_30: {description: MAC IEEE Address, bitOffset: 0, bitWidth: 8}
+  IEEE_ADDR_4:
+    description: Transceiver MAC IEEE Address Register 4
+    addressOffset: 0xaa
+    fields:
+      IEEE_ADDR_47_40: {description: MAC IEEE Address, bitOffset: 0, bitWidth: 8}
+  IEEE_ADDR_5:
+    description: Transceiver MAC IEEE Address Register 5
+    addressOffset: 0xab
+    fields:
+      IEEE_ADDR_57_50: {description: MAC IEEE Address, bitOffset: 0, bitWidth: 8}
+  IEEE_ADDR_6:
+    description: Transceiver MAC IEEE Address Register 6
+    addressOffset: 0xac
+    fields:
+      IEEE_ADDR_67_60: {description: MAC IEEE Address, bitOffset: 0, bitWidth: 8}
+  IEEE_ADDR_7:
+    description: Transceiver MAC IEEE Address Register 7
+    addressOffset: 0xad
+    fields:
+      IEEE_ADDR_77_70: {description: MAC IEEE Address, bitOffset: 0, bitWidth: 8}
+  XAH_CTRL_0:
+    description: Transceiver Extended Operating Mode Control Register
+    addressOffset: 0xae
+    fields:
+      SLOTTED_OPERATION: {description: Set Slotted Acknowledgment, bitOffset: 0, bitWidth: 1}
+      MAX_CSMA_RETRIES: {description: Maximum Number of CSMA-CA Procedure Repetition Attempts, bitOffset: 1, bitWidth: 3}
+      MAX_FRAME_RETRIES: {description: Maximum Number of Frame Re-transmission Attempts, bitOffset: 4, bitWidth: 4}
+  CSMA_SEED_0:
+    description: Transceiver CSMA-CA Random Number Generator Seed Register
+    addressOffset: 0xaf
+    fields:
+      CSMA_SEED_00: {description: Seed Value for CSMA Random Number Generator, bitOffset: 0, bitWidth: 1}
+      CSMA_SEED_01: {description: Seed Value for CSMA Random Number Generator, bitOffset: 1, bitWidth: 1}
+      CSMA_SEED_02: {description: Seed Value for CSMA Random Number Generator, bitOffset: 2, bitWidth: 1}
+      CSMA_SEED_03: {description: Seed Value for CSMA Random Number Generator, bitOffset: 3, bitWidth: 1}
+      CSMA_SEED_04: {description: Seed Value for CSMA Random Number Generator, bitOffset: 4, bitWidth: 1}
+      CSMA_SEED_05: {description: Seed Value for CSMA Random Number Generator, bitOffset: 5, bitWidth: 1}
+      CSMA_SEED_06: {description: Seed Value for CSMA Random Number Generator, bitOffset: 6, bitWidth: 1}
+      CSMA_SEED_07: {description: Seed Value for CSMA Random Number Generator, bitOffset: 7, bitWidth: 1}
+  CSMA_SEED_1:
+    description: Transceiver Acknowledgment Frame Control Register 2
+    addressOffset: 0xb0
+    fields:
+      CSMA_SEED_1: {description: Seed Value for CSMA Random Number Generator, bitOffset: 0, bitWidth: 3}
+      AACK_I_AM_COORD: {description: Set Personal Area Network Coordinator, bitOffset: 3, bitWidth: 1}
+      AACK_DIS_ACK: {description: Disable Acknowledgment Frame Transmission, bitOffset: 4, bitWidth: 1}
+      AACK_SET_PD: {description: Set Frame Pending Sub-field, bitOffset: 5, bitWidth: 1}
+      AACK_FVN_MODE: {description: Acknowledgment Frame Filter Mode, bitOffset: 6, bitWidth: 2}
+  CSMA_BE:
+    description: Transceiver CSMA-CA Back-off Exponent Control Register
+    addressOffset: 0xb1
+    fields:
+      MIN_BE: {description: Minimum Back-off Exponent, bitOffset: 0, bitWidth: 4}
+      MAX_BE: {description: Maximum Back-off Exponent, bitOffset: 4, bitWidth: 4}
+  TST_CTRL_DIGI:
+    description: Transceiver Digital Test Control Register
+    addressOffset: 0xb8
+    fields:
+      TST_CTRL_DIG: {description: Digital Test Controller Register, bitOffset: 0, bitWidth: 4}
+  TST_RX_LENGTH:
+    description: Transceiver Received Frame Length Register
+    addressOffset: 0xbd
+    fields:
+      RX_LENGTH: {description: Received Frame Length, bitOffset: 0, bitWidth: 8}
+  TRXFBST: {description: Start of frame buffer, addressOffset: 0xc2}
+  TRXFBEND: {description: End of frame buffer, addressOffset: 0x141}
+PARCR:
+  PALTU:
+    PALTU_MINUS_3US: [0, "-3us"]
+    PALTU_MINUS_2US: [1, "-2us"]
+    PALTU_MINUS_1US: [2, "-1us"]
+    PALTU_0US: [3, "0us"]
+    PALTU_1US: [4, "1us"]
+    PALTU_2US: [5, "2us"]
+    PALTU_3US: [6, "3us"]
+    PALTU_4US: [7, "4us"]
+  PALTD:
+    PALTD_MINUS_3US: [0, "-3us"]
+    PALTD_MINUS_2US: [1, "-2us"]
+    PALTD_MINUS_1US: [2, "-1us"]
+    PALTD_0US: [3, "0us"]
+    PALTD_1US: [4, "1us"]
+    PALTD_2US: [5, "2us"]
+    PALTD_3US: [6, "3us"]
+    PALTD_4US: [7, "4us"]
+AES_CTRL:
+  AES_DIR:
+    AES_DIR_ENC: [0, AES operation is encryption.]
+    AES_DIR_DEC: [1, AES operation is decryption.]
+  AES_MODE:
+    AES_MODE_ECB: [0, AES Mode is ECB (Electronic Code Book).]
+    AES_MODE_CBC: [1, AES Mode is CBC (Cipher Block Chaining).]
+TRX_STATUS:
+  TRX_STATUS:
+    P_ON: [0, P_ON]
+    BUSY_RX: [1, BUSY_RX]
+    BUSY_TX: [2, BUSY_TX]
+    RX_ON: [6, RX_ON]
+    TRX_OFF: [8, TRX_OFF]
+    PLL_ON: [9, PLL_ON]
+    SLEEP: [15, SLEEP]
+    BUSY_RX_AACK: [17, BUSY_RX_AACK]
+    BUSY_TX_ARET: [18, BUSY_TX_ARET]
+    RX_AACK_ON: [22, RX_AACK_ON]
+    TX_ARET_ON: [25, TX_ARET_ON]
+    STATE_TRANSITION_IN_PROGRESS: [31, STATE_TRANSITION_IN_PROGRESS]
+  TST_STATUS:
+    TST_DISABLED: [0, Test mode is disabled.]
+    TST_ENABLED: [1, Test mode is active.]
+  CCA_STATUS:
+    CCA_BUSY: [0, Channel indicated as busy.]
+    CCA_IDLE: [1, Channel indicated as idle.]
+  CCA_DONE:
+    CCA_NOT_FIN: [0, CCA calculation not finished]
+    CCA_FIN: [1, CCA calculation finished]
+TRX_STATE:
+  TRX_CMD:
+    CMD_NOP: [0, NOP]
+    CMD_TX_START: [2, TX_START]
+    CMD_FORCE_TRX_OFF: [3, FORCE_TRX_OFF]
+    CMD_FORCE_PLL_ON: [4, FORCE_PLL_ON]
+    CMD_RX_ON: [6, RX_ON]
+    CMD_TRX_OFF: [8, TRX_OFF]
+    CMD_PLL_ON: [9, PLL_ON (TX_ON)]
+    CMD_RX_AACK_ON: [22, RX_AACK_ON]
+    CMD_TX_ARET_ON: [25, TX_ARET_ON]
+  TRAC_STATUS:
+    TRAC_SUCCESS: [0, "SUCCESS (RX_AACK, TX_ARET)"]
+    TRAC_SUCCESS_DATA_PENDING: [1, SUCCESS_DATA_PENDING (TX_ARET)]
+    TRAC_SUCCESS_WAIT_FOR_ACK: [2, SUCCESS_WAIT_FOR_ACK (RX_AACK)]
+    TRAC_CHANNEL_ACCESS_FAILURE: [3, CHANNEL_ACCESS_FAILURE (TX_ARET)]
+    TRAC_NO_ACK: [5, NO_ACK (TX_ARET)]
+    TRAC_INVALID: [7, "INVALID (RX_AACK, TX_ARET)"]
+PHY_TX_PWR:
+  TX_PWR:
+    V3_5_DBM: [0, "3.5 dBm"]
+    V3_3_DBM: [1, "3.3 dBm"]
+    V2_8_DBM: [2, "2.8 dBm"]
+    V2_3_DBM: [3, "2.3 dBm"]
+    V1_8_DBM: [4, "1.8 dBm"]
+    V1_2_DBM: [5, "1.2 dBm"]
+    V0_5_DBM: [6, "0.5 dBm"]
+    MINUS_0_5_DBM: [7, "-0.5 dBm"]
+    MINUS_1_5_DBM: [8, "-1.5 dBm"]
+    MINUS_2_5_DBM: [9, "-2.5 dBm"]
+    MINUS_3_5_DBM: [10, "-3.5 dBm"]
+    MINUS_4_5_DBM: [11, "-4.5 dBm"]
+    MINUS_6_5_DBM: [12, "-6.5 dBm"]
+    MINUS_8_5_DBM: [13, "-8.5 dBm"]
+    MINUS_11_5_DBM: [14, "-11.5 dBm"]
+    MINUS_16_5_DBM: [15, "-16.5 dBm"]
+PHY_RSSI:
+  RSSI:
+    RSSI_MIN: [0, "Minimum RSSI value: P(RF) < -90 dBm"]
+    RSSI_MIN_PLUS_3dB: [1, "P(RF) = RSSI_BASE_VAL+3 · (RSSI-1) [dBm]"]
+    VAL_2: [2, "..."]
+    RSSI_MAX: [28, "Maximum RSSI value: P(RF) ≥ -10 dBm"]
+  RX_CRC_VALID:
+    CRC_INVALID: [0, CRC (FCS) not valid]
+    CRC_VALID: [1, CRC (FCS) valid]
+PHY_ED_LEVEL:
+  ED_LEVEL:
+    ED_MIN: [0, Minimum result of last ED measurement]
+    ED_MIN_PLUS_1dB: [1, "P(RF) = RSSI_BASE_VAL+ED [dBm]"]
+    VAL_0x02: [2, "..."]
+    ED_MAX: [84, Maximum result of last ED measurement]
+    ED_RESET: [255, Reset value]
+PHY_CC_CCA:
+  CHANNEL:
+    F_2405MHZ: [11, "2405 MHz"]
+    F_2410MHZ: [12, "2410 MHz"]
+    F_2415MHZ: [13, "2415 MHz"]
+    F_2420MHZ: [14, "2420 MHz"]
+    F_2425MHZ: [15, "2425 MHz"]
+    F_2430MHZ: [16, "2430 MHz"]
+    F_2435MHZ: [17, "2435 MHz"]
+    F_2440MHZ: [18, "2440 MHz"]
+    F_2445MHZ: [19, "2445 MHz"]
+    F_2450MHZ: [20, "2450 MHz"]
+    F_2455MHZ: [21, "2455 MHz"]
+    F_2460MHZ: [22, "2460 MHz"]
+    F_2465MHZ: [23, "2465 MHz"]
+    F_2470MHZ: [24, "2470 MHz"]
+    F_2475MHZ: [25, "2475 MHz"]
+    F_2480MHZ: [26, "2480 MHz"]
+  CCA_MODE:
+    CCA_CS_OR_ED: [0, "Mode 3a, Carrier sense OR energy above threshold"]
+    CCA_ED: [1, "Mode 1, Energy above threshold"]
+    CCA_CS: [2, "Mode 2, Carrier sense only"]
+    CCA_CS_AND_ED: [3, "Mode 3b, Carrier sense AND energy above threshold"]
+RX_CTRL:
+  PDT_THRES:
+    PDT_THRES_ANT_DIV_OFF: [7, "Reset value, to be used if Antenna Diversity algorithm is disabled"]
+    PDT_THRES_ANT_DIV_ON: [3, Recommended correlator threshold for Antenna Diversity operation]
+SFD_VALUE:
+  SFD_VALUE:
+    IEEE_SFD: [167, IEEE 802.15.4 compliant value of the SFD]
+TRX_CTRL_2:
+  OQPSK_DATA_RATE:
+    RATE_250KB: [0, "250 kb/s (IEEE 802.15.4 compliant)"]
+    RATE_500KB: [1, "500 kb/s"]
+    RATE_1000KB: [2, "1000 kb/s"]
+    RATE_2000KB: [3, "2000 kb/s"]
+ANT_DIV:
+  ANT_CTRL:
+    ANT_1: [1, "Antenna 1: DIG1=H, DIG2=L"]
+    ANT_0: [2, "Antenna 0: DIG1=L, DIG2=H"]
+    ANT_RESET: [3, "Default value for ANT_EXT_SW_EN=0; Mandatory setting for applications not using Antenna Diversity"]
+  ANT_EXT_SW_EN:
+    ANT_DIV_EXT_SW_DIS: [0, Antenna Diversity RF switch control disabled]
+    ANT_DIV_EXT_SW_EN: [1, Antenna Diversity RF switch control enabled]
+  ANT_DIV_EN:
+    ANTENNA_DIVERSITY_ALGORITHM_DISABLED: [0, Antenna Diversity algorithm disabled]
+    ANTENNA_DIVERSITY_ALGORITHM_ENABLED: [1, Antenna Diversity algorithm enabled]
+  ANT_SEL:
+    ANTENNA_0: [0, Antenna 0]
+    ANTENNA_1: [1, Antenna 1]
+VREG_CTRL:
+  DVDD_OK:
+    DIGITAL_VOLTAGE_REGULATOR_DISABLED_OR_SUPPLY_VOLTAGE_NOT_STABLE: [0, Digital voltage regulator disabled or supply voltage not stable]
+    DIGITAL_SUPPLY_VOLTAGE_HAS_SETTLED: [1, Digital supply voltage has settled]
+  DVREG_EXT:
+    DVDD_INT: [0, Internal DVDD voltage regulator for the digital section is enabled.]
+    DVDD_EXT: [1, "Internal DVDD voltage regulator is disabled; use external regulated 1.8V supply voltage for the digital section."]
+  AVDD_OK:
+    ANALOG_VOLTAGE_REGULATOR_DISABLED_OR_SUPPLY_VOLTAGE_NOT_STABLE: [0, Analog voltage regulator disabled or supply voltage not stable]
+    ANALOG_SUPPLY_VOLTAGE_HAS_SETTLED: [1, Analog supply voltage has settled]
+  AVREG_EXT:
+    AVDD_INT: [0, Internal AVDD voltage regulator for the analog section is enabled.]
+    AVDD_EXT: [1, "Internal AVDD voltage regulator is disabled; use external regulated 1.8V supply voltage for the analog section."]
+BATMON:
+  BATMON_VTH:
+    V2_550V_1_70V_BATMON_HR_1_0: [0, "2.550V / 1.70V (BATMON_HR=1/0)"]
+    V2_625V_1_75V_BATMON_HR_1_0: [1, "2.625V / 1.75V (BATMON_HR=1/0)"]
+    V2_700V_1_80V_BATMON_HR_1_0: [2, "2.700V / 1.80V (BATMON_HR=1/0)"]
+    V2_775V_1_85V_BATMON_HR_1_0: [3, "2.775V / 1.85V (BATMON_HR=1/0)"]
+    V2_850V_1_90V_BATMON_HR_1_0: [4, "2.850V / 1.90V (BATMON_HR=1/0)"]
+    V2_925V_1_95V_BATMON_HR_1_0: [5, "2.925V / 1.95V (BATMON_HR=1/0)"]
+    V3_000V_2_00V_BATMON_HR_1_0: [6, "3.000V / 2.00V (BATMON_HR=1/0)"]
+    V3_075V_2_05V_BATMON_HR_1_0: [7, "3.075V / 2.05V (BATMON_HR=1/0)"]
+    V3_150V_2_10V_BATMON_HR_1_0: [8, "3.150V / 2.10V (BATMON_HR=1/0)"]
+    V3_225V_2_15V_BATMON_HR_1_0: [9, "3.225V / 2.15V (BATMON_HR=1/0)"]
+    V3_300V_2_20V_BATMON_HR_1_0: [10, "3.300V / 2.20V (BATMON_HR=1/0)"]
+    V3_375V_2_25V_BATMON_HR_1_0: [11, "3.375V / 2.25V (BATMON_HR=1/0)"]
+    V3_450V_2_30V_BATMON_HR_1_0: [12, "3.450V / 2.30V (BATMON_HR=1/0)"]
+    V3_525V_2_35V_BATMON_HR_1_0: [13, "3.525V / 2.35V (BATMON_HR=1/0)"]
+    V3_600V_2_40V_BATMON_HR_1_0: [14, "3.600V / 2.40V (BATMON_HR=1/0)"]
+    V3_675V_2_45V_BATMON_HR_1_0: [15, "3.675V / 2.45V (BATMON_HR=1/0)"]
+  BATMON_HR:
+    BATMON_HR_DIS: [0, "Enables the low range, see BATMON_VTH"]
+    BATMON_HR_EN: [1, "Enables the high range, see BATMON_VTH"]
+  BATMON_OK:
+    THE_BATTERY_VOLTAGE_IS_BELOW_THE_THRESHOLD: [0, The battery voltage is below the threshold.]
+    THE_BATTERY_VOLTAGE_IS_ABOVE_THE_THRESHOLD: [1, The battery voltage is above the threshold.]
+XOSC_CTRL:
+  XTAL_TRIM:
+    XTAL_TRIM_MIN: [0, "0.0 pF, trimming capacitors disconnected"]
+    VAL_0x1: [1, "0.3 pF, trimming capacitor switched on"]
+    VAL_0x2: [2, "..."]
+    XTAL_TRIM_MAX: [15, "4.5 pF, trimming capacitor switched on"]
+  XTAL_MODE:
+    INTERNAL_CRYSTAL_OSCILLATOR_DISABLED_USE_EXTERNAL_REFERENCE_FREQUENCY: [4, "Internal crystal oscillator disabled; use external reference frequency."]
+    INTERNAL_CRYSTAL_OSCILLATOR_ENABLED_AMPLITUDE_REGULATION_OF_OSCILLATION_ENABLED: [15, "Internal crystal oscillator enabled; amplitude regulation of oscillation enabled."]
+RX_SYN:
+  RX_PDT_LEVEL:
+    RX_PDT_LEVEL_MIN: [0, "RX_THRES ≤ RSSI_BASE_VAL (Reset value); RSSI value not considered"]
+    VAL_0x1: [1, "RX_THRES > RSSI_BASE_VAL + 0 · 3; RSSI > -90 dBm"]
+    VAL_0x2: [2, "..."]
+    VAL_0xE: [14, "RX_THRES > RSSI_BASE_VAL + 13 · 3; RSSI > -51 dBm"]
+    RX_PDT_LEVEL_MAX: [15, "RX_THRES > RSSI_BASE_VAL + 14 · 3; RSSI > -48 dBm"]
+TRX_RPC:
+  RX_RPC_CTRL:
+    ACTIVATES_MINIMUM_POWER_SAVING_BEHAVIOUR_FOR_SMART_RECEIVING_MODE: [0, Activates minimum power saving behaviour for smart receiving mode]
+    ACTIVATES_MAXIMUM_POWER_SAVING_BEHAVIOUR_FOR_SMART_RECEIVING_MODE: [3, Activates maximum power saving behaviour for smart receiving mode]
+XAH_CTRL_1:
+  AACK_ACK_TIME:
+    AACK_ACK_TIME_12_SYM: [0, "12 symbols acknowledgment time"]
+    AACK_ACK_TIME_2_SYM: [1, "2 symbols acknowledgment time"]
+PART_NUM:
+  PART_NUM:
+    P_ATmega128RFA1: [131, ATmega128RFA1 part number]
+    P_RFA2: [147, RFA2 family]
+    P_RFR2: [148, RFR2 family]
+MAN_ID_1:
+  MAN_ID_17_10:
+    ATMEL_BYTE_1: [0, "Atmel JEDEC manufacturer ID, bits [15:8] of 32 bit manufacturer ID: 00 00 00 1F"]
+XAH_CTRL_0:
+  SLOTTED_OPERATION:
+    SLOTTED_OP_DIS: [0, The radio transceiver operates in unslotted mode. An acknowledgment frame is automatically sent if requested.]
+    SLOTTED_OP_EN: [1, The transmission of an acknowledgment frame has to be controlled by the microcontroller.]
+  MAX_CSMA_RETRIES:
+    NO_REPETITION_OF_CSMA_CA_PROCEDURE: [0, No repetition of CSMA-CA procedure]
+    ONE_REPETITION_OF_CSMA_CA_PROCEDURE: [1, One repetition of CSMA-CA procedure]
+    FIVE_REPETITIONS_HIGHEST_IEEE_802_15_4_COMPLIANT_VALUE: [5, Five repetitions (highest IEEE 802.15.4 compliant value)]
+    IMMEDIATE_FRAME_RE_TRANSMISSION_WITHOUT_PERFORMING_CSMA_CA: [7, Immediate frame re-transmission without performing CSMA-CA]
+  MAX_FRAME_RETRIES:
+    RETRANSMISSION_OF_FRAME_IS_NOT_ATTEMPTED: [0, Retransmission of frame is not attempted.]
+    RETRANSMISSION_OF_FRAME_IS_ATTEMPTED_ONCE: [1, Retransmission of frame is attempted once.]
+    RETRANSMISSION_OF_FRAME_IS_ATTEMPTED_15_TIMES: [15, Retransmission of frame is attempted 15 times.]
+CSMA_SEED_1:
+  AACK_FVN_MODE:
+    ACKNOWLEDGE_FRAMES_WITH_VERSION_NUMBER_0: [0, Acknowledge frames with version number 0]
+    ACKNOWLEDGE_FRAMES_WITH_VERSION_NUMBER_0_OR_1: [1, Acknowledge frames with version number 0 or 1]
+    ACKNOWLEDGE_FRAMES_WITH_VERSION_NUMBER_0_OR_1_OR_2: [2, Acknowledge frames with version number 0 or 1 or 2]
+    ACKNOWLEDGE_FRAMES_INDEPENDENT_OF_FRAME_VERSION_NUMBER: [3, Acknowledge frames independent of frame version number]
+CSMA_BE:
+  MIN_BE:
+    MINIMUM_VALUE_OF_MINIMUM_BACK_OFF_EXPONENT: [0, Minimum value of minimum back-off exponent.]
+    MAXIMUM_VALUE_OF_MINIMUM_BACK_OFF_EXPONENT_MIN_BE_MUST_BE_SMALLER_OR_EQUAL_TO_MAX_BE: [8, Maximum value of minimum back-off exponent. MIN_BE must be smaller or equal to MAX_BE.]
+  MAX_BE:
+    THIS_VALUE_IS_NOT_VALID_FOR_THE_MAXIMUM_BACK_OFF_EXPONENT: [1, This value is not valid for the maximum back-off exponent.]
+    THIS_VALUE_IS_NOT_VALID_FOR_THE_MAXIMUM_BACK_OFF_EXPONENT_V2: [2, This value is not valid for the maximum back-off exponent.]
+    MINIMUM_IEEE_COMPLIANT_VALUE_FOR_THE_MAXIMUM_BACK_OFF_EXPONENT: [3, "Minimum, IEEE compliant value for the maximum back-off exponent."]
+    MAXIMUM_IEEE_COMPLIANT_VALUE_FOR_THE_MAXIMUM_BACK_OFF_EXPONENT: [8, "Maximum, IEEE compliant value for the maximum back-off exponent."]
+TST_CTRL_DIGI:
+  TST_CTRL_DIG:
+    NORMAL_NO_TEST_IS_ACTIVE: [0, NORMAL (no test is active)]
+    TST_CONT_TX_CONTINUOUS_TRANSMIT: [15, TST_CONT_TX (continuous transmit)]

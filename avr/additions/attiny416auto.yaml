@@ -1,0 +1,418 @@
+# SPDX-License-Identifier: Apache-2.0
+# source: The device file of the ATtiny416 of Microchip, and what the header of
+#   avr-libc 2.3.2 (commit in sources.json) says differently: oscillator, brown-out
+#   levels, signature.
+# status: unverified
+# owner: Ada-Machine-Org
+_svd: ../device.svd
+_modify:
+  name: ATtiny416auto
+  series: AVR TINY
+  version: "avr-libc 2.3.2"
+  description: "ATtiny416auto, AVR8X"
+  licenseText: "Copyright (c) Microchip Technology Inc., addresses and bits from avr-libc. SPDX-License-Identifier: Apache-2.0"
+_add:
+  VPORTA: {description: Virtual Ports, groupName: VPORT, baseAddress: 0x0000, addressBlock: {offset: 0x0, size: 0x4, usage: registers}}
+  VPORTB: {derivedFrom: VPORTA, baseAddress: 0x0004}
+  VPORTC: {derivedFrom: VPORTA, baseAddress: 0x0008}
+  GPIO: {description: General Purpose IO, groupName: GPIO, baseAddress: 0x001c, addressBlock: {offset: 0x0, size: 0x4, usage: registers}}
+  CPU: {description: CPU, groupName: CPU, baseAddress: 0x0030, addressBlock: {offset: 0x0, size: 0x10, usage: registers}}
+  RSTCTRL: {description: Reset controller, groupName: RSTCTRL, baseAddress: 0x0040, addressBlock: {offset: 0x0, size: 0x4, usage: registers}}
+  SLPCTRL: {description: Sleep Controller, groupName: SLPCTRL, baseAddress: 0x0050, addressBlock: {offset: 0x0, size: 0x2, usage: registers}}
+  CLKCTRL: {description: Clock controller, groupName: CLKCTRL, baseAddress: 0x0060, addressBlock: {offset: 0x0, size: 0x20, usage: registers}}
+  BOD:
+    description: Bod interface
+    groupName: BOD
+    baseAddress: 0x0080
+    addressBlock: {offset: 0x0, size: 0x10, usage: registers}
+    interrupts:
+      BOD_VLM: {value: 2}
+  VREF: {description: Voltage reference, groupName: VREF, baseAddress: 0x00a0, addressBlock: {offset: 0x0, size: 0x2, usage: registers}}
+  WDT: {description: Watch-Dog Timer, groupName: WDT, baseAddress: 0x0100, addressBlock: {offset: 0x0, size: 0x2, usage: registers}}
+  CPUINT: {description: Interrupt Controller, groupName: CPUINT, baseAddress: 0x0110, addressBlock: {offset: 0x0, size: 0x4, usage: registers}}
+  CRCSCAN:
+    description: CRCSCAN
+    groupName: CRCSCAN
+    baseAddress: 0x0120
+    addressBlock: {offset: 0x0, size: 0x4, usage: registers}
+    interrupts:
+      CRCSCAN_NMI: {value: 1}
+  RTC:
+    description: Real-Time Counter
+    groupName: RTC
+    baseAddress: 0x0140
+    addressBlock: {offset: 0x0, size: 0x20, usage: registers}
+    interrupts:
+      RTC_CNT: {value: 6}
+      RTC_PIT: {value: 7}
+  EVSYS: {description: Event System, groupName: EVSYS, baseAddress: 0x0180, addressBlock: {offset: 0x0, size: 0x40, usage: registers}}
+  CCL: {description: Configurable Custom Logic, groupName: CCL, baseAddress: 0x01c0, addressBlock: {offset: 0x0, size: 0x10, usage: registers}}
+  PORTMUX: {description: Port Multiplexer, groupName: PORTMUX, baseAddress: 0x0200, addressBlock: {offset: 0x0, size: 0x10, usage: registers}}
+  PORTA:
+    description: I/O Ports
+    groupName: PORT
+    baseAddress: 0x0400
+    addressBlock: {offset: 0x0, size: 0x20, usage: registers}
+    interrupts:
+      PORTA_PORT: {value: 3}
+  PORTB:
+    derivedFrom: PORTA
+    baseAddress: 0x0420
+    interrupts:
+      PORTB_PORT: {value: 4}
+  PORTC:
+    derivedFrom: PORTA
+    baseAddress: 0x0440
+    interrupts:
+      PORTC_PORT: {value: 5}
+  ADC0:
+    description: Analog to Digital Converter
+    groupName: ADC
+    baseAddress: 0x0600
+    addressBlock: {offset: 0x0, size: 0x18, usage: registers}
+    interrupts:
+      ADC0_RESRDY: {value: 17}
+      ADC0_WCOMP: {value: 18}
+  AC0:
+    description: Analog Comparator
+    groupName: AC
+    baseAddress: 0x0670
+    addressBlock: {offset: 0x0, size: 0x8, usage: registers}
+    interrupts:
+      AC0_AC: {value: 16}
+  DAC0: {description: Digital to Analog Converter, groupName: DAC, baseAddress: 0x0680, addressBlock: {offset: 0x0, size: 0x4, usage: registers}}
+  USART0:
+    description: Universal Synchronous and Asynchronous Receiver and Transmitter
+    groupName: USART
+    baseAddress: 0x0800
+    addressBlock: {offset: 0x0, size: 0x10, usage: registers}
+    interrupts:
+      USART0_RXC: {value: 22}
+      USART0_DRE: {value: 23}
+      USART0_TXC: {value: 24}
+  TWI0:
+    description: Two-Wire Interface
+    groupName: TWI
+    baseAddress: 0x0810
+    addressBlock: {offset: 0x0, size: 0x10, usage: registers}
+    interrupts:
+      TWI0_TWIS: {value: 19}
+      TWI0_TWIM: {value: 20}
+  SPI0:
+    description: Serial Peripheral Interface
+    groupName: SPI
+    baseAddress: 0x0820
+    addressBlock: {offset: 0x0, size: 0x8, usage: registers}
+    interrupts:
+      SPI0_INT: {value: 21}
+  TCA0: {description: "16-bit Timer/Counter Type A", groupName: TCA, baseAddress: 0x0a00, addressBlock: {offset: 0x0, size: 0x40, usage: registers}}
+  TCB0:
+    description: "16-bit Timer Type B"
+    groupName: TCB
+    baseAddress: 0x0a40
+    addressBlock: {offset: 0x0, size: 0x10, usage: registers}
+    interrupts:
+      TCB0_INT: {value: 13}
+  TCD0:
+    description: Timer Counter D
+    groupName: TCD
+    baseAddress: 0x0a80
+    addressBlock: {offset: 0x0, size: 0x40, usage: registers}
+    interrupts:
+      TCD0_OVF: {value: 14}
+      TCD0_TRIG: {value: 15}
+  SYSCFG: {description: System Configuration Registers, groupName: SYSCFG, baseAddress: 0x0f00, addressBlock: {offset: 0x0, size: 0x20, usage: registers}}
+  NVMCTRL:
+    description: Non-volatile Memory Controller
+    groupName: NVMCTRL
+    baseAddress: 0x1000
+    addressBlock: {offset: 0x0, size: 0x10, usage: registers}
+    interrupts:
+      NVMCTRL_EE: {value: 25}
+  SIGROW: {description: Signature row, groupName: SIGROW, baseAddress: 0x1100, addressBlock: {offset: 0x0, size: 0x40, usage: registers}}
+  FUSE: {description: Fuses, groupName: FUSE, baseAddress: 0x1280, addressBlock: {offset: 0x0, size: 0x9, usage: registers}}
+  LOCKBIT: {description: Lockbit, groupName: LOCKBIT, baseAddress: 0x128a, addressBlock: {offset: 0x0, size: 0x1, usage: registers}}
+  USERROW: {description: User Row, groupName: USERROW, baseAddress: 0x1300, addressBlock: {offset: 0x0, size: 0x20, usage: registers}}
+VPORTA:
+  _include:
+    - ../peripherals/vport/dir.yaml
+GPIO:
+  _include:
+    - ../peripherals/gpio/gpior0.yaml
+CPU:
+  _include:
+    - ../peripherals/cpu/ccp.yaml
+    - ../peripherals/cpu/spl.yaml
+RSTCTRL:
+  _include:
+    - ../peripherals/rstctrl/rstfr.yaml
+SLPCTRL:
+  _include:
+    - ../peripherals/slpctrl/ctrla.yaml
+CLKCTRL:
+  _include:
+    - ../peripherals/clkctrl/osc20mctrla.yaml
+    - ../peripherals/clkctrl/mclkctrlb-attiny202.yaml
+    - ../peripherals/clkctrl/osc20mcalibb.yaml
+    - ../peripherals/clkctrl/mclklock-attiny202.yaml
+    - ../peripherals/clkctrl/xosc32kctrla.yaml
+  _add:
+    MCLKCTRLA:
+      description: MCLK Control A
+      addressOffset: 0x0
+      resetValue: 0x0
+      fields:
+        CLKSEL: {description: Clock select, bitOffset: 0, bitWidth: 2, access: read-write}
+        CLKOUT: {description: System clock out, bitOffset: 7, bitWidth: 1, access: read-write}
+    MCLKSTATUS:
+      description: MCLK Status
+      addressOffset: 0x3
+      access: read-only
+      resetValue: 0x0
+      fields:
+        SOSC: {description: System Oscillator changing, bitOffset: 0, bitWidth: 1, access: read-only}
+        OSC20MS: {description: "16MHz oscillator status", bitOffset: 4, bitWidth: 1, access: read-only}
+        OSC32KS: {description: "32KHz oscillator status", bitOffset: 5, bitWidth: 1, access: read-only}
+        XOSC32KS: {description: "32.768 kHz Crystal Oscillator status", bitOffset: 6, bitWidth: 1, access: read-only}
+        EXTS: {description: External Clock status, bitOffset: 7, bitWidth: 1, access: read-only}
+  MCLKCTRLA:
+    CLKSEL:
+      OSC20M: [0, "16MHz internal oscillator"]
+      OSCULP32K: [1, "32KHz internal Ultra Low Power oscillator"]
+      XOSC32K: [2, "32.768kHz external crystal oscillator"]
+      EXTCLK: [3, External clock]
+BOD:
+  _include:
+    - ../peripherals/bod/vlmctrla.yaml
+    - ../peripherals/bod/ctrla-attiny202.yaml
+  _add:
+    CTRLB:
+      description: Control B
+      addressOffset: 0x1
+      resetValue: 0x0
+      fields:
+        LVL: {description: Bod level, bitOffset: 0, bitWidth: 3, access: read-only}
+  CTRLB:
+    LVL:
+      BODLEVEL2: [2, "2.6 V"]
+      BODLEVEL7: [7, "4.2 V"]
+VREF:
+  _include:
+    - ../peripherals/vref/ctrla-attiny202.yaml
+    - ../peripherals/vref/ctrlb-attiny202.yaml
+WDT:
+  _include:
+    - ../peripherals/wdt/status.yaml
+    - ../peripherals/wdt/ctrla-attiny202.yaml
+CPUINT:
+  _include:
+    - ../peripherals/cpuint/ctrla.yaml
+    - ../peripherals/cpuint/status.yaml
+CRCSCAN:
+  _include:
+    - ../peripherals/crcscan/ctrla.yaml
+    - ../peripherals/crcscan/ctrlb.yaml
+    - ../peripherals/crcscan/status-attiny202.yaml
+RTC:
+  _include:
+    - ../peripherals/rtc/intctrl.yaml
+    - ../peripherals/rtc/ctrla-attiny202.yaml
+    - ../peripherals/rtc/clksel.yaml
+    - ../peripherals/rtc/status-attiny202.yaml
+EVSYS:
+  _include:
+    - ../peripherals/evsys/asyncuser0-attiny204.yaml
+    - ../peripherals/evsys/asyncch0.yaml
+    - ../peripherals/evsys/asyncstrobe.yaml
+    - ../peripherals/evsys/syncuser0-attiny204.yaml
+    - ../peripherals/evsys/asyncch2.yaml
+    - ../peripherals/evsys/syncch1.yaml
+CCL:
+  _include:
+    - ../peripherals/ccl/lut0ctrlb.yaml
+    - ../peripherals/ccl/seqctrl0-attiny202.yaml
+    - ../peripherals/ccl/truth0.yaml
+    - ../peripherals/ccl/ctrla.yaml
+PORTMUX:
+  _include:
+    - ../peripherals/portmux/ctrla.yaml
+    - ../peripherals/portmux/ctrld.yaml
+    - ../peripherals/portmux/ctrlc-attiny204.yaml
+    - ../peripherals/portmux/ctrlb-attiny204.yaml
+PORTA:
+  _include:
+    - ../peripherals/port/dir.yaml
+ADC0:
+  _include:
+    - ../peripherals/adc/ctrla.yaml
+    - ../peripherals/adc/ctrlc-attiny202.yaml
+    - ../peripherals/adc/calib.yaml
+    - ../peripherals/adc/sampctrl-attiny202.yaml
+AC0:
+  _include:
+    - ../peripherals/ac/intctrl.yaml
+    - ../peripherals/ac/ctrla.yaml
+    - ../peripherals/ac/muxctrla-attiny416.yaml
+DAC0:
+  _include:
+    - ../peripherals/dac/ctrla.yaml
+USART0:
+  _include:
+    - ../peripherals/usart/rxdatal.yaml
+    - ../peripherals/usart/status.yaml
+TWI0:
+  _include:
+    - ../peripherals/twi/dbgctrl.yaml
+    - ../peripherals/twi/ctrla.yaml
+SPI0:
+  _include:
+    - ../peripherals/spi/ctrlb.yaml
+    - ../peripherals/spi/intflags.yaml
+    - ../peripherals/spi/ctrla-atmega3208.yaml
+TCA0:
+  _include:
+    - ../peripherals/tca/split.yaml
+    - ../peripherals/tca/single-attiny202.yaml
+    - ../peripherals/tca/interrupts-attiny202.yaml
+TCB0:
+  _include:
+    - ../peripherals/tcb/ctrlb.yaml
+    - ../peripherals/tcb/ctrla.yaml
+TCD0:
+  _include:
+    - ../peripherals/tcd/ctrlb.yaml
+    - ../peripherals/tcd/ctrle.yaml
+  _add:
+    CTRLA:
+      description: Control A
+      addressOffset: 0x0
+      resetValue: 0x0
+      fields:
+        ENABLE: {description: Enable, bitOffset: 0, bitWidth: 1, access: read-write}
+        SYNCPRES: {description: Syncronization prescaler, bitOffset: 1, bitWidth: 2, access: read-write}
+        CNTPRES: {description: counter prescaler, bitOffset: 3, bitWidth: 2, access: read-write}
+        CLKSEL: {description: clock select, bitOffset: 5, bitWidth: 2, access: read-write}
+  CTRLA:
+    SYNCPRES:
+      DIV1: [0, Selevted clock source divided by 1]
+      DIV2: [1, Selevted clock source divided by 2]
+      DIV4: [2, Selevted clock source divided by 4]
+      DIV8: [3, Selevted clock source divided by 8]
+    CNTPRES:
+      DIV1: [0, Sync clock divided by 1]
+      DIV4: [1, Sync clock divided by 4]
+      DIV32: [2, Sync clock divided by 32]
+    CLKSEL:
+      V20MHZ: [0, "OSC20M, which has 16 MHz here"]
+      EXTCLK: [2, External clock]
+      SYSCLK: [3, System clock]
+SYSCFG:
+  _include:
+    - ../peripherals/syscfg/revid.yaml
+    - ../peripherals/syscfg/extbrk.yaml
+NVMCTRL:
+  _include:
+    - ../peripherals/nvmctrl/ctrla.yaml
+    - ../peripherals/nvmctrl/status.yaml
+SIGROW:
+  _include:
+    - ../peripherals/sigrow/deviceid0.yaml
+    - ../peripherals/sigrow/osc16err3v.yaml
+FUSE:
+  _include:
+    - ../peripherals/fuse/syscfg0-attiny202.yaml
+    - ../peripherals/fuse/tcd0cfg.yaml
+  _add:
+    WDTCFG:
+      description: Watchdog Configuration
+      addressOffset: 0x0
+      resetValue: 0x0
+      fields:
+        PERIOD: {description: Watchdog Timeout Period, bitOffset: 0, bitWidth: 4, access: read-write}
+        WINDOW: {description: Watchdog Window Timeout Period, bitOffset: 4, bitWidth: 4, access: read-write}
+    BODCFG:
+      description: BOD Configuration
+      addressOffset: 0x1
+      resetValue: 0x0
+      fields:
+        SLEEP: {description: BOD Operation in Sleep Mode, bitOffset: 0, bitWidth: 2, access: read-write}
+        ACTIVE: {description: BOD Operation in Active Mode, bitOffset: 2, bitWidth: 2, access: read-write}
+        SAMPFREQ: {description: BOD Sample Frequency, bitOffset: 4, bitWidth: 1, access: read-write}
+        LVL: {description: BOD Level, bitOffset: 5, bitWidth: 3, access: read-write}
+    OSCCFG:
+      description: Oscillator Configuration
+      addressOffset: 0x2
+      resetValue: 0x7d
+      fields:
+        FREQSEL: {description: Frequency Select, bitOffset: 0, bitWidth: 2, access: read-write}
+        OSCLOCK: {description: Oscillator Lock, bitOffset: 7, bitWidth: 1, access: read-write}
+    SYSCFG1:
+      description: System Configuration 1
+      addressOffset: 0x6
+      resetValue: 0xff
+      fields:
+        SUT: {description: Startup Time, bitOffset: 0, bitWidth: 3, access: read-write}
+    APPEND: {description: Application Code Section End, addressOffset: 0x7, resetValue: 0x0}
+    BOOTEND: {description: Boot Section End, addressOffset: 0x8, resetValue: 0x0}
+  WDTCFG:
+    PERIOD:
+      "OFF": [0, Watch-Dog timer Off]
+      V8CLK: [1, "8 cycles (8ms)"]
+      V16CLK: [2, "16 cycles (16ms)"]
+      V32CLK: [3, "32 cycles (32ms)"]
+      V64CLK: [4, "64 cycles (64ms)"]
+      V128CLK: [5, "128 cycles (0.128s)"]
+      V256CLK: [6, "256 cycles (0.256s)"]
+      V512CLK: [7, "512 cycles (0.512s)"]
+      V1KCLK: [8, "1K cycles (1.0s)"]
+      V2KCLK: [9, "2K cycles (2.0s)"]
+      V4KCLK: [10, "4K cycles (4.1s)"]
+      V8KCLK: [11, "8K cycles (8.2s)"]
+    WINDOW:
+      "OFF": [0, Window mode off]
+      V8CLK: [1, "8 cycles (8ms)"]
+      V16CLK: [2, "16 cycles (16ms)"]
+      V32CLK: [3, "32 cycles (32ms)"]
+      V64CLK: [4, "64 cycles (64ms)"]
+      V128CLK: [5, "128 cycles (0.128s)"]
+      V256CLK: [6, "256 cycles (0.256s)"]
+      V512CLK: [7, "512 cycles (0.512s)"]
+      V1KCLK: [8, "1K cycles (1.0s)"]
+      V2KCLK: [9, "2K cycles (2.0s)"]
+      V4KCLK: [10, "4K cycles (4.1s)"]
+      V8KCLK: [11, "8K cycles (8.2s)"]
+  BODCFG:
+    SLEEP:
+      DIS: [0, Disabled]
+      ENABLED: [1, Enabled]
+      SAMPLED: [2, Sampled]
+    ACTIVE:
+      DIS: [0, Disabled]
+      ENABLED: [1, Enabled]
+      SAMPLED: [2, Sampled]
+      ENWAKE: [3, Enabled with wake-up halted until BOD is ready]
+    SAMPFREQ:
+      V1KHz: [0, "1kHz sampling frequency"]
+      V125Hz: [1, "125Hz sampling frequency"]
+    LVL:
+      BODLEVEL2: [2, "2.6 V"]
+      BODLEVEL7: [7, "4.2 V"]
+  OSCCFG:
+    FREQSEL:
+      V16MHZ: [1, "16 MHz"]
+  SYSCFG1:
+    SUT:
+      V0MS: [0, "0 ms"]
+      V1MS: [1, "1 ms"]
+      V2MS: [2, "2 ms"]
+      V4MS: [3, "4 ms"]
+      V8MS: [4, "8 ms"]
+      V16MS: [5, "16 ms"]
+      V32MS: [6, "32 ms"]
+      V64MS: [7, "64 ms"]
+LOCKBIT:
+  _include:
+    - ../peripherals/lockbit/lockbit-attiny202.yaml
+USERROW:
+  _include:
+    - ../peripherals/userrow/userrow0.yaml

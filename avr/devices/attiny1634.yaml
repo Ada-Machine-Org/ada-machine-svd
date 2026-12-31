@@ -1,0 +1,93 @@
+# SPDX-License-Identifier: Apache-2.0
+# Made by tools/import_avr.py. Do not edit: corrections go into patches/.
+_svd: ../device.svd
+_modify:
+  name: ATtiny1634
+  series: tinyAVR
+  version: "3.4.278"
+  description: "ATtiny1634, AVR8"
+_add:
+  ADC: {description: Analog-to-Digital Converter, groupName: ADC, baseAddress: 0x0020, addressBlock: {offset: 0x0, size: 0x43, usage: registers}}
+  AC: {description: Analog Comparator, groupName: AC, baseAddress: 0x0025, addressBlock: {offset: 0x0, size: 0x2, usage: registers}}
+  PORTC: {description: I/O Port, groupName: PORT, baseAddress: 0x0027, addressBlock: {offset: 0x0, size: 0xd, usage: registers}}
+  PORTB: {description: I/O Port, groupName: PORT, baseAddress: 0x002b, addressBlock: {offset: 0x0, size: 0x9, usage: registers}}
+  PORTA: {description: I/O Port, groupName: PORT, baseAddress: 0x002f, addressBlock: {offset: 0x0, size: 0x5, usage: registers}}
+  CPU: {description: CPU Registers, groupName: CPU, baseAddress: 0x0034, addressBlock: {offset: 0x0, size: 0x33, usage: registers}}
+  TC0: {description: "Timer/Counter, 8-bit", groupName: TC8, baseAddress: 0x0037, addressBlock: {offset: 0x0, size: 0x31, usage: registers}}
+  EEPROM: {description: EEPROM, groupName: EEPROM, baseAddress: 0x003c, addressBlock: {offset: 0x0, size: 0x4, usage: registers}}
+  USART0: {description: USART, groupName: USART, baseAddress: 0x0040, addressBlock: {offset: 0x0, size: 0x7, usage: registers}}
+  EXINT: {description: External Interrupts, groupName: EXINT, baseAddress: 0x0047, addressBlock: {offset: 0x0, size: 0x16, usage: registers}}
+  USI: {description: Universal Serial Interface, groupName: USI, baseAddress: 0x004a, addressBlock: {offset: 0x0, size: 0x4, usage: registers}}
+  WDT: {description: Watchdog Timer, groupName: WDT, baseAddress: 0x0050, addressBlock: {offset: 0x0, size: 0x1, usage: registers}}
+  TC1: {description: "Timer/Counter, 16-bit", groupName: TC16, baseAddress: 0x0059, addressBlock: {offset: 0x0, size: 0x1a, usage: registers}}
+  USART1: {description: USART, groupName: USART, baseAddress: 0x0073, addressBlock: {offset: 0x0, size: 0x7, usage: registers}}
+  TWI: {description: Two Wire Serial Interface, groupName: TWI, baseAddress: 0x007a, addressBlock: {offset: 0x0, size: 0x6, usage: registers}}
+ADC:
+  _include:
+    - ../peripherals/adc/adc.yaml
+    - ../peripherals/adc/adcsra-attiny13.yaml
+    - ../peripherals/adc/adcsrb-attiny1634.yaml
+AC:
+  _include:
+    - ../peripherals/ac/acsra.yaml
+    - ../peripherals/ac/acsrb-attiny1634.yaml
+PORTC:
+  _include:
+    - ../peripherals/port/pinc.yaml
+    - ../peripherals/port/portc.yaml
+    - ../peripherals/port/ddrc-attiny828.yaml
+    - ../peripherals/port/puec-attiny1634.yaml
+PORTB:
+  _include:
+    - ../peripherals/port/ddrb-atmega8hva.yaml
+    - ../peripherals/port/pinb-attiny4.yaml
+    - ../peripherals/port/pueb-attiny1634.yaml
+PORTA:
+  _include:
+    - ../peripherals/port/pina.yaml
+    - ../peripherals/port/porta.yaml
+    - ../peripherals/port/ddra-attiny20.yaml
+    - ../peripherals/port/puea.yaml
+    - ../peripherals/port/portcr-attiny1634.yaml
+CPU:
+  _include:
+    - ../peripherals/cpu/gpior0-atmega48.yaml
+    - ../peripherals/cpu/gpior1-attiny441.yaml
+    - ../peripherals/cpu/mcusr-attiny441.yaml
+    - ../peripherals/cpu/ccp-attiny1634.yaml
+TC0:
+  _include:
+    - ../peripherals/tc8/ocr0b-attiny20.yaml
+    - ../peripherals/tc8/tcnt0-attiny20.yaml
+    - ../peripherals/tc8/tccr0b-attiny1634.yaml
+    - ../peripherals/tc8/tccr0a-attiny1634.yaml
+EEPROM:
+  _include:
+    - ../peripherals/eeprom/eedr.yaml
+    - ../peripherals/eeprom/eear-atmega32hvbrevb.yaml
+    - ../peripherals/eeprom/eecr-attiny828.yaml
+USART0:
+  _include:
+    - ../peripherals/usart/udr0-attiny1634.yaml
+EXINT:
+  _include:
+    - ../peripherals/exint/pcmsk0-attiny20.yaml
+    - ../peripherals/exint/pcmsk2-attiny1634.yaml
+USI:
+  _include:
+    - ../peripherals/usi/usicr.yaml
+    - ../peripherals/usi/usibr.yaml
+WDT:
+  _include:
+    - ../peripherals/wdt/wdtcsr-attiny4.yaml
+TC1:
+  _include:
+    - ../peripherals/tc16/tccr1c-attiny24.yaml
+    - ../peripherals/tc16/tifr.yaml
+USART1:
+  _include:
+    - ../peripherals/usart/udr1-attiny441.yaml
+TWI:
+  _include:
+    - ../peripherals/twi/twsd.yaml
+    - ../peripherals/twi/twsam.yaml

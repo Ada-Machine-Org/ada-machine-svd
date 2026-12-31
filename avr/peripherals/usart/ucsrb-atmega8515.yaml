@@ -1,0 +1,44 @@
+# SPDX-License-Identifier: Apache-2.0
+# Made by tools/import_avr.py. Do not edit: corrections go into patches/.
+_add:
+  UCSRB:
+    description: USART Control and Status Register B
+    addressOffset: 0x1
+    fields:
+      TXB8: {description: Transmit Data Bit 8, bitOffset: 0, bitWidth: 1}
+      RXB8: {description: Receive Data Bit 8, bitOffset: 1, bitWidth: 1}
+      UCSZ2: {description: Character Size Bit 2, bitOffset: 2, bitWidth: 1}
+      TXEN: {description: Transmitter Enable, bitOffset: 3, bitWidth: 1}
+      RXEN: {description: Receiver Enable, bitOffset: 4, bitWidth: 1}
+      UDRIE: {description: USART Data register Empty Interrupt Enable, bitOffset: 5, bitWidth: 1}
+      TXCIE: {description: TX Complete Interrupt Enable, bitOffset: 6, bitWidth: 1}
+      RXCIE: {description: RX Complete Interrupt Enable, bitOffset: 7, bitWidth: 1}
+  UBRRH:
+    description: USART Baud Rate Register High Byte
+    addressOffset: 0x17
+    fields:
+      UBRR9_8: {description: USART Baud Rate Register bits, bitOffset: 0, bitWidth: 2}
+      UBRR1: {description: USART Baud Rate Register bit 11, bitOffset: 2, bitWidth: 2}
+      URSEL: {description: Register Select, bitOffset: 7, bitWidth: 1}
+  UCSRC:
+    description: USART Control and Status Register C
+    alternateRegister: UBRRH
+    addressOffset: 0x17
+    fields:
+      UCPOL: {description: Clock Polarity, bitOffset: 0, bitWidth: 1}
+      UCSZ: {description: Character Size Bits, bitOffset: 1, bitWidth: 2}
+      USBS: {description: Stop Bit Select, bitOffset: 3, bitWidth: 1}
+      UPM: {description: Parity Mode Bits, bitOffset: 4, bitWidth: 2}
+      UMSEL: {description: USART Mode Select, bitOffset: 6, bitWidth: 1}
+      URSEL: {description: Register Select, bitOffset: 7, bitWidth: 1}
+UCSRC:
+  USBS:
+    V1_BIT: [0, "1-bit"]
+    V2_BIT: [1, "2-bit"]
+  UPM:
+    DISABLED: [0, Disabled]
+    ENABLED_EVEN_PARITY: [2, "Enabled, Even Parity"]
+    ENABLED_ODD_PARITY: [3, "Enabled, Odd Parity"]
+  UMSEL:
+    ASYNCHRONOUS_OPERATION: [0, Asynchronous Operation]
+    SYNCHRONOUS_OPERATION: [1, Synchronous Operation]

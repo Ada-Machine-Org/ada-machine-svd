@@ -1,0 +1,82 @@
+# SPDX-License-Identifier: Apache-2.0
+# Made by tools/import_avr.py. Do not edit: corrections go into patches/.
+_add:
+  EVSYSROUTEA:
+    description: Port Multiplexer EVSYS
+    addressOffset: 0x0
+    resetValue: 0x0
+    fields:
+      EVOUTA: {description: Event Output A, bitOffset: 0, bitWidth: 1, access: read-write}
+      EVOUTB: {description: Event Output B, bitOffset: 1, bitWidth: 1, access: read-write}
+      EVOUTC: {description: Event Output C, bitOffset: 2, bitWidth: 1, access: read-write}
+  CCLROUTEA:
+    description: Port Multiplexer CCL
+    addressOffset: 0x1
+    resetValue: 0x0
+    fields:
+      LUT0: {description: CCL LUT0, bitOffset: 0, bitWidth: 1, access: read-write}
+      LUT1: {description: CCL LUT1, bitOffset: 1, bitWidth: 1, access: read-write}
+      LUT2: {description: CCL LUT2, bitOffset: 2, bitWidth: 1, access: read-write}
+      LUT3: {description: CCL LUT3, bitOffset: 3, bitWidth: 1, access: read-write}
+  TCAROUTEA:
+    description: Port Multiplexer TCA
+    addressOffset: 0x4
+    resetValue: 0x0
+    fields:
+      TCA00: {description: Port Multiplexer TCA0 Output 0, bitOffset: 0, bitWidth: 1, access: read-write}
+      TCA01: {description: Port Multiplexer TCA0 Output 1, bitOffset: 1, bitWidth: 1, access: read-write}
+      TCA02: {description: Port Multiplexer TCA0 Output 2, bitOffset: 2, bitWidth: 1, access: read-write}
+      TCA03: {description: Port Multiplexer TCA0 Output 3, bitOffset: 3, bitWidth: 1, access: read-write}
+      TCA04: {description: Port Multiplexer TCA0 Output 4, bitOffset: 4, bitWidth: 1, access: read-write}
+      TCA05: {description: Port Multiplexer TCA0 Output 5, bitOffset: 5, bitWidth: 1, access: read-write}
+  TCBROUTEA:
+    description: Port Multiplexer TCB
+    addressOffset: 0x5
+    resetValue: 0x0
+    fields:
+      TCB0: {description: Port Multiplexer TCB0, bitOffset: 0, bitWidth: 1, access: read-write}
+      TCB1: {description: Port Multiplexer TCB1, bitOffset: 1, bitWidth: 1, access: read-write}
+EVSYSROUTEA:
+  EVOUTA:
+    DEFAULT: [0, "EVOUTA: PA2"]
+    ALT1: [1, "EVOUTA: PA7"]
+  EVOUTB:
+    DEFAULT: [0, "EVOUTB: PB2"]
+  EVOUTC:
+    DEFAULT: [0, "EVOUTC: PC2"]
+CCLROUTEA:
+  LUT0:
+    DEFAULT: [0, "INn: PA0, PA1, PA2. OUT: PA4."]
+    ALT1: [1, "INn: PA0, PA1, PA2. OUT: PB4."]
+  LUT1:
+    DEFAULT: [0, "INn: PC3, -, -. OUT: PA7."]
+    ALT1: [1, "INn: PC3, -, -. OUT: PC1."]
+  LUT2:
+    DEFAULT: [0, "INn: PB0, PB1, PB2. OUT: PB3."]
+    ALT1: [1, "INn: PB0, PB1, PB2. OUT: -."]
+  LUT3:
+    DEFAULT: [0, "INn: PC0, PC1, PC2. OUT: -."]
+    ALT1: [1, "INn: PC0, PC1, PC2. OUT: PA5."]
+TCAROUTEA:
+  TCA00:
+    DEFAULT: [0, "WO0: PB0"]
+    ALT1: [1, "WO0: PB3"]
+  TCA01:
+    DEFAULT: [0, "WO1: PB1"]
+    ALT1: [1, "WO1: PB4"]
+  TCA02:
+    DEFAULT: [0, "WO2: PB2"]
+    ALT1: [1, "WO2: PB5"]
+  TCA03:
+    DEFAULT: [0, "WO3: PA3"]
+    ALT1: [1, "WO3: PC3"]
+  TCA04:
+    DEFAULT: [0, "WO4: PA4"]
+  TCA05:
+    DEFAULT: [0, "WO5: PA5"]
+TCBROUTEA:
+  TCB0:
+    DEFAULT: [0, "WO: PA5"]
+    ALT1: [1, "WO: PC0"]
+  TCB1:
+    DEFAULT: [0, "WO: PA3"]

@@ -1,0 +1,74 @@
+# SPDX-License-Identifier: Apache-2.0
+# Made by tools/import_avr.py. Do not edit: corrections go into patches/.
+_add:
+  PLLCSR:
+    description: PLL Control and Status Register
+    addressOffset: 0x0
+    fields:
+      PLOCK: {description: PLL Lock Detector, bitOffset: 0, bitWidth: 1}
+      PLLE: {description: PLL Enable, bitOffset: 1, bitWidth: 1}
+      PCKE: {description: PCK Enable, bitOffset: 2, bitWidth: 1}
+  OCR1C: {description: Output Compare Register, addressOffset: 0x2}
+  OCR1B: {description: Output Compare Register, addressOffset: 0x3}
+  OCR1A: {description: Output Compare Register, addressOffset: 0x4}
+  TCNT1: {description: Timer/Counter Register, addressOffset: 0x5}
+  TCCR1B:
+    description: Timer/Counter Control Register B
+    addressOffset: 0x6
+    fields:
+      CS1: {description: Clock Select Bits, bitOffset: 0, bitWidth: 4}
+      PSR1: {description: Prescaler Reset Timer/Counter1, bitOffset: 6, bitWidth: 1}
+      CTC1: {description: Clear Timer/Counter on Compare Match, bitOffset: 7, bitWidth: 1}
+  TCCR1A:
+    description: Timer/Counter Control Register A
+    addressOffset: 0x7
+    fields:
+      PWM1B: {description: Pulse Width Modulator B Enable, bitOffset: 0, bitWidth: 1}
+      PWM1A: {description: Pulse Width Modulator A Enable, bitOffset: 1, bitWidth: 1}
+      FOC1B: {description: Force Output Compare Match 1B, bitOffset: 2, bitWidth: 1}
+      FOC1A: {description: Force Output Compare Match 1A, bitOffset: 3, bitWidth: 1}
+      COM1B: {description: Comparator B Output Mode Bits, bitOffset: 4, bitWidth: 2}
+      COM1A: {description: Comparator A Output Mode Bits, bitOffset: 6, bitWidth: 2}
+  TIFR:
+    description: Timer/Counter Interrupt Flag Register
+    addressOffset: 0xf
+    fields:
+      TOV1: {description: Timer/Counter1 Overflow Flag, bitOffset: 2, bitWidth: 1}
+      OCF1B: {description: Timer/Counter1 Output Compare Flag 1B, bitOffset: 5, bitWidth: 1}
+      OCF1A: {description: Timer/Counter1 Output Compare Flag 1A, bitOffset: 6, bitWidth: 1}
+  TIMSK:
+    description: Timer/Counter Interrupt Mask Register
+    addressOffset: 0x10
+    fields:
+      TOIE1: {description: Timer/Counter1 Overflow Interrupt Enable, bitOffset: 2, bitWidth: 1}
+      OCIE1B: {description: Timer/Counter1 Output Compare Interrupt Enable, bitOffset: 5, bitWidth: 1}
+      OCIE1A: {description: Timer/Counter1 Output Compare Interrupt Enable, bitOffset: 6, bitWidth: 1}
+TCCR1B:
+  CS1:
+    NO_CLOCK_SOURCE_STOPPED: [0, No Clock Source (Stopped)]
+    RUNNING_NO_PRESCALING: [1, "Running, No Prescaling"]
+    RUNNING_CLK_2: [2, "Running, CLK/2"]
+    RUNNING_CLK_4: [3, "Running, CLK/4"]
+    RUNNING_CLK_8: [4, "Running, CLK/8"]
+    RUNNING_CLK_16: [5, "Running, CLK/16"]
+    RUNNING_CLK_32: [6, "Running, CLK/32"]
+    RUNNING_CLK_64: [7, "Running, CLK/64"]
+    RUNNING_CLK_128: [8, "Running, CLK/128"]
+    RUNNING_CLK_256: [9, "Running, CLK/256"]
+    RUNNING_CLK_512: [10, "Running, CLK/512"]
+    RUNNING_CLK_1024: [11, "Running, CLK/1024"]
+    RUNNING_CLK_2048: [12, "Running, CLK/2048"]
+    RUNNING_CLK_4096: [13, "Running, CLK/4096"]
+    RUNNING_CLK_8192: [14, "Running, CLK/8192"]
+    RUNNING_CLK_16384: [15, "Running, CLK/16384"]
+TCCR1A:
+  COM1B:
+    DISCONNECTED_FROM_OCN_PWMN: [0, Disconnected from OCn/PWMn]
+    TOGGLE_OCN_PWMN_OUTPUT_LINE: [1, Toggle OCn/PWMn output line]
+    CLEAR_OCN_PWMN_OUTPUT_LINE: [2, Clear OCn/PWMn output line]
+    SET_OCN_PWMN_OUTPUT_LINE: [3, set OCn/PWMn output line]
+  COM1A:
+    DISCONNECTED_FROM_OCN_PWMN: [0, Disconnected from OCn/PWMn]
+    TOGGLE_OCN_PWMN_OUTPUT_LINE: [1, Toggle OCn/PWMn output line]
+    CLEAR_OCN_PWMN_OUTPUT_LINE: [2, Clear OCn/PWMn output line]
+    SET_OCN_PWMN_OUTPUT_LINE: [3, set OCn/PWMn output line]

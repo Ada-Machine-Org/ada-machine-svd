@@ -1,0 +1,340 @@
+# SPDX-License-Identifier: Apache-2.0
+# source: Microchip has no licensed device file for this chip. Addresses, bits and
+#   vectors are those of the header of avr-libc 2.3.2 (commit in sources.json), the
+#   descriptions and values those of similar chips, first of all ATmega16. Boot sections,
+#   fuses and lock bits are left out of the memories.
+# status: unverified
+# owner: Ada-Machine-Org
+_svd: ../device.svd
+_modify:
+  name: ATmega163
+  series: megaAVR
+  version: "avr-libc 2.3.2"
+  description: "ATmega163, AVR8"
+  licenseText: "Copyright (c) Microchip Technology Inc., addresses and bits from avr-libc. SPDX-License-Identifier: Apache-2.0"
+_add:
+  TWI: {description: Two Wire Serial Interface, groupName: TWI, baseAddress: 0x0020, addressBlock: {offset: 0x0, size: 0x37, usage: registers}}
+  ADC: {description: Analog-to-Digital Converter, groupName: ADC, baseAddress: 0x0024, addressBlock: {offset: 0x0, size: 0x4, usage: registers}}
+  AC: {description: Analog Comparator, groupName: AC, baseAddress: 0x0028, addressBlock: {offset: 0x0, size: 0x29, usage: registers}}
+  USART: {description: USART, groupName: USART, baseAddress: 0x0029, addressBlock: {offset: 0x0, size: 0x18, usage: registers}}
+  SPI: {description: Serial Peripheral Interface, groupName: SPI, baseAddress: 0x002d, addressBlock: {offset: 0x0, size: 0x3, usage: registers}}
+  PORTD: {description: I/O Port, groupName: PORT, baseAddress: 0x0030, addressBlock: {offset: 0x0, size: 0x3, usage: registers}}
+  PORTC: {description: I/O Port, groupName: PORT, baseAddress: 0x0033, addressBlock: {offset: 0x0, size: 0x3, usage: registers}}
+  PORTB: {description: I/O Port, groupName: PORT, baseAddress: 0x0036, addressBlock: {offset: 0x0, size: 0x3, usage: registers}}
+  PORTA: {description: I/O Port, groupName: PORT, baseAddress: 0x0039, addressBlock: {offset: 0x0, size: 0x3, usage: registers}}
+  EEPROM: {description: EEPROM, groupName: EEPROM, baseAddress: 0x003c, addressBlock: {offset: 0x0, size: 0x4, usage: registers}}
+  WDT: {description: Watchdog Timer, groupName: WDT, baseAddress: 0x0041, addressBlock: {offset: 0x0, size: 0x1, usage: registers}}
+  TC2: {description: "Timer/Counter, 8-bit Async", groupName: TC8_ASYNC, baseAddress: 0x0042, addressBlock: {offset: 0x0, size: 0x18, usage: registers}}
+  TC1: {description: "Timer/Counter, 16-bit", groupName: TC16, baseAddress: 0x0046, addressBlock: {offset: 0x0, size: 0x14, usage: registers}}
+  CPU: {description: CPU Registers, groupName: CPU, baseAddress: 0x0050, addressBlock: {offset: 0x0, size: 0x10, usage: registers}}
+  TC0: {description: "Timer/Counter, 8-bit", groupName: TC8, baseAddress: 0x0050, addressBlock: {offset: 0x0, size: 0xa, usage: registers}}
+  EXINT: {description: External Interrupts, groupName: EXINT, baseAddress: 0x0055, addressBlock: {offset: 0x0, size: 0x7, usage: registers}}
+  BOOT_LOAD: {description: Bootloader, groupName: BOOT_LOAD, baseAddress: 0x0057, addressBlock: {offset: 0x0, size: 0x1, usage: registers}}
+TWI:
+  _include:
+    - ../peripherals/twi/twbr.yaml
+    - ../peripherals/twi/twdr.yaml
+    - ../peripherals/twi/twcr.yaml
+  _add:
+    TWSR:
+      description: TWI Status Register
+      addressOffset: 0x1
+      fields:
+        TWS7_3: {description: TWI Status, bitOffset: 3, bitWidth: 5}
+    TWAR:
+      description: TWI (Slave) Address register
+      addressOffset: 0x2
+      fields:
+        TWGCE: {description: TWI General Call Recognition Enable Bit, bitOffset: 0, bitWidth: 1}
+ADC:
+  _include:
+    - ../peripherals/adc/adc.yaml
+    - ../peripherals/adc/admux-atmega16.yaml
+    - ../peripherals/adc/adcsr.yaml
+AC:
+  _add:
+    ACSR:
+      description: Analog Comparator Control And Status Register
+      addressOffset: 0x0
+      fields:
+        ACIS: {description: Analog Comparator Interrupt Mode Select bits, bitOffset: 0, bitWidth: 2}
+        ACIC: {description: Analog Comparator Input Capture Enable, bitOffset: 2, bitWidth: 1}
+        ACIE: {description: Analog Comparator Interrupt Enable, bitOffset: 3, bitWidth: 1}
+        ACI: {description: Analog Comparator Interrupt Flag, bitOffset: 4, bitWidth: 1}
+        ACO: {description: Analog Comparator Output, bitOffset: 5, bitWidth: 1}
+        AINBG: {description: Analog Comparator Bandgap Select, bitOffset: 6, bitWidth: 1}
+        ACD: {description: Analog Comparator Disable, bitOffset: 7, bitWidth: 1}
+    SFIOR:
+      description: Special Function IO Register
+      addressOffset: 0x28
+      fields:
+        PSR10: {description: Prescaler Reset Timer/Counter1 and Timer/Counter0, bitOffset: 0, bitWidth: 1}
+        PSR2: {description: Prescaler Reset Timer/Counter2, bitOffset: 1, bitWidth: 1}
+        PUD: {description: Pull-up disable, bitOffset: 2, bitWidth: 1}
+        ACME: {description: Analog Comparator Multiplexer Enable, bitOffset: 3, bitWidth: 1}
+  ACSR:
+    ACIS:
+      INTERRUPT_ON_TOGGLE: [0, Interrupt on Toggle]
+      INTERRUPT_ON_FALLING_EDGE: [2, Interrupt on Falling Edge]
+      INTERRUPT_ON_RISING_EDGE: [3, Interrupt on Rising Edge]
+USART:
+  _add:
+    UBRR: {description: UART Baud Rate Register, addressOffset: 0x0}
+    UCSRB:
+      description: USART Control and Status Register B
+      addressOffset: 0x1
+      fields:
+        TXB8: {description: Transmit Data Bit 8, bitOffset: 0, bitWidth: 1}
+        RXB8: {description: Receive Data Bit 8, bitOffset: 1, bitWidth: 1}
+        CHR9: {description: "9 Bit Characters", bitOffset: 2, bitWidth: 1}
+        TXEN: {description: Transmitter Enable, bitOffset: 3, bitWidth: 1}
+        RXEN: {description: Receiver Enable, bitOffset: 4, bitWidth: 1}
+        UDRIE: {description: USART Data register Empty Interrupt Enable, bitOffset: 5, bitWidth: 1}
+        TXCIE: {description: TX Complete Interrupt Enable, bitOffset: 6, bitWidth: 1}
+        RXCIE: {description: RX Complete Interrupt Enable, bitOffset: 7, bitWidth: 1}
+    UCSRA:
+      description: USART Control and Status Register A
+      addressOffset: 0x2
+      fields:
+        MPCM: {description: Multi-processor Communication Mode, bitOffset: 0, bitWidth: 1}
+        U2X: {description: Double the USART transmission speed, bitOffset: 1, bitWidth: 1}
+        DOR: {description: Data Overrun, bitOffset: 3, bitWidth: 1, access: read-only}
+        FE: {description: Framing Error, bitOffset: 4, bitWidth: 1, access: read-only}
+        UDRE: {description: USART Data Register Empty, bitOffset: 5, bitWidth: 1, access: read-only}
+        TXC: {description: USART Transmit Complete, bitOffset: 6, bitWidth: 1}
+        RXC: {description: USART Receive Complete, bitOffset: 7, bitWidth: 1, access: read-only}
+    UDR: {description: USART I/O Data Register, addressOffset: 0x3}
+    UBRRHI: {description: "UART Baud Rate Register, High Bits", addressOffset: 0x17}
+SPI:
+  _include:
+    - ../peripherals/spi/spcr.yaml
+    - ../peripherals/spi/spsr.yaml
+    - ../peripherals/spi/spdr.yaml
+PORTD:
+  _include:
+    - ../peripherals/port/pind.yaml
+    - ../peripherals/port/ddrd.yaml
+    - ../peripherals/port/portd.yaml
+PORTC:
+  _include:
+    - ../peripherals/port/pinc.yaml
+    - ../peripherals/port/ddrc.yaml
+    - ../peripherals/port/portc.yaml
+PORTB:
+  _include:
+    - ../peripherals/port/pinb.yaml
+    - ../peripherals/port/ddrb.yaml
+    - ../peripherals/port/portb.yaml
+PORTA:
+  _include:
+    - ../peripherals/port/pina.yaml
+    - ../peripherals/port/ddra.yaml
+    - ../peripherals/port/porta.yaml
+EEPROM:
+  _include:
+    - ../peripherals/eeprom/eecr.yaml
+    - ../peripherals/eeprom/eedr.yaml
+    - ../peripherals/eeprom/eear.yaml
+WDT:
+  _include:
+    - ../peripherals/wdt/wdtcr-atmega16.yaml
+TC2:
+  _include:
+    - ../peripherals/tc8_async/assr.yaml
+  _add:
+    TCCR2:
+      description: Timer/Counter2 Control Register
+      addressOffset: 0x3
+      fields:
+        CS2: {description: Clock Select bits, bitOffset: 0, bitWidth: 3}
+        CTC2: {description: Clear Timer/Counter on Compare Match, bitOffset: 3, bitWidth: 1}
+        COM2: {description: Compare Output Mode bits, bitOffset: 4, bitWidth: 2}
+        PWM2: {description: Pulse Width Modulator Enable, bitOffset: 6, bitWidth: 1}
+        FOC2: {description: Force Output Compare, bitOffset: 7, bitWidth: 1}
+    SFIOR:
+      description: Special Function IO Register
+      addressOffset: 0xe
+      fields:
+        PSR2: {description: Prescaler Reset Timer/Counter2, bitOffset: 1, bitWidth: 1}
+  TCCR2:
+    CS2:
+      NO_CLOCK_SOURCE_STOPPED: [0, No Clock Source (Stopped)]
+      RUNNING_NO_PRESCALING: [1, "Running, No Prescaling"]
+      RUNNING_CLK_8: [2, "Running, CLK/8"]
+      RUNNING_CLK_32: [3, "Running, CLK/32"]
+      RUNNING_CLK_64: [4, "Running, CLK/64"]
+      RUNNING_CLK_128: [5, "Running, CLK/128"]
+      RUNNING_CLK_256: [6, "Running, CLK/256"]
+      RUNNING_CLK_1024: [7, "Running, CLK/1024"]
+TC1:
+  _include:
+    - ../peripherals/tc16/icr1.yaml
+  _add:
+    OCR1B: {description: Timer/Counter1 Output Compare Register Bytes, addressOffset: 0x2, size: 16}
+    OCR1A: {description: Timer/Counter1 Output Compare Register Bytes, addressOffset: 0x4, size: 16}
+    TCNT1: {description: Timer/Counter1 Bytes, addressOffset: 0x6, size: 16}
+    TCCR1B:
+      description: Timer/Counter1 Control Register B
+      addressOffset: 0x8
+      fields:
+        CS1: {description: Prescaler source of Timer/Counter 1, bitOffset: 0, bitWidth: 3}
+        CTC1: {description: Clear Timer/Counter on Compare Match, bitOffset: 3, bitWidth: 1}
+        ICES1: {description: Input Capture 1 Edge Select, bitOffset: 6, bitWidth: 1}
+        ICNC1: {description: Input Capture 1 Noise Canceler, bitOffset: 7, bitWidth: 1}
+    TCCR1A:
+      description: Timer/Counter1 Control Register A
+      addressOffset: 0x9
+      fields:
+        PWM1: {description: Pulse Width Modulator Select Bits, bitOffset: 0, bitWidth: 2}
+        FOC1B: {description: Force Output Compare 1B, bitOffset: 2, bitWidth: 1}
+        FOC1A: {description: Force Output Compare 1A, bitOffset: 3, bitWidth: 1}
+        COM1B: {description: "Compare Output Mode 1B, bits", bitOffset: 4, bitWidth: 2}
+        COM1A: {description: "Compare Output Mode 1A, bits", bitOffset: 6, bitWidth: 2}
+    TIFR:
+      description: Timer/Counter Interrupt Flag register
+      addressOffset: 0x12
+      fields:
+        TOV1: {description: Timer/Counter1 Overflow Flag, bitOffset: 2, bitWidth: 1}
+        OCF1B: {description: Output Compare Flag 1B, bitOffset: 3, bitWidth: 1}
+        OCF1A: {description: Output Compare Flag 1A, bitOffset: 4, bitWidth: 1}
+        ICF1: {description: Input Capture Flag 1, bitOffset: 5, bitWidth: 1}
+    TIMSK:
+      description: Timer/Counter Interrupt Mask Register
+      addressOffset: 0x13
+      fields:
+        TOIE1: {description: Timer/Counter1 Overflow Interrupt Enable, bitOffset: 2, bitWidth: 1}
+        OCIE1B: {description: Timer/Counter1 Output CompareB Match Interrupt Enable, bitOffset: 3, bitWidth: 1}
+        OCIE1A: {description: Timer/Counter1 Output CompareA Match Interrupt Enable, bitOffset: 4, bitWidth: 1}
+        TICIE1: {description: Timer/Counter1 Input Capture Interrupt Enable, bitOffset: 5, bitWidth: 1}
+  TCCR1B:
+    CS1:
+      NO_CLOCK_SOURCE_STOPPED: [0, No Clock Source (Stopped)]
+      RUNNING_NO_PRESCALING: [1, "Running, No Prescaling"]
+      RUNNING_CLK_8: [2, "Running, CLK/8"]
+      RUNNING_CLK_64: [3, "Running, CLK/64"]
+      RUNNING_CLK_256: [4, "Running, CLK/256"]
+      RUNNING_CLK_1024: [5, "Running, CLK/1024"]
+      RUNNING_EXTCLK_TN_FALLING_EDGE: [6, "Running, ExtClk Tn Falling Edge"]
+      RUNNING_EXTCLK_TN_RISING_EDGE: [7, "Running, ExtClk Tn Rising Edge"]
+CPU:
+  _include:
+    - ../peripherals/cpu/osccal.yaml
+    - ../peripherals/cpu/sp.yaml
+  _add:
+    _interrupts:
+      INT0: {description: External Interrupt Request 0, value: 1}
+      INT1: {description: External Interrupt Request 1, value: 2}
+      TIMER2_COMP: {description: Timer/Counter2 Compare Match, value: 3}
+      TIMER2_OVF: {description: Timer/Counter2 Overflow, value: 4}
+      TIMER1_CAPT: {description: Timer/Counter1 Capture Event, value: 5}
+      TIMER1_COMPA: {description: Timer/Counter1 Compare Match A, value: 6}
+      TIMER1_COMPB: {description: Timer/Counter1 Compare Match B, value: 7}
+      TIMER1_OVF: {description: Timer/Counter1 Overflow, value: 8}
+      TIMER0_OVF: {description: Timer/Counter0 Overflow, value: 9}
+      SPI_STC: {description: Serial Transfer Complete, value: 10}
+      UART_RX: {description: "UART, Rx Complete", value: 11}
+      UART_UDRE: {description: "UART, Data Register Empty", value: 12}
+      UART_TX: {description: "UART, Tx Complete", value: 13}
+      ADC: {description: ADC Conversion Complete, value: 14}
+      EE_RDY: {description: EEPROM Ready, value: 15}
+      ANA_COMP: {description: Analog Comparator, value: 16}
+      TWI: {description: "2-wire Serial Interface", value: 17}
+    SFIOR:
+      description: Special function I/O register
+      addressOffset: 0x0
+      fields:
+        PSR10: {description: Prescaler reset, bitOffset: 0, bitWidth: 1}
+        PSR2: {description: Prescaler reset, bitOffset: 1, bitWidth: 1}
+        PUD: {description: Pull-up Disable, bitOffset: 2, bitWidth: 1}
+    MCUSR:
+      description: MCU Status Register
+      addressOffset: 0x4
+      fields:
+        PORF: {description: Power-on reset flag, bitOffset: 0, bitWidth: 1}
+        EXTRF: {description: External Reset Flag, bitOffset: 1, bitWidth: 1}
+        BORF: {description: Brown-out Reset Flag, bitOffset: 2, bitWidth: 1}
+        WDRF: {description: Watchdog Reset Flag, bitOffset: 3, bitWidth: 1}
+    MCUCR:
+      description: MCU Control Register
+      addressOffset: 0x5
+      fields:
+        ISC0: {description: Interrupt Sense Control 0 Bits, bitOffset: 0, bitWidth: 2}
+        ISC1: {description: Interrupt Sense Control 1 Bits, bitOffset: 2, bitWidth: 2}
+        SM1_0: {description: Sleep Mode Select, bitOffset: 4, bitWidth: 2}
+        SE: {description: Sleep Enable, bitOffset: 6, bitWidth: 1}
+  MCUCR:
+    ISC0:
+      LOW_LEVEL_OF_INTX: [0, Low Level of INTX]
+      ANY_LOGICAL_CHANGE_IN_INTX: [1, Any Logical Change in INTX]
+      FALLING_EDGE_OF_INTX: [2, Falling Edge of INTX]
+      RISING_EDGE_OF_INTX: [3, Rising Edge of INTX]
+    ISC1:
+      LOW_LEVEL_OF_INTX: [0, Low Level of INTX]
+      ANY_LOGICAL_CHANGE_IN_INTX: [1, Any Logical Change in INTX]
+      FALLING_EDGE_OF_INTX: [2, Falling Edge of INTX]
+      RISING_EDGE_OF_INTX: [3, Rising Edge of INTX]
+TC0:
+  _add:
+    SFIOR:
+      description: Special Function IO Register
+      addressOffset: 0x0
+      fields:
+        PSR10: {description: Prescaler Reset Timer/Counter1 and Timer/Counter0, bitOffset: 0, bitWidth: 1}
+    TCNT0: {description: Timer/Counter Register, addressOffset: 0x2}
+    TCCR0:
+      description: Timer/Counter0 Control Register
+      addressOffset: 0x3
+      fields:
+        CS00: {description: Clock Select0 bit 0, bitOffset: 0, bitWidth: 1}
+        CS01: {description: Clock Select0 bit 1, bitOffset: 1, bitWidth: 1}
+        CS02: {description: Clock Select0 bit 2, bitOffset: 2, bitWidth: 1}
+    TIFR:
+      description: Timer/Counter Interrupt Flag Register
+      addressOffset: 0x8
+      fields:
+        TOV0: {description: Timer/Counter0 Overflow Flag, bitOffset: 0, bitWidth: 1}
+    TIMSK:
+      addressOffset: 0x9
+      fields:
+        TOIE0: {description: Timer/Counter0 Overflow Interrupt Enable, bitOffset: 0, bitWidth: 1}
+EXINT:
+  _add:
+    MCUCR:
+      description: General Interrupt Control Register
+      addressOffset: 0x0
+      fields:
+        ISC0: {description: Interrupt Sense Control 0 Bits, bitOffset: 0, bitWidth: 2}
+        ISC1: {description: Interrupt Sense Control 1 Bits, bitOffset: 2, bitWidth: 2}
+    GIFR:
+      description: General Interrupt Flag Register
+      addressOffset: 0x5
+      fields:
+        INTF: {description: External Interrupt Flags, bitOffset: 6, bitWidth: 2}
+    GIMSK:
+      description: General Interrupt Mask Register
+      addressOffset: 0x6
+      fields:
+        INT: {description: External Interrupt Request 1 Enable, bitOffset: 6, bitWidth: 2}
+  MCUCR:
+    ISC0:
+      LOW_LEVEL_OF_INTX: [0, Low Level of INTX]
+      ANY_LOGICAL_CHANGE_OF_INTX: [1, Any Logical Change of INTX]
+      FALLING_EDGE_OF_INTX: [2, Falling Edge of INTX]
+      RISING_EDGE_OF_INTX: [3, Rising Edge of INTX]
+    ISC1:
+      LOW_LEVEL_OF_INTX: [0, Low Level of INTX]
+      ANY_LOGICAL_CHANGE_OF_INTX: [1, Any Logical Change of INTX]
+      FALLING_EDGE_OF_INTX: [2, Falling Edge of INTX]
+      RISING_EDGE_OF_INTX: [3, Rising Edge of INTX]
+BOOT_LOAD:
+  _add:
+    SPMCR:
+      description: Store Program Memory Control Register
+      addressOffset: 0x0
+      fields:
+        SPMEN: {description: Store Program Memory Enable, bitOffset: 0, bitWidth: 1}
+        PGERS: {description: Page Erase, bitOffset: 1, bitWidth: 1}
+        PGWRT: {description: Page Write, bitOffset: 2, bitWidth: 1}
+        BLBSET: {description: Boot Lock Bit Set, bitOffset: 3, bitWidth: 1}
+        ASRE: {description: Application Section Read Enable, bitOffset: 4, bitWidth: 1}
+        ASB: {description: Application Section Busy, bitOffset: 6, bitWidth: 1}

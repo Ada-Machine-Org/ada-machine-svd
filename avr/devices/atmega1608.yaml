@@ -1,0 +1,299 @@
+# SPDX-License-Identifier: Apache-2.0
+# Made by tools/import_avr.py. Do not edit: corrections go into patches/.
+_svd: ../device.svd
+_modify:
+  name: ATmega1608
+  series: AVR MEGA
+  version: "3.6.299"
+  description: "ATmega1608, AVR8X"
+_add:
+  VPORTA: {description: Virtual Ports, groupName: VPORT, baseAddress: 0x0000, addressBlock: {offset: 0x0, size: 0x4, usage: registers}}
+  VPORTB: {derivedFrom: VPORTA, baseAddress: 0x0004}
+  VPORTC: {derivedFrom: VPORTA, baseAddress: 0x0008}
+  VPORTD: {derivedFrom: VPORTA, baseAddress: 0x000c}
+  VPORTE: {derivedFrom: VPORTA, baseAddress: 0x0010}
+  VPORTF: {derivedFrom: VPORTA, baseAddress: 0x0014}
+  GPIO: {description: General Purpose IO, groupName: GPIO, baseAddress: 0x001c, addressBlock: {offset: 0x0, size: 0x4, usage: registers}}
+  CPU: {description: CPU, groupName: CPU, baseAddress: 0x0030, addressBlock: {offset: 0x0, size: 0x10, usage: registers}}
+  RSTCTRL: {description: Reset controller, groupName: RSTCTRL, baseAddress: 0x0040, addressBlock: {offset: 0x0, size: 0x4, usage: registers}}
+  SLPCTRL: {description: Sleep Controller, groupName: SLPCTRL, baseAddress: 0x0050, addressBlock: {offset: 0x0, size: 0x2, usage: registers}}
+  CLKCTRL: {description: Clock controller, groupName: CLKCTRL, baseAddress: 0x0060, addressBlock: {offset: 0x0, size: 0x20, usage: registers}}
+  BOD:
+    description: Bod interface
+    groupName: BOD
+    baseAddress: 0x0080
+    addressBlock: {offset: 0x0, size: 0x10, usage: registers}
+    interrupts:
+      BOD_VLM: {value: 2}
+  VREF: {description: Voltage reference, groupName: VREF, baseAddress: 0x00a0, addressBlock: {offset: 0x0, size: 0x2, usage: registers}}
+  WDT: {description: Watch-Dog Timer, groupName: WDT, baseAddress: 0x0100, addressBlock: {offset: 0x0, size: 0x2, usage: registers}}
+  CPUINT: {description: Interrupt Controller, groupName: CPUINT, baseAddress: 0x0110, addressBlock: {offset: 0x0, size: 0x4, usage: registers}}
+  CRCSCAN:
+    description: CRCSCAN
+    groupName: CRCSCAN
+    baseAddress: 0x0120
+    addressBlock: {offset: 0x0, size: 0x4, usage: registers}
+    interrupts:
+      CRCSCAN_NMI: {value: 1}
+  RTC:
+    description: Real-Time Counter
+    groupName: RTC
+    baseAddress: 0x0140
+    addressBlock: {offset: 0x0, size: 0x20, usage: registers}
+    interrupts:
+      RTC_CNT: {value: 3}
+      RTC_PIT: {value: 4}
+  EVSYS: {description: Event System, groupName: EVSYS, baseAddress: 0x0180, addressBlock: {offset: 0x0, size: 0x40, usage: registers}}
+  CCL:
+    description: Configurable Custom Logic
+    groupName: CCL
+    baseAddress: 0x01c0
+    addressBlock: {offset: 0x0, size: 0x40, usage: registers}
+    interrupts:
+      CCL: {value: 5}
+  PORTA:
+    description: I/O Ports
+    groupName: PORT
+    baseAddress: 0x0400
+    addressBlock: {offset: 0x0, size: 0x20, usage: registers}
+    interrupts:
+      PORTA_PORT: {value: 6}
+  PORTB:
+    derivedFrom: PORTA
+    baseAddress: 0x0420
+    interrupts:
+      PORTB_PORT: {value: 34}
+  PORTC:
+    derivedFrom: PORTA
+    baseAddress: 0x0440
+    interrupts:
+      PORTC_PORT: {value: 24}
+  PORTD:
+    derivedFrom: PORTA
+    baseAddress: 0x0460
+    interrupts:
+      PORTD_PORT: {value: 20}
+  PORTE:
+    derivedFrom: PORTA
+    baseAddress: 0x0480
+    interrupts:
+      PORTE_PORT: {value: 35}
+  PORTF:
+    derivedFrom: PORTA
+    baseAddress: 0x04a0
+    interrupts:
+      PORTF_PORT: {value: 29}
+  PORTMUX: {description: Port Multiplexer, groupName: PORTMUX, baseAddress: 0x05e0, addressBlock: {offset: 0x0, size: 0x10, usage: registers}}
+  ADC0:
+    description: Analog to Digital Converter
+    groupName: ADC
+    baseAddress: 0x0600
+    addressBlock: {offset: 0x0, size: 0x18, usage: registers}
+    interrupts:
+      ADC0_RESRDY: {value: 22}
+      ADC0_WCOMP: {value: 23}
+  AC0:
+    description: Analog Comparator
+    groupName: AC
+    baseAddress: 0x0680
+    addressBlock: {offset: 0x0, size: 0x8, usage: registers}
+    interrupts:
+      AC0_AC: {value: 21}
+  USART0:
+    description: Universal Synchronous and Asynchronous Receiver and Transmitter
+    groupName: USART
+    baseAddress: 0x0800
+    addressBlock: {offset: 0x0, size: 0x10, usage: registers}
+    interrupts:
+      USART0_RXC: {value: 17}
+      USART0_DRE: {value: 18}
+      USART0_TXC: {value: 19}
+  USART1:
+    derivedFrom: USART0
+    baseAddress: 0x0820
+    interrupts:
+      USART1_RXC: {value: 26}
+      USART1_DRE: {value: 27}
+      USART1_TXC: {value: 28}
+  USART2:
+    derivedFrom: USART0
+    baseAddress: 0x0840
+    interrupts:
+      USART2_RXC: {value: 31}
+      USART2_DRE: {value: 32}
+      USART2_TXC: {value: 33}
+  TWI0:
+    description: Two-Wire Interface
+    groupName: TWI
+    baseAddress: 0x08a0
+    addressBlock: {offset: 0x0, size: 0x10, usage: registers}
+    interrupts:
+      TWI0_TWIS: {value: 14}
+      TWI0_TWIM: {value: 15}
+  SPI0:
+    description: Serial Peripheral Interface
+    groupName: SPI
+    baseAddress: 0x08c0
+    addressBlock: {offset: 0x0, size: 0x8, usage: registers}
+    interrupts:
+      SPI0_INT: {value: 16}
+  TCA0: {description: "16-bit Timer/Counter Type A", groupName: TCA, baseAddress: 0x0a00, addressBlock: {offset: 0x0, size: 0x40, usage: registers}}
+  TCB0:
+    description: "16-bit Timer Type B"
+    groupName: TCB
+    baseAddress: 0x0a80
+    addressBlock: {offset: 0x0, size: 0x10, usage: registers}
+    interrupts:
+      TCB0_INT: {value: 12}
+  TCB1:
+    derivedFrom: TCB0
+    baseAddress: 0x0a90
+    interrupts:
+      TCB1_INT: {value: 13}
+  TCB2:
+    derivedFrom: TCB0
+    baseAddress: 0x0aa0
+    interrupts:
+      TCB2_INT: {value: 25}
+  SYSCFG: {description: System Configuration Registers, groupName: SYSCFG, baseAddress: 0x0f00, addressBlock: {offset: 0x0, size: 0x20, usage: registers}}
+  NVMCTRL:
+    description: Non-volatile Memory Controller
+    groupName: NVMCTRL
+    baseAddress: 0x1000
+    addressBlock: {offset: 0x0, size: 0x10, usage: registers}
+    interrupts:
+      NVMCTRL_EE: {value: 30}
+  SIGROW: {description: Signature row, groupName: SIGROW, baseAddress: 0x1100, addressBlock: {offset: 0x0, size: 0x40, usage: registers}}
+  FUSE: {description: Fuses, groupName: FUSE, baseAddress: 0x1280, addressBlock: {offset: 0x0, size: 0x9, usage: registers}}
+  LOCKBIT: {description: Lockbit, groupName: LOCKBIT, baseAddress: 0x128a, addressBlock: {offset: 0x0, size: 0x2, usage: registers}}
+  USERROW: {description: User Row, groupName: USERROW, baseAddress: 0x1300, addressBlock: {offset: 0x0, size: 0x40, usage: registers}}
+VPORTA:
+  _include:
+    - ../peripherals/vport/dir.yaml
+GPIO:
+  _include:
+    - ../peripherals/gpio/gpior0.yaml
+CPU:
+  _include:
+    - ../peripherals/cpu/ccp.yaml
+    - ../peripherals/cpu/spl.yaml
+RSTCTRL:
+  _include:
+    - ../peripherals/rstctrl/rstfr.yaml
+SLPCTRL:
+  _include:
+    - ../peripherals/slpctrl/ctrla.yaml
+CLKCTRL:
+  _include:
+    - ../peripherals/clkctrl/mclkctrla.yaml
+    - ../peripherals/clkctrl/mclkctrlb.yaml
+    - ../peripherals/clkctrl/mclklock.yaml
+    - ../peripherals/clkctrl/osc20mctrla.yaml
+    - ../peripherals/clkctrl/osc20mcalibb.yaml
+BOD:
+  _include:
+    - ../peripherals/bod/ctrla.yaml
+    - ../peripherals/bod/ctrlb.yaml
+    - ../peripherals/bod/vlmctrla.yaml
+VREF:
+  _include:
+    - ../peripherals/vref/ctrla.yaml
+    - ../peripherals/vref/ctrlb.yaml
+WDT:
+  _include:
+    - ../peripherals/wdt/ctrla.yaml
+    - ../peripherals/wdt/status.yaml
+CPUINT:
+  _include:
+    - ../peripherals/cpuint/ctrla.yaml
+    - ../peripherals/cpuint/status.yaml
+CRCSCAN:
+  _include:
+    - ../peripherals/crcscan/ctrla.yaml
+    - ../peripherals/crcscan/ctrlb.yaml
+    - ../peripherals/crcscan/status.yaml
+RTC:
+  _include:
+    - ../peripherals/rtc/ctrla.yaml
+    - ../peripherals/rtc/status.yaml
+    - ../peripherals/rtc/intctrl.yaml
+    - ../peripherals/rtc/clksel.yaml
+EVSYS:
+  _include:
+    - ../peripherals/evsys/strobe.yaml
+    - ../peripherals/evsys/userccllut0a.yaml
+CCL:
+  _include:
+    - ../peripherals/ccl/ctrla.yaml
+    - ../peripherals/ccl/seqctrl0.yaml
+    - ../peripherals/ccl/intctrl0.yaml
+PORTA:
+  _include:
+    - ../peripherals/port/dir.yaml
+    - ../peripherals/port/portctrl.yaml
+PORTMUX:
+  _include:
+    - ../peripherals/portmux/evsysroutea.yaml
+    - ../peripherals/portmux/cclroutea.yaml
+    - ../peripherals/portmux/tcbroutea.yaml
+ADC0:
+  _include:
+    - ../peripherals/adc/ctrla.yaml
+    - ../peripherals/adc/ctrlc.yaml
+    - ../peripherals/adc/sampctrl.yaml
+    - ../peripherals/adc/muxpos.yaml
+AC0:
+  _include:
+    - ../peripherals/ac/ctrla.yaml
+    - ../peripherals/ac/muxctrla.yaml
+    - ../peripherals/ac/intctrl.yaml
+USART0:
+  _include:
+    - ../peripherals/usart/rxdatal.yaml
+    - ../peripherals/usart/status.yaml
+    - ../peripherals/usart/ctrld.yaml
+TWI0:
+  _include:
+    - ../peripherals/twi/ctrla.yaml
+    - ../peripherals/twi/dualctrl.yaml
+    - ../peripherals/twi/dbgctrl.yaml
+SPI0:
+  _include:
+    - ../peripherals/spi/ctrla.yaml
+    - ../peripherals/spi/ctrlb.yaml
+    - ../peripherals/spi/intflags.yaml
+TCA0:
+  _include:
+    - ../peripherals/tca/single.yaml
+    - ../peripherals/tca/interrupts.yaml
+TCB0:
+  _include:
+    - ../peripherals/tcb/ctrla.yaml
+    - ../peripherals/tcb/ctrlb.yaml
+SYSCFG:
+  _include:
+    - ../peripherals/syscfg/revid.yaml
+    - ../peripherals/syscfg/extbrk.yaml
+    - ../peripherals/syscfg/ocdm.yaml
+NVMCTRL:
+  _include:
+    - ../peripherals/nvmctrl/ctrla.yaml
+    - ../peripherals/nvmctrl/status.yaml
+SIGROW:
+  _include:
+    - ../peripherals/sigrow/deviceid0.yaml
+    - ../peripherals/sigrow/osccal32k.yaml
+    - ../peripherals/sigrow/osccal16m0.yaml
+    - ../peripherals/sigrow/osc16err3v.yaml
+FUSE:
+  _include:
+    - ../peripherals/fuse/wdtcfg.yaml
+    - ../peripherals/fuse/osccfg.yaml
+    - ../peripherals/fuse/syscfg0.yaml
+LOCKBIT:
+  _include:
+    - ../peripherals/lockbit/lockbit.yaml
+USERROW:
+  _include:
+    - ../peripherals/userrow/userrow0.yaml
+    - ../peripherals/userrow/userrow32.yaml

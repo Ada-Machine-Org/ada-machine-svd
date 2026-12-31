@@ -1,0 +1,45 @@
+# SPDX-License-Identifier: Apache-2.0
+# Made by tools/import_avr.py. Do not edit: corrections go into patches/.
+_svd: ../device.svd
+_modify:
+  name: ATtiny12
+  series: tinyAVR
+  version: "3.4.278"
+  description: "ATtiny12, AVR8"
+_add:
+  AC: {description: Analog Comparator, groupName: AC, baseAddress: 0x0028, addressBlock: {offset: 0x0, size: 0x1, usage: registers}}
+  PORTB: {description: I/O Port, groupName: PORT, baseAddress: 0x0036, addressBlock: {offset: 0x0, size: 0x3, usage: registers}}
+  EEPROM: {description: EEPROM, groupName: EEPROM, baseAddress: 0x003c, addressBlock: {offset: 0x0, size: 0x3, usage: registers}}
+  WDT: {description: Watchdog Timer, groupName: WDT, baseAddress: 0x0041, addressBlock: {offset: 0x0, size: 0x1, usage: registers}}
+  CPU: {description: CPU Registers, groupName: CPU, baseAddress: 0x0051, addressBlock: {offset: 0x0, size: 0xf, usage: registers}}
+  TC0: {description: "Timer/Counter, 8-bit", groupName: TC8, baseAddress: 0x0052, addressBlock: {offset: 0x0, size: 0x8, usage: registers}}
+  EXINT: {description: External Interrupts, groupName: EXINT, baseAddress: 0x005a, addressBlock: {offset: 0x0, size: 0x2, usage: registers}}
+AC:
+  _include:
+    - ../peripherals/ac/acsr-attiny12.yaml
+PORTB:
+  _include:
+    - ../peripherals/port/pinb-atmega8hva.yaml
+    - ../peripherals/port/ddrb-atmega8hva.yaml
+    - ../peripherals/port/portb-atmega8hva.yaml
+EEPROM:
+  _include:
+    - ../peripherals/eeprom/eedr.yaml
+    - ../peripherals/eeprom/eear-atmega8hva.yaml
+    - ../peripherals/eeprom/eecr-attiny12.yaml
+WDT:
+  _include:
+    - ../peripherals/wdt/wdtcr-atmega16.yaml
+CPU:
+  _include:
+    - ../peripherals/cpu/osccal-attiny12.yaml
+    - ../peripherals/cpu/mcucr-attiny12.yaml
+TC0:
+  _include:
+    - ../peripherals/tc8/tcnt0.yaml
+    - ../peripherals/tc8/tccr0.yaml
+    - ../peripherals/tc8/tifr-attiny11.yaml
+EXINT:
+  _include:
+    - ../peripherals/exint/gifr-attiny11.yaml
+    - ../peripherals/exint/gimsk.yaml

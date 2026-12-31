@@ -1,0 +1,54 @@
+# SPDX-License-Identifier: Apache-2.0
+# Made by tools/import_avr.py. Do not edit: corrections go into patches/.
+_add:
+  MCLKCTRLB:
+    description: MCLK Control B
+    addressOffset: 0x1
+    resetValue: 0x11
+    fields:
+      PEN: {description: Prescaler enable, bitOffset: 0, bitWidth: 1, access: read-write}
+      PDIV: {description: Prescaler division, bitOffset: 1, bitWidth: 4, access: read-write}
+  MCLKSTATUS:
+    description: MCLK Status
+    addressOffset: 0x3
+    access: read-only
+    fields:
+      SOSC: {description: System Oscillator changing, bitOffset: 0, bitWidth: 1, access: read-only}
+      OSC20MS: {description: "20MHz oscillator status", bitOffset: 4, bitWidth: 1, access: read-only}
+      OSC32KS: {description: "32KHz oscillator status", bitOffset: 5, bitWidth: 1, access: read-only}
+      XOSC32KS: {description: "32.768 kHz Crystal Oscillator status", bitOffset: 6, bitWidth: 1, access: read-only}
+      EXTS: {description: External Clock status, bitOffset: 7, bitWidth: 1, access: read-only}
+  OSC20MCALIBA:
+    description: OSC20M Calibration A
+    addressOffset: 0x11
+    resetValue: 0x0
+    fields:
+      CAL20M: {description: Calibration, bitOffset: 0, bitWidth: 7, access: read-write}
+  XOSC32KCTRLA:
+    description: XOSC32K Control A
+    addressOffset: 0x1c
+    resetValue: 0x0
+    fields:
+      ENABLE: {description: Enable, bitOffset: 0, bitWidth: 1, access: read-write}
+      RUNSTDBY: {description: Run standby, bitOffset: 1, bitWidth: 1, access: read-write}
+      SEL: {description: Select, bitOffset: 2, bitWidth: 1, access: read-write}
+      CSUT: {description: Crystal startup time, bitOffset: 4, bitWidth: 2, access: read-write}
+MCLKCTRLB:
+  PDIV:
+    V2X: [0, "2X"]
+    V4X: [1, "4X"]
+    V8X: [2, "8X"]
+    V16X: [3, "16X"]
+    V32X: [4, "32X"]
+    V64X: [5, "64X"]
+    V6X: [8, "6X"]
+    V10X: [9, "10X"]
+    V12X: [10, "12X"]
+    V24X: [11, "24X"]
+    V48X: [12, "48X"]
+XOSC32KCTRLA:
+  CSUT:
+    V1K: [0, "1k cycles"]
+    V16K: [1, "16k cycles"]
+    V32K: [2, "32k cycles"]
+    V64K: [3, "64k cycles"]

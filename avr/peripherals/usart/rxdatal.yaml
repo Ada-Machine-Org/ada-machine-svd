@@ -1,0 +1,119 @@
+# SPDX-License-Identifier: Apache-2.0
+# Made by tools/import_avr.py. Do not edit: corrections go into patches/.
+_add:
+  RXDATAL:
+    description: Receive Data Low Byte
+    addressOffset: 0x0
+    access: read-only
+    resetValue: 0x0
+    fields:
+      DATA: {description: RX Data, bitOffset: 0, bitWidth: 8, access: read-only}
+  RXDATAH:
+    description: Receive Data High Byte
+    addressOffset: 0x1
+    access: read-only
+    resetValue: 0x0
+    fields:
+      DATA8: {description: Receiver Data Register, bitOffset: 0, bitWidth: 1, access: read-only}
+      PERR: {description: Parity Error, bitOffset: 1, bitWidth: 1, access: read-only}
+      FERR: {description: Frame Error, bitOffset: 2, bitWidth: 1, access: read-only}
+      BUFOVF: {description: Buffer Overflow, bitOffset: 6, bitWidth: 1, access: read-only}
+      RXCIF: {description: Receive Complete Interrupt Flag, bitOffset: 7, bitWidth: 1, access: read-only}
+  TXDATAL:
+    description: Transmit Data Low Byte
+    addressOffset: 0x2
+    resetValue: 0x0
+    fields:
+      DATA: {description: Transmit Data Register, bitOffset: 0, bitWidth: 8, access: read-write}
+  TXDATAH:
+    description: Transmit Data High Byte
+    addressOffset: 0x3
+    resetValue: 0x0
+    fields:
+      DATA8: {description: "Transmit Data Register (CHSIZE=9bit)", bitOffset: 0, bitWidth: 1, access: read-write}
+  CTRLB:
+    description: Control B
+    addressOffset: 0x6
+    resetValue: 0x0
+    fields:
+      MPCM: {description: Multi-processor Communication Mode, bitOffset: 0, bitWidth: 1, access: read-write}
+      RXMODE: {description: Receiver Mode, bitOffset: 1, bitWidth: 2, access: read-write}
+      ODME: {description: Open Drain Mode Enable, bitOffset: 3, bitWidth: 1, access: read-write}
+      SFDEN: {description: Start Frame Detection Enable, bitOffset: 4, bitWidth: 1, access: read-write}
+      TXEN: {description: Transmitter Enable, bitOffset: 6, bitWidth: 1, access: read-write}
+      RXEN: {description: Reciever enable, bitOffset: 7, bitWidth: 1, access: read-write}
+  CTRLC:
+    description: Control C
+    addressOffset: 0x7
+    resetValue: 0x3
+    fields:
+      CHSIZE: {description: Character Size, bitOffset: 0, bitWidth: 3, access: read-write}
+      SBMODE: {description: Stop Bit Mode, bitOffset: 3, bitWidth: 1, access: read-write}
+      PMODE: {description: Parity Mode, bitOffset: 4, bitWidth: 2, access: read-write}
+      CMODE: {description: Communication Mode, bitOffset: 6, bitWidth: 2, access: read-write}
+  CTRLC_MSPI:
+    description: Control C
+    alternateRegister: CTRLC
+    addressOffset: 0x7
+    resetValue: 0x3
+    fields:
+      UCPHA: {description: "SPI Host Mode, Clock Phase", bitOffset: 1, bitWidth: 1, access: read-write}
+      UDORD: {description: "SPI Host Mode, Data Order", bitOffset: 2, bitWidth: 1, access: read-write}
+      CMODE: {description: Communication Mode, bitOffset: 6, bitWidth: 2, access: read-write}
+  BAUD: {description: Baud Rate, addressOffset: 0x8, size: 16, resetValue: 0x0}
+  DBGCTRL:
+    description: Debug Control
+    addressOffset: 0xb
+    resetValue: 0x0
+    fields:
+      DBGRUN: {description: Debug Run, bitOffset: 0, bitWidth: 1, access: read-write}
+  EVCTRL:
+    description: Event Control
+    addressOffset: 0xc
+    resetValue: 0x0
+    fields:
+      IREI: {description: IrDA Event Input Enable, bitOffset: 0, bitWidth: 1, access: read-write}
+  TXPLCTRL:
+    description: IRCOM Transmitter Pulse Length Control
+    addressOffset: 0xd
+    resetValue: 0x0
+    fields:
+      TXPL: {description: Transmit pulse length, bitOffset: 0, bitWidth: 8, access: read-write}
+  RXPLCTRL:
+    description: IRCOM Receiver Pulse Length Control
+    addressOffset: 0xe
+    resetValue: 0x0
+    fields:
+      RXPL: {description: Receiver Pulse Lenght, bitOffset: 0, bitWidth: 7, access: read-write}
+CTRLB:
+  RXMODE:
+    NORMAL: [0, Normal mode]
+    CLK2X: [1, CLK2x mode]
+    GENAUTO: [2, Generic autobaud mode]
+    LINAUTO: [3, LIN constrained autobaud mode]
+CTRLC:
+  CHSIZE:
+    V5BIT: [0, "Character size: 5 bit"]
+    V6BIT: [1, "Character size: 6 bit"]
+    V7BIT: [2, "Character size: 7 bit"]
+    V8BIT: [3, "Character size: 8 bit"]
+    V9BITL: [6, "Character size: 9 bit read low byte first"]
+    V9BITH: [7, "Character size: 9 bit read high byte first"]
+  SBMODE:
+    V1BIT: [0, "1 stop bit"]
+    V2BIT: [1, "2 stop bits"]
+  PMODE:
+    DISABLED: [0, No Parity]
+    EVEN: [2, Even Parity]
+    ODD: [3, Odd Parity]
+  CMODE:
+    ASYNCHRONOUS: [0, Asynchronous Mode]
+    SYNCHRONOUS: [1, Synchronous Mode]
+    IRCOM: [2, Infrared Communication]
+    MSPI: [3, SPI Host Mode]
+CTRLC_MSPI:
+  CMODE:
+    ASYNCHRONOUS: [0, Asynchronous Mode]
+    SYNCHRONOUS: [1, Synchronous Mode]
+    IRCOM: [2, Infrared Communication]
+    MSPI: [3, SPI Host Mode]

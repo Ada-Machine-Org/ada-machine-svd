@@ -1,0 +1,88 @@
+# SPDX-License-Identifier: Apache-2.0
+# Made by tools/import_avr.py. Do not edit: corrections go into patches/.
+_add:
+  _interrupts:
+    INT0: {description: External Interrupt Request 0, value: 1}
+    INT1: {description: External Interrupt Request 1, value: 2}
+    PCINT0: {description: Pin Change Interrupt Request 0, value: 3}
+    PCINT1: {description: Pin Change Interrupt Request 1, value: 4}
+    PCINT2: {description: Pin Change Interrupt Request 2, value: 5}
+    PCINT3: {description: Pin Change Interrupt Request 3, value: 6}
+    WDT: {description: Watchdog Time-out Interrupt, value: 7}
+    TIMER1_CAPT: {description: Timer/Counter1 Capture Event, value: 8}
+    TIMER1_COMPA: {description: Timer/Counter1 Compare Match A, value: 9}
+    TIMER1_COMPB: {description: Timer/Counter1 Compare Match B, value: 10}
+    TIMER1_OVF: {description: Timer/Counter1 Overflow, value: 11}
+    TIMER0_COMPA: {description: Timer/Counter0 Compare Match A, value: 12}
+    TIMER0_COMPB: {description: Timer/Counter0 Compare Match B, value: 13}
+    TIMER0_OVF: {description: Timer/Counter0 Overflow, value: 14}
+    SPI_STC: {description: SPI Serial Transfer Complete, value: 15}
+    USART_START: {description: "USART, Start", value: 16}
+    USART_RX: {description: USART Rx Complete, value: 17}
+    USART_UDRE: {description: "USART, Data Register Empty", value: 18}
+    USART_TX: {description: USART Tx Complete, value: 19}
+    ADC: {description: ADC Conversion Complete, value: 20}
+    EE_READY: {description: EEPROM Ready, value: 21}
+    ANALOG_COMP: {description: Analog Comparator, value: 22}
+    TWI_SLAVE: {description: Two-wire Serial Interface, value: 23}
+    SPM_Ready: {description: Store Program Memory Read, value: 24}
+    QTRIP: {description: Touch Sensing, value: 25}
+  SMCR:
+    description: Sleep Mode Control Register
+    addressOffset: 0x15
+    fields:
+      SE: {description: Sleep Enable, bitOffset: 0, bitWidth: 1}
+      SM: {description: Sleep Mode Select Bits, bitOffset: 1, bitWidth: 2}
+  MCUCR:
+    description: MCU Control Register
+    addressOffset: 0x17
+    fields:
+      IVSEL: {description: Interrupt Vector Select, bitOffset: 1, bitWidth: 1}
+  CCP: {description: Configuration Change Protection, addressOffset: 0x18}
+  SPMCSR:
+    description: Store Program Memory Control and Status Register
+    addressOffset: 0x19
+    fields:
+      SPMEN: {description: Store Program Memory Enable, bitOffset: 0, bitWidth: 1}
+      PGERS: {description: Page Erase, bitOffset: 1, bitWidth: 1}
+      PGWRT: {description: Page Write, bitOffset: 2, bitWidth: 1}
+      RWFLB: {description: Read/Write Fuse and Lock Bits, bitOffset: 3, bitWidth: 1}
+      RWWSRE: {description: Read-While-Write section read enable, bitOffset: 4, bitWidth: 1}
+      RSIG: {description: Read Device Signature Imprint Table, bitOffset: 5, bitWidth: 1}
+      RWWSB: {description: Read-While-Write Section Busy, bitOffset: 6, bitWidth: 1}
+      SPMIE: {description: SPM Interrupt Enable, bitOffset: 7, bitWidth: 1}
+  CLKPR:
+    description: Clock Prescale Register
+    addressOffset: 0x23
+    fields:
+      CLKPS: {description: Clock Prescaler Select Bits, bitOffset: 0, bitWidth: 4}
+  PRR:
+    description: Power Reduction Register
+    addressOffset: 0x26
+    fields:
+      PRADC: {description: Power Reduction ADC, bitOffset: 0, bitWidth: 1}
+      PRUSART0: {description: Power Reduction USART 0, bitOffset: 1, bitWidth: 1}
+      PRSPI: {description: Power Reduction SPI, bitOffset: 2, bitWidth: 1}
+      PRTIM1: {description: Power Reduction Timer/Counter1, bitOffset: 3, bitWidth: 1}
+      PRTIM0: {description: Power Reduction Timer/Counter0, bitOffset: 5, bitWidth: 1}
+      PRTWI: {description: Power Reduction TWI, bitOffset: 7, bitWidth: 1}
+  OSCCAL0: {description: Oscillator Calibration Register 8MHz, addressOffset: 0x28}
+  OSCCAL1: {description: Oscillator Calibration Register 32kHz, addressOffset: 0x29}
+  OSCTCAL0A: {description: Oscillator Temperature Calibration Register A, addressOffset: 0xb2}
+  OSCTCAL0B: {description: Oscillator Temperature Calibration Register B, addressOffset: 0xb3}
+SMCR:
+  SM:
+    IDLE: [0, Idle]
+    ADC: [1, ADC Noise Reduction (If Available)]
+    PDOWN: [2, Power Down]
+CLKPR:
+  CLKPS:
+    V1: [0, "1"]
+    V2: [1, "2"]
+    V4: [2, "4"]
+    V8: [3, "8"]
+    V16: [4, "16"]
+    V32: [5, "32"]
+    V64: [6, "64"]
+    V128: [7, "128"]
+    V256: [8, "256"]

@@ -1,0 +1,72 @@
+# SPDX-License-Identifier: Apache-2.0
+# Made by tools/import_avr.py. Do not edit: corrections go into patches/.
+_add:
+  _interrupts:
+    BPINT: {description: Battery Protection Interrupt, value: 1}
+    INT0: {description: External Interrupt Request 0, value: 2}
+    INT1: {description: External Interrupt Request 1, value: 3}
+    INT2: {description: External Interrupt Request 2, value: 4}
+    INT3: {description: External Interrupt Request 3, value: 5}
+    PCINT0: {description: Pin Change Interrupt 0, value: 6}
+    PCINT1: {description: Pin Change Interrupt 1, value: 7}
+    WDT: {description: Watchdog Timeout Interrupt, value: 8}
+    WAKE_UP: {description: Wakeup timer overflow, value: 9}
+    TIM1_COMP: {description: Timer/Counter 1 Compare Match, value: 10}
+    TIM1_OVF: {description: Timer/Counter 1 Overflow, value: 11}
+    TIM0_COMPA: {description: Timer/Counter0 Compare A Match, value: 12}
+    TIM0_COMPB: {description: Timer/Counter0 Compare B Match, value: 13}
+    TIM0_OVF: {description: Timer/Counter0 Overflow, value: 14}
+    TWI_BUS_CD: {description: Two-Wire Bus Connect/Disconnect, value: 15}
+    TWI: {description: Two-Wire Serial Interface, value: 16}
+    VADC: {description: Voltage ADC Conversion Complete, value: 17}
+    CCADC_CONV: {description: Coulomb Counter ADC Conversion Complete, value: 18}
+    CCADC_REG_CUR: {description: Coloumb Counter ADC Regular Current, value: 19}
+    CCADC_ACC: {description: Coloumb Counter ADC Accumulator, value: 20}
+    EE_READY: {description: EEPROM Ready, value: 21}
+    SPM_READY: {description: Store Program Memory Ready, value: 22}
+  SMCR:
+    description: Sleep Mode Control Register
+    addressOffset: 0x15
+    fields:
+      SE: {description: Sleep Enable, bitOffset: 0, bitWidth: 1}
+      SM: {description: Sleep Mode Select bits, bitOffset: 1, bitWidth: 3}
+  MCUSR:
+    description: MCU Status Register
+    addressOffset: 0x16
+    fields:
+      PORF: {description: Power-on reset flag, bitOffset: 0, bitWidth: 1}
+      EXTRF: {description: External Reset Flag, bitOffset: 1, bitWidth: 1}
+      BODRF: {description: Brown-out Reset Flag, bitOffset: 2, bitWidth: 1}
+      WDRF: {description: Watchdog Reset Flag, bitOffset: 3, bitWidth: 1}
+      JTRF: {description: JTAG Reset Flag, bitOffset: 4, bitWidth: 1}
+  MCUCR:
+    description: MCU Control Register
+    addressOffset: 0x17
+    fields:
+      IVCE: {description: Interrupt Vector Change Enable, bitOffset: 0, bitWidth: 1}
+      IVSEL: {description: Interrupt Vector Select, bitOffset: 1, bitWidth: 1}
+      PUD: {description: Pull-up disable, bitOffset: 4, bitWidth: 1}
+      JTD: {description: JTAG Disable, bitOffset: 7, bitWidth: 1}
+  PRR0:
+    description: Power Reduction Register 0
+    addressOffset: 0x26
+    fields:
+      PRVADC: {description: Power Reduction V-ADC, bitOffset: 0, bitWidth: 1}
+      PRTIM0: {description: Power Reduction Timer/Counter0, bitOffset: 1, bitWidth: 1}
+      PRTIM1: {description: Power Reduction Timer/Counter1, bitOffset: 2, bitWidth: 1}
+      PRTWI: {description: Power Reduction TWI, bitOffset: 3, bitWidth: 1}
+  FOSCCAL: {description: Fast Oscillator Calibration Value, addressOffset: 0x28}
+  DIDR0: {description: Digital Input Disable Register, addressOffset: 0x40}
+  CCSR:
+    description: Clock Control and Status Register
+    addressOffset: 0x82
+    fields:
+      ACS: {description: Asynchronous Clock Select, bitOffset: 0, bitWidth: 1}
+      XOE: {description: "32 kHz Crystal Oscillator Enable", bitOffset: 1, bitWidth: 1}
+SMCR:
+  SM:
+    IDLE: [0, Idle]
+    ADC: [1, ADC Noise Reduction (If Available)]
+    PDOWN: [2, Power Down]
+    PSAVE: [3, Power Save]
+    POFF: [4, Power Off]

@@ -1,0 +1,54 @@
+# SPDX-License-Identifier: Apache-2.0
+# Made by tools/import_avr.py. Do not edit: corrections go into patches/.
+_add:
+  ICR0: {description: Input Capture Register Bytes, addressOffset: 0x0, size: 16}
+  OCR0B: {description: Timer/Counter0 Output Compare Register B, addressOffset: 0x2, size: 16}
+  OCR0A: {description: Timer/Counter 0 Output Compare Register A, addressOffset: 0x4, size: 16}
+  TCNT0: {description: Timer/Counter0, addressOffset: 0x6, size: 16}
+  TIFR0:
+    description: Overflow Interrupt Enable
+    addressOffset: 0x8
+    fields:
+      TOV0: {description: Timer Overflow Flag, bitOffset: 0, bitWidth: 1}
+      OCF0A: {description: Timer Output Compare Flag 0A, bitOffset: 1, bitWidth: 1}
+      OCF0B: {description: Timer Output Compare Flag 0B, bitOffset: 2, bitWidth: 1}
+      ICF0: {description: Input Capture Flag, bitOffset: 5, bitWidth: 1}
+  TIMSK0:
+    description: Timer Interrupt Mask Register 0
+    addressOffset: 0x9
+    fields:
+      TOIE0: {description: Overflow Interrupt Enable, bitOffset: 0, bitWidth: 1}
+      OCIE0A: {description: Output Compare A Match Interrupt Enable, bitOffset: 1, bitWidth: 1}
+      OCIE0B: {description: Output Compare B Match Interrupt Enable, bitOffset: 2, bitWidth: 1}
+      ICIE0: {description: Input Capture Interrupt Enable, bitOffset: 5, bitWidth: 1}
+  TCCR0C:
+    description: Timer/Counter 0 Control Register C
+    addressOffset: 0xa
+    fields:
+      FOC0B: {description: Force Output Compare for Channel B, bitOffset: 6, bitWidth: 1}
+      FOC0A: {description: Force Output Compare for Channel A, bitOffset: 7, bitWidth: 1}
+  TCCR0B:
+    description: Timer/Counter 0 Control Register B
+    addressOffset: 0xb
+    fields:
+      CS0: {description: Clock Select, bitOffset: 0, bitWidth: 3}
+      WGM03_2: {description: Waveform Generation Mode, bitOffset: 3, bitWidth: 2}
+      ICES0: {description: Input Capture Edge Select, bitOffset: 6, bitWidth: 1}
+      ICNC0: {description: Input Capture Noise Canceler, bitOffset: 7, bitWidth: 1}
+  TCCR0A:
+    description: Timer/Counter 0 Control Register A
+    addressOffset: 0xc
+    fields:
+      WGM01_0: {description: Waveform Generation Mode, bitOffset: 0, bitWidth: 2}
+      COM0B: {description: Compare Output Mode for Channel B bits, bitOffset: 4, bitWidth: 2}
+      COM0A: {description: Compare Output Mode for Channel A bits, bitOffset: 6, bitWidth: 2}
+TCCR0B:
+  CS0:
+    NO_CLOCK_SOURCE_STOPPED: [0, No Clock Source (Stopped)]
+    RUNNING_NO_PRESCALING: [1, "Running, No Prescaling"]
+    RUNNING_CLK_8: [2, "Running, CLK/8"]
+    RUNNING_CLK_64: [3, "Running, CLK/64"]
+    RUNNING_CLK_256: [4, "Running, CLK/256"]
+    RUNNING_CLK_1024: [5, "Running, CLK/1024"]
+    RUNNING_EXTCLK_TN_FALLING_EDGE: [6, "Running, ExtClk Tn Falling Edge"]
+    RUNNING_EXTCLK_TN_RISING_EDGE: [7, "Running, ExtClk Tn Rising Edge"]

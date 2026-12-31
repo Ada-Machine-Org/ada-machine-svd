@@ -1,0 +1,86 @@
+# SPDX-License-Identifier: Apache-2.0
+# Made by tools/import_avr.py. Do not edit: corrections go into patches/.
+_svd: ../device.svd
+_modify:
+  name: ATmega64HVE2
+  series: megaAVR
+  version: "3.6.299"
+  description: "ATmega64HVE2, AVR8"
+_add:
+  PORTA: {description: I/O Port, groupName: PORT, baseAddress: 0x0020, addressBlock: {offset: 0x0, size: 0x3, usage: registers}}
+  PORTB: {description: I/O Port, groupName: PORT, baseAddress: 0x0023, addressBlock: {offset: 0x0, size: 0xba, usage: registers}}
+  TC0: {description: "Timer/Counter, 16-bit", groupName: TC16, baseAddress: 0x0035, addressBlock: {offset: 0x0, size: 0x3a, usage: registers}}
+  TC1: {description: "Timer/Counter, 16-bit", groupName: TC16, baseAddress: 0x0036, addressBlock: {offset: 0x0, size: 0x54, usage: registers}}
+  EXINT: {description: External Interrupts, groupName: EXINT, baseAddress: 0x003b, addressBlock: {offset: 0x0, size: 0x32, usage: registers}}
+  CPU: {description: CPU Registers, groupName: CPU, baseAddress: 0x003e, addressBlock: {offset: 0x0, size: 0x9b, usage: registers}}
+  EEPROM: {description: EEPROM, groupName: EEPROM, baseAddress: 0x003f, addressBlock: {offset: 0x0, size: 0x4, usage: registers}}
+  SPI: {description: Serial Peripheral Interface, groupName: SPI, baseAddress: 0x004c, addressBlock: {offset: 0x0, size: 0x3, usage: registers}}
+  BOOT_LOAD: {description: Bootloader, groupName: BOOT_LOAD, baseAddress: 0x0057, addressBlock: {offset: 0x0, size: 0x1, usage: registers}}
+  WDT: {description: Watchdog Timer, groupName: WDT, baseAddress: 0x0060, addressBlock: {offset: 0x0, size: 0x4, usage: registers}}
+  WAKEUP_TIMER: {description: Wakeup Timer, groupName: WAKEUP_TIMER, baseAddress: 0x0062, addressBlock: {offset: 0x0, size: 0x1, usage: registers}}
+  LINUART: {description: Local Interconnect Network, groupName: LINUART, baseAddress: 0x00c0, addressBlock: {offset: 0x0, size: 0xb, usage: registers}}
+  BANDGAP: {description: Bandgap, groupName: BANDGAP, baseAddress: 0x00d1, addressBlock: {offset: 0x0, size: 0x4, usage: registers}}
+  ADC: {description: Analog-to-Digital Converter, groupName: ADC, baseAddress: 0x00e0, addressBlock: {offset: 0x0, size: 0x17, usage: registers}}
+PORTA:
+  _include:
+    - ../peripherals/port/pina.yaml
+    - ../peripherals/port/ddra.yaml
+    - ../peripherals/port/porta.yaml
+PORTB:
+  _include:
+    - ../peripherals/port/pinb.yaml
+    - ../peripherals/port/ddrb.yaml
+    - ../peripherals/port/portb.yaml
+    - ../peripherals/port/pbov.yaml
+TC0:
+  _include:
+    - ../peripherals/tc16/tcnt0.yaml
+    - ../peripherals/tc16/tifr0-atmega16hvb.yaml
+    - ../peripherals/tc16/ocr0a-atmega16hvbrevb.yaml
+TC1:
+  _include:
+    - ../peripherals/tc16/tifr1.yaml
+    - ../peripherals/tc16/gtccr.yaml
+    - ../peripherals/tc16/tccr1b-atmega16hvb.yaml
+EXINT:
+  _include:
+    - ../peripherals/exint/pcifr.yaml
+    - ../peripherals/exint/pcicr.yaml
+    - ../peripherals/exint/pcmsk0-atmega32hvbrevb.yaml
+    - ../peripherals/exint/eifr-atmega64hve2.yaml
+CPU:
+  _include:
+    - ../peripherals/cpu/sp-atmega8u2.yaml
+    - ../peripherals/cpu/gpior0-atmega64hve2.yaml
+    - ../peripherals/cpu/smcr-atmega64hve2.yaml
+EEPROM:
+  _include:
+    - ../peripherals/eeprom/eedr.yaml
+    - ../peripherals/eeprom/eecr-atmega8hva.yaml
+    - ../peripherals/eeprom/eear-atmega32hvbrevb.yaml
+SPI:
+  _include:
+    - ../peripherals/spi/spcr.yaml
+    - ../peripherals/spi/spsr.yaml
+    - ../peripherals/spi/spdr.yaml
+BOOT_LOAD:
+  _include:
+    - ../peripherals/boot_load/spmcsr-atmega16hvb.yaml
+WDT:
+  _include:
+    - ../peripherals/wdt/wdtcsr.yaml
+    - ../peripherals/wdt/wdtclr.yaml
+WAKEUP_TIMER:
+  _include:
+    - ../peripherals/wakeup_timer/wutcsr.yaml
+LINUART:
+  _include:
+    - ../peripherals/linuart/lincr.yaml
+    - ../peripherals/linuart/lindat-atmega32c1.yaml
+    - ../peripherals/linuart/linbrrl.yaml
+BANDGAP:
+  _include:
+    - ../peripherals/bandgap/bgcsra.yaml
+ADC:
+  _include:
+    - ../peripherals/adc/adscsra.yaml

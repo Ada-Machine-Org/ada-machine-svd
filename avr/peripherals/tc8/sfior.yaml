@@ -1,0 +1,39 @@
+# SPDX-License-Identifier: Apache-2.0
+# Made by tools/import_avr.py. Do not edit: corrections go into patches/.
+_add:
+  SFIOR:
+    description: Special Function IO Register
+    addressOffset: 0x0
+    fields:
+      PSR10: {description: Prescaler Reset Timer/Counter1 and Timer/Counter0, bitOffset: 0, bitWidth: 1}
+  TCCR0:
+    description: Timer/Counter Control Register
+    addressOffset: 0x3
+    fields:
+      CS0: {description: Clock Selects, bitOffset: 0, bitWidth: 3}
+      WGM01: {description: Waveform Generation Mode 1, bitOffset: 3, bitWidth: 1}
+      COM0: {description: Compare Match Output Modes, bitOffset: 4, bitWidth: 2}
+      WGM00: {description: Waveform Generation Mode 0, bitOffset: 6, bitWidth: 1}
+      FOC0: {description: Force Output Compare, bitOffset: 7, bitWidth: 1}
+  TIFR:
+    description: Timer/Counter Interrupt Flag register
+    addressOffset: 0x8
+    fields:
+      TOV0: {description: Timer/Counter0 Overflow Flag, bitOffset: 0, bitWidth: 1}
+      OCF0: {description: Output Compare Flag 0, bitOffset: 1, bitWidth: 1}
+  TIMSK:
+    description: Timer/Counter Interrupt Mask Register
+    addressOffset: 0x9
+    fields:
+      TOIE0: {description: Timer/Counter0 Overflow Interrupt Enable, bitOffset: 0, bitWidth: 1}
+      OCIE0: {description: Timer/Counter0 Output Compare Match Interrupt register, bitOffset: 1, bitWidth: 1}
+TCCR0:
+  CS0:
+    NO_CLOCK_SOURCE_STOPPED: [0, No Clock Source (Stopped)]
+    RUNNING_NO_PRESCALING: [1, "Running, No Prescaling"]
+    RUNNING_CLK_8: [2, "Running, CLK/8"]
+    RUNNING_CLK_64: [3, "Running, CLK/64"]
+    RUNNING_CLK_256: [4, "Running, CLK/256"]
+    RUNNING_CLK_1024: [5, "Running, CLK/1024"]
+    RUNNING_EXTCLK_TN_FALLING_EDGE: [6, "Running, ExtClk Tn Falling Edge"]
+    RUNNING_EXTCLK_TN_RISING_EDGE: [7, "Running, ExtClk Tn Rising Edge"]

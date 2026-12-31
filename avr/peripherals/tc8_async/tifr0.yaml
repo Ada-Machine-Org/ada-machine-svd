@@ -1,0 +1,56 @@
+# SPDX-License-Identifier: Apache-2.0
+# Made by tools/import_avr.py. Do not edit: corrections go into patches/.
+_add:
+  TIFR0:
+    description: Timer/Counter0 Interrupt Flag Register
+    addressOffset: 0x0
+    fields:
+      TOV0: {description: Timer/Counter0 Overflow Flag, bitOffset: 0, bitWidth: 1}
+      OCF0A: {description: Output Compare Flag 0A, bitOffset: 1, bitWidth: 1}
+  GTCCR:
+    description: General Timer Counter Control register
+    addressOffset: 0xe
+    fields:
+      PSR1: {description: Prescaler Reset Synchronous 16-bit Timer/Counter1, bitOffset: 0, bitWidth: 1}
+      PSR0: {description: Prescaler Reset Asynchronous 8-bit Timer/Counter0, bitOffset: 1, bitWidth: 1}
+      TSM: {description: Timer/Counter Synchronization Mode, bitOffset: 7, bitWidth: 1}
+  TCCR0A:
+    description: Timer/Counter0 Control Register A
+    addressOffset: 0x10
+    fields:
+      WGM0: {description: Waveform Generation Mode bits, bitOffset: 0, bitWidth: 2}
+      COM0A: {description: Compare Output Mode bits, bitOffset: 6, bitWidth: 2}
+  TCCR0B:
+    description: Timer/Counter0 Control Register B
+    addressOffset: 0x11
+    fields:
+      CS0: {description: Clock Select bits, bitOffset: 0, bitWidth: 3}
+      FOC0A: {description: Force Output Compare A, bitOffset: 7, bitWidth: 1}
+  TCNT0: {description: Timer/Counter0, addressOffset: 0x12}
+  OCR0A: {description: Timer/Counter0 Output Compare Register A, addressOffset: 0x13}
+  TIMSK0:
+    description: Timer/Counter0 Interrupt Mask register
+    addressOffset: 0x39
+    fields:
+      TOIE0: {description: Timer/Counter0 Overflow Interrupt Enable, bitOffset: 0, bitWidth: 1}
+      OCIE0A: {description: Timer/Counter0 Output Compare Match A Interrupt Enable, bitOffset: 1, bitWidth: 1}
+  ASSR:
+    description: Asynchronous Status Register
+    addressOffset: 0x81
+    fields:
+      TCR0BUB: {description: Timer/Counter0 Control Register B Update Busy, bitOffset: 0, bitWidth: 1}
+      TCR0AUB: {description: Timer/Counter0 Control Register A Update Busy, bitOffset: 1, bitWidth: 1}
+      OCR0AUB: {description: Output Compare Register 0A Update Busy, bitOffset: 3, bitWidth: 1}
+      TCN0UB: {description: Timer/Counter0 Update Busy, bitOffset: 4, bitWidth: 1}
+      AS0: {description: Asynchronous Timer/Counter0, bitOffset: 5, bitWidth: 1}
+      EXCLK: {description: Enable External Clock Input, bitOffset: 6, bitWidth: 1}
+TCCR0B:
+  CS0:
+    NO_CLOCK_SOURCE_STOPPED: [0, No Clock Source (Stopped)]
+    RUNNING_NO_PRESCALING: [1, "Running, No Prescaling"]
+    RUNNING_CLK_8: [2, "Running, CLK/8"]
+    RUNNING_CLK_32: [3, "Running, CLK/32"]
+    RUNNING_CLK_64: [4, "Running, CLK/64"]
+    RUNNING_CLK_128: [5, "Running, CLK/128"]
+    RUNNING_CLK_256: [6, "Running, CLK/256"]
+    RUNNING_CLK_1024: [7, "Running, CLK/1024"]

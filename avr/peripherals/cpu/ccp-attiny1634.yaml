@@ -1,0 +1,127 @@
+# SPDX-License-Identifier: Apache-2.0
+# Made by tools/import_avr.py. Do not edit: corrections go into patches/.
+_add:
+  _interrupts:
+    INT0: {description: External Interrupt Request 0, value: 1}
+    PCINT0: {description: Pin Change Interrupt Request 0, value: 2}
+    PCINT1: {description: Pin Change Interrupt Request 1, value: 3}
+    PCINT2: {description: Pin Change Interrupt Request 2, value: 4}
+    WDT: {description: Watchdog Time-out Interrupt, value: 5}
+    TIMER1_CAPT: {description: Timer/Counter1 Capture Event, value: 6}
+    TIM1_CAPT: {description: Timer/Counter1 Capture Event, value: 6}
+    TIMER1_COMPA: {description: Timer/Counter1 Compare Match A, value: 7}
+    TIM1_COMPA: {description: Timer/Counter1 Compare Match A, value: 7}
+    TIMER1_COMPB: {description: Timer/Counter1 Compare Match B, value: 8}
+    TIM1_COMPB: {description: Timer/Counter1 Compare Match B, value: 8}
+    TIMER1_OVF: {description: Timer/Counter1 Overflow, value: 9}
+    TIM1_OVF: {description: Timer/Counter1 Overflow, value: 9}
+    TIMER0_COMPA: {description: TimerCounter0 Compare Match A, value: 10}
+    TIM0_COMPA: {description: TimerCounter0 Compare Match A, value: 10}
+    TIMER0_COMPB: {description: TimerCounter0 Compare Match B, value: 11}
+    TIM0_COMPB: {description: TimerCounter0 Compare Match B, value: 11}
+    TIMER0_OVF: {description: Timer/Counter0 Overflow, value: 12}
+    TIM0_OVF: {description: Timer/Counter0 Overflow, value: 12}
+    ANA_COMP: {description: Analog Comparator, value: 13}
+    ADC: {description: ADC Conversion Complete, value: 14}
+    ADC_READY: {description: ADC Conversion Complete, value: 14}
+    USART0_START: {description: "USART0, Start", value: 15}
+    USART0_RXS: {description: "USART0, Start", value: 15}
+    USART0_RX: {description: "USART0, Rx Complete", value: 16}
+    USART0_RXC: {description: "USART0, Rx Complete", value: 16}
+    USART0_UDRE: {description: USART0 Data Register Empty, value: 17}
+    USART0_DRE: {description: USART0 Data Register Empty, value: 17}
+    USART0_TX: {description: "USART0, Tx Complete", value: 18}
+    USART0_TXC: {description: "USART0, Tx Complete", value: 18}
+    USART1_START: {description: "USART1, Start", value: 19}
+    USART1_RXS: {description: "USART1, Start", value: 19}
+    USART1_RX: {description: "USART1, Rx Complete", value: 20}
+    USART1_RXC: {description: "USART1, Rx Complete", value: 20}
+    USART1_UDRE: {description: USART1 Data Register Empty, value: 21}
+    USART1_DRE: {description: USART1 Data Register Empty, value: 21}
+    USART1_TX: {description: "USART1, Tx Complete", value: 22}
+    USART1_TXC: {description: "USART1, Tx Complete", value: 22}
+    USI_START: {description: USI Start Condition, value: 23}
+    USI_STR: {description: USI Start Condition, value: 23}
+    USI_OVERFLOW: {description: USI Overflow, value: 24}
+    USI_OVF: {description: USI Overflow, value: 24}
+    TWI_SLAVE: {description: Two-wire Serial Interface, value: 25}
+    TWI: {description: Two-wire Serial Interface, value: 25}
+    EE_RDY: {description: EEPROM Ready, value: 26}
+    QTRIP: {description: Touch Sensing, value: 27}
+  CCP: {description: Configuration Change Protection, addressOffset: 0x1b}
+  CLKSR:
+    description: Clock Setting Register
+    addressOffset: 0x1e
+    fields:
+      CKSEL: {description: Clock Select Bits, bitOffset: 0, bitWidth: 4}
+      SUT: {description: Start-up Time, bitOffset: 4, bitWidth: 1}
+      CKOUT_IO: {description: Clock Output (active low), bitOffset: 5, bitWidth: 1}
+      CSTR: {description: Clock Switch Trigger, bitOffset: 6, bitWidth: 1}
+      OSCRDY: {description: Oscillator Ready, bitOffset: 7, bitWidth: 1}
+  CLKPR:
+    description: Clock Prescale Register
+    addressOffset: 0x1f
+    fields:
+      CLKPS: {description: Clock Prescaler Select Bits, bitOffset: 0, bitWidth: 4}
+  PRR:
+    description: Power Reduction Register
+    addressOffset: 0x20
+    fields:
+      PRADC: {description: Power Reduction ADC, bitOffset: 0, bitWidth: 1}
+      PRUSART0: {description: Power Reduction USART0, bitOffset: 1, bitWidth: 1}
+      PRUSART1: {description: Power Reduction USART1, bitOffset: 2, bitWidth: 1}
+      PRUSI: {description: Power Reduction USI, bitOffset: 3, bitWidth: 1}
+      PRTIM0: {description: Power Reduction Timer/Counter0, bitOffset: 4, bitWidth: 1}
+      PRTIM1: {description: Power Reduction Timer/Counter1, bitOffset: 5, bitWidth: 1}
+      PRTWI: {description: Power Reduction TWI, bitOffset: 6, bitWidth: 1}
+  MCUCR:
+    description: MCU Control Register
+    addressOffset: 0x22
+    fields:
+      ISC0: {description: Interrupt Sense Control 0 bits, bitOffset: 0, bitWidth: 2}
+      SE: {description: Sleep Enable, bitOffset: 4, bitWidth: 1}
+      SM: {description: Sleep Mode Select Bits, bitOffset: 5, bitWidth: 2}
+  SPMCSR:
+    description: Store Program Memory Control and Status Register
+    addressOffset: 0x23
+    fields:
+      SPMEN: {description: Store program Memory Enable, bitOffset: 0, bitWidth: 1}
+      PGERS: {description: Page Erase, bitOffset: 1, bitWidth: 1}
+      PGWRT: {description: Page Write, bitOffset: 2, bitWidth: 1}
+      RFLB: {description: Read Fuse and Lock Bits, bitOffset: 3, bitWidth: 1}
+      CTPB: {description: Clear Temporary Page Buffer, bitOffset: 4, bitWidth: 1}
+      RSIG: {description: Read Device Signature Imprint Table, bitOffset: 5, bitWidth: 1}
+  SP: {description: Stack Pointer, addressOffset: 0x29, size: 16}
+  SREG:
+    description: Status Register
+    addressOffset: 0x2b
+    fields:
+      C: {description: Carry Flag, bitOffset: 0, bitWidth: 1}
+      Z: {description: Zero Flag, bitOffset: 1, bitWidth: 1}
+      N: {description: Negative Flag, bitOffset: 2, bitWidth: 1}
+      V: {description: "Two's Complement Overflow Flag", bitOffset: 3, bitWidth: 1}
+      S: {description: Sign Bit, bitOffset: 4, bitWidth: 1}
+      H: {description: Half Carry Flag, bitOffset: 5, bitWidth: 1}
+      T: {description: Bit Copy Storage, bitOffset: 6, bitWidth: 1}
+      I: {description: Global Interrupt Enable, bitOffset: 7, bitWidth: 1}
+  OSCCAL0: {description: Oscillator Calibration Value, addressOffset: 0x2f}
+  OSCTCAL0A: {addressOffset: 0x30}
+  OSCTCAL0B: {addressOffset: 0x31}
+  OSCCAL1: {addressOffset: 0x32}
+CLKPR:
+  CLKPS:
+    V1: [0, "1"]
+    V2: [1, "2"]
+    V4: [2, "4"]
+    V8: [3, "8"]
+    V16: [4, "16"]
+    V32: [5, "32"]
+    V64: [6, "64"]
+    V128: [7, "128"]
+    V256: [8, "256"]
+MCUCR:
+  SM:
+    IDLE: [0, Idle]
+    ADC: [1, ADC Noise Reduction (If Available)]
+    PDOWN: [2, Power Down]
+    STDBY: [3, Standby]

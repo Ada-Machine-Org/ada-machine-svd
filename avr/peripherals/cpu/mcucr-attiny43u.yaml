@@ -1,0 +1,40 @@
+# SPDX-License-Identifier: Apache-2.0
+# Made by tools/import_avr.py. Do not edit: corrections go into patches/.
+_add:
+  _interrupts:
+    INT0: {description: External Interrupt Request 0, value: 1}
+    PCINT0: {description: Pin Change Interrupt Request 0, value: 2}
+    PCINT1: {description: Pin Change Interrupt Request 1, value: 3}
+    WDT: {description: Watchdog Time-out, value: 4}
+    TIM1_COMPA: {description: Timer/Counter1 Compare Match A, value: 5}
+    TIM1_COMPB: {description: Timer/Counter1 Compare Match B, value: 6}
+    TIM1_OVF: {description: Timer/Counter1 Overflow, value: 7}
+    TIM0_COMPA: {description: Timer/Counter0 Compare Match A, value: 8}
+    TIM0_COMPB: {description: Timer/Counter0 Compare Match B, value: 9}
+    TIM0_OVF: {description: Timer/Counter0 Overflow, value: 10}
+    ANA_COMP: {description: Analog Comparator, value: 11}
+    ADC: {description: ADC Conversion Complete, value: 12}
+    EE_RDY: {description: EEPROM Ready, value: 13}
+    USI_START: {description: USI START, value: 14}
+    USI_OVF: {description: USI Overflow, value: 15}
+  MCUCR:
+    description: MCU Control Register
+    addressOffset: 0x35
+    fields:
+      ISC0: {description: Interrupt Sense Control 0 Bits, bitOffset: 0, bitWidth: 2}
+      BODSE: {description: BOD Sleep Enable, bitOffset: 2, bitWidth: 1}
+      SM: {description: Sleep Mode Select Bits, bitOffset: 3, bitWidth: 2}
+      SE: {description: Sleep Enable, bitOffset: 5, bitWidth: 1}
+      PUD: {description: Pull-Up Disable, bitOffset: 6, bitWidth: 1}
+      BODS: {description: BOD Sleep, bitOffset: 7, bitWidth: 1}
+MCUCR:
+  ISC0:
+    LOW_LEVEL_OF_INTX: [0, Low Level of INTX]
+    ANY_LOGICAL_CHANGE_IN_INTX: [1, Any Logical Change in INTX]
+    FALLING_EDGE_OF_INTX: [2, Falling Edge of INTX]
+    RISING_EDGE_OF_INTX: [3, Rising Edge of INTX]
+  SM:
+    IDLE: [0, Idle]
+    ADC: [1, ADC Noise Reduction (If Available)]
+    PDOWN: [2, Power Down]
+    STDBY: [3, Standby]

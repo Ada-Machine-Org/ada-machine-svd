@@ -1,0 +1,60 @@
+# SPDX-License-Identifier: Apache-2.0
+# Made by tools/import_avr.py. Do not edit: corrections go into patches/.
+_add:
+  ICR1: {description: Input Capture Register Bytes, addressOffset: 0x0, size: 16}
+  OCR1B: {description: Timer/Counter1 Output Compare Register B, addressOffset: 0x2, size: 16}
+  OCR1A: {description: Timer/Counter 1 Output Compare Register A, addressOffset: 0x4, size: 16}
+  TCNT1: {description: Timer/Counter1, addressOffset: 0x6, size: 16}
+  TCCR1C:
+    description: Timer/Counter1 Control Register C
+    addressOffset: 0x8
+    fields:
+      FOC1B: {description: Force Output Compare for channel B, bitOffset: 6, bitWidth: 1}
+      FOC1A: {description: Force Output Compare for channel A, bitOffset: 7, bitWidth: 1}
+  TCCR1B:
+    description: Timer/Counter1 Control Register B
+    addressOffset: 0x9
+    fields:
+      CS1: {description: Clock Select1 bits, bitOffset: 0, bitWidth: 3}
+      WGM13_2: {description: Waveform Generation Mode, bitOffset: 3, bitWidth: 2}
+      ICES1: {description: Input Capture 1 Edge Select, bitOffset: 6, bitWidth: 1}
+      ICNC1: {description: Input Capture 1 Noise Canceler, bitOffset: 7, bitWidth: 1}
+  TCCR1A:
+    description: Timer/Counter1 Control Register A
+    addressOffset: 0xa
+    fields:
+      WGM11_0: {description: Waveform Generation Mode Bits, bitOffset: 0, bitWidth: 2}
+      COM1B: {description: "Compare Output Mode 1B, bits", bitOffset: 4, bitWidth: 2}
+      COM1A: {description: "Compare Output Mode 1A, bits", bitOffset: 6, bitWidth: 2}
+  TIFR:
+    description: Overflow Interrupt Enable
+    addressOffset: 0xb
+    fields:
+      TOV0: {description: Timer Overflow Flag, bitOffset: 0, bitWidth: 1}
+      OCF0A: {description: Output Compare Flag 0 A, bitOffset: 1, bitWidth: 1}
+      OCF0B: {description: Output Compare Flag 0 B, bitOffset: 2, bitWidth: 1}
+      TOV1: {description: Timer Overflow Flag, bitOffset: 3, bitWidth: 1}
+      OCF1A: {description: Timer Output Compare Flag 1A, bitOffset: 4, bitWidth: 1}
+      OCF1B: {description: Timer Output Compare Flag 1B, bitOffset: 5, bitWidth: 1}
+      ICF1: {description: Input Capture Flag, bitOffset: 7, bitWidth: 1}
+  TIMSK:
+    description: Timer Interrupt Mask Register
+    addressOffset: 0xc
+    fields:
+      TOIE0: {description: Overflow Interrupt Enable, bitOffset: 0, bitWidth: 1}
+      OCIE0A: {description: Timer/Counter0 Output Compare Match A Interrupt Enable, bitOffset: 1, bitWidth: 1}
+      OCIE0B: {description: Timer/Counter Output Compare Match B Interrupt Enable, bitOffset: 2, bitWidth: 1}
+      TOIE1: {description: Overflow Interrupt Enable, bitOffset: 3, bitWidth: 1}
+      OCIE1A: {description: Output Compare A Match Interrupt Enable, bitOffset: 4, bitWidth: 1}
+      OCIE1B: {description: Output Compare B Match Interrupt Enable, bitOffset: 5, bitWidth: 1}
+      ICIE1: {description: Input Capture Interrupt Enable, bitOffset: 7, bitWidth: 1}
+TCCR1B:
+  CS1:
+    NO_CLOCK_SOURCE_STOPPED: [0, No Clock Source (Stopped)]
+    RUNNING_NO_PRESCALING: [1, "Running, No Prescaling"]
+    RUNNING_CLK_8: [2, "Running, CLK/8"]
+    RUNNING_CLK_64: [3, "Running, CLK/64"]
+    RUNNING_CLK_256: [4, "Running, CLK/256"]
+    RUNNING_CLK_1024: [5, "Running, CLK/1024"]
+    RUNNING_EXTCLK_TN_FALLING_EDGE: [6, "Running, ExtClk Tn Falling Edge"]
+    RUNNING_EXTCLK_TN_RISING_EDGE: [7, "Running, ExtClk Tn Rising Edge"]

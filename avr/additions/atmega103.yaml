@@ -1,0 +1,325 @@
+# SPDX-License-Identifier: Apache-2.0
+# source: Microchip has no licensed device file for this chip. Addresses, bits and
+#   vectors are those of the header of avr-libc 2.3.2 (commit in sources.json), the
+#   descriptions and values those of similar chips, first of all ATmega128. Boot sections,
+#   fuses and lock bits are left out of the memories.
+# status: unverified
+# owner: Ada-Machine-Org
+_svd: ../device.svd
+_modify:
+  name: ATmega103
+  series: megaAVR
+  version: "avr-libc 2.3.2"
+  description: "ATmega103, AVR8"
+  licenseText: "Copyright (c) Microchip Technology Inc., addresses and bits from avr-libc. SPDX-License-Identifier: Apache-2.0"
+_add:
+  PORTF: {description: I/O Port, groupName: PORT, baseAddress: 0x0020, addressBlock: {offset: 0x0, size: 0x1, usage: registers}}
+  PORTE: {description: I/O Port, groupName: PORT, baseAddress: 0x0021, addressBlock: {offset: 0x0, size: 0x3, usage: registers}}
+  ADC: {description: Analog-to-Digital Converter, groupName: ADC, baseAddress: 0x0024, addressBlock: {offset: 0x0, size: 0x4, usage: registers}}
+  AC: {description: Analog Comparator, groupName: AC, baseAddress: 0x0028, addressBlock: {offset: 0x0, size: 0x1, usage: registers}}
+  SPI: {description: Serial Peripheral Interface, groupName: SPI, baseAddress: 0x002d, addressBlock: {offset: 0x0, size: 0x3, usage: registers}}
+  PORTD: {description: I/O Port, groupName: PORT, baseAddress: 0x0030, addressBlock: {offset: 0x0, size: 0x3, usage: registers}}
+  PORTC: {description: I/O Port, groupName: PORT, baseAddress: 0x0035, addressBlock: {offset: 0x0, size: 0x1, usage: registers}}
+  PORTB: {description: I/O Port, groupName: PORT, baseAddress: 0x0036, addressBlock: {offset: 0x0, size: 0x3, usage: registers}}
+  PORTA: {description: I/O Port, groupName: PORT, baseAddress: 0x0039, addressBlock: {offset: 0x0, size: 0x3, usage: registers}}
+  EEPROM: {description: EEPROM, groupName: EEPROM, baseAddress: 0x003c, addressBlock: {offset: 0x0, size: 0x4, usage: registers}}
+  WDT: {description: Watchdog Timer, groupName: WDT, baseAddress: 0x0041, addressBlock: {offset: 0x0, size: 0x1, usage: registers}}
+  TC2: {description: "Timer/Counter, 8-bit", groupName: TC8, baseAddress: 0x0043, addressBlock: {offset: 0x0, size: 0x15, usage: registers}}
+  TC1: {description: "Timer/Counter, 16-bit", groupName: TC16, baseAddress: 0x0046, addressBlock: {offset: 0x0, size: 0x12, usage: registers}}
+  TC0: {description: "Timer/Counter, 8-bit Async", groupName: TC8_ASYNC, baseAddress: 0x0050, addressBlock: {offset: 0x0, size: 0x8, usage: registers}}
+  CPU: {description: CPU Registers, groupName: CPU, baseAddress: 0x0054, addressBlock: {offset: 0x0, size: 0xc, usage: registers}}
+  EXINT: {description: External Interrupts, groupName: EXINT, baseAddress: 0x0058, addressBlock: {offset: 0x0, size: 0x3, usage: registers}}
+  USART: {description: USART, groupName: USART, baseAddress: 0x0029, addressBlock: {offset: 0x0, size: 0x4, usage: registers}}
+PORTF:
+  _include:
+    - ../peripherals/port/pinf.yaml
+PORTE:
+  _include:
+    - ../peripherals/port/pine-atmega16u4.yaml
+ADC:
+  _include:
+    - ../peripherals/adc/adc.yaml
+    - ../peripherals/adc/adcsr.yaml
+  _add:
+    ADMUX:
+      description: The ADC multiplexer Selection Register
+      addressOffset: 0x3
+      fields:
+        MUX: {description: Analog Channel Selection Bits, bitOffset: 0, bitWidth: 3}
+  ADMUX:
+    MUX:
+      ADC0: [0, ADC0]
+      ADC1: [1, ADC1]
+      ADC2: [2, ADC2]
+      ADC3: [3, ADC3]
+      ADC4: [4, ADC4]
+      ADC5: [5, ADC5]
+      ADC6: [6, ADC6]
+      ADC7: [7, ADC7]
+AC:
+  _add:
+    ACSR:
+      description: Analog Comparator Control And Status Register
+      addressOffset: 0x0
+      fields:
+        ACIS: {description: Analog Comparator Interrupt Mode Select bits, bitOffset: 0, bitWidth: 2}
+        ACIC: {description: Analog Comparator Input Capture Enable, bitOffset: 2, bitWidth: 1}
+        ACIE: {description: Analog Comparator Interrupt Enable, bitOffset: 3, bitWidth: 1}
+        ACI: {description: Analog Comparator Interrupt Flag, bitOffset: 4, bitWidth: 1}
+        ACO: {description: Analog Compare Output, bitOffset: 5, bitWidth: 1}
+        ACD: {description: Analog Comparator Disable, bitOffset: 7, bitWidth: 1}
+  ACSR:
+    ACIS:
+      INTERRUPT_ON_TOGGLE: [0, Interrupt on Toggle]
+      INTERRUPT_ON_FALLING_EDGE: [2, Interrupt on Falling Edge]
+      INTERRUPT_ON_RISING_EDGE: [3, Interrupt on Rising Edge]
+SPI:
+  _include:
+    - ../peripherals/spi/spcr.yaml
+    - ../peripherals/spi/spdr.yaml
+  _add:
+    SPSR:
+      description: SPI Status Register
+      addressOffset: 0x1
+      fields:
+        WCOL: {description: Write Collision Flag, bitOffset: 6, bitWidth: 1}
+        SPIF: {description: SPI Interrupt Flag, bitOffset: 7, bitWidth: 1}
+PORTD:
+  _include:
+    - ../peripherals/port/pind.yaml
+    - ../peripherals/port/ddrd.yaml
+    - ../peripherals/port/portd.yaml
+PORTC:
+  _include:
+    - ../peripherals/port/portc-atmega406.yaml
+PORTB:
+  _include:
+    - ../peripherals/port/pinb.yaml
+    - ../peripherals/port/ddrb.yaml
+    - ../peripherals/port/portb.yaml
+PORTA:
+  _include:
+    - ../peripherals/port/pina.yaml
+    - ../peripherals/port/ddra.yaml
+    - ../peripherals/port/porta.yaml
+EEPROM:
+  _include:
+    - ../peripherals/eeprom/eecr.yaml
+    - ../peripherals/eeprom/eedr.yaml
+    - ../peripherals/eeprom/eear-atmega32.yaml
+WDT:
+  _include:
+    - ../peripherals/wdt/wdtcr-atmega16.yaml
+TC2:
+  _add:
+    OCR2: {description: Output Compare Register, addressOffset: 0x0}
+    TCNT2: {description: Timer/Counter Register, addressOffset: 0x1}
+    TCCR2:
+      description: Timer/Counter Control Register
+      addressOffset: 0x2
+      fields:
+        CS2: {description: Clock Select, bitOffset: 0, bitWidth: 3}
+        CTC2: {description: Clear Timer/Counter on Compare Match, bitOffset: 3, bitWidth: 1}
+        COM2: {description: Compare Match Output Mode, bitOffset: 4, bitWidth: 2}
+        PWM2: {description: Pulse Width Modulator Enable, bitOffset: 6, bitWidth: 1}
+    TIFR:
+      description: Timer/Counter Interrupt Flag Register
+      addressOffset: 0x13
+      fields:
+        TOV2: {description: Timer/Counter2 Overflow Flag, bitOffset: 6, bitWidth: 1}
+        OCF2: {description: Output Compare Flag 2, bitOffset: 7, bitWidth: 1}
+    TIMSK:
+      addressOffset: 0x14
+      fields:
+        TOIE2: {bitOffset: 6, bitWidth: 1}
+        OCIE2: {bitOffset: 7, bitWidth: 1}
+  TCCR2:
+    CS2:
+      NO_CLOCK_SOURCE_STOPPED: [0, No Clock Source (Stopped)]
+      RUNNING_NO_PRESCALING: [1, "Running, No Prescaling"]
+      RUNNING_CLK_8: [2, "Running, CLK/8"]
+      RUNNING_CLK_64: [3, "Running, CLK/64"]
+      RUNNING_CLK_256: [4, "Running, CLK/256"]
+      RUNNING_CLK_1024: [5, "Running, CLK/1024"]
+      RUNNING_EXTCLK_TN_FALLING_EDGE: [6, "Running, ExtClk Tn Falling Edge"]
+      RUNNING_EXTCLK_TN_RISING_EDGE: [7, "Running, ExtClk Tn Rising Edge"]
+TC1:
+  _include:
+    - ../peripherals/tc16/icr1.yaml
+  _add:
+    OCR1B: {description: Timer/Counter1 Output Compare Register Bytes, addressOffset: 0x2, size: 16}
+    OCR1A: {description: Timer/Counter1 Output Compare Register Bytes, addressOffset: 0x4, size: 16}
+    TCNT1: {description: Timer/Counter1 Bytes, addressOffset: 0x6, size: 16}
+    TCCR1B:
+      description: Timer/Counter1 Control Register B
+      addressOffset: 0x8
+      fields:
+        CS1: {description: Clock Select1 bits, bitOffset: 0, bitWidth: 3}
+        CTC1: {description: Clear Timer/Counter on Compare Match, bitOffset: 3, bitWidth: 1}
+        ICES1: {description: Input Capture 1 Edge Select, bitOffset: 6, bitWidth: 1}
+        ICNC1: {description: Input Capture 1 Noise Canceler, bitOffset: 7, bitWidth: 1}
+    TCCR1A:
+      description: Timer/Counter1 Control Register A
+      addressOffset: 0x9
+      fields:
+        PWM1: {description: Pulse Width Modulator Select Bits, bitOffset: 0, bitWidth: 2}
+        COM1B: {description: "Compare Output Mode 1B, bits", bitOffset: 4, bitWidth: 2}
+        COM1A: {description: "Compare Output Mode 1A, bits", bitOffset: 6, bitWidth: 2}
+    TIFR:
+      description: Timer/Counter Interrupt Flag register
+      addressOffset: 0x10
+      fields:
+        TOV1: {description: Timer/Counter1 Overflow Flag, bitOffset: 2, bitWidth: 1}
+        OCF1B: {description: Output Compare Flag 1B, bitOffset: 3, bitWidth: 1}
+        OCF1A: {description: Output Compare Flag 1A, bitOffset: 4, bitWidth: 1}
+        ICF1: {description: Input Capture Flag 1, bitOffset: 5, bitWidth: 1}
+    TIMSK:
+      description: Timer/Counter Interrupt Mask Register
+      addressOffset: 0x11
+      fields:
+        TOIE1: {description: Timer/Counter1 Overflow Interrupt Enable, bitOffset: 2, bitWidth: 1}
+        OCIE1B: {description: Timer/Counter1 Output CompareB Match Interrupt Enable, bitOffset: 3, bitWidth: 1}
+        OCIE1A: {description: Timer/Counter1 Output CompareA Match Interrupt Enable, bitOffset: 4, bitWidth: 1}
+        TICIE1: {description: Timer/Counter1 Input Capture Interrupt Enable, bitOffset: 5, bitWidth: 1}
+  TCCR1B:
+    CS1:
+      NO_CLOCK_SOURCE_STOPPED: [0, No Clock Source (Stopped)]
+      RUNNING_NO_PRESCALING: [1, "Running, No Prescaling"]
+      RUNNING_CLK_8: [2, "Running, CLK/8"]
+      RUNNING_CLK_64: [3, "Running, CLK/64"]
+      RUNNING_CLK_256: [4, "Running, CLK/256"]
+      RUNNING_CLK_1024: [5, "Running, CLK/1024"]
+      RUNNING_EXTCLK_TN_FALLING_EDGE: [6, "Running, ExtClk Tn Falling Edge"]
+      RUNNING_EXTCLK_TN_RISING_EDGE: [7, "Running, ExtClk Tn Rising Edge"]
+TC0:
+  _add:
+    ASSR:
+      description: Asynchronous Status Register
+      addressOffset: 0x0
+      fields:
+        TCR0UB: {description: Timer/Counter Control Register 0 Update Busy, bitOffset: 0, bitWidth: 1}
+        OCR0UB: {description: Output Compare register 0 Busy, bitOffset: 1, bitWidth: 1}
+        TCN0UB: {description: Timer/Counter0 Update Busy, bitOffset: 2, bitWidth: 1}
+        AS0: {description: Asynchronous Timer/Counter 0, bitOffset: 3, bitWidth: 1}
+    OCR0: {description: Output Compare Register, addressOffset: 0x1}
+    TCNT0: {description: Timer/Counter Register, addressOffset: 0x2}
+    TCCR0:
+      description: Timer/Counter Control Register
+      addressOffset: 0x3
+      fields:
+        CS0: {description: Clock Selects, bitOffset: 0, bitWidth: 3}
+        CTC0: {description: Clear Timer/Counter on Compare Match, bitOffset: 3, bitWidth: 1}
+        COM0: {description: Compare Match Output Modes, bitOffset: 4, bitWidth: 2}
+        PWM0: {description: Pulse Width Modulator Enable, bitOffset: 6, bitWidth: 1}
+    TIFR:
+      description: Timer/Counter Interrupt Flag register
+      addressOffset: 0x6
+      fields:
+        TOV0: {description: Timer/Counter0 Overflow Flag, bitOffset: 0, bitWidth: 1}
+        OCF0: {description: Output Compare Flag 0, bitOffset: 1, bitWidth: 1}
+    TIMSK:
+      description: Timer/Counter Interrupt Mask Register
+      addressOffset: 0x7
+      fields:
+        TOIE0: {description: Timer/Counter0 Overflow Interrupt Enable, bitOffset: 0, bitWidth: 1}
+        OCIE0: {description: Timer/Counter0 Output Compare Match Interrupt register, bitOffset: 1, bitWidth: 1}
+  TCCR0:
+    CS0:
+      NO_CLOCK_SOURCE_STOPPED: [0, No Clock Source (Stopped)]
+      RUNNING_NO_PRESCALING: [1, "Running, No Prescaling"]
+      RUNNING_CLK_8: [2, "Running, CLK/8"]
+      RUNNING_CLK_32: [3, "Running, CLK/32"]
+      RUNNING_CLK_64: [4, "Running, CLK/64"]
+      RUNNING_CLK_128: [5, "Running, CLK/128"]
+      RUNNING_CLK_256: [6, "Running, CLK/256"]
+      RUNNING_CLK_1024: [7, "Running, CLK/1024"]
+CPU:
+  _include:
+    - ../peripherals/cpu/sreg.yaml
+    - ../peripherals/cpu/rampz-atmega128.yaml
+    - ../peripherals/cpu/xdiv-atmega128.yaml
+  _add:
+    _interrupts:
+      INT0: {description: External Interrupt Request 0, value: 1}
+      INT1: {description: External Interrupt Request 1, value: 2}
+      INT2: {description: External Interrupt Request 2, value: 3}
+      INT3: {description: External Interrupt Request 3, value: 4}
+      INT4: {description: External Interrupt Request 4, value: 5}
+      INT5: {description: External Interrupt Request 5, value: 6}
+      INT6: {description: External Interrupt Request 6, value: 7}
+      INT7: {description: External Interrupt Request 7, value: 8}
+      TIMER2_COMP: {description: Timer/Counter2 Compare Match, value: 9}
+      TIMER2_OVF: {description: Timer/Counter2 Overflow, value: 10}
+      TIMER1_CAPT: {description: Timer/Counter1 Capture Event, value: 11}
+      TIMER1_COMPA: {description: Timer/Counter1 Compare Match A, value: 12}
+      TIMER1_COMPB: {description: Timer/Counter Compare Match B, value: 13}
+      TIMER1_OVF: {description: Timer/Counter1 Overflow, value: 14}
+      TIMER0_COMP: {description: Timer/Counter0 Compare Match, value: 15}
+      TIMER0_OVF: {description: Timer/Counter0 Overflow, value: 16}
+      SPI_STC: {description: SPI Serial Transfer Complete, value: 17}
+      UART_RX: {description: "UART, Rx Complete", value: 18}
+      UART_UDRE: {description: "UART, Data Register Empty", value: 19}
+      UART_TX: {description: "UART, Tx Complete", value: 20}
+      ADC: {description: ADC Conversion Complete, value: 21}
+      EE_READY: {description: EEPROM Ready, value: 22}
+      ANALOG_COMP: {description: Analog Comparator, value: 23}
+    MCUSR:
+      description: MCU Status register
+      addressOffset: 0x0
+      fields:
+        PORF: {description: Power-On Reset Flag, bitOffset: 0, bitWidth: 1}
+        EXTRF: {description: External Reset Flag, bitOffset: 1, bitWidth: 1}
+    MCUCR:
+      description: MCU Control Register
+      addressOffset: 0x1
+      fields:
+        SM: {description: Sleep Mode Select, bitOffset: 3, bitWidth: 2}
+        SE: {description: Sleep Enable, bitOffset: 5, bitWidth: 1}
+        SRW: {description: External SRAM Wait State, bitOffset: 6, bitWidth: 1}
+        SRE: {description: External SRAM Enable, bitOffset: 7, bitWidth: 1}
+    SP: {description: Stack Pointer, addressOffset: 0x9, size: 16}
+EXINT:
+  _add:
+    EIFR:
+      description: External Interrupt Flag Register
+      addressOffset: 0x0
+      fields:
+        INTF7_4: {description: External Interrupt Flags, bitOffset: 4, bitWidth: 4}
+    EIMSK:
+      description: External Interrupt Mask Register
+      addressOffset: 0x1
+      fields:
+        INT: {description: External Interrupt Request 7 Enable, bitOffset: 0, bitWidth: 8}
+    EICR:
+      description: External Interrupt Control Register
+      addressOffset: 0x2
+      fields:
+        ISC4: {description: Interrupt Sense Control for INT4, bitOffset: 0, bitWidth: 2}
+        ISC5: {description: Interrupt Sense Control for INT5, bitOffset: 2, bitWidth: 2}
+        ISC6: {description: Interrupt Sense Control for INT6, bitOffset: 4, bitWidth: 2}
+        ISC7: {description: Interrupt Sense Control for INT7, bitOffset: 6, bitWidth: 2}
+USART:
+  _add:
+    UBRR: {description: UART Baud Rate Register, addressOffset: 0x0}
+    UCR:
+      description: UART Control Register
+      addressOffset: 0x1
+      fields:
+        TXB8: {description: Transmit Data Bit 8, bitOffset: 0, bitWidth: 1}
+        RXB8: {description: Receive Data Bit 8, bitOffset: 1, bitWidth: 1}
+        CHR9: {description: "9-bit Characters", bitOffset: 2, bitWidth: 1}
+        TXEN: {description: Transmitter Enable, bitOffset: 3, bitWidth: 1}
+        RXEN: {description: Receiver Enable, bitOffset: 4, bitWidth: 1}
+        UDRIE: {description: UART Data Register Empty Interrupt Enable, bitOffset: 5, bitWidth: 1}
+        TXCIE: {description: TX Complete Interrupt Enable, bitOffset: 6, bitWidth: 1}
+        RXCIE: {description: RX Complete Interrupt Enable, bitOffset: 7, bitWidth: 1}
+    USR:
+      description: UART Status Register
+      addressOffset: 0x2
+      fields:
+        DOR: {description: Overrun, bitOffset: 3, bitWidth: 1}
+        FE: {description: Framing Error, bitOffset: 4, bitWidth: 1}
+        UDRE: {description: UART Data Register Empty, bitOffset: 5, bitWidth: 1}
+        TXC: {description: UART Transmit Complete, bitOffset: 6, bitWidth: 1}
+        RXC: {description: UART Receive Complete, bitOffset: 7, bitWidth: 1}
+    UDR: {description: USART I/O Data Register, addressOffset: 0x3}

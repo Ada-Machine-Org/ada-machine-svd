@@ -1,0 +1,163 @@
+# SPDX-License-Identifier: Apache-2.0
+# Made by tools/import_avr.py. Do not edit: corrections go into patches/.
+_add:
+  ADSCSRA:
+    description: ADC Synchronization Control and Status Register
+    addressOffset: 0x0
+    fields:
+      SCMD: {description: Synchronization Command, bitOffset: 0, bitWidth: 2}
+      SBSY: {description: Synchronization Busy, bitOffset: 2, bitWidth: 1}
+  ADSCSRB:
+    description: ADC Synchronization Control and Status Register
+    addressOffset: 0x1
+    fields:
+      CADICRB: {description: CADIC Data Read Out Busy, bitOffset: 0, bitWidth: 1}
+      CADACRB: {description: CADAC Data Read Out Busy, bitOffset: 1, bitWidth: 1}
+      CADICPS: {description: C-ADC Instantaneous Conversion Polarity Status, bitOffset: 2, bitWidth: 1}
+      VADICRB: {description: VADIC Data Read Out Busy, bitOffset: 4, bitWidth: 1}
+      VADACRB: {description: VADAC Data Read Out Busy, bitOffset: 5, bitWidth: 1}
+      VADICPS: {description: V-ADC Instantaneous Conversion Polarity Status, bitOffset: 6, bitWidth: 1}
+  ADCRA:
+    description: ADC Control Register A
+    addressOffset: 0x2
+    fields:
+      CKSEL: {description: Sampling Clock Select, bitOffset: 0, bitWidth: 1}
+      ADCMS: {description: C-ADC Chopper Mode Select, bitOffset: 1, bitWidth: 2}
+      ADPSEL: {description: ADC Polarity Select, bitOffset: 3, bitWidth: 1}
+  ADCRB:
+    description: ADC Control Register B
+    addressOffset: 0x3
+    fields:
+      ADADES: {description: Accumulated Decimation Ratio Select, bitOffset: 0, bitWidth: 3}
+      ADIDES: {description: Instantaneous Decimation Ratio Select, bitOffset: 3, bitWidth: 2}
+  ADCRC:
+    description: ADC Control Register B
+    addressOffset: 0x4
+    fields:
+      CADRCT: {description: C-ADC Regular Current Count Threshold, bitOffset: 0, bitWidth: 4}
+      CADRCM: {description: C-ADC Regular Current Comparator Mode, bitOffset: 4, bitWidth: 2}
+      CADEN: {description: C-ADC Enable, bitOffset: 7, bitWidth: 1}
+  ADCRD:
+    description: ADC Control Register D
+    addressOffset: 0x5
+    fields:
+      CADDSEL: {description: C-ADC Diagnostics Channel Select, bitOffset: 0, bitWidth: 1}
+      CADPDM: {description: C-ADC Pin Diagnostics Mode, bitOffset: 1, bitWidth: 2}
+      CADG: {description: C-ADC Gain, bitOffset: 3, bitWidth: 3}
+  ADCRE:
+    description: ADC Control Register E
+    addressOffset: 0x6
+    fields:
+      VADMUX: {description: V-ADC Channel Select, bitOffset: 0, bitWidth: 3}
+      VADPDM: {description: V-ADC Pin Diagnostics Mode, bitOffset: 3, bitWidth: 2}
+      VADREFS: {description: V-ADC Reference Select, bitOffset: 5, bitWidth: 1}
+      VADEN: {description: V-ADC Enable, bitOffset: 7, bitWidth: 1}
+  ADIFR:
+    description: ADC Interrupt Flag Register
+    addressOffset: 0x7
+    fields:
+      CADICIF: {description: C-ADC Instantaneous Current Interrupt Flag, bitOffset: 0, bitWidth: 1}
+      CADACIF: {description: C-ADC Accumulated Current Interrupt Flag, bitOffset: 1, bitWidth: 1}
+      CADRCIF: {description: C-ADC Regulator Current Interrupt Flag, bitOffset: 2, bitWidth: 1}
+      VADICIF: {description: V-DAC Instantaneous Voltage Interrupt Flag, bitOffset: 4, bitWidth: 1}
+      VADACIF: {description: V-ADC Accumulated Voltage Interrupt Flag, bitOffset: 5, bitWidth: 1}
+  ADIMR:
+    description: ADC Interrupt Mask Register
+    addressOffset: 0x8
+    fields:
+      CADICIE: {description: C-ADC Instantaneous Current Interrupt Enable, bitOffset: 0, bitWidth: 1}
+      CADACIE: {description: C-ADC Accumulated Current Interrupt Enable, bitOffset: 1, bitWidth: 1}
+      CADRCIE: {description: C-ADC Regulator Current Interrupt Enable, bitOffset: 2, bitWidth: 1}
+      VADICIE: {description: V-DAC Instantaneous Voltage Interrupt Enable, bitOffset: 4, bitWidth: 1}
+      VADACIE: {description: V-ADC Accumulated Voltage Interrupt Enable, bitOffset: 5, bitWidth: 1}
+  CADRCL: {description: CC-ADC Regulator Current Comparator Threshold Level, addressOffset: 0x9, size: 16}
+  CADIC: {description: C-ADC Instantaneous Conversion Result, addressOffset: 0xb, size: 16}
+  CADAC0: {description: C-ADC Accumulated Conversion Result, addressOffset: 0xd}
+  CADAC1: {description: C-ADC Accumulated Conversion Result, addressOffset: 0xe}
+  CADAC2: {description: C-ADC Accumulated Conversion Result, addressOffset: 0xf}
+  CADAC3: {description: C-ADC Accumulated Conversion Result, addressOffset: 0x10}
+  VADIC: {description: V-ADC Instantaneous Conversion Result, addressOffset: 0x11, size: 16}
+  VADAC0: {description: V-ADC Accumulated Conversion Result, addressOffset: 0x13}
+  VADAC1: {description: V-ADC Accumulated Conversion Result, addressOffset: 0x14}
+  VADAC2: {description: V-ADC Accumulated Conversion Result, addressOffset: 0x15}
+  VADAC3: {description: V-ADC Accumulated Conversion Result, addressOffset: 0x16}
+ADSCSRA:
+  SCMD:
+    RESET_AND_SYNCHRONIZE: [1, Reset and Synchronize]
+    SYNCHRONIZE_ON_NEXT_INSTANTANEOUS_CONVERSION: [2, Synchronize on next Instantaneous Conversion]
+    SYNCHRONIZE_ON_NEXT_ACCUMULATED_CONVERSION: [3, Synchronize on next Accumulated Conversion]
+ADCRA:
+  CKSEL:
+    PLL_512KHZ_OUTPUT_AS_SAMPLING_CLOCK: [0, PLL (512kHz output) as sampling clock]
+    SLOW_RC_OSCILLATOR_AS_SAMPLING_CLOCK: [1, Slow RC Oscillator as sampling clock]
+  ADCMS:
+    CHOPPING_DISABLED: [0, Chopping Disabled]
+    AUTOMATIC_FAST_CHOPPING: [1, Automatic Fast Chopping]
+    AUTOMATIC_SLOW_CHOPPING: [2, Automatic Slow Chopping]
+    SOFTWARE_POLARITY_CONTROL: [3, Software Polarity Control]
+ADCRB:
+  ADADES:
+    V512: [0, "512"]
+    V256: [1, "256"]
+    V128: [2, "128"]
+    V64: [3, "64"]
+    V32: [4, "32"]
+    V16: [5, "16"]
+    V8: [6, "8"]
+    V4: [7, "4"]
+  ADIDES:
+    V512: [0, "512"]
+    V256: [1, "256"]
+    V128: [2, "128"]
+    V64: [3, "64"]
+ADCRC:
+  CADRCT:
+    V1: [0, "1"]
+    V2: [1, "2"]
+    V3: [2, "3"]
+    V4: [3, "4"]
+    V5: [4, "5"]
+    V6: [5, "6"]
+    V7: [6, "7"]
+    V8: [7, "8"]
+    V9: [8, "9"]
+    V10: [9, "10"]
+    V11: [10, "11"]
+    V12: [11, "12"]
+    V13: [12, "13"]
+    V14: [13, "14"]
+    V15: [14, "15"]
+    V16: [15, "16"]
+  CADRCM:
+    COMPARATOR_DISABLED: [0, Comparator Disabled]
+    COMPARATOR_ENABLED_REGULAR_CURRENT_COUNTER_COUNTS_UP_IF_ACCUMULATED_CURRENT_IS_ABOVE_THRESHOLD_AND_IS_RESET_IF_ACCUMULATED_CURRENT_IS_BELOW_THRESHOLD: [1, Comparator Enabled. Regular Current Counter counts up if Accumulated Current is above threshold and is reset if Accumulated Current is below threshold.]
+    COMPARATOR_ENABLED_REGULAR_CURRENT_COUNTER_COUNTS_UP_IF_ACCUMULATED_CURRENT_IS_ABOVE_THRESHOLD_AND_DOWN_IF_ACCUMULATED_CURRENT_IS_BELOW_THRESHOLD: [2, Comparator Enabled. Regular Current Counter counts up if Accumulated Current is above threshold and down if Accumulated Current is below threshold.]
+ADCRD:
+  CADPDM:
+    NO_CURRENT_SOURCE_IS_ENABLED: [0, No current source is enabled]
+    CURRENT_SOURCE_ON_PI_PIN_ENABLED: [1, Current source on PI pin enabled]
+    CURRENT_SOURCE_ON_NI_PIN_ENABLED: [2, Current source on NI pin enabled]
+    CURRENT_SOURCE_ON_BOTH_PI_NI_PINS_ENABLED: [3, Current source on both PI/NI pins enabled]
+  CADG:
+    V4X: [0, "4x"]
+    V8X: [1, "8x"]
+    V16X: [2, "16x"]
+    V32X: [3, "32x"]
+    V64X: [4, "64x"]
+    V128X: [5, "128x"]
+    V256X: [6, "256x"]
+ADCRE:
+  VADMUX:
+    PV_NV: [0, "PV - NV"]
+    ADC0_SGND: [1, "ADC0 - SGND"]
+    ADC1_SGND: [2, "ADC1 - SGND"]
+    VTEMP_GND: [3, "VTEMP - GND"]
+    DIAGNOSIS_GND_VREF_TBD: [4, "DIAGNOSIS - GND (VREF/TBD)"]
+  VADPDM:
+    NO_CURRENT_SOURCE_IS_ENABLED: [0, No current source is enabled]
+    CURRENT_SOURCE_ON_PV_PIN_ENABLED: [1, Current source on PV pin enabled]
+    CURRENT_SOURCE_ON_NV_PIN_ENABLED: [2, Current source on NV pin enabled]
+    CURRENT_SOURCE_ON_BOTH_PV_NV_PINS_ENABLED: [3, Current source on both PV/NV pins enabled]
+  VADREFS:
+    VREF_AS_REFERENCE: [0, VREF as reference]
+    AVDD_3_AS_REFERENCE_FOR_DIAGNOSIS_PURPOSE: [1, AVDD/3 as reference (for diagnosis purpose)]

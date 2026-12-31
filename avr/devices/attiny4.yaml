@@ -1,0 +1,42 @@
+# SPDX-License-Identifier: Apache-2.0
+# Made by tools/import_avr.py. Do not edit: corrections go into patches/.
+_svd: ../device.svd
+_modify:
+  name: ATtiny4
+  series: tinyAVR
+  version: "3.4.278"
+  description: "ATtiny4, AVR8L"
+_add:
+  PORTB: {description: I/O Port, groupName: PORT, baseAddress: 0x0000, addressBlock: {offset: 0x0, size: 0xd, usage: registers}}
+  EXINT: {description: External Interrupts, groupName: EXINT, baseAddress: 0x0010, addressBlock: {offset: 0x0, size: 0x6, usage: registers}}
+  AC: {description: Analog Comparator, groupName: AC, baseAddress: 0x0017, addressBlock: {offset: 0x0, size: 0x9, usage: registers}}
+  TC0: {description: "Timer/Counter, 16-bit", groupName: TC16, baseAddress: 0x0022, addressBlock: {offset: 0x0, size: 0xe, usage: registers}}
+  WDT: {description: Watchdog Timer, groupName: WDT, baseAddress: 0x0031, addressBlock: {offset: 0x0, size: 0x1, usage: registers}}
+  CPU: {description: CPU Registers, groupName: CPU, baseAddress: 0x0032, addressBlock: {offset: 0x0, size: 0xe, usage: registers}}
+PORTB:
+  _include:
+    - ../peripherals/port/ddrb-atmega8hva.yaml
+    - ../peripherals/port/pinb-attiny4.yaml
+    - ../peripherals/port/pueb.yaml
+    - ../peripherals/port/portcr.yaml
+EXINT:
+  _include:
+    - ../peripherals/exint/pcmsk.yaml
+AC:
+  _include:
+    - ../peripherals/ac/didr0.yaml
+    - ../peripherals/ac/acsr-attiny4.yaml
+TC0:
+  _include:
+    - ../peripherals/tc16/icr0.yaml
+    - ../peripherals/tc16/gtccr-attiny4.yaml
+WDT:
+  _include:
+    - ../peripherals/wdt/wdtcsr-attiny4.yaml
+CPU:
+  _include:
+    - ../peripherals/cpu/nvmcsr.yaml
+    - ../peripherals/cpu/vlmcsr.yaml
+    - ../peripherals/cpu/prr-attiny4.yaml
+    - ../peripherals/cpu/ccp-attiny4.yaml
+    - ../peripherals/cpu/interrupts-attiny4.yaml

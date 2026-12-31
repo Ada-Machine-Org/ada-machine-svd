@@ -1,0 +1,38 @@
+# SPDX-License-Identifier: Apache-2.0
+# Made by tools/import_avr.py. Do not edit: corrections go into patches/.
+_add:
+  CTRLB:
+    description: Control B
+    addressOffset: 0x1
+    resetValue: 0x0
+    fields:
+      MODE: {description: SPI Mode, bitOffset: 0, bitWidth: 2, access: read-write}
+      SSD: {description: Client Select Disable, bitOffset: 2, bitWidth: 1, access: read-write}
+      BUFWR: {description: Buffer Write Mode, bitOffset: 6, bitWidth: 1, access: read-write}
+      BUFEN: {description: Buffer Mode Enable, bitOffset: 7, bitWidth: 1, access: read-write}
+  INTCTRL:
+    description: Interrupt Control
+    addressOffset: 0x2
+    fields:
+      IE: {description: Interrupt Enable, bitOffset: 0, bitWidth: 1, access: read-write}
+      SSIE: {description: Client Select Trigger Interrupt Enable, bitOffset: 4, bitWidth: 1, access: read-write}
+      DREIE: {description: Data Register Empty Interrupt Enable, bitOffset: 5, bitWidth: 1, access: read-write}
+      TXCIE: {description: Transfer Complete Interrupt Enable, bitOffset: 6, bitWidth: 1, access: read-write}
+      RXCIE: {description: Receive Complete Interrupt Enable, bitOffset: 7, bitWidth: 1, access: read-write}
+  INTFLAGS_BUFFERED:
+    description: Interrupt Flags
+    alternateRegister: INTFLAGS
+    addressOffset: 0x3
+    resetValue: 0x0
+    fields:
+      BUFOVF: {description: Buffer Overflow, bitOffset: 0, bitWidth: 1, access: read-write}
+      SSIF: {description: Client Select Trigger Interrupt Flag, bitOffset: 4, bitWidth: 1, access: read-write}
+      DREIF: {description: Data Register Empty Interrupt Flag, bitOffset: 5, bitWidth: 1, access: read-write}
+      TXCIF: {description: Transfer Complete Interrupt Flag, bitOffset: 6, bitWidth: 1, access: read-write}
+      RXCIF: {description: Receive Complete Interrupt Flag, bitOffset: 7, bitWidth: 1, access: read-write}
+CTRLB:
+  MODE:
+    V0: [0, SPI Mode 0]
+    V1: [1, SPI Mode 1]
+    V2: [2, SPI Mode 2]
+    V3: [3, SPI Mode 3]

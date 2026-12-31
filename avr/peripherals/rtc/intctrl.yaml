@@ -1,0 +1,75 @@
+# SPDX-License-Identifier: Apache-2.0
+# Made by tools/import_avr.py. Do not edit: corrections go into patches/.
+_add:
+  INTCTRL:
+    description: Interrupt Control
+    addressOffset: 0x2
+    resetValue: 0x0
+    fields:
+      OVF: {description: Overflow Interrupt enable, bitOffset: 0, bitWidth: 1, access: read-write}
+      CMP: {description: Compare Match Interrupt enable, bitOffset: 1, bitWidth: 1, access: read-write}
+  INTFLAGS:
+    description: Interrupt Flags
+    addressOffset: 0x3
+    resetValue: 0x0
+    fields:
+      OVF: {description: Overflow Interrupt Flag, bitOffset: 0, bitWidth: 1, access: read-write}
+      CMP: {description: Compare Match Interrupt, bitOffset: 1, bitWidth: 1, access: read-write}
+  TEMP: {description: Temporary, addressOffset: 0x4}
+  DBGCTRL:
+    description: Debug control
+    addressOffset: 0x5
+    resetValue: 0x0
+    fields:
+      DBGRUN: {description: Run in debug, bitOffset: 0, bitWidth: 1, access: read-write}
+  CNT: {description: Counter, addressOffset: 0x8, size: 16}
+  CMP: {description: Compare, addressOffset: 0xc, size: 16}
+  PITCTRLA:
+    description: PIT Control A
+    addressOffset: 0x10
+    resetValue: 0x0
+    fields:
+      PITEN: {description: Enable, bitOffset: 0, bitWidth: 1, access: read-write}
+      PERIOD: {description: Period, bitOffset: 3, bitWidth: 4, access: read-write}
+  PITSTATUS:
+    description: PIT Status
+    addressOffset: 0x11
+    access: read-only
+    resetValue: 0x0
+    fields:
+      CTRLBUSY: {description: CTRLA Synchronization Busy Flag, bitOffset: 0, bitWidth: 1, access: read-only}
+  PITINTCTRL:
+    description: PIT Interrupt Control
+    addressOffset: 0x12
+    resetValue: 0x0
+    fields:
+      PI: {description: Periodic Interrupt, bitOffset: 0, bitWidth: 1, access: read-write}
+  PITINTFLAGS:
+    description: PIT Interrupt Flags
+    addressOffset: 0x13
+    resetValue: 0x0
+    fields:
+      PI: {description: Periodic Interrupt, bitOffset: 0, bitWidth: 1, access: read-write}
+  PITDBGCTRL:
+    description: PIT Debug control
+    addressOffset: 0x15
+    resetValue: 0x0
+    fields:
+      DBGRUN: {description: Run in debug, bitOffset: 0, bitWidth: 1, access: read-write}
+PITCTRLA:
+  PERIOD:
+    "OFF": [0, "Off"]
+    CYC4: [1, RTC Clock Cycles 4]
+    CYC8: [2, RTC Clock Cycles 8]
+    CYC16: [3, RTC Clock Cycles 16]
+    CYC32: [4, RTC Clock Cycles 32]
+    CYC64: [5, RTC Clock Cycles 64]
+    CYC128: [6, RTC Clock Cycles 128]
+    CYC256: [7, RTC Clock Cycles 256]
+    CYC512: [8, RTC Clock Cycles 512]
+    CYC1024: [9, RTC Clock Cycles 1024]
+    CYC2048: [10, RTC Clock Cycles 2048]
+    CYC4096: [11, RTC Clock Cycles 4096]
+    CYC8192: [12, RTC Clock Cycles 8192]
+    CYC16384: [13, RTC Clock Cycles 16384]
+    CYC32768: [14, RTC Clock Cycles 32768]

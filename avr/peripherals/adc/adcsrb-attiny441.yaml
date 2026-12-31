@@ -1,0 +1,71 @@
+# SPDX-License-Identifier: Apache-2.0
+# Made by tools/import_avr.py. Do not edit: corrections go into patches/.
+_add:
+  ADCSRB:
+    description: ADC Control and Status Register B
+    addressOffset: 0x0
+    fields:
+      ADTS: {description: ADC Auto Trigger Sources, bitOffset: 0, bitWidth: 3}
+      ADLAR: {bitOffset: 3, bitWidth: 1}
+  ADCSRA:
+    description: The ADC Control and Status register
+    addressOffset: 0x1
+    fields:
+      ADPS: {description: ADC Prescaler Select Bits, bitOffset: 0, bitWidth: 3}
+      ADIE: {description: ADC Interrupt Enable, bitOffset: 3, bitWidth: 1}
+      ADIF: {description: ADC Interrupt Flag, bitOffset: 4, bitWidth: 1}
+      ADATE: {description: ADC Auto Trigger Enable, bitOffset: 5, bitWidth: 1}
+      ADSC: {description: ADC Start Conversion, bitOffset: 6, bitWidth: 1}
+      ADEN: {description: ADC Enable, bitOffset: 7, bitWidth: 1}
+  ADC: {description: ADC Data Register Bytes, addressOffset: 0x2, size: 16}
+  ADMUXB:
+    description: The ADC multiplexer Selection Register B
+    addressOffset: 0x4
+    fields:
+      GSEL: {description: Gain Selection Bits, bitOffset: 0, bitWidth: 2}
+      REFS: {description: Reference Selection Bits, bitOffset: 5, bitWidth: 3}
+  ADMUXA:
+    description: The ADC multiplexer Selection Register A
+    addressOffset: 0x5
+    fields:
+      MUX: {description: Analog Channel and Gain Selection Bits, bitOffset: 0, bitWidth: 6}
+  DIDR0:
+    description: Digital Input Disable Register 0
+    addressOffset: 0x3c
+    fields:
+      ADC0D: {description: ADC0/AREF Digital input Disable, bitOffset: 0, bitWidth: 1}
+      ADC1D: {description: ADC1/AIN00 Digital input Disable, bitOffset: 1, bitWidth: 1}
+      ADC2D: {description: ADC2/AIN01 Digital input Disable, bitOffset: 2, bitWidth: 1}
+      ADC3D: {description: ADC3/AIN10 Digital Input Disable, bitOffset: 3, bitWidth: 1}
+      ADC4D: {description: ADC4/AIN11 Digital input Disable, bitOffset: 4, bitWidth: 1}
+      ADC5D: {description: ADC5 Digital input Disable, bitOffset: 5, bitWidth: 1}
+      ADC6D: {description: ADC6 Digital input Disable, bitOffset: 6, bitWidth: 1}
+      ADC7D: {description: ADC7 Digital input Disable, bitOffset: 7, bitWidth: 1}
+  DIDR1:
+    description: Digital Input Disable Register 1
+    addressOffset: 0x3d
+    fields:
+      ADC11D: {description: ADC11 Digital input Disable, bitOffset: 0, bitWidth: 1}
+      ADC10D: {description: ADC10 Digital input Disable, bitOffset: 1, bitWidth: 1}
+      ADC8D: {description: ADC8 Digital input Disable, bitOffset: 2, bitWidth: 1}
+      ADC9D: {description: ADC9 Digital Input Disable, bitOffset: 3, bitWidth: 1}
+ADCSRB:
+  ADTS:
+    FREE_RUNNING_MODE: [0, Free Running mode]
+    ANALOG_COMPARATOR_0: [1, Analog Comparator 0]
+    EXTERNAL_INTERRUPT_REQUEST_0: [2, External Interrupt Request 0]
+    TIMER_COUNTER0_COMPARE_MATCH_A: [3, Timer/Counter0 Compare Match A]
+    TIMER_COUNTER0_OVERFLOW: [4, Timer/Counter0 Overflow]
+    TIMER_COUNTER1_COMPARE_MATCH_A: [5, Timer/Counter1 Compare Match A]
+    TIMER_COUNTER1_OVERFLOW: [6, Timer/Counter1 Overflow]
+    TIMER_COUNTER1_CAPTURE_EVENT: [7, Timer/Counter1 Capture Event]
+ADCSRA:
+  ADPS:
+    V2: [0, "2"]
+    V2_V1: [1, "2"]
+    V4: [2, "4"]
+    V8: [3, "8"]
+    V16: [4, "16"]
+    V32: [5, "32"]
+    V64: [6, "64"]
+    V128: [7, "128"]

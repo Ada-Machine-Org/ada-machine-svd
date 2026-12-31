@@ -1,0 +1,70 @@
+# SPDX-License-Identifier: Apache-2.0
+# Made by tools/import_avr.py. Do not edit: corrections go into patches/.
+_svd: ../device.svd
+_modify:
+  name: ATtiny2313
+  series: tinyAVR
+  version: "3.4.278"
+  description: "ATtiny2313, AVR8"
+_add:
+  AC: {description: Analog Comparator, groupName: AC, baseAddress: 0x0021, addressBlock: {offset: 0x0, size: 0x8, usage: registers}}
+  USART: {description: USART, groupName: USART, baseAddress: 0x0022, addressBlock: {offset: 0x0, size: 0xb, usage: registers}}
+  USI: {description: Universal Serial Interface, groupName: USI, baseAddress: 0x002d, addressBlock: {offset: 0x0, size: 0x3, usage: registers}}
+  PORTD: {description: I/O Port, groupName: PORT, baseAddress: 0x0030, addressBlock: {offset: 0x0, size: 0x3, usage: registers}}
+  CPU: {description: CPU Registers, groupName: CPU, baseAddress: 0x0033, addressBlock: {offset: 0x0, size: 0x2d, usage: registers}}
+  PORTB: {description: I/O Port, groupName: PORT, baseAddress: 0x0036, addressBlock: {offset: 0x0, size: 0x3, usage: registers}}
+  PORTA: {description: I/O Port, groupName: PORT, baseAddress: 0x0039, addressBlock: {offset: 0x0, size: 0x3, usage: registers}}
+  EEPROM: {description: EEPROM, groupName: EEPROM, baseAddress: 0x003c, addressBlock: {offset: 0x0, size: 0x3, usage: registers}}
+  WDT: {description: Watchdog Timer, groupName: WDT, baseAddress: 0x0041, addressBlock: {offset: 0x0, size: 0x1, usage: registers}}
+  TC1: {description: "Timer/Counter, 16-bit", groupName: TC16, baseAddress: 0x0042, addressBlock: {offset: 0x0, size: 0x18, usage: registers}}
+  TC0: {description: "Timer/Counter, 8-bit", groupName: TC8, baseAddress: 0x0050, addressBlock: {offset: 0x0, size: 0xd, usage: registers}}
+  EXINT: {description: External Interrupts, groupName: EXINT, baseAddress: 0x005a, addressBlock: {offset: 0x0, size: 0x2, usage: registers}}
+AC:
+  _include:
+    - ../peripherals/ac/didr.yaml
+USART:
+  _include:
+    - ../peripherals/usart/ubrrh-attiny2313.yaml
+    - ../peripherals/usart/ucsrc-attiny2313.yaml
+USI:
+  _include:
+    - ../peripherals/usi/usicr.yaml
+PORTD:
+  _include:
+    - ../peripherals/port/pind-atmega406.yaml
+    - ../peripherals/port/ddrd-atmega406.yaml
+CPU:
+  _include:
+    - ../peripherals/cpu/gpior0-atmega48.yaml
+    - ../peripherals/cpu/gpior1-attiny441.yaml
+    - ../peripherals/cpu/sreg-attiny441.yaml
+    - ../peripherals/cpu/pcmsk.yaml
+PORTB:
+  _include:
+    - ../peripherals/port/pinb.yaml
+    - ../peripherals/port/ddrb.yaml
+    - ../peripherals/port/portb.yaml
+PORTA:
+  _include:
+    - ../peripherals/port/pina.yaml
+    - ../peripherals/port/ddra.yaml
+    - ../peripherals/port/porta.yaml
+EEPROM:
+  _include:
+    - ../peripherals/eeprom/eedr.yaml
+    - ../peripherals/eeprom/eecr-atmega8hva.yaml
+    - ../peripherals/eeprom/eear-atmega8hva.yaml
+WDT:
+  _include:
+    - ../peripherals/wdt/wdtcr-attiny25.yaml
+TC1:
+  _include:
+    - ../peripherals/tc16/tccr1c-attiny2313.yaml
+TC0:
+  _include:
+    - ../peripherals/tc8/tcnt0-attiny20.yaml
+    - ../peripherals/tc8/tccr0b-attiny1634.yaml
+    - ../peripherals/tc8/tccr0a-attiny2313.yaml
+EXINT:
+  _include:
+    - ../peripherals/exint/eifr-attiny2313.yaml

@@ -1,0 +1,91 @@
+# SPDX-License-Identifier: Apache-2.0
+# Made by tools/import_avr.py. Do not edit: corrections go into patches/.
+_add:
+  _interrupts:
+    INT0: {description: External Interrupt Request 0, value: 1}
+    INT1: {description: External Interrupt Request 1, value: 2}
+    INT2: {description: External Interrupt Request 2, value: 3}
+    INT3: {description: External Interrupt Request 3, value: 4}
+    INT4: {description: External Interrupt Request 4, value: 5}
+    INT5: {description: External Interrupt Request 5, value: 6}
+    INT6: {description: External Interrupt Request 6, value: 7}
+    INT7: {description: External Interrupt Request 7, value: 8}
+    PCINT0: {description: Pin Change Interrupt Request 0, value: 9}
+    PCINT1: {description: Pin Change Interrupt Request 1, value: 10}
+    USB_GEN: {description: USB General Interrupt Request, value: 11}
+    USB_COM: {description: USB Endpoint/Pipe Interrupt Communication Request, value: 12}
+    WDT: {description: Watchdog Time-out Interrupt, value: 13}
+    TIMER1_CAPT: {description: Timer/Counter2 Capture Event, value: 14}
+    TIMER1_COMPA: {description: Timer/Counter2 Compare Match B, value: 15}
+    TIMER1_COMPB: {description: Timer/Counter2 Compare Match B, value: 16}
+    TIMER1_COMPC: {description: Timer/Counter2 Compare Match C, value: 17}
+    TIMER1_OVF: {description: Timer/Counter1 Overflow, value: 18}
+    TIMER0_COMPA: {description: Timer/Counter0 Compare Match A, value: 19}
+    TIMER0_COMPB: {description: Timer/Counter0 Compare Match B, value: 20}
+    TIMER0_OVF: {description: Timer/Counter0 Overflow, value: 21}
+    SPI_STC: {description: SPI Serial Transfer Complete, value: 22}
+    USART1_RX: {description: "USART1, Rx Complete", value: 23}
+    USART1_UDRE: {description: USART1 Data register Empty, value: 24}
+    USART1_TX: {description: "USART1, Tx Complete", value: 25}
+    ANALOG_COMP: {description: Analog Comparator, value: 26}
+    EE_READY: {description: EEPROM Ready, value: 27}
+    SPM_READY: {description: Store Program Memory Read, value: 28}
+  DWDR: {description: debugWire communication register, addressOffset: 0x13}
+  SMCR:
+    description: Sleep Mode Control Register
+    addressOffset: 0x15
+    fields:
+      SE: {description: Sleep Enable, bitOffset: 0, bitWidth: 1}
+      SM: {description: Sleep Mode Select bits, bitOffset: 1, bitWidth: 3}
+  MCUSR:
+    description: MCU Status Register
+    addressOffset: 0x16
+    fields:
+      PORF: {description: Power-on reset flag, bitOffset: 0, bitWidth: 1}
+      EXTRF: {description: External Reset Flag, bitOffset: 1, bitWidth: 1}
+      BORF: {description: Brown-out Reset Flag, bitOffset: 2, bitWidth: 1}
+      WDRF: {description: Watchdog Reset Flag, bitOffset: 3, bitWidth: 1}
+      USBRF: {description: USB reset flag, bitOffset: 5, bitWidth: 1}
+  CLKPR:
+    addressOffset: 0x23
+    fields:
+      CLKPS: {bitOffset: 0, bitWidth: 4}
+      CLKPCE: {bitOffset: 7, bitWidth: 1}
+  PRR0:
+    description: Power Reduction Register0
+    addressOffset: 0x26
+    fields:
+      PRSPI: {description: Power Reduction Serial Peripheral Interface, bitOffset: 2, bitWidth: 1}
+      PRTIM1: {description: Power Reduction Timer/Counter1, bitOffset: 3, bitWidth: 1}
+      PRTIM0: {description: Power Reduction Timer/Counter0, bitOffset: 5, bitWidth: 1}
+  PRR1:
+    description: Power Reduction Register1
+    addressOffset: 0x27
+    fields:
+      PRUSART1: {description: Power Reduction USART1, bitOffset: 0, bitWidth: 1}
+      PRUSB: {description: Power Reduction USB, bitOffset: 7, bitWidth: 1}
+  CLKSEL0:
+    addressOffset: 0x92
+    fields:
+      CLKS: {bitOffset: 0, bitWidth: 1}
+      EXTE: {bitOffset: 2, bitWidth: 1}
+      RCE: {bitOffset: 3, bitWidth: 1}
+      EXSUT: {bitOffset: 4, bitWidth: 2}
+      RCSUT: {bitOffset: 6, bitWidth: 2}
+  CLKSEL1:
+    addressOffset: 0x93
+    fields:
+      EXCKSEL: {bitOffset: 0, bitWidth: 4}
+      RCCKSEL: {bitOffset: 4, bitWidth: 4}
+  CLKSTA:
+    addressOffset: 0x94
+    fields:
+      EXTON: {bitOffset: 0, bitWidth: 1}
+      RCON: {bitOffset: 1, bitWidth: 1}
+SMCR:
+  SM:
+    IDLE: [0, Idle]
+    PDOWN: [2, Power Down]
+    PSAVE: [3, Power Save]
+    STDBY: [6, Standby]
+    ESTDBY: [7, Extended Standby]

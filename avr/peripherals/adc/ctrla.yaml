@@ -1,0 +1,99 @@
+# SPDX-License-Identifier: Apache-2.0
+# Made by tools/import_avr.py. Do not edit: corrections go into patches/.
+_add:
+  CTRLA:
+    description: Control A
+    addressOffset: 0x0
+    resetValue: 0x0
+    fields:
+      ENABLE: {description: ADC Enable, bitOffset: 0, bitWidth: 1, access: read-write}
+      FREERUN: {description: ADC Freerun mode, bitOffset: 1, bitWidth: 1, access: read-write}
+      RESSEL: {description: ADC Resolution, bitOffset: 2, bitWidth: 1, access: read-write}
+      RUNSTBY: {description: Run standby mode, bitOffset: 7, bitWidth: 1, access: read-write}
+  CTRLB:
+    description: Control B
+    addressOffset: 0x1
+    resetValue: 0x0
+    fields:
+      SAMPNUM: {description: Accumulation Samples, bitOffset: 0, bitWidth: 3, access: read-write}
+  CTRLD:
+    description: Control D
+    addressOffset: 0x3
+    resetValue: 0x0
+    fields:
+      SAMPDLY: {description: Sampling Delay Selection, bitOffset: 0, bitWidth: 4, access: read-write}
+      ASDV: {description: Automatic Sampling Delay Variation, bitOffset: 4, bitWidth: 1, access: read-write}
+      INITDLY: {description: Initial Delay Selection, bitOffset: 5, bitWidth: 3, access: read-write}
+  CTRLE:
+    description: Control E
+    addressOffset: 0x4
+    resetValue: 0x0
+    fields:
+      WINCM: {description: Window Comparator Mode, bitOffset: 0, bitWidth: 3, access: read-write}
+  COMMAND:
+    description: Command
+    addressOffset: 0x8
+    resetValue: 0x0
+    fields:
+      STCONV: {description: Start Conversion Operation, bitOffset: 0, bitWidth: 1, access: read-write}
+  EVCTRL:
+    description: Event Control
+    addressOffset: 0x9
+    resetValue: 0x0
+    fields:
+      STARTEI: {description: Start Event Input Enable, bitOffset: 0, bitWidth: 1, access: read-write}
+  INTCTRL:
+    description: Interrupt Control
+    addressOffset: 0xa
+    resetValue: 0x0
+    fields:
+      RESRDY: {description: Result Ready Interrupt Enable, bitOffset: 0, bitWidth: 1, access: read-write}
+      WCMP: {description: Window Comparator Interrupt Enable, bitOffset: 1, bitWidth: 1, access: read-write}
+  INTFLAGS:
+    description: Interrupt Flags
+    addressOffset: 0xb
+    resetValue: 0x0
+    fields:
+      RESRDY: {description: Result Ready Flag, bitOffset: 0, bitWidth: 1, access: read-write}
+      WCMP: {description: Window Comparator Flag, bitOffset: 1, bitWidth: 1, access: read-write}
+  DBGCTRL:
+    description: Debug Control
+    addressOffset: 0xc
+    resetValue: 0x0
+    fields:
+      DBGRUN: {description: Debug run, bitOffset: 0, bitWidth: 1, access: read-write}
+  TEMP: {description: Temporary Data, addressOffset: 0xd, resetValue: 0x0}
+  RES: {description: ADC Accumulator Result, addressOffset: 0x10, size: 16, access: read-only}
+  WINLT: {description: Window comparator low threshold, addressOffset: 0x12, size: 16}
+  WINHT: {description: Window comparator high threshold, addressOffset: 0x14, size: 16}
+CTRLA:
+  RESSEL:
+    V10BIT: [0, "10-bit mode"]
+    V8BIT: [1, "8-bit mode"]
+CTRLB:
+  SAMPNUM:
+    ACC1: [0, "1 ADC sample"]
+    ACC2: [1, Accumulate 2 samples]
+    ACC4: [2, Accumulate 4 samples]
+    ACC8: [3, Accumulate 8 samples]
+    ACC16: [4, Accumulate 16 samples]
+    ACC32: [5, Accumulate 32 samples]
+    ACC64: [6, Accumulate 64 samples]
+CTRLD:
+  ASDV:
+    ASVOFF: [0, The Automatic Sampling Delay Variation is disabled]
+    ASVON: [1, The Automatic Sampling Delay Variation is enabled]
+  INITDLY:
+    DLY0: [0, Delay 0 CLK_ADC cycles]
+    DLY16: [1, Delay 16 CLK_ADC cycles]
+    DLY32: [2, Delay 32 CLK_ADC cycles]
+    DLY64: [3, Delay 64 CLK_ADC cycles]
+    DLY128: [4, Delay 128 CLK_ADC cycles]
+    DLY256: [5, Delay 256 CLK_ADC cycles]
+CTRLE:
+  WINCM:
+    NONE: [0, No Window Comparison]
+    BELOW: [1, Below Window]
+    ABOVE: [2, Above Window]
+    INSIDE: [3, Inside Window]
+    OUTSIDE: [4, Outside Window]

@@ -1,0 +1,219 @@
+# SPDX-License-Identifier: Apache-2.0
+# Made by tools/import_avr.py. Do not edit: corrections go into patches/.
+_add:
+  CTRLA:
+    description: Control A
+    addressOffset: 0x0
+    resetValue: 0x0
+    fields:
+      ENABLE: {description: ADC Enable, bitOffset: 0, bitWidth: 1, access: read-write}
+      LOWLAT: {description: ADC Low latency mode, bitOffset: 5, bitWidth: 1, access: read-write}
+      RUNSTDBY: {description: Run standby mode, bitOffset: 7, bitWidth: 1, access: read-write}
+  CTRLB:
+    description: Control B
+    addressOffset: 0x1
+    resetValue: 0x0
+    fields:
+      PRESC: {description: Prescaler Value, bitOffset: 0, bitWidth: 4, access: read-write}
+  CTRLC:
+    description: Control C
+    addressOffset: 0x2
+    resetValue: 0x0
+    fields:
+      REFSEL: {description: Reference select, bitOffset: 0, bitWidth: 3, access: read-write}
+      TIMEBASE: {description: Reference Selection, bitOffset: 3, bitWidth: 5, access: read-write}
+  CTRLD:
+    description: Control D
+    addressOffset: 0x3
+    resetValue: 0x0
+    fields:
+      WINCM: {description: Window Comparator Mode, bitOffset: 0, bitWidth: 3, access: read-write}
+      WINSRC: {description: Window Mode Source, bitOffset: 3, bitWidth: 1, access: read-write}
+  INTCTRL:
+    description: Interrupt Control
+    addressOffset: 0x4
+    resetValue: 0x0
+    fields:
+      RESRDY: {description: Result Ready Interrupt Enable, bitOffset: 0, bitWidth: 1, access: read-write}
+      SAMPRDY: {description: Sample Ready Interrupt Enable, bitOffset: 1, bitWidth: 1, access: read-write}
+      WCMP: {description: Window Comparator Interrupt Enable, bitOffset: 2, bitWidth: 1, access: read-write}
+      RESOVR: {description: Result Overwritten Interrupt Enable, bitOffset: 3, bitWidth: 1, access: read-write}
+      SAMPOVR: {description: Sample Overwritten Interrupt Enable, bitOffset: 4, bitWidth: 1, access: read-write}
+      TRIGOVR: {description: Trigger Overrun Interrupt Enable, bitOffset: 5, bitWidth: 1, access: read-write}
+  INTFLAGS:
+    description: Interrupt Flags
+    addressOffset: 0x5
+    resetValue: 0x0
+    fields:
+      RESRDY: {description: Result Ready Interrupt Flag, bitOffset: 0, bitWidth: 1, access: read-write}
+      SAMPRDY: {description: Sample Ready Interrupt Flag, bitOffset: 1, bitWidth: 1, access: read-write}
+      WCMP: {description: Window Comparator Interrupt Flag, bitOffset: 2, bitWidth: 1, access: read-write}
+      RESOVR: {description: Result Overwritten Interrupt Flag, bitOffset: 3, bitWidth: 1, access: read-write}
+      SAMPOVR: {description: Sample Overwritten Interrupt Flag, bitOffset: 4, bitWidth: 1, access: read-write}
+      TRIGOVR: {description: Trigger Overrun Interrupt Flag, bitOffset: 5, bitWidth: 1, access: read-write}
+  STATUS:
+    description: Status register
+    addressOffset: 0x6
+    access: read-only
+    resetValue: 0x0
+    fields:
+      ADCBUSY: {description: ADC Busy, bitOffset: 0, bitWidth: 1, access: read-only}
+  DBGCTRL:
+    description: Debug Control
+    addressOffset: 0x7
+    resetValue: 0x0
+    fields:
+      DBGRUN: {description: Debug run, bitOffset: 0, bitWidth: 1, access: read-write}
+  CTRLE:
+    description: Control E
+    addressOffset: 0x8
+    resetValue: 0x0
+    fields:
+      SAMPDUR: {description: Sampling time, bitOffset: 0, bitWidth: 8, access: read-write}
+  CTRLF:
+    description: Control F
+    addressOffset: 0x9
+    resetValue: 0x0
+    fields:
+      SAMPNUM: {description: Sample numbers, bitOffset: 0, bitWidth: 4, access: read-write}
+      LEFTADJ: {description: Left adjust, bitOffset: 4, bitWidth: 1, access: read-write}
+      FREERUN: {description: Free running mode, bitOffset: 5, bitWidth: 1, access: read-write}
+  COMMAND:
+    description: Command register
+    addressOffset: 0xa
+    resetValue: 0x0
+    fields:
+      START: {description: Start command, bitOffset: 0, bitWidth: 3, access: read-write}
+      MODE: {description: Mode, bitOffset: 4, bitWidth: 3, access: read-write}
+      DIFF: {description: Differential mode, bitOffset: 7, bitWidth: 1, access: read-write}
+  PGACTRL:
+    description: PGA Control
+    addressOffset: 0xb
+    resetValue: 0x0
+    fields:
+      PGAEN: {description: PGA Enable, bitOffset: 0, bitWidth: 1, access: read-write}
+      ADCPGASAMPDUR: {description: ADC PGA Sample Duration, bitOffset: 1, bitWidth: 2, access: read-write}
+      PGABIASSEL: {description: PGA BIAS Select, bitOffset: 3, bitWidth: 2, access: read-write}
+      GAIN: {description: Gain, bitOffset: 5, bitWidth: 3, access: read-write}
+  MUXNEG:
+    description: Negative mux input
+    addressOffset: 0xd
+    resetValue: 0x0
+    fields:
+      MUXNEG: {description: Analog Channel Selection Bits, bitOffset: 0, bitWidth: 6, access: read-write}
+      VIA: {description: VIA, bitOffset: 6, bitWidth: 2, access: read-write}
+  RESULT: {description: Result, addressOffset: 0x10, size: 32, access: read-only}
+  SAMPLE: {description: Sample, addressOffset: 0x14, size: 16, access: read-only}
+  TEMP0:
+    description: Temporary Data 0
+    addressOffset: 0x18
+    resetValue: 0x0
+    fields:
+      TEMP: {description: Temporary, bitOffset: 0, bitWidth: 8, access: read-write}
+  TEMP1:
+    description: Temporary Data 1
+    addressOffset: 0x19
+    resetValue: 0x0
+    fields:
+      TEMP: {description: Temporary, bitOffset: 0, bitWidth: 8, access: read-write}
+  TEMP2:
+    description: Temporary Data 2
+    addressOffset: 0x1a
+    fields:
+      TEMP: {description: Temporary, bitOffset: 0, bitWidth: 8, access: read-write}
+  WINLT: {description: Window Low Threshold, addressOffset: 0x1c, size: 16}
+  WINHT: {description: Window High Threshold, addressOffset: 0x1e, size: 16}
+CTRLB:
+  PRESC:
+    DIV2: [0, System clock divided by 2]
+    DIV4: [1, System clock divided by 4]
+    DIV6: [2, System clock divided by 6]
+    DIV8: [3, System clock divided by 8]
+    DIV10: [4, System clock divided by 10]
+    DIV12: [5, System clock divided by 12]
+    DIV14: [6, System clock divided by 14]
+    DIV16: [7, System clock divided by 16]
+    DIV20: [8, System clock divided by 20]
+    DIV24: [9, System clock divided by 24]
+    DIV28: [10, System clock divided by 28]
+    DIV32: [11, System clock divided by 32]
+    DIV40: [12, System clock divided by 40]
+    DIV48: [13, System clock divided by 48]
+    DIV56: [14, System clock divided by 56]
+    DIV64: [15, System clock divided by 64]
+CTRLC:
+  REFSEL:
+    VDD: [0, VDD]
+    VREFA: [2, External Reference]
+    V1024MV: [4, Internal 1.024V Reference]
+    V2048MV: [5, Internal 2.048V Reference]
+    V2500MV: [6, Internal 2.5V Reference]
+    V4096MV: [7, Internal 4.096V Reference]
+CTRLD:
+  WINCM:
+    NONE: [0, No Window Comparison]
+    BELOW: [1, Below Window]
+    ABOVE: [2, Above Window]
+    INSIDE: [3, Inside Window]
+    OUTSIDE: [4, Outside Window]
+  WINSRC:
+    RESULT: [0, Result register]
+    SAMPLE: [1, Sample register]
+CTRLF:
+  SAMPNUM:
+    NONE: [0, No accumulation]
+    ACC2: [1, "2 samples accumulation"]
+    ACC4: [2, "4 samples accumulation"]
+    ACC8: [3, "8 samples accumulation"]
+    ACC16: [4, "16 samples accumulation"]
+    ACC32: [5, "32 samples accumulation"]
+    ACC64: [6, "64 samples accumulation"]
+    ACC128: [7, "128 samples accumulation"]
+    ACC256: [8, "256 samples accumulation"]
+    ACC512: [9, "512 samples accumulation"]
+    ACC1024: [10, "1024 samples accumulation"]
+COMMAND:
+  START:
+    STOP: [0, Stop an ongoing conversion]
+    IMMEDIATE: [1, Start immediately]
+    MUXPOS_WRITE: [2, Start on MUXPOS write]
+    MUXNEG_WRITE: [3, Start on MUXNEG write]
+    EVENT_TRIGGER: [4, Start on event]
+  MODE:
+    SINGLE_8BIT: [0, Single Conversion 8-bit]
+    SINGLE_12BIT: [1, Single Conversion 12-bit]
+    SERIES: [2, Series Accumulation]
+    SERIES_SCALING: [3, Series Accumulation with Scaling]
+    BURST: [4, Burst Accumulation]
+    BURST_SCALING: [5, Burst Accumulation with Scaling]
+PGACTRL:
+  ADCPGASAMPDUR:
+    V6CLK: [0, "6 ADC cycles"]
+    V15CLK: [1, "15 ADC cycles"]
+    V20CLK: [2, "20 ADC cycles"]
+  PGABIASSEL:
+    V1X: [0, "1x BIAS current"]
+    V3_4X: [1, "3/4x BIAS current"]
+    V1_2X: [2, "1/2x BIAS current"]
+    V1_4X: [3, "1/4x BIAS current"]
+  GAIN:
+    V1X: [0, "1X Gain"]
+    V2X: [1, "2X Gain"]
+    V4X: [2, "4X Gain"]
+    V8X: [3, "8X Gain"]
+    V16X: [4, "16X Gain"]
+MUXNEG:
+  MUXNEG:
+    AIN1: [1, ADC input pin 1]
+    AIN2: [2, ADC input pin 2]
+    AIN3: [3, ADC input pin 3]
+    AIN4: [4, ADC input pin 4]
+    AIN5: [5, ADC input pin 5]
+    AIN6: [6, ADC input pin 6]
+    AIN7: [7, ADC input pin 7]
+    GND: [48, Ground]
+    VDDDIV10: [49, VDD/10]
+    DACREF0: [51, DACREF from AC0]
+  VIA:
+    ADC: [0, Via ADC]
+    PGA: [1, Via PGA]

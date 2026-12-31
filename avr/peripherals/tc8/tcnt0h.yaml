@@ -1,0 +1,48 @@
+# SPDX-License-Identifier: Apache-2.0
+# Made by tools/import_avr.py. Do not edit: corrections go into patches/.
+_add:
+  TCNT0H: {description: Timer/Counter0 High, addressOffset: 0x2}
+  TCCR0A:
+    description: Timer/Counter Control Register A
+    addressOffset: 0x3
+    fields:
+      WGM00: {description: Waveform Generation Mode, bitOffset: 0, bitWidth: 1}
+      ACIC0: {description: Analog Comparator Input Capture Enable, bitOffset: 3, bitWidth: 1}
+      ICES0: {description: Input Capture Edge Select, bitOffset: 4, bitWidth: 1}
+      ICNC0: {description: Input Capture Noise Canceler, bitOffset: 5, bitWidth: 1}
+      ICEN0: {description: Input Capture Mode Enable, bitOffset: 6, bitWidth: 1}
+      TCW0: {description: Timer/Counter 0 Width, bitOffset: 7, bitWidth: 1}
+  TCNT0L: {description: Timer/Counter0 Low, addressOffset: 0x20}
+  TCCR0B:
+    description: Timer/Counter Control Register B
+    addressOffset: 0x21
+    fields:
+      CS0: {description: Clock Select, bitOffset: 0, bitWidth: 3}
+      PSR0: {description: Timer/Counter 0 Prescaler Reset, bitOffset: 3, bitWidth: 1}
+      TSM: {description: Timer/Counter Synchronization Mode, bitOffset: 4, bitWidth: 1}
+  TIFR:
+    description: Timer/Counter0 Interrupt Flag register
+    addressOffset: 0x26
+    fields:
+      ICF0: {description: Timer/Counter0 Input Capture Flag, bitOffset: 0, bitWidth: 1}
+      TOV0: {description: Timer/Counter0 Overflow Flag, bitOffset: 1, bitWidth: 1}
+      OCF0B: {description: Timer/Counter0 Output Compare Flag 0B, bitOffset: 3, bitWidth: 1}
+      OCF0A: {description: Timer/Counter0 Output Compare Flag 0A, bitOffset: 4, bitWidth: 1}
+  TIMSK:
+    description: Timer/Counter Interrupt Mask Register
+    addressOffset: 0x27
+    fields:
+      TICIE0: {description: Timer/Counter0 Input Capture Interrupt Enable, bitOffset: 0, bitWidth: 1}
+      TOIE0: {description: Timer/Counter0 Overflow Interrupt Enable, bitOffset: 1, bitWidth: 1}
+      OCIE0B: {description: Timer/Counter0 Output Compare Match B Interrupt Enable, bitOffset: 3, bitWidth: 1}
+      OCIE0A: {description: Timer/Counter0 Output Compare Match A Interrupt Enable, bitOffset: 4, bitWidth: 1}
+TCCR0B:
+  CS0:
+    NO_CLOCK_SOURCE_STOPPED: [0, No Clock Source (Stopped)]
+    RUNNING_NO_PRESCALING: [1, "Running, No Prescaling"]
+    RUNNING_CLK_8: [2, "Running, CLK/8"]
+    RUNNING_CLK_64: [3, "Running, CLK/64"]
+    RUNNING_CLK_256: [4, "Running, CLK/256"]
+    RUNNING_CLK_1024: [5, "Running, CLK/1024"]
+    RUNNING_EXTCLK_TN_FALLING_EDGE: [6, "Running, ExtClk Tn Falling Edge"]
+    RUNNING_EXTCLK_TN_RISING_EDGE: [7, "Running, ExtClk Tn Rising Edge"]

@@ -1,0 +1,51 @@
+# SPDX-License-Identifier: Apache-2.0
+# Made by tools/import_avr.py. Do not edit: corrections go into patches/.
+_add:
+  _interrupts:
+    BPINT: {description: Battery Protection Interrupt, value: 1}
+    VREGMON: {description: Voltage regulator monitor interrupt, value: 2}
+    INT0: {description: External Interrupt Request 0, value: 3}
+    INT1: {description: External Interrupt Request 1, value: 4}
+    INT2: {description: External Interrupt Request 2, value: 5}
+    WDT: {description: Watchdog Timeout Interrupt, value: 6}
+    TIMER1_IC: {description: Timer 1 Input capture, value: 7}
+    TIMER1_COMPA: {description: Timer 1 Compare Match A, value: 8}
+    TIMER1_COMPB: {description: Timer 1 Compare Match B, value: 9}
+    TIMER1_OVF: {description: Timer 1 overflow, value: 10}
+    TIMER0_IC: {description: Timer 0 Input Capture, value: 11}
+    TIMER0_COMPA: {description: Timer 0 Compare Match A, value: 12}
+    TIMER0_COMPB: {description: Timer 0 Compare Match B, value: 13}
+    TIMER0_OVF: {description: Timer 0 Overflow, value: 14}
+    SPI_STC: {description: SPI Serial transfer complete, value: 15}
+    VADC: {description: Voltage ADC Conversion Complete, value: 16}
+    CCADC_CONV: {description: Coulomb Counter ADC Conversion Complete, value: 17}
+    CCADC_REG_CUR: {description: Coloumb Counter ADC Regular Current, value: 18}
+    CCADC_ACC: {description: Coloumb Counter ADC Accumulator, value: 19}
+    EE_READY: {description: EEPROM Ready, value: 20}
+  SMCR:
+    description: Sleep Mode Control Register
+    addressOffset: 0x1c
+    fields:
+      SE: {description: Sleep Enable, bitOffset: 0, bitWidth: 1}
+      SM: {description: Sleep Mode Select bits, bitOffset: 1, bitWidth: 3}
+  MCUCR:
+    description: MCU Control Register
+    addressOffset: 0x1e
+    fields:
+      PUD: {description: Pull-up disable, bitOffset: 4, bitWidth: 1}
+      CKOE: {description: Clock Output Enable, bitOffset: 5, bitWidth: 1}
+  PRR0:
+    description: Power Reduction Register 0
+    addressOffset: 0x2d
+    fields:
+      PRVADC: {description: Power Reduction V-ADC, bitOffset: 0, bitWidth: 1}
+      PRTIM0: {description: Power Reduction Timer/Counter0, bitOffset: 1, bitWidth: 1}
+      PRTIM1: {description: Power Reduction Timer/Counter1, bitOffset: 2, bitWidth: 1}
+      PRSPI: {description: Power reduction SPI, bitOffset: 3, bitWidth: 1}
+      PRVRM: {description: Power Reduction Voltage Regulator Monitor, bitOffset: 5, bitWidth: 1}
+SMCR:
+  SM:
+    IDLE: [0, Idle]
+    ADC: [1, ADC Noise Reduction (If Available)]
+    PSAVE: [3, Power Save]
+    POFF: [4, Power Off]

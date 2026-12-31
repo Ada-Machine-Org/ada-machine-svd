@@ -1,0 +1,114 @@
+# SPDX-License-Identifier: Apache-2.0
+# Made by tools/import_avr.py. Do not edit: corrections go into patches/.
+_add:
+  _interrupts:
+    INT0: {description: External Interrupt Request 0, value: 1}
+    INT1: {description: External Interrupt Request 1, value: 2}
+    INT2: {description: External Interrupt Request 2, value: 3}
+    PCINT0: {description: Pin Change Interrupt Request 0, value: 4}
+    PCINT1: {description: Pin Change Interrupt Request 1, value: 5}
+    TIMER3_CAPT: {description: Timer/Counter3 Capture Event, value: 6}
+    TIMER3_COMPA: {description: Timer/Counter3 Compare Match A, value: 7}
+    TIMER3_COMPB: {description: Timer/Counter3 Compare Match B, value: 8}
+    TIMER3_OVF: {description: Timer/Counter3 Overflow, value: 9}
+    TIMER2_COMP: {description: Timer/Counter2 Compare Match, value: 10}
+    TIMER2_OVF: {description: Timer/Counter2 Overflow, value: 11}
+    TIMER1_CAPT: {description: Timer/Counter1 Capture Event, value: 12}
+    TIMER1_COMPA: {description: Timer/Counter1 Compare Match A, value: 13}
+    TIMER1_COMPB: {description: Timer/Counter Compare Match B, value: 14}
+    TIMER1_OVF: {description: Timer/Counter1 Overflow, value: 15}
+    TIMER0_COMP: {description: Timer/Counter0 Compare Match, value: 16}
+    TIMER0_OVF: {description: Timer/Counter0 Overflow, value: 17}
+    SPI_STC: {description: SPI Serial Transfer Complete, value: 18}
+    USART0_RXC: {description: "USART0, Rx Complete", value: 19}
+    USART1_RXC: {description: "USART1, Rx Complete", value: 20}
+    USART0_UDRE: {description: USART0 Data register Empty, value: 21}
+    USART1_UDRE: {description: "USART1, Data register Empty", value: 22}
+    USART0_TXC: {description: "USART0, Tx Complete", value: 23}
+    USART1_TXC: {description: "USART1, Tx Complete", value: 24}
+    EE_RDY: {description: EEPROM Ready, value: 25}
+    ANA_COMP: {description: Analog Comparator, value: 26}
+    SPM_RDY: {description: Store Program Memory Read, value: 27}
+  SFIOR:
+    description: Special Function IO Register
+    addressOffset: 0x2c
+    fields:
+      PSR310: {description: "Prescaler Reset Timer/Counter3, Timer/Counter1 and Timer/Counter0", bitOffset: 0, bitWidth: 1}
+      PSR2: {description: Prescaler Reset Timer/Counter2, bitOffset: 1, bitWidth: 1}
+      PUD: {description: Pull-up Disable, bitOffset: 2, bitWidth: 1}
+      XMM: {description: External Memory High Mask Bits, bitOffset: 3, bitWidth: 3}
+      XMBK: {description: External Memory Bus Keeper Enable, bitOffset: 6, bitWidth: 1}
+      TSM: {description: Timer/Counter Synchronization Mode, bitOffset: 7, bitWidth: 1}
+  MCUCSR:
+    description: MCU Control And Status Register
+    addressOffset: 0x30
+    fields:
+      PORF: {description: Power-on reset flag, bitOffset: 0, bitWidth: 1}
+      EXTRF: {description: External Reset Flag, bitOffset: 1, bitWidth: 1}
+      BORF: {description: Brown-out Reset Flag, bitOffset: 2, bitWidth: 1}
+      WDRF: {description: Watchdog Reset Flag, bitOffset: 3, bitWidth: 1}
+      JTRF: {description: JTAG Reset Flag, bitOffset: 4, bitWidth: 1}
+      SM2: {description: Sleep Mode Select Bit 2, bitOffset: 5, bitWidth: 1}
+      JTD: {description: JTAG Interface Disable, bitOffset: 7, bitWidth: 1}
+  MCUCR:
+    description: MCU Control Register
+    addressOffset: 0x31
+    fields:
+      ISC0: {description: Interrupt Sense Control 0 bits, bitOffset: 0, bitWidth: 2}
+      ISC1: {description: Interrupt Sense Control 1 bits, bitOffset: 2, bitWidth: 2}
+      SM1: {description: Sleep Mode Select, bitOffset: 4, bitWidth: 1}
+      SE: {description: Sleep Enable, bitOffset: 5, bitWidth: 1}
+      SRW10: {description: External SRAM Wait State Select, bitOffset: 6, bitWidth: 1}
+      SRE: {description: External SRAM Enable, bitOffset: 7, bitWidth: 1}
+  EMCUCR:
+    description: Extended MCU Control Register
+    addressOffset: 0x32
+    fields:
+      ISC2: {description: Interrupt Sense Control 2, bitOffset: 0, bitWidth: 1}
+      SRW11: {description: Wait State Select Bit 1 for Upper Sector, bitOffset: 1, bitWidth: 1}
+      SRW0: {description: Wait State Select Bit 1 for Lower Sector, bitOffset: 2, bitWidth: 2}
+      SRL: {description: Wait State Sector Limit Bits, bitOffset: 4, bitWidth: 3}
+      SM0: {description: Sleep mode Select Bit 0, bitOffset: 7, bitWidth: 1}
+  CLKPR:
+    description: Clock prescale register
+    addressOffset: 0x3d
+    fields:
+      CLKPS: {description: Clock Prescaler Select Bits, bitOffset: 0, bitWidth: 4}
+      CLKPCE: {description: Clock Prescaler Change Enable, bitOffset: 7, bitWidth: 1}
+MCUCR:
+  ISC0:
+    LOW_LEVEL_OF_INTX: [0, Low Level of INTX]
+    ANY_LOGICAL_CHANGE_IN_INTX: [1, Any Logical Change in INTX]
+    FALLING_EDGE_OF_INTX: [2, Falling Edge of INTX]
+    RISING_EDGE_OF_INTX: [3, Rising Edge of INTX]
+  ISC1:
+    LOW_LEVEL_OF_INTX: [0, Low Level of INTX]
+    ANY_LOGICAL_CHANGE_IN_INTX: [1, Any Logical Change in INTX]
+    FALLING_EDGE_OF_INTX: [2, Falling Edge of INTX]
+    RISING_EDGE_OF_INTX: [3, Rising Edge of INTX]
+EMCUCR:
+  SRW0:
+    NO_WAIT_STATES: [0, No wait-states]
+    WAIT_ONE_CYCLE_DURING_READ_WRITE_STROBE: [1, Wait one cycle during read/write strobe]
+    WAIT_TWO_CYCLES_DURING_READ_WRITE_STROBE: [2, Wait two cycles during read/write strobe]
+    WAIT_TWO_CYCLES_DURING_READ_WRITE_AND_WAIT_ONE_CYCLE_BEFORE_DRIVING_OUT_NEW_ADDRESS: [3, Wait two cycles during read/write and wait one cycle before driving out new address]
+  SRL:
+    LS_N_A_US_0X1100_0XFFFF: [0, "LS = N/A, US = 0x1100 - 0xFFFF"]
+    LS_0X1100_0X1FFF_US_0X2000_0XFFFF: [1, "LS = 0x1100 - 0x1FFF, US = 0x2000 - 0xFFFF"]
+    LS_0X1100_0X3FFF_US_0X4000_0XFFFF: [2, "LS = 0x1100 - 0x3FFF, US = 0x4000 - 0xFFFF"]
+    LS_0X1100_0X5FFF_US_0X6000_0XFFFF: [3, "LS = 0x1100 - 0x5FFF, US = 0x6000 - 0xFFFF"]
+    LS_0X1100_0X7FFF_US_0X8000_0XFFFF: [4, "LS = 0x1100 - 0x7FFF, US = 0x8000 - 0xFFFF"]
+    LS_0X1100_0X9FFF_US_0XA000_0XFFFF: [5, "LS = 0x1100 - 0x9FFF, US = 0xA000 - 0xFFFF"]
+    LS_0X1100_0XBFFF_US_0XC000_0XFFFF: [6, "LS = 0x1100 - 0xBFFF, US = 0xC000 - 0xFFFF"]
+    LS_0X1100_0XDFFF_US_0XE000_0XFFFF: [7, "LS = 0x1100 - 0xDFFF, US = 0xE000 - 0xFFFF"]
+CLKPR:
+  CLKPS:
+    V1: [0, "1"]
+    V2: [1, "2"]
+    V4: [2, "4"]
+    V8: [3, "8"]
+    V16: [4, "16"]
+    V32: [5, "32"]
+    V64: [6, "64"]
+    V128: [7, "128"]
+    V256: [8, "256"]

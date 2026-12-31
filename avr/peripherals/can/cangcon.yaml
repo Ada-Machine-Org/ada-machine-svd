@@ -1,0 +1,118 @@
+# SPDX-License-Identifier: Apache-2.0
+# Made by tools/import_avr.py. Do not edit: corrections go into patches/.
+_add:
+  CANGCON:
+    description: CAN General Control Register
+    addressOffset: 0x0
+    fields:
+      SWRES: {description: Software Reset Request, bitOffset: 0, bitWidth: 1}
+      ENASTB: {description: "Enable / Standby", bitOffset: 1, bitWidth: 1}
+      TEST: {description: Test Mode, bitOffset: 2, bitWidth: 1}
+      LISTEN: {description: Listening Mode, bitOffset: 3, bitWidth: 1}
+      SYNTTC: {description: Synchronization of TTC, bitOffset: 4, bitWidth: 1}
+      TTC: {description: Time Trigger Communication, bitOffset: 5, bitWidth: 1}
+      OVRQ: {description: Overload Frame Request, bitOffset: 6, bitWidth: 1}
+      ABRQ: {description: Abort Request, bitOffset: 7, bitWidth: 1}
+  CANGSTA:
+    description: CAN General Status Register
+    addressOffset: 0x1
+    fields:
+      ERRP: {description: Error Passive Mode, bitOffset: 0, bitWidth: 1}
+      BOFF: {description: Bus Off Mode, bitOffset: 1, bitWidth: 1}
+      ENFG: {description: Enable Flag, bitOffset: 2, bitWidth: 1}
+      RXBSY: {description: Receiver Busy, bitOffset: 3, bitWidth: 1}
+      TXBSY: {description: Transmitter Busy, bitOffset: 4, bitWidth: 1}
+      OVFG: {description: Overload Frame Flag, bitOffset: 6, bitWidth: 1}
+  CANGIT:
+    description: CAN General Interrupt Register Flags
+    addressOffset: 0x2
+    fields:
+      AERG: {description: Acknowledgement Error General Flag, bitOffset: 0, bitWidth: 1}
+      FERG: {description: Form Error General Flag, bitOffset: 1, bitWidth: 1}
+      CERG: {description: CRC Error General Flag, bitOffset: 2, bitWidth: 1}
+      SERG: {description: Stuff Error General Flag, bitOffset: 3, bitWidth: 1}
+      BXOK: {description: Burst Receive Interrupt Flag, bitOffset: 4, bitWidth: 1}
+      OVRTIM: {description: Overrun CAN Timer Flag, bitOffset: 5, bitWidth: 1}
+      BOFFIT: {description: Bus Off Interrupt Flag, bitOffset: 6, bitWidth: 1}
+      CANIT: {description: General Interrupt Flag, bitOffset: 7, bitWidth: 1}
+  CANGIE:
+    description: CAN General Interrupt Enable Register
+    addressOffset: 0x3
+    fields:
+      ENOVRT: {description: Enable CAN Timer Overrun Interrupt, bitOffset: 0, bitWidth: 1}
+      ENERG: {description: Enable General Error Interrupt, bitOffset: 1, bitWidth: 1}
+      ENBX: {description: Enable Burst Receive Interrupt, bitOffset: 2, bitWidth: 1}
+      ENERR: {description: Enable MOb Error Interrupt, bitOffset: 3, bitWidth: 1}
+      ENTX: {description: Enable Transmit Interrupt, bitOffset: 4, bitWidth: 1}
+      ENRX: {description: Enable Receive Interrupt, bitOffset: 5, bitWidth: 1}
+      ENBOFF: {description: Enable Bus Off Interrupt, bitOffset: 6, bitWidth: 1}
+      ENIT: {description: Enable all Interrupts, bitOffset: 7, bitWidth: 1}
+  CANEN2:
+    description: Enable MOb Register 2
+    addressOffset: 0x4
+    fields:
+      ENMOB: {description: Enable MObs, bitOffset: 0, bitWidth: 6}
+  CANEN1: {description: Enable MOb Register 1(empty), addressOffset: 0x5}
+  CANIE2:
+    description: Enable Interrupt MOb Register 2
+    addressOffset: 0x6
+    fields:
+      IEMOB: {description: Interrupt Enable MObs, bitOffset: 0, bitWidth: 6}
+  CANIE1: {description: Enable Interrupt MOb Register 1 (empty), addressOffset: 0x7}
+  CANSIT2:
+    description: CAN Status Interrupt MOb Register 2
+    addressOffset: 0x8
+    fields:
+      SIT: {description: Status of Interrupt MObs, bitOffset: 0, bitWidth: 6}
+  CANSIT1: {description: CAN Status Interrupt MOb Register 1 (empty), addressOffset: 0x9}
+  CANBT1:
+    description: CAN Bit Timing Register 1
+    addressOffset: 0xa
+    fields:
+      BRP: {description: Baud Rate Prescaler bits, bitOffset: 1, bitWidth: 6}
+  CANBT2:
+    description: CAN Bit Timing Register 2
+    addressOffset: 0xb
+    fields:
+      PRS: {description: Propagation Time Segment bits, bitOffset: 1, bitWidth: 3}
+      SJW: {description: Re-Sync Jump Width bits, bitOffset: 5, bitWidth: 2}
+  CANBT3:
+    description: CAN Bit Timing Register 3
+    addressOffset: 0xc
+    fields:
+      SMP: {description: Sample Type, bitOffset: 0, bitWidth: 1}
+      PHS1: {description: Phase Segment 1 bits, bitOffset: 1, bitWidth: 3}
+      PHS2: {description: Phase Segment 2 bits, bitOffset: 4, bitWidth: 3}
+  CANHPMOB:
+    description: Highest Priority MOb Register
+    addressOffset: 0x14
+    fields:
+      CGP: {description: CAN General Purpose bits, bitOffset: 0, bitWidth: 4}
+      HPMOB: {description: Highest Priority MOb Number bits, bitOffset: 4, bitWidth: 4}
+  CANPAGE:
+    description: Page MOb Register
+    addressOffset: 0x15
+    fields:
+      INDX: {description: Data Buffer Index bits, bitOffset: 0, bitWidth: 3}
+      AINC: {description: MOb Data Buffer Auto Increment (Active Low), bitOffset: 3, bitWidth: 1}
+      MOBNB: {description: MOb Number bits, bitOffset: 4, bitWidth: 4}
+  CANSTMOB:
+    description: MOb Status Register
+    addressOffset: 0x16
+    fields:
+      AERR: {description: Acknowledgement Error on MOb, bitOffset: 0, bitWidth: 1}
+      FERR: {description: Form Error on MOb, bitOffset: 1, bitWidth: 1}
+      CERR: {description: CRC Error on MOb, bitOffset: 2, bitWidth: 1}
+      SERR: {description: Stuff Error on MOb, bitOffset: 3, bitWidth: 1}
+      BERR: {description: Bit Error on MOb, bitOffset: 4, bitWidth: 1}
+      RXOK: {description: Receive OK on MOb, bitOffset: 5, bitWidth: 1}
+      TXOK: {description: Transmit OK on MOb, bitOffset: 6, bitWidth: 1}
+      DLCW: {description: Data Length Code Warning on MOb, bitOffset: 7, bitWidth: 1}
+  CANCDMOB:
+    description: MOb Control and DLC Register
+    addressOffset: 0x17
+    fields:
+      DLC: {description: Data Length Code bits, bitOffset: 0, bitWidth: 4}
+      IDE: {description: Identifier Extension, bitOffset: 4, bitWidth: 1}
+      RPLV: {description: Reply Valid, bitOffset: 5, bitWidth: 1}
+      CONMOB: {description: MOb Config bits, bitOffset: 6, bitWidth: 2}

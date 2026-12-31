@@ -1,0 +1,45 @@
+# SPDX-License-Identifier: Apache-2.0
+# Made by tools/import_avr.py. Do not edit: corrections go into patches/.
+_add:
+  TIFR3:
+    description: Timer/Counter3 Interrupt Flag register
+    addressOffset: 0x0
+    fields:
+      TOV3: {description: Timer/Counter3 Overflow Flag, bitOffset: 0, bitWidth: 1}
+      OCF3A: {description: Output Compare Flag 3A, bitOffset: 1, bitWidth: 1}
+      OCF3B: {description: Output Compare Flag 3B, bitOffset: 2, bitWidth: 1}
+      OCF3C: {description: Output Compare Flag 3C, bitOffset: 3, bitWidth: 1}
+      ICF3: {description: Input Capture Flag 3, bitOffset: 5, bitWidth: 1}
+  TCCR3A:
+    description: Timer/Counter3 Control Register A
+    addressOffset: 0x58
+    fields:
+      WGM31_0: {description: Waveform Generation Mode, bitOffset: 0, bitWidth: 2}
+      COM3C: {description: "Compare Output Mode 3C, bits", bitOffset: 2, bitWidth: 2}
+      COM3B: {description: "Compare Output Mode 3B, bits", bitOffset: 4, bitWidth: 2}
+      COM3A: {description: "Compare Output Mode 1A, bits", bitOffset: 6, bitWidth: 2}
+  TCCR3B:
+    description: Timer/Counter3 Control Register B
+    addressOffset: 0x59
+    fields:
+      CS3: {description: Prescaler source of Timer/Counter 3, bitOffset: 0, bitWidth: 3}
+      WGM33_2: {description: Waveform Generation Mode, bitOffset: 3, bitWidth: 2}
+      ICES3: {description: Input Capture 3 Edge Select, bitOffset: 6, bitWidth: 1}
+      ICNC3: {description: Input Capture 3 Noise Canceler, bitOffset: 7, bitWidth: 1}
+  TCCR3C:
+    description: Timer/Counter 3 Control Register C
+    addressOffset: 0x5a
+    fields:
+      FOC3C: {description: Force Output Compare 3C, bitOffset: 5, bitWidth: 1}
+      FOC3B: {description: Force Output Compare 3B, bitOffset: 6, bitWidth: 1}
+      FOC3A: {description: Force Output Compare 3A, bitOffset: 7, bitWidth: 1}
+TCCR3B:
+  CS3:
+    NO_CLOCK_SOURCE_STOPPED: [0, No Clock Source (Stopped)]
+    RUNNING_NO_PRESCALING: [1, "Running, No Prescaling"]
+    RUNNING_CLK_8: [2, "Running, CLK/8"]
+    RUNNING_CLK_64: [3, "Running, CLK/64"]
+    RUNNING_CLK_256: [4, "Running, CLK/256"]
+    RUNNING_CLK_1024: [5, "Running, CLK/1024"]
+    RUNNING_EXTCLK_TN_FALLING_EDGE: [6, "Running, ExtClk Tn Falling Edge"]
+    RUNNING_EXTCLK_TN_RISING_EDGE: [7, "Running, ExtClk Tn Rising Edge"]

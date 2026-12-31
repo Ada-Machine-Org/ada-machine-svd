@@ -1,0 +1,44 @@
+# SPDX-License-Identifier: Apache-2.0
+# Made by tools/import_avr.py. Do not edit: corrections go into patches/.
+_add:
+  OCR2: {description: Output Compare Register, addressOffset: 0x0}
+  TCNT2: {description: Timer/Counter Register, addressOffset: 0x1}
+  ASSR:
+    description: Asynchronous Status Register
+    addressOffset: 0x4
+    fields:
+      TCR2UB: {description: Timer/Counter Control Register2 Update Busy, bitOffset: 0, bitWidth: 1}
+      OCR2UB: {description: Output Compare Register2 Update Busy, bitOffset: 1, bitWidth: 1}
+      TCN2UB: {description: Timer/Counter2 Update Busy, bitOffset: 2, bitWidth: 1}
+      AS2: {description: Asynchronous Timer 2, bitOffset: 3, bitWidth: 1}
+  TCCR2:
+    description: Timer/Counter Control Register
+    addressOffset: 0x5
+    fields:
+      CS2: {description: Clock Select, bitOffset: 0, bitWidth: 3}
+      WGM21: {description: Pulse Width Modulator Select Bit 1, bitOffset: 3, bitWidth: 1}
+      COM2: {description: Compare Match Output Mode, bitOffset: 4, bitWidth: 2}
+      WGM20: {description: Pulse Width Modulator Select Bit 0, bitOffset: 6, bitWidth: 1}
+      FOC2: {description: Force Output Compare, bitOffset: 7, bitWidth: 1}
+  TIFR:
+    description: Timer/Counter Interrupt Flag Register
+    addressOffset: 0x16
+    fields:
+      TOV2: {description: Timer/Counter2 Overflow Flag, bitOffset: 2, bitWidth: 1}
+      OCF2: {description: Output Compare Flag 2, bitOffset: 4, bitWidth: 1}
+  TIMSK:
+    description: Timer/Counter Interrupt Mask Register
+    addressOffset: 0x17
+    fields:
+      TOIE2: {description: Timer/Counter2 Overflow Interrupt Enable, bitOffset: 2, bitWidth: 1}
+      OCIE2: {description: Timer/Counter2 Output Compare Match Interrupt Enable, bitOffset: 4, bitWidth: 1}
+TCCR2:
+  CS2:
+    NO_CLOCK_SOURCE_STOPPED: [0, No Clock Source (Stopped)]
+    RUNNING_NO_PRESCALING: [1, "Running, No Prescaling"]
+    RUNNING_CLK_8: [2, "Running, CLK/8"]
+    RUNNING_CLK_32: [3, "Running, CLK/32"]
+    RUNNING_CLK_64: [4, "Running, CLK/64"]
+    RUNNING_CLK_128: [5, "Running, CLK/128"]
+    RUNNING_CLK_256: [6, "Running, CLK/256"]
+    RUNNING_CLK_1024: [7, "Running, CLK/1024"]

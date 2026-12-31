@@ -1,0 +1,35 @@
+# SPDX-License-Identifier: Apache-2.0
+# Made by tools/import_avr.py. Do not edit: corrections go into patches/.
+_add:
+  _interrupts:
+    INT0: {description: External Interrupt Request 0, value: 1}
+    PCINT0: {description: Pin Change Interrupt Request 0, value: 2}
+    PCINT1: {description: Pin Change Interrupt Request 1, value: 3}
+    TIM0_CAPT: {description: Timer/Counter0 Input Capture, value: 4}
+    TIM0_OVF: {description: Timer/Counter0 Overflow, value: 5}
+    TIM0_COMPA: {description: Timer/Counter Compare Match A, value: 6}
+    TIM0_COMPB: {description: Timer/Counter Compare Match B, value: 7}
+    ANA_COMP: {description: Analog Comparator, value: 8}
+    WDT: {description: Watchdog Time-out, value: 9}
+    VLM: {description: Vcc Voltage Level Monitor, value: 10}
+    ADC: {description: ADC Conversion complete, value: 11}
+    USART_RXS: {description: USART RX Start, value: 12}
+    USART_RXC: {description: USART RX Complete, value: 13}
+    USART_DRE: {description: USART Data register empty, value: 14}
+    USART_TXC: {description: USART Tx Complete, value: 15}
+  PRR:
+    description: Power Reduction Register
+    addressOffset: 0x3
+    fields:
+      PRTIM0: {description: Power Reduction Timer/Counter0, bitOffset: 0, bitWidth: 1}
+      PRADC: {description: Power Reduction ADC, bitOffset: 1, bitWidth: 1}
+      PRUSART: {description: Power Reduction USART, bitOffset: 2, bitWidth: 1}
+  CCP:
+    description: Configuration Change Protection
+    addressOffset: 0xa
+    fields:
+      CCP: {description: CCP signature, bitOffset: 0, bitWidth: 8, access: read-write}
+CCP:
+  CCP:
+    SPM: [231, SPM Instruction Protection]
+    IOREG: [216, IO Register Protection]

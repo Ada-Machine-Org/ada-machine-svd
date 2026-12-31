@@ -1,0 +1,40 @@
+# SPDX-License-Identifier: Apache-2.0
+# Made by tools/import_avr.py. Do not edit: corrections go into patches/.
+_add:
+  CTRLA:
+    description: Control A
+    addressOffset: 0x0
+    resetValue: 0x0
+    fields:
+      CMD: {description: Command, bitOffset: 0, bitWidth: 3, access: read-write}
+  CTRLB:
+    description: Control B
+    addressOffset: 0x1
+    resetValue: 0x0
+    fields:
+      APCWP: {description: Application code write protect, bitOffset: 0, bitWidth: 1, access: read-write}
+      BOOTLOCK: {description: Boot Lock, bitOffset: 1, bitWidth: 1, access: read-write}
+  INTCTRL:
+    description: Interrupt Control
+    addressOffset: 0x3
+    resetValue: 0x0
+    fields:
+      EEREADY: {description: EEPROM Ready, bitOffset: 0, bitWidth: 1, access: read-write}
+  INTFLAGS:
+    description: Interrupt Flags
+    addressOffset: 0x4
+    resetValue: 0x0
+    fields:
+      EEREADY: {description: EEPROM Ready, bitOffset: 0, bitWidth: 1, access: read-write}
+  DATA: {description: Data, addressOffset: 0x6, size: 16}
+  ADDR: {description: Address, addressOffset: 0x8, size: 16}
+CTRLA:
+  CMD:
+    NONE: [0, No Command]
+    PAGEWRITE: [1, Write page]
+    PAGEERASE: [2, Erase page]
+    PAGEERASEWRITE: [3, Erase and write page]
+    PAGEBUFCLR: [4, Page buffer clear]
+    CHIPERASE: [5, Chip erase]
+    EEERASE: [6, EEPROM erase]
+    FUSEWRITE: [7, Write fuse (PDI only)]

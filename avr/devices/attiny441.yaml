@@ -1,0 +1,91 @@
+# SPDX-License-Identifier: Apache-2.0
+# Made by tools/import_avr.py. Do not edit: corrections go into patches/.
+_svd: ../device.svd
+_modify:
+  name: ATtiny441
+  series: tinyAVR
+  version: "3.4.278"
+  description: "ATtiny441, AVR8"
+_add:
+  ADC: {description: Analog-to-Digital Converter, groupName: ADC, baseAddress: 0x0024, addressBlock: {offset: 0x0, size: 0x3e, usage: registers}}
+  AC: {description: Analog Comparator, groupName: AC, baseAddress: 0x002a, addressBlock: {offset: 0x0, size: 0x4, usage: registers}}
+  TC1: {description: "Timer/Counter, 16-bit", groupName: TC16, baseAddress: 0x002e, addressBlock: {offset: 0x0, size: 0x22, usage: registers}}
+  TC2: {description: "Timer/Counter, 16-bit", groupName: TC16, baseAddress: 0x0030, addressBlock: {offset: 0x0, size: 0x9b, usage: registers}}
+  EXINT: {description: External Interrupts, groupName: EXINT, baseAddress: 0x0032, addressBlock: {offset: 0x0, size: 0x2a, usage: registers}}
+  CPU: {description: CPU Registers, groupName: CPU, baseAddress: 0x0033, addressBlock: {offset: 0x0, size: 0x45, usage: registers}}
+  PORTB: {description: I/O Port, groupName: PORT, baseAddress: 0x0036, addressBlock: {offset: 0x0, size: 0x2f, usage: registers}}
+  PORTA: {description: I/O Port, groupName: PORT, baseAddress: 0x0039, addressBlock: {offset: 0x0, size: 0x32, usage: registers}}
+  EEPROM: {description: EEPROM, groupName: EEPROM, baseAddress: 0x003c, addressBlock: {offset: 0x0, size: 0x4, usage: registers}}
+  WDT: {description: Watchdog Timer, groupName: WDT, baseAddress: 0x0041, addressBlock: {offset: 0x0, size: 0x1, usage: registers}}
+  TC0: {description: "Timer/Counter, 8-bit", groupName: TC8, baseAddress: 0x0043, addressBlock: {offset: 0x0, size: 0x1a, usage: registers}}
+  SPI: {description: Serial Peripheral Interface, groupName: SPI, baseAddress: 0x0065, addressBlock: {offset: 0x0, size: 0x4e, usage: registers}}
+  USART0: {description: USART, groupName: USART, baseAddress: 0x0065, addressBlock: {offset: 0x0, size: 0x22, usage: registers}}
+  TOCPM: {description: Timer/Counter Output Compare Pin, groupName: TOCPM, baseAddress: 0x0066, addressBlock: {offset: 0x0, size: 0x3, usage: registers}}
+  USART1: {description: USART, groupName: USART, baseAddress: 0x0090, addressBlock: {offset: 0x0, size: 0x7, usage: registers}}
+  TWI: {description: Two Wire Serial Interface, groupName: TWI, baseAddress: 0x00a0, addressBlock: {offset: 0x0, size: 0x6, usage: registers}}
+ADC:
+  _include:
+    - ../peripherals/adc/adcsrb-attiny441.yaml
+AC:
+  _include:
+    - ../peripherals/ac/acsr0a.yaml
+TC1:
+  _include:
+    - ../peripherals/tc16/tifr1-atmega164a.yaml
+    - ../peripherals/tc16/timsk1-attiny24.yaml
+    - ../peripherals/tc16/tccr1c-attiny441.yaml
+TC2:
+  _include:
+    - ../peripherals/tc16/tifr2.yaml
+EXINT:
+  _include:
+    - ../peripherals/exint/mcucr-attiny24.yaml
+    - ../peripherals/exint/gifr-attiny24.yaml
+    - ../peripherals/exint/pcmsk0-attiny441.yaml
+CPU:
+  _include:
+    - ../peripherals/cpu/gpior0-atmega48.yaml
+    - ../peripherals/cpu/gpior1-attiny441.yaml
+    - ../peripherals/cpu/mcusr-attiny441.yaml
+    - ../peripherals/cpu/mcucr-attiny441.yaml
+    - ../peripherals/cpu/sreg-attiny441.yaml
+PORTB:
+  _include:
+    - ../peripherals/port/ddrb-atmega8hva.yaml
+    - ../peripherals/port/pinb-attiny4.yaml
+    - ../peripherals/port/pueb-attiny441.yaml
+PORTA:
+  _include:
+    - ../peripherals/port/pina.yaml
+    - ../peripherals/port/porta.yaml
+    - ../peripherals/port/ddra-attiny20.yaml
+    - ../peripherals/port/puea-attiny441.yaml
+EEPROM:
+  _include:
+    - ../peripherals/eeprom/eedr.yaml
+    - ../peripherals/eeprom/eear.yaml
+    - ../peripherals/eeprom/eecr-atmega8u2.yaml
+WDT:
+  _include:
+    - ../peripherals/wdt/wdtcsr-attiny4.yaml
+TC0:
+  _include:
+    - ../peripherals/tc8/tccr0a-attiny24.yaml
+    - ../peripherals/tc8/gtccr-attiny441.yaml
+SPI:
+  _include:
+    - ../peripherals/spi/remap.yaml
+USART0:
+  _include:
+    - ../peripherals/usart/remap.yaml
+TOCPM:
+  _include:
+    - ../peripherals/tocpm/tocpmcoe.yaml
+    - ../peripherals/tocpm/tocpmsa0.yaml
+USART1:
+  _include:
+    - ../peripherals/usart/udr1-attiny441.yaml
+TWI:
+  _include:
+    - ../peripherals/twi/twsd.yaml
+    - ../peripherals/twi/twsam-attiny441.yaml

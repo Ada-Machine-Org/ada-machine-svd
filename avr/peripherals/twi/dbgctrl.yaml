@@ -1,0 +1,104 @@
+# SPDX-License-Identifier: Apache-2.0
+# Made by tools/import_avr.py. Do not edit: corrections go into patches/.
+_add:
+  DBGCTRL:
+    description: Debug Control Register
+    addressOffset: 0x2
+    resetValue: 0x0
+    fields:
+      DBGRUN: {description: Debug Run, bitOffset: 0, bitWidth: 1, access: read-write}
+  MCTRLA:
+    description: Host Control A
+    addressOffset: 0x3
+    resetValue: 0x0
+    fields:
+      ENABLE: {description: Enable TWI Host, bitOffset: 0, bitWidth: 1, access: read-write}
+      SMEN: {description: Smart Mode Enable, bitOffset: 1, bitWidth: 1, access: read-write}
+      TIMEOUT: {description: Inactive Bus Timeout, bitOffset: 2, bitWidth: 2, access: read-write}
+      QCEN: {description: Quick Command Enable, bitOffset: 4, bitWidth: 1, access: read-write}
+      WIEN: {description: Write Interrupt Enable, bitOffset: 6, bitWidth: 1, access: read-write}
+      RIEN: {description: Read Interrupt Enable, bitOffset: 7, bitWidth: 1, access: read-write}
+  MCTRLB:
+    description: Host Control B
+    addressOffset: 0x4
+    resetValue: 0x0
+    fields:
+      MCMD: {description: Command, bitOffset: 0, bitWidth: 2, access: read-write}
+      ACKACT: {description: Acknowledge Action, bitOffset: 2, bitWidth: 1, access: read-write}
+      FLUSH: {description: Flush, bitOffset: 3, bitWidth: 1, access: read-write}
+  MSTATUS:
+    description: Host Status
+    addressOffset: 0x5
+    resetValue: 0x0
+    fields:
+      BUSSTATE: {description: Bus State, bitOffset: 0, bitWidth: 2, access: read-write}
+      BUSERR: {description: Bus Error, bitOffset: 2, bitWidth: 1, access: read-write}
+      ARBLOST: {description: Arbitration Lost, bitOffset: 3, bitWidth: 1, access: read-write}
+      RXACK: {description: Received Acknowledge, bitOffset: 4, bitWidth: 1, access: read-only}
+      CLKHOLD: {description: Clock Hold, bitOffset: 5, bitWidth: 1, access: read-write}
+      WIF: {description: Write Interrupt Flag, bitOffset: 6, bitWidth: 1, access: read-write}
+      RIF: {description: Read Interrupt Flag, bitOffset: 7, bitWidth: 1, access: read-write}
+  MBAUD: {description: Host Baud Rate Control, addressOffset: 0x6}
+  MADDR: {description: Host Address, addressOffset: 0x7}
+  MDATA: {description: Host Data, addressOffset: 0x8}
+  SCTRLB:
+    description: Client Control B
+    addressOffset: 0xa
+    resetValue: 0x0
+    fields:
+      SCMD: {description: Command, bitOffset: 0, bitWidth: 2, access: read-write}
+      ACKACT: {description: Acknowledge Action, bitOffset: 2, bitWidth: 1, access: read-write}
+  SSTATUS:
+    description: Client Status
+    addressOffset: 0xb
+    resetValue: 0x0
+    fields:
+      AP: {description: Client Address or Stop, bitOffset: 0, bitWidth: 1, access: read-only}
+      DIR: {description: Read/Write Direction, bitOffset: 1, bitWidth: 1, access: read-only}
+      BUSERR: {description: Bus Error, bitOffset: 2, bitWidth: 1, access: read-write}
+      COLL: {description: Collision, bitOffset: 3, bitWidth: 1, access: read-write}
+      RXACK: {description: Received Acknowledge, bitOffset: 4, bitWidth: 1, access: read-only}
+      CLKHOLD: {description: Clock Hold, bitOffset: 5, bitWidth: 1, access: read-only}
+      APIF: {description: Address/Stop Interrupt Flag, bitOffset: 6, bitWidth: 1, access: read-write}
+      DIF: {description: Data Interrupt Flag, bitOffset: 7, bitWidth: 1, access: read-write}
+  SADDR: {description: Client Address, addressOffset: 0xc}
+  SDATA: {description: Client Data, addressOffset: 0xd}
+  SADDRMASK:
+    description: Client Address Mask
+    addressOffset: 0xe
+    fields:
+      ADDREN: {description: Address Enable, bitOffset: 0, bitWidth: 1, access: read-write}
+      ADDRMASK: {description: Address Mask, bitOffset: 1, bitWidth: 7, access: read-write}
+MCTRLA:
+  TIMEOUT:
+    DISABLED: [0, Bus Timeout Disabled]
+    V50US: [1, "50 Microseconds"]
+    V100US: [2, "100 Microseconds"]
+    V200US: [3, "200 Microseconds"]
+MCTRLB:
+  MCMD:
+    NOACT: [0, No Action]
+    REPSTART: [1, Issue Repeated Start Condition]
+    RECVTRANS: [2, "Receive or Transmit Data, depending on DIR"]
+    STOP: [3, Issue Stop Condition]
+  ACKACT:
+    ACK: [0, Send ACK]
+    NACK: [1, Send NACK]
+MSTATUS:
+  BUSSTATE:
+    UNKNOWN: [0, Unknown Bus State]
+    IDLE: [1, Bus is Idle]
+    OWNER: [2, This Module Controls The Bus]
+    BUSY: [3, The Bus is Busy]
+SCTRLB:
+  SCMD:
+    NOACT: [0, No Action]
+    COMPTRANS: [2, Used To Complete a Transaction]
+    RESPONSE: [3, Used in Response to Address/Data Interrupt]
+  ACKACT:
+    ACK: [0, Send ACK]
+    NACK: [1, Send NACK]
+SSTATUS:
+  AP:
+    STOP: [0, Stop condition generated APIF]
+    ADR: [1, Address detection generated APIF]
