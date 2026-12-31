@@ -1,0 +1,25 @@
+# SPDX-License-Identifier: Apache-2.0
+# source: As in reading.yaml. DCMI.DR is the end of a FIFO (HAL_DCMI_Start_DMA empties it from there), and CDR has the
+#   data of two ADCs.
+# status: unverified
+# owner: Ada-Machine-Org
+# devices: stm32f407 stm32f446
+UART4:
+  SR:
+    _modify:
+      "PE,FE,NF,ORE,IDLE": {readAction: modifyExternal}
+  DR:
+    _modify:
+      DR: {readAction: modifyExternal}
+ADC_Common:
+  CDR:
+    _modify:
+      "*": {readAction: modifyExternal}
+DCMI:
+  DR:
+    _modify:
+      "*": {readAction: modifyExternal}
+OTG_HS_GLOBAL:
+  "GRXSTSP_*":
+    _modify:
+      "*": {readAction: modifyExternal}

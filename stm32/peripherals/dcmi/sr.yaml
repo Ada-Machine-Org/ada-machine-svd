@@ -1,0 +1,163 @@
+# SPDX-License-Identifier: Apache-2.0
+# Made by tools/import_svd.py. Do not edit: corrections go into patches/.
+_add:
+  SR:
+    description: status register
+    addressOffset: 0x4
+    access: read-only
+    resetValue: 0x0
+    fields:
+      FNE: {description: FIFO not empty, bitOffset: 2, bitWidth: 1}
+      VSYNC: {description: VSYNC, bitOffset: 1, bitWidth: 1}
+      HSYNC: {description: HSYNC, bitOffset: 0, bitWidth: 1}
+  RIS:
+    description: raw interrupt status register
+    addressOffset: 0x8
+    access: read-only
+    resetValue: 0x0
+    fields:
+      LINE_RIS: {description: Line raw interrupt status, bitOffset: 4, bitWidth: 1}
+      VSYNC_RIS: {description: VSYNC raw interrupt status, bitOffset: 3, bitWidth: 1}
+      ERR_RIS: {description: Synchronization error raw interrupt status, bitOffset: 2, bitWidth: 1}
+      OVR_RIS: {description: Overrun raw interrupt status, bitOffset: 1, bitWidth: 1}
+      FRAME_RIS: {description: Capture complete raw interrupt status, bitOffset: 0, bitWidth: 1}
+  IER:
+    description: interrupt enable register
+    addressOffset: 0xc
+    resetValue: 0x0
+    fields:
+      LINE_IE: {description: Line interrupt enable, bitOffset: 4, bitWidth: 1}
+      VSYNC_IE: {description: VSYNC interrupt enable, bitOffset: 3, bitWidth: 1}
+      ERR_IE: {description: Synchronization error interrupt enable, bitOffset: 2, bitWidth: 1}
+      OVR_IE: {description: Overrun interrupt enable, bitOffset: 1, bitWidth: 1}
+      FRAME_IE: {description: Capture complete interrupt enable, bitOffset: 0, bitWidth: 1}
+  MIS:
+    description: masked interrupt status register
+    addressOffset: 0x10
+    access: read-only
+    resetValue: 0x0
+    fields:
+      LINE_MIS: {description: Line masked interrupt status, bitOffset: 4, bitWidth: 1}
+      VSYNC_MIS: {description: VSYNC masked interrupt status, bitOffset: 3, bitWidth: 1}
+      ERR_MIS: {description: Synchronization error masked interrupt status, bitOffset: 2, bitWidth: 1}
+      OVR_MIS: {description: Overrun masked interrupt status, bitOffset: 1, bitWidth: 1}
+      FRAME_MIS: {description: Capture complete masked interrupt status, bitOffset: 0, bitWidth: 1}
+  ICR:
+    description: interrupt clear register
+    addressOffset: 0x14
+    access: write-only
+    resetValue: 0x0
+    fields:
+      LINE_ISC: {description: line interrupt status clear, bitOffset: 4, bitWidth: 1}
+      VSYNC_ISC: {description: Vertical synch interrupt status clear, bitOffset: 3, bitWidth: 1}
+      ERR_ISC: {description: Synchronization error interrupt status clear, bitOffset: 2, bitWidth: 1}
+      OVR_ISC: {description: Overrun interrupt status clear, bitOffset: 1, bitWidth: 1}
+      FRAME_ISC: {description: Capture complete interrupt status clear, bitOffset: 0, bitWidth: 1}
+  ESCR:
+    description: embedded synchronization code register
+    addressOffset: 0x18
+    resetValue: 0x0
+    fields:
+      FEC: {description: Frame end delimiter code, bitOffset: 24, bitWidth: 8}
+      LEC: {description: Line end delimiter code, bitOffset: 16, bitWidth: 8}
+      LSC: {description: Line start delimiter code, bitOffset: 8, bitWidth: 8}
+      FSC: {description: Frame start delimiter code, bitOffset: 0, bitWidth: 8}
+  ESUR:
+    description: embedded synchronization unmask register
+    addressOffset: 0x1c
+    resetValue: 0x0
+    fields:
+      FEU: {description: Frame end delimiter unmask, bitOffset: 24, bitWidth: 8}
+      LEU: {description: Line end delimiter unmask, bitOffset: 16, bitWidth: 8}
+      LSU: {description: Line start delimiter unmask, bitOffset: 8, bitWidth: 8}
+      FSU: {description: Frame start delimiter unmask, bitOffset: 0, bitWidth: 8}
+  CWSTRT:
+    description: crop window start
+    addressOffset: 0x20
+    resetValue: 0x0
+    fields:
+      VST: {description: Vertical start line count, bitOffset: 16, bitWidth: 13, writeConstraint: [0, 8191]}
+      HOFFCNT: {description: Horizontal offset count, bitOffset: 0, bitWidth: 14, writeConstraint: [0, 16383]}
+  CWSIZE:
+    description: crop window size
+    addressOffset: 0x24
+    resetValue: 0x0
+    fields:
+      VLINE: {description: Vertical line count, bitOffset: 16, bitWidth: 14, writeConstraint: [0, 16383]}
+      CAPCNT: {description: Capture count, bitOffset: 0, bitWidth: 14, writeConstraint: [0, 16383]}
+  DR:
+    description: data register
+    addressOffset: 0x28
+    access: read-only
+    resetValue: 0x0
+    fields:
+      BYTE%s: {dim: 4, dimIncrement: 0x8, dimIndex: "0-3", description: "Data byte %s", bitOffset: 0, bitWidth: 8, writeConstraint: [0, 255]}
+SR:
+  FNE:
+    NotEmpty: [0, FIFO contains valid data]
+    Empty: [1, FIFO empty]
+  VSYNC:
+    ActiveFrame: [0, Active frame]
+    BetweenFrames: [1, Synchronization between frames]
+  HSYNC:
+    ActiveLine: [0, Active line]
+    BetweenLines: [1, Synchronization between lines]
+RIS:
+  LINE_RIS:
+    Cleared: [0, Interrupt cleared]
+    Set: [1, Interrupt set]
+  VSYNC_RIS:
+    Cleared: [0, Interrupt cleared]
+    Set: [1, Interrupt set]
+  ERR_RIS:
+    NoError: [0, No synchronization error detected]
+    SynchronizationError: [1, Embedded synchronization characters are not received in the correct order]
+  OVR_RIS:
+    NoOverrun: [0, No data buffer overrun occurred]
+    OverrunOccured: [1, A data buffer overrun occurred and the data FIFO is corrupted. The bit is cleared by setting the OVR_ISC bit of the DCMI_ICR register]
+  FRAME_RIS:
+    NoNewCapture: [0, No new capture]
+    FrameCaptured: [1, A frame has been captured]
+IER:
+  LINE_IE:
+    Disabled: [0, No interrupt generation when the line is received]
+    Enabled: [1, An Interrupt is generated when a line has been completely received]
+  VSYNC_IE:
+    Disabled: [0, No interrupt generation]
+    Enabled: [1, An interrupt is generated on each DCMI_VSYNC transition from the inactive to the active state]
+  ERR_IE:
+    Disabled: [0, No interrupt generation]
+    Enabled: [1, An interrupt is generated if the embedded synchronization codes are not received in the correct order]
+  OVR_IE:
+    Disabled: [0, No interrupt generation]
+    Enabled: [1, An interrupt is generated if the DMA was not able to transfer the last data before new data (32-bit) are received]
+  FRAME_IE:
+    Disabled: [0, No interrupt generation]
+    Enabled: [1, An interrupt is generated at the end of each received frame/crop window (in crop mode)]
+MIS:
+  LINE_MIS:
+    Disabled: [0, No interrupt generation when the line is received]
+    Enabled: [1, An Interrupt is generated when a line has been completely received and the LINE_IE bit is set in DCMI_IER]
+  VSYNC_MIS:
+    Disabled: [0, No interrupt is generated on DCMI_VSYNC transitions]
+    Enabled: [1, An interrupt is generated on each DCMI_VSYNC transition from the inactive to the active state and the VSYNC_IE bit is set in DCMI_IER]
+  ERR_MIS:
+    Disabled: [0, No interrupt is generated on a synchronization error]
+    Enabled: [1, An interrupt is generated if the embedded synchronization codes are not received in the correct order and the ERR_IE bit in DCMI_IER is set]
+  OVR_MIS:
+    Disabled: [0, No interrupt is generated on overrun]
+    Enabled: [1, An interrupt is generated if the DMA was not able to transfer the last data before new data (32-bit) are received and the OVR_IE bit is set in DCMI_IER]
+  FRAME_MIS:
+    Disabled: [0, No interrupt is generated after a complete capture]
+    Enabled: [1, An interrupt is generated at the end of each received frame/crop window (in crop mode) and the FRAME_IE bit is set in DCMI_IER]
+ICR:
+  LINE_ISC:
+    Clear: [1, Setting this bit clears the LINE_RIS flag in the DCMI_RIS register]
+  VSYNC_ISC:
+    Clear: [1, Setting this bit clears the VSYNC_RIS flag in the DCMI_RIS register]
+  ERR_ISC:
+    Clear: [1, Setting this bit clears the ERR_RIS flag in the DCMI_RIS register]
+  OVR_ISC:
+    Clear: [1, Setting this bit clears the OVR_RIS flag in the DCMI_RIS register]
+  FRAME_ISC:
+    Clear: [1, Setting this bit clears the FRAME_RIS flag in the DCMI_RIS register]

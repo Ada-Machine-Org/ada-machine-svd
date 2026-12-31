@@ -1,0 +1,57 @@
+# SPDX-License-Identifier: Apache-2.0
+# Made by tools/import_svd.py. Do not edit: corrections go into patches/.
+_add:
+  HCFG:
+    description: OTG_HS host configuration register
+    addressOffset: 0x0
+    resetValue: 0x0
+    fields:
+      FSLSPCS: {description: FS/LS PHY clock select, bitOffset: 0, bitWidth: 2, access: read-write}
+      FSLSS: {description: FS- and LS-only support, bitOffset: 2, bitWidth: 1, access: read-only}
+  HFNUM:
+    description: OTG_HS host frame number/frame time remaining register
+    addressOffset: 0x8
+    access: read-only
+    resetValue: 0x3fff
+    fields:
+      FRNUM: {description: Frame number, bitOffset: 0, bitWidth: 16}
+      FTREM: {description: Frame time remaining, bitOffset: 16, bitWidth: 16}
+  HPTXSTS:
+    description: OTG_HS_Host periodic transmit FIFO/queue status register
+    addressOffset: 0x10
+    resetValue: 0x80100
+    fields:
+      PTXFSAVL: {description: Periodic transmit data FIFO space available, bitOffset: 0, bitWidth: 16, access: read-write}
+      PTXQSAV: {description: Periodic transmit request queue space available, bitOffset: 16, bitWidth: 8, access: read-only}
+      PTXQTOP: {description: Top of the periodic transmit request queue, bitOffset: 24, bitWidth: 8, access: read-only}
+  HAINT:
+    description: OTG_HS Host all channels interrupt register
+    addressOffset: 0x14
+    access: read-only
+    resetValue: 0x0
+    fields:
+      HAINT: {description: Channel interrupts, bitOffset: 0, bitWidth: 16}
+  HAINTMSK:
+    description: OTG_HS host all channels interrupt mask register
+    addressOffset: 0x18
+    resetValue: 0x0
+    fields:
+      HAINTM: {description: Channel interrupt mask, bitOffset: 0, bitWidth: 16}
+  HPRT:
+    description: OTG_HS host port control and status register
+    addressOffset: 0x40
+    resetValue: 0x0
+    fields:
+      PCSTS: {description: Port connect status, bitOffset: 0, bitWidth: 1, access: read-only}
+      PCDET: {description: Port connect detected, bitOffset: 1, bitWidth: 1, access: read-write}
+      PENA: {description: Port enable, bitOffset: 2, bitWidth: 1, access: read-write}
+      PENCHNG: {description: Port enable/disable change, bitOffset: 3, bitWidth: 1, access: read-write}
+      POCA: {description: Port overcurrent active, bitOffset: 4, bitWidth: 1, access: read-only}
+      POCCHNG: {description: Port overcurrent change, bitOffset: 5, bitWidth: 1, access: read-write}
+      PRES: {description: Port resume, bitOffset: 6, bitWidth: 1, access: read-write}
+      PSUSP: {description: Port suspend, bitOffset: 7, bitWidth: 1, access: read-write}
+      PRST: {description: Port reset, bitOffset: 8, bitWidth: 1, access: read-write}
+      PLSTS: {description: Port line status, bitOffset: 10, bitWidth: 2, access: read-only}
+      PPWR: {description: Port power, bitOffset: 12, bitWidth: 1, access: read-write}
+      PTCTL: {description: Port test control, bitOffset: 13, bitWidth: 4, access: read-write}
+      PSPD: {description: Port speed, bitOffset: 17, bitWidth: 2, access: read-only}

@@ -1,0 +1,54 @@
+# SPDX-License-Identifier: Apache-2.0
+# source: STMicroelectronics stm32f4xx-hal-driver: __HAL_CEC_CLEAR_FLAG, __HAL_PWR_CLEAR_ODRUDR_FLAG,
+#   __HAL_QSPI_CLEAR_FLAG, __HAL_SAI_CLEAR_FLAG, __HAL_SPDIFRX_CLEAR_IT and __FMC_SDRAM_CLEAR_FLAG write 1. The
+#   data registers are the ends of FIFOs, or their flags (RXNE, RXBR, CSRNE) go away when they are read. The SVD
+#   had neither.
+# status: unverified
+# owner: Ada-Machine-Org
+# devices: stm32f446
+FMC:
+  SDRTR:
+    _modify:
+      CRE: {modifiedWriteValues: oneToClear}
+FMPI2C1:
+  RXDR:
+    _modify:
+      "*": {readAction: modifyExternal}
+HDMI_CEC:
+  CEC_ISR:
+    _modify:
+      "*": {modifiedWriteValues: oneToClear}
+  CEC_RXDR:
+    _modify:
+      "*": {readAction: modifyExternal}
+OTG_FS_GLOBAL:
+  GINTSTS:
+    _modify:
+      RSTDET: {modifiedWriteValues: oneToClear}
+PWR:
+  CSR:
+    _modify:
+      UDRDY: {modifiedWriteValues: oneToClear}
+QUADSPI:
+  FCR:
+    _modify:
+      "*": {modifiedWriteValues: oneToClear}
+  "DR,DR8,DR16":
+    _modify:
+      "*": {readAction: modifyExternal}
+SAI1:
+  _clusters:
+    "CH%s":
+      CLRFR:
+        _modify:
+          "*": {modifiedWriteValues: oneToClear}
+      DR:
+        _modify:
+          "*": {readAction: modifyExternal}
+SPDIFRX:
+  "DR,CSR":
+    _modify:
+      "*": {readAction: modifyExternal}
+  IFCR:
+    _modify:
+      "*": {modifiedWriteValues: oneToClear}

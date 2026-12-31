@@ -1,0 +1,16 @@
+# SPDX-License-Identifier: Apache-2.0
+# source: STMicroelectronics cmsis_device_f4, stm32f411xe.h: the STM32F411 has no TIM8, and
+#   RCC_PLLI2SCFGR_RST_VALUE. IDCODE: LL_DBGMCU_GetDeviceID in stm32f4xx_ll_system.h of the
+#   stm32f4xx-hal-driver. The SVDs of ST have 0x411 for every chip. The revision differs. APB2LPENR as in
+#   reset-values-stm32f401.yaml.
+# status: unverified
+# owner: Ada-Machine-Org
+# devices: stm32f411
+_delete: [TIM8]
+DBGMCU:
+  _modify:
+    IDCODE: {resetValue: 0x431, resetMask: 0xFFF}
+RCC:
+  _modify:
+    PLLI2SCFGR: {resetValue: 0x20003010}
+    APB2LPENR: {resetValue: 0x00177931}

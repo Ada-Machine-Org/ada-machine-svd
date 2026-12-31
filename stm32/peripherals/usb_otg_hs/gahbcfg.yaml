@@ -1,0 +1,125 @@
+# SPDX-License-Identifier: Apache-2.0
+# Made by tools/import_svd.py. Do not edit: corrections go into patches/.
+_add:
+  GAHBCFG:
+    description: OTG_HS AHB configuration register
+    addressOffset: 0x8
+    resetValue: 0x0
+    fields:
+      GINT: {description: Global interrupt mask, bitOffset: 0, bitWidth: 1}
+      HBSTLEN: {description: Burst length/type, bitOffset: 1, bitWidth: 4}
+      DMAEN: {description: DMA enable, bitOffset: 5, bitWidth: 1}
+      TXFELVL: {description: TxFIFO empty level, bitOffset: 7, bitWidth: 1}
+      PTXFELVL: {description: Periodic TxFIFO empty level, bitOffset: 8, bitWidth: 1}
+  GINTSTS:
+    description: OTG_HS core interrupt register
+    addressOffset: 0x14
+    resetValue: 0x4000020
+    fields:
+      CMOD: {description: Current mode of operation, bitOffset: 0, bitWidth: 1, access: read-only}
+      MMIS: {description: Mode mismatch interrupt, bitOffset: 1, bitWidth: 1, access: read-write}
+      OTGINT: {description: OTG interrupt, bitOffset: 2, bitWidth: 1, access: read-only}
+      SOF: {description: Start of frame, bitOffset: 3, bitWidth: 1, access: read-write}
+      RXFLVL: {description: RxFIFO nonempty, bitOffset: 4, bitWidth: 1, access: read-only}
+      NPTXFE: {description: Nonperiodic TxFIFO empty, bitOffset: 5, bitWidth: 1, access: read-only}
+      GINAKEFF: {description: Global IN nonperiodic NAK effective, bitOffset: 6, bitWidth: 1, access: read-only}
+      BOUTNAKEFF: {description: Global OUT NAK effective, bitOffset: 7, bitWidth: 1, access: read-only}
+      ESUSP: {description: Early suspend, bitOffset: 10, bitWidth: 1, access: read-write}
+      USBSUSP: {description: USB suspend, bitOffset: 11, bitWidth: 1, access: read-write}
+      USBRST: {description: USB reset, bitOffset: 12, bitWidth: 1, access: read-write}
+      ENUMDNE: {description: Enumeration done, bitOffset: 13, bitWidth: 1, access: read-write}
+      ISOODRP: {description: Isochronous OUT packet dropped interrupt, bitOffset: 14, bitWidth: 1, access: read-write}
+      EOPF: {description: End of periodic frame interrupt, bitOffset: 15, bitWidth: 1, access: read-write}
+      IEPINT: {description: IN endpoint interrupt, bitOffset: 18, bitWidth: 1, access: read-only}
+      OEPINT: {description: OUT endpoint interrupt, bitOffset: 19, bitWidth: 1, access: read-only}
+      IISOIXFR: {description: Incomplete isochronous IN transfer, bitOffset: 20, bitWidth: 1, access: read-write}
+      PXFR_INCOMPISOOUT: {description: Incomplete periodic transfer, bitOffset: 21, bitWidth: 1, access: read-write}
+      DATAFSUSP: {description: Data fetch suspended, bitOffset: 22, bitWidth: 1, access: read-write}
+      HPRTINT: {description: Host port interrupt, bitOffset: 24, bitWidth: 1, access: read-only}
+      HCINT: {description: Host channels interrupt, bitOffset: 25, bitWidth: 1, access: read-only}
+      PTXFE: {description: Periodic TxFIFO empty, bitOffset: 26, bitWidth: 1, access: read-only}
+      CIDSCHG: {description: Connector ID status change, bitOffset: 28, bitWidth: 1, access: read-write}
+      DISCINT: {description: Disconnect detected interrupt, bitOffset: 29, bitWidth: 1, access: read-write}
+      SRQINT: {description: Session request/new session detected interrupt, bitOffset: 30, bitWidth: 1, access: read-write}
+      WKUINT: {description: Resume/remote wakeup detected interrupt, bitOffset: 31, bitWidth: 1, access: read-write}
+  GRXSTSR_Host:
+    description: OTG_HS Receive status debug read register (host mode)
+    addressOffset: 0x1c
+    access: read-only
+    resetValue: 0x0
+    fields:
+      CHNUM: {description: Channel number, bitOffset: 0, bitWidth: 4}
+      BCNT: {description: Byte count, bitOffset: 4, bitWidth: 11}
+      DPID: {description: Data PID, bitOffset: 15, bitWidth: 2}
+      PKTSTS: {description: Packet status, bitOffset: 17, bitWidth: 4}
+  GRXSTSP_Host:
+    description: OTG_HS status read and pop register (host mode)
+    addressOffset: 0x20
+    access: read-only
+    resetValue: 0x0
+    fields:
+      CHNUM: {description: Channel number, bitOffset: 0, bitWidth: 4}
+      BCNT: {description: Byte count, bitOffset: 4, bitWidth: 11}
+      DPID: {description: Data PID, bitOffset: 15, bitWidth: 2}
+      PKTSTS: {description: Packet status, bitOffset: 17, bitWidth: 4}
+  GRXFSIZ:
+    description: OTG_HS Receive FIFO size register
+    addressOffset: 0x24
+    resetValue: 0x200
+    fields:
+      RXFD: {description: RxFIFO depth, bitOffset: 0, bitWidth: 16}
+  HNPTXFSIZ:
+    description: OTG_HS nonperiodic transmit FIFO size register (host mode)
+    addressOffset: 0x28
+    resetValue: 0x200
+    fields:
+      NPTXFSA: {description: Nonperiodic transmit RAM start address, bitOffset: 0, bitWidth: 16}
+      NPTXFD: {description: Nonperiodic TxFIFO depth, bitOffset: 16, bitWidth: 16}
+  DIEPTXF0:
+    description: Endpoint 0 transmit FIFO size (peripheral mode)
+    alternateRegister: HNPTXFSIZ
+    addressOffset: 0x28
+    resetValue: 0x200
+    fields:
+      TX0FSA: {description: Endpoint 0 transmit RAM start address, bitOffset: 0, bitWidth: 16}
+      TX0FD: {description: Endpoint 0 TxFIFO depth, bitOffset: 16, bitWidth: 16}
+  HNPTXSTS:
+    description: OTG_HS nonperiodic transmit FIFO/queue status register
+    addressOffset: 0x2c
+    access: read-only
+    resetValue: 0x80200
+    fields:
+      NPTXFSAV: {description: Nonperiodic TxFIFO space available, bitOffset: 0, bitWidth: 16}
+      NPTQXSAV: {description: Nonperiodic transmit request queue space available, bitOffset: 16, bitWidth: 8}
+      NPTXQTOP: {description: Top of the nonperiodic transmit request queue, bitOffset: 24, bitWidth: 7}
+  HPTXFSIZ:
+    description: OTG_HS Host periodic transmit FIFO size register
+    addressOffset: 0x100
+    resetValue: 0x2000600
+    fields:
+      PTXSA: {description: Host periodic TxFIFO start address, bitOffset: 0, bitWidth: 16}
+      PTXFD: {description: Host periodic TxFIFO depth, bitOffset: 16, bitWidth: 16}
+  GRXSTSR_Device:
+    description: OTG_HS Receive status debug read register (peripheral mode mode)
+    alternateRegister: GRXSTSR_Host
+    addressOffset: 0x1c
+    access: read-only
+    resetValue: 0x0
+    fields:
+      EPNUM: {description: Endpoint number, bitOffset: 0, bitWidth: 4}
+      BCNT: {description: Byte count, bitOffset: 4, bitWidth: 11}
+      DPID: {description: Data PID, bitOffset: 15, bitWidth: 2}
+      PKTSTS: {description: Packet status, bitOffset: 17, bitWidth: 4}
+      FRMNUM: {description: Frame number, bitOffset: 21, bitWidth: 4}
+  GRXSTSP_Device:
+    description: OTG_HS status read and pop register (peripheral mode)
+    alternateRegister: GRXSTSP_Host
+    addressOffset: 0x20
+    access: read-only
+    resetValue: 0x0
+    fields:
+      EPNUM: {description: Endpoint number, bitOffset: 0, bitWidth: 4}
+      BCNT: {description: Byte count, bitOffset: 4, bitWidth: 11}
+      DPID: {description: Data PID, bitOffset: 15, bitWidth: 2}
+      PKTSTS: {description: Packet status, bitOffset: 17, bitWidth: 4}
+      FRMNUM: {description: Frame number, bitOffset: 21, bitWidth: 4}

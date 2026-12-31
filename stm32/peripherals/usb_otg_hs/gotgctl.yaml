@@ -1,0 +1,123 @@
+# SPDX-License-Identifier: Apache-2.0
+# Made by tools/import_svd.py. Do not edit: corrections go into patches/.
+_add:
+  GOTGCTL:
+    description: OTG_HS control and status register
+    addressOffset: 0x0
+    resetValue: 0x800
+    fields:
+      SRQSCS: {description: Session request success, bitOffset: 0, bitWidth: 1, access: read-only}
+      SRQ: {description: Session request, bitOffset: 1, bitWidth: 1, access: read-write}
+      HNGSCS: {description: Host negotiation success, bitOffset: 8, bitWidth: 1, access: read-only}
+      HNPRQ: {description: HNP request, bitOffset: 9, bitWidth: 1, access: read-write}
+      HSHNPEN: {description: Host set HNP enable, bitOffset: 10, bitWidth: 1, access: read-write}
+      DHNPEN: {description: Device HNP enabled, bitOffset: 11, bitWidth: 1, access: read-write}
+      CIDSTS: {description: Connector ID status, bitOffset: 16, bitWidth: 1, access: read-only}
+      DBCT: {description: Long/short debounce time, bitOffset: 17, bitWidth: 1, access: read-only}
+      ASVLD: {description: A-session valid, bitOffset: 18, bitWidth: 1, access: read-only}
+      BSVLD: {description: B-session valid, bitOffset: 19, bitWidth: 1, access: read-only}
+  GOTGINT:
+    description: OTG_HS interrupt register
+    addressOffset: 0x4
+    resetValue: 0x0
+    fields:
+      SEDET: {description: Session end detected, bitOffset: 2, bitWidth: 1}
+      SRSSCHG: {description: Session request success status change, bitOffset: 8, bitWidth: 1}
+      HNSSCHG: {description: Host negotiation success status change, bitOffset: 9, bitWidth: 1}
+      HNGDET: {description: Host negotiation detected, bitOffset: 17, bitWidth: 1}
+      ADTOCHG: {description: A-device timeout change, bitOffset: 18, bitWidth: 1}
+      DBCDNE: {description: Debounce done, bitOffset: 19, bitWidth: 1}
+  GUSBCFG:
+    description: OTG_HS USB configuration register
+    addressOffset: 0xc
+    resetValue: 0xa00
+    fields:
+      TOCAL: {description: FS timeout calibration, bitOffset: 0, bitWidth: 3, access: read-write}
+      PHYSEL: {description: USB 2.0 high-speed ULPI PHY or USB 1.1 full-speed serial transceiver select, bitOffset: 6, bitWidth: 1, access: write-only}
+      SRPCAP: {description: SRP-capable, bitOffset: 8, bitWidth: 1, access: read-write}
+      HNPCAP: {description: HNP-capable, bitOffset: 9, bitWidth: 1, access: read-write}
+      TRDT: {description: USB turnaround time, bitOffset: 10, bitWidth: 4, access: read-write}
+      PHYLPCS: {description: PHY Low-power clock select, bitOffset: 15, bitWidth: 1, access: read-write}
+      ULPIFSLS: {description: ULPI FS/LS select, bitOffset: 17, bitWidth: 1, access: read-write}
+      ULPIAR: {description: ULPI Auto-resume, bitOffset: 18, bitWidth: 1, access: read-write}
+      ULPICSM: {description: ULPI Clock SuspendM, bitOffset: 19, bitWidth: 1, access: read-write}
+      ULPIEVBUSD: {description: ULPI External VBUS Drive, bitOffset: 20, bitWidth: 1, access: read-write}
+      ULPIEVBUSI: {description: ULPI external VBUS indicator, bitOffset: 21, bitWidth: 1, access: read-write}
+      TSDPS: {description: TermSel DLine pulsing selection, bitOffset: 22, bitWidth: 1, access: read-write}
+      PCCI: {description: Indicator complement, bitOffset: 23, bitWidth: 1, access: read-write}
+      PTCI: {description: Indicator pass through, bitOffset: 24, bitWidth: 1, access: read-write}
+      ULPIIPD: {description: ULPI interface protect disable, bitOffset: 25, bitWidth: 1, access: read-write}
+      FHMOD: {description: Forced host mode, bitOffset: 29, bitWidth: 1, access: read-write}
+      FDMOD: {description: Forced peripheral mode, bitOffset: 30, bitWidth: 1, access: read-write}
+      CTXPKT: {description: Corrupt Tx packet, bitOffset: 31, bitWidth: 1, access: read-write}
+  GRSTCTL:
+    description: OTG_HS reset register
+    addressOffset: 0x10
+    resetValue: 0x20000000
+    fields:
+      CSRST: {description: Core soft reset, bitOffset: 0, bitWidth: 1, access: read-write}
+      HSRST: {description: HCLK soft reset, bitOffset: 1, bitWidth: 1, access: read-write}
+      FCRST: {description: Host frame counter reset, bitOffset: 2, bitWidth: 1, access: read-write}
+      RXFFLSH: {description: RxFIFO flush, bitOffset: 4, bitWidth: 1, access: read-write}
+      TXFFLSH: {description: TxFIFO flush, bitOffset: 5, bitWidth: 1, access: read-write}
+      TXFNUM: {description: TxFIFO number, bitOffset: 6, bitWidth: 5, access: read-write}
+      DMAREQ: {description: DMA request signal, bitOffset: 30, bitWidth: 1, access: read-only}
+      AHBIDL: {description: AHB master idle, bitOffset: 31, bitWidth: 1, access: read-only}
+  GINTMSK:
+    description: OTG_HS interrupt mask register
+    addressOffset: 0x18
+    resetValue: 0x0
+    fields:
+      MMISM: {description: Mode mismatch interrupt mask, bitOffset: 1, bitWidth: 1, access: read-write}
+      OTGINT: {description: OTG interrupt mask, bitOffset: 2, bitWidth: 1, access: read-write}
+      SOFM: {description: Start of frame mask, bitOffset: 3, bitWidth: 1, access: read-write}
+      RXFLVLM: {description: Receive FIFO nonempty mask, bitOffset: 4, bitWidth: 1, access: read-write}
+      NPTXFEM: {description: Nonperiodic TxFIFO empty mask, bitOffset: 5, bitWidth: 1, access: read-write}
+      GINAKEFFM: {description: Global nonperiodic IN NAK effective mask, bitOffset: 6, bitWidth: 1, access: read-write}
+      GONAKEFFM: {description: Global OUT NAK effective mask, bitOffset: 7, bitWidth: 1, access: read-write}
+      ESUSPM: {description: Early suspend mask, bitOffset: 10, bitWidth: 1, access: read-write}
+      USBSUSPM: {description: USB suspend mask, bitOffset: 11, bitWidth: 1, access: read-write}
+      USBRST: {description: USB reset mask, bitOffset: 12, bitWidth: 1, access: read-write}
+      ENUMDNEM: {description: Enumeration done mask, bitOffset: 13, bitWidth: 1, access: read-write}
+      ISOODRPM: {description: Isochronous OUT packet dropped interrupt mask, bitOffset: 14, bitWidth: 1, access: read-write}
+      EOPFM: {description: End of periodic frame interrupt mask, bitOffset: 15, bitWidth: 1, access: read-write}
+      EPMISM: {description: Endpoint mismatch interrupt mask, bitOffset: 17, bitWidth: 1, access: read-write}
+      IEPINT: {description: IN endpoints interrupt mask, bitOffset: 18, bitWidth: 1, access: read-write}
+      OEPINT: {description: OUT endpoints interrupt mask, bitOffset: 19, bitWidth: 1, access: read-write}
+      IISOIXFRM: {description: Incomplete isochronous IN transfer mask, bitOffset: 20, bitWidth: 1, access: read-write}
+      PXFRM_IISOOXFRM: {description: Incomplete periodic transfer mask, bitOffset: 21, bitWidth: 1, access: read-write}
+      FSUSPM: {description: Data fetch suspended mask, bitOffset: 22, bitWidth: 1, access: read-write}
+      PRTIM: {description: Host port interrupt mask, bitOffset: 24, bitWidth: 1, access: read-only}
+      HCIM: {description: Host channels interrupt mask, bitOffset: 25, bitWidth: 1, access: read-write}
+      PTXFEM: {description: Periodic TxFIFO empty mask, bitOffset: 26, bitWidth: 1, access: read-write}
+      CIDSCHGM: {description: Connector ID status change mask, bitOffset: 28, bitWidth: 1, access: read-write}
+      DISCINT: {description: Disconnect detected interrupt mask, bitOffset: 29, bitWidth: 1, access: read-write}
+      SRQIM: {description: Session request/new session detected interrupt mask, bitOffset: 30, bitWidth: 1, access: read-write}
+      WUIM: {description: Resume/remote wakeup detected interrupt mask, bitOffset: 31, bitWidth: 1, access: read-write}
+  GCCFG:
+    description: OTG_HS general core configuration register
+    addressOffset: 0x38
+    resetValue: 0x0
+    fields:
+      PWRDWN: {description: Power down, bitOffset: 16, bitWidth: 1}
+      I2CPADEN: {description: Enable I2C bus connection for the external I2C PHY interface, bitOffset: 17, bitWidth: 1}
+      VBUSASEN: {description: Enable the VBUS sensing device, bitOffset: 18, bitWidth: 1}
+      VBUSBSEN: {description: Enable the VBUS sensing device, bitOffset: 19, bitWidth: 1}
+      SOFOUTEN: {description: SOF output enable, bitOffset: 20, bitWidth: 1}
+      NOVBUSSENS: {description: VBUS sensing disable option, bitOffset: 21, bitWidth: 1}
+  CID:
+    description: OTG_HS core ID register
+    addressOffset: 0x3c
+    resetValue: 0x1200
+    fields:
+      PRODUCT_ID: {description: Product ID field, bitOffset: 0, bitWidth: 32}
+  DIEPTXF%s:
+    dim: 5
+    dimIncrement: 0x4
+    dimIndex: "1-5"
+    description: OTG_HS device IN endpoint transmit FIFO size register
+    addressOffset: 0x104
+    resetValue: 0x2000400
+    fields:
+      INEPTXSA: {description: IN endpoint FIFOx transmit RAM start address, bitOffset: 0, bitWidth: 16}
+      INEPTXFD: {description: IN endpoint TxFIFO depth, bitOffset: 16, bitWidth: 16}

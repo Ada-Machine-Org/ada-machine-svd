@@ -1,0 +1,144 @@
+# SPDX-License-Identifier: Apache-2.0
+# Made by tools/import_svd.py. Do not edit: corrections go into patches/.
+_add:
+  CR:
+    description: control register
+    addressOffset: 0x0
+    resetValue: 0x0
+    fields:
+      DMAUDRIE%s: {dim: 2, dimIncrement: 0x10, dimIndex: "1-2", description: "DAC channel%s DMA Underrun Interrupt enable", bitOffset: 13, bitWidth: 1}
+      DMAEN%s: {dim: 2, dimIncrement: 0x10, dimIndex: "1-2", description: "DAC channel%s DMA enable", bitOffset: 12, bitWidth: 1}
+      MAMP%s: {dim: 2, dimIncrement: 0x10, dimIndex: "1-2", description: "DAC channel%s mask/amplitude selector", bitOffset: 8, bitWidth: 4}
+      WAVE%s: {dim: 2, dimIncrement: 0x10, dimIndex: "1-2", description: "DAC channel%s noise/triangle wave generation enable", bitOffset: 6, bitWidth: 2}
+      TSEL1: {description: DAC channel1 trigger selection, bitOffset: 3, bitWidth: 3}
+      TSEL2: {description: DAC channel2 trigger selection, bitOffset: 19, bitWidth: 3}
+      TEN%s: {dim: 2, dimIncrement: 0x10, dimIndex: "1-2", description: "DAC channel%s trigger enable", bitOffset: 2, bitWidth: 1}
+      BOFF%s: {dim: 2, dimIncrement: 0x10, dimIndex: "1-2", description: "DAC channel%s output buffer disable", bitOffset: 1, bitWidth: 1}
+      EN%s: {dim: 2, dimIncrement: 0x10, dimIndex: "1-2", description: "DAC channel%s enable", bitOffset: 0, bitWidth: 1}
+  SWTRIGR:
+    description: software trigger register
+    addressOffset: 0x4
+    access: write-only
+    resetValue: 0x0
+    fields:
+      SWTRIG%s: {dim: 2, dimIncrement: 0x1, dimIndex: "1-2", description: "DAC channel%s software trigger", bitOffset: 0, bitWidth: 1}
+  DHR12R%s:
+    dim: 2
+    dimIncrement: 0xc
+    dimIndex: "1-2"
+    description: "channel%s 12-bit right-aligned data holding register"
+    addressOffset: 0x8
+    resetValue: 0x0
+    fields:
+      DACCDHR: {description: DAC channel1 12-bit right-aligned data, bitOffset: 0, bitWidth: 12, writeConstraint: [0, 4095]}
+  DHR12L%s:
+    dim: 2
+    dimIncrement: 0xc
+    dimIndex: "1-2"
+    description: "channel%s 12-bit left aligned data holding register"
+    addressOffset: 0xc
+    resetValue: 0x0
+    fields:
+      DACCDHR: {description: DAC channel1 12-bit left-aligned data, bitOffset: 4, bitWidth: 12, writeConstraint: [0, 4095]}
+  DHR8R%s:
+    dim: 2
+    dimIncrement: 0xc
+    dimIndex: "1-2"
+    description: "channel%s 8-bit right aligned data holding register"
+    addressOffset: 0x10
+    resetValue: 0x0
+    fields:
+      DACCDHR: {description: DAC channel1 8-bit right-aligned data, bitOffset: 0, bitWidth: 8, writeConstraint: [0, 255]}
+  DHR12RD:
+    description: Dual DAC 12-bit right-aligned data holding register
+    addressOffset: 0x20
+    resetValue: 0x0
+    fields:
+      DACC%sDHR: {dim: 2, dimIncrement: 0x10, dimIndex: "1-2", description: "DAC channel%s 12-bit right-aligned data", bitOffset: 0, bitWidth: 12, writeConstraint: [0, 4095]}
+  DHR12LD:
+    description: DUAL DAC 12-bit left aligned data holding register
+    addressOffset: 0x24
+    resetValue: 0x0
+    fields:
+      DACC%sDHR: {dim: 2, dimIncrement: 0x10, dimIndex: "1-2", description: "DAC channel%s 12-bit left-aligned data", bitOffset: 4, bitWidth: 12, writeConstraint: [0, 4095]}
+  DHR8RD:
+    description: DUAL DAC 8-bit right aligned data holding register
+    addressOffset: 0x28
+    resetValue: 0x0
+    fields:
+      DACC%sDHR: {dim: 2, dimIncrement: 0x8, dimIndex: "1-2", description: "DAC channel%s 8-bit right-aligned data", bitOffset: 0, bitWidth: 8, writeConstraint: [0, 255]}
+  DOR%s:
+    dim: 2
+    dimIncrement: 0x4
+    dimIndex: "1-2"
+    description: "channel%s data output register"
+    addressOffset: 0x2c
+    access: read-only
+    resetValue: 0x0
+    fields:
+      DACCDOR: {description: DAC channel1 data output, bitOffset: 0, bitWidth: 12}
+  SR:
+    description: status register
+    addressOffset: 0x34
+    resetValue: 0x0
+    fields:
+      DMAUDR%s: {dim: 2, dimIncrement: 0x10, dimIndex: "1-2", description: "DAC channel%s DMA underrun flag", bitOffset: 13, bitWidth: 1}
+CR:
+  DMAUDRIE%s:
+    Disabled: [0, DAC channel X DMA Underrun Interrupt disabled]
+    Enabled: [1, DAC channel X DMA Underrun Interrupt enabled]
+  DMAEN%s:
+    Disabled: [0, DAC channel X DMA mode disabled]
+    Enabled: [1, DAC channel X DMA mode enabled]
+  MAMP%s:
+    Amp1: [0, Unmask bit0 of LFSR/ triangle amplitude equal to 1]
+    Amp3: [1, "Unmask bits[1:0] of LFSR/ triangle amplitude equal to 3"]
+    Amp7: [2, "Unmask bits[2:0] of LFSR/ triangle amplitude equal to 7"]
+    Amp15: [3, "Unmask bits[3:0] of LFSR/ triangle amplitude equal to 15"]
+    Amp31: [4, "Unmask bits[4:0] of LFSR/ triangle amplitude equal to 31"]
+    Amp63: [5, "Unmask bits[5:0] of LFSR/ triangle amplitude equal 63"]
+    Amp127: [6, "Unmask bits[6:0] of LFSR/ triangle amplitude equal to 127"]
+    Amp255: [7, "Unmask bits[7:0] of LFSR/ triangle amplitude equal to 255"]
+    Amp511: [8, "Unmask bits[8:0] of LFSR/ triangle amplitude equal to 511"]
+    Amp1023: [9, "Unmask bits[9:0] of LFSR/ triangle amplitude equal to 1023"]
+    Amp2047: [10, "Unmask bits[10:0] of LFSR/ triangle amplitude equal to 2047"]
+    Amp4095: [-1, "Unmask bits[11:0] of LFSR/ triangle amplitude equal to 4095"]
+  WAVE%s:
+    Disabled: [0, Wave generation disabled]
+    Noise: [1, Noise wave generation enabled]
+    Triangle: [-1, Triangle wave generation enabled]
+  TSEL1:
+    Tim6Trgo: [0, Timer 6 TRGO event]
+    Tim8Trgo: [1, Timer 8 TRGO event]
+    Tim7Trgo: [2, Timer 7 TRGO event]
+    Tim5Trgo: [3, Timer 5 TRGO event]
+    Tim2Trgo: [4, Timer 2 TRGO event]
+    Tim4Trgo: [5, Timer 4 TRGO event]
+    Exti9: [6, EXTI line 9]
+    Swtrig: [7, Software trigger]
+  TSEL2:
+    Tim6Trgo: [0, Timer 6 TRGO event]
+    Tim8Trgo: [1, Timer 8 TRGO event]
+    Tim7Trgo: [2, Timer 7 TRGO event]
+    Tim5Trgo: [3, Timer 5 TRGO event]
+    Tim2Trgo: [4, Timer 2 TRGO event]
+    Tim4Trgo: [5, Timer 4 TRGO event]
+    Exti9: [6, EXTI line 9]
+    Swtrig: [7, Software trigger]
+  TEN%s:
+    Disabled: [0, DAC channel X trigger disabled]
+    Enabled: [1, DAC channel X trigger enabled]
+  BOFF%s:
+    Enabled: [0, DAC channel X output buffer enabled]
+    Disabled: [1, DAC channel X output buffer disabled]
+  EN%s:
+    Disabled: [0, DAC channel X disabled]
+    Enabled: [1, DAC channel X enabled]
+SWTRIGR:
+  SWTRIG%s:
+    Disabled: [0, DAC channel X software trigger disabled]
+    Enabled: [1, DAC channel X software trigger enabled]
+SR:
+  DMAUDR%s:
+    NoUnderrun: [0, No DMA underrun error condition occurred for DAC channel x]
+    Underrun: [1, DMA underrun error condition occurred for DAC channel x (the currently selected trigger is driving DAC channel1 conversion at a frequency higher than the DMA service capability rate)]

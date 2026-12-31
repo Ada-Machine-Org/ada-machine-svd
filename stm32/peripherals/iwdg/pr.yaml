@@ -1,0 +1,35 @@
+# SPDX-License-Identifier: Apache-2.0
+# Made by tools/import_svd.py. Do not edit: corrections go into patches/.
+_add:
+  PR:
+    description: Prescaler register
+    addressOffset: 0x4
+    size: 16
+    resetValue: 0x0
+    fields:
+      PR: {description: Prescaler divider, bitOffset: 0, bitWidth: 3}
+  RLR:
+    description: Reload register
+    addressOffset: 0x8
+    size: 16
+    resetValue: 0xfff
+    fields:
+      RL: {description: Watchdog counter reload value, bitOffset: 0, bitWidth: 12, writeConstraint: [0, 4095]}
+  SR:
+    description: Status register
+    addressOffset: 0xc
+    size: 16
+    access: read-only
+    resetValue: 0x0
+    fields:
+      RVU: {description: Watchdog counter reload value update, bitOffset: 1, bitWidth: 1}
+      PVU: {description: Watchdog prescaler value update, bitOffset: 0, bitWidth: 1}
+PR:
+  PR:
+    DivideBy4: [0, "Divider /4"]
+    DivideBy8: [1, "Divider /8"]
+    DivideBy16: [2, "Divider /16"]
+    DivideBy32: [3, "Divider /32"]
+    DivideBy64: [4, "Divider /64"]
+    DivideBy128: [5, "Divider /128"]
+    DivideBy256: [-1, "Divider /256"]

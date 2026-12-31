@@ -1,0 +1,96 @@
+# SPDX-License-Identifier: Apache-2.0
+# Made by tools/import_svd.py. Do not edit: corrections go into patches/.
+_add:
+  CR1:
+    description: control register 1
+    addressOffset: 0x0
+    size: 16
+    resetValue: 0x0
+    fields:
+      ARPE: {description: Auto-reload preload enable, bitOffset: 7, bitWidth: 1}
+      OPM: {description: One-pulse mode, bitOffset: 3, bitWidth: 1}
+      URS: {description: Update request source, bitOffset: 2, bitWidth: 1}
+      UDIS: {description: Update disable, bitOffset: 1, bitWidth: 1}
+      CEN: {description: Counter enable, bitOffset: 0, bitWidth: 1}
+  CR2:
+    description: control register 2
+    addressOffset: 0x4
+    size: 16
+    resetValue: 0x0
+    fields:
+      MMS: {description: Master mode selection, bitOffset: 4, bitWidth: 3}
+  DIER:
+    description: DMA/Interrupt enable register
+    addressOffset: 0xc
+    size: 16
+    resetValue: 0x0
+    fields:
+      UDE: {description: Update DMA request enable, bitOffset: 8, bitWidth: 1}
+      UIE: {description: Update interrupt enable, bitOffset: 0, bitWidth: 1}
+  SR:
+    description: status register
+    addressOffset: 0x10
+    size: 16
+    resetValue: 0x0
+    fields:
+      UIF: {description: Update interrupt flag, bitOffset: 0, bitWidth: 1, modifiedWriteValues: zeroToClear}
+  EGR:
+    description: event generation register
+    addressOffset: 0x14
+    size: 16
+    access: write-only
+    resetValue: 0x0
+    fields:
+      UG: {description: Update generation, bitOffset: 0, bitWidth: 1}
+  CNT:
+    description: counter
+    addressOffset: 0x24
+    size: 16
+    resetValue: 0x0
+    fields:
+      CNT: {description: Low counter value, bitOffset: 0, bitWidth: 16, writeConstraint: [0, 65535]}
+  ARR:
+    description: auto-reload register
+    addressOffset: 0x2c
+    size: 16
+    resetValue: 0xffff
+    fields:
+      ARR: {description: Low Auto-reload value, bitOffset: 0, bitWidth: 16, writeConstraint: [0, 65535]}
+CR1:
+  ARPE:
+    Disabled: [0, TIMx_APRR register is not buffered]
+    Enabled: [1, TIMx_APRR register is buffered]
+  OPM:
+    Disabled: [0, Counter is not stopped at update event]
+    Enabled: [1, Counter stops counting at the next update event (clearing the CEN bit)]
+  URS:
+    AnyEvent: [0, "Any of counter overflow/underflow, setting UG, or update through slave mode, generates an update interrupt or DMA request"]
+    CounterOnly: [1, Only counter overflow/underflow generates an update interrupt or DMA request]
+  UDIS:
+    Enabled: [0, Update event enabled]
+    Disabled: [1, Update event disabled]
+  CEN:
+    Disabled: [0, Counter disabled]
+    Enabled: [1, Counter enabled]
+CR2:
+  MMS:
+    Reset: [0, Use UG bit from TIMx_EGR register]
+    Enable: [1, Use CNT bit from TIMx_CEN register]
+    Update: [2, Use the update event]
+DIER:
+  UDE:
+    Disabled: [0, Update DMA request disabled]
+    Enabled: [1, Update DMA request enabled]
+  UIE:
+    Disabled: [0, Update interrupt disabled]
+    Enabled: [1, Update interrupt enabled]
+SR:
+  UIF:
+    _read:
+      NoUpdateOccurred: [0, No update occurred]
+      UpdatePending: [1, Update interrupt pending]
+    _write:
+      Clear: [0, Clear flag]
+EGR:
+  UG:
+    Update: [1, Re-initializes the timer counter and generates an update of the registers.]

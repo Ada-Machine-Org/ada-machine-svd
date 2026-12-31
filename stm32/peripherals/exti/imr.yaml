@@ -1,0 +1,66 @@
+# SPDX-License-Identifier: Apache-2.0
+# Made by tools/import_svd.py. Do not edit: corrections go into patches/.
+_add:
+  IMR:
+    description: Interrupt mask register (EXTI_IMR)
+    addressOffset: 0x0
+    resetValue: 0x0
+    fields:
+      MR%s: {dim: 23, dimIncrement: 0x1, dimIndex: "0-22", description: "Interrupt Mask on line %s", bitOffset: 0, bitWidth: 1}
+  EMR:
+    description: Event mask register (EXTI_EMR)
+    addressOffset: 0x4
+    resetValue: 0x0
+    fields:
+      MR%s: {dim: 23, dimIncrement: 0x1, dimIndex: "0-22", description: "Event Mask on line %s", bitOffset: 0, bitWidth: 1}
+  RTSR:
+    description: Rising Trigger selection register (EXTI_RTSR)
+    addressOffset: 0x8
+    resetValue: 0x0
+    fields:
+      TR%s: {dim: 23, dimIncrement: 0x1, dimIndex: "0-22", description: "Rising trigger event configuration of line %s", bitOffset: 0, bitWidth: 1}
+  FTSR:
+    description: Falling Trigger selection register (EXTI_FTSR)
+    addressOffset: 0xc
+    resetValue: 0x0
+    fields:
+      TR%s: {dim: 23, dimIncrement: 0x1, dimIndex: "0-22", description: "Falling trigger event configuration of line %s", bitOffset: 0, bitWidth: 1}
+  SWIER:
+    description: Software interrupt event register (EXTI_SWIER)
+    addressOffset: 0x10
+    resetValue: 0x0
+    fields:
+      SWIER%s: {dim: 23, dimIncrement: 0x1, dimIndex: "0-22", description: "Software Interrupt on line %s", bitOffset: 0, bitWidth: 1}
+  PR:
+    description: Pending register (EXTI_PR)
+    addressOffset: 0x14
+    resetValue: 0x0
+    fields:
+      PR%s: {dim: 23, dimIncrement: 0x1, dimIndex: "0-22", description: "Pending bit %s", bitOffset: 0, bitWidth: 1, modifiedWriteValues: oneToClear}
+IMR:
+  MR%s:
+    Masked: [0, Interrupt request line is masked]
+    Unmasked: [1, Interrupt request line is unmasked]
+EMR:
+  MR%s:
+    Masked: [0, Event request line is masked]
+    Unmasked: [1, Event request line is unmasked]
+RTSR:
+  TR%s:
+    Disabled: [0, Rising edge trigger is disabled]
+    Enabled: [1, Rising edge trigger is enabled]
+FTSR:
+  TR%s:
+    Disabled: [0, Falling edge trigger is disabled]
+    Enabled: [1, Falling edge trigger is enabled]
+SWIER:
+  SWIER%s:
+    _write:
+      Pend: [1, Generates an interrupt request]
+PR:
+  PR%s:
+    _read:
+      NotPending: [0, No trigger request occurred]
+      Pending: [1, Selected trigger request occurred]
+    _write:
+      Clear: [1, Clears pending bit]

@@ -1,0 +1,28 @@
+# SPDX-License-Identifier: Apache-2.0
+# source: STMicroelectronics cmsis_device_f4, stm32f401xe.h: the names, which are those of the other chips. The
+#   interrupts of the USB controller are at OTG_FS_GLOBAL, as in the others: GINTMSK enables OTG_FS, and OTG_FS_WKUP
+#   comes through a line of EXTI, which does not know what it is for.
+# status: unverified
+# owner: Ada-Machine-Org
+# devices: stm32f401
+RTC:
+  _delete:
+    _interrupts: [EXTI17_RTC_Alarm, EXTI22_RTC_WKUP]
+  _add:
+    _interrupts:
+      RTC_WKUP: {description: RTC Wakeup interrupt through the EXTI line, value: 3}
+      RTC_Alarm: {description: RTC Alarms (A and B) through EXTI line interrupt, value: 41}
+PWR:
+  _delete:
+    _interrupts: [EXTI16_PVD]
+  _add:
+    _interrupts:
+      PVD: {description: PVD through EXTI line detection interrupt, value: 1}
+OTG_FS_DEVICE:
+  _delete:
+    _interrupts: [EXTI18_OTG_FS_WKUP, OTG_FS]
+OTG_FS_GLOBAL:
+  _add:
+    _interrupts:
+      OTG_FS_WKUP: {description: USB On-The-Go FS Wakeup through EXTI line interrupt, value: 42}
+      OTG_FS: {description: USB On The Go FS global interrupt, value: 67}

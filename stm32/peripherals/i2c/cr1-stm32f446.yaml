@@ -1,0 +1,352 @@
+# SPDX-License-Identifier: Apache-2.0
+# Made by tools/import_svd.py. Do not edit: corrections go into patches/.
+_add:
+  CR1:
+    description: Control register 1
+    addressOffset: 0x0
+    resetValue: 0x0
+    fields:
+      PECEN: {description: PEC enable, bitOffset: 23, bitWidth: 1}
+      ALERTEN: {description: SMBus alert enable, bitOffset: 22, bitWidth: 1}
+      SMBDEN: {description: SMBus Device Default address enable, bitOffset: 21, bitWidth: 1}
+      SMBHEN: {description: SMBus Host address enable, bitOffset: 20, bitWidth: 1}
+      GCEN: {description: General call enable, bitOffset: 19, bitWidth: 1}
+      NOSTRETCH: {description: Clock stretching disable, bitOffset: 17, bitWidth: 1}
+      SBC: {description: Slave byte control, bitOffset: 16, bitWidth: 1}
+      RXDMAEN: {description: DMA reception requests enable, bitOffset: 15, bitWidth: 1}
+      TXDMAEN: {description: DMA transmission requests enable, bitOffset: 14, bitWidth: 1}
+      ANFOFF: {description: Analog noise filter OFF, bitOffset: 12, bitWidth: 1}
+      DNF: {description: Digital noise filter, bitOffset: 8, bitWidth: 4}
+      ERRIE: {description: Error interrupts enable, bitOffset: 7, bitWidth: 1}
+      TCIE: {description: Transfer Complete interrupt enable, bitOffset: 6, bitWidth: 1}
+      STOPIE: {description: STOP detection Interrupt enable, bitOffset: 5, bitWidth: 1}
+      NACKIE: {description: Not acknowledge received Interrupt enable, bitOffset: 4, bitWidth: 1}
+      ADDRIE: {description: Address match Interrupt enable (slave only), bitOffset: 3, bitWidth: 1}
+      RXIE: {description: RX Interrupt enable, bitOffset: 2, bitWidth: 1}
+      TXIE: {description: TX Interrupt enable, bitOffset: 1, bitWidth: 1}
+      PE: {description: Peripheral enable, bitOffset: 0, bitWidth: 1}
+  CR2:
+    description: Control register 1
+    addressOffset: 0x4
+    resetValue: 0x0
+    fields:
+      RD_WRN: {description: Transfer direction (master mode), bitOffset: 10, bitWidth: 1}
+      ADD10: {description: "10-bit addressing mode (master mode)", bitOffset: 11, bitWidth: 1}
+      HEAD10R: {description: "10-bit address header only read direction (master receiver mode)", bitOffset: 12, bitWidth: 1}
+      START: {description: Start generation, bitOffset: 13, bitWidth: 1, modifiedWriteValues: oneToSet}
+      STOP: {description: Stop generation (master mode), bitOffset: 14, bitWidth: 1, modifiedWriteValues: oneToSet}
+      NACK: {description: NACK generation (slave mode), bitOffset: 15, bitWidth: 1, modifiedWriteValues: oneToSet}
+      NBYTES: {description: Number of bytes, bitOffset: 16, bitWidth: 8, writeConstraint: [0, 255]}
+      RELOAD: {description: NBYTES reload mode, bitOffset: 24, bitWidth: 1}
+      AUTOEND: {description: Automatic end mode (master mode), bitOffset: 25, bitWidth: 1}
+      PECBYTE: {description: Packet error checking byte, bitOffset: 26, bitWidth: 1, modifiedWriteValues: oneToSet}
+      SADD: {description: Slave address bit (master mode), bitOffset: 0, bitWidth: 10, writeConstraint: [0, 1023]}
+  OAR1:
+    description: Own address 1 register
+    addressOffset: 0x8
+    resetValue: 0x0
+    fields:
+      OA1MODE: {description: Own Address 1 10-bit mode, bitOffset: 10, bitWidth: 1}
+      OA1EN: {description: Own Address 1 enable, bitOffset: 15, bitWidth: 1}
+      OA1: {description: Interface address, bitOffset: 0, bitWidth: 10, writeConstraint: [0, 1023]}
+  OAR2:
+    description: Own address 2 register
+    addressOffset: 0xc
+    resetValue: 0x0
+    fields:
+      OA2: {description: Interface address, bitOffset: 1, bitWidth: 7, writeConstraint: [0, 127]}
+      OA2MSK: {description: Own Address 2 masks, bitOffset: 8, bitWidth: 3}
+      OA2EN: {description: Own Address 2 enable, bitOffset: 15, bitWidth: 1}
+  TIMINGR:
+    description: Timing register
+    addressOffset: 0x10
+    resetValue: 0x0
+    fields:
+      SCLL: {description: SCL low period (master mode), bitOffset: 0, bitWidth: 8, writeConstraint: [0, 255]}
+      SCLH: {description: SCL high period (master mode), bitOffset: 8, bitWidth: 8, writeConstraint: [0, 255]}
+      SDADEL: {description: Data hold time, bitOffset: 16, bitWidth: 4, writeConstraint: [0, 15]}
+      SCLDEL: {description: Data setup time, bitOffset: 20, bitWidth: 4, writeConstraint: [0, 15]}
+      PRESC: {description: Timing prescaler, bitOffset: 28, bitWidth: 4, writeConstraint: [0, 15]}
+  TIMEOUTR:
+    description: Timeout register
+    addressOffset: 0x14
+    resetValue: 0x0
+    fields:
+      TIMEOUTA: {description: Bus Timeout A, bitOffset: 0, bitWidth: 12, writeConstraint: [0, 4095]}
+      TIDLE: {description: Idle clock timeout detection, bitOffset: 12, bitWidth: 1}
+      TIMOUTEN: {description: Clock timeout enable, bitOffset: 15, bitWidth: 1}
+      TIMEOUTB: {description: Bus timeout B, bitOffset: 16, bitWidth: 12, writeConstraint: [0, 4095]}
+      TEXTEN: {description: Extended clock timeout enable, bitOffset: 31, bitWidth: 1}
+  ISR:
+    description: Interrupt and status register
+    addressOffset: 0x18
+    resetValue: 0x1
+    fields:
+      TXE: {description: Transmit data register empty (transmitters), bitOffset: 0, bitWidth: 1, access: read-write, modifiedWriteValues: oneToSet}
+      TXIS: {description: Transmit interrupt status (transmitters), bitOffset: 1, bitWidth: 1, access: read-write, modifiedWriteValues: oneToSet}
+      RXNE: {description: Receive data register not empty (receivers), bitOffset: 2, bitWidth: 1, access: read-only}
+      ADDR: {description: Address matched (slave mode), bitOffset: 3, bitWidth: 1, access: read-only}
+      NACKF: {description: Not Acknowledge received flag, bitOffset: 4, bitWidth: 1, access: read-only}
+      STOPF: {description: Stop detection flag, bitOffset: 5, bitWidth: 1, access: read-only}
+      TC: {description: Transfer Complete (master mode), bitOffset: 6, bitWidth: 1, access: read-only}
+      TCR: {description: Transfer Complete Reload, bitOffset: 7, bitWidth: 1, access: read-only}
+      BERR: {description: Bus error, bitOffset: 8, bitWidth: 1, access: read-only}
+      ARLO: {description: Arbitration lost, bitOffset: 9, bitWidth: 1, access: read-only}
+      OVR: {description: Overrun/Underrun (slave mode), bitOffset: 10, bitWidth: 1, access: read-only}
+      PECERR: {description: PEC Error in reception, bitOffset: 11, bitWidth: 1, access: read-only}
+      TIMEOUT: {description: Timeout or tLOW detection flag, bitOffset: 12, bitWidth: 1, access: read-only}
+      ALERT: {description: SMBus alert, bitOffset: 13, bitWidth: 1, access: read-only}
+      BUSY: {description: Bus busy, bitOffset: 15, bitWidth: 1, access: read-only}
+      DIR: {description: Transfer direction (Slave mode), bitOffset: 16, bitWidth: 1, access: read-only}
+      ADDCODE: {description: Address match code (Slave mode), bitOffset: 17, bitWidth: 7, access: read-only, writeConstraint: [0, 127]}
+  ICR:
+    description: Interrupt clear register
+    addressOffset: 0x1c
+    access: write-only
+    resetValue: 0x0
+    fields:
+      ADDRCF: {description: Address matched flag clear, bitOffset: 3, bitWidth: 1, modifiedWriteValues: oneToClear}
+      NACKCF: {description: Not Acknowledge flag clear, bitOffset: 4, bitWidth: 1, modifiedWriteValues: oneToClear}
+      STOPCF: {description: Stop detection flag clear, bitOffset: 5, bitWidth: 1, modifiedWriteValues: oneToClear}
+      BERRCF: {description: Bus error flag clear, bitOffset: 8, bitWidth: 1, modifiedWriteValues: oneToClear}
+      ARLOCF: {description: Arbitration Lost flag clear, bitOffset: 9, bitWidth: 1, modifiedWriteValues: oneToClear}
+      OVRCF: {description: Overrun/Underrun flag clear, bitOffset: 10, bitWidth: 1, modifiedWriteValues: oneToClear}
+      PECCF: {description: PEC Error flag clear, bitOffset: 11, bitWidth: 1, modifiedWriteValues: oneToClear}
+      TIMOUTCF: {description: Timeout detection flag clear, bitOffset: 12, bitWidth: 1, modifiedWriteValues: oneToClear}
+      ALERTCF: {description: Alert flag clear, bitOffset: 13, bitWidth: 1, modifiedWriteValues: oneToClear}
+  PECR:
+    description: PEC register
+    addressOffset: 0x20
+    access: read-only
+    resetValue: 0x0
+    fields:
+      PEC: {description: Packet error checking register, bitOffset: 0, bitWidth: 8, writeConstraint: [0, 255]}
+  RXDR:
+    description: Receive data register
+    addressOffset: 0x24
+    access: read-only
+    resetValue: 0x0
+    fields:
+      RXDATA: {description: "8-bit receive data", bitOffset: 0, bitWidth: 8, writeConstraint: [0, 255]}
+  TXDR:
+    description: Transmit data register
+    addressOffset: 0x28
+    resetValue: 0x0
+    fields:
+      TXDATA: {description: "8-bit transmit data", bitOffset: 0, bitWidth: 8, writeConstraint: [0, 255]}
+CR1:
+  PECEN:
+    Disabled: [0, PEC calculation disabled]
+    Enabled: [1, PEC calculation enabled]
+  ALERTEN:
+    Disabled: [0, "In device mode (SMBHEN=Disabled) Releases SMBA pin high and Alert Response Address Header disabled (0001100x) followed by NACK. In host mode (SMBHEN=Enabled) SMBus Alert pin (SMBA) not supported"]
+    Enabled: [1, "In device mode (SMBHEN=Disabled) Drives SMBA pin low and Alert Response Address Header enabled (0001100x) followed by ACK.In host mode (SMBHEN=Enabled) SMBus Alert pin (SMBA) supported"]
+  SMBDEN:
+    Disabled: [0, Device default address disabled. Address 0b1100001x is NACKed]
+    Enabled: [1, Device default address enabled. Address 0b1100001x is ACKed]
+  SMBHEN:
+    Disabled: [0, Host address disabled. Address 0b0001000x is NACKed]
+    Enabled: [1, Host address enabled. Address 0b0001000x is ACKed]
+  GCEN:
+    Disabled: [0, General call disabled. Address 0b00000000 is NACKed]
+    Enabled: [1, General call enabled. Address 0b00000000 is ACKed]
+  NOSTRETCH:
+    Enabled: [0, Clock stretching enabled]
+    Disabled: [1, Clock stretching disabled]
+  SBC:
+    Disabled: [0, Slave byte control disabled]
+    Enabled: [1, Slave byte control enabled]
+  RXDMAEN:
+    Disabled: [0, DMA mode disabled for reception]
+    Enabled: [1, DMA mode enabled for reception]
+  TXDMAEN:
+    Disabled: [0, DMA mode disabled for transmission]
+    Enabled: [1, DMA mode enabled for transmission]
+  ANFOFF:
+    Enabled: [0, Analog noise filter enabled]
+    Disabled: [1, Analog noise filter disabled]
+  DNF:
+    NoFilter: [0, Digital filter disabled]
+    Filter1: [1, Digital filter enabled and filtering capability up to 1 tI2CCLK]
+    Filter2: [2, Digital filter enabled and filtering capability up to 2 tI2CCLK]
+    Filter3: [3, Digital filter enabled and filtering capability up to 3 tI2CCLK]
+    Filter4: [4, Digital filter enabled and filtering capability up to 4 tI2CCLK]
+    Filter5: [5, Digital filter enabled and filtering capability up to 5 tI2CCLK]
+    Filter6: [6, Digital filter enabled and filtering capability up to 6 tI2CCLK]
+    Filter7: [7, Digital filter enabled and filtering capability up to 7 tI2CCLK]
+    Filter8: [8, Digital filter enabled and filtering capability up to 8 tI2CCLK]
+    Filter9: [9, Digital filter enabled and filtering capability up to 9 tI2CCLK]
+    Filter10: [10, Digital filter enabled and filtering capability up to 10 tI2CCLK]
+    Filter11: [11, Digital filter enabled and filtering capability up to 11 tI2CCLK]
+    Filter12: [12, Digital filter enabled and filtering capability up to 12 tI2CCLK]
+    Filter13: [13, Digital filter enabled and filtering capability up to 13 tI2CCLK]
+    Filter14: [14, Digital filter enabled and filtering capability up to 14 tI2CCLK]
+    Filter15: [15, Digital filter enabled and filtering capability up to 15 tI2CCLK]
+  ERRIE:
+    Disabled: [0, Error detection interrupts disabled]
+    Enabled: [1, Error detection interrupts enabled]
+  TCIE:
+    Disabled: [0, Transfer Complete interrupt disabled]
+    Enabled: [1, Transfer Complete interrupt enabled]
+  STOPIE:
+    Disabled: [0, Stop detection (STOPF) interrupt disabled]
+    Enabled: [1, Stop detection (STOPF) interrupt enabled]
+  NACKIE:
+    Disabled: [0, Not acknowledge (NACKF) received interrupts disabled]
+    Enabled: [1, Not acknowledge (NACKF) received interrupts enabled]
+  ADDRIE:
+    Disabled: [0, Address match (ADDR) interrupts disabled]
+    Enabled: [1, Address match (ADDR) interrupts enabled]
+  RXIE:
+    Disabled: [0, Receive (RXNE) interrupt disabled]
+    Enabled: [1, Receive (RXNE) interrupt enabled]
+  TXIE:
+    Disabled: [0, Transmit (TXIS) interrupt disabled]
+    Enabled: [1, Transmit (TXIS) interrupt enabled]
+  PE:
+    Disabled: [0, Peripheral disabled]
+    Enabled: [1, Peripheral enabled]
+CR2:
+  RD_WRN:
+    Write: [0, Master requests a write transfer]
+    Read: [1, Master requests a read transfer]
+  ADD10:
+    Bit7: [0, The master operates in 7-bit addressing mode]
+    Bit10: [1, The master operates in 10-bit addressing mode]
+  HEAD10R:
+    Complete: [0, The master sends the complete 10 bit slave address read sequence]
+    Partial: [1, "The master only sends the 1st 7 bits of the 10 bit address, followed by Read direction"]
+  START:
+    _read:
+      NoStart: [0, No Start generation]
+      Start: [1, Restart/Start generation]
+    _write:
+      Start: [1, Restart/Start generation]
+  STOP:
+    _read:
+      NoStop: [0, No Stop generation]
+      Stop: [1, Stop generation after current byte transfer]
+    _write:
+      Stop: [1, Stop generation after current byte transfer]
+  NACK:
+    _read:
+      Ack: [0, an ACK is sent after current received byte]
+      Nack: [1, a NACK is sent after current received byte]
+    _write:
+      Nack: [1, a NACK is sent after current received byte]
+  RELOAD:
+    Completed: [0, The transfer is completed after the NBYTES data transfer (STOP or RESTART will follow)]
+    NotCompleted: [1, The transfer is not completed after the NBYTES data transfer (NBYTES will be reloaded)]
+  AUTOEND:
+    Software: [0, "Software end mode: TC flag is set when NBYTES data are transferred, stretching SCL low"]
+    Automatic: [1, "Automatic end mode: a STOP condition is automatically sent when NBYTES data are transferred"]
+  PECBYTE:
+    _read:
+      NoPec: [0, No PEC transfer]
+      Pec: [1, PEC transmission/reception is requested]
+    _write:
+      Pec: [1, PEC transmission/reception is requested]
+OAR1:
+  OA1MODE:
+    Bit7: [0, Own address 1 is a 7-bit address]
+    Bit10: [1, Own address 1 is a 10-bit address]
+  OA1EN:
+    Disabled: [0, Own address 1 disabled. The received slave address OA1 is NACKed]
+    Enabled: [1, Own address 1 enabled. The received slave address OA1 is ACKed]
+OAR2:
+  OA2MSK:
+    NoMask: [0, No mask]
+    Mask1: [1, "OA2[1] is masked and don’t care. Only OA2[7:2] are compared"]
+    Mask2: [2, "OA2[2:1] are masked and don’t care. Only OA2[7:3] are compared"]
+    Mask3: [3, "OA2[3:1] are masked and don’t care. Only OA2[7:4] are compared"]
+    Mask4: [4, "OA2[4:1] are masked and don’t care. Only OA2[7:5] are compared"]
+    Mask5: [5, "OA2[5:1] are masked and don’t care. Only OA2[7:6] are compared"]
+    Mask6: [6, "OA2[6:1] are masked and don’t care. Only OA2[7] is compared."]
+    Mask7: [7, "OA2[7:1] are masked and don’t care. No comparison is done, and all (except reserved) 7-bit received addresses are acknowledged"]
+  OA2EN:
+    Disabled: [0, Own address 2 disabled. The received slave address OA2 is NACKed]
+    Enabled: [1, Own address 2 enabled. The received slave address OA2 is ACKed]
+TIMEOUTR:
+  TIDLE:
+    Disabled: [0, TIMEOUTA is used to detect SCL low timeout]
+    Enabled: [1, TIMEOUTA is used to detect both SCL and SDA high timeout (bus idle condition)]
+  TIMOUTEN:
+    Disabled: [0, SCL timeout detection is disabled]
+    Enabled: [1, SCL timeout detection is enabled]
+  TEXTEN:
+    Disabled: [0, Extended clock timeout detection is disabled]
+    Enabled: [1, Extended clock timeout detection is enabled]
+ISR:
+  TXE:
+    _read:
+      NotEmpty: [0, TXDR register not empty]
+      Empty: [1, TXDR register empty]
+    _write:
+      Flush: [1, Flush the transmit data register]
+  TXIS:
+    _read:
+      NotEmpty: [0, The TXDR register is not empty]
+      Empty: [1, The TXDR register is empty and the data to be transmitted must be written in the TXDR register]
+    _write:
+      Trigger: [1, Generate a TXIS event]
+  RXNE:
+    Empty: [0, The RXDR register is empty]
+    NotEmpty: [1, "Received data is copied into the RXDR register, and is ready to be read"]
+  ADDR:
+    NotMatch: [0, Adress mismatched or not received]
+    Match: [1, Received slave address matched with one of the enabled slave addresses]
+  NACKF:
+    NoNack: [0, No NACK has been received]
+    Nack: [1, NACK has been received]
+  STOPF:
+    NoStop: [0, No Stop condition detected]
+    Stop: [1, Stop condition detected]
+  TC:
+    NotComplete: [0, Transfer is not complete]
+    Complete: [1, NBYTES has been transfered]
+  TCR:
+    NotComplete: [0, Transfer is not complete]
+    Complete: [1, NBYTES has been transfered]
+  BERR:
+    NoError: [0, No bus error]
+    Error: [1, Misplaced Start and Stop condition is detected]
+  ARLO:
+    NotLost: [0, No arbitration lost]
+    Lost: [1, Arbitration lost]
+  OVR:
+    NoOverrun: [0, No overrun/underrun error occurs]
+    Overrun: [1, "slave mode with NOSTRETCH=1, when an overrun/underrun error occurs"]
+  PECERR:
+    Match: [0, Received PEC does match with PEC register]
+    NoMatch: [1, Received PEC does not match with PEC register]
+  TIMEOUT:
+    NoTimeout: [0, No timeout occured]
+    Timeout: [1, Timeout occured]
+  ALERT:
+    NoAlert: [0, SMBA alert is not detected]
+    Alert: [1, SMBA alert event is detected on SMBA pin]
+  BUSY:
+    NotBusy: [0, No communication is in progress on the bus]
+    Busy: [1, A communication is in progress on the bus]
+  DIR:
+    Write: [0, "Write transfer, slave enters receiver mode"]
+    Read: [1, "Read transfer, slave enters transmitter mode"]
+ICR:
+  ADDRCF:
+    Clear: [1, Clears the ADDR flag in ISR register]
+  NACKCF:
+    Clear: [1, Clears the NACK flag in ISR register]
+  STOPCF:
+    Clear: [1, Clears the STOP flag in ISR register]
+  BERRCF:
+    Clear: [1, Clears the BERR flag in ISR register]
+  ARLOCF:
+    Clear: [1, Clears the ARLO flag in ISR register]
+  OVRCF:
+    Clear: [1, Clears the OVR flag in ISR register]
+  PECCF:
+    Clear: [1, Clears the PEC flag in ISR register]
+  TIMOUTCF:
+    Clear: [1, Clears the TIMOUT flag in ISR register]
+  ALERTCF:
+    Clear: [1, Clears the ALERT flag in ISR register]

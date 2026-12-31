@@ -1,0 +1,20 @@
+# SPDX-License-Identifier: Apache-2.0
+# Which peripheral an interrupt belongs to, if its name does not say it. See tools/owners.py
+"ADC": {at: [ADC1, ADC2, ADC3], bit: EOCIE}
+# The second half of a full-duplex I2S: HAL_I2SEx_FullDuplex_IRQHandler in stm32f4xx_hal_i2s_ex.c looks at both
+"SPI([23])": {at: ["SPI\\1", "I2S\\1ext"], bit: RXNEIE}
+"EXTI\\d+(?:_\\d+)?": {at: EXTI, bit: 'MR.*'}
+# These come through a line of EXTI, but EXTI does not know what they are for
+"PVD": {at: PWR, bit: PVDE}
+"TAMP_STAMP": {at: RTC, bit: TAMPIE}
+"SPDIF_RX": {at: SPDIFRX, bit: RXNEIE}
+"CEC": {at: HDMI_CEC, bit: RXBRIE}
+# ETH_DMASR_MMCS, PMTS and TSTS: all parts of the controller have the same one
+"ETH": {at: [Ethernet_MAC, Ethernet_MMC, Ethernet_PTP, Ethernet_DMA]}
+"ETH_WKUP": {at: Ethernet_MAC, bit: WFE}
+"OTG_([FH]S)": {at: 'OTG_\1_GLOBAL', bit: OEPINT}
+# Through a line of EXTI, too
+"OTG_([FH]S)_WKUP": {at: 'OTG_\1_GLOBAL', bit: WUIM}
+"OTG_HS_EP1_(IN|OUT)": {at: OTG_HS_DEVICE, bit: '[IO]EP1INTM'}
+# The floating-point unit is a part of the processor, which the SVDs don't describe
+"FPU": {at: VIRTUAL}

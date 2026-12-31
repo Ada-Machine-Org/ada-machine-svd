@@ -1,0 +1,21 @@
+# SPDX-License-Identifier: Apache-2.0
+# source: STMicroelectronics cmsis_device_f4, stm32f417xx.h: HASH_RNG_IRQn is that of the RNG, and FPU_IRQn is not.
+#   There is one interrupt for the three ADCs. That for Ethernet has the parts MMC (ETH_DMASR_MMCS), PTP
+#   (ETH_DMASR_TSTS), power management of the MAC (ETH_DMASR_PMTS) and the DMA itself.
+# status: unverified
+# owner: Ada-Machine-Org
+# devices: stm32f407
+RNG:
+  _delete:
+    _interrupts: [FPU]
+  _add:
+    _interrupts:
+      HASH_RNG: {description: Hash and Rng global interrupt, value: 80}
+"ADC2,ADC3":
+  _add:
+    _interrupts:
+      ADC: {description: "ADC1, ADC2 and ADC3 global interrupts", value: 18}
+"Ethernet_MMC,Ethernet_PTP,Ethernet_DMA":
+  _add:
+    _interrupts:
+      ETH: {description: Ethernet global interrupt, value: 61}

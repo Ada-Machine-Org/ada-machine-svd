@@ -1,0 +1,249 @@
+# SPDX-License-Identifier: Apache-2.0
+# Made by tools/import_svd.py. Do not edit: corrections go into patches/.
+_add:
+  PCR%s:
+    dim: 3
+    dimIncrement: 0x20
+    dimIndex: "2-4"
+    description: "PC Card/NAND Flash control register %s"
+    addressOffset: 0x60
+    resetValue: 0x18
+    fields:
+      ECCPS: {description: ECCPS, bitOffset: 17, bitWidth: 3}
+      TAR: {description: TAR, bitOffset: 13, bitWidth: 4, writeConstraint: [0, 15]}
+      TCLR: {description: TCLR, bitOffset: 9, bitWidth: 4, writeConstraint: [0, 15]}
+      ECCEN: {description: ECCEN, bitOffset: 6, bitWidth: 1}
+      PWID: {description: PWID, bitOffset: 4, bitWidth: 2}
+      PTYP: {description: PTYP, bitOffset: 3, bitWidth: 1}
+      PBKEN: {description: PBKEN, bitOffset: 2, bitWidth: 1}
+      PWAITEN: {description: PWAITEN, bitOffset: 1, bitWidth: 1}
+  SR%s:
+    dim: 3
+    dimIncrement: 0x20
+    dimIndex: "2-4"
+    description: "FIFO status and interrupt register %s"
+    addressOffset: 0x64
+    resetValue: 0x40
+    fields:
+      FEMPT: {description: FEMPT, bitOffset: 6, bitWidth: 1, access: read-only}
+      IFEN: {description: IFEN, bitOffset: 5, bitWidth: 1, access: read-write}
+      ILEN: {description: ILEN, bitOffset: 4, bitWidth: 1, access: read-write}
+      IREN: {description: IREN, bitOffset: 3, bitWidth: 1, access: read-write}
+      IFS: {description: IFS, bitOffset: 2, bitWidth: 1, access: read-write}
+      ILS: {description: ILS, bitOffset: 1, bitWidth: 1, access: read-write}
+      IRS: {description: IRS, bitOffset: 0, bitWidth: 1, access: read-write}
+  PMEM%s:
+    dim: 3
+    dimIncrement: 0x20
+    dimIndex: "2-4"
+    description: "Common memory space timing register %s"
+    addressOffset: 0x68
+    resetValue: 0xfcfcfcfc
+    fields:
+      MEMHIZ: {description: MEMHIZx, bitOffset: 24, bitWidth: 8, writeConstraint: [0, 254]}
+      MEMHOLD: {description: MEMHOLDx, bitOffset: 16, bitWidth: 8, writeConstraint: [1, 254]}
+      MEMWAIT: {description: MEMWAITx, bitOffset: 8, bitWidth: 8, writeConstraint: [1, 254]}
+      MEMSET: {description: MEMSETx, bitOffset: 0, bitWidth: 8, writeConstraint: [0, 254]}
+  PATT%s:
+    dim: 3
+    dimIncrement: 0x20
+    dimIndex: "2-4"
+    description: "Attribute memory space timing register %s"
+    addressOffset: 0x6c
+    resetValue: 0xfcfcfcfc
+    fields:
+      ATTHIZ: {description: ATTHIZx, bitOffset: 24, bitWidth: 8, writeConstraint: [0, 254]}
+      ATTHOLD: {description: ATTHOLDx, bitOffset: 16, bitWidth: 8, writeConstraint: [1, 254]}
+      ATTWAIT: {description: ATTWAITx, bitOffset: 8, bitWidth: 8, writeConstraint: [1, 254]}
+      ATTSET: {description: ATTSETx, bitOffset: 0, bitWidth: 8, writeConstraint: [0, 254]}
+  ECCR%s:
+    dim: 2
+    dimIncrement: 0x20
+    dimIndex: "2-3"
+    description: "ECC result register %s"
+    addressOffset: 0x74
+    access: read-only
+    resetValue: 0x0
+    fields:
+      ECC: {description: ECCx, bitOffset: 0, bitWidth: 32, writeConstraint: [0, 4294967295]}
+  PIO4:
+    description: I/O space timing register 4
+    addressOffset: 0xb0
+    resetValue: 0xfcfcfcfc
+    fields:
+      IOHIZ: {description: IOHIZx, bitOffset: 24, bitWidth: 8, writeConstraint: [0, 255]}
+      IOHOLD: {description: IOHOLDx, bitOffset: 16, bitWidth: 8, writeConstraint: [1, 255]}
+      IOWAIT: {description: IOWAITx, bitOffset: 8, bitWidth: 8, writeConstraint: [1, 255]}
+      IOSET: {description: IOSETx, bitOffset: 0, bitWidth: 8, writeConstraint: [0, 255]}
+  SDCR1:
+    description: SDRAM Control Register 1
+    addressOffset: 0x140
+    resetValue: 0x2d0
+    fields:
+      NC: {description: Number of column address bits, bitOffset: 0, bitWidth: 2}
+      NR: {description: Number of row address bits, bitOffset: 2, bitWidth: 2}
+      MWID: {description: Memory data bus width, bitOffset: 4, bitWidth: 2}
+      NB: {description: Number of internal banks, bitOffset: 6, bitWidth: 1}
+      CAS: {description: CAS latency, bitOffset: 7, bitWidth: 2}
+      WP: {description: Write protection, bitOffset: 9, bitWidth: 1}
+      SDCLK: {description: SDRAM clock configuration, bitOffset: 10, bitWidth: 2}
+      RBURST: {description: Burst read, bitOffset: 12, bitWidth: 1}
+      RPIPE: {description: Read pipe, bitOffset: 13, bitWidth: 2}
+  SDTR%s:
+    dim: 2
+    dimIncrement: 0x4
+    dimIndex: "1-2"
+    description: "SDRAM Timing register %s"
+    addressOffset: 0x148
+    resetValue: 0xfffffff
+    fields:
+      TMRD: {description: Load Mode Register to Active, bitOffset: 0, bitWidth: 4, writeConstraint: [0, 15]}
+      TXSR: {description: Exit self-refresh delay, bitOffset: 4, bitWidth: 4, writeConstraint: [0, 15]}
+      TRAS: {description: Self refresh time, bitOffset: 8, bitWidth: 4, writeConstraint: [0, 15]}
+      TRC: {description: Row cycle delay, bitOffset: 12, bitWidth: 4, writeConstraint: [0, 15]}
+      TWR: {description: Recovery delay, bitOffset: 16, bitWidth: 4, writeConstraint: [0, 15]}
+      TRP: {description: Row precharge delay, bitOffset: 20, bitWidth: 4, writeConstraint: [0, 15]}
+      TRCD: {description: Row to column delay, bitOffset: 24, bitWidth: 4, writeConstraint: [0, 15]}
+  SDCMR:
+    description: SDRAM Command Mode register
+    addressOffset: 0x150
+    resetValue: 0x0
+    fields:
+      MODE: {description: Command mode, bitOffset: 0, bitWidth: 3, access: write-only}
+      CTB2: {description: Command target bank 2, bitOffset: 3, bitWidth: 1, access: write-only}
+      CTB1: {description: Command target bank 1, bitOffset: 4, bitWidth: 1, access: write-only}
+      NRFS: {description: Number of Auto-refresh, bitOffset: 5, bitWidth: 4, access: read-write, writeConstraint: [0, 15]}
+      MRD: {description: Mode Register definition, bitOffset: 9, bitWidth: 13, access: read-write, writeConstraint: [0, 8191]}
+  SDRTR:
+    description: SDRAM Refresh Timer register
+    addressOffset: 0x154
+    resetValue: 0x0
+    fields:
+      CRE: {description: Clear Refresh error flag, bitOffset: 0, bitWidth: 1, access: write-only}
+      COUNT: {description: Refresh Timer Count, bitOffset: 1, bitWidth: 13, access: read-write, writeConstraint: [0, 8191]}
+      REIE: {description: RES Interrupt Enable, bitOffset: 14, bitWidth: 1, access: read-write}
+  SDSR:
+    description: SDRAM Status register
+    addressOffset: 0x158
+    access: read-only
+    resetValue: 0x0
+    fields:
+      RE: {description: Refresh error flag, bitOffset: 0, bitWidth: 1}
+      MODES1: {description: Status Mode for Bank 1, bitOffset: 1, bitWidth: 2}
+      MODES2: {description: Status Mode for Bank 2, bitOffset: 3, bitWidth: 2}
+      BUSY: {description: Busy status, bitOffset: 5, bitWidth: 1}
+PCR%s:
+  ECCPS:
+    Bytes256: [0, ECC page size 256 bytes]
+    Bytes512: [1, ECC page size 512 bytes]
+    Bytes1024: [2, ECC page size 1024 bytes]
+    Bytes2048: [3, ECC page size 2048 bytes]
+    Bytes4096: [4, ECC page size 4096 bytes]
+    Bytes8192: [5, ECC page size 8192 bytes]
+  ECCEN:
+    Disabled: [0, ECC logic is disabled and reset]
+    Enabled: [1, ECC logic is enabled]
+  PWID:
+    Bits8: [0, External memory device width 8 bits]
+    Bits16: [1, External memory device width 16 bits]
+  PTYP:
+    NANDFlash: [1, NAND Flash]
+  PBKEN:
+    Disabled: [0, Corresponding memory bank is disabled]
+    Enabled: [1, Corresponding memory bank is enabled]
+  PWAITEN:
+    Disabled: [0, Wait feature disabled]
+    Enabled: [1, Wait feature enabled]
+SR%s:
+  FEMPT:
+    NotEmpty: [0, FIFO not empty]
+    Empty: [1, FIFO empty]
+  IFEN:
+    Disabled: [0, Interrupt falling edge detection request disabled]
+    Enabled: [1, Interrupt falling edge detection request enabled]
+  ILEN:
+    Disabled: [0, Interrupt high-level detection request disabled]
+    Enabled: [1, Interrupt high-level detection request enabled]
+  IREN:
+    Disabled: [0, Interrupt rising edge detection request disabled]
+    Enabled: [1, Interrupt rising edge detection request enabled]
+  IFS:
+    DidNotOccur: [0, Interrupt falling edge did not occur]
+    Occurred: [1, Interrupt falling edge occurred]
+  ILS:
+    DidNotOccur: [0, Interrupt high-level did not occur]
+    Occurred: [1, Interrupt high-level occurred]
+  IRS:
+    DidNotOccur: [0, Interrupt rising edge did not occur]
+    Occurred: [1, Interrupt rising edge occurred]
+SDCR1:
+  NC:
+    Bits8: [0, "8 bits"]
+    Bits9: [1, "9 bits"]
+    Bits10: [2, "10 bits"]
+    Bits11: [3, "11 bits"]
+  NR:
+    Bits11: [0, "11 bits"]
+    Bits12: [1, "12 bits"]
+    Bits13: [2, "13 bits"]
+  MWID:
+    Bits8: [0, Memory data bus width 8 bits]
+    Bits16: [1, Memory data bus width 16 bits]
+    Bits32: [2, Memory data bus width 32 bits]
+  NB:
+    NB2: [0, Two internal Banks]
+    NB4: [1, Four internal Banks]
+  CAS:
+    Clocks1: [1, "1 cycle"]
+    Clocks2: [2, "2 cycles"]
+    Clocks3: [3, "3 cycles"]
+  WP:
+    Disabled: [0, Write accesses allowed]
+    Enabled: [1, Write accesses ignored]
+  SDCLK:
+    Disabled: [0, SDCLK clock disabled]
+    Div2: [2, "SDCLK period = 2 x HCLK period"]
+    Div3: [3, "SDCLK period = 3 x HCLK period"]
+  RBURST:
+    Disabled: [0, Single read requests are not managed as bursts]
+    Enabled: [1, Single read requests are always managed as bursts]
+  RPIPE:
+    NoDelay: [0, No clock cycle delay]
+    Clocks1: [1, One clock cycle delay]
+    Clocks2: [2, Two clock cycles delay]
+SDCMR:
+  MODE:
+    Normal: [0, Normal Mode]
+    ClockConfigurationEnable: [1, Clock Configuration Enable]
+    PALL: [2, PALL (All Bank Precharge) command]
+    AutoRefreshCommand: [3, Auto-refresh command]
+    LoadModeRegister: [4, Load Mode Resgier]
+    SelfRefreshCommand: [5, Self-refresh command]
+    PowerDownCommand: [6, Power-down command]
+  CTB2:
+    NotIssued: [0, Command not issued to SDRAM Bank 1]
+    Issued: [1, Command issued to SDRAM Bank 1]
+  CTB1:
+    NotIssued: [0, Command not issued to SDRAM Bank 1]
+    Issued: [1, Command issued to SDRAM Bank 1]
+SDRTR:
+  CRE:
+    Clear: [1, Refresh Error Flag is cleared]
+  REIE:
+    Disabled: [0, Interrupt is disabled]
+    Enabled: [1, "Interrupt is generated if RE = 1"]
+SDSR:
+  RE:
+    NoError: [0, No refresh error has been detected]
+    Error: [1, A refresh error has been detected]
+  MODES1:
+    Normal: [0, Normal Mode]
+    SelfRefresh: [1, Self-refresh mode]
+    PowerDown: [2, Power-down mode]
+  MODES2:
+    Normal: [0, Normal Mode]
+    SelfRefresh: [1, Self-refresh mode]
+    PowerDown: [2, Power-down mode]
+  BUSY:
+    NotBusy: [0, SDRAM Controller is ready to accept a new request]
+    Busy: [1, SDRAM Controller is not ready to accept a new request]

@@ -1,0 +1,253 @@
+# SPDX-License-Identifier: Apache-2.0
+# Made by tools/import_svd.py. Do not edit: corrections go into patches/.
+_add:
+  CR:
+    description: control register
+    addressOffset: 0x0
+    resetValue: 0x0
+    fields:
+      PRESCALER: {description: Clock prescaler, bitOffset: 24, bitWidth: 8, writeConstraint: [0, 255]}
+      PMM: {description: Polling match mode, bitOffset: 23, bitWidth: 1}
+      APMS: {description: Automatic poll mode stop, bitOffset: 22, bitWidth: 1}
+      TEIE: {description: Transfer error interrupt enable, bitOffset: 16, bitWidth: 1}
+      TOIE: {description: TimeOut interrupt enable, bitOffset: 20, bitWidth: 1}
+      SMIE: {description: Status match interrupt enable, bitOffset: 19, bitWidth: 1}
+      FTIE: {description: FIFO threshold interrupt enable, bitOffset: 18, bitWidth: 1}
+      TCIE: {description: Transfer complete interrupt enable, bitOffset: 17, bitWidth: 1}
+      FTHRES: {description: IFO threshold level, bitOffset: 8, bitWidth: 5}
+      FSEL: {description: FLASH memory selection, bitOffset: 7, bitWidth: 1}
+      DFM: {description: Dual-flash mode, bitOffset: 6, bitWidth: 1}
+      SSHIFT: {description: Sample shift, bitOffset: 4, bitWidth: 1}
+      TCEN: {description: Timeout counter enable, bitOffset: 3, bitWidth: 1}
+      DMAEN: {description: DMA enable, bitOffset: 2, bitWidth: 1}
+      ABORT: {description: Abort request, bitOffset: 1, bitWidth: 1}
+      EN: {description: Enable, bitOffset: 0, bitWidth: 1}
+  DCR:
+    description: device configuration register
+    addressOffset: 0x4
+    resetValue: 0x0
+    fields:
+      FSIZE: {description: FLASH memory size, bitOffset: 16, bitWidth: 5, writeConstraint: [0, 31]}
+      CSHT: {description: Chip select high time, bitOffset: 8, bitWidth: 3, writeConstraint: [0, 7]}
+      CKMODE: {description: "Mode 0 / mode 3", bitOffset: 0, bitWidth: 1}
+  SR:
+    description: status register
+    addressOffset: 0x8
+    access: read-only
+    resetValue: 0x0
+    fields:
+      FLEVEL: {description: FIFO level, bitOffset: 8, bitWidth: 7, writeConstraint: [0, 31]}
+      BUSY: {description: Busy, bitOffset: 5, bitWidth: 1}
+      TOF: {description: Timeout flag, bitOffset: 4, bitWidth: 1}
+      SMF: {description: Status match flag, bitOffset: 3, bitWidth: 1}
+      FTF: {description: FIFO threshold flag, bitOffset: 2, bitWidth: 1}
+      TCF: {description: Transfer complete flag, bitOffset: 1, bitWidth: 1}
+      TEF: {description: Transfer error flag, bitOffset: 0, bitWidth: 1}
+  FCR:
+    description: flag clear register
+    addressOffset: 0xc
+    resetValue: 0x0
+    fields:
+      CTOF: {description: Clear timeout flag, bitOffset: 4, bitWidth: 1}
+      CSMF: {description: Clear status match flag, bitOffset: 3, bitWidth: 1}
+      CTCF: {description: Clear transfer complete flag, bitOffset: 1, bitWidth: 1}
+      CTEF: {description: Clear transfer error flag, bitOffset: 0, bitWidth: 1}
+  DLR:
+    description: data length register
+    addressOffset: 0x10
+    resetValue: 0x0
+    fields:
+      DL: {description: Data length, bitOffset: 0, bitWidth: 32, writeConstraint: [0, 4294967295]}
+  CCR:
+    description: communication configuration register
+    addressOffset: 0x14
+    resetValue: 0x0
+    fields:
+      DDRM: {description: Double data rate mode, bitOffset: 31, bitWidth: 1}
+      DHHC: {description: DDR hold half cycle, bitOffset: 30, bitWidth: 1}
+      SIOO: {description: Send instruction only once mode, bitOffset: 28, bitWidth: 1}
+      FMODE: {description: Functional mode, bitOffset: 26, bitWidth: 2}
+      DMODE: {description: Data mode, bitOffset: 24, bitWidth: 2}
+      DCYC: {description: Number of dummy cycles, bitOffset: 18, bitWidth: 5, writeConstraint: [0, 31]}
+      ABSIZE: {description: Alternate bytes size, bitOffset: 16, bitWidth: 2}
+      ABMODE: {description: Alternate bytes mode, bitOffset: 14, bitWidth: 2}
+      ADSIZE: {description: Address size, bitOffset: 12, bitWidth: 2}
+      ADMODE: {description: Address mode, bitOffset: 10, bitWidth: 2}
+      IMODE: {description: Instruction mode, bitOffset: 8, bitWidth: 2}
+      INSTRUCTION: {description: Instruction, bitOffset: 0, bitWidth: 8, writeConstraint: [0, 255]}
+  AR:
+    description: address register
+    addressOffset: 0x18
+    resetValue: 0x0
+    fields:
+      ADDRESS: {description: Address, bitOffset: 0, bitWidth: 32, writeConstraint: [0, 4294967295]}
+  ABR:
+    description: ABR
+    addressOffset: 0x1c
+    resetValue: 0x0
+    fields:
+      ALTERNATE: {description: ALTERNATE, bitOffset: 0, bitWidth: 32, writeConstraint: [0, 4294967295]}
+  DR:
+    description: "Data register: full word (32 bit) access"
+    addressOffset: 0x20
+    resetValue: 0x0
+    fields:
+      DATA: {description: Data, bitOffset: 0, bitWidth: 32, writeConstraint: [0, 4294967295]}
+  DR16:
+    description: "Data register: half word (16 bit) access"
+    alternateRegister: DR
+    addressOffset: 0x20
+    size: 16
+    fields:
+      DATA: {description: Data, bitOffset: 0, bitWidth: 16, writeConstraint: [0, 65535]}
+  DR8:
+    description: "Data register: one byte (8 bit) access"
+    alternateRegister: DR
+    addressOffset: 0x20
+    size: 8
+    fields:
+      DATA: {description: Data, bitOffset: 0, bitWidth: 8, writeConstraint: [0, 255]}
+  PSMKR:
+    description: polling status mask register
+    addressOffset: 0x24
+    resetValue: 0x0
+    fields:
+      MASK: {description: Status mask, bitOffset: 0, bitWidth: 32, writeConstraint: [0, 4294967295]}
+  PSMAR:
+    description: polling status match register
+    addressOffset: 0x28
+    resetValue: 0x0
+    fields:
+      MATCH: {description: Status match, bitOffset: 0, bitWidth: 32, writeConstraint: [0, 4294967295]}
+  PIR:
+    description: polling interval register
+    addressOffset: 0x2c
+    resetValue: 0x0
+    fields:
+      INTERVAL: {description: Polling interval, bitOffset: 0, bitWidth: 16, writeConstraint: [0, 65535]}
+  LPTR:
+    description: low-power timeout register
+    addressOffset: 0x30
+    resetValue: 0x0
+    fields:
+      TIMEOUT: {description: Timeout period, bitOffset: 0, bitWidth: 16, writeConstraint: [0, 65535]}
+CR:
+  PMM:
+    AndMatch: [0, AND match mode. SMF is set if all the unmasked bits received from the Flash memory match the corresponding bits in the match register.]
+    OrMatch: [1, OR match mode. SMF is set if any one of the unmasked bits received from the Flash memory matches its corresponding bit in the match register.]
+  APMS:
+    NotStopOnMatch: [0, Automatic polling mode is stopped only by abort or by disabling the QUADSPI.]
+    StopOnMatch: [1, Automatic polling mode stops as soon as there is a match.]
+  TEIE:
+    Disabled: [0, Interrupt disable]
+    Enabled: [1, Interrupt enabled]
+  TOIE:
+    Disabled: [0, Interrupt disable]
+    Enabled: [1, Interrupt enabled]
+  SMIE:
+    Disabled: [0, Interrupt disable]
+    Enabled: [1, Interrupt enabled]
+  FTIE:
+    Disabled: [0, Interrupt disable]
+    Enabled: [1, Interrupt enabled]
+  TCIE:
+    Disabled: [0, Interrupt disable]
+    Enabled: [1, Interrupt enabled]
+  FSEL:
+    SelectFlash1: [0, FLASH 1 selected]
+    SelectFlash2: [1, FLASH 2 selected]
+  DFM:
+    Disabled: [0, Dual-flash mode disabled]
+    Enabled: [1, Dual-flash mode enabled]
+  SSHIFT:
+    NoShift: [0, No shift]
+    OneHalfCycleShift: [1, "1/2 cycle shift"]
+  TCEN:
+    Disabled: [0, "Timeout counter is disabled, and thus the chip select (nCS) remains active indefinitely after an access in memory-mapped mode."]
+    Enabled: [1, "Timeout counter is enabled, and thus the chip select is released in memory-mapped mode after TIMEOUT[15:0] cycles of Flash memory inactivity."]
+  DMAEN:
+    Disabled: [0, DMA is disabled for indirect mode]
+    Enabled: [1, DMA is enabled for indirect mode]
+  ABORT:
+    NoAbortRequested: [0, No abort requested]
+    AbortRequested: [1, Abort requested]
+  EN:
+    Disabled: [0, QUADSPI is disabled]
+    Enabled: [1, QUADSPI is enabled]
+DCR:
+  CKMODE:
+    Mode0: [0, CLK must stay low while nCS is high (chip select released). This is referred to as mode 0.]
+    Mode3: [1, CLK must stay high while nCS is high (chip select released). This is referred to as mode 3.]
+SR:
+  BUSY:
+    NotBusy: [0, ""]
+    Busy: [1, ""]
+  TOF:
+    NotTimeout: [0, ""]
+    Timeout: [1, ""]
+  SMF:
+    NotMatched: [0, ""]
+    Matched: [1, ""]
+  FTF:
+    NotReached: [0, ""]
+    Reached: [1, ""]
+  TCF:
+    NotComplete: [0, ""]
+    Complete: [1, ""]
+  TEF:
+    NoError: [0, ""]
+    Error: [1, ""]
+FCR:
+  CTOF:
+    Clear: [1, clears the TOF flag in the QUADSPI_SR register]
+  CSMF:
+    Clear: [1, clears the SMF flag in the QUADSPI_SR register]
+  CTCF:
+    Clear: [1, clears the TCF flag in the QUADSPI_SR register]
+  CTEF:
+    Clear: [1, clears the TEF flag in the QUADSPI_SR register]
+CCR:
+  DDRM:
+    Disabled: [0, DDR Mode disabled]
+    Enabled: [1, DDR Mode enabled]
+  DHHC:
+    NoDelay: [0, Delay the data output using analog delay]
+    Delayed: [1, Delay the data output by 1/4 of a QUADSPI output clock cycle.]
+  SIOO:
+    SendEveryTransaction: [0, Send instruction on every transaction]
+    SendFirstCommand: [1, Send instruction only for the first command]
+  FMODE:
+    IndirectWrite: [0, Indirect write mode]
+    IndirectRead: [1, Indirect read mode]
+    AutomaticPolling: [2, Automatic polling mode]
+    MemoryMapped: [3, Memory-mapped mode]
+  DMODE:
+    NoData: [0, No data]
+    SingleLine: [1, Data on a single line]
+    TwoLines: [2, Data on two lines]
+    FourLines: [3, Data on four lines]
+  ABSIZE:
+    Bit8: [0, "8-bit alternate byte"]
+    Bit16: [1, "16-bit alternate bytes"]
+    Bit24: [2, "24-bit alternate bytes"]
+    Bit32: [3, "32-bit alternate bytes"]
+  ABMODE:
+    NoAlternateBytes: [0, No alternate bytes]
+    SingleLine: [1, Alternate bytes on a single line]
+    TwoLines: [2, Alternate bytes on two lines]
+    FourLines: [3, Alternate bytes on four lines]
+  ADSIZE:
+    Bit8: [0, "8-bit address"]
+    Bit16: [1, "16-bit address"]
+    Bit24: [2, "24-bit address"]
+    Bit32: [3, "32-bit address"]
+  ADMODE:
+    NoAddress: [0, No address]
+    SingleLine: [1, Address on a single line]
+    TwoLines: [2, Address on two lines]
+    FourLines: [3, Address on four lines]
+  IMODE:
+    NoInstruction: [0, No instruction]
+    SingleLine: [1, Instruction on a single line]
+    TwoLines: [2, Instruction on two lines]
+    FourLines: [3, Instruction on four lines]

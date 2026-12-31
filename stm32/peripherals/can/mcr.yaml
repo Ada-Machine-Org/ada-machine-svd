@@ -1,0 +1,301 @@
+# SPDX-License-Identifier: Apache-2.0
+# Made by tools/import_svd.py. Do not edit: corrections go into patches/.
+_add:
+  _clusters:
+    TX%s:
+      description: CAN Transmit cluster
+      addressOffset: 0x180
+      dim: 3
+      dimIncrement: 0x10
+      dimIndex: "0-2"
+      registers:
+        TIR:
+          description: TX mailbox identifier register
+          addressOffset: 0x0
+          resetValue: 0x0
+          fields:
+            STID: {description: STID, bitOffset: 21, bitWidth: 11}
+            EXID: {description: EXID, bitOffset: 3, bitWidth: 18}
+            IDE: {description: IDE, bitOffset: 2, bitWidth: 1}
+            RTR: {description: RTR, bitOffset: 1, bitWidth: 1}
+            TXRQ: {description: TXRQ, bitOffset: 0, bitWidth: 1}
+        TDTR:
+          description: mailbox data length control and time stamp register
+          addressOffset: 0x4
+          resetValue: 0x0
+          fields:
+            TIME: {description: TIME, bitOffset: 16, bitWidth: 16}
+            TGT: {description: TGT, bitOffset: 8, bitWidth: 1}
+            DLC: {description: DLC, bitOffset: 0, bitWidth: 4, writeConstraint: [0, 8]}
+        TDLR:
+          description: mailbox data low register
+          addressOffset: 0x8
+          resetValue: 0x0
+          fields:
+            DATA%s: {dim: 4, dimIncrement: 0x8, dimIndex: "0-3", description: "DATA%s", bitOffset: 0, bitWidth: 8}
+        TDHR:
+          description: mailbox data high register
+          addressOffset: 0xc
+          resetValue: 0x0
+          fields:
+            DATA%s: {dim: 4, dimIncrement: 0x8, dimIndex: "4-7", description: "DATA%s", bitOffset: 0, bitWidth: 8}
+    RX%s:
+      description: CAN Receive cluster
+      addressOffset: 0x1b0
+      dim: 2
+      dimIncrement: 0x10
+      dimIndex: "0-1"
+      registers:
+        RIR:
+          description: receive FIFO mailbox identifier register
+          addressOffset: 0x0
+          access: read-only
+          resetValue: 0x0
+          fields:
+            STID: {description: STID, bitOffset: 21, bitWidth: 11}
+            EXID: {description: EXID, bitOffset: 3, bitWidth: 18}
+            IDE: {description: IDE, bitOffset: 2, bitWidth: 1}
+            RTR: {description: RTR, bitOffset: 1, bitWidth: 1}
+        RDTR:
+          description: mailbox data high register
+          addressOffset: 0x4
+          access: read-only
+          resetValue: 0x0
+          fields:
+            TIME: {description: TIME, bitOffset: 16, bitWidth: 16}
+            FMI: {description: FMI, bitOffset: 8, bitWidth: 8}
+            DLC: {description: DLC, bitOffset: 0, bitWidth: 4, writeConstraint: [0, 8]}
+        RDLR:
+          description: mailbox data high register
+          addressOffset: 0x8
+          access: read-only
+          resetValue: 0x0
+          fields:
+            DATA%s: {dim: 4, dimIncrement: 0x8, dimIndex: "0-3", description: "DATA%s", bitOffset: 0, bitWidth: 8}
+        RDHR:
+          description: receive FIFO mailbox data high register
+          addressOffset: 0xc
+          access: read-only
+          resetValue: 0x0
+          fields:
+            DATA%s: {dim: 4, dimIncrement: 0x8, dimIndex: "4-7", description: "DATA%s", bitOffset: 0, bitWidth: 8}
+    FB%s:
+      description: CAN Filter Bank cluster
+      addressOffset: 0x240
+      dim: 28
+      dimIncrement: 0x8
+      dimIndex: "0-27"
+      registers:
+        FR1:
+          description: Filter bank x register 1
+          addressOffset: 0x0
+          resetValue: 0x0
+          fields:
+            FB: {description: Filter bits, bitOffset: 0, bitWidth: 32}
+        FR2:
+          description: Filter bank x register 2
+          addressOffset: 0x4
+          resetValue: 0x0
+          fields:
+            FB: {description: Filter bits, bitOffset: 0, bitWidth: 32}
+  MCR:
+    description: master control register
+    addressOffset: 0x0
+    resetValue: 0x10002
+    fields:
+      DBF: {description: DBF, bitOffset: 16, bitWidth: 1}
+      RESET: {description: RESET, bitOffset: 15, bitWidth: 1}
+      TTCM: {description: TTCM, bitOffset: 7, bitWidth: 1}
+      ABOM: {description: ABOM, bitOffset: 6, bitWidth: 1}
+      AWUM: {description: AWUM, bitOffset: 5, bitWidth: 1}
+      NART: {description: NART, bitOffset: 4, bitWidth: 1}
+      RFLM: {description: RFLM, bitOffset: 3, bitWidth: 1}
+      TXFP: {description: TXFP, bitOffset: 2, bitWidth: 1}
+      SLEEP: {description: SLEEP, bitOffset: 1, bitWidth: 1}
+      INRQ: {description: INRQ, bitOffset: 0, bitWidth: 1}
+  MSR:
+    description: master status register
+    addressOffset: 0x4
+    resetValue: 0xc02
+    fields:
+      RX: {description: RX, bitOffset: 11, bitWidth: 1, access: read-only}
+      SAMP: {description: SAMP, bitOffset: 10, bitWidth: 1, access: read-only}
+      RXM: {description: RXM, bitOffset: 9, bitWidth: 1, access: read-only}
+      TXM: {description: TXM, bitOffset: 8, bitWidth: 1, access: read-only}
+      SLAKI: {description: SLAKI, bitOffset: 4, bitWidth: 1, access: read-write}
+      WKUI: {description: WKUI, bitOffset: 3, bitWidth: 1, access: read-write}
+      ERRI: {description: ERRI, bitOffset: 2, bitWidth: 1, access: read-write}
+      SLAK: {description: SLAK, bitOffset: 1, bitWidth: 1, access: read-only}
+      INAK: {description: INAK, bitOffset: 0, bitWidth: 1, access: read-only}
+  TSR:
+    description: transmit status register
+    addressOffset: 0x8
+    resetValue: 0x1c000000
+    fields:
+      LOW%s: {dim: 3, dimIncrement: 0x1, dimIndex: "0-2", description: "Lowest priority flag for mailbox %s", bitOffset: 29, bitWidth: 1, access: read-only}
+      TME%s: {dim: 3, dimIncrement: 0x1, dimIndex: "0-2", description: "Lowest priority flag for mailbox %s", bitOffset: 26, bitWidth: 1, access: read-only}
+      CODE: {description: CODE, bitOffset: 24, bitWidth: 2, access: read-only}
+      ABRQ%s: {dim: 3, dimIncrement: 0x8, dimIndex: "0-2", description: "ABRQ%s", bitOffset: 7, bitWidth: 1, access: read-write}
+      TERR%s: {dim: 3, dimIncrement: 0x8, dimIndex: "0-2", description: "TERR%s", bitOffset: 3, bitWidth: 1, access: read-write}
+      ALST%s: {dim: 3, dimIncrement: 0x8, dimIndex: "0-2", description: "ALST%s", bitOffset: 2, bitWidth: 1, access: read-write}
+      TXOK%s: {dim: 3, dimIncrement: 0x8, dimIndex: "0-2", description: "TXOK%s", bitOffset: 1, bitWidth: 1, access: read-write}
+      RQCP%s: {dim: 3, dimIncrement: 0x8, dimIndex: "0-2", description: "RQCP%s", bitOffset: 0, bitWidth: 1, access: read-write}
+  RF%sR:
+    dim: 2
+    dimIncrement: 0x4
+    dimIndex: "0-1"
+    description: "receive FIFO %s register"
+    addressOffset: 0xc
+    resetValue: 0x0
+    fields:
+      RFOM: {description: RFOM0, bitOffset: 5, bitWidth: 1, access: read-write}
+      FOVR: {description: FOVR0, bitOffset: 4, bitWidth: 1, access: read-write}
+      FULL: {description: FULL0, bitOffset: 3, bitWidth: 1, access: read-write}
+      FMP: {description: FMP0, bitOffset: 0, bitWidth: 2, access: read-only}
+  IER:
+    description: interrupt enable register
+    addressOffset: 0x14
+    resetValue: 0x0
+    fields:
+      SLKIE: {description: SLKIE, bitOffset: 17, bitWidth: 1}
+      WKUIE: {description: WKUIE, bitOffset: 16, bitWidth: 1}
+      ERRIE: {description: ERRIE, bitOffset: 15, bitWidth: 1}
+      LECIE: {description: LECIE, bitOffset: 11, bitWidth: 1}
+      BOFIE: {description: BOFIE, bitOffset: 10, bitWidth: 1}
+      EPVIE: {description: EPVIE, bitOffset: 9, bitWidth: 1}
+      EWGIE: {description: EWGIE, bitOffset: 8, bitWidth: 1}
+      FOVIE1: {description: FOVIE1, bitOffset: 6, bitWidth: 1}
+      FFIE1: {description: FFIE1, bitOffset: 5, bitWidth: 1}
+      FMPIE1: {description: FMPIE1, bitOffset: 4, bitWidth: 1}
+      FOVIE0: {description: FOVIE0, bitOffset: 3, bitWidth: 1}
+      FFIE0: {description: FFIE0, bitOffset: 2, bitWidth: 1}
+      FMPIE0: {description: FMPIE0, bitOffset: 1, bitWidth: 1}
+      TMEIE: {description: TMEIE, bitOffset: 0, bitWidth: 1}
+  ESR:
+    description: interrupt enable register
+    addressOffset: 0x18
+    resetValue: 0x0
+    fields:
+      REC: {description: REC, bitOffset: 24, bitWidth: 8, access: read-only}
+      TEC: {description: TEC, bitOffset: 16, bitWidth: 8, access: read-only}
+      LEC: {description: LEC, bitOffset: 4, bitWidth: 3, access: read-write}
+      BOFF: {description: BOFF, bitOffset: 2, bitWidth: 1, access: read-only}
+      EPVF: {description: EPVF, bitOffset: 1, bitWidth: 1, access: read-only}
+      EWGF: {description: EWGF, bitOffset: 0, bitWidth: 1, access: read-only}
+  FMR:
+    description: filter master register
+    addressOffset: 0x200
+    resetValue: 0x2a1c0e01
+    fields:
+      CAN2SB: {description: CAN2SB, bitOffset: 8, bitWidth: 6}
+      FINIT: {description: FINIT, bitOffset: 0, bitWidth: 1}
+  FM1R:
+    description: filter mode register
+    addressOffset: 0x204
+    resetValue: 0x0
+    fields:
+      FBM%s: {dim: 28, dimIncrement: 0x1, dimIndex: "0-27", description: Filter mode, bitOffset: 0, bitWidth: 1}
+  FS1R:
+    description: filter scale register
+    addressOffset: 0x20c
+    resetValue: 0x0
+    fields:
+      FSC%s: {dim: 28, dimIncrement: 0x1, dimIndex: "0-27", description: Filter scale configuration, bitOffset: 0, bitWidth: 1}
+  FFA1R:
+    description: filter FIFO assignment register
+    addressOffset: 0x214
+    resetValue: 0x0
+    fields:
+      FFA%s: {dim: 28, dimIncrement: 0x1, dimIndex: "0-27", description: "Filter FIFO assignment for filter %s", bitOffset: 0, bitWidth: 1}
+  FA1R:
+    description: filter activation register
+    addressOffset: 0x21c
+    resetValue: 0x0
+    fields:
+      FACT%s: {dim: 28, dimIncrement: 0x1, dimIndex: "0-27", description: Filter active, bitOffset: 0, bitWidth: 1}
+RF%sR:
+  RFOM:
+    _write:
+      Release: [1, Set by software to release the output mailbox of the FIFO]
+  FOVR:
+    _read:
+      NoOverrun: [0, No FIFO x overrun]
+      Overrun: [1, FIFO x overrun]
+    _write:
+      Clear: [1, Clear flag]
+  FULL:
+    _read:
+      NotFull: [0, FIFO x is not full]
+      Full: [1, FIFO x is full]
+    _write:
+      Clear: [1, Clear flag]
+IER:
+  SLKIE:
+    Disabled: [0, No interrupt when SLAKI bit is set]
+    Enabled: [1, Interrupt generated when SLAKI bit is set]
+  WKUIE:
+    Disabled: [0, No interrupt when WKUI is set]
+    Enabled: [1, Interrupt generated when WKUI bit is set]
+  ERRIE:
+    Disabled: [0, No interrupt will be generated when an error condition is pending in the CAN_ESR]
+    Enabled: [1, An interrupt will be generation when an error condition is pending in the CAN_ESR]
+  LECIE:
+    Disabled: [0, "ERRI bit will not be set when the error code in LEC[2:0] is set by hardware on error detection"]
+    Enabled: [1, "ERRI bit will be set when the error code in LEC[2:0] is set by hardware on error detection"]
+  BOFIE:
+    Disabled: [0, ERRI bit will not be set when BOFF is set]
+    Enabled: [1, ERRI bit will be set when BOFF is set]
+  EPVIE:
+    Disabled: [0, ERRI bit will not be set when EPVF is set]
+    Enabled: [1, ERRI bit will be set when EPVF is set]
+  EWGIE:
+    Disabled: [0, ERRI bit will not be set when EWGF is set]
+    Enabled: [1, ERRI bit will be set when EWGF is set]
+  FOVIE1:
+    Disabled: [0, No interrupt when FOVR is set]
+    Enabled: [1, Interrupt generation when FOVR is set]
+  FFIE1:
+    Disabled: [0, No interrupt when FULL bit is set]
+    Enabled: [1, Interrupt generated when FULL bit is set]
+  FMPIE1:
+    Disabled: [0, "No interrupt generated when state of FMP[1:0] bits are not 00b"]
+    Enabled: [1, "Interrupt generated when state of FMP[1:0] bits are not 00b"]
+  FOVIE0:
+    Disabled: [0, No interrupt when FOVR bit is set]
+    Enabled: [1, Interrupt generated when FOVR bit is set]
+  FFIE0:
+    Disabled: [0, No interrupt when FULL bit is set]
+    Enabled: [1, Interrupt generated when FULL bit is set]
+  FMPIE0:
+    Disabled: [0, "No interrupt generated when state of FMP[1:0] bits are not 00"]
+    Enabled: [1, "Interrupt generated when state of FMP[1:0] bits are not 00b"]
+  TMEIE:
+    Disabled: [0, No interrupt when RQCPx bit is set]
+    Enabled: [1, Interrupt generated when RQCPx bit is set]
+ESR:
+  LEC:
+    NoError: [0, No Error]
+    Stuff: [1, Stuff Error]
+    Form: [2, Form Error]
+    Ack: [3, Acknowledgment Error]
+    BitRecessive: [4, Bit recessive Error]
+    BitDominant: [5, Bit dominant Error]
+    Crc: [6, CRC Error]
+    Custom: [7, Set by software]
+_clusters:
+  TX%s:
+    TIR:
+      IDE:
+        Standard: [0, Standard identifier]
+        Extended: [1, Extended identifier]
+      RTR:
+        Data: [0, Data frame]
+        Remote: [1, Remote frame]
+  RX%s:
+    RIR:
+      IDE:
+        Standard: [0, Standard identifier]
+        Extended: [1, Extended identifier]
+      RTR:
+        Data: [0, Data frame]
+        Remote: [1, Remote frame]

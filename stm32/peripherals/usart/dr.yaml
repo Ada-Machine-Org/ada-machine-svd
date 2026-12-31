@@ -1,0 +1,85 @@
+# SPDX-License-Identifier: Apache-2.0
+# Made by tools/import_svd.py. Do not edit: corrections go into patches/.
+_add:
+  DR:
+    description: Data register
+    addressOffset: 0x4
+    size: 16
+    resetValue: 0x0
+    fields:
+      DR: {description: Data value, bitOffset: 0, bitWidth: 9, writeConstraint: [0, 511]}
+  BRR:
+    description: Baud rate register
+    addressOffset: 0x8
+    size: 16
+    resetValue: 0x0
+    fields:
+      DIV_Mantissa: {description: mantissa of USARTDIV, bitOffset: 4, bitWidth: 12, writeConstraint: [0, 4095]}
+      DIV_Fraction: {description: fraction of USARTDIV, bitOffset: 0, bitWidth: 4, writeConstraint: [0, 15]}
+  CR1:
+    description: Control register 1
+    addressOffset: 0xc
+    size: 16
+    resetValue: 0x0
+    fields:
+      OVER8: {description: Oversampling mode, bitOffset: 15, bitWidth: 1}
+      UE: {description: USART enable, bitOffset: 13, bitWidth: 1}
+      M: {description: Word length, bitOffset: 12, bitWidth: 1}
+      WAKE: {description: Wakeup method, bitOffset: 11, bitWidth: 1}
+      PCE: {description: Parity control enable, bitOffset: 10, bitWidth: 1}
+      PS: {description: Parity selection, bitOffset: 9, bitWidth: 1}
+      PEIE: {description: PE interrupt enable, bitOffset: 8, bitWidth: 1}
+      TXEIE: {description: TXE interrupt enable, bitOffset: 7, bitWidth: 1}
+      TCIE: {description: Transmission complete interrupt enable, bitOffset: 6, bitWidth: 1}
+      RXNEIE: {description: RXNE interrupt enable, bitOffset: 5, bitWidth: 1}
+      IDLEIE: {description: IDLE interrupt enable, bitOffset: 4, bitWidth: 1}
+      TE: {description: Transmitter enable, bitOffset: 3, bitWidth: 1}
+      RE: {description: Receiver enable, bitOffset: 2, bitWidth: 1}
+      RWU: {description: Receiver wakeup, bitOffset: 1, bitWidth: 1}
+      SBK: {description: Send break, bitOffset: 0, bitWidth: 1}
+CR1:
+  OVER8:
+    Oversample16: [0, Oversampling by 16]
+    Oversample8: [1, Oversampling by 8]
+  UE:
+    Disabled: [0, USART prescaler and outputs disabled]
+    Enabled: [1, USART enabled]
+  M:
+    M8: [0, "8 data bits"]
+    M9: [1, "9 data bits"]
+  WAKE:
+    IdleLine: [0, USART wakeup on idle line]
+    AddressMark: [1, USART wakeup on address mark]
+  PCE:
+    Disabled: [0, Parity control disabled]
+    Enabled: [1, Parity control enabled]
+  PS:
+    Even: [0, Even parity]
+    Odd: [1, Odd parity]
+  PEIE:
+    Disabled: [0, PE interrupt disabled]
+    Enabled: [1, PE interrupt enabled]
+  TXEIE:
+    Disabled: [0, TXE interrupt disabled]
+    Enabled: [1, TXE interrupt enabled]
+  TCIE:
+    Disabled: [0, TC interrupt disabled]
+    Enabled: [1, TC interrupt enabled]
+  RXNEIE:
+    Disabled: [0, RXNE interrupt disabled]
+    Enabled: [1, RXNE interrupt enabled]
+  IDLEIE:
+    Disabled: [0, IDLE interrupt disabled]
+    Enabled: [1, IDLE interrupt enabled]
+  TE:
+    Disabled: [0, Transmitter disabled]
+    Enabled: [1, Transmitter enabled]
+  RE:
+    Disabled: [0, Receiver disabled]
+    Enabled: [1, Receiver enabled]
+  RWU:
+    Active: [0, Receiver in active mode]
+    Mute: [1, Receiver in mute mode]
+  SBK:
+    NoBreak: [0, No break character is transmitted]
+    Break: [1, Break character transmitted]

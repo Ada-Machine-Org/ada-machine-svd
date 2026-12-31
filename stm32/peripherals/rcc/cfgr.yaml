@@ -1,0 +1,145 @@
+# SPDX-License-Identifier: Apache-2.0
+# Made by tools/import_svd.py. Do not edit: corrections go into patches/.
+_add:
+  CFGR:
+    description: clock configuration register
+    addressOffset: 0x8
+    resetValue: 0x0
+    fields:
+      MCO2: {description: Microcontroller clock output 2, bitOffset: 30, bitWidth: 2, access: read-write}
+      MCO1PRE: {description: MCO1 prescaler, bitOffset: 24, bitWidth: 3, access: read-write}
+      MCO2PRE: {description: MCO2 prescaler, bitOffset: 27, bitWidth: 3, access: read-write}
+      I2SSRC: {description: I2S clock selection, bitOffset: 23, bitWidth: 1, access: read-write}
+      MCO1: {description: Microcontroller clock output 1, bitOffset: 21, bitWidth: 2, access: read-write}
+      RTCPRE: {description: HSE division factor for RTC clock, bitOffset: 16, bitWidth: 5, access: read-write, writeConstraint: [0, 31]}
+      PPRE1: {description: APB Low speed prescaler (APB1), bitOffset: 10, bitWidth: 3, access: read-write}
+      PPRE2: {description: APB high-speed prescaler (APB2), bitOffset: 13, bitWidth: 3, access: read-write}
+      HPRE: {description: AHB prescaler, bitOffset: 4, bitWidth: 4, access: read-write}
+      SWS: {description: System clock switch status, bitOffset: 2, bitWidth: 2}
+      SW: {description: System clock switch, bitOffset: 0, bitWidth: 2}
+  CSR:
+    description: "clock control & status register"
+    addressOffset: 0x74
+    resetValue: 0xe000000
+    fields:
+      BORRSTF: {description: BOR reset flag, bitOffset: 25, bitWidth: 1, access: read-write}
+      LPWRRSTF: {description: Low-power reset flag, bitOffset: 31, bitWidth: 1, access: read-write}
+      WWDGRSTF: {description: Window watchdog reset flag, bitOffset: 30, bitWidth: 1, access: read-write}
+      WDGRSTF: {description: Independent watchdog reset flag, bitOffset: 29, bitWidth: 1, access: read-write}
+      SFTRSTF: {description: Software reset flag, bitOffset: 28, bitWidth: 1, access: read-write}
+      PORRSTF: {description: POR/PDR reset flag, bitOffset: 27, bitWidth: 1, access: read-write}
+      PADRSTF: {description: PIN reset flag, bitOffset: 26, bitWidth: 1, access: read-write}
+      RMVF: {description: Remove reset flag, bitOffset: 24, bitWidth: 1, access: read-write}
+      LSIRDY: {description: Internal low-speed oscillator ready, bitOffset: 1, bitWidth: 1, access: read-only}
+      LSION: {description: Internal low-speed oscillator enable, bitOffset: 0, bitWidth: 1, access: read-write}
+  SSCGR:
+    description: spread spectrum clock generation register
+    addressOffset: 0x80
+    resetValue: 0x0
+    fields:
+      SSCGEN: {description: Spread spectrum modulation enable, bitOffset: 31, bitWidth: 1}
+      SPREADSEL: {description: Spread Select, bitOffset: 30, bitWidth: 1}
+      INCSTEP: {description: Incrementation step, bitOffset: 13, bitWidth: 15, writeConstraint: [0, 32767]}
+      MODPER: {description: Modulation period, bitOffset: 0, bitWidth: 13, writeConstraint: [0, 8191]}
+CFGR:
+  MCO2:
+    SYSCLK: [0, System clock (SYSCLK) selected]
+    PLLI2S: [1, PLLI2S clock selected]
+    HSE: [2, HSE oscillator clock selected]
+    PLL: [3, PLL clock selected]
+  MCO1PRE:
+    Div2: [4, Division by 2]
+    Div3: [5, Division by 3]
+    Div4: [6, Division by 4]
+    Div5: [7, Division by 5]
+    Div1: [-1, No division]
+  MCO2PRE:
+    Div2: [4, Division by 2]
+    Div3: [5, Division by 3]
+    Div4: [6, Division by 4]
+    Div5: [7, Division by 5]
+    Div1: [-1, No division]
+  I2SSRC:
+    PLLI2S: [0, PLLI2S clock used as I2S clock source]
+    CKIN: [1, External clock mapped on the I2S_CKIN pin used as I2S clock source]
+  MCO1:
+    HSI: [0, HSI clock selected]
+    LSE: [1, LSE oscillator selected]
+    HSE: [2, HSE oscillator clock selected]
+    PLL: [3, PLL clock selected]
+  PPRE1:
+    Div2: [4, HCLK divided by 2]
+    Div4: [5, HCLK divided by 4]
+    Div8: [6, HCLK divided by 8]
+    Div16: [7, HCLK divided by 16]
+    Div1: [-1, HCLK not divided]
+  PPRE2:
+    Div2: [4, HCLK divided by 2]
+    Div4: [5, HCLK divided by 4]
+    Div8: [6, HCLK divided by 8]
+    Div16: [7, HCLK divided by 16]
+    Div1: [-1, HCLK not divided]
+  HPRE:
+    Div2: [8, SYSCLK divided by 2]
+    Div4: [9, SYSCLK divided by 4]
+    Div8: [10, SYSCLK divided by 8]
+    Div16: [11, SYSCLK divided by 16]
+    Div64: [12, SYSCLK divided by 64]
+    Div128: [13, SYSCLK divided by 128]
+    Div256: [14, SYSCLK divided by 256]
+    Div512: [15, SYSCLK divided by 512]
+    Div1: [-1, SYSCLK not divided]
+  SWS:
+    _read:
+      HSI: [0, HSI oscillator used as system clock]
+      HSE: [1, HSE oscillator used as system clock]
+      PLL: [2, PLL used as system clock]
+  SW:
+    HSI: [0, HSI selected as system clock]
+    HSE: [1, HSE selected as system clock]
+    PLL: [2, PLL selected as system clock]
+CSR:
+  BORRSTF:
+    _read:
+      NoReset: [0, No reset has occured]
+      Reset: [1, A reset has occured]
+  LPWRRSTF:
+    _read:
+      NoReset: [0, No reset has occured]
+      Reset: [1, A reset has occured]
+  WWDGRSTF:
+    _read:
+      NoReset: [0, No reset has occured]
+      Reset: [1, A reset has occured]
+  WDGRSTF:
+    _read:
+      NoReset: [0, No reset has occured]
+      Reset: [1, A reset has occured]
+  SFTRSTF:
+    _read:
+      NoReset: [0, No reset has occured]
+      Reset: [1, A reset has occured]
+  PORRSTF:
+    _read:
+      NoReset: [0, No reset has occured]
+      Reset: [1, A reset has occured]
+  PADRSTF:
+    _read:
+      NoReset: [0, No reset has occured]
+      Reset: [1, A reset has occured]
+  RMVF:
+    _write:
+      Clear: [1, Clears the reset flag]
+  LSIRDY:
+    NotReady: [0, LSI oscillator not ready]
+    Ready: [1, LSI oscillator ready]
+  LSION:
+    "Off": [0, LSI oscillator Off]
+    "On": [1, LSI oscillator On]
+SSCGR:
+  SSCGEN:
+    Disabled: [0, Spread spectrum modulation disabled]
+    Enabled: [1, Spread spectrum modulation enabled]
+  SPREADSEL:
+    Center: [0, Center spread]
+    Down: [1, Down spread]

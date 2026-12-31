@@ -1,0 +1,14 @@
+# SPDX-License-Identifier: Apache-2.0
+# source: STMicroelectronics stm32f4xx-hal-driver, stm32f4xx_ll_usb.c: USB_ActivateDedicatedEndpoint enables them in
+#   DEACHMSK of the device part.
+# status: unverified
+# owner: Ada-Machine-Org
+# devices: stm32f407 stm32f446
+OTG_HS_GLOBAL:
+  _delete:
+    _interrupts: [OTG_HS_EP1_OUT, OTG_HS_EP1_IN]
+OTG_HS_DEVICE:
+  _add:
+    _interrupts:
+      OTG_HS_EP1_OUT: {description: USB On The Go HS End Point 1 Out global interrupt, value: 74}
+      OTG_HS_EP1_IN: {description: USB On The Go HS End Point 1 In global interrupt, value: 75}

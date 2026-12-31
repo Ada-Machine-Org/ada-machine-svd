@@ -1,0 +1,29 @@
+# SPDX-License-Identifier: Apache-2.0
+# source: STMicroelectronics stm32f4xx-hal-driver: __HAL_ETH_DMA_CLEAR_FLAG writes 1. That reading clears the
+#   counters of missed frames, the received wake-up frames, the MMC interrupts and the time stamp status is
+#   general knowledge about this controller. The SVD had neither.
+# status: unverified
+# owner: Ada-Machine-Org
+# devices: stm32f407
+Ethernet_DMA:
+  DMASR:
+    _modify:
+      "TS,TPSS,TBUS,TJTS,ROS,TUS,RS,RBUS,RPSS,PWTS,ETS,FBES,ERS,AIS,NIS": {modifiedWriteValues: oneToClear}
+  DMAMFBOCR:
+    _modify:
+      "*": {readAction: clear}
+Ethernet_MAC:
+  MACPMTCSR:
+    _modify:
+      "MPR,WFR": {readAction: clear}
+Ethernet_MMC:
+  MMCRIR:
+    _modify:
+      "*": {readAction: clear}
+  MMCTIR:
+    _modify:
+      "*": {readAction: clear}
+Ethernet_PTP:
+  PTPTSSR:
+    _modify:
+      "*": {readAction: clear}

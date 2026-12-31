@@ -1,0 +1,149 @@
+# SPDX-License-Identifier: Apache-2.0
+# Made by tools/import_svd.py. Do not edit: corrections go into patches/.
+_add:
+  CR:
+    description: clock control register
+    addressOffset: 0x0
+    resetValue: 0x83
+    fields:
+      HSIRDY: {description: Internal high-speed clock ready flag, bitOffset: 1, bitWidth: 1, access: read-only}
+      PLLI2SRDY: {description: PLLI2S clock ready flag, bitOffset: 27, bitWidth: 1, access: read-only}
+      HSION: {description: Internal high-speed clock enable, bitOffset: 0, bitWidth: 1, access: read-write}
+      PLLI2SON: {description: PLLI2S enable, bitOffset: 26, bitWidth: 1, access: read-write}
+      PLLRDY: {description: Main PLL (PLL) clock ready flag, bitOffset: 25, bitWidth: 1, access: read-only}
+      PLLON: {description: Main PLL (PLL) enable, bitOffset: 24, bitWidth: 1, access: read-write}
+      CSSON: {description: Clock security system enable, bitOffset: 19, bitWidth: 1, access: read-write}
+      HSEBYP: {description: HSE clock bypass, bitOffset: 18, bitWidth: 1, access: read-write}
+      HSERDY: {description: HSE clock ready flag, bitOffset: 17, bitWidth: 1, access: read-only}
+      HSEON: {description: HSE clock enable, bitOffset: 16, bitWidth: 1, access: read-write}
+      HSICAL: {description: Internal high-speed clock calibration, bitOffset: 8, bitWidth: 8, access: read-only, writeConstraint: [0, 255]}
+      HSITRIM: {description: Internal high-speed clock trimming, bitOffset: 3, bitWidth: 5, access: read-write, writeConstraint: [0, 31]}
+  PLLCFGR:
+    description: PLL configuration register
+    addressOffset: 0x4
+    resetValue: 0x24003010
+    fields:
+      PLLQ: {description: "Main PLL (PLL) division factor for USB OTG FS, SDIO and random number generator clocks", bitOffset: 24, bitWidth: 4, writeConstraint: [2, 15]}
+      PLLSRC: {description: Main PLL(PLL) and audio PLL (PLLI2S) entry clock source, bitOffset: 22, bitWidth: 1}
+      PLLP: {description: Main PLL (PLL) division factor for main system clock, bitOffset: 16, bitWidth: 2}
+      PLLN: {description: Main PLL (PLL) multiplication factor for VCO, bitOffset: 6, bitWidth: 9, writeConstraint: [50, 432]}
+      PLLM: {description: Division factor for the main PLL (PLL) and audio PLL (PLLI2S) input clock, bitOffset: 0, bitWidth: 6, writeConstraint: [2, 63]}
+  CIR:
+    description: clock interrupt register
+    addressOffset: 0xc
+    resetValue: 0x0
+    fields:
+      CSSC: {description: Clock security system interrupt clear, bitOffset: 23, bitWidth: 1, access: write-only}
+      LSIRDYC: {description: LSI ready interrupt clear, bitOffset: 16, bitWidth: 1, access: write-only}
+      PLLI2SRDYC: {description: PLLI2S ready interrupt clear, bitOffset: 21, bitWidth: 1, access: write-only}
+      PLLRDYC: {description: Main PLL(PLL) ready interrupt clear, bitOffset: 20, bitWidth: 1, access: write-only}
+      HSERDYC: {description: HSE ready interrupt clear, bitOffset: 19, bitWidth: 1, access: write-only}
+      HSIRDYC: {description: HSI ready interrupt clear, bitOffset: 18, bitWidth: 1, access: write-only}
+      LSERDYC: {description: LSE ready interrupt clear, bitOffset: 17, bitWidth: 1, access: write-only}
+      LSIRDYIE: {description: LSI ready interrupt enable, bitOffset: 8, bitWidth: 1, access: read-write}
+      PLLI2SRDYIE: {description: PLLI2S ready interrupt enable, bitOffset: 13, bitWidth: 1, access: read-write}
+      PLLRDYIE: {description: Main PLL (PLL) ready interrupt enable, bitOffset: 12, bitWidth: 1, access: read-write}
+      HSERDYIE: {description: HSE ready interrupt enable, bitOffset: 11, bitWidth: 1, access: read-write}
+      HSIRDYIE: {description: HSI ready interrupt enable, bitOffset: 10, bitWidth: 1, access: read-write}
+      LSERDYIE: {description: LSE ready interrupt enable, bitOffset: 9, bitWidth: 1, access: read-write}
+      CSSF: {description: Clock security system interrupt flag, bitOffset: 7, bitWidth: 1, access: read-only}
+      LSIRDYF: {description: LSI ready interrupt flag, bitOffset: 0, bitWidth: 1, access: read-only}
+      PLLI2SRDYF: {description: PLLI2S ready interrupt flag, bitOffset: 5, bitWidth: 1, access: read-only}
+      PLLRDYF: {description: Main PLL (PLL) ready interrupt flag, bitOffset: 4, bitWidth: 1, access: read-only}
+      HSERDYF: {description: HSE ready interrupt flag, bitOffset: 3, bitWidth: 1, access: read-only}
+      HSIRDYF: {description: HSI ready interrupt flag, bitOffset: 2, bitWidth: 1, access: read-only}
+      LSERDYF: {description: LSE ready interrupt flag, bitOffset: 1, bitWidth: 1, access: read-only}
+CR:
+  HSIRDY:
+    NotReady: [0, Clock not ready]
+    Ready: [1, Clock ready]
+  PLLI2SRDY:
+    NotReady: [0, Clock not ready]
+    Ready: [1, Clock ready]
+  HSION:
+    "Off": [0, Clock Off]
+    "On": [1, Clock On]
+  PLLI2SON:
+    "Off": [0, Clock Off]
+    "On": [1, Clock On]
+  PLLRDY:
+    NotReady: [0, Clock not ready]
+    Ready: [1, Clock ready]
+  PLLON:
+    "Off": [0, Clock Off]
+    "On": [1, Clock On]
+  CSSON:
+    "Off": [0, Clock security system disabled (clock detector OFF)]
+    "On": [1, "Clock security system enable (clock detector ON if the HSE is ready, OFF if not)"]
+  HSEBYP:
+    NotBypassed: [0, HSE crystal oscillator not bypassed]
+    Bypassed: [1, HSE crystal oscillator bypassed with external clock]
+  HSERDY:
+    NotReady: [0, Clock not ready]
+    Ready: [1, Clock ready]
+  HSEON:
+    "Off": [0, Clock Off]
+    "On": [1, Clock On]
+PLLCFGR:
+  PLLSRC:
+    HSI: [0, HSI clock selected as PLL and PLLI2S clock entry]
+    HSE: [1, HSE oscillator clock selected as PLL and PLLI2S clock entry]
+  PLLP:
+    Div2: [0, "PLLP=2"]
+    Div4: [1, "PLLP=4"]
+    Div6: [2, "PLLP=6"]
+    Div8: [3, "PLLP=8"]
+CIR:
+  CSSC:
+    Clear: [1, Clear CSSF flag]
+  LSIRDYC:
+    Clear: [1, Clear interrupt flag]
+  PLLI2SRDYC:
+    Clear: [1, Clear interrupt flag]
+  PLLRDYC:
+    Clear: [1, Clear interrupt flag]
+  HSERDYC:
+    Clear: [1, Clear interrupt flag]
+  HSIRDYC:
+    Clear: [1, Clear interrupt flag]
+  LSERDYC:
+    Clear: [1, Clear interrupt flag]
+  LSIRDYIE:
+    Disabled: [0, Interrupt disabled]
+    Enabled: [1, Interrupt enabled]
+  PLLI2SRDYIE:
+    Disabled: [0, Interrupt disabled]
+    Enabled: [1, Interrupt enabled]
+  PLLRDYIE:
+    Disabled: [0, Interrupt disabled]
+    Enabled: [1, Interrupt enabled]
+  HSERDYIE:
+    Disabled: [0, Interrupt disabled]
+    Enabled: [1, Interrupt enabled]
+  HSIRDYIE:
+    Disabled: [0, Interrupt disabled]
+    Enabled: [1, Interrupt enabled]
+  LSERDYIE:
+    Disabled: [0, Interrupt disabled]
+    Enabled: [1, Interrupt enabled]
+  CSSF:
+    NotInterrupted: [0, No clock security interrupt caused by HSE clock failure]
+    Interrupted: [1, Clock security interrupt caused by HSE clock failure]
+  LSIRDYF:
+    NotInterrupted: [0, No clock ready interrupt]
+    Interrupted: [1, Clock ready interrupt]
+  PLLI2SRDYF:
+    NotInterrupted: [0, No clock ready interrupt]
+    Interrupted: [1, Clock ready interrupt]
+  PLLRDYF:
+    NotInterrupted: [0, No clock ready interrupt]
+    Interrupted: [1, Clock ready interrupt]
+  HSERDYF:
+    NotInterrupted: [0, No clock ready interrupt]
+    Interrupted: [1, Clock ready interrupt]
+  HSIRDYF:
+    NotInterrupted: [0, No clock ready interrupt]
+    Interrupted: [1, Clock ready interrupt]
+  LSERDYF:
+    NotInterrupted: [0, No clock ready interrupt]
+    Interrupted: [1, Clock ready interrupt]

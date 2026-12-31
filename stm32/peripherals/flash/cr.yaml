@@ -1,0 +1,40 @@
+# SPDX-License-Identifier: Apache-2.0
+# Made by tools/import_svd.py. Do not edit: corrections go into patches/.
+_add:
+  CR:
+    description: Control register
+    addressOffset: 0x10
+    resetValue: 0x80000000
+    fields:
+      PG: {description: Programming, bitOffset: 0, bitWidth: 1}
+      SER: {description: Sector Erase, bitOffset: 1, bitWidth: 1}
+      MER: {description: Mass Erase, bitOffset: 2, bitWidth: 1}
+      SNB: {description: Sector number, bitOffset: 3, bitWidth: 4, writeConstraint: [0, 11]}
+      PSIZE: {description: Program size, bitOffset: 8, bitWidth: 2}
+      STRT: {description: Start, bitOffset: 16, bitWidth: 1}
+      EOPIE: {description: End of operation interrupt enable, bitOffset: 24, bitWidth: 1}
+      ERRIE: {description: Error interrupt enable, bitOffset: 25, bitWidth: 1}
+      LOCK: {description: Lock, bitOffset: 31, bitWidth: 1}
+CR:
+  PG:
+    Program: [1, Flash programming activated]
+  SER:
+    SectorErase: [1, Erase activated for selected sector]
+  MER:
+    MassErase: [1, Erase activated for all user sectors]
+  PSIZE:
+    PSIZE8: [0, Program x8]
+    PSIZE16: [1, Program x16]
+    PSIZE32: [2, Program x32]
+    PSIZE64: [3, Program x64]
+  STRT:
+    Start: [1, Trigger an erase operation]
+  EOPIE:
+    Disabled: [0, End of operation interrupt disabled]
+    Enabled: [1, End of operation interrupt enabled]
+  ERRIE:
+    Disabled: [0, Error interrupt generation disabled]
+    Enabled: [1, Error interrupt generation enabled]
+  LOCK:
+    Unlocked: [0, FLASH_CR register is unlocked]
+    Locked: [1, FLASH_CR register is locked]

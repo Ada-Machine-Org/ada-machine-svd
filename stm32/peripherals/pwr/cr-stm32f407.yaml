@@ -1,0 +1,46 @@
+# SPDX-License-Identifier: Apache-2.0
+# Made by tools/import_svd.py. Do not edit: corrections go into patches/.
+_add:
+  CR:
+    description: power control register
+    addressOffset: 0x0
+    resetValue: 0x0
+    fields:
+      FPDS: {description: Flash power down in Stop mode, bitOffset: 9, bitWidth: 1}
+      DBP: {description: Disable backup domain write protection, bitOffset: 8, bitWidth: 1}
+      PLS: {description: PVD level selection, bitOffset: 5, bitWidth: 3, writeConstraint: [0, 7]}
+      PVDE: {description: Power voltage detector enable, bitOffset: 4, bitWidth: 1}
+      CSBF: {description: Clear standby flag, bitOffset: 3, bitWidth: 1}
+      CWUF: {description: Clear wakeup flag, bitOffset: 2, bitWidth: 1}
+      PDDS: {description: Power down deepsleep, bitOffset: 1, bitWidth: 1}
+      LPDS: {description: Low-power deep sleep, bitOffset: 0, bitWidth: 1}
+      VOS: {description: Regulator voltage scaling output selection, bitOffset: 14, bitWidth: 1}
+CR:
+  FPDS:
+    Idle: [0, Flash memory not in power-down when the device is in Stop mode]
+    PowerDown: [1, Flash memory in power-down when the device is in Stop mode]
+  DBP:
+    Protected: [0, Access to RTC and RTC Backup registers and backup SRAM disabled]
+    Writable: [1, Access to RTC and RTC Backup registers and backup SRAM enabled]
+  PVDE:
+    Disabled: [0, PVD disabled]
+    Enabled: [1, PVD enabled]
+  CSBF:
+    _read:
+      Zero: [0, This bit is always read as 0]
+    _write:
+      Clear: [1, Clear the SBF Standby Flag]
+  CWUF:
+    _read:
+      Zero: [0, This bit is always read as 0]
+    _write:
+      Clear: [1, "Clear the WUPF Wakeup Flag **after 2 System clock cycles**"]
+  PDDS:
+    EnterStop: [0, Enter Stop mode when the CPU enters deepsleep. The regulator status depends on the LPDS bit]
+    EnterStandby: [1, Enter Standby mode when the CPU enters deepsleep]
+  LPDS:
+    Main: [0, Main voltage regulator ON during Stop mode]
+    LowPower: [1, Low-power voltage regulator ON during Stop mode]
+  VOS:
+    Scale2: [0, Scale 2 mode]
+    Scale1: [1, Scale 1 mode (default value at reset)]

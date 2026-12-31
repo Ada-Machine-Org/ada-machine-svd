@@ -1,0 +1,81 @@
+# SPDX-License-Identifier: Apache-2.0
+# source: STMicroelectronics cmsis_device_f4, stm32f417xx.h. The SVD also has parts that only the STM32F42x and
+#   F43x have (GPIOJ, GPIOK, SDRAM, SHA-2). stm32-rs adds more endpoints and channels of the USB controller than
+#   there are (USB_OTG_FS_MAX_IN_ENDPOINTS, USB_OTG_FS_HOST_MAX_CHANNEL_NBR). The bits 16 to 20 of DBGMCU.CR are
+#   those of the STM32F1. PWR_CR_VOS has one bit, and the reset value is the higher frequency (RM0090 through a
+#   web search, the SVD had 0). PTPPPSCR has a read-write field in the SVD, but was itself read-only. CR of
+#   MACMIIAR: ETH_MACMIIAR_CR_Div26. WAITEN: FSMC_WAIT_SIGNAL_DISABLE in stm32f4xx_ll_fsmc.h. DMABMR: the SVDs
+#   of ST have 0x2101, a burst length of 33. With one more zero both lengths are 1. IDCODE:
+#   LL_DBGMCU_GetDeviceID in stm32f4xx_ll_system.h of the stm32f4xx-hal-driver. The SVDs of ST have 0x411 for
+#   every chip. The revision differs.
+# status: unverified
+# owner: Ada-Machine-Org
+# devices: stm32f407
+_delete: [GPIOJ, GPIOK]
+DBGMCU:
+  _modify:
+    IDCODE: {resetValue: 0x413, resetMask: 0xFFF}
+  CR:
+    _delete: [DBG_I2C2_SMBUS_TIMEOUT, DBG_TIM8_STOP, DBG_TIM5_STOP, DBG_TIM6_STOP, DBG_TIM7_STOP]
+  APB1_FZ:
+    _add:
+      DBG_RTC_STOP: {description: RTC stopped when the core is halted, bitOffset: 10, bitWidth: 1}
+Ethernet_DMA:
+  _modify:
+    DMABMR: {resetValue: 0x00020101}
+Ethernet_MAC:
+  MACMIIAR:
+    CR:
+      _replace_enum:
+        CR_60_100: [0, "60-100MHz HCLK/42"]
+        CR_100_150: [1, "100-150 MHz HCLK/62"]
+        CR_20_35: [2, "20-35MHz HCLK/16"]
+        CR_35_60: [3, "35-60MHz HCLK/26"]
+        CR_150_168: [4, "150-168MHz HCLK/102"]
+Ethernet_PTP:
+  _modify:
+    PTPPPSCR: {access: read-write}
+FLASH:
+  _add:
+    _interrupts:
+      FLASH: {description: Flash global interrupt, value: 4}
+FSMC:
+  _delete: [SDCR1, SDCR2, "SDTR%s", SDCMR, SDRTR, SDSR]
+  "BCR*":
+    WAITEN:
+      _replace_enum:
+        Disabled: [0, "NWAIT signal disabled"]
+        Enabled: [1, "NWAIT signal enabled"]
+HASH:
+  _modify:
+    "HASH_HR%s": {dim: 5, dimIncrement: 0x4, dimIndex: "0-4"}
+  CR:
+    _delete: [MDMAT, ALGO1]
+OTG_FS_DEVICE:
+  _modify:
+    _clusters:
+      "DIEP%s": {dim: 3, dimIncrement: 0x20, dimIndex: "1-3"}
+      "DOEP%s": {dim: 3, dimIncrement: 0x20, dimIndex: "1-3"}
+OTG_FS_GLOBAL:
+  _modify:
+    "DIEPTXF%s": {dim: 3, dimIncrement: 0x4, dimIndex: "1-3"}
+OTG_FS_HOST:
+  _modify:
+    _clusters:
+      "HC%s": {dim: 8, dimIncrement: 0x20, dimIndex: "0-7"}
+PWR:
+  _modify:
+    CR: {resetValue: 0x00004000}
+RCC:
+  AHB2RSTR:
+    _add:
+      CRYPRST: {description: Cryptographic module reset, bitOffset: 4, bitWidth: 1}
+      HASHRST: {description: Hash module reset, bitOffset: 5, bitWidth: 1}
+  AHB2ENR:
+    _add:
+      CRYPEN: {description: Cryptographic modules clock enable, bitOffset: 4, bitWidth: 1}
+      HASHEN: {description: Hash modules clock enable, bitOffset: 5, bitWidth: 1}
+  AHB2LPENR:
+    _add:
+      CRYPLPEN: {description: Cryptographic modules clock enable during Sleep mode, bitOffset: 4, bitWidth: 1}
+      HASHLPEN: {description: Hash modules clock enable during Sleep mode, bitOffset: 5, bitWidth: 1}

@@ -1,0 +1,91 @@
+# SPDX-License-Identifier: Apache-2.0
+# Made by tools/import_svd.py. Do not edit: corrections go into patches/.
+_add:
+  OTYPER:
+    description: GPIO port output type register
+    addressOffset: 0x4
+    resetValue: 0x0
+    fields:
+      OT%s: {dim: 16, dimIncrement: 0x1, dimIndex: "0-15", description: "Port x configuration pin %s", bitOffset: 0, bitWidth: 1}
+  IDR:
+    description: GPIO port input data register
+    addressOffset: 0x10
+    access: read-only
+    resetValue: 0x0
+    fields:
+      IDR%s: {dim: 16, dimIncrement: 0x1, dimIndex: "0-15", description: "Port input data pin %s", bitOffset: 0, bitWidth: 1}
+  ODR:
+    description: GPIO port output data register
+    addressOffset: 0x14
+    resetValue: 0x0
+    fields:
+      ODR%s: {dim: 16, dimIncrement: 0x1, dimIndex: "0-15", description: "Port output data pin %s", bitOffset: 0, bitWidth: 1}
+  BSRR:
+    description: GPIO port bit set/reset register
+    addressOffset: 0x18
+    access: write-only
+    resetValue: 0x0
+    fields:
+      BR%s: {dim: 16, dimIncrement: 0x1, dimIndex: "0-15", description: "Port x reset pin %s", bitOffset: 16, bitWidth: 1}
+      BS%s: {dim: 16, dimIncrement: 0x1, dimIndex: "0-15", description: "Port x set pin %s", bitOffset: 0, bitWidth: 1}
+  LCKR:
+    description: GPIO port configuration lock register
+    addressOffset: 0x1c
+    resetValue: 0x0
+    fields:
+      LCKK: {description: "Port x lock bit y (y= 0..15)", bitOffset: 16, bitWidth: 1}
+      LCK%s: {dim: 16, dimIncrement: 0x1, dimIndex: "0-15", description: "Port x lock pin %s", bitOffset: 0, bitWidth: 1}
+  AFRL:
+    description: GPIO alternate function low register
+    addressOffset: 0x20
+    resetValue: 0x0
+    fields:
+      AFR%s: {dim: 8, dimIncrement: 0x4, dimIndex: "L0,L1,L2,L3,L4,L5,L6,L7", description: "Alternate function selection for port x bit y (y = 0..7)", bitOffset: 0, bitWidth: 4}
+  AFRH:
+    description: GPIO alternate function high register
+    addressOffset: 0x24
+    resetValue: 0x0
+    fields:
+      AFR%s: {dim: 8, dimIncrement: 0x4, dimIndex: "H8,H9,H10,H11,H12,H13,H14,H15", description: "Alternate function selection for port x bit y (y = 8..15)", bitOffset: 0, bitWidth: 4}
+OTYPER:
+  OT%s:
+    PushPull: [0, Output push-pull (reset state)]
+    OpenDrain: [1, Output open-drain]
+IDR:
+  IDR%s:
+    Low: [0, Input is logic low]
+    High: [1, Input is logic high]
+ODR:
+  ODR%s:
+    Low: [0, Set output to logic low]
+    High: [1, Set output to logic high]
+BSRR:
+  BR%s:
+    Reset: [1, Resets the corresponding ODRx bit]
+  BS%s:
+    Set: [1, Sets the corresponding ODRx bit]
+LCKR:
+  LCKK:
+    NotActive: [0, Port configuration lock key not active]
+    Active: [1, Port configuration lock key active]
+  LCK%s:
+    Unlocked: [0, Port configuration not locked]
+    Locked: [1, Port configuration locked]
+"AFRL,AFRH":
+  AFR%s:
+    AF0: [0, AF0]
+    AF1: [1, AF1]
+    AF2: [2, AF2]
+    AF3: [3, AF3]
+    AF4: [4, AF4]
+    AF5: [5, AF5]
+    AF6: [6, AF6]
+    AF7: [7, AF7]
+    AF8: [8, AF8]
+    AF9: [9, AF9]
+    AF10: [10, AF10]
+    AF11: [11, AF11]
+    AF12: [12, AF12]
+    AF13: [13, AF13]
+    AF14: [14, AF14]
+    AF15: [15, AF15]

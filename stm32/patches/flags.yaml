@@ -1,0 +1,56 @@
+# SPDX-License-Identifier: Apache-2.0
+# source: STMicroelectronics stm32f4xx-hal-driver: __HAL_SD_CLEAR_FLAG, __HAL_HCD_CLEAR_FLAG, CLEAR_IN_EP_INTR,
+#   CLEAR_OUT_EP_INTR and __HAL_HCD_CLEAR_HC_INT write 1. USB_ResetPort takes PENA, PCDET, PENCHNG and POCCHNG
+#   out before it writes HPRT, because a 1 would clear them. __HAL_DMA_CLEAR_FLAG writes 1 as well, and
+#   __HAL_RCC_CLEAR_RESET_FLAGS sets RMVF to clear the reset flags, which are only read. __HAL_PWR_CLEAR_FLAG
+#   writes 1 to CWUF and CSBF. The SVD had no modifiedWriteValues for them.
+# status: unverified
+# owner: Ada-Machine-Org
+# devices: stm32f*
+"DMA[12]":
+  "[LH]IFCR":
+    _modify:
+      "*": {modifiedWriteValues: oneToClear}
+RCC:
+  CIR:
+    _modify:
+      "CSSC,*RDYC": {modifiedWriteValues: oneToClear}
+  CSR:
+    _modify:
+      "*RSTF": {access: read-only}
+      RMVF: {modifiedWriteValues: oneToClear}
+PWR:
+  CR:
+    _modify:
+      "CWUF,CSBF": {modifiedWriteValues: oneToClear}
+SDIO:
+  ICR:
+    _modify:
+      "*": {modifiedWriteValues: oneToClear}
+OTG_FS_GLOBAL:
+  GINTSTS:
+    _modify:
+      "MMIS,SOF,ESUSP,USBSUSP,USBRST,ENUMDNE,ISOODRP,EOPF,IISOIXFR,IPXFR_INCOMPISOOUT,CIDSCHG,DISCINT,SRQINT,WKUPINT":
+        {modifiedWriteValues: oneToClear}
+  GOTGINT:
+    _modify:
+      "*": {modifiedWriteValues: oneToClear}
+OTG_FS_HOST:
+  HPRT:
+    _modify:
+      "PCDET,PENA,PENCHNG,POCCHNG": {modifiedWriteValues: oneToClear}
+  _clusters:
+    "HC%s":
+      INT:
+        _modify:
+          "*": {modifiedWriteValues: oneToClear}
+OTG_FS_DEVICE:
+  _clusters:
+    "DIEP*":
+      INT:
+        _modify:
+          "INEPNE,ITTXFE,TOC,EPDISD,XFRC": {modifiedWriteValues: oneToClear}
+    "DOEP*":
+      INT:
+        _modify:
+          "*": {modifiedWriteValues: oneToClear}

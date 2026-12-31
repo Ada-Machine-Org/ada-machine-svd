@@ -1,0 +1,105 @@
+# SPDX-License-Identifier: Apache-2.0
+# source: STMicroelectronics cmsis_device_f4, stm32f446xx.h. The SVD has the I2S clock and the three banks for
+#   NAND flash and PC cards of other STM32F4, no reset of the HDMI-CEC, and a FLEVEL that is a bit too wide, and
+#   lacks some bits of the USB controllers. The endpoint 8 of the USB controller was outside of its addresses.
+#   STSPHST belongs to the device view, as in the SVDs of ST for the STM32U5; that a register with received data
+#   has a reset value is a mistake. CECSEL: RCC_CECCLKSOURCE_HSI is 0 in stm32f4xx_hal_rcc_ex.h; on the STM32F7
+#   it is the other way. PLLI2SCFGR and PLLSAICFGR: RCC_*_RST_VALUE of the header. FMC: FMC_NORSRAM_DeInit in
+#   stm32f4xx_ll_fmc.c. BTR of the CAN: stm32-rs has it for the STM32F407 (devices/patches/can/rst_val.yaml).
+#   *LPENR: the SVDs of ST have those of the STM32F407 for all chips; every bit with a field is 1 there, and
+#   here it is inferred in the same way. IDCODE: LL_DBGMCU_GetDeviceID in stm32f4xx_ll_system.h of the
+#   stm32f4xx-hal-driver. The SVDs of ST have 0x411 for every chip. The revision differs. The HAL writes
+#   CAPTURE, BSM, OEBS, LSM and OELS of the DCMI, and TXSOM and TXEOM of the CEC, which were read-only. TIM10,
+#   11, 13 and 14: OPM is in the other three chips and in the header.
+# status: unverified
+# owner: Ada-Machine-Org
+# devices: stm32f446
+CAN1:
+  _modify:
+    BTR: {resetValue: 0x01230000}
+DBGMCU:
+  _modify:
+    IDCODE: {resetValue: 0x421, resetMask: 0xFFF}
+DCMI:
+  CR:
+    _modify:
+      "CAPTURE,BSM,OEBS,LSM,OELS": {access: read-write}
+FMC:
+  _modify:
+    BCR1: {resetValue: 0x30DB}
+    "BCR%s": {resetValue: 0x30D2}
+    "BTR%s": {resetValue: 0x0FFFFFFF}
+    "PCR%s": {addressOffset: 0x80, dim: 1, dimIncrement: 0x20, dimIndex: "3-3"}
+    "SR%s": {addressOffset: 0x84, dim: 1, dimIncrement: 0x20, dimIndex: "3-3"}
+    "PMEM%s": {addressOffset: 0x88, dim: 1, dimIncrement: 0x20, dimIndex: "3-3"}
+    "PATT%s": {addressOffset: 0x8C, dim: 1, dimIncrement: 0x20, dimIndex: "3-3"}
+    "ECCR%s": {addressOffset: 0x94, dim: 1, dimIncrement: 0x20, dimIndex: "3-3"}
+  _delete: [PIO4]
+HDMI_CEC:
+  CEC_CR:
+    _modify:
+      "TXSOM,TXEOM": {access: read-write, modifiedWriteValues: oneToSet}
+QUADSPI:
+  SR:
+    _modify:
+      FLEVEL: {bitWidth: 6}
+OTG_FS_GLOBAL:
+  GINTSTS:
+    _add:
+      LPMINT: {description: LPM interrupt, bitOffset: 27, bitWidth: 1, access: read-write, modifiedWriteValues: oneToClear}
+  _modify:
+    "GRXSTSP_*": {resetValue: 0x0}
+  "GRXSTS?_Host":
+    _delete: [STSPHST]
+  GRXSTSR_Device:
+    _add:
+      STSPHST: {description: Status phase start flag, bitOffset: 27, bitWidth: 1}
+  GRXSTSP_Device:
+    _add:
+      STSPHST: {description: Status phase start flag, bitOffset: 27, bitWidth: 1, readAction: modifyExternal}
+OTG_HS_DEVICE:
+  DIEPEACHMSK1:
+    _add:
+      INEPNMM: {description: IN token received with EP mismatch mask, bitOffset: 5, bitWidth: 1}
+OTG_HS_GLOBAL:
+  GINTSTS:
+    _add:
+      RSTDET: {description: Reset detected interrupt, bitOffset: 23, bitWidth: 1, access: read-write, modifiedWriteValues: oneToClear}
+      LPMINT: {description: LPM interrupt, bitOffset: 27, bitWidth: 1, access: read-write, modifiedWriteValues: oneToClear}
+RCC:
+  _modify:
+    PLLI2SCFGR: {resetValue: 0x24003010}
+    PLLSAICFGR: {resetValue: 0x04003010}
+    AHB1LPENR: {resetValue: 0x606790FF}
+    AHB2LPENR: {resetValue: 0x00000081}
+    AHB3LPENR: {resetValue: 0x00000003}
+    APB1LPENR: {resetValue: 0x3FFFC9FF}
+    APB2LPENR: {resetValue: 0x00C77F33}
+  DCKCFGR2:
+    CECSEL:
+      _replace_enum:
+        HSI_Div488: [0, "HSI divided by 488 clock is selected as HDMI-CEC clock"]
+        LSE: [1, "LSE clock is selected as HDMI-CEC clock"]
+  CFGR:
+    _delete: [I2SSRC]
+  APB1RSTR:
+    _add:
+      CECRST: {description: HDMI-CEC reset, bitOffset: 27, bitWidth: 1}
+UART4:
+  SR:
+    _add:
+      CTS: {description: CTS flag, bitOffset: 9, bitWidth: 1, access: read-write, modifiedWriteValues: zeroToClear}
+SPI1:
+  I2SCFGR:
+    _add:
+      ASTRTEN: {description: Asynchronous start enable, bitOffset: 12, bitWidth: 1}
+"TIM1[01]":
+  CR1:
+    _add:
+      OPM: {description: One-pulse mode, bitOffset: 3, bitWidth: 1, access: read-write}
+    OPM:
+      Disabled: [0, "Counter is not stopped at update event"]
+      Enabled: [1, "Counter stops counting at the next update event (clearing the CEN bit)"]
+_modify:
+  OTG_HS_DEVICE:
+    addressBlock: {offset: 0x0, size: 0x500, usage: registers}

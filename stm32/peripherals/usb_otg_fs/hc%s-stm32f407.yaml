@@ -1,0 +1,63 @@
+# SPDX-License-Identifier: Apache-2.0
+# Made by tools/import_svd.py. Do not edit: corrections go into patches/.
+_add:
+  _clusters:
+    HC%s:
+      description: Host channel
+      addressOffset: 0x100
+      dim: 12
+      dimIncrement: 0x20
+      dimIndex: "0-11"
+      registers:
+        CHAR:
+          description: OTG_FS host channel-0 characteristics register (OTG_FS_HCCHAR0)
+          addressOffset: 0x0
+          resetValue: 0x0
+          fields:
+            MPSIZ: {description: Maximum packet size, bitOffset: 0, bitWidth: 11}
+            EPNUM: {description: Endpoint number, bitOffset: 11, bitWidth: 4}
+            EPDIR: {description: Endpoint direction, bitOffset: 15, bitWidth: 1}
+            LSDEV: {description: Low-speed device, bitOffset: 17, bitWidth: 1}
+            EPTYP: {description: Endpoint type, bitOffset: 18, bitWidth: 2}
+            MCNT: {description: Multicount, bitOffset: 20, bitWidth: 2}
+            DAD: {description: Device address, bitOffset: 22, bitWidth: 7}
+            ODDFRM: {description: Odd frame, bitOffset: 29, bitWidth: 1}
+            CHDIS: {description: Channel disable, bitOffset: 30, bitWidth: 1}
+            CHENA: {description: Channel enable, bitOffset: 31, bitWidth: 1}
+        INT:
+          description: OTG_FS host channel-0 interrupt register (OTG_FS_HCINT0)
+          addressOffset: 0x8
+          resetValue: 0x0
+          fields:
+            XFRC: {description: Transfer completed, bitOffset: 0, bitWidth: 1}
+            CHH: {description: Channel halted, bitOffset: 1, bitWidth: 1}
+            STALL: {description: STALL response received interrupt, bitOffset: 3, bitWidth: 1}
+            NAK: {description: NAK response received interrupt, bitOffset: 4, bitWidth: 1}
+            ACK: {description: ACK response received/transmitted interrupt, bitOffset: 5, bitWidth: 1}
+            TXERR: {description: Transaction error, bitOffset: 7, bitWidth: 1}
+            BBERR: {description: Babble error, bitOffset: 8, bitWidth: 1}
+            FRMOR: {description: Frame overrun, bitOffset: 9, bitWidth: 1}
+            DTERR: {description: Data toggle error, bitOffset: 10, bitWidth: 1}
+        INTMSK:
+          description: OTG_FS host channel-0 mask register (OTG_FS_HCINTMSK0)
+          addressOffset: 0xc
+          resetValue: 0x0
+          fields:
+            XFRCM: {description: Transfer completed mask, bitOffset: 0, bitWidth: 1}
+            CHHM: {description: Channel halted mask, bitOffset: 1, bitWidth: 1}
+            STALLM: {description: STALL response received interrupt mask, bitOffset: 3, bitWidth: 1}
+            NAKM: {description: NAK response received interrupt mask, bitOffset: 4, bitWidth: 1}
+            ACKM: {description: ACK response received/transmitted interrupt mask, bitOffset: 5, bitWidth: 1}
+            NYET: {description: response received interrupt mask, bitOffset: 6, bitWidth: 1}
+            TXERRM: {description: Transaction error mask, bitOffset: 7, bitWidth: 1}
+            BBERRM: {description: Babble error mask, bitOffset: 8, bitWidth: 1}
+            FRMORM: {description: Frame overrun mask, bitOffset: 9, bitWidth: 1}
+            DTERRM: {description: Data toggle error mask, bitOffset: 10, bitWidth: 1}
+        TSIZ:
+          description: OTG_FS host channel-0 transfer size register
+          addressOffset: 0x10
+          resetValue: 0x0
+          fields:
+            XFRSIZ: {description: Transfer size, bitOffset: 0, bitWidth: 19}
+            PKTCNT: {description: Packet count, bitOffset: 19, bitWidth: 10}
+            DPID: {description: Data PID, bitOffset: 29, bitWidth: 2}

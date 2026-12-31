@@ -1,0 +1,20 @@
+# SPDX-License-Identifier: Apache-2.0
+# source: STMicroelectronics cmsis_device_f4, stm32f411xe.h, and stm32f4xx-hal-driver: PVDE of the PWR enables the
+#   interrupt for the voltage, WUTIE of the RTC that for the wakeup. The SVD had it at DMA1.
+# status: unverified
+# owner: Ada-Machine-Org
+# devices: stm32f411
+EXTI:
+  _delete:
+    _interrupts: [PVD]
+PWR:
+  _add:
+    _interrupts:
+      PVD: {description: PVD through EXTI line detection interrupt, value: 1}
+DMA1:
+  _delete:
+    _interrupts: [RTC_WKUP]
+RTC:
+  _add:
+    _interrupts:
+      RTC_WKUP: {description: RTC Wakeup interrupt through the EXTI line, value: 3}

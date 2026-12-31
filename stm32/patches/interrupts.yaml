@@ -1,0 +1,21 @@
+# SPDX-License-Identifier: Apache-2.0
+# source: STMicroelectronics cmsis_device_f4 and stm32f4xx-hal-driver. The interrupt for tamper and time stamp comes
+#   through a line of EXTI, as that of the alarms, but TAMPIE and TSIE of the RTC enable it. The interrupt of the
+#   floating-point unit, a part of the processor, has nothing to do with EXTI: FPU_IRQn is of the chip.
+# status: unverified
+# owner: Ada-Machine-Org
+# devices: stm32f*
+EXTI:
+  _delete:
+    _interrupts: [TAMP_STAMP, FPU]
+RTC:
+  _add:
+    _interrupts:
+      TAMP_STAMP: {description: Tamper and time stamp interrupts through the EXTI line, value: 2}
+_add:
+  VIRTUAL:
+    description: Interrupts of what is not described here
+    groupName: VIRTUAL
+    baseAddress: 0x0000
+    interrupts:
+      FPU: {description: Floating-point unit interrupt, value: 81}

@@ -1,0 +1,340 @@
+# SPDX-License-Identifier: Apache-2.0
+# Made by tools/import_svd.py. Do not edit: corrections go into patches/.
+_svd: ../device.svd
+_modify:
+  name: STM32F411
+  version: "1.9"
+  description: STM32F411
+_add:
+  ADC_Common: {description: ADC common registers, groupName: ADC_Common, baseAddress: 0x40012300, addressBlock: {offset: 0x0, size: 0x9, usage: registers}}
+  ADC1:
+    description: Analog-to-digital converter
+    groupName: ADC
+    baseAddress: 0x40012000
+    addressBlock: {offset: 0x0, size: 0x51, usage: registers}
+    interrupts:
+      ADC: {description: ADC1 global interrupt, value: 18}
+  CRC: {description: Cryptographic processor, groupName: CRC, baseAddress: 0x40023000, addressBlock: {offset: 0x0, size: 0x400, usage: registers}}
+  DBGMCU: {description: Debug support, groupName: DBG, baseAddress: 0xe0042000, addressBlock: {offset: 0x0, size: 0x400, usage: registers}}
+  EXTI: {description: External interrupt/event controller, groupName: EXTI, baseAddress: 0x40013c00, addressBlock: {offset: 0x0, size: 0x400, usage: registers}}
+  FLASH:
+    description: FLASH
+    groupName: FLASH
+    baseAddress: 0x40023c00
+    addressBlock: {offset: 0x0, size: 0x400, usage: registers}
+    interrupts:
+      FLASH: {description: FLASH global interrupt, value: 4}
+  IWDG: {description: Independent watchdog, groupName: IWDG, baseAddress: 0x40003000, addressBlock: {offset: 0x0, size: 0x400, usage: registers}}
+  OTG_FS_DEVICE: {description: USB on the go full speed, groupName: USB_OTG_FS, baseAddress: 0x50000800, addressBlock: {offset: 0x0, size: 0x400, usage: registers}}
+  OTG_FS_GLOBAL: {description: USB on the go full speed, groupName: USB_OTG_FS, baseAddress: 0x50000000, addressBlock: {offset: 0x0, size: 0x400, usage: registers}}
+  OTG_FS_HOST: {description: USB on the go full speed, groupName: USB_OTG_FS, baseAddress: 0x50000400, addressBlock: {offset: 0x0, size: 0x400, usage: registers}}
+  OTG_FS_PWRCLK: {description: USB on the go full speed, groupName: USB_OTG_FS, baseAddress: 0x50000e00, addressBlock: {offset: 0x0, size: 0x400, usage: registers}}
+  PWR: {description: Power control, groupName: PWR, baseAddress: 0x40007000, addressBlock: {offset: 0x0, size: 0x400, usage: registers}}
+  RCC:
+    description: Reset and clock control
+    groupName: RCC
+    baseAddress: 0x40023800
+    addressBlock: {offset: 0x0, size: 0x400, usage: registers}
+    interrupts:
+      RCC: {description: RCC global interrupt, value: 5}
+  RTC:
+    description: Real-time clock
+    groupName: RTC
+    baseAddress: 0x40002800
+    addressBlock: {offset: 0x0, size: 0x400, usage: registers}
+    interrupts:
+      RTC_Alarm: {description: RTC Alarms (A and B) through EXTI line interrupt, value: 41}
+  SDIO:
+    description: Secure digital input/output interface
+    groupName: SDIO
+    baseAddress: 0x40012c00
+    addressBlock: {offset: 0x0, size: 0x400, usage: registers}
+    interrupts:
+      SDIO: {description: SDIO global interrupt, value: 49}
+  SYSCFG: {description: System configuration controller, groupName: SYSCFG, baseAddress: 0x40013800, addressBlock: {offset: 0x0, size: 0x400, usage: registers}}
+  TIM1: {description: Advanced-timers, groupName: TIM, baseAddress: 0x40010000, addressBlock: {offset: 0x0, size: 0x400, usage: registers}}
+  TIM8: {groupName: TIM, derivedFrom: TIM1, baseAddress: 0x40010400}
+  TIM10: {description: General-purpose-timers, groupName: TIM, baseAddress: 0x40014400, addressBlock: {offset: 0x0, size: 0x400, usage: registers}}
+  TIM11: {description: General-purpose-timers, groupName: TIM, baseAddress: 0x40014800, addressBlock: {offset: 0x0, size: 0x400, usage: registers}}
+  TIM2:
+    description: General purpose timers
+    groupName: TIM
+    baseAddress: 0x40000000
+    addressBlock: {offset: 0x0, size: 0x400, usage: registers}
+    interrupts:
+      TIM2: {description: TIM2 global interrupt, value: 28}
+  TIM3:
+    description: General purpose timers
+    groupName: TIM
+    baseAddress: 0x40000400
+    addressBlock: {offset: 0x0, size: 0x400, usage: registers}
+    interrupts:
+      TIM3: {description: TIM3 global interrupt, value: 29}
+  TIM4:
+    groupName: TIM
+    derivedFrom: TIM3
+    baseAddress: 0x40000800
+    interrupts:
+      TIM4: {description: TIM4 global interrupt, value: 30}
+  TIM5:
+    description: General-purpose-timers
+    groupName: TIM
+    baseAddress: 0x40000c00
+    addressBlock: {offset: 0x0, size: 0x400, usage: registers}
+    interrupts:
+      TIM5: {description: TIM5 global interrupt, value: 50}
+  TIM9: {description: General purpose timers, groupName: TIM, baseAddress: 0x40014000, addressBlock: {offset: 0x0, size: 0x400, usage: registers}}
+  USART1:
+    description: Universal synchronous asynchronous receiver transmitter
+    groupName: USART
+    baseAddress: 0x40011000
+    addressBlock: {offset: 0x0, size: 0x400, usage: registers}
+    interrupts:
+      USART1: {description: USART1 global interrupt, value: 37}
+  USART2:
+    groupName: USART
+    derivedFrom: USART1
+    baseAddress: 0x40004400
+    interrupts:
+      USART2: {description: USART2 global interrupt, value: 38}
+  USART6:
+    groupName: USART
+    derivedFrom: USART1
+    baseAddress: 0x40011400
+    interrupts:
+      USART6: {description: USART6 global interrupt, value: 71}
+  WWDG:
+    description: Window watchdog
+    groupName: WWDG
+    baseAddress: 0x40002c00
+    addressBlock: {offset: 0x0, size: 0x400, usage: registers}
+    interrupts:
+      WWDG: {description: Window Watchdog interrupt, value: 0}
+  DMA1: {description: DMA controller, groupName: DMA, baseAddress: 0x40026000, addressBlock: {offset: 0x0, size: 0x400, usage: registers}}
+  DMA2:
+    groupName: DMA
+    derivedFrom: DMA1
+    baseAddress: 0x40026400
+    interrupts:
+      DMA2_Stream0: {description: DMA2 Stream0 global interrupt, value: 56}
+      DMA2_Stream1: {description: DMA2 Stream1 global interrupt, value: 57}
+      DMA2_Stream2: {description: DMA2 Stream2 global interrupt, value: 58}
+      DMA2_Stream3: {description: DMA2 Stream3 global interrupt, value: 59}
+      DMA2_Stream4: {description: DMA2 Stream4 global interrupt, value: 60}
+      DMA2_Stream5: {description: DMA2 Stream5 global interrupt, value: 68}
+      DMA2_Stream6: {description: DMA2 Stream6 global interrupt, value: 69}
+      DMA2_Stream7: {description: DMA2 Stream7 global interrupt, value: 70}
+  GPIOH: {description: General-purpose I/Os, groupName: GPIO, baseAddress: 0x40021c00, addressBlock: {offset: 0x0, size: 0x400, usage: registers}}
+  GPIOE: {groupName: GPIO, derivedFrom: GPIOH, baseAddress: 0x40021000}
+  GPIOD: {groupName: GPIO, derivedFrom: GPIOH, baseAddress: 0x40020c00}
+  GPIOC: {groupName: GPIO, derivedFrom: GPIOH, baseAddress: 0x40020800}
+  GPIOB: {description: General-purpose I/Os, groupName: GPIO, baseAddress: 0x40020400, addressBlock: {offset: 0x0, size: 0x400, usage: registers}}
+  GPIOA: {description: General-purpose I/Os, groupName: GPIO, baseAddress: 0x40020000, addressBlock: {offset: 0x0, size: 0x400, usage: registers}}
+  I2C1: {description: Inter-integrated circuit, groupName: I2C, baseAddress: 0x40005400, addressBlock: {offset: 0x0, size: 0x400, usage: registers}}
+  I2C3:
+    groupName: I2C
+    derivedFrom: I2C1
+    baseAddress: 0x40005c00
+    interrupts:
+      I2C3_EV: {description: I2C3 event interrupt, value: 72}
+      I2C3_ER: {description: I2C3 error interrupt, value: 73}
+  I2C2:
+    groupName: I2C
+    derivedFrom: I2C1
+    baseAddress: 0x40005800
+    interrupts:
+      I2C2_EV: {description: I2C2 event interrupt, value: 33}
+      I2C2_ER: {description: I2C2 error interrupt, value: 34}
+  SPI1:
+    description: Serial peripheral interface
+    groupName: SPI
+    baseAddress: 0x40013000
+    addressBlock: {offset: 0x0, size: 0x400, usage: registers}
+    interrupts:
+      SPI1: {description: SPI1 global interrupt, value: 35}
+  I2S2ext: {groupName: SPI, derivedFrom: SPI1, baseAddress: 0x40003400}
+  I2S3ext: {groupName: SPI, derivedFrom: SPI1, baseAddress: 0x40004000}
+  SPI2:
+    groupName: SPI
+    derivedFrom: SPI1
+    baseAddress: 0x40003800
+    interrupts:
+      SPI2: {description: SPI2 global interrupt, value: 36}
+  SPI3:
+    groupName: SPI
+    derivedFrom: SPI1
+    baseAddress: 0x40003c00
+    interrupts:
+      SPI3: {description: SPI3 global interrupt, value: 51}
+  SPI4:
+    groupName: SPI
+    derivedFrom: SPI1
+    baseAddress: 0x40013400
+    interrupts:
+      SPI4: {description: SPI 4 global interrupt, value: 84}
+  SPI5:
+    groupName: SPI
+    derivedFrom: SPI1
+    baseAddress: 0x40015000
+    interrupts:
+      SPI5: {description: SPI 5 global interrupt, value: 85}
+ADC_Common:
+  _include:
+    - ../peripherals/adc_common/ccr.yaml
+ADC1:
+  _include:
+    - ../peripherals/adc/sr.yaml
+    - ../peripherals/adc/cr2.yaml
+CRC:
+  _include:
+    - ../peripherals/crc/dr.yaml
+DBGMCU:
+  _include:
+    - ../peripherals/dbg/idcode.yaml
+    - ../peripherals/dbg/cr.yaml
+    - ../peripherals/dbg/apb1_fz.yaml
+EXTI:
+  _include:
+    - ../peripherals/exti/imr.yaml
+    - ../peripherals/exti/interrupts-stm32f411.yaml
+FLASH:
+  _include:
+    - ../peripherals/flash/acr.yaml
+    - ../peripherals/flash/keyr.yaml
+    - ../peripherals/flash/sr.yaml
+    - ../peripherals/flash/cr.yaml
+IWDG:
+  _include:
+    - ../peripherals/iwdg/kr.yaml
+    - ../peripherals/iwdg/pr.yaml
+OTG_FS_DEVICE:
+  _include:
+    - ../peripherals/usb_otg_fs/dcfg.yaml
+    - ../peripherals/usb_otg_fs/diep%s.yaml
+OTG_FS_GLOBAL:
+  _include:
+    - ../peripherals/usb_otg_fs/gotgctl.yaml
+    - ../peripherals/usb_otg_fs/gahbcfg.yaml
+    - ../peripherals/usb_otg_fs/dieptxf%s.yaml
+    - ../peripherals/usb_otg_fs/interrupts-stm32f407.yaml
+OTG_FS_HOST:
+  _include:
+    - ../peripherals/usb_otg_fs/hcfg.yaml
+    - ../peripherals/usb_otg_fs/hc%s.yaml
+OTG_FS_PWRCLK:
+  _include:
+    - ../peripherals/usb_otg_fs/pcgcctl.yaml
+PWR:
+  _include:
+    - ../peripherals/pwr/csr.yaml
+    - ../peripherals/pwr/cr-stm32f411.yaml
+RCC:
+  _include:
+    - ../peripherals/rcc/cr.yaml
+    - ../peripherals/rcc/cfgr.yaml
+    - ../peripherals/rcc/ahb1rstr.yaml
+    - ../peripherals/rcc/apb2rstr-stm32f411.yaml
+RTC:
+  _include:
+    - ../peripherals/rtc/tr.yaml
+    - ../peripherals/rtc/cr.yaml
+SDIO:
+  _include:
+    - ../peripherals/sdio/power.yaml
+    - ../peripherals/sdio/cmd.yaml
+SYSCFG:
+  _include:
+    - ../peripherals/syscfg/memrmp.yaml
+    - ../peripherals/syscfg/cmpcr.yaml
+TIM1:
+  _include:
+    - ../peripherals/tim/cr1.yaml
+    - ../peripherals/tim/cr2.yaml
+    - ../peripherals/tim/dier.yaml
+    - ../peripherals/tim/ccmr1_input.yaml
+    - ../peripherals/tim/cnt.yaml
+    - ../peripherals/tim/psc.yaml
+    - ../peripherals/tim/arr.yaml
+    - ../peripherals/tim/ccr%s.yaml
+    - ../peripherals/tim/interrupts-stm32f411.yaml
+TIM10:
+  _include:
+    - ../peripherals/tim/cnt.yaml
+    - ../peripherals/tim/psc.yaml
+    - ../peripherals/tim/arr.yaml
+    - ../peripherals/tim/cr1-stm32f401.yaml
+    - ../peripherals/tim/dier-stm32f401.yaml
+TIM11:
+  _include:
+    - ../peripherals/tim/cnt.yaml
+    - ../peripherals/tim/psc.yaml
+    - ../peripherals/tim/arr.yaml
+    - ../peripherals/tim/cr1-stm32f401.yaml
+    - ../peripherals/tim/dier-stm32f401.yaml
+    - ../peripherals/tim/or.yaml
+TIM2:
+  _include:
+    - ../peripherals/tim/cr1.yaml
+    - ../peripherals/tim/ccmr1_input.yaml
+    - ../peripherals/tim/psc.yaml
+    - ../peripherals/tim/cr2-stm32f401.yaml
+    - ../peripherals/tim/cnt-stm32f401.yaml
+    - ../peripherals/tim/or-stm32f401.yaml
+TIM3:
+  _include:
+    - ../peripherals/tim/cr1.yaml
+    - ../peripherals/tim/ccmr1_input.yaml
+    - ../peripherals/tim/psc.yaml
+    - ../peripherals/tim/arr.yaml
+    - ../peripherals/tim/ccr%s.yaml
+    - ../peripherals/tim/cr2-stm32f401.yaml
+    - ../peripherals/tim/cnt-stm32f401-tim3.yaml
+TIM5:
+  _include:
+    - ../peripherals/tim/cr1.yaml
+    - ../peripherals/tim/ccmr1_input.yaml
+    - ../peripherals/tim/psc.yaml
+    - ../peripherals/tim/cr2-stm32f401.yaml
+    - ../peripherals/tim/cnt-stm32f401.yaml
+    - ../peripherals/tim/or-stm32f401-tim5.yaml
+TIM9:
+  _include:
+    - ../peripherals/tim/ccmr1_input.yaml
+    - ../peripherals/tim/cnt.yaml
+    - ../peripherals/tim/psc.yaml
+    - ../peripherals/tim/arr.yaml
+    - ../peripherals/tim/cr1-stm32f401-tim9.yaml
+USART1:
+  _include:
+    - ../peripherals/usart/sr.yaml
+    - ../peripherals/usart/dr.yaml
+    - ../peripherals/usart/cr3.yaml
+WWDG:
+  _include:
+    - ../peripherals/wwdg/cr.yaml
+DMA1:
+  _include:
+    - ../peripherals/dma/lisr.yaml
+    - ../peripherals/dma/interrupts-stm32f411.yaml
+GPIOH:
+  _include:
+    - ../peripherals/gpio/moder.yaml
+    - ../peripherals/gpio/otyper.yaml
+    - ../peripherals/gpio/ospeedr.yaml
+GPIOB:
+  _include:
+    - ../peripherals/gpio/otyper.yaml
+    - ../peripherals/gpio/moder-stm32f401.yaml
+GPIOA:
+  _include:
+    - ../peripherals/gpio/otyper.yaml
+    - ../peripherals/gpio/ospeedr.yaml
+    - ../peripherals/gpio/moder-stm32f401-gpioa.yaml
+I2C1:
+  _include:
+    - ../peripherals/i2c/cr1.yaml
+    - ../peripherals/i2c/fltr.yaml
+    - ../peripherals/i2c/interrupts.yaml
+SPI1:
+  _include:
+    - ../peripherals/spi/cr1.yaml

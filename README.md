@@ -9,6 +9,7 @@ for those whose vendor publishes no SVD. Register packages in Ada are generated 
 |---|---|---|
 | `avr` | 208 ATmega and ATtiny | 196 from the device files (ATDF) of Microchip, 12 by hand |
 | `rp` | RP2040 and RP2350 | the SVDs in the SDK of Raspberry Pi |
+| `stm32` | STM32F401, F407, F411 and F446 | the SVDs of ST with the corrections of [stm32-rs](https://github.com/stm32-rs/stm32-rs) |
 
 ## What is shared is there once
 
@@ -63,7 +64,7 @@ python3 tools/import_avr.py               # avr, from the packs of Microchip
 ```
 
 ```bash
-python3 tools/import_svd.py rp            # a family whose vendor has SVDs
+python3 tools/import_svd.py rp stm32      # families whose vendor has SVDs
 ```
 
 - **The vendor is wrong:** add a patch. It names its devices, so one file corrects all of them.
@@ -119,6 +120,15 @@ writing. Where the headers are wrong as well, the script has a list. The SVD of 
 registers that only a RISC-V core can reach with CSR instructions, and none of them has the aliases for
 atomic access (XOR at 0x1000, SET at 0x2000, CLR at 0x3000).
 
+For the STM32, the import takes the SVDs of ST, lets svdtools apply the patches of stm32-rs, and makes the
+fragments from the result. CI compares the names and addresses of registers, their bits and the interrupts
+in both directions with the C headers of
+[cmsis_device_f4](https://github.com/STMicroelectronics/cmsis_device_f4), but not access, most reset values
+or the meaning of values: the headers don't have these. They describe all timers together, so a bit that only
+one of them has lost is not found. The differences that remain are in
+`stm32/differences.txt`. What a read changes, which flags are cleared by writing, and some values are in
+`stm32/patches`, mostly from the [HAL of ST](https://github.com/STMicroelectronics/stm32f4xx-hal-driver). One SVD is for several chips, and `STM32F407` is also the one for the STM32F417.
+
 A change of a SVD can also break the packages made from it, so CI makes and compiles those of every
 chip.
 
@@ -137,4 +147,5 @@ Apache-2.0, see `LICENSE`, except for the data in `rp`. Sources of the data:
 | `avr/additions` | fragments of the above; addresses, bits and vectors after avr-libc (Modified BSD) | Apache-2.0 |
 | `avr/patches` | what the header of each file names | Apache-2.0 |
 | `rp` | pico-sdk of Raspberry Pi, commit and SHA-256 in `rp/sources.json` | BSD-3-Clause, see `rp/LICENSE` |
+| `stm32` | SVDs of ST, corrected by stm32-rs (MIT or Apache-2.0), commit in `stm32/sources.json` | Apache-2.0 |
 | `schema/CMSIS-SVD.xsd` | Arm, CMSIS 1.3.9 | Apache-2.0 |

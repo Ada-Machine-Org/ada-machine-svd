@@ -1,0 +1,126 @@
+# SPDX-License-Identifier: Apache-2.0
+# Made by tools/import_svd.py. Do not edit: corrections go into patches/.
+_add:
+  CR:
+    description: power control register
+    addressOffset: 0x0
+    resetValue: 0xc000
+    fields:
+      LPDS: {description: Low-power deep sleep, bitOffset: 0, bitWidth: 1}
+      PDDS: {description: Power down deepsleep, bitOffset: 1, bitWidth: 1}
+      CWUF: {description: Clear wakeup flag, bitOffset: 2, bitWidth: 1}
+      CSBF: {description: Clear standby flag, bitOffset: 3, bitWidth: 1}
+      PVDE: {description: Power voltage detector enable, bitOffset: 4, bitWidth: 1}
+      PLS: {description: PVD level selection, bitOffset: 5, bitWidth: 3, writeConstraint: [0, 7]}
+      DBP: {description: Disable backup domain write protection, bitOffset: 8, bitWidth: 1}
+      FPDS: {description: Flash power down in Stop mode, bitOffset: 9, bitWidth: 1}
+      ADCDC1: {description: ADCDC1, bitOffset: 13, bitWidth: 1, writeConstraint: [0, 1]}
+      VOS: {description: Regulator voltage scaling output selection, bitOffset: 14, bitWidth: 2}
+      ODEN: {description: Over-drive enable, bitOffset: 16, bitWidth: 1}
+      ODSWEN: {description: Over-drive switching enabled, bitOffset: 17, bitWidth: 1}
+      UDEN: {description: Under-drive enable in stop mode, bitOffset: 18, bitWidth: 2}
+      FMSSR: {description: Flash Memory Stop while System Run, bitOffset: 20, bitWidth: 1}
+      FISSR: {description: Flash Interface Stop while System Run, bitOffset: 21, bitWidth: 1}
+      MRUDS: {description: Main regulator in deepsleep under-drive mode, bitOffset: 11, bitWidth: 1}
+      LPUDS: {description: Low-power regulator in deepsleep under-drive mode, bitOffset: 10, bitWidth: 1}
+  CSR:
+    description: power control/status register
+    addressOffset: 0x4
+    resetValue: 0x0
+    fields:
+      WUF: {description: Wakeup flag, bitOffset: 0, bitWidth: 1, access: read-only}
+      SBF: {description: Standby flag, bitOffset: 1, bitWidth: 1, access: read-only}
+      PVDO: {description: PVD output, bitOffset: 2, bitWidth: 1, access: read-only}
+      BRR: {description: Backup regulator ready, bitOffset: 3, bitWidth: 1, access: read-only}
+      EWUP2: {description: Enable WKUP2 pin, bitOffset: 7, bitWidth: 1, access: read-write}
+      EWUP1: {description: Enable WKUP1 pin, bitOffset: 8, bitWidth: 1, access: read-write}
+      BRE: {description: Backup regulator enable, bitOffset: 9, bitWidth: 1, access: read-write}
+      VOSRDY: {description: Regulator voltage scaling output selection ready bit, bitOffset: 14, bitWidth: 1, access: read-only}
+      ODRDY: {description: Over-drive mode ready, bitOffset: 16, bitWidth: 1, access: read-only}
+      ODSWRDY: {description: Over-drive mode switching ready, bitOffset: 17, bitWidth: 1, access: read-only}
+      UDRDY: {description: Under-drive ready flag, bitOffset: 18, bitWidth: 2, access: read-write}
+CR:
+  LPDS:
+    Main: [0, Main voltage regulator ON during Stop mode]
+    LowPower: [1, Low-power voltage regulator ON during Stop mode]
+  PDDS:
+    EnterStop: [0, Enter Stop mode when the CPU enters deepsleep. The regulator status depends on the LPDS bit]
+    EnterStandby: [1, Enter Standby mode when the CPU enters deepsleep]
+  CWUF:
+    _read:
+      Zero: [0, This bit is always read as 0]
+    _write:
+      Clear: [1, "Clear the WUPF Wakeup Flag **after 2 System clock cycles**"]
+  CSBF:
+    _read:
+      Zero: [0, This bit is always read as 0]
+    _write:
+      Clear: [1, Clear the SBF Standby Flag]
+  PVDE:
+    Disabled: [0, PVD disabled]
+    Enabled: [1, PVD enabled]
+  DBP:
+    Protected: [0, Access to RTC and RTC Backup registers and backup SRAM disabled]
+    Writable: [1, Access to RTC and RTC Backup registers and backup SRAM enabled]
+  FPDS:
+    Idle: [0, Flash memory not in power-down when the device is in Stop mode]
+    PowerDown: [1, Flash memory in power-down when the device is in Stop mode]
+  VOS:
+    Scale3: [1, Scale 3 mode]
+    Scale2: [2, Scale 2 mode]
+    Scale1: [3, Scale 1 mode (reset value)]
+  ODEN:
+    Disabled: [0, Over-drive disabled]
+    Enabled: [1, Over-drive enabled]
+  ODSWEN:
+    Disabled: [0, Over-drive switching disabled]
+    Enabled: [1, Over-drive switching enabled]
+  UDEN:
+    Disabled: [0, Under-drive disable]
+    Enabled: [3, Under-drive enable]
+  FMSSR:
+    Standard: [0, Flash standard mode (Default value)]
+    Forced: [1, Flash forced to be in STOP or DeepPower Down mode (depending of FPDS value bit) by hardware]
+  FISSR:
+    Run: [0, Flash Interface clock run (Default value)]
+    "Off": [1, Flash Interface clock off]
+  MRUDS:
+    "On": [0, Main regulator ON when the device is in Stop mode]
+    UnderDrive: [1, Main Regulator in under-drive mode and Flash memory in power-down when the device is in Stop under-drive mode]
+  LPUDS:
+    "On": [0, Low-power regulator ON if LPDS bit is set when the device is in Stop mode]
+    UnderDrive: [1, Low-power regulator in under-drive mode if LPDS bit is set and Flash memory in power-down when the device is in Stop under-drive mode]
+CSR:
+  WUF:
+    NotOccurred: [0, No wakeup event occurred]
+    Occurred: [1, "A wakeup event was received from the WKUP pin or from the RTC alarm (Alarm A or Alarm B), RTC Tamper event, RTC TimeStamp event or RTC Wakeup)"]
+  SBF:
+    InStandby: [0, Device has not been in Standby mode]
+    NotInStandby: [1, Device has been in Standby mode]
+  PVDO:
+    Higher: [0, "Vdd is higher than the PVD threshold selected with the PLS[2:0] bits"]
+    Lower: [1, "Vdd is lower than the PVD threshold selected with the PLS[2:0] bits"]
+  BRR:
+    NotReady: [0, Backup Regulator not ready]
+    Ready: [1, Backup Regulator ready]
+  EWUP2:
+    GPIO: [0, WKUP2 pin is used for general purpose I/O. An event on the WKUP2 pin does not wakeup the device from Standby mode]
+    WakeUp: [1, WKUP2 pin is used for wakeup from Standby mode and forced in input pull down configuration (rising edge on WKUP2 pin wakes-up the system from Standby mode)]
+  EWUP1:
+    GPIO: [0, WKUP1 pin is used for general purpose I/O. An event on the WKUP1 pin does not wakeup the device from Standby mode]
+    WakeUp: [1, WKUP1 pin is used for wakeup from Standby mode and forced in input pull down configuration (rising edge or falling on WKUP pin wakes-up the system from Standby mode)]
+  BRE:
+    Disabled: [0, Backup regulator disabled]
+    Enabled: [1, Backup regulator enabled]
+  VOSRDY:
+    NotReady: [0, Not ready]
+    Ready: [1, Ready]
+  ODRDY:
+    NotReady: [0, Over-drive mode not ready]
+    Ready: [1, Over-drive mode ready]
+  ODSWRDY:
+    NotReady: [0, Over-drive mode is not active]
+    Ready: [1, Over-drive mode is active on digital area on 1.2 V domain]
+  UDRDY:
+    NotReady: [0, Under-drive is disabled]
+    Ready: [3, Under-drive mode is activated in Stop mode]

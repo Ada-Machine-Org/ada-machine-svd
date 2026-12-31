@@ -1,0 +1,47 @@
+# SPDX-License-Identifier: Apache-2.0
+# Made by tools/import_svd.py. Do not edit: corrections go into patches/.
+_add:
+  GAHBCFG:
+    description: OTG_FS AHB configuration register (OTG_FS_GAHBCFG)
+    addressOffset: 0x8
+    resetValue: 0x0
+    fields:
+      GINT: {description: Global interrupt mask, bitOffset: 0, bitWidth: 1}
+      TXFELVL: {description: TxFIFO empty level, bitOffset: 7, bitWidth: 1}
+      PTXFELVL: {description: Periodic TxFIFO empty level, bitOffset: 8, bitWidth: 1}
+  GRSTCTL:
+    description: OTG_FS reset register (OTG_FS_GRSTCTL)
+    addressOffset: 0x10
+    resetValue: 0x20000000
+    fields:
+      CSRST: {description: Core soft reset, bitOffset: 0, bitWidth: 1, access: read-write}
+      HSRST: {description: HCLK soft reset, bitOffset: 1, bitWidth: 1, access: read-write}
+      FCRST: {description: Host frame counter reset, bitOffset: 2, bitWidth: 1, access: read-write}
+      RXFFLSH: {description: RxFIFO flush, bitOffset: 4, bitWidth: 1, access: read-write}
+      TXFFLSH: {description: TxFIFO flush, bitOffset: 5, bitWidth: 1, access: read-write}
+      TXFNUM: {description: TxFIFO number, bitOffset: 6, bitWidth: 5, access: read-write}
+      AHBIDL: {description: AHB master idle, bitOffset: 31, bitWidth: 1, access: read-only}
+  GRXSTSR_Device:
+    description: OTG_FS Receive status debug read(Device mode)
+    addressOffset: 0x1c
+    access: read-only
+    resetValue: 0x0
+    fields:
+      EPNUM: {description: Endpoint number, bitOffset: 0, bitWidth: 4}
+      BCNT: {description: Byte count, bitOffset: 4, bitWidth: 11}
+      DPID: {description: Data PID, bitOffset: 15, bitWidth: 2}
+      PKTSTS: {description: Packet status, bitOffset: 17, bitWidth: 4}
+      FRMNUM: {description: Frame number, bitOffset: 21, bitWidth: 4}
+  GRXFSIZ:
+    description: OTG_FS Receive FIFO size register (OTG_FS_GRXFSIZ)
+    addressOffset: 0x24
+    resetValue: 0x200
+    fields:
+      RXFD: {description: RxFIFO depth, bitOffset: 0, bitWidth: 16}
+  HPTXFSIZ:
+    description: OTG_FS Host periodic transmit FIFO size register (OTG_FS_HPTXFSIZ)
+    addressOffset: 0x100
+    resetValue: 0x2000600
+    fields:
+      PTXSA: {description: Host periodic TxFIFO start address, bitOffset: 0, bitWidth: 16}
+      PTXFSIZ: {description: Host periodic TxFIFO depth, bitOffset: 16, bitWidth: 16}

@@ -1,0 +1,150 @@
+# SPDX-License-Identifier: Apache-2.0
+# Made by tools/import_svd.py. Do not edit: corrections go into patches/.
+_add:
+  SR:
+    description: Status register
+    addressOffset: 0xc
+    resetValue: 0x0
+    fields:
+      EOP: {description: End of operation, bitOffset: 0, bitWidth: 1, access: read-write, modifiedWriteValues: oneToClear}
+      OPERR: {description: Operation error, bitOffset: 1, bitWidth: 1, access: read-write, modifiedWriteValues: oneToClear}
+      WRPERR: {description: Write protection error, bitOffset: 4, bitWidth: 1, access: read-write, modifiedWriteValues: oneToClear}
+      PGAERR: {description: Programming alignment error, bitOffset: 5, bitWidth: 1, access: read-write, modifiedWriteValues: oneToClear}
+      PGPERR: {description: Programming parallelism error, bitOffset: 6, bitWidth: 1, access: read-write, modifiedWriteValues: oneToClear}
+      PGSERR: {description: Programming sequence error, bitOffset: 7, bitWidth: 1, access: read-write, modifiedWriteValues: oneToClear}
+      RDERR: {description: Read Protection Error, bitOffset: 8, bitWidth: 1, access: read-write, modifiedWriteValues: oneToClear}
+      BSY: {description: Busy, bitOffset: 16, bitWidth: 1, access: read-only}
+  CR:
+    description: Control register
+    addressOffset: 0x10
+    resetValue: 0x80000000
+    fields:
+      PG: {description: Programming, bitOffset: 0, bitWidth: 1}
+      SER: {description: Sector Erase, bitOffset: 1, bitWidth: 1}
+      MER: {description: Mass Erase of sectors 0 to 11, bitOffset: 2, bitWidth: 1}
+      SNB: {description: Sector number, bitOffset: 3, bitWidth: 4, writeConstraint: [0, 11]}
+      PSIZE: {description: Program size, bitOffset: 8, bitWidth: 2}
+      STRT: {description: Start, bitOffset: 16, bitWidth: 1}
+      EOPIE: {description: End of operation interrupt enable, bitOffset: 24, bitWidth: 1}
+      ERRIE: {description: Error interrupt enable, bitOffset: 25, bitWidth: 1}
+      LOCK: {description: Lock, bitOffset: 31, bitWidth: 1}
+  OPTCR:
+    description: Flash option control register
+    addressOffset: 0x14
+    resetValue: 0xfffaaed
+    fields:
+      OPTLOCK: {description: Option lock, bitOffset: 0, bitWidth: 1}
+      OPTSTRT: {description: Option start, bitOffset: 1, bitWidth: 1}
+      BOR_LEV: {description: BOR reset Level, bitOffset: 2, bitWidth: 2}
+      WDG_SW: {description: WDG_SW User option bytes, bitOffset: 5, bitWidth: 1}
+      nRST_STOP: {description: nRST_STOP User option bytes, bitOffset: 6, bitWidth: 1}
+      nRST_STDBY: {description: nRST_STDBY User option bytes, bitOffset: 7, bitWidth: 1}
+      RDP: {description: Read protect, bitOffset: 8, bitWidth: 8}
+      SPRMOD: {description: Selection of Protection Mode of nWPRi bits, bitOffset: 31, bitWidth: 1}
+      nWRP%s: {dim: 8, dimIncrement: 0x1, dimIndex: "0-7", description: Not write protect, bitOffset: 16, bitWidth: 1}
+SR:
+  EOP:
+    _read:
+      Inactive: [0, No error]
+      Active: [1, One or more Flash operations has/have completed successfully]
+    _write:
+      Clear: [1, Clear error flag]
+  OPERR:
+    _read:
+      Inactive: [0, No error]
+      Active: [1, A Flash operation request is detected and cannot be run because of parallelism]
+    _write:
+      Clear: [1, Clear error flag]
+  WRPERR:
+    _read:
+      Inactive: [0, No error]
+      Active: [1, The address to be erased/programmed belongs to a write-protected part of the Flash memory]
+    _write:
+      Clear: [1, Clear error flag]
+  PGAERR:
+    _read:
+      Inactive: [0, No error]
+      Active: [1, The data to program cannot be contained in the same 128-bit Flash memory row]
+    _write:
+      Clear: [1, Clear error flag]
+  PGPERR:
+    _read:
+      Inactive: [0, No error]
+      Active: [1, "The size of the access during the program sequence doesn't correspond to the parallelism configuration PSIZE"]
+    _write:
+      Clear: [1, Clear error flag]
+  PGSERR:
+    _read:
+      Inactive: [0, No error]
+      Active: [1, A write access to the Flash memory is performed by the code while the control register has not been correctly configured]
+    _write:
+      Clear: [1, Clear error flag]
+  RDERR:
+    _read:
+      Inactive: [0, No error]
+      Active: [1, A read access through the D-bus is performed to an address belonging to a proprietary readout protected Flash sector]
+    _write:
+      Clear: [1, Clear error flag]
+  BSY:
+    NotBusy: [0, No Flash memory operation ongoing]
+    Busy: [1, Flash memory operation ongoing]
+CR:
+  PG:
+    Program: [1, Flash programming activated]
+  SER:
+    SectorErase: [1, Erase activated for selected sector]
+  MER:
+    MassErase: [1, Erase activated for all user sectors]
+  PSIZE:
+    PSIZE8: [0, Program x8]
+    PSIZE16: [1, Program x16]
+    PSIZE32: [2, Program x32]
+    PSIZE64: [3, Program x64]
+  STRT:
+    Start: [1, Trigger an erase operation]
+  EOPIE:
+    Disabled: [0, End of operation interrupt disabled]
+    Enabled: [1, End of operation interrupt enabled]
+  ERRIE:
+    Disabled: [0, Error interrupt generation disabled]
+    Enabled: [1, Error interrupt generation enabled]
+  LOCK:
+    Unlocked: [0, FLASH_CR register is unlocked]
+    Locked: [1, FLASH_CR register is locked]
+OPTCR:
+  OPTLOCK:
+    _read:
+      Unlocked: [0, The write and erase operations in the Option bytes area are disabled]
+      Locked: [1, The write and erase operations in the Option bytes area are enabled]
+    _write:
+      Set: [1, Lock the FLASH_OPTCR register]
+  OPTSTRT:
+    _read:
+      Complete: [0, Cleared when BSY bit is cleared in SR]
+      Requested: [1, Options modification requested]
+    _write:
+      Set: [1, This bit triggers an options operation when set]
+  BOR_LEV:
+    BOR_Off: [0, Reset threshold level for POR/PDR (around 1.7V)]
+    BOR_Level1: [1, Reset threshold level for VBOR1 (around 2.2 V)]
+    BOR_Level2: [2, Reset threshold level for VBOR2 (around 2.5 V)]
+    BOR_Level3: [3, Reset threshold level for VBOR3 (around 2.8 V)]
+  WDG_SW:
+    Hardware: [0, Hardware watchdog]
+    Software: [1, Software watchdog]
+  nRST_STOP:
+    Reset: [0, Reset generated when entering Stop mode]
+    NoReset: [1, No reset generated]
+  nRST_STDBY:
+    Reset: [0, Reset generated when entering Standby mode]
+    NoReset: [1, No reset generated]
+  RDP:
+    Level0: [170, Read protection not active]
+    Level2: [204, Chip read protection active]
+    Level1: [-1, Read protection of memories active]
+  SPRMOD:
+    Disabled: [0, nWPRi bits used for Write protection on sector i]
+    Enabled: [1, nWPRi bits used for PCROP protection on sector i]
+  nWRP%s:
+    Active: [0, "Write protection active on sector %s"]
+    Inactive: [1, "Write protection inactive on sector %s"]
