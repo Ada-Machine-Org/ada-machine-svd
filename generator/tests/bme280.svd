@@ -1,0 +1,17 @@
+<?xml version="1.0" encoding="utf-8"?>
+<device schemaVersion="1.3" xmlns:xs="http://www.w3.org/2001/XMLSchema-instance" xs:noNamespaceSchemaLocation="CMSIS-SVD.xsd">
+  <vendor>Bosch</vendor><name>BME280</name><version>1.0</version><description>Humidity, pressure and temperature sensor</description>
+  <addressUnitBits>8</addressUnitBits><width>8</width><size>8</size>
+  <cpu><name>other</name><revision>r0p0</revision><endian>big</endian></cpu><peripherals><peripheral><name>MAP</name><baseAddress>0</baseAddress>
+    <registers>
+      <register><name>ID</name><description>Chip</description><addressOffset>0xD0</addressOffset><size>8</size><access>read-only</access><resetValue>0x60</resetValue></register>
+      <register><name>CTRL_MEAS</name><description>Mode</description><addressOffset>0xF4</addressOffset><size>8</size><access>read-write</access><resetValue>0</resetValue>
+        <fields><field><name>MODE</name><bitRange>[1:0]</bitRange></field><field><name>OSRS_P</name><bitRange>[4:2]</bitRange></field><field><name>OSRS_T</name><bitRange>[7:5]</bitRange></field></fields></register>
+      <register><name>PRESS</name><description>Pressure, most significant byte first</description><addressOffset>0xF7</addressOffset><size>24</size><access>read-only</access>
+        <fields><field><name>VALUE</name><bitRange>[23:4]</bitRange></field></fields></register>
+      <register><name>HUM</name><description>Humidity</description><addressOffset>0xFD</addressOffset><size>16</size><access>read-only</access></register>
+      <register><name>DIG_T1_LSB</name><description>Calibration. The low byte is the first here, so this is no register of 16 bits</description><addressOffset>0x88</addressOffset><size>8</size><access>read-only</access></register>
+      <register><name>DIG_T1_MSB</name><addressOffset>0x89</addressOffset><size>8</size><access>read-only</access></register>
+    </registers></peripheral></peripherals>
+  <vendorExtensions><bus kind="i2c spi" order="big"/></vendorExtensions>
+</device>

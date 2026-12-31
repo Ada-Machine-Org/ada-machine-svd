@@ -1,0 +1,358 @@
+# SPDX-License-Identifier: Apache-2.0
+"""Compare the packages that svdgen made with their SVD: check_pac.py SVD DIR
+
+Reads the SVD itself, without the code of the generator. Compares for each register
+the names of the peripheral and of itself, address, size, reset value, access, and
+the names, bits and access of its fields; and the interrupts. A register whose fields
+are over each other is only a number in Ada. It does not compare the names of values,
+and not descriptions.
+"""
+import collections
+import glob
+import re
+import sys
+import xml.etree.ElementTree as E
+
+svd, out = sys.argv[1:3]
+root = E.parse(svd).getroot()
+parent = {c: p for p in root.iter() for c in p}
+
+
+def num(s):
+    s = s.strip().lower().lstrip('+')
+    unit = {'k': 2 ** 10, 'm': 2 ** 20, 'g': 2 ** 30, 't': 2 ** 40}.get(s[-1], 1)
+    s = s[:-1] if unit > 1 else s
+    return unit * (int(s[1:], 2) if s[0] == '#' else int(s, 0) if s[:2] in ('0x', '0b') else int(s))
+
+
+def own(e, tag):
+    return (e.findtext(tag) or '').strip()
+
+
+def names(e):
+    """The name of an element as it is, and those of its copies"""
+    n = own(e, 'name')
+    return [n] + ([fill(n, i) for i in indexes(e)] if '%s' in n and own(e, 'dim') else [])
+
+
+def ends(e, path, whole):
+    if path[-1] not in names(e):
+        return False
+    p = parent[e]
+    while p.tag != 'device' and not own(p, 'name'):
+        p = parent[p]
+    if p.tag == 'device':
+        return len(path) == 1
+    return not whole if len(path) == 1 else ends(p, path[:-1], whole)
+
+
+def base(e):
+    d = e.get('derivedFrom')
+    if not d:
+        return None
+    path = d.split('.')
+    literal = lambda x: own(x, 'name') == path[-1]
+    if len(path) > 1:
+        hits = [x for x in root.iter(e.tag) if x is not e and ends(x, path, True)]
+        if hits:
+            return min(hits, key=lambda x: not literal(x))
+    p = e
+    while p is not root:
+        p = parent[p]
+        for among in list(p), p.iter(e.tag):
+            hits = [x for x in among if x is not e and x.tag == e.tag and ends(x, path, False)]
+            if hits:
+                return min(hits, key=lambda x: not literal(x))
+    sys.exit(f'{svd}: no {d}')
+
+
+def get(e, tag):
+    while e is not None:
+        if own(e, tag):
+            return own(e, tag)
+        e = base(e)
+    return ''
+
+
+def part(e, tag):
+    while e is not None and e.find(tag) is None:
+        e = base(e)
+    return None if e is None else e.find(tag)
+
+
+def fill(s, i):
+    return s.replace('[%s]', i).replace('%s', i)
+
+
+def dim(e):
+    """What has dim, dimIncrement and dimIndex for e, or None"""
+    while e is not None and not own(e, 'dim'):
+        e = base(e) if '%s' in own(e, 'name') else None
+    return e
+
+
+def indexes(e):
+    """What the copies of an element have in place of %s"""
+    d = dim(e)
+    if d is None:
+        return ['']
+    n, s = num(own(d, 'dim')), own(d, 'dimIndex')
+    if m := re.fullmatch(r'(\d+)-(\d+)', s):
+        r = [str(i) for i in range(int(m[1]), int(m[2]) + 1)]
+    elif m := re.fullmatch(r'(\w)-(\w)', s):
+        r = [chr(i) for i in range(ord(m[1]), ord(m[2]) + 1)]
+    else:
+        r = [i.strip() for i in s.split(',')] if s else [str(i) for i in range(n)]
+    assert len(r) == n, f'{n} copies and {s}'
+    return r
+
+
+def copies(e):
+    d = dim(e)
+    step = 0 if d is None else num(own(d, 'dimIncrement') or '0')
+    return [(fill(own(e, 'name'), i), k * step) for k, i in enumerate(indexes(e))]
+
+
+def bits(e):
+    if own(e, 'bitRange'):
+        high, low = own(e, 'bitRange')[1:-1].split(':')
+        return int(low), int(high)
+    if own(e, 'lsb'):
+        return num(own(e, 'lsb')), num(own(e, 'msb'))
+    low, b = num(own(e, 'bitOffset')), base(e)
+    if own(e, 'bitWidth') or b is None:
+        return low, low + num(own(e, 'bitWidth') or '1') - 1
+    return low, low + bits(b)[1] - bits(b)[0]
+
+
+def ada(name):
+    s = re.sub('_+', '_', re.sub(r'\W', '_', name, flags=re.A)).strip('_').lower()
+    return 'n' + s if s[:1].isdigit() else s
+
+
+#  What a comment says that the types can't. A description may have the same words
+REMARKS = {'read-only': 'Read only.', 'write-only': 'Write only.', 'writeonce': 'Write only, and once.',
+           'read-writeonce': 'Can be written once.', 'read-write': ''}
+Register = collections.namedtuple('Register', 'peripheral name array size fields reset aspects remark')
+want = collections.defaultdict(list)
+labels = collections.defaultdict(list)     # Peripheral -> names of its registers, and those of arrays
+width = num(own(root, 'width') or '32')
+
+
+def full(size):
+    return 'Volatile_Full_Access' if size <= width and size in (8, 16, 32, 64) else 'Volatile'
+
+
+def inherit(e, props):
+    return [get(e, t) or p for t, p in zip(('size', 'access', 'resetValue'), props)]
+
+
+def walk(unit, node, address, prefix, props):
+    for e in node:
+        if e.tag not in ('register', 'cluster'):
+            continue
+        mine = inherit(e, props)
+        if '[%s]' in own(e, 'name') and e.tag == 'register':
+            labels[unit].append(ada(prefix + fill(own(e, 'name'), '')))
+        for name, shift in copies(e):
+            at = address + num(get(e, 'addressOffset')) + shift
+            if e.tag == 'cluster':
+                q = e
+                while q.find('register') is None and q.find('cluster') is None:
+                    q = base(q)
+                walk(unit, q, at, prefix + name + '_', mine)
+                continue
+            labels[unit].append(ada(prefix + name))
+            size, access = num(mine[0]), mine[1].lower()
+            reset = num(mine[2]) % 2 ** size
+            fields, matters = [], bool(get(e, 'readAction'))
+            for x in part(e, 'fields') if part(e, 'fields') is not None else ():
+                if x.tag == 'field':
+                    low, high = bits(x)
+                    how = (get(x, 'access') or access).lower()
+                    fields += [(low + s, high + s, ada(n), REMARKS[how] if how != access else '')
+                               for n, s in copies(x)]
+                    matters |= bool(get(x, 'readAction'))
+            fields.sort()
+            if any(a[1] >= b[0] for a, b in zip(fields, fields[1:])):
+                fields = []
+            readable = access not in ('write-only', 'writeonce')
+            matters &= readable
+            aspects = {full(size), 'Import', 'Async_Writers'}
+            aspects |= {'Effective_Reads'} if matters else set()
+            aspects |= {'Async_Readers', 'Effective_Writes'} if matters or access != 'read-only' else set()
+            want[at].append(Register(
+                unit, ada(prefix + name), ada(prefix + fill(own(e, 'name'), '')), size, fields, reset, aspects,
+                REMARKS[access]))
+
+
+inherited = inherit(root, ['32', 'read-write', '0'])
+for p in root.iter('peripheral'):
+    r = part(p, 'registers')
+    for name, shift in copies(p):
+        if r is not None:
+            walk(ada(name), r, num(own(p, 'baseAddress')) + shift, '', inherit(p, inherited))
+
+got = collections.defaultdict(list)
+
+
+def hexadecimal(s):
+    return int(s.split('#')[1].replace('_', ''), 16)
+
+
+def said(text):
+    return re.sub(r'\s+', ' ', re.sub(r'^ *-- ', '', text, flags=re.M))
+
+
+def records(text):
+    """Name -> size, and fields with their bits and defaults"""
+    result = {}
+    for m in re.finditer(r'type (\w+) is record (.*?) end record with (.*?); for \1 use record (.*?) end record;', text):
+        size = int(re.search(r'\bObject_Size => (\d+)', m[3])[1])
+        place = {n: (int(a), int(b)) for n, a, b in re.findall(r'(\w+) at 0 range (\d+) \.\. (\d+);', m[4])}
+        reset, fields = 0, []
+        for n, t, v, c in re.findall(r'(\w+) : (\w+) := (.*?);(?: <(\d+)>)?', m[2]):
+            low, high = place.pop(n)
+            value = {'False': 0, 'True': 1}[v] if v in ('False', 'True') else hexadecimal(v)
+            assert value < 2 ** (high - low + 1), n
+            assert widths[t] == high - low + 1, (n, t)
+            reset |= value << low
+            #  A field, or only what is between two
+            gap = re.fullmatch(rf'Reserved_{low}(_\d+)?', n) and t == f'Bits_{high - low + 1}'
+            fields.append((low, high, n.lower(), comments[int(c)] if c else '', bool(gap)))
+        assert not place
+        result[m[1]] = size, sorted(fields), reset
+    return result
+
+
+def types(text):
+    """Name -> bits, from how many values it has"""
+    result = {'Boolean': 1}
+    for n, bits, size in re.findall(r'type (\w+) is mod 2 \*\* (\d+) with Size => (\d+);', text):
+        result[n] = int(bits)
+        assert bits == size, n
+    for n, bits in re.findall(r'subtype (\w+) is Interfaces\.Unsigned_(\d+);', text):
+        result[n] = int(bits)
+    for n, literals, size in re.findall(r'type (\w+) is \(([^)]*)\) with Size => (\d+);', text):
+        assert literals.count(',') + 1 == 2 ** int(size), n
+        result[n] = int(size)
+    for n, bits in result.items():
+        assert not re.fullmatch(r'Bits_\d+', n) or n == f'Bits_{bits}', n
+    return result
+
+
+comments = []
+
+
+def strip(m):
+    """Comments that belong together become a number, so that nothing in them looks like Ada"""
+    comments.append(said(m[0]))
+    return f' <{len(comments) - 1}>\n'
+
+
+def read(path):
+    text = re.sub(r'(^ *--.*\n)+', strip, open(path).read(), flags=re.M)
+    return re.sub(r'\s+', ' ', text).replace('( ', '(')
+
+
+texts = {g: read(g) for g in sorted(glob.glob(out + '/*.ads'))}
+common = {}
+for t in texts.values():
+    common |= {n: b for n, b in types(t).items() if re.fullmatch(r'Bits_\d+', n)}
+for t in texts.values():
+    widths = common | types(re.sub(r' <\d+>', '', t))
+    record = records(t)
+    t = re.sub(r'(?<!;) <\d+>', '', t)
+    unit = re.search(r'package [\w.]*?(\w+) with SPARK_Mode', t)[1].lower()
+    element = {n: (b, a) for n, b, a in re.findall(r'type (\w+) is new (\w+) with (\w+);', t)}
+    array = {n: (int(c) + 1, e, int(s)) for n, c, e, s in re.findall(
+        r'type (\w+) is array \(0 \.\. (\d+)\) of (\w+) with Component_Size => (\d+);', t)}
+    bases = [(n.lower(), hexadecimal(x))
+             for n, x in re.findall(r'package (\w+) is new Instance \((16#[0-9A-F_]+#)\)', t)]
+    for name, kind, aspects, address, remark in re.findall(
+            r"(\w+) : (\w+) with ([^;]*?), Address => System'To_Address \((.*?)\)[^;]*;(?: <(\d+)>)?", t):
+        remark = comments[int(remark)] if remark else ''
+        aspects = set(aspects.split(', '))
+        count, step = 1, 0
+        if kind in array:
+            count, e, step = array[kind]
+            kind, whole = element[e]
+            aspects = aspects - {'Volatile'} | {whole}
+        if kind in record:
+            size, fields, reset = record[kind]
+        else:
+            size, fields = widths[kind], []
+            reset = re.search(r'Reset value (16#[0-9A-F_]+#)\.$', remark.strip())
+            reset = hexadecimal(reset[1]) if reset else 0
+        assert not step or step == size
+        for u, b in bases if 'Base' in address else [(unit, 0)]:
+            for k in range(count):
+                got[b + hexadecimal(address) + k * step // 8].append(
+                    (Register(u, name.lower(), None, size, fields, reset, aspects, remark), count))
+
+
+def stem(name):
+    return re.sub(r'(_k|_\d+)*$', '', name)
+
+
+def like(mine, theirs, others):
+    """mine, with _K for a reserved word. _2 only if another name is near, or a type may have it"""
+    if mine in (theirs, theirs + '_k'):
+        return True
+    near = sum(stem(n) == stem(theirs) for n in others) > 1 or re.search(
+        r'(_field|_register|_element|_array|_address|^reserved_\d+|^interrupts)(_k|_\d+)*$', theirs)
+    return bool(near) and re.fullmatch(re.escape(theirs) + r'(_k)?_\d+', mine) is not None
+
+
+units = [ada(n) for p in root.iter('peripheral') for n, _ in copies(p)]
+
+
+def same(w, g, count):
+    if not like(g.peripheral, w.peripheral, units):
+        return False
+    names = labels[w.peripheral]
+    if not (like(g.name, w.array, names) if count > 1 else like(g.name, w.name, names)):
+        return False
+    if (w.size, w.aspects, w.reset) != (g.size, g.aspects, g.reset) or w.remark not in g.remark:
+        return False
+    #  A field of the chip may have the name of a gap
+    bits = {f[:2] for f in w.fields}
+    fields = [f for f in g.fields if not f[4] or f[:2] in bits]
+    if len(w.fields) < 2 and len(fields) < 2 and all(f[:2] == (0, w.size - 1) for f in w.fields + fields):
+        #  One field that fills the register is no record, except for 24 bits
+        return all(f[3] in g.remark + ''.join(x[3] for x in fields) for f in w.fields)
+    names = [f[2] for f in w.fields]
+    return len(w.fields) == len(fields) and all(
+        a[:2] == b[:2] and like(b[2], a[2], names) and a[3] in b[3] for a, b in zip(w.fields, fields))
+
+
+bad = []
+for at in sorted(want.keys() | got.keys()):
+    rest = list(got.get(at, []))
+    for w in want.get(at, []):
+        hit = next((g for g in rest if same(w, *g)), None)
+        if hit is None:
+            bad.append(f'{at:#x}: {w} is not among {[g[0] for g in rest]}')
+        else:
+            rest.remove(hit)
+    bad += [f'{at:#x}: {g[0]} is not in the SVD' for g in rest] if not bad else []
+
+numbers = set()
+for p in root.iter('peripheral'):
+    for i in p.findall('interrupt'):
+        numbers |= {(fill(own(i, 'name'), x), num(own(i, 'value'))) for x in indexes(p)}
+numbers = sorted((ada(n), v) for n, v in numbers)
+made = []
+for g in glob.glob(out + '/*-interrupts.ads'):
+    made = [(n.lower(), int(v)) for n, v in re.findall(r'(\w+)\s+: constant :=\s+(\d+);', open(g).read())]
+for n, v in numbers:
+    hit = next((m for m in made if m[1] == v and like(m[0], n, [x for x, _ in numbers])), None)
+    if hit is None:
+        bad.append(f'interrupt {n} {v} is missing')
+    else:
+        made.remove(hit)
+bad += [f'interrupt {m} is not in the SVD' for m in made]
+
+print(f"{svd.split('/')[-1]}: {sum(map(len, want.values()))} registers, {len(numbers)} interrupts, {len(bad)} wrong")
+print('\n'.join(bad[:4]))
+sys.exit(bool(bad) or not want)
