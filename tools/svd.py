@@ -159,7 +159,7 @@ class Family:
             if more.keys() & self.memories.keys():
                 raise Failed(f'{path}/{f}: {" ".join(more.keys() & self.memories.keys())} is in memories.yaml')
             self.memories.update(more)
-        if self.memories.keys() != self.devices.keys():
+        if self.memories and self.memories.keys() != self.devices.keys():
             raise Failed(f'{self.name}: memories without device, or device without memories: '
                          f'{" ".join(sorted(self.memories.keys() ^ self.devices.keys()))}')
         for p in sorted(glob.glob(f'{path}/patches/*.yaml')):
@@ -177,7 +177,8 @@ class Family:
     def vendor(self, dev):
         """The SVD without the patches"""
         root = svdtools_patch(self.devices[dev])
-        root.append(fragments.extensions(self.memories[dev]))
+        if dev in self.memories:
+            root.append(fragments.extensions(self.memories[dev]))
         return root
 
     def device(self, dev):
@@ -196,7 +197,8 @@ class Family:
                 root = svdtools_patch(f'{t}/patch.yaml')
             if fragments.peripherals(root) == before:
                 raise Failed(f'{p}: changes nothing in {dev}')
-        root.append(more)
+        if more is not None:
+            root.append(more)
         return root
 
     def deleted(self, path, before):
@@ -318,7 +320,7 @@ def plausible(path):
     for (a, size, _), (b, _, _) in zip(data, data[1:]):
         if a + size != b and not (a + size < b and size and 'AVR8X' in root.findtext('description')):
             out.append(f'data space: {a:#x} with {size:#x} bytes, and then {b:#x}')
-    if min((m[0] for m in spaces.get('flash', ())), default=1):
+    if spaces and min((m[0] for m in spaces.get('flash', ())), default=1):
         out.append('no flash at 0')
     return [f'{os.path.basename(path)}: {x}' for x in out]
 
@@ -337,7 +339,7 @@ def check(directory):
                     bad += [f'{d}/{n}: svdtools ignores {x}' for x in ignored(y)]
                     bad += [f'{d}/{n}: svdtools does not know {x}' for x in
                             (unknown(y, kind) if not n.startswith('memories') else ())]
-                elif not n.endswith(('.svd', '.json', '.txt')):
+                elif not n.endswith(('.svd', '.json', '.txt')) and n != 'LICENSE':
                     bad.append(f'{d}/{n}: what is this?')
     paths = build([], directory)
     try:

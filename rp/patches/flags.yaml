@@ -1,0 +1,34 @@
+# SPDX-License-Identifier: BSD-3-Clause
+# source: The descriptions in the SVD itself: "Write any value to clear", or for SYST_CVR
+#   "Writing to it with any value clears the register". For UARTRSR: Arm, PrimeCell UART
+#   (PL011) Technical Reference Manual, UARTECR.
+#   The SVD says oneToClear or nothing, but it does not matter what is written.
+# status: unverified
+# owner: Ada-Machine-Org
+# devices: rp2040 rp2350
+BUSCTRL:
+  "PERFCTR?":
+    _modify:
+      "PERFCTR?": {modifiedWriteValues: clear}
+DMA:
+  "CH*_DBG_CTDREQ":
+    _modify:
+      "CH*_DBG_CTDREQ": {modifiedWriteValues: clear}
+PPB:
+  SYST_CVR:
+    _modify:
+      CURRENT: {modifiedWriteValues: clear}
+UART0:
+  UARTRSR:
+    _modify:
+      OE: {modifiedWriteValues: clear}
+      BE: {modifiedWriteValues: clear}
+      PE: {modifiedWriteValues: clear}
+      FE: {modifiedWriteValues: clear}
+XIP_CTRL:
+  CTR_HIT:
+    _modify:
+      CTR_HIT: {modifiedWriteValues: clear}
+  CTR_ACC:
+    _modify:
+      CTR_ACC: {modifiedWriteValues: clear}

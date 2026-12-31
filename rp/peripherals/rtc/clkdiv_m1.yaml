@@ -1,0 +1,102 @@
+# SPDX-License-Identifier: BSD-3-Clause
+# Made by tools/import_svd.py. Do not edit: corrections go into patches/.
+_add:
+  CLKDIV_M1:
+    description: Divider minus 1 for the 1 second counter. Safe to change the value when RTC is not enabled.
+    addressOffset: 0x0
+    resetValue: 0x0
+    fields:
+      CLKDIV_M1: {bitOffset: 0, bitWidth: 16, access: read-write}
+  SETUP_0:
+    description: RTC setup register 0
+    addressOffset: 0x4
+    resetValue: 0x0
+    fields:
+      YEAR: {description: Year, bitOffset: 12, bitWidth: 12, access: read-write}
+      MONTH: {description: Month (1..12), bitOffset: 8, bitWidth: 4, access: read-write}
+      DAY: {description: Day of the month (1..31), bitOffset: 0, bitWidth: 5, access: read-write}
+  SETUP_1:
+    description: RTC setup register 1
+    addressOffset: 0x8
+    resetValue: 0x0
+    fields:
+      DOTW: {description: "Day of the week: 1-Monday...0-Sunday ISO 8601 mod 7", bitOffset: 24, bitWidth: 3, access: read-write}
+      HOUR: {description: Hours, bitOffset: 16, bitWidth: 5, access: read-write}
+      MIN: {description: Minutes, bitOffset: 8, bitWidth: 6, access: read-write}
+      SEC: {description: Seconds, bitOffset: 0, bitWidth: 6, access: read-write}
+  CTRL:
+    description: RTC Control and status
+    addressOffset: 0xc
+    resetValue: 0x0
+    fields:
+      FORCE_NOTLEAPYEAR: {description: "If set, leapyear is forced off. Useful for years divisible by 100 but not by 400", bitOffset: 8, bitWidth: 1, access: read-write}
+      LOAD: {description: Load RTC, bitOffset: 4, bitWidth: 1, access: read-write, modifiedWriteValues: oneToClear}
+      RTC_ACTIVE: {description: RTC enabled (running), bitOffset: 1, bitWidth: 1, access: read-only}
+      RTC_ENABLE: {description: Enable RTC, bitOffset: 0, bitWidth: 1, access: read-write}
+  IRQ_SETUP_0:
+    description: Interrupt setup register 0
+    addressOffset: 0x10
+    resetValue: 0x0
+    fields:
+      MATCH_ACTIVE: {bitOffset: 29, bitWidth: 1, access: read-only}
+      MATCH_ENA: {description: "Global match enable. Don't change any other value while this one is enabled", bitOffset: 28, bitWidth: 1, access: read-write}
+      YEAR_ENA: {description: Enable year matching, bitOffset: 26, bitWidth: 1, access: read-write}
+      MONTH_ENA: {description: Enable month matching, bitOffset: 25, bitWidth: 1, access: read-write}
+      DAY_ENA: {description: Enable day matching, bitOffset: 24, bitWidth: 1, access: read-write}
+      YEAR: {description: Year, bitOffset: 12, bitWidth: 12, access: read-write}
+      MONTH: {description: Month (1..12), bitOffset: 8, bitWidth: 4, access: read-write}
+      DAY: {description: Day of the month (1..31), bitOffset: 0, bitWidth: 5, access: read-write}
+  IRQ_SETUP_1:
+    description: Interrupt setup register 1
+    addressOffset: 0x14
+    resetValue: 0x0
+    fields:
+      DOTW_ENA: {description: Enable day of the week matching, bitOffset: 31, bitWidth: 1, access: read-write}
+      HOUR_ENA: {description: Enable hour matching, bitOffset: 30, bitWidth: 1, access: read-write}
+      MIN_ENA: {description: Enable minute matching, bitOffset: 29, bitWidth: 1, access: read-write}
+      SEC_ENA: {description: Enable second matching, bitOffset: 28, bitWidth: 1, access: read-write}
+      DOTW: {description: Day of the week, bitOffset: 24, bitWidth: 3, access: read-write}
+      HOUR: {description: Hours, bitOffset: 16, bitWidth: 5, access: read-write}
+      MIN: {description: Minutes, bitOffset: 8, bitWidth: 6, access: read-write}
+      SEC: {description: Seconds, bitOffset: 0, bitWidth: 6, access: read-write}
+  RTC_1:
+    description: RTC register 1.
+    addressOffset: 0x18
+    resetValue: 0x0
+    fields:
+      YEAR: {description: Year, bitOffset: 12, bitWidth: 12, access: read-only}
+      MONTH: {description: Month (1..12), bitOffset: 8, bitWidth: 4, access: read-only}
+      DAY: {description: Day of the month (1..31), bitOffset: 0, bitWidth: 5, access: read-only}
+  RTC_0:
+    description: "RTC register 0 Read this before RTC 1!"
+    addressOffset: 0x1c
+    resetValue: 0x0
+    fields:
+      DOTW: {description: Day of the week, bitOffset: 24, bitWidth: 3, access: read-only, readAction: modify}
+      HOUR: {description: Hours, bitOffset: 16, bitWidth: 5, access: read-only, readAction: modify}
+      MIN: {description: Minutes, bitOffset: 8, bitWidth: 6, access: read-only, readAction: modify}
+      SEC: {description: Seconds, bitOffset: 0, bitWidth: 6, access: read-only, readAction: modify}
+  INTR:
+    description: Raw Interrupts
+    addressOffset: 0x20
+    resetValue: 0x0
+    fields:
+      RTC: {bitOffset: 0, bitWidth: 1, access: read-only}
+  INTE:
+    description: Interrupt Enable
+    addressOffset: 0x24
+    resetValue: 0x0
+    fields:
+      RTC: {bitOffset: 0, bitWidth: 1, access: read-write}
+  INTF:
+    description: Interrupt Force
+    addressOffset: 0x28
+    resetValue: 0x0
+    fields:
+      RTC: {bitOffset: 0, bitWidth: 1, access: read-write}
+  INTS:
+    description: "Interrupt status after masking & forcing"
+    addressOffset: 0x2c
+    resetValue: 0x0
+    fields:
+      RTC: {bitOffset: 0, bitWidth: 1, access: read-only}

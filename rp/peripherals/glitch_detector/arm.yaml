@@ -1,0 +1,60 @@
+# SPDX-License-Identifier: BSD-3-Clause
+# Made by tools/import_svd.py. Do not edit: corrections go into patches/.
+_add:
+  ARM:
+    description: "Forcibly arm the glitch detectors, if they are not already armed by OTP. When armed, any individual detector trigger will cause a restart of the switched core power domain's power-on reset state machine. Glitch detector triggers are recorded accumulatively in TRIG_STATUS. If the system is reset by a glitch detector trigger, this is recorded in POWMAN_CHIP_RESET. This register is Secure read/write only."
+    addressOffset: 0x0
+    resetValue: 0x5bad
+    fields:
+      ARM: {bitOffset: 0, bitWidth: 16, access: read-write}
+  DISARM:
+    addressOffset: 0x4
+    resetValue: 0x0
+    fields:
+      DISARM: {description: "Forcibly disarm the glitch detectors, if they are armed by OTP. Ignored if ARM is YES. This register is Secure read/write only.", bitOffset: 0, bitWidth: 16, access: read-write}
+  SENSITIVITY:
+    description: Adjust the sensitivity of glitch detectors to values other than their OTP-provided defaults. This register is Secure read/write only.
+    addressOffset: 0x8
+    resetValue: 0x0
+    fields:
+      DEFAULT: {bitOffset: 24, bitWidth: 8, access: read-write}
+      DET3_INV: {description: "Must be the inverse of DET3, else the default value is used.", bitOffset: 14, bitWidth: 2, access: read-write}
+      DET2_INV: {description: "Must be the inverse of DET2, else the default value is used.", bitOffset: 12, bitWidth: 2, access: read-write}
+      DET1_INV: {description: "Must be the inverse of DET1, else the default value is used.", bitOffset: 10, bitWidth: 2, access: read-write}
+      DET0_INV: {description: "Must be the inverse of DET0, else the default value is used.", bitOffset: 8, bitWidth: 2, access: read-write}
+      DET3: {description: Set sensitivity for detector 3. Higher values are more sensitive., bitOffset: 6, bitWidth: 2, access: read-write}
+      DET2: {description: Set sensitivity for detector 2. Higher values are more sensitive., bitOffset: 4, bitWidth: 2, access: read-write}
+      DET1: {description: Set sensitivity for detector 1. Higher values are more sensitive., bitOffset: 2, bitWidth: 2, access: read-write}
+      DET0: {description: Set sensitivity for detector 0. Higher values are more sensitive., bitOffset: 0, bitWidth: 2, access: read-write}
+  LOCK:
+    addressOffset: 0xc
+    resetValue: 0x0
+    fields:
+      LOCK: {description: "Write any nonzero value to disable writes to ARM, DISARM, SENSITIVITY and LOCK. This register is Secure read/write only.", bitOffset: 0, bitWidth: 8, access: read-write}
+  TRIG_STATUS:
+    description: Set when a detector output triggers. Write-1-clear. (May immediately return high if the detector remains in a failed state. Detectors can only be cleared by a full reset of the switched core power domain.) This register is Secure read/write only.
+    addressOffset: 0x10
+    resetValue: 0x0
+    fields:
+      DET3: {bitOffset: 3, bitWidth: 1, access: read-write, modifiedWriteValues: oneToClear}
+      DET2: {bitOffset: 2, bitWidth: 1, access: read-write, modifiedWriteValues: oneToClear}
+      DET1: {bitOffset: 1, bitWidth: 1, access: read-write, modifiedWriteValues: oneToClear}
+      DET0: {bitOffset: 0, bitWidth: 1, access: read-write, modifiedWriteValues: oneToClear}
+  TRIG_FORCE:
+    description: "Simulate the firing of one or more detectors. Writing ones to this register will set the matching bits in STATUS_TRIG. If the glitch detectors are currently armed, writing ones will also immediately reset the switched core power domain, and set the reset reason latches in POWMAN_CHIP_RESET to indicate a glitch detector resets. This register is Secure read/write only."
+    addressOffset: 0x14
+    resetValue: 0x0
+    fields:
+      TRIG_FORCE: {bitOffset: 0, bitWidth: 4, access: read-write, modifiedWriteValues: oneToClear}
+ARM:
+  ARM:
+    "no": [23469, Do not force the glitch detectors to be armed]
+    "yes": [0, Force the glitch detectors to be armed. (Any value other than ARM_NO counts as YES)]
+DISARM:
+  DISARM:
+    "no": [0, Do not disarm the glitch detectors. (Any value other than DISARM_YES counts as NO)]
+    "yes": [56495, Disarm the glitch detectors]
+SENSITIVITY:
+  DEFAULT:
+    "yes": [0, Use the default sensitivity configured in OTP for all detectors. (Any value other than DEFAULT_NO counts as YES)]
+    "no": [222, Do not use the default sensitivity configured in OTP. Instead use the value from this register.]

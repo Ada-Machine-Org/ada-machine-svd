@@ -1,0 +1,44 @@
+# SPDX-License-Identifier: BSD-3-Clause
+# Made by tools/import_svd.py. Do not edit: corrections go into patches/.
+_add:
+  _interrupts:
+    TIMER_IRQ_0: {value: 0}
+    TIMER_IRQ_1: {value: 1}
+    TIMER_IRQ_2: {value: 2}
+    TIMER_IRQ_3: {value: 3}
+  INTR:
+    description: Raw Interrupts
+    addressOffset: 0x34
+    resetValue: 0x0
+    fields:
+      ALARM_3: {bitOffset: 3, bitWidth: 1, access: read-write, modifiedWriteValues: oneToClear}
+      ALARM_2: {bitOffset: 2, bitWidth: 1, access: read-write, modifiedWriteValues: oneToClear}
+      ALARM_1: {bitOffset: 1, bitWidth: 1, access: read-write, modifiedWriteValues: oneToClear}
+      ALARM_0: {bitOffset: 0, bitWidth: 1, access: read-write, modifiedWriteValues: oneToClear}
+  INTE:
+    description: Interrupt Enable
+    addressOffset: 0x38
+    resetValue: 0x0
+    fields:
+      ALARM_3: {bitOffset: 3, bitWidth: 1, access: read-write}
+      ALARM_2: {bitOffset: 2, bitWidth: 1, access: read-write}
+      ALARM_1: {bitOffset: 1, bitWidth: 1, access: read-write}
+      ALARM_0: {bitOffset: 0, bitWidth: 1, access: read-write}
+  INTF:
+    description: Interrupt Force
+    addressOffset: 0x3c
+    resetValue: 0x0
+    fields:
+      ALARM_3: {bitOffset: 3, bitWidth: 1, access: read-write}
+      ALARM_2: {bitOffset: 2, bitWidth: 1, access: read-write}
+      ALARM_1: {bitOffset: 1, bitWidth: 1, access: read-write}
+      ALARM_0: {bitOffset: 0, bitWidth: 1, access: read-write}
+  INTS:
+    description: "Interrupt status after masking & forcing"
+    addressOffset: 0x40
+    resetValue: 0x0
+    fields:
+      ALARM_3: {bitOffset: 3, bitWidth: 1, access: read-only}
+      ALARM_2: {bitOffset: 2, bitWidth: 1, access: read-only}
+      ALARM_1: {bitOffset: 1, bitWidth: 1, access: read-only}
+      ALARM_0: {bitOffset: 0, bitWidth: 1, access: read-only}

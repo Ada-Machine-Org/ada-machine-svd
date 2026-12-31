@@ -1,0 +1,396 @@
+# SPDX-License-Identifier: BSD-3-Clause
+# Made by tools/import_svd.py. Do not edit: corrections go into patches/.
+_add:
+  CPUID:
+    description: Processor core identifier
+    addressOffset: 0x0
+    resetMask: 0x0
+    fields:
+      CPUID: {description: "Value is 0 when read from processor core 0, and 1 when read from processor core 1.", bitOffset: 0, bitWidth: 32, access: read-only}
+  FIFO_ST:
+    description: "Status register for inter-core FIFOs (mailboxes). There is one FIFO in the core 0 -> core 1 direction, and one core 1 -> core 0. Both are 32 bits wide and 8 words deep. Core 0 can see the read side of the 1->0 FIFO (RX), and the write side of 0->1 FIFO (TX). Core 1 can see the read side of the 0->1 FIFO (RX), and the write side of 1->0 FIFO (TX). The SIO IRQ for each core is the logical OR of the VLD, WOF and ROE fields of its FIFO_ST register."
+    addressOffset: 0x50
+    resetValue: 0x2
+    fields:
+      ROE: {description: Sticky flag indicating the RX FIFO was read when empty. This read was ignored by the FIFO., bitOffset: 3, bitWidth: 1, access: read-write, modifiedWriteValues: oneToClear}
+      WOF: {description: Sticky flag indicating the TX FIFO was written when full. This write was ignored by the FIFO., bitOffset: 2, bitWidth: 1, access: read-write, modifiedWriteValues: oneToClear}
+      RDY: {description: "Value is 1 if this core's TX FIFO is not full (i.e. if FIFO_WR is ready for more data)", bitOffset: 1, bitWidth: 1, access: read-only}
+      VLD: {description: "Value is 1 if this core's RX FIFO is not empty (i.e. if FIFO_RD is valid)", bitOffset: 0, bitWidth: 1, access: read-only}
+  FIFO_WR:
+    description: "Write access to this core's TX FIFO"
+    addressOffset: 0x54
+    resetValue: 0x0
+    fields:
+      FIFO_WR: {bitOffset: 0, bitWidth: 32, access: write-only}
+  FIFO_RD:
+    description: "Read access to this core's RX FIFO"
+    addressOffset: 0x58
+    resetMask: 0x0
+    fields:
+      FIFO_RD: {bitOffset: 0, bitWidth: 32, access: read-only, readAction: modify}
+  SPINLOCK_ST:
+    description: "Spinlock state A bitmap containing the state of all 32 spinlocks (1=locked). Mainly intended for debugging."
+    addressOffset: 0x5c
+    resetValue: 0x0
+    fields:
+      SPINLOCK_ST: {bitOffset: 0, bitWidth: 32, access: read-only}
+  INTERP0_ACCUM0:
+    description: Read/write access to accumulator 0
+    addressOffset: 0x80
+    resetValue: 0x0
+    fields:
+      INTERP0_ACCUM0: {bitOffset: 0, bitWidth: 32, access: read-write}
+  INTERP0_ACCUM1:
+    description: Read/write access to accumulator 1
+    addressOffset: 0x84
+    resetValue: 0x0
+    fields:
+      INTERP0_ACCUM1: {bitOffset: 0, bitWidth: 32, access: read-write}
+  INTERP0_BASE0:
+    description: Read/write access to BASE0 register.
+    addressOffset: 0x88
+    resetValue: 0x0
+    fields:
+      INTERP0_BASE0: {bitOffset: 0, bitWidth: 32, access: read-write}
+  INTERP0_BASE1:
+    description: Read/write access to BASE1 register.
+    addressOffset: 0x8c
+    resetValue: 0x0
+    fields:
+      INTERP0_BASE1: {bitOffset: 0, bitWidth: 32, access: read-write}
+  INTERP0_BASE2:
+    description: Read/write access to BASE2 register.
+    addressOffset: 0x90
+    resetValue: 0x0
+    fields:
+      INTERP0_BASE2: {bitOffset: 0, bitWidth: 32, access: read-write}
+  INTERP0_POP_LANE0:
+    description: "Read LANE0 result, and simultaneously write lane results to both accumulators (POP)."
+    addressOffset: 0x94
+    resetValue: 0x0
+    fields:
+      INTERP0_POP_LANE0: {bitOffset: 0, bitWidth: 32, access: read-only}
+  INTERP0_POP_LANE1:
+    description: "Read LANE1 result, and simultaneously write lane results to both accumulators (POP)."
+    addressOffset: 0x98
+    resetValue: 0x0
+    fields:
+      INTERP0_POP_LANE1: {bitOffset: 0, bitWidth: 32, access: read-only}
+  INTERP0_POP_FULL:
+    description: "Read FULL result, and simultaneously write lane results to both accumulators (POP)."
+    addressOffset: 0x9c
+    resetValue: 0x0
+    fields:
+      INTERP0_POP_FULL: {bitOffset: 0, bitWidth: 32, access: read-only}
+  INTERP0_PEEK_LANE0:
+    description: "Read LANE0 result, without altering any internal state (PEEK)."
+    addressOffset: 0xa0
+    resetValue: 0x0
+    fields:
+      INTERP0_PEEK_LANE0: {bitOffset: 0, bitWidth: 32, access: read-only}
+  INTERP0_PEEK_LANE1:
+    description: "Read LANE1 result, without altering any internal state (PEEK)."
+    addressOffset: 0xa4
+    resetValue: 0x0
+    fields:
+      INTERP0_PEEK_LANE1: {bitOffset: 0, bitWidth: 32, access: read-only}
+  INTERP0_PEEK_FULL:
+    description: "Read FULL result, without altering any internal state (PEEK)."
+    addressOffset: 0xa8
+    resetValue: 0x0
+    fields:
+      INTERP0_PEEK_FULL: {bitOffset: 0, bitWidth: 32, access: read-only}
+  INTERP0_ACCUM0_ADD:
+    description: "Values written here are atomically added to ACCUM0 Reading yields lane 0's raw shift and mask value (BASE0 not added)."
+    addressOffset: 0xb4
+    resetValue: 0x0
+    fields:
+      INTERP0_ACCUM0_ADD: {bitOffset: 0, bitWidth: 24, access: read-write}
+  INTERP0_ACCUM1_ADD:
+    description: "Values written here are atomically added to ACCUM1 Reading yields lane 1's raw shift and mask value (BASE1 not added)."
+    addressOffset: 0xb8
+    resetValue: 0x0
+    fields:
+      INTERP0_ACCUM1_ADD: {bitOffset: 0, bitWidth: 24, access: read-write}
+  INTERP0_BASE_1AND0:
+    description: "On write, the lower 16 bits go to BASE0, upper bits to BASE1 simultaneously. Each half is sign-extended to 32 bits if that lane's SIGNED flag is set."
+    addressOffset: 0xbc
+    resetValue: 0x0
+    fields:
+      INTERP0_BASE_1AND0: {bitOffset: 0, bitWidth: 32, access: write-only}
+  INTERP1_ACCUM0:
+    description: Read/write access to accumulator 0
+    addressOffset: 0xc0
+    resetValue: 0x0
+    fields:
+      INTERP1_ACCUM0: {bitOffset: 0, bitWidth: 32, access: read-write}
+  INTERP1_ACCUM1:
+    description: Read/write access to accumulator 1
+    addressOffset: 0xc4
+    resetValue: 0x0
+    fields:
+      INTERP1_ACCUM1: {bitOffset: 0, bitWidth: 32, access: read-write}
+  INTERP1_BASE0:
+    description: Read/write access to BASE0 register.
+    addressOffset: 0xc8
+    resetValue: 0x0
+    fields:
+      INTERP1_BASE0: {bitOffset: 0, bitWidth: 32, access: read-write}
+  INTERP1_BASE1:
+    description: Read/write access to BASE1 register.
+    addressOffset: 0xcc
+    resetValue: 0x0
+    fields:
+      INTERP1_BASE1: {bitOffset: 0, bitWidth: 32, access: read-write}
+  INTERP1_BASE2:
+    description: Read/write access to BASE2 register.
+    addressOffset: 0xd0
+    resetValue: 0x0
+    fields:
+      INTERP1_BASE2: {bitOffset: 0, bitWidth: 32, access: read-write}
+  INTERP1_POP_LANE0:
+    description: "Read LANE0 result, and simultaneously write lane results to both accumulators (POP)."
+    addressOffset: 0xd4
+    resetValue: 0x0
+    fields:
+      INTERP1_POP_LANE0: {bitOffset: 0, bitWidth: 32, access: read-only}
+  INTERP1_POP_LANE1:
+    description: "Read LANE1 result, and simultaneously write lane results to both accumulators (POP)."
+    addressOffset: 0xd8
+    resetValue: 0x0
+    fields:
+      INTERP1_POP_LANE1: {bitOffset: 0, bitWidth: 32, access: read-only}
+  INTERP1_POP_FULL:
+    description: "Read FULL result, and simultaneously write lane results to both accumulators (POP)."
+    addressOffset: 0xdc
+    resetValue: 0x0
+    fields:
+      INTERP1_POP_FULL: {bitOffset: 0, bitWidth: 32, access: read-only}
+  INTERP1_PEEK_LANE0:
+    description: "Read LANE0 result, without altering any internal state (PEEK)."
+    addressOffset: 0xe0
+    resetValue: 0x0
+    fields:
+      INTERP1_PEEK_LANE0: {bitOffset: 0, bitWidth: 32, access: read-only}
+  INTERP1_PEEK_LANE1:
+    description: "Read LANE1 result, without altering any internal state (PEEK)."
+    addressOffset: 0xe4
+    resetValue: 0x0
+    fields:
+      INTERP1_PEEK_LANE1: {bitOffset: 0, bitWidth: 32, access: read-only}
+  INTERP1_PEEK_FULL:
+    description: "Read FULL result, without altering any internal state (PEEK)."
+    addressOffset: 0xe8
+    resetValue: 0x0
+    fields:
+      INTERP1_PEEK_FULL: {bitOffset: 0, bitWidth: 32, access: read-only}
+  INTERP1_ACCUM0_ADD:
+    description: "Values written here are atomically added to ACCUM0 Reading yields lane 0's raw shift and mask value (BASE0 not added)."
+    addressOffset: 0xf4
+    resetValue: 0x0
+    fields:
+      INTERP1_ACCUM0_ADD: {bitOffset: 0, bitWidth: 24, access: read-write}
+  INTERP1_ACCUM1_ADD:
+    description: "Values written here are atomically added to ACCUM1 Reading yields lane 1's raw shift and mask value (BASE1 not added)."
+    addressOffset: 0xf8
+    resetValue: 0x0
+    fields:
+      INTERP1_ACCUM1_ADD: {bitOffset: 0, bitWidth: 24, access: read-write}
+  INTERP1_BASE_1AND0:
+    description: "On write, the lower 16 bits go to BASE0, upper bits to BASE1 simultaneously. Each half is sign-extended to 32 bits if that lane's SIGNED flag is set."
+    addressOffset: 0xfc
+    resetValue: 0x0
+    fields:
+      INTERP1_BASE_1AND0: {bitOffset: 0, bitWidth: 32, access: write-only}
+  SPINLOCK0:
+    description: "Reading from a spinlock address will: - Return 0 if lock is already locked - Otherwise return nonzero, and simultaneously claim the lock Writing (any value) releases the lock. If core 0 and core 1 attempt to claim the same lock simultaneously, core 0 wins. The value returned on success is 0x1 << lock number."
+    addressOffset: 0x100
+    resetValue: 0x0
+    fields:
+      SPINLOCK0: {bitOffset: 0, bitWidth: 32, access: read-write, readAction: modify}
+  SPINLOCK1:
+    description: "Reading from a spinlock address will: - Return 0 if lock is already locked - Otherwise return nonzero, and simultaneously claim the lock Writing (any value) releases the lock. If core 0 and core 1 attempt to claim the same lock simultaneously, core 0 wins. The value returned on success is 0x1 << lock number."
+    addressOffset: 0x104
+    resetValue: 0x0
+    fields:
+      SPINLOCK1: {bitOffset: 0, bitWidth: 32, access: read-write, readAction: modify}
+  SPINLOCK2:
+    description: "Reading from a spinlock address will: - Return 0 if lock is already locked - Otherwise return nonzero, and simultaneously claim the lock Writing (any value) releases the lock. If core 0 and core 1 attempt to claim the same lock simultaneously, core 0 wins. The value returned on success is 0x1 << lock number."
+    addressOffset: 0x108
+    resetValue: 0x0
+    fields:
+      SPINLOCK2: {bitOffset: 0, bitWidth: 32, access: read-write, readAction: modify}
+  SPINLOCK3:
+    description: "Reading from a spinlock address will: - Return 0 if lock is already locked - Otherwise return nonzero, and simultaneously claim the lock Writing (any value) releases the lock. If core 0 and core 1 attempt to claim the same lock simultaneously, core 0 wins. The value returned on success is 0x1 << lock number."
+    addressOffset: 0x10c
+    resetValue: 0x0
+    fields:
+      SPINLOCK3: {bitOffset: 0, bitWidth: 32, access: read-write, readAction: modify}
+  SPINLOCK4:
+    description: "Reading from a spinlock address will: - Return 0 if lock is already locked - Otherwise return nonzero, and simultaneously claim the lock Writing (any value) releases the lock. If core 0 and core 1 attempt to claim the same lock simultaneously, core 0 wins. The value returned on success is 0x1 << lock number."
+    addressOffset: 0x110
+    resetValue: 0x0
+    fields:
+      SPINLOCK4: {bitOffset: 0, bitWidth: 32, access: read-write, readAction: modify}
+  SPINLOCK5:
+    description: "Reading from a spinlock address will: - Return 0 if lock is already locked - Otherwise return nonzero, and simultaneously claim the lock Writing (any value) releases the lock. If core 0 and core 1 attempt to claim the same lock simultaneously, core 0 wins. The value returned on success is 0x1 << lock number."
+    addressOffset: 0x114
+    resetValue: 0x0
+    fields:
+      SPINLOCK5: {bitOffset: 0, bitWidth: 32, access: read-write, readAction: modify}
+  SPINLOCK6:
+    description: "Reading from a spinlock address will: - Return 0 if lock is already locked - Otherwise return nonzero, and simultaneously claim the lock Writing (any value) releases the lock. If core 0 and core 1 attempt to claim the same lock simultaneously, core 0 wins. The value returned on success is 0x1 << lock number."
+    addressOffset: 0x118
+    resetValue: 0x0
+    fields:
+      SPINLOCK6: {bitOffset: 0, bitWidth: 32, access: read-write, readAction: modify}
+  SPINLOCK7:
+    description: "Reading from a spinlock address will: - Return 0 if lock is already locked - Otherwise return nonzero, and simultaneously claim the lock Writing (any value) releases the lock. If core 0 and core 1 attempt to claim the same lock simultaneously, core 0 wins. The value returned on success is 0x1 << lock number."
+    addressOffset: 0x11c
+    resetValue: 0x0
+    fields:
+      SPINLOCK7: {bitOffset: 0, bitWidth: 32, access: read-write, readAction: modify}
+  SPINLOCK8:
+    description: "Reading from a spinlock address will: - Return 0 if lock is already locked - Otherwise return nonzero, and simultaneously claim the lock Writing (any value) releases the lock. If core 0 and core 1 attempt to claim the same lock simultaneously, core 0 wins. The value returned on success is 0x1 << lock number."
+    addressOffset: 0x120
+    resetValue: 0x0
+    fields:
+      SPINLOCK8: {bitOffset: 0, bitWidth: 32, access: read-write, readAction: modify}
+  SPINLOCK9:
+    description: "Reading from a spinlock address will: - Return 0 if lock is already locked - Otherwise return nonzero, and simultaneously claim the lock Writing (any value) releases the lock. If core 0 and core 1 attempt to claim the same lock simultaneously, core 0 wins. The value returned on success is 0x1 << lock number."
+    addressOffset: 0x124
+    resetValue: 0x0
+    fields:
+      SPINLOCK9: {bitOffset: 0, bitWidth: 32, access: read-write, readAction: modify}
+  SPINLOCK10:
+    description: "Reading from a spinlock address will: - Return 0 if lock is already locked - Otherwise return nonzero, and simultaneously claim the lock Writing (any value) releases the lock. If core 0 and core 1 attempt to claim the same lock simultaneously, core 0 wins. The value returned on success is 0x1 << lock number."
+    addressOffset: 0x128
+    resetValue: 0x0
+    fields:
+      SPINLOCK10: {bitOffset: 0, bitWidth: 32, access: read-write, readAction: modify}
+  SPINLOCK11:
+    description: "Reading from a spinlock address will: - Return 0 if lock is already locked - Otherwise return nonzero, and simultaneously claim the lock Writing (any value) releases the lock. If core 0 and core 1 attempt to claim the same lock simultaneously, core 0 wins. The value returned on success is 0x1 << lock number."
+    addressOffset: 0x12c
+    resetValue: 0x0
+    fields:
+      SPINLOCK11: {bitOffset: 0, bitWidth: 32, access: read-write, readAction: modify}
+  SPINLOCK12:
+    description: "Reading from a spinlock address will: - Return 0 if lock is already locked - Otherwise return nonzero, and simultaneously claim the lock Writing (any value) releases the lock. If core 0 and core 1 attempt to claim the same lock simultaneously, core 0 wins. The value returned on success is 0x1 << lock number."
+    addressOffset: 0x130
+    resetValue: 0x0
+    fields:
+      SPINLOCK12: {bitOffset: 0, bitWidth: 32, access: read-write, readAction: modify}
+  SPINLOCK13:
+    description: "Reading from a spinlock address will: - Return 0 if lock is already locked - Otherwise return nonzero, and simultaneously claim the lock Writing (any value) releases the lock. If core 0 and core 1 attempt to claim the same lock simultaneously, core 0 wins. The value returned on success is 0x1 << lock number."
+    addressOffset: 0x134
+    resetValue: 0x0
+    fields:
+      SPINLOCK13: {bitOffset: 0, bitWidth: 32, access: read-write, readAction: modify}
+  SPINLOCK14:
+    description: "Reading from a spinlock address will: - Return 0 if lock is already locked - Otherwise return nonzero, and simultaneously claim the lock Writing (any value) releases the lock. If core 0 and core 1 attempt to claim the same lock simultaneously, core 0 wins. The value returned on success is 0x1 << lock number."
+    addressOffset: 0x138
+    resetValue: 0x0
+    fields:
+      SPINLOCK14: {bitOffset: 0, bitWidth: 32, access: read-write, readAction: modify}
+  SPINLOCK15:
+    description: "Reading from a spinlock address will: - Return 0 if lock is already locked - Otherwise return nonzero, and simultaneously claim the lock Writing (any value) releases the lock. If core 0 and core 1 attempt to claim the same lock simultaneously, core 0 wins. The value returned on success is 0x1 << lock number."
+    addressOffset: 0x13c
+    resetValue: 0x0
+    fields:
+      SPINLOCK15: {bitOffset: 0, bitWidth: 32, access: read-write, readAction: modify}
+  SPINLOCK16:
+    description: "Reading from a spinlock address will: - Return 0 if lock is already locked - Otherwise return nonzero, and simultaneously claim the lock Writing (any value) releases the lock. If core 0 and core 1 attempt to claim the same lock simultaneously, core 0 wins. The value returned on success is 0x1 << lock number."
+    addressOffset: 0x140
+    resetValue: 0x0
+    fields:
+      SPINLOCK16: {bitOffset: 0, bitWidth: 32, access: read-write, readAction: modify}
+  SPINLOCK17:
+    description: "Reading from a spinlock address will: - Return 0 if lock is already locked - Otherwise return nonzero, and simultaneously claim the lock Writing (any value) releases the lock. If core 0 and core 1 attempt to claim the same lock simultaneously, core 0 wins. The value returned on success is 0x1 << lock number."
+    addressOffset: 0x144
+    resetValue: 0x0
+    fields:
+      SPINLOCK17: {bitOffset: 0, bitWidth: 32, access: read-write, readAction: modify}
+  SPINLOCK18:
+    description: "Reading from a spinlock address will: - Return 0 if lock is already locked - Otherwise return nonzero, and simultaneously claim the lock Writing (any value) releases the lock. If core 0 and core 1 attempt to claim the same lock simultaneously, core 0 wins. The value returned on success is 0x1 << lock number."
+    addressOffset: 0x148
+    resetValue: 0x0
+    fields:
+      SPINLOCK18: {bitOffset: 0, bitWidth: 32, access: read-write, readAction: modify}
+  SPINLOCK19:
+    description: "Reading from a spinlock address will: - Return 0 if lock is already locked - Otherwise return nonzero, and simultaneously claim the lock Writing (any value) releases the lock. If core 0 and core 1 attempt to claim the same lock simultaneously, core 0 wins. The value returned on success is 0x1 << lock number."
+    addressOffset: 0x14c
+    resetValue: 0x0
+    fields:
+      SPINLOCK19: {bitOffset: 0, bitWidth: 32, access: read-write, readAction: modify}
+  SPINLOCK20:
+    description: "Reading from a spinlock address will: - Return 0 if lock is already locked - Otherwise return nonzero, and simultaneously claim the lock Writing (any value) releases the lock. If core 0 and core 1 attempt to claim the same lock simultaneously, core 0 wins. The value returned on success is 0x1 << lock number."
+    addressOffset: 0x150
+    resetValue: 0x0
+    fields:
+      SPINLOCK20: {bitOffset: 0, bitWidth: 32, access: read-write, readAction: modify}
+  SPINLOCK21:
+    description: "Reading from a spinlock address will: - Return 0 if lock is already locked - Otherwise return nonzero, and simultaneously claim the lock Writing (any value) releases the lock. If core 0 and core 1 attempt to claim the same lock simultaneously, core 0 wins. The value returned on success is 0x1 << lock number."
+    addressOffset: 0x154
+    resetValue: 0x0
+    fields:
+      SPINLOCK21: {bitOffset: 0, bitWidth: 32, access: read-write, readAction: modify}
+  SPINLOCK22:
+    description: "Reading from a spinlock address will: - Return 0 if lock is already locked - Otherwise return nonzero, and simultaneously claim the lock Writing (any value) releases the lock. If core 0 and core 1 attempt to claim the same lock simultaneously, core 0 wins. The value returned on success is 0x1 << lock number."
+    addressOffset: 0x158
+    resetValue: 0x0
+    fields:
+      SPINLOCK22: {bitOffset: 0, bitWidth: 32, access: read-write, readAction: modify}
+  SPINLOCK23:
+    description: "Reading from a spinlock address will: - Return 0 if lock is already locked - Otherwise return nonzero, and simultaneously claim the lock Writing (any value) releases the lock. If core 0 and core 1 attempt to claim the same lock simultaneously, core 0 wins. The value returned on success is 0x1 << lock number."
+    addressOffset: 0x15c
+    resetValue: 0x0
+    fields:
+      SPINLOCK23: {bitOffset: 0, bitWidth: 32, access: read-write, readAction: modify}
+  SPINLOCK24:
+    description: "Reading from a spinlock address will: - Return 0 if lock is already locked - Otherwise return nonzero, and simultaneously claim the lock Writing (any value) releases the lock. If core 0 and core 1 attempt to claim the same lock simultaneously, core 0 wins. The value returned on success is 0x1 << lock number."
+    addressOffset: 0x160
+    resetValue: 0x0
+    fields:
+      SPINLOCK24: {bitOffset: 0, bitWidth: 32, access: read-write, readAction: modify}
+  SPINLOCK25:
+    description: "Reading from a spinlock address will: - Return 0 if lock is already locked - Otherwise return nonzero, and simultaneously claim the lock Writing (any value) releases the lock. If core 0 and core 1 attempt to claim the same lock simultaneously, core 0 wins. The value returned on success is 0x1 << lock number."
+    addressOffset: 0x164
+    resetValue: 0x0
+    fields:
+      SPINLOCK25: {bitOffset: 0, bitWidth: 32, access: read-write, readAction: modify}
+  SPINLOCK26:
+    description: "Reading from a spinlock address will: - Return 0 if lock is already locked - Otherwise return nonzero, and simultaneously claim the lock Writing (any value) releases the lock. If core 0 and core 1 attempt to claim the same lock simultaneously, core 0 wins. The value returned on success is 0x1 << lock number."
+    addressOffset: 0x168
+    resetValue: 0x0
+    fields:
+      SPINLOCK26: {bitOffset: 0, bitWidth: 32, access: read-write, readAction: modify}
+  SPINLOCK27:
+    description: "Reading from a spinlock address will: - Return 0 if lock is already locked - Otherwise return nonzero, and simultaneously claim the lock Writing (any value) releases the lock. If core 0 and core 1 attempt to claim the same lock simultaneously, core 0 wins. The value returned on success is 0x1 << lock number."
+    addressOffset: 0x16c
+    resetValue: 0x0
+    fields:
+      SPINLOCK27: {bitOffset: 0, bitWidth: 32, access: read-write, readAction: modify}
+  SPINLOCK28:
+    description: "Reading from a spinlock address will: - Return 0 if lock is already locked - Otherwise return nonzero, and simultaneously claim the lock Writing (any value) releases the lock. If core 0 and core 1 attempt to claim the same lock simultaneously, core 0 wins. The value returned on success is 0x1 << lock number."
+    addressOffset: 0x170
+    resetValue: 0x0
+    fields:
+      SPINLOCK28: {bitOffset: 0, bitWidth: 32, access: read-write, readAction: modify}
+  SPINLOCK29:
+    description: "Reading from a spinlock address will: - Return 0 if lock is already locked - Otherwise return nonzero, and simultaneously claim the lock Writing (any value) releases the lock. If core 0 and core 1 attempt to claim the same lock simultaneously, core 0 wins. The value returned on success is 0x1 << lock number."
+    addressOffset: 0x174
+    resetValue: 0x0
+    fields:
+      SPINLOCK29: {bitOffset: 0, bitWidth: 32, access: read-write, readAction: modify}
+  SPINLOCK30:
+    description: "Reading from a spinlock address will: - Return 0 if lock is already locked - Otherwise return nonzero, and simultaneously claim the lock Writing (any value) releases the lock. If core 0 and core 1 attempt to claim the same lock simultaneously, core 0 wins. The value returned on success is 0x1 << lock number."
+    addressOffset: 0x178
+    resetValue: 0x0
+    fields:
+      SPINLOCK30: {bitOffset: 0, bitWidth: 32, access: read-write, readAction: modify}
+  SPINLOCK31:
+    description: "Reading from a spinlock address will: - Return 0 if lock is already locked - Otherwise return nonzero, and simultaneously claim the lock Writing (any value) releases the lock. If core 0 and core 1 attempt to claim the same lock simultaneously, core 0 wins. The value returned on success is 0x1 << lock number."
+    addressOffset: 0x17c
+    resetValue: 0x0
+    fields:
+      SPINLOCK31: {bitOffset: 0, bitWidth: 32, access: read-write, readAction: modify}

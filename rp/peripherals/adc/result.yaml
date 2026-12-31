@@ -1,0 +1,62 @@
+# SPDX-License-Identifier: BSD-3-Clause
+# Made by tools/import_svd.py. Do not edit: corrections go into patches/.
+_add:
+  RESULT:
+    description: Result of most recent ADC conversion
+    addressOffset: 0x4
+    resetValue: 0x0
+    fields:
+      RESULT: {bitOffset: 0, bitWidth: 12, access: read-only}
+  FCS:
+    description: FIFO control and status
+    addressOffset: 0x8
+    resetValue: 0x0
+    fields:
+      THRESH: {description: "DREQ/IRQ asserted when level >= threshold", bitOffset: 24, bitWidth: 4, access: read-write}
+      LEVEL: {description: The number of conversion results currently waiting in the FIFO, bitOffset: 16, bitWidth: 4, access: read-only}
+      OVER: {description: "1 if the FIFO has been overflowed. Write 1 to clear.", bitOffset: 11, bitWidth: 1, access: read-write, modifiedWriteValues: oneToClear}
+      UNDER: {description: "1 if the FIFO has been underflowed. Write 1 to clear.", bitOffset: 10, bitWidth: 1, access: read-write, modifiedWriteValues: oneToClear}
+      FULL: {bitOffset: 9, bitWidth: 1, access: read-only}
+      EMPTY: {bitOffset: 8, bitWidth: 1, access: read-only}
+      DREQ_EN: {description: "If 1: assert DMA requests when FIFO contains data", bitOffset: 3, bitWidth: 1, access: read-write}
+      ERR: {description: "If 1: conversion error bit appears in the FIFO alongside the result", bitOffset: 2, bitWidth: 1, access: read-write}
+      SHIFT: {description: "If 1: FIFO results are right-shifted to be one byte in size. Enables DMA to byte buffers.", bitOffset: 1, bitWidth: 1, access: read-write}
+      EN: {description: "If 1: write result to the FIFO after each conversion.", bitOffset: 0, bitWidth: 1, access: read-write}
+  FIFO:
+    description: Conversion result FIFO
+    addressOffset: 0xc
+    resetValue: 0x0
+    fields:
+      ERR: {description: "1 if this particular sample experienced a conversion error. Remains in the same location if the sample is shifted.", bitOffset: 15, bitWidth: 1, access: read-only, readAction: modify}
+      VAL: {bitOffset: 0, bitWidth: 12, access: read-only, readAction: modify}
+  DIV:
+    description: "Clock divider. If non-zero, CS_START_MANY will start conversions at regular intervals rather than back-to-back. The divider is reset when either of these fields are written. Total period is 1 + INT + FRAC / 256"
+    addressOffset: 0x10
+    resetValue: 0x0
+    fields:
+      INT: {description: Integer part of clock divisor., bitOffset: 8, bitWidth: 16, access: read-write}
+      FRAC: {description: Fractional part of clock divisor. First-order delta-sigma., bitOffset: 0, bitWidth: 8, access: read-write}
+  INTR:
+    description: Raw Interrupts
+    addressOffset: 0x14
+    resetValue: 0x0
+    fields:
+      FIFO: {description: Triggered when the sample FIFO reaches a certain level. This level can be programmed via the FCS_THRESH field., bitOffset: 0, bitWidth: 1, access: read-only}
+  INTE:
+    description: Interrupt Enable
+    addressOffset: 0x18
+    resetValue: 0x0
+    fields:
+      FIFO: {description: Triggered when the sample FIFO reaches a certain level. This level can be programmed via the FCS_THRESH field., bitOffset: 0, bitWidth: 1, access: read-write}
+  INTF:
+    description: Interrupt Force
+    addressOffset: 0x1c
+    resetValue: 0x0
+    fields:
+      FIFO: {description: Triggered when the sample FIFO reaches a certain level. This level can be programmed via the FCS_THRESH field., bitOffset: 0, bitWidth: 1, access: read-write}
+  INTS:
+    description: "Interrupt status after masking & forcing"
+    addressOffset: 0x20
+    resetValue: 0x0
+    fields:
+      FIFO: {description: Triggered when the sample FIFO reaches a certain level. This level can be programmed via the FCS_THRESH field., bitOffset: 0, bitWidth: 1, access: read-only}

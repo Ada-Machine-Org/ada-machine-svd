@@ -1,0 +1,89 @@
+# SPDX-License-Identifier: BSD-3-Clause
+# Made by tools/import_svd.py. Do not edit: corrections go into patches/.
+_add:
+  CTRL:
+    description: Ring Oscillator control
+    addressOffset: 0x0
+    resetValue: 0xaa0
+    fields:
+      ENABLE: {description: On power-up this field is initialised to ENABLE The system clock must be switched to another source before setting this field to DISABLE otherwise the chip will lock up The 12-bit code is intended to give some protection against accidental writes. An invalid setting will enable the oscillator., bitOffset: 12, bitWidth: 12, access: read-write}
+      FREQ_RANGE: {description: "Controls the number of delay stages in the ROSC ring LOW uses stages 0 to 7 MEDIUM uses stages 0 to 5 HIGH uses stages 0 to 3 TOOHIGH uses stages 0 to 1 and should not be used because its frequency exceeds design specifications The clock output will not glitch when changing the range up one step at a time The clock output will glitch when changing the range down Note: the values here are gray coded which is why HIGH comes before TOOHIGH", bitOffset: 0, bitWidth: 12, access: read-write}
+  FREQA:
+    description: "The FREQA & FREQB registers control the frequency by controlling the drive strength of each stage The drive strength has 4 levels determined by the number of bits set Increasing the number of bits set increases the drive strength and increases the oscillation frequency 0 bits set is the default drive strength 1 bit set doubles the drive strength 2 bits set triples drive strength 3 bits set quadruples drive strength For frequency randomisation set both DS0_RANDOM=1 & DS1_RANDOM=1"
+    addressOffset: 0x4
+    resetValue: 0x88
+    fields:
+      PASSWD: {description: Set to 0x9696 to apply the settings Any other value in this field will set all drive strengths to 0, bitOffset: 16, bitWidth: 16, access: read-write}
+      DS3: {description: Stage 3 drive strength, bitOffset: 12, bitWidth: 3, access: read-write}
+      DS2: {description: Stage 2 drive strength, bitOffset: 8, bitWidth: 3, access: read-write}
+      DS1_RANDOM: {description: Randomises the stage 1 drive strength, bitOffset: 7, bitWidth: 1, access: read-write}
+      DS1: {description: Stage 1 drive strength, bitOffset: 4, bitWidth: 3, access: read-write}
+      DS0_RANDOM: {description: Randomises the stage 0 drive strength, bitOffset: 3, bitWidth: 1, access: read-write}
+      DS0: {description: Stage 0 drive strength, bitOffset: 0, bitWidth: 3, access: read-write}
+  RANDOM:
+    description: Loads a value to the LFSR randomiser
+    addressOffset: 0xc
+    resetValue: 0x3f04b16d
+    fields:
+      SEED: {bitOffset: 0, bitWidth: 32, access: read-write}
+  DORMANT:
+    description: Ring Oscillator pause control
+    addressOffset: 0x10
+    resetMask: 0x0
+    fields:
+      DORMANT: {description: "This is used to save power by pausing the ROSC On power-up this field is initialised to WAKE An invalid write will also select WAKE Warning: setup the irq before selecting dormant mode", bitOffset: 0, bitWidth: 32, access: read-write}
+  DIV:
+    description: Controls the output divider
+    addressOffset: 0x14
+    resetMask: 0x0
+    fields:
+      DIV: {description: "set to 0xaa00 + div where div = 0 divides by 256 div = 1-255 divides by div any other value sets div=256 this register resets to div=32", bitOffset: 0, bitWidth: 16, access: read-write}
+  PHASE:
+    description: Controls the phase shifted output
+    addressOffset: 0x18
+    resetValue: 0x8
+    fields:
+      PASSWD: {description: "set to 0xaa any other value enables the output with shift=0", bitOffset: 4, bitWidth: 8, access: read-write}
+      ENABLE: {description: enable the phase-shifted output this can be changed on-the-fly, bitOffset: 3, bitWidth: 1, access: read-write}
+      FLIP: {description: "invert the phase-shifted output this is ignored when div=1", bitOffset: 2, bitWidth: 1, access: read-write}
+      SHIFT: {description: "phase shift the phase-shifted output by SHIFT input clocks this can be changed on-the-fly must be set to 0 before setting div=1", bitOffset: 0, bitWidth: 2, access: read-write}
+  STATUS:
+    description: Ring Oscillator Status
+    addressOffset: 0x1c
+    resetValue: 0x0
+    fields:
+      STABLE: {description: Oscillator is running and stable, bitOffset: 31, bitWidth: 1, access: read-only}
+      BADWRITE: {description: An invalid value has been written to CTRL_ENABLE or CTRL_FREQ_RANGE or FREQA or FREQB or DIV or PHASE or DORMANT, bitOffset: 24, bitWidth: 1, access: read-write, modifiedWriteValues: oneToClear}
+      DIV_RUNNING: {description: post-divider is running this resets to 0 but transitions to 1 during chip startup, bitOffset: 16, bitWidth: 1, access: read-only}
+      ENABLED: {description: Oscillator is enabled but not necessarily running and stable this resets to 0 but transitions to 1 during chip startup, bitOffset: 12, bitWidth: 1, access: read-only}
+  RANDOMBIT:
+    description: This just reads the state of the oscillator output so randomness is compromised if the ring oscillator is stopped or run at a harmonic of the bus frequency
+    addressOffset: 0x20
+    resetValue: 0x1
+    fields:
+      RANDOMBIT: {bitOffset: 0, bitWidth: 1, access: read-only}
+  COUNT:
+    description: A down counter running at the ROSC frequency which counts to zero and stops. To start the counter write a non-zero value. Can be used for short software pauses when setting up time sensitive hardware.
+    addressOffset: 0x24
+    resetValue: 0x0
+    fields:
+      COUNT: {bitOffset: 0, bitWidth: 16, access: read-write}
+CTRL:
+  ENABLE:
+    DISABLE: [3358, ""]
+    ENABLE: [4011, ""]
+  FREQ_RANGE:
+    LOW: [4004, ""]
+    MEDIUM: [4005, ""]
+    HIGH: [4007, ""]
+    TOOHIGH: [4006, ""]
+FREQA:
+  PASSWD:
+    PASS: [38550, ""]
+DORMANT:
+  DORMANT:
+    DORMANT: [1668246881, ""]
+    WAKE: [2002873189, ""]
+DIV:
+  DIV:
+    PASS: [43520, ""]

@@ -1,0 +1,214 @@
+# SPDX-License-Identifier: BSD-3-Clause
+# Made by tools/import_svd.py. Do not edit: corrections go into patches/.
+_add:
+  GPIO_IN:
+    description: Input value for GPIO pins
+    addressOffset: 0x4
+    resetValue: 0x0
+    fields:
+      GPIO_IN: {description: Input value for GPIO0...29, bitOffset: 0, bitWidth: 30, access: read-only}
+  GPIO_HI_IN:
+    description: Input value for QSPI pins
+    addressOffset: 0x8
+    resetValue: 0x0
+    fields:
+      GPIO_HI_IN: {description: "Input value on QSPI IO in order 0..5: SCLK, SSn, SD0, SD1, SD2, SD3", bitOffset: 0, bitWidth: 6, access: read-only}
+  GPIO_OUT:
+    description: GPIO output value
+    addressOffset: 0x10
+    resetValue: 0x0
+    fields:
+      GPIO_OUT: {description: "Set output level (1/0 -> high/low) for GPIO0...29. Reading back gives the last value written, NOT the input value from the pins. If core 0 and core 1 both write to GPIO_OUT simultaneously (or to a SET/CLR/XOR alias), the result is as though the write from core 0 took place first, and the write from core 1 was then applied to that intermediate result.", bitOffset: 0, bitWidth: 30, access: read-write}
+  GPIO_OUT_SET:
+    description: GPIO output value set
+    addressOffset: 0x14
+    resetValue: 0x0
+    fields:
+      GPIO_OUT_SET: {description: "Perform an atomic bit-set on GPIO_OUT, i.e. `GPIO_OUT |= wdata`", bitOffset: 0, bitWidth: 30, access: write-only}
+  GPIO_OUT_CLR:
+    description: GPIO output value clear
+    addressOffset: 0x18
+    resetValue: 0x0
+    fields:
+      GPIO_OUT_CLR: {description: "Perform an atomic bit-clear on GPIO_OUT, i.e. `GPIO_OUT &= ~wdata`", bitOffset: 0, bitWidth: 30, access: write-only}
+  GPIO_OUT_XOR:
+    description: GPIO output value XOR
+    addressOffset: 0x1c
+    resetValue: 0x0
+    fields:
+      GPIO_OUT_XOR: {description: "Perform an atomic bitwise XOR on GPIO_OUT, i.e. `GPIO_OUT ^= wdata`", bitOffset: 0, bitWidth: 30, access: write-only}
+  GPIO_OE:
+    description: GPIO output enable
+    addressOffset: 0x20
+    resetValue: 0x0
+    fields:
+      GPIO_OE: {description: "Set output enable (1/0 -> output/input) for GPIO0...29. Reading back gives the last value written. If core 0 and core 1 both write to GPIO_OE simultaneously (or to a SET/CLR/XOR alias), the result is as though the write from core 0 took place first, and the write from core 1 was then applied to that intermediate result.", bitOffset: 0, bitWidth: 30, access: read-write}
+  GPIO_OE_SET:
+    description: GPIO output enable set
+    addressOffset: 0x24
+    resetValue: 0x0
+    fields:
+      GPIO_OE_SET: {description: "Perform an atomic bit-set on GPIO_OE, i.e. `GPIO_OE |= wdata`", bitOffset: 0, bitWidth: 30, access: write-only}
+  GPIO_OE_CLR:
+    description: GPIO output enable clear
+    addressOffset: 0x28
+    resetValue: 0x0
+    fields:
+      GPIO_OE_CLR: {description: "Perform an atomic bit-clear on GPIO_OE, i.e. `GPIO_OE &= ~wdata`", bitOffset: 0, bitWidth: 30, access: write-only}
+  GPIO_OE_XOR:
+    description: GPIO output enable XOR
+    addressOffset: 0x2c
+    resetValue: 0x0
+    fields:
+      GPIO_OE_XOR: {description: "Perform an atomic bitwise XOR on GPIO_OE, i.e. `GPIO_OE ^= wdata`", bitOffset: 0, bitWidth: 30, access: write-only}
+  GPIO_HI_OUT:
+    description: QSPI output value
+    addressOffset: 0x30
+    resetValue: 0x0
+    fields:
+      GPIO_HI_OUT: {description: "Set output level (1/0 -> high/low) for QSPI IO0...5. Reading back gives the last value written, NOT the input value from the pins. If core 0 and core 1 both write to GPIO_HI_OUT simultaneously (or to a SET/CLR/XOR alias), the result is as though the write from core 0 took place first, and the write from core 1 was then applied to that intermediate result.", bitOffset: 0, bitWidth: 6, access: read-write}
+  GPIO_HI_OUT_SET:
+    description: QSPI output value set
+    addressOffset: 0x34
+    resetValue: 0x0
+    fields:
+      GPIO_HI_OUT_SET: {description: "Perform an atomic bit-set on GPIO_HI_OUT, i.e. `GPIO_HI_OUT |= wdata`", bitOffset: 0, bitWidth: 6, access: write-only}
+  GPIO_HI_OUT_CLR:
+    description: QSPI output value clear
+    addressOffset: 0x38
+    resetValue: 0x0
+    fields:
+      GPIO_HI_OUT_CLR: {description: "Perform an atomic bit-clear on GPIO_HI_OUT, i.e. `GPIO_HI_OUT &= ~wdata`", bitOffset: 0, bitWidth: 6, access: write-only}
+  GPIO_HI_OUT_XOR:
+    description: QSPI output value XOR
+    addressOffset: 0x3c
+    resetValue: 0x0
+    fields:
+      GPIO_HI_OUT_XOR: {description: "Perform an atomic bitwise XOR on GPIO_HI_OUT, i.e. `GPIO_HI_OUT ^= wdata`", bitOffset: 0, bitWidth: 6, access: write-only}
+  GPIO_HI_OE:
+    description: QSPI output enable
+    addressOffset: 0x40
+    resetValue: 0x0
+    fields:
+      GPIO_HI_OE: {description: "Set output enable (1/0 -> output/input) for QSPI IO0...5. Reading back gives the last value written. If core 0 and core 1 both write to GPIO_HI_OE simultaneously (or to a SET/CLR/XOR alias), the result is as though the write from core 0 took place first, and the write from core 1 was then applied to that intermediate result.", bitOffset: 0, bitWidth: 6, access: read-write}
+  GPIO_HI_OE_SET:
+    description: QSPI output enable set
+    addressOffset: 0x44
+    resetValue: 0x0
+    fields:
+      GPIO_HI_OE_SET: {description: "Perform an atomic bit-set on GPIO_HI_OE, i.e. `GPIO_HI_OE |= wdata`", bitOffset: 0, bitWidth: 6, access: write-only}
+  GPIO_HI_OE_CLR:
+    description: QSPI output enable clear
+    addressOffset: 0x48
+    resetValue: 0x0
+    fields:
+      GPIO_HI_OE_CLR: {description: "Perform an atomic bit-clear on GPIO_HI_OE, i.e. `GPIO_HI_OE &= ~wdata`", bitOffset: 0, bitWidth: 6, access: write-only}
+  GPIO_HI_OE_XOR:
+    description: QSPI output enable XOR
+    addressOffset: 0x4c
+    resetValue: 0x0
+    fields:
+      GPIO_HI_OE_XOR: {description: "Perform an atomic bitwise XOR on GPIO_HI_OE, i.e. `GPIO_HI_OE ^= wdata`", bitOffset: 0, bitWidth: 6, access: write-only}
+  DIV_UDIVIDEND:
+    description: "Divider unsigned dividend Write to the DIVIDEND operand of the divider, i.e. the p in `p / q`. Any operand write starts a new calculation. The results appear in QUOTIENT, REMAINDER. UDIVIDEND/SDIVIDEND are aliases of the same internal register. The U alias starts an unsigned calculation, and the S alias starts a signed calculation."
+    addressOffset: 0x60
+    resetValue: 0x0
+    fields:
+      DIV_UDIVIDEND: {bitOffset: 0, bitWidth: 32, access: read-write}
+  DIV_UDIVISOR:
+    description: "Divider unsigned divisor Write to the DIVISOR operand of the divider, i.e. the q in `p / q`. Any operand write starts a new calculation. The results appear in QUOTIENT, REMAINDER. UDIVISOR/SDIVISOR are aliases of the same internal register. The U alias starts an unsigned calculation, and the S alias starts a signed calculation."
+    addressOffset: 0x64
+    resetValue: 0x0
+    fields:
+      DIV_UDIVISOR: {bitOffset: 0, bitWidth: 32, access: read-write}
+  DIV_SDIVIDEND:
+    description: "Divider signed dividend The same as UDIVIDEND, but starts a signed calculation, rather than unsigned."
+    addressOffset: 0x68
+    resetValue: 0x0
+    fields:
+      DIV_SDIVIDEND: {bitOffset: 0, bitWidth: 32, access: read-write}
+  DIV_SDIVISOR:
+    description: "Divider signed divisor The same as UDIVISOR, but starts a signed calculation, rather than unsigned."
+    addressOffset: 0x6c
+    resetValue: 0x0
+    fields:
+      DIV_SDIVISOR: {bitOffset: 0, bitWidth: 32, access: read-write}
+  DIV_QUOTIENT:
+    description: "Divider result quotient The result of `DIVIDEND / DIVISOR` (division). Contents undefined while CSR_READY is low. For signed calculations, QUOTIENT is negative when the signs of DIVIDEND and DIVISOR differ. This register can be written to directly, for context save/restore purposes. This halts any in-progress calculation and sets the CSR_READY and CSR_DIRTY flags. Reading from QUOTIENT clears the CSR_DIRTY flag, so should read results in the order REMAINDER, QUOTIENT if CSR_DIRTY is used."
+    addressOffset: 0x70
+    resetValue: 0x0
+    fields:
+      DIV_QUOTIENT: {bitOffset: 0, bitWidth: 32, access: read-write}
+  DIV_REMAINDER:
+    description: "Divider result remainder The result of `DIVIDEND % DIVISOR` (modulo). Contents undefined while CSR_READY is low. For signed calculations, REMAINDER is negative only when DIVIDEND is negative. This register can be written to directly, for context save/restore purposes. This halts any in-progress calculation and sets the CSR_READY and CSR_DIRTY flags."
+    addressOffset: 0x74
+    resetValue: 0x0
+    fields:
+      DIV_REMAINDER: {bitOffset: 0, bitWidth: 32, access: read-write}
+  DIV_CSR:
+    description: Control and status register for divider.
+    addressOffset: 0x78
+    resetValue: 0x1
+    fields:
+      DIRTY: {description: "Changes to 1 when any register is written, and back to 0 when QUOTIENT is read. Software can use this flag to make save/restore more efficient (skip if not DIRTY). If the flag is used in this way, it's recommended to either read QUOTIENT only, or REMAINDER and then QUOTIENT, to prevent data loss on context switch.", bitOffset: 1, bitWidth: 1, access: read-only}
+      READY: {description: "Reads as 0 when a calculation is in progress, 1 otherwise. Writing an operand (xDIVIDEND, xDIVISOR) will immediately start a new calculation, no matter if one is already in progress. Writing to a result register will immediately terminate any in-progress calculation and set the READY and DIRTY flags.", bitOffset: 0, bitWidth: 1, access: read-only}
+  INTERP0_CTRL_LANE0:
+    description: Control register for lane 0
+    addressOffset: 0xac
+    resetValue: 0x0
+    fields:
+      OVERF: {description: Set if either OVERF0 or OVERF1 is set., bitOffset: 25, bitWidth: 1, access: read-only}
+      OVERF1: {description: Indicates if any masked-off MSBs in ACCUM1 are set., bitOffset: 24, bitWidth: 1, access: read-only}
+      OVERF0: {description: Indicates if any masked-off MSBs in ACCUM0 are set., bitOffset: 23, bitWidth: 1, access: read-only}
+      BLEND: {description: "Only present on INTERP0 on each core. If BLEND mode is enabled: - LANE1 result is a linear interpolation between BASE0 and BASE1, controlled by the 8 LSBs of lane 1 shift and mask value (a fractional number between 0 and 255/256ths) - LANE0 result does not have BASE0 added (yields only the 8 LSBs of lane 1 shift+mask value) - FULL result does not have lane 1 shift+mask value added (BASE2 + lane 0 shift+mask) LANE1 SIGNED flag controls whether the interpolation is signed or unsigned.", bitOffset: 21, bitWidth: 1, access: read-write}
+      FORCE_MSB: {description: "ORed into bits 29:28 of the lane result presented to the processor on the bus. No effect on the internal 32-bit datapath. Handy for using a lane to generate sequence of pointers into flash or SRAM.", bitOffset: 19, bitWidth: 2, access: read-write}
+      ADD_RAW: {description: "If 1, mask + shift is bypassed for LANE0 result. This does not affect FULL result.", bitOffset: 18, bitWidth: 1, access: read-write}
+      CROSS_RESULT: {description: "If 1, feed the opposite lane's result into this lane's accumulator on POP.", bitOffset: 17, bitWidth: 1, access: read-write}
+      CROSS_INPUT: {description: "If 1, feed the opposite lane's accumulator into this lane's shift + mask hardware. Takes effect even if ADD_RAW is set (the CROSS_INPUT mux is before the shift+mask bypass)", bitOffset: 16, bitWidth: 1, access: read-write}
+      SIGNED: {description: "If SIGNED is set, the shifted and masked accumulator value is sign-extended to 32 bits before adding to BASE0, and LANE0 PEEK/POP appear extended to 32 bits when read by processor.", bitOffset: 15, bitWidth: 1, access: read-write}
+      MASK_MSB: {description: "The most-significant bit allowed to pass by the mask (inclusive) Setting MSB < LSB may cause chip to turn inside-out", bitOffset: 10, bitWidth: 5, access: read-write}
+      MASK_LSB: {description: The least-significant bit allowed to pass by the mask (inclusive), bitOffset: 5, bitWidth: 5, access: read-write}
+      SHIFT: {description: Logical right-shift applied to accumulator before masking, bitOffset: 0, bitWidth: 5, access: read-write}
+  INTERP0_CTRL_LANE1:
+    description: Control register for lane 1
+    addressOffset: 0xb0
+    resetValue: 0x0
+    fields:
+      FORCE_MSB: {description: "ORed into bits 29:28 of the lane result presented to the processor on the bus. No effect on the internal 32-bit datapath. Handy for using a lane to generate sequence of pointers into flash or SRAM.", bitOffset: 19, bitWidth: 2, access: read-write}
+      ADD_RAW: {description: "If 1, mask + shift is bypassed for LANE1 result. This does not affect FULL result.", bitOffset: 18, bitWidth: 1, access: read-write}
+      CROSS_RESULT: {description: "If 1, feed the opposite lane's result into this lane's accumulator on POP.", bitOffset: 17, bitWidth: 1, access: read-write}
+      CROSS_INPUT: {description: "If 1, feed the opposite lane's accumulator into this lane's shift + mask hardware. Takes effect even if ADD_RAW is set (the CROSS_INPUT mux is before the shift+mask bypass)", bitOffset: 16, bitWidth: 1, access: read-write}
+      SIGNED: {description: "If SIGNED is set, the shifted and masked accumulator value is sign-extended to 32 bits before adding to BASE1, and LANE1 PEEK/POP appear extended to 32 bits when read by processor.", bitOffset: 15, bitWidth: 1, access: read-write}
+      MASK_MSB: {description: "The most-significant bit allowed to pass by the mask (inclusive) Setting MSB < LSB may cause chip to turn inside-out", bitOffset: 10, bitWidth: 5, access: read-write}
+      MASK_LSB: {description: The least-significant bit allowed to pass by the mask (inclusive), bitOffset: 5, bitWidth: 5, access: read-write}
+      SHIFT: {description: Logical right-shift applied to accumulator before masking, bitOffset: 0, bitWidth: 5, access: read-write}
+  INTERP1_CTRL_LANE0:
+    description: Control register for lane 0
+    addressOffset: 0xec
+    resetValue: 0x0
+    fields:
+      OVERF: {description: Set if either OVERF0 or OVERF1 is set., bitOffset: 25, bitWidth: 1, access: read-only}
+      OVERF1: {description: Indicates if any masked-off MSBs in ACCUM1 are set., bitOffset: 24, bitWidth: 1, access: read-only}
+      OVERF0: {description: Indicates if any masked-off MSBs in ACCUM0 are set., bitOffset: 23, bitWidth: 1, access: read-only}
+      CLAMP: {description: "Only present on INTERP1 on each core. If CLAMP mode is enabled: - LANE0 result is shifted and masked ACCUM0, clamped by a lower bound of BASE0 and an upper bound of BASE1. - Signedness of these comparisons is determined by LANE0_CTRL_SIGNED", bitOffset: 22, bitWidth: 1, access: read-write}
+      FORCE_MSB: {description: "ORed into bits 29:28 of the lane result presented to the processor on the bus. No effect on the internal 32-bit datapath. Handy for using a lane to generate sequence of pointers into flash or SRAM.", bitOffset: 19, bitWidth: 2, access: read-write}
+      ADD_RAW: {description: "If 1, mask + shift is bypassed for LANE0 result. This does not affect FULL result.", bitOffset: 18, bitWidth: 1, access: read-write}
+      CROSS_RESULT: {description: "If 1, feed the opposite lane's result into this lane's accumulator on POP.", bitOffset: 17, bitWidth: 1, access: read-write}
+      CROSS_INPUT: {description: "If 1, feed the opposite lane's accumulator into this lane's shift + mask hardware. Takes effect even if ADD_RAW is set (the CROSS_INPUT mux is before the shift+mask bypass)", bitOffset: 16, bitWidth: 1, access: read-write}
+      SIGNED: {description: "If SIGNED is set, the shifted and masked accumulator value is sign-extended to 32 bits before adding to BASE0, and LANE0 PEEK/POP appear extended to 32 bits when read by processor.", bitOffset: 15, bitWidth: 1, access: read-write}
+      MASK_MSB: {description: "The most-significant bit allowed to pass by the mask (inclusive) Setting MSB < LSB may cause chip to turn inside-out", bitOffset: 10, bitWidth: 5, access: read-write}
+      MASK_LSB: {description: The least-significant bit allowed to pass by the mask (inclusive), bitOffset: 5, bitWidth: 5, access: read-write}
+      SHIFT: {description: Logical right-shift applied to accumulator before masking, bitOffset: 0, bitWidth: 5, access: read-write}
+  INTERP1_CTRL_LANE1:
+    description: Control register for lane 1
+    addressOffset: 0xf0
+    resetValue: 0x0
+    fields:
+      FORCE_MSB: {description: "ORed into bits 29:28 of the lane result presented to the processor on the bus. No effect on the internal 32-bit datapath. Handy for using a lane to generate sequence of pointers into flash or SRAM.", bitOffset: 19, bitWidth: 2, access: read-write}
+      ADD_RAW: {description: "If 1, mask + shift is bypassed for LANE1 result. This does not affect FULL result.", bitOffset: 18, bitWidth: 1, access: read-write}
+      CROSS_RESULT: {description: "If 1, feed the opposite lane's result into this lane's accumulator on POP.", bitOffset: 17, bitWidth: 1, access: read-write}
+      CROSS_INPUT: {description: "If 1, feed the opposite lane's accumulator into this lane's shift + mask hardware. Takes effect even if ADD_RAW is set (the CROSS_INPUT mux is before the shift+mask bypass)", bitOffset: 16, bitWidth: 1, access: read-write}
+      SIGNED: {description: "If SIGNED is set, the shifted and masked accumulator value is sign-extended to 32 bits before adding to BASE1, and LANE1 PEEK/POP appear extended to 32 bits when read by processor.", bitOffset: 15, bitWidth: 1, access: read-write}
+      MASK_MSB: {description: "The most-significant bit allowed to pass by the mask (inclusive) Setting MSB < LSB may cause chip to turn inside-out", bitOffset: 10, bitWidth: 5, access: read-write}
+      MASK_LSB: {description: The least-significant bit allowed to pass by the mask (inclusive), bitOffset: 5, bitWidth: 5, access: read-write}
+      SHIFT: {description: Logical right-shift applied to accumulator before masking, bitOffset: 0, bitWidth: 5, access: read-write}

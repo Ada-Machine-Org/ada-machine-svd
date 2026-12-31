@@ -1,0 +1,46 @@
+# SPDX-License-Identifier: BSD-3-Clause
+# source: The descriptions in the SVD itself: reading claims a boot lock, or clears a flag of
+#   DHCSR. Armv8-M Architecture Reference Manual for S_RETIRE_ST and DWT_FUNCTION.
+#   src/rp2_common/pico_rand/rand.c of pico-sdk 2.3.1 for EHR_DATA5: reading it starts the next
+#   random number.
+#   The SVD has no readAction for them, so SPARK could take a read for one without effect.
+# status: unverified
+# owner: Ada-Machine-Org
+# devices: rp2350
+BOOTRAM:
+  BOOTLOCK0:
+    _modify:
+      BOOTLOCK0: {readAction: modify}
+  BOOTLOCK1:
+    _modify:
+      BOOTLOCK1: {readAction: modify}
+  BOOTLOCK2:
+    _modify:
+      BOOTLOCK2: {readAction: modify}
+  BOOTLOCK3:
+    _modify:
+      BOOTLOCK3: {readAction: modify}
+  BOOTLOCK4:
+    _modify:
+      BOOTLOCK4: {readAction: modify}
+  BOOTLOCK5:
+    _modify:
+      BOOTLOCK5: {readAction: modify}
+  BOOTLOCK6:
+    _modify:
+      BOOTLOCK6: {readAction: modify}
+  BOOTLOCK7:
+    _modify:
+      BOOTLOCK7: {readAction: modify}
+PPB:
+  "DWT_FUNCTION?":
+    _modify:
+      MATCHED: {readAction: clear}
+  DHCSR:
+    _modify:
+      S_RESET_ST: {readAction: clear}
+      S_RETIRE_ST: {readAction: clear}
+TRNG:
+  EHR_DATA5:
+    _modify:
+      EHR_DATA5: {readAction: modifyExternal}

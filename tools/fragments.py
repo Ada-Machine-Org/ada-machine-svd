@@ -4,7 +4,7 @@
     FAMILY/device.svd                       the head that all devices share
     FAMILY/devices/DEVICE.yaml              one chip: peripherals, addresses, fragments
     FAMILY/peripherals/MODULE/NAME.yaml     registers, or interrupts, that always occur together
-    FAMILY/memories.yaml                    what SVD has no place for
+    FAMILY/memories.yaml                    what SVD has no place for, if there is anything
 
 "svdtools patch FAMILY/devices/DEVICE.yaml OUT.svd" puts a chip together again.
 
@@ -21,10 +21,27 @@ import copy
 import re
 import xml.etree.ElementTree as ET
 
-SPDX = '# SPDX-License-Identifier: Apache-2.0\n'
-MADE = '# Made by tools/import_avr.py. Do not edit: corrections go into patches/.\n'
+HEADER = '# SPDX-License-Identifier: {}\n# Made by tools/{}. Do not edit: corrections go into patches/.\n'
 XSI = '{http://www.w3.org/2001/XMLSchema-instance}'
-#  Fewer interrupts than this are written in the device
+ACTIONS = 'modifiedWriteValues', 'readAction'
+#  Every element that is kept, or is not needed: displayName is for a debugger, and the name of
+#  enumeratedValues only for derivedFrom. What is not here must not get lost without a word
+ELEMENTS = {
+    'device': 'vendor vendorID name series version description licenseText cpu addressUnitBits width size access '
+              'resetValue resetMask peripherals vendorExtensions',
+    'peripheral': 'name description groupName baseAddress addressBlock interrupt registers',
+    'addressBlock': 'offset size usage',
+    'interrupt': 'name description value',
+    'registers': 'register cluster',
+    'cluster': 'name description addressOffset register',
+    'register': 'name displayName description alternateRegister addressOffset size access resetValue resetMask fields '
+                'modifiedWriteValues readAction',
+    'fields': 'field',
+    'field': 'name description bitOffset bitWidth bitRange access modifiedWriteValues readAction enumeratedValues',
+    'enumeratedValues': 'name usage enumeratedValue',
+    'enumeratedValue': 'name description value'}
+ELEMENTS = {k: set(v.split()) for k, v in ELEMENTS.items()}
+#  Fewer interrupts than this, and those of a derived peripheral, are written in the device
 SHARED_INTERRUPTS = 4
 
 
@@ -51,6 +68,11 @@ def write(path, root):
         f.write('<?xml version="1.0" encoding="utf-8"?>\n' + ET.tostring(root, encoding='unicode') + '\n')
 
 
+def plain(e):
+    """An element as something to compare"""
+    return None if e is None else (e.tag, e.text, sorted(map(plain, e)))
+
+
 def number(text):
     return int(text, 0)
 
@@ -65,13 +87,15 @@ def bits(field):
 
 def register(r, root):
     """What a register says, with what it inherits from the device"""
+    def actions(x):
+        return {k: x.findtext(k) for k in ACTIONS}
     fields = {}
     for f in r.iter('field'):
         high, low = bits(f)
         v = f.find('enumeratedValues')
         fields[f.findtext('name')] = {
             'description': f.findtext('description'), 'bitOffset': low, 'bitWidth': high - low + 1,
-            'access': f.findtext('access'),
+            'access': f.findtext('access'), **actions(f),
             'values': {x.findtext('name'): [number(x.findtext('value')), x.findtext('description') or '']
                        for x in v.iter('enumeratedValue')} if v is not None else {}}
     return {'description': r.findtext('description'),
@@ -79,13 +103,36 @@ def register(r, root):
             'addressOffset': number(r.findtext('addressOffset')),
             'size': number(r.findtext('size') or root.findtext('size')),
             'access': r.findtext('access') or root.findtext('access'),
-            'resetValue': number(r.findtext('resetValue')) if r.findtext('resetValue') else None,
+            **{k: number(r.findtext(k)) if r.findtext(k) else None for k in ('resetValue', 'resetMask')}, **actions(r),
             'fields': fields}
 
 
 def interrupts(p):
     return {i.findtext('name'): {'description': i.findtext('description'),
                                  'value': number(i.findtext('value'))} for i in p.findall('interrupt')}
+
+
+def complete(root):
+    """Fail if there is something that the fragments don't have"""
+    def fail(x, what):
+        raise SvdError(f'{x.tag} {x.findtext("name")}: {what}')
+    for x in root.iter():
+        lost = [c.tag for c in x if c.tag not in ELEMENTS[x.tag]] if x.tag in ELEMENTS else []
+        if lost:
+            fail(x, f'the fragments have no {", ".join(lost)}')
+        if x.get('derivedFrom') and (x.tag != 'peripheral' or x.find('registers') is not None):
+            fail(x, 'only a peripheral can be derived from another one, and without registers of its own')
+        if len(x.findall('addressBlock')) > 1 or (x.findtext('addressBlock/usage') or 'registers') != 'registers':
+            fail(x, 'only one address block, for registers')
+        if x.tag == 'field' and (len(x.findall('enumeratedValues')) > 1 or x.findtext('enumeratedValues/usage')
+                                 not in (None, 'read-write')):
+            fail(x, 'only one list of values, for reading and writing')
+        #  The same thing twice is fine
+        for tag in ('interrupt', 'field', 'enumeratedValue'):
+            seen = {}
+            for c in x.findall(tag):
+                if seen.setdefault(c.findtext('name'), plain(c)) != plain(c):
+                    fail(x, f'{tag} {c.findtext("name")} is there twice')
 
 
 def peripherals(root):
@@ -133,22 +180,23 @@ def text(v):
     return None if v is None else scalar(v)
 
 
-def head(r):
+def head(r, size):
     return {'description': text(r['description']), 'alternateRegister': r['alternateRegister'],
             'addressOffset': hex(r['addressOffset']),
-            'size': None if r['size'] == 8 else r['size'],
+            'size': None if r['size'] == size else r['size'],
             'access': None if r['access'] == 'read-write' else r['access'],
-            'resetValue': None if r['resetValue'] is None else hex(r['resetValue'])}
+            **{k: None if r[k] is None else hex(r[k]) for k in ('resetValue', 'resetMask')}, **{k: r[k] for k in ACTIONS}}
 
 
-def add_register(name, r, pad):
+def add_register(name, r, pad, size):
     if not r['fields']:
-        return [f'{pad}{name}: {flow(head(r))}']
-    out = [f'{pad}{name}:'] + [f'{pad}  {k}: {v}' for k, v in head(r).items() if v is not None]
+        return [f'{pad}{name}: {flow(head(r, size))}']
+    out = [f'{pad}{name}:'] + [f'{pad}  {k}: {v}' for k, v in head(r, size).items() if v is not None]
     out.append(f'{pad}  fields:')
     for n, f in r['fields'].items():
         out.append(f'{pad}    {n}: ' + flow({'description': text(f['description']), 'bitOffset': f['bitOffset'],
-                                             'bitWidth': f['bitWidth'], 'access': f['access']}))
+                                             'bitWidth': f['bitWidth'], 'access': f['access'],
+                                             **{k: f[k] for k in ACTIONS}}))
     return out
 
 
@@ -168,8 +216,8 @@ def add_values(registers, pad):
     return out
 
 
-def add_parts(parts, irqs=None, pad=''):
-    """The lines that add registers, clusters and interrupts to a peripheral"""
+def add_parts(parts, irqs, size, pad=''):
+    """The lines that add registers, clusters and interrupts to a peripheral. size: what most registers have"""
     registers = {n: r for n, r in parts.items() if not r.get('cluster')}
     clusters = {n: c for n, c in parts.items() if c.get('cluster')}
     out = [f'{pad}_add:']
@@ -183,9 +231,9 @@ def add_parts(parts, irqs=None, pad=''):
             out += [f'{pad}    {n}:', f'{pad}      description: {text(c["description"])}',
                     f'{pad}      addressOffset: {c["addressOffset"]:#x}', f'{pad}      registers:']
             for m, r in c['registers'].items():
-                out += add_register(m, r, pad + ' ' * 8)
+                out += add_register(m, r, pad + ' ' * 8, size)
     for n, r in registers.items():
-        out += add_register(n, r, pad + '  ')
+        out += add_register(n, r, pad + '  ', size)
     out += add_values(registers, pad)
     lists = [(n, add_values(c['registers'], pad + '    ')) for n, c in clusters.items()]
     if any(v for _, v in lists):
@@ -196,15 +244,18 @@ def add_parts(parts, irqs=None, pad=''):
     return out
 
 
-def device_yaml(root, pers, includes):
-    """The file of a device. includes: peripheral -> fragments"""
+def device_yaml(root, common, pers, includes):
+    """The file of a device. common: device.svd, includes: peripheral -> fragments"""
     out = ['_svd: ../device.svd', '_modify:']
     for tag in ('name', 'series', 'version', 'description'):
         v = root.findtext(tag)
         out.append(f'  {tag}: ' + (f'"{v}"' if tag == 'version' else scalar(v)))
+    cpu, same = ({x.tag: x.text for x in r.find('cpu')} for r in (root, common))
+    if cpu != same:
+        out.append('  cpu: ' + flow({k: v if v in ('true', 'false') or v.isdigit() else scalar(v) for k, v in cpu.items()}))
     out.append('_add:')
     for n, p in pers.items():
-        few = p['interrupts'] if len(p['interrupts']) < SHARED_INTERRUPTS else {}
+        few = p['interrupts'] if p['derivedFrom'] or len(p['interrupts']) < SHARED_INTERRUPTS else {}
         line = {'description': text(p['description']), 'groupName': p['groupName'], 'derivedFrom': p['derivedFrom'],
                 'baseAddress': f'{p["baseAddress"]:#06x}'}
         if p['block']:
@@ -218,21 +269,21 @@ def device_yaml(root, pers, includes):
     for n in pers:
         if includes.get(n):
             out += [f'{n}:', '  _include:'] + [f'    - ../{f}' for f in includes[n]]
-    return SPDX + MADE + '\n'.join(out) + '\n'
+    return '\n'.join(out) + '\n'
 
 
 #  Taking apart
 
-def split(devices):
-    """devices: name -> complete SVD. Returns the files: path -> contents"""
+def split(devices, common, licence, tool):
+    """devices: name -> complete SVD, common: device.svd. Returns the files: path -> contents"""
     use = collections.defaultdict(collections.OrderedDict)      # module -> part -> its peripherals
     content, all_ = {}, {}
+    top, size = HEADER.format(licence, tool), number(common.findtext('size'))
     for dev, root in devices.items():
+        complete(root)
         all_[dev] = peripherals(root)
         for n, p in all_[dev].items():
             if p['derivedFrom']:
-                if len(p['interrupts']) >= SHARED_INTERRUPTS:
-                    raise SvdError(f'{dev}.{n}: many interrupts in a derived peripheral')
                 continue
             parts = [(r['addressOffset'], k, r) for k, r in p['registers'].items()]
             if len(p['interrupts']) >= SHARED_INTERRUPTS:
@@ -258,13 +309,14 @@ def split(devices):
                 raise SvdError(f'{module}/{name} twice')
             taken.add(name)
             path = f'peripherals/{module.lower()}/{name}.yaml'
-            files[path] = SPDX + MADE + '\n'.join(add_parts(regs, irqs)) + '\n'
+            files[path] = top + '\n'.join(add_parts(regs, irqs, size)) + '\n'
             for u in users:
                 where[u].append(path)
     for dev, pers in all_.items():
-        files[f'devices/{dev}.yaml'] = device_yaml(
-            devices[dev], pers, {n: where[dev, n] for n in pers})
-    files['memories.yaml'] = SPDX + MADE + ''.join(memories(d, r) for d, r in devices.items())
+        files[f'devices/{dev}.yaml'] = top + device_yaml(
+            devices[dev], common, pers, {n: where[dev, n] for n in pers})
+    if any(r.find('.//memory') is not None for r in devices.values()):
+        files['memories.yaml'] = top + ''.join(memories(d, r) for d, r in devices.items())
     return files
 
 

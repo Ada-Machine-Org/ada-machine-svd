@@ -1,0 +1,33 @@
+# SPDX-License-Identifier: BSD-3-Clause
+# Made by tools/import_svd.py. Do not edit: corrections go into patches/.
+_add:
+  CTR_HIT:
+    description: Cache Hit counter
+    addressOffset: 0xc
+    resetValue: 0x0
+    fields:
+      CTR_HIT: {description: "A 32 bit saturating counter that increments upon each cache hit, i.e. when an XIP access is serviced directly from cached data. Write any value to clear.", bitOffset: 0, bitWidth: 32, access: read-write, modifiedWriteValues: oneToClear}
+  CTR_ACC:
+    description: Cache Access counter
+    addressOffset: 0x10
+    resetValue: 0x0
+    fields:
+      CTR_ACC: {description: "A 32 bit saturating counter that increments upon each XIP access, whether the cache is hit or not. This includes noncacheable accesses. Write any value to clear.", bitOffset: 0, bitWidth: 32, access: read-write, modifiedWriteValues: oneToClear}
+  STREAM_ADDR:
+    description: FIFO stream address
+    addressOffset: 0x14
+    resetValue: 0x0
+    fields:
+      STREAM_ADDR: {description: The address of the next word to be streamed from flash to the streaming FIFO. Increments automatically after each flash access. Write the initial access address here before starting a streaming read., bitOffset: 2, bitWidth: 30, access: read-write}
+  STREAM_CTR:
+    description: FIFO stream control
+    addressOffset: 0x18
+    resetValue: 0x0
+    fields:
+      STREAM_CTR: {description: "Write a nonzero value to start a streaming read. This will then progress in the background, using flash idle cycles to transfer a linear data block from flash to the streaming FIFO. Decrements automatically (1 at a time) as the stream progresses, and halts on reaching 0. Write 0 to halt an in-progress stream, and discard any in-flight read, so that a new stream can immediately be started (after draining the FIFO and reinitialising STREAM_ADDR)", bitOffset: 0, bitWidth: 22, access: read-write}
+  STREAM_FIFO:
+    description: FIFO stream data
+    addressOffset: 0x1c
+    resetValue: 0x0
+    fields:
+      STREAM_FIFO: {description: "Streamed data is buffered here, for retrieval by the system DMA. This FIFO can also be accessed via the XIP_AUX slave, to avoid exposing the DMA to bus stalls caused by other XIP traffic.", bitOffset: 0, bitWidth: 32, access: read-only, readAction: modify}

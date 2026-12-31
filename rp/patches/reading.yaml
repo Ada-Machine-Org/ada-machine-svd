@@ -1,0 +1,74 @@
+# SPDX-License-Identifier: BSD-3-Clause
+# source: The descriptions in the SVD itself: reading takes a byte from the FIFO, clears an
+#   interrupt or a flag, or changes the accumulators of the interpolator.
+#   The SVD has no readAction for them, so SPARK could take a read for one without effect.
+# status: unverified
+# owner: Ada-Machine-Org
+# devices: rp2040 rp2350
+I2C0:
+  IC_DATA_CMD:
+    _modify:
+      DAT: {readAction: modify}
+  IC_CLR_INTR:
+    _modify:
+      CLR_INTR: {readAction: modifyExternal}
+  IC_CLR_RX_UNDER:
+    _modify:
+      CLR_RX_UNDER: {readAction: modifyExternal}
+  IC_CLR_RX_OVER:
+    _modify:
+      CLR_RX_OVER: {readAction: modifyExternal}
+  IC_CLR_TX_OVER:
+    _modify:
+      CLR_TX_OVER: {readAction: modifyExternal}
+  IC_CLR_RD_REQ:
+    _modify:
+      CLR_RD_REQ: {readAction: modifyExternal}
+  IC_CLR_TX_ABRT:
+    _modify:
+      CLR_TX_ABRT: {readAction: modifyExternal}
+  IC_CLR_RX_DONE:
+    _modify:
+      CLR_RX_DONE: {readAction: modifyExternal}
+  IC_CLR_ACTIVITY:
+    _modify:
+      CLR_ACTIVITY: {readAction: modifyExternal}
+  IC_CLR_STOP_DET:
+    _modify:
+      CLR_STOP_DET: {readAction: modifyExternal}
+  IC_CLR_START_DET:
+    _modify:
+      CLR_START_DET: {readAction: modifyExternal}
+  IC_CLR_GEN_CALL:
+    _modify:
+      CLR_GEN_CALL: {readAction: modifyExternal}
+  IC_CLR_RESTART_DET:
+    _modify:
+      CLR_RESTART_DET: {readAction: modifyExternal}
+PPB:
+  SYST_CSR:
+    _modify:
+      COUNTFLAG: {readAction: clear}
+SIO:
+  INTERP0_POP_LANE0:
+    _modify:
+      INTERP0_POP_LANE0: {readAction: modifyExternal}
+  INTERP0_POP_LANE1:
+    _modify:
+      INTERP0_POP_LANE1: {readAction: modifyExternal}
+  INTERP0_POP_FULL:
+    _modify:
+      INTERP0_POP_FULL: {readAction: modifyExternal}
+  INTERP1_POP_LANE0:
+    _modify:
+      INTERP1_POP_LANE0: {readAction: modifyExternal}
+  INTERP1_POP_LANE1:
+    _modify:
+      INTERP1_POP_LANE1: {readAction: modifyExternal}
+  INTERP1_POP_FULL:
+    _modify:
+      INTERP1_POP_FULL: {readAction: modifyExternal}
+USB:
+  SOF_RD:
+    _modify:
+      COUNT: {readAction: modifyExternal}

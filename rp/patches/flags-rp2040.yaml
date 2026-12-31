@@ -1,0 +1,27 @@
+# SPDX-License-Identifier: BSD-3-Clause
+# source: The descriptions in the SVD itself: "0 = No effect. 1 = Disable interrupt" and the
+#   like. The SVD has plain read-write bits, so reading ICER, changing a bit and writing it
+#   back looks harmless, but disables every interrupt that was enabled.
+# status: unverified
+# owner: Ada-Machine-Org
+# devices: rp2040
+PPB:
+  NVIC_ISER:
+    _modify:
+      SETENA: {modifiedWriteValues: oneToSet}
+  NVIC_ICER:
+    _modify:
+      CLRENA: {modifiedWriteValues: oneToClear}
+  NVIC_ISPR:
+    _modify:
+      SETPEND: {modifiedWriteValues: oneToSet}
+  NVIC_ICPR:
+    _modify:
+      CLRPEND: {modifiedWriteValues: oneToClear}
+  ICSR:
+    _modify:
+      NMIPENDSET: {modifiedWriteValues: oneToSet}
+      PENDSVSET: {modifiedWriteValues: oneToSet}
+      PENDSVCLR: {modifiedWriteValues: oneToClear}
+      PENDSTSET: {modifiedWriteValues: oneToSet}
+      PENDSTCLR: {modifiedWriteValues: oneToClear}

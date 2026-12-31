@@ -1,0 +1,313 @@
+# SPDX-License-Identifier: BSD-3-Clause
+# Made by tools/import_svd.py. Do not edit: corrections go into patches/.
+_add:
+  CH0_CSR:
+    description: Control and status register
+    addressOffset: 0x0
+    resetValue: 0x0
+    fields:
+      PH_ADV: {description: "Advance the phase of the counter by 1 count, while it is running. Self-clearing. Write a 1, and poll until low. Counter must be running at less than full speed (div_int + div_frac / 16 > 1)", bitOffset: 7, bitWidth: 1, access: read-write, modifiedWriteValues: oneToClear}
+      PH_RET: {description: "Retard the phase of the counter by 1 count, while it is running. Self-clearing. Write a 1, and poll until low. Counter must be running.", bitOffset: 6, bitWidth: 1, access: read-write, modifiedWriteValues: oneToClear}
+      DIVMODE: {bitOffset: 4, bitWidth: 2, access: read-write}
+      B_INV: {description: Invert output B, bitOffset: 3, bitWidth: 1, access: read-write}
+      A_INV: {description: Invert output A, bitOffset: 2, bitWidth: 1, access: read-write}
+      PH_CORRECT: {description: "1: Enable phase-correct modulation. 0: Trailing-edge", bitOffset: 1, bitWidth: 1, access: read-write}
+      EN: {description: Enable the PWM channel., bitOffset: 0, bitWidth: 1, access: read-write}
+  CH0_DIV:
+    description: INT and FRAC form a fixed-point fractional number. Counting rate is system clock frequency divided by this number. Fractional division uses simple 1st-order sigma-delta.
+    addressOffset: 0x4
+    resetValue: 0x10
+    fields:
+      INT: {bitOffset: 4, bitWidth: 8, access: read-write}
+      FRAC: {bitOffset: 0, bitWidth: 4, access: read-write}
+  CH0_CTR:
+    description: Direct access to the PWM counter
+    addressOffset: 0x8
+    resetValue: 0x0
+    fields:
+      CH0_CTR: {bitOffset: 0, bitWidth: 16, access: read-write}
+  CH0_CC:
+    description: Counter compare values
+    addressOffset: 0xc
+    resetValue: 0x0
+    fields:
+      B: {bitOffset: 16, bitWidth: 16, access: read-write}
+      A: {bitOffset: 0, bitWidth: 16, access: read-write}
+  CH0_TOP:
+    description: Counter wrap value
+    addressOffset: 0x10
+    resetValue: 0xffff
+    fields:
+      CH0_TOP: {bitOffset: 0, bitWidth: 16, access: read-write}
+  CH1_CSR:
+    description: Control and status register
+    addressOffset: 0x14
+    resetValue: 0x0
+    fields:
+      PH_ADV: {description: "Advance the phase of the counter by 1 count, while it is running. Self-clearing. Write a 1, and poll until low. Counter must be running at less than full speed (div_int + div_frac / 16 > 1)", bitOffset: 7, bitWidth: 1, access: read-write, modifiedWriteValues: oneToClear}
+      PH_RET: {description: "Retard the phase of the counter by 1 count, while it is running. Self-clearing. Write a 1, and poll until low. Counter must be running.", bitOffset: 6, bitWidth: 1, access: read-write, modifiedWriteValues: oneToClear}
+      DIVMODE: {bitOffset: 4, bitWidth: 2, access: read-write}
+      B_INV: {description: Invert output B, bitOffset: 3, bitWidth: 1, access: read-write}
+      A_INV: {description: Invert output A, bitOffset: 2, bitWidth: 1, access: read-write}
+      PH_CORRECT: {description: "1: Enable phase-correct modulation. 0: Trailing-edge", bitOffset: 1, bitWidth: 1, access: read-write}
+      EN: {description: Enable the PWM channel., bitOffset: 0, bitWidth: 1, access: read-write}
+  CH1_DIV:
+    description: INT and FRAC form a fixed-point fractional number. Counting rate is system clock frequency divided by this number. Fractional division uses simple 1st-order sigma-delta.
+    addressOffset: 0x18
+    resetValue: 0x10
+    fields:
+      INT: {bitOffset: 4, bitWidth: 8, access: read-write}
+      FRAC: {bitOffset: 0, bitWidth: 4, access: read-write}
+  CH1_CTR:
+    description: Direct access to the PWM counter
+    addressOffset: 0x1c
+    resetValue: 0x0
+    fields:
+      CH1_CTR: {bitOffset: 0, bitWidth: 16, access: read-write}
+  CH1_CC:
+    description: Counter compare values
+    addressOffset: 0x20
+    resetValue: 0x0
+    fields:
+      B: {bitOffset: 16, bitWidth: 16, access: read-write}
+      A: {bitOffset: 0, bitWidth: 16, access: read-write}
+  CH1_TOP:
+    description: Counter wrap value
+    addressOffset: 0x24
+    resetValue: 0xffff
+    fields:
+      CH1_TOP: {bitOffset: 0, bitWidth: 16, access: read-write}
+  CH2_CSR:
+    description: Control and status register
+    addressOffset: 0x28
+    resetValue: 0x0
+    fields:
+      PH_ADV: {description: "Advance the phase of the counter by 1 count, while it is running. Self-clearing. Write a 1, and poll until low. Counter must be running at less than full speed (div_int + div_frac / 16 > 1)", bitOffset: 7, bitWidth: 1, access: read-write, modifiedWriteValues: oneToClear}
+      PH_RET: {description: "Retard the phase of the counter by 1 count, while it is running. Self-clearing. Write a 1, and poll until low. Counter must be running.", bitOffset: 6, bitWidth: 1, access: read-write, modifiedWriteValues: oneToClear}
+      DIVMODE: {bitOffset: 4, bitWidth: 2, access: read-write}
+      B_INV: {description: Invert output B, bitOffset: 3, bitWidth: 1, access: read-write}
+      A_INV: {description: Invert output A, bitOffset: 2, bitWidth: 1, access: read-write}
+      PH_CORRECT: {description: "1: Enable phase-correct modulation. 0: Trailing-edge", bitOffset: 1, bitWidth: 1, access: read-write}
+      EN: {description: Enable the PWM channel., bitOffset: 0, bitWidth: 1, access: read-write}
+  CH2_DIV:
+    description: INT and FRAC form a fixed-point fractional number. Counting rate is system clock frequency divided by this number. Fractional division uses simple 1st-order sigma-delta.
+    addressOffset: 0x2c
+    resetValue: 0x10
+    fields:
+      INT: {bitOffset: 4, bitWidth: 8, access: read-write}
+      FRAC: {bitOffset: 0, bitWidth: 4, access: read-write}
+  CH2_CTR:
+    description: Direct access to the PWM counter
+    addressOffset: 0x30
+    resetValue: 0x0
+    fields:
+      CH2_CTR: {bitOffset: 0, bitWidth: 16, access: read-write}
+  CH2_CC:
+    description: Counter compare values
+    addressOffset: 0x34
+    resetValue: 0x0
+    fields:
+      B: {bitOffset: 16, bitWidth: 16, access: read-write}
+      A: {bitOffset: 0, bitWidth: 16, access: read-write}
+  CH2_TOP:
+    description: Counter wrap value
+    addressOffset: 0x38
+    resetValue: 0xffff
+    fields:
+      CH2_TOP: {bitOffset: 0, bitWidth: 16, access: read-write}
+  CH3_CSR:
+    description: Control and status register
+    addressOffset: 0x3c
+    resetValue: 0x0
+    fields:
+      PH_ADV: {description: "Advance the phase of the counter by 1 count, while it is running. Self-clearing. Write a 1, and poll until low. Counter must be running at less than full speed (div_int + div_frac / 16 > 1)", bitOffset: 7, bitWidth: 1, access: read-write, modifiedWriteValues: oneToClear}
+      PH_RET: {description: "Retard the phase of the counter by 1 count, while it is running. Self-clearing. Write a 1, and poll until low. Counter must be running.", bitOffset: 6, bitWidth: 1, access: read-write, modifiedWriteValues: oneToClear}
+      DIVMODE: {bitOffset: 4, bitWidth: 2, access: read-write}
+      B_INV: {description: Invert output B, bitOffset: 3, bitWidth: 1, access: read-write}
+      A_INV: {description: Invert output A, bitOffset: 2, bitWidth: 1, access: read-write}
+      PH_CORRECT: {description: "1: Enable phase-correct modulation. 0: Trailing-edge", bitOffset: 1, bitWidth: 1, access: read-write}
+      EN: {description: Enable the PWM channel., bitOffset: 0, bitWidth: 1, access: read-write}
+  CH3_DIV:
+    description: INT and FRAC form a fixed-point fractional number. Counting rate is system clock frequency divided by this number. Fractional division uses simple 1st-order sigma-delta.
+    addressOffset: 0x40
+    resetValue: 0x10
+    fields:
+      INT: {bitOffset: 4, bitWidth: 8, access: read-write}
+      FRAC: {bitOffset: 0, bitWidth: 4, access: read-write}
+  CH3_CTR:
+    description: Direct access to the PWM counter
+    addressOffset: 0x44
+    resetValue: 0x0
+    fields:
+      CH3_CTR: {bitOffset: 0, bitWidth: 16, access: read-write}
+  CH3_CC:
+    description: Counter compare values
+    addressOffset: 0x48
+    resetValue: 0x0
+    fields:
+      B: {bitOffset: 16, bitWidth: 16, access: read-write}
+      A: {bitOffset: 0, bitWidth: 16, access: read-write}
+  CH3_TOP:
+    description: Counter wrap value
+    addressOffset: 0x4c
+    resetValue: 0xffff
+    fields:
+      CH3_TOP: {bitOffset: 0, bitWidth: 16, access: read-write}
+  CH4_CSR:
+    description: Control and status register
+    addressOffset: 0x50
+    resetValue: 0x0
+    fields:
+      PH_ADV: {description: "Advance the phase of the counter by 1 count, while it is running. Self-clearing. Write a 1, and poll until low. Counter must be running at less than full speed (div_int + div_frac / 16 > 1)", bitOffset: 7, bitWidth: 1, access: read-write, modifiedWriteValues: oneToClear}
+      PH_RET: {description: "Retard the phase of the counter by 1 count, while it is running. Self-clearing. Write a 1, and poll until low. Counter must be running.", bitOffset: 6, bitWidth: 1, access: read-write, modifiedWriteValues: oneToClear}
+      DIVMODE: {bitOffset: 4, bitWidth: 2, access: read-write}
+      B_INV: {description: Invert output B, bitOffset: 3, bitWidth: 1, access: read-write}
+      A_INV: {description: Invert output A, bitOffset: 2, bitWidth: 1, access: read-write}
+      PH_CORRECT: {description: "1: Enable phase-correct modulation. 0: Trailing-edge", bitOffset: 1, bitWidth: 1, access: read-write}
+      EN: {description: Enable the PWM channel., bitOffset: 0, bitWidth: 1, access: read-write}
+  CH4_DIV:
+    description: INT and FRAC form a fixed-point fractional number. Counting rate is system clock frequency divided by this number. Fractional division uses simple 1st-order sigma-delta.
+    addressOffset: 0x54
+    resetValue: 0x10
+    fields:
+      INT: {bitOffset: 4, bitWidth: 8, access: read-write}
+      FRAC: {bitOffset: 0, bitWidth: 4, access: read-write}
+  CH4_CTR:
+    description: Direct access to the PWM counter
+    addressOffset: 0x58
+    resetValue: 0x0
+    fields:
+      CH4_CTR: {bitOffset: 0, bitWidth: 16, access: read-write}
+  CH4_CC:
+    description: Counter compare values
+    addressOffset: 0x5c
+    resetValue: 0x0
+    fields:
+      B: {bitOffset: 16, bitWidth: 16, access: read-write}
+      A: {bitOffset: 0, bitWidth: 16, access: read-write}
+  CH4_TOP:
+    description: Counter wrap value
+    addressOffset: 0x60
+    resetValue: 0xffff
+    fields:
+      CH4_TOP: {bitOffset: 0, bitWidth: 16, access: read-write}
+  CH5_CSR:
+    description: Control and status register
+    addressOffset: 0x64
+    resetValue: 0x0
+    fields:
+      PH_ADV: {description: "Advance the phase of the counter by 1 count, while it is running. Self-clearing. Write a 1, and poll until low. Counter must be running at less than full speed (div_int + div_frac / 16 > 1)", bitOffset: 7, bitWidth: 1, access: read-write, modifiedWriteValues: oneToClear}
+      PH_RET: {description: "Retard the phase of the counter by 1 count, while it is running. Self-clearing. Write a 1, and poll until low. Counter must be running.", bitOffset: 6, bitWidth: 1, access: read-write, modifiedWriteValues: oneToClear}
+      DIVMODE: {bitOffset: 4, bitWidth: 2, access: read-write}
+      B_INV: {description: Invert output B, bitOffset: 3, bitWidth: 1, access: read-write}
+      A_INV: {description: Invert output A, bitOffset: 2, bitWidth: 1, access: read-write}
+      PH_CORRECT: {description: "1: Enable phase-correct modulation. 0: Trailing-edge", bitOffset: 1, bitWidth: 1, access: read-write}
+      EN: {description: Enable the PWM channel., bitOffset: 0, bitWidth: 1, access: read-write}
+  CH5_DIV:
+    description: INT and FRAC form a fixed-point fractional number. Counting rate is system clock frequency divided by this number. Fractional division uses simple 1st-order sigma-delta.
+    addressOffset: 0x68
+    resetValue: 0x10
+    fields:
+      INT: {bitOffset: 4, bitWidth: 8, access: read-write}
+      FRAC: {bitOffset: 0, bitWidth: 4, access: read-write}
+  CH5_CTR:
+    description: Direct access to the PWM counter
+    addressOffset: 0x6c
+    resetValue: 0x0
+    fields:
+      CH5_CTR: {bitOffset: 0, bitWidth: 16, access: read-write}
+  CH5_CC:
+    description: Counter compare values
+    addressOffset: 0x70
+    resetValue: 0x0
+    fields:
+      B: {bitOffset: 16, bitWidth: 16, access: read-write}
+      A: {bitOffset: 0, bitWidth: 16, access: read-write}
+  CH5_TOP:
+    description: Counter wrap value
+    addressOffset: 0x74
+    resetValue: 0xffff
+    fields:
+      CH5_TOP: {bitOffset: 0, bitWidth: 16, access: read-write}
+  CH6_CSR:
+    description: Control and status register
+    addressOffset: 0x78
+    resetValue: 0x0
+    fields:
+      PH_ADV: {description: "Advance the phase of the counter by 1 count, while it is running. Self-clearing. Write a 1, and poll until low. Counter must be running at less than full speed (div_int + div_frac / 16 > 1)", bitOffset: 7, bitWidth: 1, access: read-write, modifiedWriteValues: oneToClear}
+      PH_RET: {description: "Retard the phase of the counter by 1 count, while it is running. Self-clearing. Write a 1, and poll until low. Counter must be running.", bitOffset: 6, bitWidth: 1, access: read-write, modifiedWriteValues: oneToClear}
+      DIVMODE: {bitOffset: 4, bitWidth: 2, access: read-write}
+      B_INV: {description: Invert output B, bitOffset: 3, bitWidth: 1, access: read-write}
+      A_INV: {description: Invert output A, bitOffset: 2, bitWidth: 1, access: read-write}
+      PH_CORRECT: {description: "1: Enable phase-correct modulation. 0: Trailing-edge", bitOffset: 1, bitWidth: 1, access: read-write}
+      EN: {description: Enable the PWM channel., bitOffset: 0, bitWidth: 1, access: read-write}
+  CH6_DIV:
+    description: INT and FRAC form a fixed-point fractional number. Counting rate is system clock frequency divided by this number. Fractional division uses simple 1st-order sigma-delta.
+    addressOffset: 0x7c
+    resetValue: 0x10
+    fields:
+      INT: {bitOffset: 4, bitWidth: 8, access: read-write}
+      FRAC: {bitOffset: 0, bitWidth: 4, access: read-write}
+  CH6_CTR:
+    description: Direct access to the PWM counter
+    addressOffset: 0x80
+    resetValue: 0x0
+    fields:
+      CH6_CTR: {bitOffset: 0, bitWidth: 16, access: read-write}
+  CH6_CC:
+    description: Counter compare values
+    addressOffset: 0x84
+    resetValue: 0x0
+    fields:
+      B: {bitOffset: 16, bitWidth: 16, access: read-write}
+      A: {bitOffset: 0, bitWidth: 16, access: read-write}
+  CH6_TOP:
+    description: Counter wrap value
+    addressOffset: 0x88
+    resetValue: 0xffff
+    fields:
+      CH6_TOP: {bitOffset: 0, bitWidth: 16, access: read-write}
+  CH7_CSR:
+    description: Control and status register
+    addressOffset: 0x8c
+    resetValue: 0x0
+    fields:
+      PH_ADV: {description: "Advance the phase of the counter by 1 count, while it is running. Self-clearing. Write a 1, and poll until low. Counter must be running at less than full speed (div_int + div_frac / 16 > 1)", bitOffset: 7, bitWidth: 1, access: read-write, modifiedWriteValues: oneToClear}
+      PH_RET: {description: "Retard the phase of the counter by 1 count, while it is running. Self-clearing. Write a 1, and poll until low. Counter must be running.", bitOffset: 6, bitWidth: 1, access: read-write, modifiedWriteValues: oneToClear}
+      DIVMODE: {bitOffset: 4, bitWidth: 2, access: read-write}
+      B_INV: {description: Invert output B, bitOffset: 3, bitWidth: 1, access: read-write}
+      A_INV: {description: Invert output A, bitOffset: 2, bitWidth: 1, access: read-write}
+      PH_CORRECT: {description: "1: Enable phase-correct modulation. 0: Trailing-edge", bitOffset: 1, bitWidth: 1, access: read-write}
+      EN: {description: Enable the PWM channel., bitOffset: 0, bitWidth: 1, access: read-write}
+  CH7_DIV:
+    description: INT and FRAC form a fixed-point fractional number. Counting rate is system clock frequency divided by this number. Fractional division uses simple 1st-order sigma-delta.
+    addressOffset: 0x90
+    resetValue: 0x10
+    fields:
+      INT: {bitOffset: 4, bitWidth: 8, access: read-write}
+      FRAC: {bitOffset: 0, bitWidth: 4, access: read-write}
+  CH7_CTR:
+    description: Direct access to the PWM counter
+    addressOffset: 0x94
+    resetValue: 0x0
+    fields:
+      CH7_CTR: {bitOffset: 0, bitWidth: 16, access: read-write}
+  CH7_CC:
+    description: Counter compare values
+    addressOffset: 0x98
+    resetValue: 0x0
+    fields:
+      B: {bitOffset: 16, bitWidth: 16, access: read-write}
+      A: {bitOffset: 0, bitWidth: 16, access: read-write}
+  CH7_TOP:
+    description: Counter wrap value
+    addressOffset: 0x9c
+    resetValue: 0xffff
+    fields:
+      CH7_TOP: {bitOffset: 0, bitWidth: 16, access: read-write}
+"CH0_CSR,CH1_CSR,CH2_CSR,CH3_CSR,CH4_CSR,CH5_CSR,CH6_CSR,CH7_CSR":
+  DIVMODE:
+    div: [0, Free-running counting at rate dictated by fractional divider]
+    level: [1, Fractional divider operation is gated by the PWM B pin.]
+    rise: [2, Counter advances with each rising edge of the PWM B pin.]
+    fall: [3, Counter advances with each falling edge of the PWM B pin.]

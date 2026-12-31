@@ -1,0 +1,232 @@
+# SPDX-License-Identifier: BSD-3-Clause
+# Made by tools/import_svd.py. Do not edit: corrections go into patches/.
+_add:
+  CTRLR0:
+    description: Control register 0
+    addressOffset: 0x0
+    resetValue: 0x0
+    fields:
+      SSTE: {description: Slave select toggle enable, bitOffset: 24, bitWidth: 1, access: read-write}
+      SPI_FRF: {description: SPI frame format, bitOffset: 21, bitWidth: 2, access: read-write}
+      DFS_32: {description: "Data frame size in 32b transfer mode Value of n -> n+1 clocks per frame.", bitOffset: 16, bitWidth: 5, access: read-write}
+      CFS: {description: "Control frame size Value of n -> n+1 clocks per frame.", bitOffset: 12, bitWidth: 4, access: read-write}
+      SRL: {description: Shift register loop (test mode), bitOffset: 11, bitWidth: 1, access: read-write}
+      SLV_OE: {description: Slave output enable, bitOffset: 10, bitWidth: 1, access: read-write}
+      TMOD: {description: Transfer mode, bitOffset: 8, bitWidth: 2, access: read-write}
+      SCPOL: {description: Serial clock polarity, bitOffset: 7, bitWidth: 1, access: read-write}
+      SCPH: {description: Serial clock phase, bitOffset: 6, bitWidth: 1, access: read-write}
+      FRF: {description: Frame format, bitOffset: 4, bitWidth: 2, access: read-write}
+      DFS: {description: Data frame size, bitOffset: 0, bitWidth: 4, access: read-write}
+  CTRLR1:
+    description: Master Control register 1
+    addressOffset: 0x4
+    resetValue: 0x0
+    fields:
+      NDF: {description: Number of data frames, bitOffset: 0, bitWidth: 16, access: read-write}
+  SSIENR:
+    description: SSI Enable
+    addressOffset: 0x8
+    resetValue: 0x0
+    fields:
+      SSI_EN: {description: SSI enable, bitOffset: 0, bitWidth: 1, access: read-write}
+  MWCR:
+    description: Microwire Control
+    addressOffset: 0xc
+    resetValue: 0x0
+    fields:
+      MHS: {description: Microwire handshaking, bitOffset: 2, bitWidth: 1, access: read-write}
+      MDD: {description: Microwire control, bitOffset: 1, bitWidth: 1, access: read-write}
+      MWMOD: {description: Microwire transfer mode, bitOffset: 0, bitWidth: 1, access: read-write}
+  SER:
+    description: Slave enable
+    addressOffset: 0x10
+    resetValue: 0x0
+    fields:
+      SER: {description: "For each bit: 0 -> slave not selected 1 -> slave selected", bitOffset: 0, bitWidth: 1, access: read-write}
+  BAUDR:
+    description: Baud rate
+    addressOffset: 0x14
+    resetValue: 0x0
+    fields:
+      SCKDV: {description: SSI clock divider, bitOffset: 0, bitWidth: 16, access: read-write}
+  TXFTLR:
+    description: TX FIFO threshold level
+    addressOffset: 0x18
+    resetValue: 0x0
+    fields:
+      TFT: {description: Transmit FIFO threshold, bitOffset: 0, bitWidth: 8, access: read-write}
+  RXFTLR:
+    description: RX FIFO threshold level
+    addressOffset: 0x1c
+    resetValue: 0x0
+    fields:
+      RFT: {description: Receive FIFO threshold, bitOffset: 0, bitWidth: 8, access: read-write}
+  TXFLR:
+    description: TX FIFO level
+    addressOffset: 0x20
+    resetValue: 0x0
+    fields:
+      TFTFL: {description: Transmit FIFO level, bitOffset: 0, bitWidth: 8, access: read-only}
+  RXFLR:
+    description: RX FIFO level
+    addressOffset: 0x24
+    resetValue: 0x0
+    fields:
+      RXTFL: {description: Receive FIFO level, bitOffset: 0, bitWidth: 8, access: read-only}
+  SR:
+    description: Status register
+    addressOffset: 0x28
+    resetValue: 0x0
+    fields:
+      DCOL: {description: Data collision error, bitOffset: 6, bitWidth: 1, access: read-only}
+      TXE: {description: Transmission error, bitOffset: 5, bitWidth: 1, access: read-only}
+      RFF: {description: Receive FIFO full, bitOffset: 4, bitWidth: 1, access: read-only}
+      RFNE: {description: Receive FIFO not empty, bitOffset: 3, bitWidth: 1, access: read-only}
+      TFE: {description: Transmit FIFO empty, bitOffset: 2, bitWidth: 1, access: read-only}
+      TFNF: {description: Transmit FIFO not full, bitOffset: 1, bitWidth: 1, access: read-only}
+      BUSY: {description: SSI busy flag, bitOffset: 0, bitWidth: 1, access: read-only}
+  IMR:
+    description: Interrupt mask
+    addressOffset: 0x2c
+    resetValue: 0x0
+    fields:
+      MSTIM: {description: Multi-master contention interrupt mask, bitOffset: 5, bitWidth: 1, access: read-write}
+      RXFIM: {description: Receive FIFO full interrupt mask, bitOffset: 4, bitWidth: 1, access: read-write}
+      RXOIM: {description: Receive FIFO overflow interrupt mask, bitOffset: 3, bitWidth: 1, access: read-write}
+      RXUIM: {description: Receive FIFO underflow interrupt mask, bitOffset: 2, bitWidth: 1, access: read-write}
+      TXOIM: {description: Transmit FIFO overflow interrupt mask, bitOffset: 1, bitWidth: 1, access: read-write}
+      TXEIM: {description: Transmit FIFO empty interrupt mask, bitOffset: 0, bitWidth: 1, access: read-write}
+  ISR:
+    description: Interrupt status
+    addressOffset: 0x30
+    resetValue: 0x0
+    fields:
+      MSTIS: {description: Multi-master contention interrupt status, bitOffset: 5, bitWidth: 1, access: read-only}
+      RXFIS: {description: Receive FIFO full interrupt status, bitOffset: 4, bitWidth: 1, access: read-only}
+      RXOIS: {description: Receive FIFO overflow interrupt status, bitOffset: 3, bitWidth: 1, access: read-only}
+      RXUIS: {description: Receive FIFO underflow interrupt status, bitOffset: 2, bitWidth: 1, access: read-only}
+      TXOIS: {description: Transmit FIFO overflow interrupt status, bitOffset: 1, bitWidth: 1, access: read-only}
+      TXEIS: {description: Transmit FIFO empty interrupt status, bitOffset: 0, bitWidth: 1, access: read-only}
+  RISR:
+    description: Raw interrupt status
+    addressOffset: 0x34
+    resetValue: 0x0
+    fields:
+      MSTIR: {description: Multi-master contention raw interrupt status, bitOffset: 5, bitWidth: 1, access: read-only}
+      RXFIR: {description: Receive FIFO full raw interrupt status, bitOffset: 4, bitWidth: 1, access: read-only}
+      RXOIR: {description: Receive FIFO overflow raw interrupt status, bitOffset: 3, bitWidth: 1, access: read-only}
+      RXUIR: {description: Receive FIFO underflow raw interrupt status, bitOffset: 2, bitWidth: 1, access: read-only}
+      TXOIR: {description: Transmit FIFO overflow raw interrupt status, bitOffset: 1, bitWidth: 1, access: read-only}
+      TXEIR: {description: Transmit FIFO empty raw interrupt status, bitOffset: 0, bitWidth: 1, access: read-only}
+  TXOICR:
+    description: TX FIFO overflow interrupt clear
+    addressOffset: 0x38
+    resetValue: 0x0
+    fields:
+      TXOICR: {description: Clear-on-read transmit FIFO overflow interrupt, bitOffset: 0, bitWidth: 1, access: read-only}
+  RXOICR:
+    description: RX FIFO overflow interrupt clear
+    addressOffset: 0x3c
+    resetValue: 0x0
+    fields:
+      RXOICR: {description: Clear-on-read receive FIFO overflow interrupt, bitOffset: 0, bitWidth: 1, access: read-only}
+  RXUICR:
+    description: RX FIFO underflow interrupt clear
+    addressOffset: 0x40
+    resetValue: 0x0
+    fields:
+      RXUICR: {description: Clear-on-read receive FIFO underflow interrupt, bitOffset: 0, bitWidth: 1, access: read-only}
+  MSTICR:
+    description: Multi-master interrupt clear
+    addressOffset: 0x44
+    resetValue: 0x0
+    fields:
+      MSTICR: {description: Clear-on-read multi-master contention interrupt, bitOffset: 0, bitWidth: 1, access: read-only}
+  ICR:
+    description: Interrupt clear
+    addressOffset: 0x48
+    resetValue: 0x0
+    fields:
+      ICR: {description: Clear-on-read all active interrupts, bitOffset: 0, bitWidth: 1, access: read-only}
+  DMACR:
+    description: DMA control
+    addressOffset: 0x4c
+    resetValue: 0x0
+    fields:
+      TDMAE: {description: Transmit DMA enable, bitOffset: 1, bitWidth: 1, access: read-write}
+      RDMAE: {description: Receive DMA enable, bitOffset: 0, bitWidth: 1, access: read-write}
+  DMATDLR:
+    description: DMA TX data level
+    addressOffset: 0x50
+    resetValue: 0x0
+    fields:
+      DMATDL: {description: Transmit data watermark level, bitOffset: 0, bitWidth: 8, access: read-write}
+  DMARDLR:
+    description: DMA RX data level
+    addressOffset: 0x54
+    resetValue: 0x0
+    fields:
+      DMARDL: {description: "Receive data watermark level (DMARDLR+1)", bitOffset: 0, bitWidth: 8, access: read-write}
+  IDR:
+    description: Identification register
+    addressOffset: 0x58
+    resetValue: 0x51535049
+    fields:
+      IDCODE: {description: Peripheral dentification code, bitOffset: 0, bitWidth: 32, access: read-only}
+  SSI_VERSION_ID:
+    description: Version ID
+    addressOffset: 0x5c
+    resetValue: 0x3430312a
+    fields:
+      SSI_COMP_VERSION: {description: SNPS component version (format X.YY), bitOffset: 0, bitWidth: 32, access: read-only}
+  DR0:
+    description: Data Register 0 (of 36)
+    addressOffset: 0x60
+    resetValue: 0x0
+    fields:
+      DR: {description: First data register of 36, bitOffset: 0, bitWidth: 32, access: read-write}
+  RX_SAMPLE_DLY:
+    description: RX sample delay
+    addressOffset: 0xf0
+    resetValue: 0x0
+    fields:
+      RSD: {description: RXD sample delay (in SCLK cycles), bitOffset: 0, bitWidth: 8, access: read-write}
+  SPI_CTRLR0:
+    description: SPI control
+    addressOffset: 0xf4
+    resetValue: 0x3000000
+    fields:
+      XIP_CMD: {description: "SPI Command to send in XIP mode (INST_L = 8-bit) or to append to Address (INST_L = 0-bit)", bitOffset: 24, bitWidth: 8, access: read-write}
+      SPI_RXDS_EN: {description: Read data strobe enable, bitOffset: 18, bitWidth: 1, access: read-write}
+      INST_DDR_EN: {description: Instruction DDR transfer enable, bitOffset: 17, bitWidth: 1, access: read-write}
+      SPI_DDR_EN: {description: SPI DDR transfer enable, bitOffset: 16, bitWidth: 1, access: read-write}
+      WAIT_CYCLES: {description: Wait cycles between control frame transmit and data reception (in SCLK cycles), bitOffset: 11, bitWidth: 5, access: read-write}
+      INST_L: {description: Instruction length (0/4/8/16b), bitOffset: 8, bitWidth: 2, access: read-write}
+      ADDR_L: {description: Address length (0b-60b in 4b increments), bitOffset: 2, bitWidth: 4, access: read-write}
+      TRANS_TYPE: {description: Address and instruction transfer format, bitOffset: 0, bitWidth: 2, access: read-write}
+  TXD_DRIVE_EDGE:
+    description: TX drive edge
+    addressOffset: 0xf8
+    resetValue: 0x0
+    fields:
+      TDE: {description: TXD drive edge, bitOffset: 0, bitWidth: 8, access: read-write}
+CTRLR0:
+  SPI_FRF:
+    STD: [0, "Standard 1-bit SPI frame format; 1 bit per SCK, full-duplex"]
+    DUAL: [1, "Dual-SPI frame format; two bits per SCK, half-duplex"]
+    QUAD: [2, "Quad-SPI frame format; four bits per SCK, half-duplex"]
+  TMOD:
+    TX_AND_RX: [0, Both transmit and receive]
+    TX_ONLY: [1, "Transmit only (not for FRF == 0, standard SPI mode)"]
+    RX_ONLY: [2, "Receive only (not for FRF == 0, standard SPI mode)"]
+    EEPROM_READ: [3, "EEPROM read mode (TX then RX; RX starts after control data TX'd)"]
+SPI_CTRLR0:
+  INST_L:
+    NONE: [0, No instruction]
+    V4B: [1, "4-bit instruction"]
+    V8B: [2, "8-bit instruction"]
+    V16B: [3, "16-bit instruction"]
+  TRANS_TYPE:
+    V1C1A: [0, Command and address both in standard SPI frame format]
+    V1C2A: [1, "Command in standard SPI format, address in format specified by FRF"]
+    V2C2A: [2, Command and address both in format specified by FRF (e.g. Dual-SPI)]

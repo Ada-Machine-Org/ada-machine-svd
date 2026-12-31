@@ -1,0 +1,27 @@
+# SPDX-License-Identifier: BSD-3-Clause
+# Made by tools/import_svd.py. Do not edit: corrections go into patches/.
+_add:
+  CTRL:
+    description: Watchdog control The rst_wdsel register determines which subsystems are reset when the watchdog is triggered. The watchdog can be triggered in software.
+    addressOffset: 0x0
+    resetValue: 0x7000000
+    fields:
+      TRIGGER: {description: Trigger a watchdog reset, bitOffset: 31, bitWidth: 1, access: read-write, modifiedWriteValues: oneToClear}
+      ENABLE: {description: When not enabled the watchdog timer is paused, bitOffset: 30, bitWidth: 1, access: read-write}
+      PAUSE_DBG1: {description: Pause the watchdog timer when processor 1 is in debug mode, bitOffset: 26, bitWidth: 1, access: read-write}
+      PAUSE_DBG0: {description: Pause the watchdog timer when processor 0 is in debug mode, bitOffset: 25, bitWidth: 1, access: read-write}
+      PAUSE_JTAG: {description: Pause the watchdog timer when JTAG is accessing the bus fabric, bitOffset: 24, bitWidth: 1, access: read-write}
+      TIME: {description: Indicates the time in usec before a watchdog reset will be triggered, bitOffset: 0, bitWidth: 24, access: read-only}
+  LOAD:
+    description: Load the watchdog timer. The maximum setting is 0xffffff which corresponds to approximately 16 seconds.
+    addressOffset: 0x4
+    resetValue: 0x0
+    fields:
+      LOAD: {bitOffset: 0, bitWidth: 24, access: write-only}
+  REASON:
+    description: "Logs the reason for the last reset. Both bits are zero for the case of a hardware reset. Additionally, as of RP2350, a debugger warm reset of either core (SYSRESETREQ or hartreset) will also clear the watchdog reason register, so that software loaded under the debugger following a watchdog timeout will not continue to see the timeout condition."
+    addressOffset: 0x8
+    resetValue: 0x0
+    fields:
+      FORCE: {bitOffset: 1, bitWidth: 1, access: read-only}
+      TIMER: {bitOffset: 0, bitWidth: 1, access: read-only}

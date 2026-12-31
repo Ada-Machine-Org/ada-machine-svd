@@ -1,0 +1,62 @@
+# SPDX-License-Identifier: BSD-3-Clause
+# Made by tools/import_svd.py. Do not edit: corrections go into patches/.
+_add:
+  PROC0_NMI_MASK:
+    description: Processor core 0 NMI source mask
+    addressOffset: 0x0
+    resetValue: 0x0
+    fields:
+      PROC0_NMI_MASK: {description: Set a bit high to enable NMI from that IRQ, bitOffset: 0, bitWidth: 32, access: read-write}
+  PROC1_NMI_MASK:
+    description: Processor core 1 NMI source mask
+    addressOffset: 0x4
+    resetValue: 0x0
+    fields:
+      PROC1_NMI_MASK: {description: Set a bit high to enable NMI from that IRQ, bitOffset: 0, bitWidth: 32, access: read-write}
+  PROC_CONFIG:
+    description: Configuration for processors
+    addressOffset: 0x8
+    resetValue: 0x10000000
+    fields:
+      PROC1_DAP_INSTID: {description: "Configure proc1 DAP instance ID. Recommend that this is NOT changed until you require debug access in multi-chip environment WARNING: do not set to 15 as this is reserved for RescueDP", bitOffset: 28, bitWidth: 4, access: read-write}
+      PROC0_DAP_INSTID: {description: "Configure proc0 DAP instance ID. Recommend that this is NOT changed until you require debug access in multi-chip environment WARNING: do not set to 15 as this is reserved for RescueDP", bitOffset: 24, bitWidth: 4, access: read-write}
+      PROC1_HALTED: {description: Indication that proc1 has halted, bitOffset: 1, bitWidth: 1, access: read-only}
+      PROC0_HALTED: {description: Indication that proc0 has halted, bitOffset: 0, bitWidth: 1, access: read-only}
+  PROC_IN_SYNC_BYPASS:
+    description: "For each bit, if 1, bypass the input synchronizer between that GPIO and the GPIO input register in the SIO. The input synchronizers should generally be unbypassed, to avoid injecting metastabilities into processors. If you're feeling brave, you can bypass to save two cycles of input latency. This register applies to GPIO 0...29."
+    addressOffset: 0xc
+    resetValue: 0x0
+    fields:
+      PROC_IN_SYNC_BYPASS: {bitOffset: 0, bitWidth: 30, access: read-write}
+  PROC_IN_SYNC_BYPASS_HI:
+    description: "For each bit, if 1, bypass the input synchronizer between that GPIO and the GPIO input register in the SIO. The input synchronizers should generally be unbypassed, to avoid injecting metastabilities into processors. If you're feeling brave, you can bypass to save two cycles of input latency. This register applies to GPIO 30...35 (the QSPI IOs)."
+    addressOffset: 0x10
+    resetValue: 0x0
+    fields:
+      PROC_IN_SYNC_BYPASS_HI: {bitOffset: 0, bitWidth: 6, access: read-write}
+  DBGFORCE:
+    description: Directly control the SWD debug port of either processor
+    addressOffset: 0x14
+    resetValue: 0x66
+    fields:
+      PROC1_ATTACH: {description: "Attach processor 1 debug port to syscfg controls, and disconnect it from external SWD pads.", bitOffset: 7, bitWidth: 1, access: read-write}
+      PROC1_SWCLK: {description: "Directly drive processor 1 SWCLK, if PROC1_ATTACH is set", bitOffset: 6, bitWidth: 1, access: read-write}
+      PROC1_SWDI: {description: "Directly drive processor 1 SWDIO input, if PROC1_ATTACH is set", bitOffset: 5, bitWidth: 1, access: read-write}
+      PROC1_SWDO: {description: Observe the value of processor 1 SWDIO output., bitOffset: 4, bitWidth: 1, access: read-only}
+      PROC0_ATTACH: {description: "Attach processor 0 debug port to syscfg controls, and disconnect it from external SWD pads.", bitOffset: 3, bitWidth: 1, access: read-write}
+      PROC0_SWCLK: {description: "Directly drive processor 0 SWCLK, if PROC0_ATTACH is set", bitOffset: 2, bitWidth: 1, access: read-write}
+      PROC0_SWDI: {description: "Directly drive processor 0 SWDIO input, if PROC0_ATTACH is set", bitOffset: 1, bitWidth: 1, access: read-write}
+      PROC0_SWDO: {description: Observe the value of processor 0 SWDIO output., bitOffset: 0, bitWidth: 1, access: read-only}
+  MEMPOWERDOWN:
+    description: Control power downs to memories. Set high to power down memories. Use with extreme caution
+    addressOffset: 0x18
+    resetValue: 0x0
+    fields:
+      ROM: {bitOffset: 7, bitWidth: 1, access: read-write}
+      USB: {bitOffset: 6, bitWidth: 1, access: read-write}
+      SRAM5: {bitOffset: 5, bitWidth: 1, access: read-write}
+      SRAM4: {bitOffset: 4, bitWidth: 1, access: read-write}
+      SRAM3: {bitOffset: 3, bitWidth: 1, access: read-write}
+      SRAM2: {bitOffset: 2, bitWidth: 1, access: read-write}
+      SRAM1: {bitOffset: 1, bitWidth: 1, access: read-write}
+      SRAM0: {bitOffset: 0, bitWidth: 1, access: read-write}

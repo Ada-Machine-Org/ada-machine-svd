@@ -1,0 +1,562 @@
+# SPDX-License-Identifier: BSD-3-Clause
+# Made by tools/import_svd.py. Do not edit: corrections go into patches/.
+_add:
+  CLK_GPOUT0_CTRL:
+    description: "Clock control, can be changed on-the-fly (except for auxsrc)"
+    addressOffset: 0x0
+    resetValue: 0x0
+    fields:
+      NUDGE: {description: An edge on this signal shifts the phase of the output by 1 cycle of the input clock This can be done at any time, bitOffset: 20, bitWidth: 1, access: read-write}
+      PHASE: {description: This delays the enable signal by up to 3 cycles of the input clock This must be set before the clock is enabled to have any effect, bitOffset: 16, bitWidth: 2, access: read-write}
+      DC50: {description: Enables duty cycle correction for odd divisors, bitOffset: 12, bitWidth: 1, access: read-write}
+      ENABLE: {description: Starts and stops the clock generator cleanly, bitOffset: 11, bitWidth: 1, access: read-write}
+      KILL: {description: Asynchronously kills the clock generator, bitOffset: 10, bitWidth: 1, access: read-write}
+      AUXSRC: {description: "Selects the auxiliary clock source, will glitch when switching", bitOffset: 5, bitWidth: 4, access: read-write}
+  CLK_GPOUT0_DIV:
+    description: "Clock divisor, can be changed on-the-fly"
+    addressOffset: 0x4
+    resetValue: 0x100
+    fields:
+      INT: {description: "Integer component of the divisor, 0 -> divide by 2^16", bitOffset: 8, bitWidth: 24, access: read-write}
+      FRAC: {description: Fractional component of the divisor, bitOffset: 0, bitWidth: 8, access: read-write}
+  CLK_GPOUT0_SELECTED:
+    description: Indicates which SRC is currently selected by the glitchless mux (one-hot).
+    addressOffset: 0x8
+    resetValue: 0x1
+    fields:
+      CLK_GPOUT0_SELECTED: {description: "This slice does not have a glitchless mux (only the AUX_SRC field is present, not SRC) so this register is hardwired to 0x1.", bitOffset: 0, bitWidth: 32, access: read-only}
+  CLK_GPOUT1_CTRL:
+    description: "Clock control, can be changed on-the-fly (except for auxsrc)"
+    addressOffset: 0xc
+    resetValue: 0x0
+    fields:
+      NUDGE: {description: An edge on this signal shifts the phase of the output by 1 cycle of the input clock This can be done at any time, bitOffset: 20, bitWidth: 1, access: read-write}
+      PHASE: {description: This delays the enable signal by up to 3 cycles of the input clock This must be set before the clock is enabled to have any effect, bitOffset: 16, bitWidth: 2, access: read-write}
+      DC50: {description: Enables duty cycle correction for odd divisors, bitOffset: 12, bitWidth: 1, access: read-write}
+      ENABLE: {description: Starts and stops the clock generator cleanly, bitOffset: 11, bitWidth: 1, access: read-write}
+      KILL: {description: Asynchronously kills the clock generator, bitOffset: 10, bitWidth: 1, access: read-write}
+      AUXSRC: {description: "Selects the auxiliary clock source, will glitch when switching", bitOffset: 5, bitWidth: 4, access: read-write}
+  CLK_GPOUT1_DIV:
+    description: "Clock divisor, can be changed on-the-fly"
+    addressOffset: 0x10
+    resetValue: 0x100
+    fields:
+      INT: {description: "Integer component of the divisor, 0 -> divide by 2^16", bitOffset: 8, bitWidth: 24, access: read-write}
+      FRAC: {description: Fractional component of the divisor, bitOffset: 0, bitWidth: 8, access: read-write}
+  CLK_GPOUT1_SELECTED:
+    description: Indicates which SRC is currently selected by the glitchless mux (one-hot).
+    addressOffset: 0x14
+    resetValue: 0x1
+    fields:
+      CLK_GPOUT1_SELECTED: {description: "This slice does not have a glitchless mux (only the AUX_SRC field is present, not SRC) so this register is hardwired to 0x1.", bitOffset: 0, bitWidth: 32, access: read-only}
+  CLK_GPOUT2_CTRL:
+    description: "Clock control, can be changed on-the-fly (except for auxsrc)"
+    addressOffset: 0x18
+    resetValue: 0x0
+    fields:
+      NUDGE: {description: An edge on this signal shifts the phase of the output by 1 cycle of the input clock This can be done at any time, bitOffset: 20, bitWidth: 1, access: read-write}
+      PHASE: {description: This delays the enable signal by up to 3 cycles of the input clock This must be set before the clock is enabled to have any effect, bitOffset: 16, bitWidth: 2, access: read-write}
+      DC50: {description: Enables duty cycle correction for odd divisors, bitOffset: 12, bitWidth: 1, access: read-write}
+      ENABLE: {description: Starts and stops the clock generator cleanly, bitOffset: 11, bitWidth: 1, access: read-write}
+      KILL: {description: Asynchronously kills the clock generator, bitOffset: 10, bitWidth: 1, access: read-write}
+      AUXSRC: {description: "Selects the auxiliary clock source, will glitch when switching", bitOffset: 5, bitWidth: 4, access: read-write}
+  CLK_GPOUT2_DIV:
+    description: "Clock divisor, can be changed on-the-fly"
+    addressOffset: 0x1c
+    resetValue: 0x100
+    fields:
+      INT: {description: "Integer component of the divisor, 0 -> divide by 2^16", bitOffset: 8, bitWidth: 24, access: read-write}
+      FRAC: {description: Fractional component of the divisor, bitOffset: 0, bitWidth: 8, access: read-write}
+  CLK_GPOUT2_SELECTED:
+    description: Indicates which SRC is currently selected by the glitchless mux (one-hot).
+    addressOffset: 0x20
+    resetValue: 0x1
+    fields:
+      CLK_GPOUT2_SELECTED: {description: "This slice does not have a glitchless mux (only the AUX_SRC field is present, not SRC) so this register is hardwired to 0x1.", bitOffset: 0, bitWidth: 32, access: read-only}
+  CLK_GPOUT3_CTRL:
+    description: "Clock control, can be changed on-the-fly (except for auxsrc)"
+    addressOffset: 0x24
+    resetValue: 0x0
+    fields:
+      NUDGE: {description: An edge on this signal shifts the phase of the output by 1 cycle of the input clock This can be done at any time, bitOffset: 20, bitWidth: 1, access: read-write}
+      PHASE: {description: This delays the enable signal by up to 3 cycles of the input clock This must be set before the clock is enabled to have any effect, bitOffset: 16, bitWidth: 2, access: read-write}
+      DC50: {description: Enables duty cycle correction for odd divisors, bitOffset: 12, bitWidth: 1, access: read-write}
+      ENABLE: {description: Starts and stops the clock generator cleanly, bitOffset: 11, bitWidth: 1, access: read-write}
+      KILL: {description: Asynchronously kills the clock generator, bitOffset: 10, bitWidth: 1, access: read-write}
+      AUXSRC: {description: "Selects the auxiliary clock source, will glitch when switching", bitOffset: 5, bitWidth: 4, access: read-write}
+  CLK_GPOUT3_DIV:
+    description: "Clock divisor, can be changed on-the-fly"
+    addressOffset: 0x28
+    resetValue: 0x100
+    fields:
+      INT: {description: "Integer component of the divisor, 0 -> divide by 2^16", bitOffset: 8, bitWidth: 24, access: read-write}
+      FRAC: {description: Fractional component of the divisor, bitOffset: 0, bitWidth: 8, access: read-write}
+  CLK_GPOUT3_SELECTED:
+    description: Indicates which SRC is currently selected by the glitchless mux (one-hot).
+    addressOffset: 0x2c
+    resetValue: 0x1
+    fields:
+      CLK_GPOUT3_SELECTED: {description: "This slice does not have a glitchless mux (only the AUX_SRC field is present, not SRC) so this register is hardwired to 0x1.", bitOffset: 0, bitWidth: 32, access: read-only}
+  CLK_REF_CTRL:
+    description: "Clock control, can be changed on-the-fly (except for auxsrc)"
+    addressOffset: 0x30
+    resetValue: 0x0
+    fields:
+      AUXSRC: {description: "Selects the auxiliary clock source, will glitch when switching", bitOffset: 5, bitWidth: 2, access: read-write}
+      SRC: {description: "Selects the clock source glitchlessly, can be changed on-the-fly", bitOffset: 0, bitWidth: 2, access: read-write}
+  CLK_REF_DIV:
+    description: "Clock divisor, can be changed on-the-fly"
+    addressOffset: 0x34
+    resetValue: 0x100
+    fields:
+      INT: {description: "Integer component of the divisor, 0 -> divide by 2^16", bitOffset: 8, bitWidth: 2, access: read-write}
+  CLK_REF_SELECTED:
+    description: Indicates which SRC is currently selected by the glitchless mux (one-hot).
+    addressOffset: 0x38
+    resetValue: 0x1
+    fields:
+      CLK_REF_SELECTED: {description: "The glitchless multiplexer does not switch instantaneously (to avoid glitches), so software should poll this register to wait for the switch to complete. This register contains one decoded bit for each of the clock sources enumerated in the CTRL SRC field. At most one of these bits will be set at any time, indicating that clock is currently present at the output of the glitchless mux. Whilst switching is in progress, this register may briefly show all-0s.", bitOffset: 0, bitWidth: 32, access: read-only}
+  CLK_SYS_CTRL:
+    description: "Clock control, can be changed on-the-fly (except for auxsrc)"
+    addressOffset: 0x3c
+    resetValue: 0x0
+    fields:
+      AUXSRC: {description: "Selects the auxiliary clock source, will glitch when switching", bitOffset: 5, bitWidth: 3, access: read-write}
+      SRC: {description: "Selects the clock source glitchlessly, can be changed on-the-fly", bitOffset: 0, bitWidth: 1, access: read-write}
+  CLK_SYS_DIV:
+    description: "Clock divisor, can be changed on-the-fly"
+    addressOffset: 0x40
+    resetValue: 0x100
+    fields:
+      INT: {description: "Integer component of the divisor, 0 -> divide by 2^16", bitOffset: 8, bitWidth: 24, access: read-write}
+      FRAC: {description: Fractional component of the divisor, bitOffset: 0, bitWidth: 8, access: read-write}
+  CLK_SYS_SELECTED:
+    description: Indicates which SRC is currently selected by the glitchless mux (one-hot).
+    addressOffset: 0x44
+    resetValue: 0x1
+    fields:
+      CLK_SYS_SELECTED: {description: "The glitchless multiplexer does not switch instantaneously (to avoid glitches), so software should poll this register to wait for the switch to complete. This register contains one decoded bit for each of the clock sources enumerated in the CTRL SRC field. At most one of these bits will be set at any time, indicating that clock is currently present at the output of the glitchless mux. Whilst switching is in progress, this register may briefly show all-0s.", bitOffset: 0, bitWidth: 32, access: read-only}
+  CLK_PERI_CTRL:
+    description: "Clock control, can be changed on-the-fly (except for auxsrc)"
+    addressOffset: 0x48
+    resetValue: 0x0
+    fields:
+      ENABLE: {description: Starts and stops the clock generator cleanly, bitOffset: 11, bitWidth: 1, access: read-write}
+      KILL: {description: Asynchronously kills the clock generator, bitOffset: 10, bitWidth: 1, access: read-write}
+      AUXSRC: {description: "Selects the auxiliary clock source, will glitch when switching", bitOffset: 5, bitWidth: 3, access: read-write}
+  CLK_PERI_SELECTED:
+    description: Indicates which SRC is currently selected by the glitchless mux (one-hot).
+    addressOffset: 0x50
+    resetValue: 0x1
+    fields:
+      CLK_PERI_SELECTED: {description: "This slice does not have a glitchless mux (only the AUX_SRC field is present, not SRC) so this register is hardwired to 0x1.", bitOffset: 0, bitWidth: 32, access: read-only}
+  CLK_USB_CTRL:
+    description: "Clock control, can be changed on-the-fly (except for auxsrc)"
+    addressOffset: 0x54
+    resetValue: 0x0
+    fields:
+      NUDGE: {description: An edge on this signal shifts the phase of the output by 1 cycle of the input clock This can be done at any time, bitOffset: 20, bitWidth: 1, access: read-write}
+      PHASE: {description: This delays the enable signal by up to 3 cycles of the input clock This must be set before the clock is enabled to have any effect, bitOffset: 16, bitWidth: 2, access: read-write}
+      ENABLE: {description: Starts and stops the clock generator cleanly, bitOffset: 11, bitWidth: 1, access: read-write}
+      KILL: {description: Asynchronously kills the clock generator, bitOffset: 10, bitWidth: 1, access: read-write}
+      AUXSRC: {description: "Selects the auxiliary clock source, will glitch when switching", bitOffset: 5, bitWidth: 3, access: read-write}
+  CLK_USB_DIV:
+    description: "Clock divisor, can be changed on-the-fly"
+    addressOffset: 0x58
+    resetValue: 0x100
+    fields:
+      INT: {description: "Integer component of the divisor, 0 -> divide by 2^16", bitOffset: 8, bitWidth: 2, access: read-write}
+  CLK_USB_SELECTED:
+    description: Indicates which SRC is currently selected by the glitchless mux (one-hot).
+    addressOffset: 0x5c
+    resetValue: 0x1
+    fields:
+      CLK_USB_SELECTED: {description: "This slice does not have a glitchless mux (only the AUX_SRC field is present, not SRC) so this register is hardwired to 0x1.", bitOffset: 0, bitWidth: 32, access: read-only}
+  CLK_ADC_CTRL:
+    description: "Clock control, can be changed on-the-fly (except for auxsrc)"
+    addressOffset: 0x60
+    resetValue: 0x0
+    fields:
+      NUDGE: {description: An edge on this signal shifts the phase of the output by 1 cycle of the input clock This can be done at any time, bitOffset: 20, bitWidth: 1, access: read-write}
+      PHASE: {description: This delays the enable signal by up to 3 cycles of the input clock This must be set before the clock is enabled to have any effect, bitOffset: 16, bitWidth: 2, access: read-write}
+      ENABLE: {description: Starts and stops the clock generator cleanly, bitOffset: 11, bitWidth: 1, access: read-write}
+      KILL: {description: Asynchronously kills the clock generator, bitOffset: 10, bitWidth: 1, access: read-write}
+      AUXSRC: {description: "Selects the auxiliary clock source, will glitch when switching", bitOffset: 5, bitWidth: 3, access: read-write}
+  CLK_ADC_DIV:
+    description: "Clock divisor, can be changed on-the-fly"
+    addressOffset: 0x64
+    resetValue: 0x100
+    fields:
+      INT: {description: "Integer component of the divisor, 0 -> divide by 2^16", bitOffset: 8, bitWidth: 2, access: read-write}
+  CLK_ADC_SELECTED:
+    description: Indicates which SRC is currently selected by the glitchless mux (one-hot).
+    addressOffset: 0x68
+    resetValue: 0x1
+    fields:
+      CLK_ADC_SELECTED: {description: "This slice does not have a glitchless mux (only the AUX_SRC field is present, not SRC) so this register is hardwired to 0x1.", bitOffset: 0, bitWidth: 32, access: read-only}
+  CLK_RTC_CTRL:
+    description: "Clock control, can be changed on-the-fly (except for auxsrc)"
+    addressOffset: 0x6c
+    resetValue: 0x0
+    fields:
+      NUDGE: {description: An edge on this signal shifts the phase of the output by 1 cycle of the input clock This can be done at any time, bitOffset: 20, bitWidth: 1, access: read-write}
+      PHASE: {description: This delays the enable signal by up to 3 cycles of the input clock This must be set before the clock is enabled to have any effect, bitOffset: 16, bitWidth: 2, access: read-write}
+      ENABLE: {description: Starts and stops the clock generator cleanly, bitOffset: 11, bitWidth: 1, access: read-write}
+      KILL: {description: Asynchronously kills the clock generator, bitOffset: 10, bitWidth: 1, access: read-write}
+      AUXSRC: {description: "Selects the auxiliary clock source, will glitch when switching", bitOffset: 5, bitWidth: 3, access: read-write}
+  CLK_RTC_DIV:
+    description: "Clock divisor, can be changed on-the-fly"
+    addressOffset: 0x70
+    resetValue: 0x100
+    fields:
+      INT: {description: "Integer component of the divisor, 0 -> divide by 2^16", bitOffset: 8, bitWidth: 24, access: read-write}
+      FRAC: {description: Fractional component of the divisor, bitOffset: 0, bitWidth: 8, access: read-write}
+  CLK_RTC_SELECTED:
+    description: Indicates which SRC is currently selected by the glitchless mux (one-hot).
+    addressOffset: 0x74
+    resetValue: 0x1
+    fields:
+      CLK_RTC_SELECTED: {description: "This slice does not have a glitchless mux (only the AUX_SRC field is present, not SRC) so this register is hardwired to 0x1.", bitOffset: 0, bitWidth: 32, access: read-only}
+  CLK_SYS_RESUS_CTRL:
+    addressOffset: 0x78
+    resetValue: 0xff
+    fields:
+      CLEAR: {description: For clearing the resus after the fault that triggered it has been corrected, bitOffset: 16, bitWidth: 1, access: read-write}
+      FRCE: {description: "Force a resus, for test purposes only", bitOffset: 12, bitWidth: 1, access: read-write}
+      ENABLE: {description: Enable resus, bitOffset: 8, bitWidth: 1, access: read-write}
+      TIMEOUT: {description: "This is expressed as a number of clk_ref cycles and must be >= 2x clk_ref_freq/min_clk_tst_freq", bitOffset: 0, bitWidth: 8, access: read-write}
+  CLK_SYS_RESUS_STATUS:
+    addressOffset: 0x7c
+    resetValue: 0x0
+    fields:
+      RESUSSED: {description: "Clock has been resuscitated, correct the error then send ctrl_clear=1", bitOffset: 0, bitWidth: 1, access: read-only}
+  FC0_REF_KHZ:
+    description: Reference clock frequency in kHz
+    addressOffset: 0x80
+    resetValue: 0x0
+    fields:
+      FC0_REF_KHZ: {bitOffset: 0, bitWidth: 20, access: read-write}
+  FC0_MIN_KHZ:
+    description: Minimum pass frequency in kHz. This is optional. Set to 0 if you are not using the pass/fail flags
+    addressOffset: 0x84
+    resetValue: 0x0
+    fields:
+      FC0_MIN_KHZ: {bitOffset: 0, bitWidth: 25, access: read-write}
+  FC0_MAX_KHZ:
+    description: Maximum pass frequency in kHz. This is optional. Set to 0x1ffffff if you are not using the pass/fail flags
+    addressOffset: 0x88
+    resetValue: 0x1ffffff
+    fields:
+      FC0_MAX_KHZ: {bitOffset: 0, bitWidth: 25, access: read-write}
+  FC0_DELAY:
+    description: Delays the start of frequency counting to allow the mux to settle Delay is measured in multiples of the reference clock period
+    addressOffset: 0x8c
+    resetValue: 0x1
+    fields:
+      FC0_DELAY: {bitOffset: 0, bitWidth: 3, access: read-write}
+  FC0_INTERVAL:
+    description: "The test interval is 0.98us * 2**interval, but let's call it 1us * 2**interval The default gives a test interval of 250us"
+    addressOffset: 0x90
+    resetValue: 0x8
+    fields:
+      FC0_INTERVAL: {bitOffset: 0, bitWidth: 4, access: read-write}
+  FC0_SRC:
+    description: "Clock sent to frequency counter, set to 0 when not required Writing to this register initiates the frequency count"
+    addressOffset: 0x94
+    resetValue: 0x0
+    fields:
+      FC0_SRC: {bitOffset: 0, bitWidth: 8, access: read-write}
+  FC0_STATUS:
+    description: Frequency counter status
+    addressOffset: 0x98
+    resetValue: 0x0
+    fields:
+      DIED: {description: Test clock stopped during test, bitOffset: 28, bitWidth: 1, access: read-only}
+      FAST: {description: "Test clock faster than expected, only valid when status_done=1", bitOffset: 24, bitWidth: 1, access: read-only}
+      SLOW: {description: "Test clock slower than expected, only valid when status_done=1", bitOffset: 20, bitWidth: 1, access: read-only}
+      FAIL: {description: Test failed, bitOffset: 16, bitWidth: 1, access: read-only}
+      WAITING: {description: Waiting for test clock to start, bitOffset: 12, bitWidth: 1, access: read-only}
+      RUNNING: {description: Test running, bitOffset: 8, bitWidth: 1, access: read-only}
+      DONE: {description: Test complete, bitOffset: 4, bitWidth: 1, access: read-only}
+      PASS: {description: Test passed, bitOffset: 0, bitWidth: 1, access: read-only}
+  FC0_RESULT:
+    description: "Result of frequency measurement, only valid when status_done=1"
+    addressOffset: 0x9c
+    resetValue: 0x0
+    fields:
+      KHZ: {bitOffset: 5, bitWidth: 25, access: read-only}
+      FRAC: {bitOffset: 0, bitWidth: 5, access: read-only}
+  WAKE_EN0:
+    description: enable clock in wake mode
+    addressOffset: 0xa0
+    resetValue: 0xffffffff
+    fields:
+      CLK_SYS_SRAM3: {bitOffset: 31, bitWidth: 1, access: read-write}
+      CLK_SYS_SRAM2: {bitOffset: 30, bitWidth: 1, access: read-write}
+      CLK_SYS_SRAM1: {bitOffset: 29, bitWidth: 1, access: read-write}
+      CLK_SYS_SRAM0: {bitOffset: 28, bitWidth: 1, access: read-write}
+      CLK_SYS_SPI1: {bitOffset: 27, bitWidth: 1, access: read-write}
+      CLK_PERI_SPI1: {bitOffset: 26, bitWidth: 1, access: read-write}
+      CLK_SYS_SPI0: {bitOffset: 25, bitWidth: 1, access: read-write}
+      CLK_PERI_SPI0: {bitOffset: 24, bitWidth: 1, access: read-write}
+      CLK_SYS_SIO: {bitOffset: 23, bitWidth: 1, access: read-write}
+      CLK_SYS_RTC: {bitOffset: 22, bitWidth: 1, access: read-write}
+      CLK_RTC_RTC: {bitOffset: 21, bitWidth: 1, access: read-write}
+      CLK_SYS_ROSC: {bitOffset: 20, bitWidth: 1, access: read-write}
+      CLK_SYS_ROM: {bitOffset: 19, bitWidth: 1, access: read-write}
+      CLK_SYS_RESETS: {bitOffset: 18, bitWidth: 1, access: read-write}
+      CLK_SYS_PWM: {bitOffset: 17, bitWidth: 1, access: read-write}
+      CLK_SYS_PSM: {bitOffset: 16, bitWidth: 1, access: read-write}
+      CLK_SYS_PLL_USB: {bitOffset: 15, bitWidth: 1, access: read-write}
+      CLK_SYS_PLL_SYS: {bitOffset: 14, bitWidth: 1, access: read-write}
+      CLK_SYS_PIO1: {bitOffset: 13, bitWidth: 1, access: read-write}
+      CLK_SYS_PIO0: {bitOffset: 12, bitWidth: 1, access: read-write}
+      CLK_SYS_PADS: {bitOffset: 11, bitWidth: 1, access: read-write}
+      CLK_SYS_VREG_AND_CHIP_RESET: {bitOffset: 10, bitWidth: 1, access: read-write}
+      CLK_SYS_JTAG: {bitOffset: 9, bitWidth: 1, access: read-write}
+      CLK_SYS_IO: {bitOffset: 8, bitWidth: 1, access: read-write}
+      CLK_SYS_I2C1: {bitOffset: 7, bitWidth: 1, access: read-write}
+      CLK_SYS_I2C0: {bitOffset: 6, bitWidth: 1, access: read-write}
+      CLK_SYS_DMA: {bitOffset: 5, bitWidth: 1, access: read-write}
+      CLK_SYS_BUSFABRIC: {bitOffset: 4, bitWidth: 1, access: read-write}
+      CLK_SYS_BUSCTRL: {bitOffset: 3, bitWidth: 1, access: read-write}
+      CLK_SYS_ADC: {bitOffset: 2, bitWidth: 1, access: read-write}
+      CLK_ADC_ADC: {bitOffset: 1, bitWidth: 1, access: read-write}
+      CLK_SYS_CLOCKS: {bitOffset: 0, bitWidth: 1, access: read-write}
+  WAKE_EN1:
+    description: enable clock in wake mode
+    addressOffset: 0xa4
+    resetValue: 0x7fff
+    fields:
+      CLK_SYS_XOSC: {bitOffset: 14, bitWidth: 1, access: read-write}
+      CLK_SYS_XIP: {bitOffset: 13, bitWidth: 1, access: read-write}
+      CLK_SYS_WATCHDOG: {bitOffset: 12, bitWidth: 1, access: read-write}
+      CLK_USB_USBCTRL: {bitOffset: 11, bitWidth: 1, access: read-write}
+      CLK_SYS_USBCTRL: {bitOffset: 10, bitWidth: 1, access: read-write}
+      CLK_SYS_UART1: {bitOffset: 9, bitWidth: 1, access: read-write}
+      CLK_PERI_UART1: {bitOffset: 8, bitWidth: 1, access: read-write}
+      CLK_SYS_UART0: {bitOffset: 7, bitWidth: 1, access: read-write}
+      CLK_PERI_UART0: {bitOffset: 6, bitWidth: 1, access: read-write}
+      CLK_SYS_TIMER: {bitOffset: 5, bitWidth: 1, access: read-write}
+      CLK_SYS_TBMAN: {bitOffset: 4, bitWidth: 1, access: read-write}
+      CLK_SYS_SYSINFO: {bitOffset: 3, bitWidth: 1, access: read-write}
+      CLK_SYS_SYSCFG: {bitOffset: 2, bitWidth: 1, access: read-write}
+      CLK_SYS_SRAM5: {bitOffset: 1, bitWidth: 1, access: read-write}
+      CLK_SYS_SRAM4: {bitOffset: 0, bitWidth: 1, access: read-write}
+  SLEEP_EN0:
+    description: enable clock in sleep mode
+    addressOffset: 0xa8
+    resetValue: 0xffffffff
+    fields:
+      CLK_SYS_SRAM3: {bitOffset: 31, bitWidth: 1, access: read-write}
+      CLK_SYS_SRAM2: {bitOffset: 30, bitWidth: 1, access: read-write}
+      CLK_SYS_SRAM1: {bitOffset: 29, bitWidth: 1, access: read-write}
+      CLK_SYS_SRAM0: {bitOffset: 28, bitWidth: 1, access: read-write}
+      CLK_SYS_SPI1: {bitOffset: 27, bitWidth: 1, access: read-write}
+      CLK_PERI_SPI1: {bitOffset: 26, bitWidth: 1, access: read-write}
+      CLK_SYS_SPI0: {bitOffset: 25, bitWidth: 1, access: read-write}
+      CLK_PERI_SPI0: {bitOffset: 24, bitWidth: 1, access: read-write}
+      CLK_SYS_SIO: {bitOffset: 23, bitWidth: 1, access: read-write}
+      CLK_SYS_RTC: {bitOffset: 22, bitWidth: 1, access: read-write}
+      CLK_RTC_RTC: {bitOffset: 21, bitWidth: 1, access: read-write}
+      CLK_SYS_ROSC: {bitOffset: 20, bitWidth: 1, access: read-write}
+      CLK_SYS_ROM: {bitOffset: 19, bitWidth: 1, access: read-write}
+      CLK_SYS_RESETS: {bitOffset: 18, bitWidth: 1, access: read-write}
+      CLK_SYS_PWM: {bitOffset: 17, bitWidth: 1, access: read-write}
+      CLK_SYS_PSM: {bitOffset: 16, bitWidth: 1, access: read-write}
+      CLK_SYS_PLL_USB: {bitOffset: 15, bitWidth: 1, access: read-write}
+      CLK_SYS_PLL_SYS: {bitOffset: 14, bitWidth: 1, access: read-write}
+      CLK_SYS_PIO1: {bitOffset: 13, bitWidth: 1, access: read-write}
+      CLK_SYS_PIO0: {bitOffset: 12, bitWidth: 1, access: read-write}
+      CLK_SYS_PADS: {bitOffset: 11, bitWidth: 1, access: read-write}
+      CLK_SYS_VREG_AND_CHIP_RESET: {bitOffset: 10, bitWidth: 1, access: read-write}
+      CLK_SYS_JTAG: {bitOffset: 9, bitWidth: 1, access: read-write}
+      CLK_SYS_IO: {bitOffset: 8, bitWidth: 1, access: read-write}
+      CLK_SYS_I2C1: {bitOffset: 7, bitWidth: 1, access: read-write}
+      CLK_SYS_I2C0: {bitOffset: 6, bitWidth: 1, access: read-write}
+      CLK_SYS_DMA: {bitOffset: 5, bitWidth: 1, access: read-write}
+      CLK_SYS_BUSFABRIC: {bitOffset: 4, bitWidth: 1, access: read-write}
+      CLK_SYS_BUSCTRL: {bitOffset: 3, bitWidth: 1, access: read-write}
+      CLK_SYS_ADC: {bitOffset: 2, bitWidth: 1, access: read-write}
+      CLK_ADC_ADC: {bitOffset: 1, bitWidth: 1, access: read-write}
+      CLK_SYS_CLOCKS: {bitOffset: 0, bitWidth: 1, access: read-write}
+  SLEEP_EN1:
+    description: enable clock in sleep mode
+    addressOffset: 0xac
+    resetValue: 0x7fff
+    fields:
+      CLK_SYS_XOSC: {bitOffset: 14, bitWidth: 1, access: read-write}
+      CLK_SYS_XIP: {bitOffset: 13, bitWidth: 1, access: read-write}
+      CLK_SYS_WATCHDOG: {bitOffset: 12, bitWidth: 1, access: read-write}
+      CLK_USB_USBCTRL: {bitOffset: 11, bitWidth: 1, access: read-write}
+      CLK_SYS_USBCTRL: {bitOffset: 10, bitWidth: 1, access: read-write}
+      CLK_SYS_UART1: {bitOffset: 9, bitWidth: 1, access: read-write}
+      CLK_PERI_UART1: {bitOffset: 8, bitWidth: 1, access: read-write}
+      CLK_SYS_UART0: {bitOffset: 7, bitWidth: 1, access: read-write}
+      CLK_PERI_UART0: {bitOffset: 6, bitWidth: 1, access: read-write}
+      CLK_SYS_TIMER: {bitOffset: 5, bitWidth: 1, access: read-write}
+      CLK_SYS_TBMAN: {bitOffset: 4, bitWidth: 1, access: read-write}
+      CLK_SYS_SYSINFO: {bitOffset: 3, bitWidth: 1, access: read-write}
+      CLK_SYS_SYSCFG: {bitOffset: 2, bitWidth: 1, access: read-write}
+      CLK_SYS_SRAM5: {bitOffset: 1, bitWidth: 1, access: read-write}
+      CLK_SYS_SRAM4: {bitOffset: 0, bitWidth: 1, access: read-write}
+  ENABLED0:
+    description: indicates the state of the clock enable
+    addressOffset: 0xb0
+    resetValue: 0x0
+    fields:
+      CLK_SYS_SRAM3: {bitOffset: 31, bitWidth: 1, access: read-only}
+      CLK_SYS_SRAM2: {bitOffset: 30, bitWidth: 1, access: read-only}
+      CLK_SYS_SRAM1: {bitOffset: 29, bitWidth: 1, access: read-only}
+      CLK_SYS_SRAM0: {bitOffset: 28, bitWidth: 1, access: read-only}
+      CLK_SYS_SPI1: {bitOffset: 27, bitWidth: 1, access: read-only}
+      CLK_PERI_SPI1: {bitOffset: 26, bitWidth: 1, access: read-only}
+      CLK_SYS_SPI0: {bitOffset: 25, bitWidth: 1, access: read-only}
+      CLK_PERI_SPI0: {bitOffset: 24, bitWidth: 1, access: read-only}
+      CLK_SYS_SIO: {bitOffset: 23, bitWidth: 1, access: read-only}
+      CLK_SYS_RTC: {bitOffset: 22, bitWidth: 1, access: read-only}
+      CLK_RTC_RTC: {bitOffset: 21, bitWidth: 1, access: read-only}
+      CLK_SYS_ROSC: {bitOffset: 20, bitWidth: 1, access: read-only}
+      CLK_SYS_ROM: {bitOffset: 19, bitWidth: 1, access: read-only}
+      CLK_SYS_RESETS: {bitOffset: 18, bitWidth: 1, access: read-only}
+      CLK_SYS_PWM: {bitOffset: 17, bitWidth: 1, access: read-only}
+      CLK_SYS_PSM: {bitOffset: 16, bitWidth: 1, access: read-only}
+      CLK_SYS_PLL_USB: {bitOffset: 15, bitWidth: 1, access: read-only}
+      CLK_SYS_PLL_SYS: {bitOffset: 14, bitWidth: 1, access: read-only}
+      CLK_SYS_PIO1: {bitOffset: 13, bitWidth: 1, access: read-only}
+      CLK_SYS_PIO0: {bitOffset: 12, bitWidth: 1, access: read-only}
+      CLK_SYS_PADS: {bitOffset: 11, bitWidth: 1, access: read-only}
+      CLK_SYS_VREG_AND_CHIP_RESET: {bitOffset: 10, bitWidth: 1, access: read-only}
+      CLK_SYS_JTAG: {bitOffset: 9, bitWidth: 1, access: read-only}
+      CLK_SYS_IO: {bitOffset: 8, bitWidth: 1, access: read-only}
+      CLK_SYS_I2C1: {bitOffset: 7, bitWidth: 1, access: read-only}
+      CLK_SYS_I2C0: {bitOffset: 6, bitWidth: 1, access: read-only}
+      CLK_SYS_DMA: {bitOffset: 5, bitWidth: 1, access: read-only}
+      CLK_SYS_BUSFABRIC: {bitOffset: 4, bitWidth: 1, access: read-only}
+      CLK_SYS_BUSCTRL: {bitOffset: 3, bitWidth: 1, access: read-only}
+      CLK_SYS_ADC: {bitOffset: 2, bitWidth: 1, access: read-only}
+      CLK_ADC_ADC: {bitOffset: 1, bitWidth: 1, access: read-only}
+      CLK_SYS_CLOCKS: {bitOffset: 0, bitWidth: 1, access: read-only}
+  ENABLED1:
+    description: indicates the state of the clock enable
+    addressOffset: 0xb4
+    resetValue: 0x0
+    fields:
+      CLK_SYS_XOSC: {bitOffset: 14, bitWidth: 1, access: read-only}
+      CLK_SYS_XIP: {bitOffset: 13, bitWidth: 1, access: read-only}
+      CLK_SYS_WATCHDOG: {bitOffset: 12, bitWidth: 1, access: read-only}
+      CLK_USB_USBCTRL: {bitOffset: 11, bitWidth: 1, access: read-only}
+      CLK_SYS_USBCTRL: {bitOffset: 10, bitWidth: 1, access: read-only}
+      CLK_SYS_UART1: {bitOffset: 9, bitWidth: 1, access: read-only}
+      CLK_PERI_UART1: {bitOffset: 8, bitWidth: 1, access: read-only}
+      CLK_SYS_UART0: {bitOffset: 7, bitWidth: 1, access: read-only}
+      CLK_PERI_UART0: {bitOffset: 6, bitWidth: 1, access: read-only}
+      CLK_SYS_TIMER: {bitOffset: 5, bitWidth: 1, access: read-only}
+      CLK_SYS_TBMAN: {bitOffset: 4, bitWidth: 1, access: read-only}
+      CLK_SYS_SYSINFO: {bitOffset: 3, bitWidth: 1, access: read-only}
+      CLK_SYS_SYSCFG: {bitOffset: 2, bitWidth: 1, access: read-only}
+      CLK_SYS_SRAM5: {bitOffset: 1, bitWidth: 1, access: read-only}
+      CLK_SYS_SRAM4: {bitOffset: 0, bitWidth: 1, access: read-only}
+  INTR:
+    description: Raw Interrupts
+    addressOffset: 0xb8
+    resetValue: 0x0
+    fields:
+      CLK_SYS_RESUS: {bitOffset: 0, bitWidth: 1, access: read-only}
+  INTE:
+    description: Interrupt Enable
+    addressOffset: 0xbc
+    resetValue: 0x0
+    fields:
+      CLK_SYS_RESUS: {bitOffset: 0, bitWidth: 1, access: read-write}
+  INTF:
+    description: Interrupt Force
+    addressOffset: 0xc0
+    resetValue: 0x0
+    fields:
+      CLK_SYS_RESUS: {bitOffset: 0, bitWidth: 1, access: read-write}
+  INTS:
+    description: "Interrupt status after masking & forcing"
+    addressOffset: 0xc4
+    resetValue: 0x0
+    fields:
+      CLK_SYS_RESUS: {bitOffset: 0, bitWidth: 1, access: read-only}
+"CLK_GPOUT0_CTRL,CLK_GPOUT1_CTRL":
+  AUXSRC:
+    clksrc_pll_sys: [0, ""]
+    clksrc_gpin0: [1, ""]
+    clksrc_gpin1: [2, ""]
+    clksrc_pll_usb: [3, ""]
+    rosc_clksrc: [4, ""]
+    xosc_clksrc: [5, ""]
+    clk_sys: [6, ""]
+    clk_usb: [7, ""]
+    clk_adc: [8, ""]
+    clk_rtc: [9, ""]
+    clk_ref: [10, ""]
+"CLK_GPOUT2_CTRL,CLK_GPOUT3_CTRL":
+  AUXSRC:
+    clksrc_pll_sys: [0, ""]
+    clksrc_gpin0: [1, ""]
+    clksrc_gpin1: [2, ""]
+    clksrc_pll_usb: [3, ""]
+    rosc_clksrc_ph: [4, ""]
+    xosc_clksrc: [5, ""]
+    clk_sys: [6, ""]
+    clk_usb: [7, ""]
+    clk_adc: [8, ""]
+    clk_rtc: [9, ""]
+    clk_ref: [10, ""]
+CLK_REF_CTRL:
+  AUXSRC:
+    clksrc_pll_usb: [0, ""]
+    clksrc_gpin0: [1, ""]
+    clksrc_gpin1: [2, ""]
+  SRC:
+    rosc_clksrc_ph: [0, ""]
+    clksrc_clk_ref_aux: [1, ""]
+    xosc_clksrc: [2, ""]
+CLK_SYS_CTRL:
+  AUXSRC:
+    clksrc_pll_sys: [0, ""]
+    clksrc_pll_usb: [1, ""]
+    rosc_clksrc: [2, ""]
+    xosc_clksrc: [3, ""]
+    clksrc_gpin0: [4, ""]
+    clksrc_gpin1: [5, ""]
+  SRC:
+    clk_ref: [0, ""]
+    clksrc_clk_sys_aux: [1, ""]
+CLK_PERI_CTRL:
+  AUXSRC:
+    clk_sys: [0, ""]
+    clksrc_pll_sys: [1, ""]
+    clksrc_pll_usb: [2, ""]
+    rosc_clksrc_ph: [3, ""]
+    xosc_clksrc: [4, ""]
+    clksrc_gpin0: [5, ""]
+    clksrc_gpin1: [6, ""]
+"CLK_USB_CTRL,CLK_ADC_CTRL,CLK_RTC_CTRL":
+  AUXSRC:
+    clksrc_pll_usb: [0, ""]
+    clksrc_pll_sys: [1, ""]
+    rosc_clksrc_ph: [2, ""]
+    xosc_clksrc: [3, ""]
+    clksrc_gpin0: [4, ""]
+    clksrc_gpin1: [5, ""]
+FC0_SRC:
+  FC0_SRC:
+    "NULL": [0, ""]
+    pll_sys_clksrc_primary: [1, ""]
+    pll_usb_clksrc_primary: [2, ""]
+    rosc_clksrc: [3, ""]
+    rosc_clksrc_ph: [4, ""]
+    xosc_clksrc: [5, ""]
+    clksrc_gpin0: [6, ""]
+    clksrc_gpin1: [7, ""]
+    clk_ref: [8, ""]
+    clk_sys: [9, ""]
+    clk_peri: [10, ""]
+    clk_usb: [11, ""]
+    clk_adc: [12, ""]
+    clk_rtc: [13, ""]

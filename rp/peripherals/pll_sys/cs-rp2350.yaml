@@ -1,0 +1,36 @@
+# SPDX-License-Identifier: BSD-3-Clause
+# Made by tools/import_svd.py. Do not edit: corrections go into patches/.
+_add:
+  CS:
+    description: "Control and Status GENERAL CONSTRAINTS: Reference clock frequency min=5MHz, max=800MHz Feedback divider min=16, max=320 VCO frequency min=750MHz, max=1600MHz"
+    addressOffset: 0x0
+    resetValue: 0x1
+    fields:
+      LOCK: {description: PLL is locked, bitOffset: 31, bitWidth: 1, access: read-only}
+      LOCK_N: {description: PLL is not locked Ideally this is cleared when PLL lock is seen and this should never normally be set, bitOffset: 30, bitWidth: 1, access: read-write, modifiedWriteValues: oneToClear}
+      BYPASS: {description: Passes the reference clock to the output instead of the divided VCO. The VCO continues to run so the user can switch between the reference clock and the divided VCO but the output will glitch when doing so., bitOffset: 8, bitWidth: 1, access: read-write}
+      REFDIV: {description: "Divides the PLL input reference clock. Behaviour is undefined for div=0. PLL output will be unpredictable during refdiv changes, wait for lock=1 before using it.", bitOffset: 0, bitWidth: 6, access: read-write}
+  INTR:
+    description: Raw Interrupts
+    addressOffset: 0x10
+    resetValue: 0x0
+    fields:
+      LOCK_N_STICKY: {bitOffset: 0, bitWidth: 1, access: read-write, modifiedWriteValues: oneToClear}
+  INTE:
+    description: Interrupt Enable
+    addressOffset: 0x14
+    resetValue: 0x0
+    fields:
+      LOCK_N_STICKY: {bitOffset: 0, bitWidth: 1, access: read-write}
+  INTF:
+    description: Interrupt Force
+    addressOffset: 0x18
+    resetValue: 0x0
+    fields:
+      LOCK_N_STICKY: {bitOffset: 0, bitWidth: 1, access: read-write}
+  INTS:
+    description: "Interrupt status after masking & forcing"
+    addressOffset: 0x1c
+    resetValue: 0x0
+    fields:
+      LOCK_N_STICKY: {bitOffset: 0, bitWidth: 1, access: read-only}

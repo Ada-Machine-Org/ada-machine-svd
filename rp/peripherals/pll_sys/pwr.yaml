@@ -1,0 +1,25 @@
+# SPDX-License-Identifier: BSD-3-Clause
+# Made by tools/import_svd.py. Do not edit: corrections go into patches/.
+_add:
+  PWR:
+    description: Controls the PLL power modes.
+    addressOffset: 0x4
+    resetValue: 0x2d
+    fields:
+      VCOPD: {description: "PLL VCO powerdown To save power set high when PLL output not required or bypass=1.", bitOffset: 5, bitWidth: 1, access: read-write}
+      POSTDIVPD: {description: "PLL post divider powerdown To save power set high when PLL output not required or bypass=1.", bitOffset: 3, bitWidth: 1, access: read-write}
+      DSMPD: {description: PLL DSM powerdown Nothing is achieved by setting this low., bitOffset: 2, bitWidth: 1, access: read-write}
+      PD: {description: PLL powerdown To save power set high when PLL output not required., bitOffset: 0, bitWidth: 1, access: read-write}
+  FBDIV_INT:
+    description: "Feedback divisor (note: this PLL does not support fractional division)"
+    addressOffset: 0x8
+    resetValue: 0x0
+    fields:
+      FBDIV_INT: {description: see ctrl reg description for constraints, bitOffset: 0, bitWidth: 12, access: read-write}
+  PRIM:
+    description: "Controls the PLL post dividers for the primary output (note: this PLL does not have a secondary output) the primary output is driven from VCO divided by postdiv1*postdiv2"
+    addressOffset: 0xc
+    resetValue: 0x77000
+    fields:
+      POSTDIV1: {description: divide by 1-7, bitOffset: 16, bitWidth: 3, access: read-write}
+      POSTDIV2: {description: divide by 1-7, bitOffset: 12, bitWidth: 3, access: read-write}

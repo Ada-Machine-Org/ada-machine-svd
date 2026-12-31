@@ -1,0 +1,422 @@
+# SPDX-License-Identifier: BSD-3-Clause
+# Made by tools/import_svd.py. Do not edit: corrections go into patches/.
+_add:
+  FSTAT:
+    description: FIFO status register
+    addressOffset: 0x4
+    resetValue: 0xf000f00
+    fields:
+      TXEMPTY: {description: State machine TX FIFO is empty, bitOffset: 24, bitWidth: 4, access: read-only}
+      TXFULL: {description: State machine TX FIFO is full, bitOffset: 16, bitWidth: 4, access: read-only}
+      RXEMPTY: {description: State machine RX FIFO is empty, bitOffset: 8, bitWidth: 4, access: read-only}
+      RXFULL: {description: State machine RX FIFO is full, bitOffset: 0, bitWidth: 4, access: read-only}
+  FDEBUG:
+    description: FIFO debug register
+    addressOffset: 0x8
+    resetValue: 0x0
+    fields:
+      TXSTALL: {description: "State machine has stalled on empty TX FIFO during a blocking PULL, or an OUT with autopull enabled. Write 1 to clear.", bitOffset: 24, bitWidth: 4, access: read-write, modifiedWriteValues: oneToClear}
+      TXOVER: {description: "TX FIFO overflow (i.e. write-on-full by the system) has occurred. Write 1 to clear. Note that write-on-full does not alter the state or contents of the FIFO in any way, but the data that the system attempted to write is dropped, so if this flag is set, your software has quite likely dropped some data on the floor.", bitOffset: 16, bitWidth: 4, access: read-write, modifiedWriteValues: oneToClear}
+      RXUNDER: {description: "RX FIFO underflow (i.e. read-on-empty by the system) has occurred. Write 1 to clear. Note that read-on-empty does not perturb the state of the FIFO in any way, but the data returned by reading from an empty FIFO is undefined, so this flag generally only becomes set due to some kind of software error.", bitOffset: 8, bitWidth: 4, access: read-write, modifiedWriteValues: oneToClear}
+      RXSTALL: {description: "State machine has stalled on full RX FIFO during a blocking PUSH, or an IN with autopush enabled. This flag is also set when a nonblocking PUSH to a full FIFO took place, in which case the state machine has dropped data. Write 1 to clear.", bitOffset: 0, bitWidth: 4, access: read-write, modifiedWriteValues: oneToClear}
+  FLEVEL:
+    description: FIFO levels
+    addressOffset: 0xc
+    resetValue: 0x0
+    fields:
+      RX3: {bitOffset: 28, bitWidth: 4, access: read-only}
+      TX3: {bitOffset: 24, bitWidth: 4, access: read-only}
+      RX2: {bitOffset: 20, bitWidth: 4, access: read-only}
+      TX2: {bitOffset: 16, bitWidth: 4, access: read-only}
+      RX1: {bitOffset: 12, bitWidth: 4, access: read-only}
+      TX1: {bitOffset: 8, bitWidth: 4, access: read-only}
+      RX0: {bitOffset: 4, bitWidth: 4, access: read-only}
+      TX0: {bitOffset: 0, bitWidth: 4, access: read-only}
+  TXF0:
+    description: "Direct write access to the TX FIFO for this state machine. Each write pushes one word to the FIFO. Attempting to write to a full FIFO has no effect on the FIFO state or contents, and sets the sticky FDEBUG_TXOVER error flag for this FIFO."
+    addressOffset: 0x10
+    resetValue: 0x0
+    fields:
+      TXF0: {bitOffset: 0, bitWidth: 32, access: write-only}
+  TXF1:
+    description: "Direct write access to the TX FIFO for this state machine. Each write pushes one word to the FIFO. Attempting to write to a full FIFO has no effect on the FIFO state or contents, and sets the sticky FDEBUG_TXOVER error flag for this FIFO."
+    addressOffset: 0x14
+    resetValue: 0x0
+    fields:
+      TXF1: {bitOffset: 0, bitWidth: 32, access: write-only}
+  TXF2:
+    description: "Direct write access to the TX FIFO for this state machine. Each write pushes one word to the FIFO. Attempting to write to a full FIFO has no effect on the FIFO state or contents, and sets the sticky FDEBUG_TXOVER error flag for this FIFO."
+    addressOffset: 0x18
+    resetValue: 0x0
+    fields:
+      TXF2: {bitOffset: 0, bitWidth: 32, access: write-only}
+  TXF3:
+    description: "Direct write access to the TX FIFO for this state machine. Each write pushes one word to the FIFO. Attempting to write to a full FIFO has no effect on the FIFO state or contents, and sets the sticky FDEBUG_TXOVER error flag for this FIFO."
+    addressOffset: 0x1c
+    resetValue: 0x0
+    fields:
+      TXF3: {bitOffset: 0, bitWidth: 32, access: write-only}
+  RXF0:
+    description: "Direct read access to the RX FIFO for this state machine. Each read pops one word from the FIFO. Attempting to read from an empty FIFO has no effect on the FIFO state, and sets the sticky FDEBUG_RXUNDER error flag for this FIFO. The data returned to the system on a read from an empty FIFO is undefined."
+    addressOffset: 0x20
+    resetMask: 0x0
+    fields:
+      RXF0: {bitOffset: 0, bitWidth: 32, access: read-only, readAction: modify}
+  RXF1:
+    description: "Direct read access to the RX FIFO for this state machine. Each read pops one word from the FIFO. Attempting to read from an empty FIFO has no effect on the FIFO state, and sets the sticky FDEBUG_RXUNDER error flag for this FIFO. The data returned to the system on a read from an empty FIFO is undefined."
+    addressOffset: 0x24
+    resetMask: 0x0
+    fields:
+      RXF1: {bitOffset: 0, bitWidth: 32, access: read-only, readAction: modify}
+  RXF2:
+    description: "Direct read access to the RX FIFO for this state machine. Each read pops one word from the FIFO. Attempting to read from an empty FIFO has no effect on the FIFO state, and sets the sticky FDEBUG_RXUNDER error flag for this FIFO. The data returned to the system on a read from an empty FIFO is undefined."
+    addressOffset: 0x28
+    resetMask: 0x0
+    fields:
+      RXF2: {bitOffset: 0, bitWidth: 32, access: read-only, readAction: modify}
+  RXF3:
+    description: "Direct read access to the RX FIFO for this state machine. Each read pops one word from the FIFO. Attempting to read from an empty FIFO has no effect on the FIFO state, and sets the sticky FDEBUG_RXUNDER error flag for this FIFO. The data returned to the system on a read from an empty FIFO is undefined."
+    addressOffset: 0x2c
+    resetMask: 0x0
+    fields:
+      RXF3: {bitOffset: 0, bitWidth: 32, access: read-only, readAction: modify}
+  IRQ_FORCE:
+    description: "Writing a 1 to each of these bits will forcibly assert the corresponding IRQ. Note this is different to the INTF register: writing here affects PIO internal state. INTF just asserts the processor-facing IRQ signal for testing ISRs, and is not visible to the state machines."
+    addressOffset: 0x34
+    resetValue: 0x0
+    fields:
+      IRQ_FORCE: {bitOffset: 0, bitWidth: 8, access: write-only}
+  INPUT_SYNC_BYPASS:
+    description: "There is a 2-flipflop synchronizer on each GPIO input, which protects PIO logic from metastabilities. This increases input delay, and for fast synchronous IO (e.g. SPI) these synchronizers may need to be bypassed. Each bit in this register corresponds to one GPIO. 0 -> input is synchronized (default) 1 -> synchronizer is bypassed If in doubt, leave this register as all zeroes."
+    addressOffset: 0x38
+    resetValue: 0x0
+    fields:
+      INPUT_SYNC_BYPASS: {bitOffset: 0, bitWidth: 32, access: read-write}
+  DBG_PADOUT:
+    description: "Read to sample the pad output values PIO is currently driving to the GPIOs. On RP2040 there are 30 GPIOs, so the two most significant bits are hardwired to 0."
+    addressOffset: 0x3c
+    resetValue: 0x0
+    fields:
+      DBG_PADOUT: {bitOffset: 0, bitWidth: 32, access: read-only}
+  DBG_PADOE:
+    description: "Read to sample the pad output enables (direction) PIO is currently driving to the GPIOs. On RP2040 there are 30 GPIOs, so the two most significant bits are hardwired to 0."
+    addressOffset: 0x40
+    resetValue: 0x0
+    fields:
+      DBG_PADOE: {bitOffset: 0, bitWidth: 32, access: read-only}
+  INSTR_MEM0:
+    description: Write-only access to instruction memory location 0
+    addressOffset: 0x48
+    resetValue: 0x0
+    fields:
+      INSTR_MEM0: {bitOffset: 0, bitWidth: 16, access: write-only}
+  INSTR_MEM1:
+    description: Write-only access to instruction memory location 1
+    addressOffset: 0x4c
+    resetValue: 0x0
+    fields:
+      INSTR_MEM1: {bitOffset: 0, bitWidth: 16, access: write-only}
+  INSTR_MEM2:
+    description: Write-only access to instruction memory location 2
+    addressOffset: 0x50
+    resetValue: 0x0
+    fields:
+      INSTR_MEM2: {bitOffset: 0, bitWidth: 16, access: write-only}
+  INSTR_MEM3:
+    description: Write-only access to instruction memory location 3
+    addressOffset: 0x54
+    resetValue: 0x0
+    fields:
+      INSTR_MEM3: {bitOffset: 0, bitWidth: 16, access: write-only}
+  INSTR_MEM4:
+    description: Write-only access to instruction memory location 4
+    addressOffset: 0x58
+    resetValue: 0x0
+    fields:
+      INSTR_MEM4: {bitOffset: 0, bitWidth: 16, access: write-only}
+  INSTR_MEM5:
+    description: Write-only access to instruction memory location 5
+    addressOffset: 0x5c
+    resetValue: 0x0
+    fields:
+      INSTR_MEM5: {bitOffset: 0, bitWidth: 16, access: write-only}
+  INSTR_MEM6:
+    description: Write-only access to instruction memory location 6
+    addressOffset: 0x60
+    resetValue: 0x0
+    fields:
+      INSTR_MEM6: {bitOffset: 0, bitWidth: 16, access: write-only}
+  INSTR_MEM7:
+    description: Write-only access to instruction memory location 7
+    addressOffset: 0x64
+    resetValue: 0x0
+    fields:
+      INSTR_MEM7: {bitOffset: 0, bitWidth: 16, access: write-only}
+  INSTR_MEM8:
+    description: Write-only access to instruction memory location 8
+    addressOffset: 0x68
+    resetValue: 0x0
+    fields:
+      INSTR_MEM8: {bitOffset: 0, bitWidth: 16, access: write-only}
+  INSTR_MEM9:
+    description: Write-only access to instruction memory location 9
+    addressOffset: 0x6c
+    resetValue: 0x0
+    fields:
+      INSTR_MEM9: {bitOffset: 0, bitWidth: 16, access: write-only}
+  INSTR_MEM10:
+    description: Write-only access to instruction memory location 10
+    addressOffset: 0x70
+    resetValue: 0x0
+    fields:
+      INSTR_MEM10: {bitOffset: 0, bitWidth: 16, access: write-only}
+  INSTR_MEM11:
+    description: Write-only access to instruction memory location 11
+    addressOffset: 0x74
+    resetValue: 0x0
+    fields:
+      INSTR_MEM11: {bitOffset: 0, bitWidth: 16, access: write-only}
+  INSTR_MEM12:
+    description: Write-only access to instruction memory location 12
+    addressOffset: 0x78
+    resetValue: 0x0
+    fields:
+      INSTR_MEM12: {bitOffset: 0, bitWidth: 16, access: write-only}
+  INSTR_MEM13:
+    description: Write-only access to instruction memory location 13
+    addressOffset: 0x7c
+    resetValue: 0x0
+    fields:
+      INSTR_MEM13: {bitOffset: 0, bitWidth: 16, access: write-only}
+  INSTR_MEM14:
+    description: Write-only access to instruction memory location 14
+    addressOffset: 0x80
+    resetValue: 0x0
+    fields:
+      INSTR_MEM14: {bitOffset: 0, bitWidth: 16, access: write-only}
+  INSTR_MEM15:
+    description: Write-only access to instruction memory location 15
+    addressOffset: 0x84
+    resetValue: 0x0
+    fields:
+      INSTR_MEM15: {bitOffset: 0, bitWidth: 16, access: write-only}
+  INSTR_MEM16:
+    description: Write-only access to instruction memory location 16
+    addressOffset: 0x88
+    resetValue: 0x0
+    fields:
+      INSTR_MEM16: {bitOffset: 0, bitWidth: 16, access: write-only}
+  INSTR_MEM17:
+    description: Write-only access to instruction memory location 17
+    addressOffset: 0x8c
+    resetValue: 0x0
+    fields:
+      INSTR_MEM17: {bitOffset: 0, bitWidth: 16, access: write-only}
+  INSTR_MEM18:
+    description: Write-only access to instruction memory location 18
+    addressOffset: 0x90
+    resetValue: 0x0
+    fields:
+      INSTR_MEM18: {bitOffset: 0, bitWidth: 16, access: write-only}
+  INSTR_MEM19:
+    description: Write-only access to instruction memory location 19
+    addressOffset: 0x94
+    resetValue: 0x0
+    fields:
+      INSTR_MEM19: {bitOffset: 0, bitWidth: 16, access: write-only}
+  INSTR_MEM20:
+    description: Write-only access to instruction memory location 20
+    addressOffset: 0x98
+    resetValue: 0x0
+    fields:
+      INSTR_MEM20: {bitOffset: 0, bitWidth: 16, access: write-only}
+  INSTR_MEM21:
+    description: Write-only access to instruction memory location 21
+    addressOffset: 0x9c
+    resetValue: 0x0
+    fields:
+      INSTR_MEM21: {bitOffset: 0, bitWidth: 16, access: write-only}
+  INSTR_MEM22:
+    description: Write-only access to instruction memory location 22
+    addressOffset: 0xa0
+    resetValue: 0x0
+    fields:
+      INSTR_MEM22: {bitOffset: 0, bitWidth: 16, access: write-only}
+  INSTR_MEM23:
+    description: Write-only access to instruction memory location 23
+    addressOffset: 0xa4
+    resetValue: 0x0
+    fields:
+      INSTR_MEM23: {bitOffset: 0, bitWidth: 16, access: write-only}
+  INSTR_MEM24:
+    description: Write-only access to instruction memory location 24
+    addressOffset: 0xa8
+    resetValue: 0x0
+    fields:
+      INSTR_MEM24: {bitOffset: 0, bitWidth: 16, access: write-only}
+  INSTR_MEM25:
+    description: Write-only access to instruction memory location 25
+    addressOffset: 0xac
+    resetValue: 0x0
+    fields:
+      INSTR_MEM25: {bitOffset: 0, bitWidth: 16, access: write-only}
+  INSTR_MEM26:
+    description: Write-only access to instruction memory location 26
+    addressOffset: 0xb0
+    resetValue: 0x0
+    fields:
+      INSTR_MEM26: {bitOffset: 0, bitWidth: 16, access: write-only}
+  INSTR_MEM27:
+    description: Write-only access to instruction memory location 27
+    addressOffset: 0xb4
+    resetValue: 0x0
+    fields:
+      INSTR_MEM27: {bitOffset: 0, bitWidth: 16, access: write-only}
+  INSTR_MEM28:
+    description: Write-only access to instruction memory location 28
+    addressOffset: 0xb8
+    resetValue: 0x0
+    fields:
+      INSTR_MEM28: {bitOffset: 0, bitWidth: 16, access: write-only}
+  INSTR_MEM29:
+    description: Write-only access to instruction memory location 29
+    addressOffset: 0xbc
+    resetValue: 0x0
+    fields:
+      INSTR_MEM29: {bitOffset: 0, bitWidth: 16, access: write-only}
+  INSTR_MEM30:
+    description: Write-only access to instruction memory location 30
+    addressOffset: 0xc0
+    resetValue: 0x0
+    fields:
+      INSTR_MEM30: {bitOffset: 0, bitWidth: 16, access: write-only}
+  INSTR_MEM31:
+    description: Write-only access to instruction memory location 31
+    addressOffset: 0xc4
+    resetValue: 0x0
+    fields:
+      INSTR_MEM31: {bitOffset: 0, bitWidth: 16, access: write-only}
+  SM0_CLKDIV:
+    description: "Clock divisor register for state machine 0 Frequency = clock freq / (CLKDIV_INT + CLKDIV_FRAC / 256)"
+    addressOffset: 0xc8
+    resetValue: 0x10000
+    fields:
+      INT: {description: "Effective frequency is sysclk/(int + frac/256). Value of 0 is interpreted as 65536. If INT is 0, FRAC must also be 0.", bitOffset: 16, bitWidth: 16, access: read-write}
+      FRAC: {description: Fractional part of clock divisor, bitOffset: 8, bitWidth: 8, access: read-write}
+  SM0_ADDR:
+    description: Current instruction address of state machine 0
+    addressOffset: 0xd4
+    resetValue: 0x0
+    fields:
+      SM0_ADDR: {bitOffset: 0, bitWidth: 5, access: read-only}
+  SM0_INSTR:
+    description: "Read to see the instruction currently addressed by state machine 0's program counter Write to execute an instruction immediately (including jumps) and then resume execution."
+    addressOffset: 0xd8
+    resetMask: 0x0
+    fields:
+      SM0_INSTR: {bitOffset: 0, bitWidth: 16, access: read-write}
+  SM0_PINCTRL:
+    description: State machine pin control
+    addressOffset: 0xdc
+    resetValue: 0x14000000
+    fields:
+      SIDESET_COUNT: {description: "The number of MSBs of the Delay/Side-set instruction field which are used for side-set. Inclusive of the enable bit, if present. Minimum of 0 (all delay bits, no side-set) and maximum of 5 (all side-set, no delay).", bitOffset: 29, bitWidth: 3, access: read-write}
+      SET_COUNT: {description: The number of pins asserted by a SET. In the range 0 to 5 inclusive., bitOffset: 26, bitWidth: 3, access: read-write}
+      OUT_COUNT: {description: "The number of pins asserted by an OUT PINS, OUT PINDIRS or MOV PINS instruction. In the range 0 to 32 inclusive.", bitOffset: 20, bitWidth: 6, access: read-write}
+      IN_BASE: {description: "The pin which is mapped to the least-significant bit of a state machine's IN data bus. Higher-numbered pins are mapped to consecutively more-significant data bits, with a modulo of 32 applied to pin number.", bitOffset: 15, bitWidth: 5, access: read-write}
+      SIDESET_BASE: {description: "The lowest-numbered pin that will be affected by a side-set operation. The MSBs of an instruction's side-set/delay field (up to 5, determined by SIDESET_COUNT) are used for side-set data, with the remaining LSBs used for delay. The least-significant bit of the side-set portion is the bit written to this pin, with more-significant bits written to higher-numbered pins.", bitOffset: 10, bitWidth: 5, access: read-write}
+      SET_BASE: {description: The lowest-numbered pin that will be affected by a SET PINS or SET PINDIRS instruction. The data written to this pin is the least-significant bit of the SET data., bitOffset: 5, bitWidth: 5, access: read-write}
+      OUT_BASE: {description: "The lowest-numbered pin that will be affected by an OUT PINS, OUT PINDIRS or MOV PINS instruction. The data written to this pin will always be the least-significant bit of the OUT or MOV data.", bitOffset: 0, bitWidth: 5, access: read-write}
+  SM1_CLKDIV:
+    description: "Clock divisor register for state machine 1 Frequency = clock freq / (CLKDIV_INT + CLKDIV_FRAC / 256)"
+    addressOffset: 0xe0
+    resetValue: 0x10000
+    fields:
+      INT: {description: "Effective frequency is sysclk/(int + frac/256). Value of 0 is interpreted as 65536. If INT is 0, FRAC must also be 0.", bitOffset: 16, bitWidth: 16, access: read-write}
+      FRAC: {description: Fractional part of clock divisor, bitOffset: 8, bitWidth: 8, access: read-write}
+  SM1_ADDR:
+    description: Current instruction address of state machine 1
+    addressOffset: 0xec
+    resetValue: 0x0
+    fields:
+      SM1_ADDR: {bitOffset: 0, bitWidth: 5, access: read-only}
+  SM1_INSTR:
+    description: "Read to see the instruction currently addressed by state machine 1's program counter Write to execute an instruction immediately (including jumps) and then resume execution."
+    addressOffset: 0xf0
+    resetMask: 0x0
+    fields:
+      SM1_INSTR: {bitOffset: 0, bitWidth: 16, access: read-write}
+  SM1_PINCTRL:
+    description: State machine pin control
+    addressOffset: 0xf4
+    resetValue: 0x14000000
+    fields:
+      SIDESET_COUNT: {description: "The number of MSBs of the Delay/Side-set instruction field which are used for side-set. Inclusive of the enable bit, if present. Minimum of 0 (all delay bits, no side-set) and maximum of 5 (all side-set, no delay).", bitOffset: 29, bitWidth: 3, access: read-write}
+      SET_COUNT: {description: The number of pins asserted by a SET. In the range 0 to 5 inclusive., bitOffset: 26, bitWidth: 3, access: read-write}
+      OUT_COUNT: {description: "The number of pins asserted by an OUT PINS, OUT PINDIRS or MOV PINS instruction. In the range 0 to 32 inclusive.", bitOffset: 20, bitWidth: 6, access: read-write}
+      IN_BASE: {description: "The pin which is mapped to the least-significant bit of a state machine's IN data bus. Higher-numbered pins are mapped to consecutively more-significant data bits, with a modulo of 32 applied to pin number.", bitOffset: 15, bitWidth: 5, access: read-write}
+      SIDESET_BASE: {description: "The lowest-numbered pin that will be affected by a side-set operation. The MSBs of an instruction's side-set/delay field (up to 5, determined by SIDESET_COUNT) are used for side-set data, with the remaining LSBs used for delay. The least-significant bit of the side-set portion is the bit written to this pin, with more-significant bits written to higher-numbered pins.", bitOffset: 10, bitWidth: 5, access: read-write}
+      SET_BASE: {description: The lowest-numbered pin that will be affected by a SET PINS or SET PINDIRS instruction. The data written to this pin is the least-significant bit of the SET data., bitOffset: 5, bitWidth: 5, access: read-write}
+      OUT_BASE: {description: "The lowest-numbered pin that will be affected by an OUT PINS, OUT PINDIRS or MOV PINS instruction. The data written to this pin will always be the least-significant bit of the OUT or MOV data.", bitOffset: 0, bitWidth: 5, access: read-write}
+  SM2_CLKDIV:
+    description: "Clock divisor register for state machine 2 Frequency = clock freq / (CLKDIV_INT + CLKDIV_FRAC / 256)"
+    addressOffset: 0xf8
+    resetValue: 0x10000
+    fields:
+      INT: {description: "Effective frequency is sysclk/(int + frac/256). Value of 0 is interpreted as 65536. If INT is 0, FRAC must also be 0.", bitOffset: 16, bitWidth: 16, access: read-write}
+      FRAC: {description: Fractional part of clock divisor, bitOffset: 8, bitWidth: 8, access: read-write}
+  SM2_ADDR:
+    description: Current instruction address of state machine 2
+    addressOffset: 0x104
+    resetValue: 0x0
+    fields:
+      SM2_ADDR: {bitOffset: 0, bitWidth: 5, access: read-only}
+  SM2_INSTR:
+    description: "Read to see the instruction currently addressed by state machine 2's program counter Write to execute an instruction immediately (including jumps) and then resume execution."
+    addressOffset: 0x108
+    resetMask: 0x0
+    fields:
+      SM2_INSTR: {bitOffset: 0, bitWidth: 16, access: read-write}
+  SM2_PINCTRL:
+    description: State machine pin control
+    addressOffset: 0x10c
+    resetValue: 0x14000000
+    fields:
+      SIDESET_COUNT: {description: "The number of MSBs of the Delay/Side-set instruction field which are used for side-set. Inclusive of the enable bit, if present. Minimum of 0 (all delay bits, no side-set) and maximum of 5 (all side-set, no delay).", bitOffset: 29, bitWidth: 3, access: read-write}
+      SET_COUNT: {description: The number of pins asserted by a SET. In the range 0 to 5 inclusive., bitOffset: 26, bitWidth: 3, access: read-write}
+      OUT_COUNT: {description: "The number of pins asserted by an OUT PINS, OUT PINDIRS or MOV PINS instruction. In the range 0 to 32 inclusive.", bitOffset: 20, bitWidth: 6, access: read-write}
+      IN_BASE: {description: "The pin which is mapped to the least-significant bit of a state machine's IN data bus. Higher-numbered pins are mapped to consecutively more-significant data bits, with a modulo of 32 applied to pin number.", bitOffset: 15, bitWidth: 5, access: read-write}
+      SIDESET_BASE: {description: "The lowest-numbered pin that will be affected by a side-set operation. The MSBs of an instruction's side-set/delay field (up to 5, determined by SIDESET_COUNT) are used for side-set data, with the remaining LSBs used for delay. The least-significant bit of the side-set portion is the bit written to this pin, with more-significant bits written to higher-numbered pins.", bitOffset: 10, bitWidth: 5, access: read-write}
+      SET_BASE: {description: The lowest-numbered pin that will be affected by a SET PINS or SET PINDIRS instruction. The data written to this pin is the least-significant bit of the SET data., bitOffset: 5, bitWidth: 5, access: read-write}
+      OUT_BASE: {description: "The lowest-numbered pin that will be affected by an OUT PINS, OUT PINDIRS or MOV PINS instruction. The data written to this pin will always be the least-significant bit of the OUT or MOV data.", bitOffset: 0, bitWidth: 5, access: read-write}
+  SM3_CLKDIV:
+    description: "Clock divisor register for state machine 3 Frequency = clock freq / (CLKDIV_INT + CLKDIV_FRAC / 256)"
+    addressOffset: 0x110
+    resetValue: 0x10000
+    fields:
+      INT: {description: "Effective frequency is sysclk/(int + frac/256). Value of 0 is interpreted as 65536. If INT is 0, FRAC must also be 0.", bitOffset: 16, bitWidth: 16, access: read-write}
+      FRAC: {description: Fractional part of clock divisor, bitOffset: 8, bitWidth: 8, access: read-write}
+  SM3_ADDR:
+    description: Current instruction address of state machine 3
+    addressOffset: 0x11c
+    resetValue: 0x0
+    fields:
+      SM3_ADDR: {bitOffset: 0, bitWidth: 5, access: read-only}
+  SM3_INSTR:
+    description: "Read to see the instruction currently addressed by state machine 3's program counter Write to execute an instruction immediately (including jumps) and then resume execution."
+    addressOffset: 0x120
+    resetMask: 0x0
+    fields:
+      SM3_INSTR: {bitOffset: 0, bitWidth: 16, access: read-write}
+  SM3_PINCTRL:
+    description: State machine pin control
+    addressOffset: 0x124
+    resetValue: 0x14000000
+    fields:
+      SIDESET_COUNT: {description: "The number of MSBs of the Delay/Side-set instruction field which are used for side-set. Inclusive of the enable bit, if present. Minimum of 0 (all delay bits, no side-set) and maximum of 5 (all side-set, no delay).", bitOffset: 29, bitWidth: 3, access: read-write}
+      SET_COUNT: {description: The number of pins asserted by a SET. In the range 0 to 5 inclusive., bitOffset: 26, bitWidth: 3, access: read-write}
+      OUT_COUNT: {description: "The number of pins asserted by an OUT PINS, OUT PINDIRS or MOV PINS instruction. In the range 0 to 32 inclusive.", bitOffset: 20, bitWidth: 6, access: read-write}
+      IN_BASE: {description: "The pin which is mapped to the least-significant bit of a state machine's IN data bus. Higher-numbered pins are mapped to consecutively more-significant data bits, with a modulo of 32 applied to pin number.", bitOffset: 15, bitWidth: 5, access: read-write}
+      SIDESET_BASE: {description: "The lowest-numbered pin that will be affected by a side-set operation. The MSBs of an instruction's side-set/delay field (up to 5, determined by SIDESET_COUNT) are used for side-set data, with the remaining LSBs used for delay. The least-significant bit of the side-set portion is the bit written to this pin, with more-significant bits written to higher-numbered pins.", bitOffset: 10, bitWidth: 5, access: read-write}
+      SET_BASE: {description: The lowest-numbered pin that will be affected by a SET PINS or SET PINDIRS instruction. The data written to this pin is the least-significant bit of the SET data., bitOffset: 5, bitWidth: 5, access: read-write}
+      OUT_BASE: {description: "The lowest-numbered pin that will be affected by an OUT PINS, OUT PINDIRS or MOV PINS instruction. The data written to this pin will always be the least-significant bit of the OUT or MOV data.", bitOffset: 0, bitWidth: 5, access: read-write}

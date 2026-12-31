@@ -1,0 +1,743 @@
+# SPDX-License-Identifier: BSD-3-Clause
+# Made by tools/import_svd.py. Do not edit: corrections go into patches/.
+_add:
+  LOCK:
+    description: "Once a LOCK bit is written to 1, ACCESSCTRL silently ignores writes from that master. LOCK is writable only by a Secure, Privileged processor or debugger. LOCK bits are only writable when their value is zero. Once set, they can never be cleared, except by a full reset of ACCESSCTRL Setting the LOCK bit does not affect whether an access raises a bus error. Unprivileged writes, or writes from the DMA, will continue to raise bus errors. All other accesses will continue not to."
+    addressOffset: 0x0
+    resetValue: 0x4
+    fields:
+      DEBUG: {bitOffset: 3, bitWidth: 1, access: read-write}
+      DMA: {bitOffset: 2, bitWidth: 1, access: read-only}
+      CORE1: {bitOffset: 1, bitWidth: 1, access: read-write}
+      CORE0: {bitOffset: 0, bitWidth: 1, access: read-write}
+  FORCE_CORE_NS:
+    description: "Force core 1's bus accesses to always be Non-secure, no matter the core's internal state. Useful for schemes where one core is designated as the Non-secure core, since some peripherals may filter individual registers internally based on security state but not on master ID."
+    addressOffset: 0x4
+    resetValue: 0x0
+    fields:
+      CORE1: {bitOffset: 1, bitWidth: 1, access: read-write}
+  CFGRESET:
+    description: "Write 1 to reset all ACCESSCTRL configuration, except for the LOCK and FORCE_CORE_NS registers. This bit is used in the RP2350 bootrom to quickly restore ACCESSCTRL to a known state during the boot path. Note that, like all registers in ACCESSCTRL, this register is not writable when the writer's corresponding LOCK bit is set, therefore a master which has been locked out of ACCESSCTRL can not use the CFGRESET register to disturb its contents."
+    addressOffset: 0x8
+    resetValue: 0x0
+    fields:
+      CFGRESET: {bitOffset: 0, bitWidth: 1, access: read-write, modifiedWriteValues: oneToClear}
+  GPIO_NSMASK0:
+    description: "Control whether GPIO0...31 are accessible to Non-secure code. Writable only by a Secure, Privileged processor or debugger. 0 -> Secure access only 1 -> Secure + Non-secure access"
+    addressOffset: 0xc
+    resetValue: 0x0
+    fields:
+      GPIO_NSMASK0: {bitOffset: 0, bitWidth: 32, access: read-write}
+  GPIO_NSMASK1:
+    description: "Control whether GPIO32..47 are accessible to Non-secure code, and whether QSPI and USB bitbang are accessible through the Non-secure SIO. Writable only by a Secure, Privileged processor or debugger."
+    addressOffset: 0x10
+    resetValue: 0x0
+    fields:
+      QSPI_SD: {bitOffset: 28, bitWidth: 4, access: read-write}
+      QSPI_CSN: {bitOffset: 27, bitWidth: 1, access: read-write}
+      QSPI_SCK: {bitOffset: 26, bitWidth: 1, access: read-write}
+      USB_DM: {bitOffset: 25, bitWidth: 1, access: read-write}
+      USB_DP: {bitOffset: 24, bitWidth: 1, access: read-write}
+      GPIO: {bitOffset: 0, bitWidth: 16, access: read-write}
+  ROM:
+    description: "Control whether debugger, DMA, core 0 and core 1 can access ROM, and at what security/privilege levels they can do so. Defaults to fully open access. This register is writable only from a Secure, Privileged processor or debugger, with the exception of the NSU bit, which becomes Non-secure-Privileged-writable when the NSP bit is set."
+    addressOffset: 0x14
+    resetValue: 0xff
+    fields:
+      DBG: {description: "If 1, ROM can be accessed by the debugger, at security/privilege levels permitted by SP/NSP/SU/NSU in this register.", bitOffset: 7, bitWidth: 1, access: read-write}
+      DMA: {description: "If 1, ROM can be accessed by the DMA, at security/privilege levels permitted by SP/NSP/SU/NSU in this register.", bitOffset: 6, bitWidth: 1, access: read-write}
+      CORE1: {description: "If 1, ROM can be accessed by core 1, at security/privilege levels permitted by SP/NSP/SU/NSU in this register.", bitOffset: 5, bitWidth: 1, access: read-write}
+      CORE0: {description: "If 1, ROM can be accessed by core 0, at security/privilege levels permitted by SP/NSP/SU/NSU in this register.", bitOffset: 4, bitWidth: 1, access: read-write}
+      SP: {description: "If 1, ROM can be accessed from a Secure, Privileged context.", bitOffset: 3, bitWidth: 1, access: read-write}
+      SU: {description: "If 1, and SP is also set, ROM can be accessed from a Secure, Unprivileged context.", bitOffset: 2, bitWidth: 1, access: read-write}
+      NSP: {description: "If 1, ROM can be accessed from a Non-secure, Privileged context.", bitOffset: 1, bitWidth: 1, access: read-write}
+      NSU: {description: "If 1, and NSP is also set, ROM can be accessed from a Non-secure, Unprivileged context. This bit is writable from a Non-secure, Privileged context, if and only if the NSP bit is set.", bitOffset: 0, bitWidth: 1, access: read-write}
+  XIP_MAIN:
+    description: "Control whether debugger, DMA, core 0 and core 1 can access XIP_MAIN, and at what security/privilege levels they can do so. Defaults to fully open access. This register is writable only from a Secure, Privileged processor or debugger, with the exception of the NSU bit, which becomes Non-secure-Privileged-writable when the NSP bit is set."
+    addressOffset: 0x18
+    resetValue: 0xff
+    fields:
+      DBG: {description: "If 1, XIP_MAIN can be accessed by the debugger, at security/privilege levels permitted by SP/NSP/SU/NSU in this register.", bitOffset: 7, bitWidth: 1, access: read-write}
+      DMA: {description: "If 1, XIP_MAIN can be accessed by the DMA, at security/privilege levels permitted by SP/NSP/SU/NSU in this register.", bitOffset: 6, bitWidth: 1, access: read-write}
+      CORE1: {description: "If 1, XIP_MAIN can be accessed by core 1, at security/privilege levels permitted by SP/NSP/SU/NSU in this register.", bitOffset: 5, bitWidth: 1, access: read-write}
+      CORE0: {description: "If 1, XIP_MAIN can be accessed by core 0, at security/privilege levels permitted by SP/NSP/SU/NSU in this register.", bitOffset: 4, bitWidth: 1, access: read-write}
+      SP: {description: "If 1, XIP_MAIN can be accessed from a Secure, Privileged context.", bitOffset: 3, bitWidth: 1, access: read-write}
+      SU: {description: "If 1, and SP is also set, XIP_MAIN can be accessed from a Secure, Unprivileged context.", bitOffset: 2, bitWidth: 1, access: read-write}
+      NSP: {description: "If 1, XIP_MAIN can be accessed from a Non-secure, Privileged context.", bitOffset: 1, bitWidth: 1, access: read-write}
+      NSU: {description: "If 1, and NSP is also set, XIP_MAIN can be accessed from a Non-secure, Unprivileged context. This bit is writable from a Non-secure, Privileged context, if and only if the NSP bit is set.", bitOffset: 0, bitWidth: 1, access: read-write}
+  SRAM0:
+    description: "Control whether debugger, DMA, core 0 and core 1 can access SRAM0, and at what security/privilege levels they can do so. Defaults to fully open access. This register is writable only from a Secure, Privileged processor or debugger, with the exception of the NSU bit, which becomes Non-secure-Privileged-writable when the NSP bit is set."
+    addressOffset: 0x1c
+    resetValue: 0xff
+    fields:
+      DBG: {description: "If 1, SRAM0 can be accessed by the debugger, at security/privilege levels permitted by SP/NSP/SU/NSU in this register.", bitOffset: 7, bitWidth: 1, access: read-write}
+      DMA: {description: "If 1, SRAM0 can be accessed by the DMA, at security/privilege levels permitted by SP/NSP/SU/NSU in this register.", bitOffset: 6, bitWidth: 1, access: read-write}
+      CORE1: {description: "If 1, SRAM0 can be accessed by core 1, at security/privilege levels permitted by SP/NSP/SU/NSU in this register.", bitOffset: 5, bitWidth: 1, access: read-write}
+      CORE0: {description: "If 1, SRAM0 can be accessed by core 0, at security/privilege levels permitted by SP/NSP/SU/NSU in this register.", bitOffset: 4, bitWidth: 1, access: read-write}
+      SP: {description: "If 1, SRAM0 can be accessed from a Secure, Privileged context.", bitOffset: 3, bitWidth: 1, access: read-write}
+      SU: {description: "If 1, and SP is also set, SRAM0 can be accessed from a Secure, Unprivileged context.", bitOffset: 2, bitWidth: 1, access: read-write}
+      NSP: {description: "If 1, SRAM0 can be accessed from a Non-secure, Privileged context.", bitOffset: 1, bitWidth: 1, access: read-write}
+      NSU: {description: "If 1, and NSP is also set, SRAM0 can be accessed from a Non-secure, Unprivileged context. This bit is writable from a Non-secure, Privileged context, if and only if the NSP bit is set.", bitOffset: 0, bitWidth: 1, access: read-write}
+  SRAM1:
+    description: "Control whether debugger, DMA, core 0 and core 1 can access SRAM1, and at what security/privilege levels they can do so. Defaults to fully open access. This register is writable only from a Secure, Privileged processor or debugger, with the exception of the NSU bit, which becomes Non-secure-Privileged-writable when the NSP bit is set."
+    addressOffset: 0x20
+    resetValue: 0xff
+    fields:
+      DBG: {description: "If 1, SRAM1 can be accessed by the debugger, at security/privilege levels permitted by SP/NSP/SU/NSU in this register.", bitOffset: 7, bitWidth: 1, access: read-write}
+      DMA: {description: "If 1, SRAM1 can be accessed by the DMA, at security/privilege levels permitted by SP/NSP/SU/NSU in this register.", bitOffset: 6, bitWidth: 1, access: read-write}
+      CORE1: {description: "If 1, SRAM1 can be accessed by core 1, at security/privilege levels permitted by SP/NSP/SU/NSU in this register.", bitOffset: 5, bitWidth: 1, access: read-write}
+      CORE0: {description: "If 1, SRAM1 can be accessed by core 0, at security/privilege levels permitted by SP/NSP/SU/NSU in this register.", bitOffset: 4, bitWidth: 1, access: read-write}
+      SP: {description: "If 1, SRAM1 can be accessed from a Secure, Privileged context.", bitOffset: 3, bitWidth: 1, access: read-write}
+      SU: {description: "If 1, and SP is also set, SRAM1 can be accessed from a Secure, Unprivileged context.", bitOffset: 2, bitWidth: 1, access: read-write}
+      NSP: {description: "If 1, SRAM1 can be accessed from a Non-secure, Privileged context.", bitOffset: 1, bitWidth: 1, access: read-write}
+      NSU: {description: "If 1, and NSP is also set, SRAM1 can be accessed from a Non-secure, Unprivileged context. This bit is writable from a Non-secure, Privileged context, if and only if the NSP bit is set.", bitOffset: 0, bitWidth: 1, access: read-write}
+  SRAM2:
+    description: "Control whether debugger, DMA, core 0 and core 1 can access SRAM2, and at what security/privilege levels they can do so. Defaults to fully open access. This register is writable only from a Secure, Privileged processor or debugger, with the exception of the NSU bit, which becomes Non-secure-Privileged-writable when the NSP bit is set."
+    addressOffset: 0x24
+    resetValue: 0xff
+    fields:
+      DBG: {description: "If 1, SRAM2 can be accessed by the debugger, at security/privilege levels permitted by SP/NSP/SU/NSU in this register.", bitOffset: 7, bitWidth: 1, access: read-write}
+      DMA: {description: "If 1, SRAM2 can be accessed by the DMA, at security/privilege levels permitted by SP/NSP/SU/NSU in this register.", bitOffset: 6, bitWidth: 1, access: read-write}
+      CORE1: {description: "If 1, SRAM2 can be accessed by core 1, at security/privilege levels permitted by SP/NSP/SU/NSU in this register.", bitOffset: 5, bitWidth: 1, access: read-write}
+      CORE0: {description: "If 1, SRAM2 can be accessed by core 0, at security/privilege levels permitted by SP/NSP/SU/NSU in this register.", bitOffset: 4, bitWidth: 1, access: read-write}
+      SP: {description: "If 1, SRAM2 can be accessed from a Secure, Privileged context.", bitOffset: 3, bitWidth: 1, access: read-write}
+      SU: {description: "If 1, and SP is also set, SRAM2 can be accessed from a Secure, Unprivileged context.", bitOffset: 2, bitWidth: 1, access: read-write}
+      NSP: {description: "If 1, SRAM2 can be accessed from a Non-secure, Privileged context.", bitOffset: 1, bitWidth: 1, access: read-write}
+      NSU: {description: "If 1, and NSP is also set, SRAM2 can be accessed from a Non-secure, Unprivileged context. This bit is writable from a Non-secure, Privileged context, if and only if the NSP bit is set.", bitOffset: 0, bitWidth: 1, access: read-write}
+  SRAM3:
+    description: "Control whether debugger, DMA, core 0 and core 1 can access SRAM3, and at what security/privilege levels they can do so. Defaults to fully open access. This register is writable only from a Secure, Privileged processor or debugger, with the exception of the NSU bit, which becomes Non-secure-Privileged-writable when the NSP bit is set."
+    addressOffset: 0x28
+    resetValue: 0xff
+    fields:
+      DBG: {description: "If 1, SRAM3 can be accessed by the debugger, at security/privilege levels permitted by SP/NSP/SU/NSU in this register.", bitOffset: 7, bitWidth: 1, access: read-write}
+      DMA: {description: "If 1, SRAM3 can be accessed by the DMA, at security/privilege levels permitted by SP/NSP/SU/NSU in this register.", bitOffset: 6, bitWidth: 1, access: read-write}
+      CORE1: {description: "If 1, SRAM3 can be accessed by core 1, at security/privilege levels permitted by SP/NSP/SU/NSU in this register.", bitOffset: 5, bitWidth: 1, access: read-write}
+      CORE0: {description: "If 1, SRAM3 can be accessed by core 0, at security/privilege levels permitted by SP/NSP/SU/NSU in this register.", bitOffset: 4, bitWidth: 1, access: read-write}
+      SP: {description: "If 1, SRAM3 can be accessed from a Secure, Privileged context.", bitOffset: 3, bitWidth: 1, access: read-write}
+      SU: {description: "If 1, and SP is also set, SRAM3 can be accessed from a Secure, Unprivileged context.", bitOffset: 2, bitWidth: 1, access: read-write}
+      NSP: {description: "If 1, SRAM3 can be accessed from a Non-secure, Privileged context.", bitOffset: 1, bitWidth: 1, access: read-write}
+      NSU: {description: "If 1, and NSP is also set, SRAM3 can be accessed from a Non-secure, Unprivileged context. This bit is writable from a Non-secure, Privileged context, if and only if the NSP bit is set.", bitOffset: 0, bitWidth: 1, access: read-write}
+  SRAM4:
+    description: "Control whether debugger, DMA, core 0 and core 1 can access SRAM4, and at what security/privilege levels they can do so. Defaults to fully open access. This register is writable only from a Secure, Privileged processor or debugger, with the exception of the NSU bit, which becomes Non-secure-Privileged-writable when the NSP bit is set."
+    addressOffset: 0x2c
+    resetValue: 0xff
+    fields:
+      DBG: {description: "If 1, SRAM4 can be accessed by the debugger, at security/privilege levels permitted by SP/NSP/SU/NSU in this register.", bitOffset: 7, bitWidth: 1, access: read-write}
+      DMA: {description: "If 1, SRAM4 can be accessed by the DMA, at security/privilege levels permitted by SP/NSP/SU/NSU in this register.", bitOffset: 6, bitWidth: 1, access: read-write}
+      CORE1: {description: "If 1, SRAM4 can be accessed by core 1, at security/privilege levels permitted by SP/NSP/SU/NSU in this register.", bitOffset: 5, bitWidth: 1, access: read-write}
+      CORE0: {description: "If 1, SRAM4 can be accessed by core 0, at security/privilege levels permitted by SP/NSP/SU/NSU in this register.", bitOffset: 4, bitWidth: 1, access: read-write}
+      SP: {description: "If 1, SRAM4 can be accessed from a Secure, Privileged context.", bitOffset: 3, bitWidth: 1, access: read-write}
+      SU: {description: "If 1, and SP is also set, SRAM4 can be accessed from a Secure, Unprivileged context.", bitOffset: 2, bitWidth: 1, access: read-write}
+      NSP: {description: "If 1, SRAM4 can be accessed from a Non-secure, Privileged context.", bitOffset: 1, bitWidth: 1, access: read-write}
+      NSU: {description: "If 1, and NSP is also set, SRAM4 can be accessed from a Non-secure, Unprivileged context. This bit is writable from a Non-secure, Privileged context, if and only if the NSP bit is set.", bitOffset: 0, bitWidth: 1, access: read-write}
+  SRAM5:
+    description: "Control whether debugger, DMA, core 0 and core 1 can access SRAM5, and at what security/privilege levels they can do so. Defaults to fully open access. This register is writable only from a Secure, Privileged processor or debugger, with the exception of the NSU bit, which becomes Non-secure-Privileged-writable when the NSP bit is set."
+    addressOffset: 0x30
+    resetValue: 0xff
+    fields:
+      DBG: {description: "If 1, SRAM5 can be accessed by the debugger, at security/privilege levels permitted by SP/NSP/SU/NSU in this register.", bitOffset: 7, bitWidth: 1, access: read-write}
+      DMA: {description: "If 1, SRAM5 can be accessed by the DMA, at security/privilege levels permitted by SP/NSP/SU/NSU in this register.", bitOffset: 6, bitWidth: 1, access: read-write}
+      CORE1: {description: "If 1, SRAM5 can be accessed by core 1, at security/privilege levels permitted by SP/NSP/SU/NSU in this register.", bitOffset: 5, bitWidth: 1, access: read-write}
+      CORE0: {description: "If 1, SRAM5 can be accessed by core 0, at security/privilege levels permitted by SP/NSP/SU/NSU in this register.", bitOffset: 4, bitWidth: 1, access: read-write}
+      SP: {description: "If 1, SRAM5 can be accessed from a Secure, Privileged context.", bitOffset: 3, bitWidth: 1, access: read-write}
+      SU: {description: "If 1, and SP is also set, SRAM5 can be accessed from a Secure, Unprivileged context.", bitOffset: 2, bitWidth: 1, access: read-write}
+      NSP: {description: "If 1, SRAM5 can be accessed from a Non-secure, Privileged context.", bitOffset: 1, bitWidth: 1, access: read-write}
+      NSU: {description: "If 1, and NSP is also set, SRAM5 can be accessed from a Non-secure, Unprivileged context. This bit is writable from a Non-secure, Privileged context, if and only if the NSP bit is set.", bitOffset: 0, bitWidth: 1, access: read-write}
+  SRAM6:
+    description: "Control whether debugger, DMA, core 0 and core 1 can access SRAM6, and at what security/privilege levels they can do so. Defaults to fully open access. This register is writable only from a Secure, Privileged processor or debugger, with the exception of the NSU bit, which becomes Non-secure-Privileged-writable when the NSP bit is set."
+    addressOffset: 0x34
+    resetValue: 0xff
+    fields:
+      DBG: {description: "If 1, SRAM6 can be accessed by the debugger, at security/privilege levels permitted by SP/NSP/SU/NSU in this register.", bitOffset: 7, bitWidth: 1, access: read-write}
+      DMA: {description: "If 1, SRAM6 can be accessed by the DMA, at security/privilege levels permitted by SP/NSP/SU/NSU in this register.", bitOffset: 6, bitWidth: 1, access: read-write}
+      CORE1: {description: "If 1, SRAM6 can be accessed by core 1, at security/privilege levels permitted by SP/NSP/SU/NSU in this register.", bitOffset: 5, bitWidth: 1, access: read-write}
+      CORE0: {description: "If 1, SRAM6 can be accessed by core 0, at security/privilege levels permitted by SP/NSP/SU/NSU in this register.", bitOffset: 4, bitWidth: 1, access: read-write}
+      SP: {description: "If 1, SRAM6 can be accessed from a Secure, Privileged context.", bitOffset: 3, bitWidth: 1, access: read-write}
+      SU: {description: "If 1, and SP is also set, SRAM6 can be accessed from a Secure, Unprivileged context.", bitOffset: 2, bitWidth: 1, access: read-write}
+      NSP: {description: "If 1, SRAM6 can be accessed from a Non-secure, Privileged context.", bitOffset: 1, bitWidth: 1, access: read-write}
+      NSU: {description: "If 1, and NSP is also set, SRAM6 can be accessed from a Non-secure, Unprivileged context. This bit is writable from a Non-secure, Privileged context, if and only if the NSP bit is set.", bitOffset: 0, bitWidth: 1, access: read-write}
+  SRAM7:
+    description: "Control whether debugger, DMA, core 0 and core 1 can access SRAM7, and at what security/privilege levels they can do so. Defaults to fully open access. This register is writable only from a Secure, Privileged processor or debugger, with the exception of the NSU bit, which becomes Non-secure-Privileged-writable when the NSP bit is set."
+    addressOffset: 0x38
+    resetValue: 0xff
+    fields:
+      DBG: {description: "If 1, SRAM7 can be accessed by the debugger, at security/privilege levels permitted by SP/NSP/SU/NSU in this register.", bitOffset: 7, bitWidth: 1, access: read-write}
+      DMA: {description: "If 1, SRAM7 can be accessed by the DMA, at security/privilege levels permitted by SP/NSP/SU/NSU in this register.", bitOffset: 6, bitWidth: 1, access: read-write}
+      CORE1: {description: "If 1, SRAM7 can be accessed by core 1, at security/privilege levels permitted by SP/NSP/SU/NSU in this register.", bitOffset: 5, bitWidth: 1, access: read-write}
+      CORE0: {description: "If 1, SRAM7 can be accessed by core 0, at security/privilege levels permitted by SP/NSP/SU/NSU in this register.", bitOffset: 4, bitWidth: 1, access: read-write}
+      SP: {description: "If 1, SRAM7 can be accessed from a Secure, Privileged context.", bitOffset: 3, bitWidth: 1, access: read-write}
+      SU: {description: "If 1, and SP is also set, SRAM7 can be accessed from a Secure, Unprivileged context.", bitOffset: 2, bitWidth: 1, access: read-write}
+      NSP: {description: "If 1, SRAM7 can be accessed from a Non-secure, Privileged context.", bitOffset: 1, bitWidth: 1, access: read-write}
+      NSU: {description: "If 1, and NSP is also set, SRAM7 can be accessed from a Non-secure, Unprivileged context. This bit is writable from a Non-secure, Privileged context, if and only if the NSP bit is set.", bitOffset: 0, bitWidth: 1, access: read-write}
+  SRAM8:
+    description: "Control whether debugger, DMA, core 0 and core 1 can access SRAM8, and at what security/privilege levels they can do so. Defaults to fully open access. This register is writable only from a Secure, Privileged processor or debugger, with the exception of the NSU bit, which becomes Non-secure-Privileged-writable when the NSP bit is set."
+    addressOffset: 0x3c
+    resetValue: 0xff
+    fields:
+      DBG: {description: "If 1, SRAM8 can be accessed by the debugger, at security/privilege levels permitted by SP/NSP/SU/NSU in this register.", bitOffset: 7, bitWidth: 1, access: read-write}
+      DMA: {description: "If 1, SRAM8 can be accessed by the DMA, at security/privilege levels permitted by SP/NSP/SU/NSU in this register.", bitOffset: 6, bitWidth: 1, access: read-write}
+      CORE1: {description: "If 1, SRAM8 can be accessed by core 1, at security/privilege levels permitted by SP/NSP/SU/NSU in this register.", bitOffset: 5, bitWidth: 1, access: read-write}
+      CORE0: {description: "If 1, SRAM8 can be accessed by core 0, at security/privilege levels permitted by SP/NSP/SU/NSU in this register.", bitOffset: 4, bitWidth: 1, access: read-write}
+      SP: {description: "If 1, SRAM8 can be accessed from a Secure, Privileged context.", bitOffset: 3, bitWidth: 1, access: read-write}
+      SU: {description: "If 1, and SP is also set, SRAM8 can be accessed from a Secure, Unprivileged context.", bitOffset: 2, bitWidth: 1, access: read-write}
+      NSP: {description: "If 1, SRAM8 can be accessed from a Non-secure, Privileged context.", bitOffset: 1, bitWidth: 1, access: read-write}
+      NSU: {description: "If 1, and NSP is also set, SRAM8 can be accessed from a Non-secure, Unprivileged context. This bit is writable from a Non-secure, Privileged context, if and only if the NSP bit is set.", bitOffset: 0, bitWidth: 1, access: read-write}
+  SRAM9:
+    description: "Control whether debugger, DMA, core 0 and core 1 can access SRAM9, and at what security/privilege levels they can do so. Defaults to fully open access. This register is writable only from a Secure, Privileged processor or debugger, with the exception of the NSU bit, which becomes Non-secure-Privileged-writable when the NSP bit is set."
+    addressOffset: 0x40
+    resetValue: 0xff
+    fields:
+      DBG: {description: "If 1, SRAM9 can be accessed by the debugger, at security/privilege levels permitted by SP/NSP/SU/NSU in this register.", bitOffset: 7, bitWidth: 1, access: read-write}
+      DMA: {description: "If 1, SRAM9 can be accessed by the DMA, at security/privilege levels permitted by SP/NSP/SU/NSU in this register.", bitOffset: 6, bitWidth: 1, access: read-write}
+      CORE1: {description: "If 1, SRAM9 can be accessed by core 1, at security/privilege levels permitted by SP/NSP/SU/NSU in this register.", bitOffset: 5, bitWidth: 1, access: read-write}
+      CORE0: {description: "If 1, SRAM9 can be accessed by core 0, at security/privilege levels permitted by SP/NSP/SU/NSU in this register.", bitOffset: 4, bitWidth: 1, access: read-write}
+      SP: {description: "If 1, SRAM9 can be accessed from a Secure, Privileged context.", bitOffset: 3, bitWidth: 1, access: read-write}
+      SU: {description: "If 1, and SP is also set, SRAM9 can be accessed from a Secure, Unprivileged context.", bitOffset: 2, bitWidth: 1, access: read-write}
+      NSP: {description: "If 1, SRAM9 can be accessed from a Non-secure, Privileged context.", bitOffset: 1, bitWidth: 1, access: read-write}
+      NSU: {description: "If 1, and NSP is also set, SRAM9 can be accessed from a Non-secure, Unprivileged context. This bit is writable from a Non-secure, Privileged context, if and only if the NSP bit is set.", bitOffset: 0, bitWidth: 1, access: read-write}
+  DMA:
+    description: "Control whether debugger, DMA, core 0 and core 1 can access DMA, and at what security/privilege levels they can do so. Defaults to Secure access from any master. This register is writable only from a Secure, Privileged processor or debugger, with the exception of the NSU bit, which becomes Non-secure-Privileged-writable when the NSP bit is set."
+    addressOffset: 0x44
+    resetValue: 0xfc
+    fields:
+      DBG: {description: "If 1, DMA can be accessed by the debugger, at security/privilege levels permitted by SP/NSP/SU/NSU in this register.", bitOffset: 7, bitWidth: 1, access: read-write}
+      DMA: {description: "If 1, DMA can be accessed by the DMA, at security/privilege levels permitted by SP/NSP/SU/NSU in this register.", bitOffset: 6, bitWidth: 1, access: read-write}
+      CORE1: {description: "If 1, DMA can be accessed by core 1, at security/privilege levels permitted by SP/NSP/SU/NSU in this register.", bitOffset: 5, bitWidth: 1, access: read-write}
+      CORE0: {description: "If 1, DMA can be accessed by core 0, at security/privilege levels permitted by SP/NSP/SU/NSU in this register.", bitOffset: 4, bitWidth: 1, access: read-write}
+      SP: {description: "If 1, DMA can be accessed from a Secure, Privileged context.", bitOffset: 3, bitWidth: 1, access: read-write}
+      SU: {description: "If 1, and SP is also set, DMA can be accessed from a Secure, Unprivileged context.", bitOffset: 2, bitWidth: 1, access: read-write}
+      NSP: {description: "If 1, DMA can be accessed from a Non-secure, Privileged context.", bitOffset: 1, bitWidth: 1, access: read-write}
+      NSU: {description: "If 1, and NSP is also set, DMA can be accessed from a Non-secure, Unprivileged context. This bit is writable from a Non-secure, Privileged context, if and only if the NSP bit is set.", bitOffset: 0, bitWidth: 1, access: read-write}
+  USBCTRL:
+    description: "Control whether debugger, DMA, core 0 and core 1 can access USBCTRL, and at what security/privilege levels they can do so. Defaults to Secure access from any master. This register is writable only from a Secure, Privileged processor or debugger, with the exception of the NSU bit, which becomes Non-secure-Privileged-writable when the NSP bit is set."
+    addressOffset: 0x48
+    resetValue: 0xfc
+    fields:
+      DBG: {description: "If 1, USBCTRL can be accessed by the debugger, at security/privilege levels permitted by SP/NSP/SU/NSU in this register.", bitOffset: 7, bitWidth: 1, access: read-write}
+      DMA: {description: "If 1, USBCTRL can be accessed by the DMA, at security/privilege levels permitted by SP/NSP/SU/NSU in this register.", bitOffset: 6, bitWidth: 1, access: read-write}
+      CORE1: {description: "If 1, USBCTRL can be accessed by core 1, at security/privilege levels permitted by SP/NSP/SU/NSU in this register.", bitOffset: 5, bitWidth: 1, access: read-write}
+      CORE0: {description: "If 1, USBCTRL can be accessed by core 0, at security/privilege levels permitted by SP/NSP/SU/NSU in this register.", bitOffset: 4, bitWidth: 1, access: read-write}
+      SP: {description: "If 1, USBCTRL can be accessed from a Secure, Privileged context.", bitOffset: 3, bitWidth: 1, access: read-write}
+      SU: {description: "If 1, and SP is also set, USBCTRL can be accessed from a Secure, Unprivileged context.", bitOffset: 2, bitWidth: 1, access: read-write}
+      NSP: {description: "If 1, USBCTRL can be accessed from a Non-secure, Privileged context.", bitOffset: 1, bitWidth: 1, access: read-write}
+      NSU: {description: "If 1, and NSP is also set, USBCTRL can be accessed from a Non-secure, Unprivileged context. This bit is writable from a Non-secure, Privileged context, if and only if the NSP bit is set.", bitOffset: 0, bitWidth: 1, access: read-write}
+  PIO0:
+    description: "Control whether debugger, DMA, core 0 and core 1 can access PIO0, and at what security/privilege levels they can do so. Defaults to Secure access from any master. This register is writable only from a Secure, Privileged processor or debugger, with the exception of the NSU bit, which becomes Non-secure-Privileged-writable when the NSP bit is set."
+    addressOffset: 0x4c
+    resetValue: 0xfc
+    fields:
+      DBG: {description: "If 1, PIO0 can be accessed by the debugger, at security/privilege levels permitted by SP/NSP/SU/NSU in this register.", bitOffset: 7, bitWidth: 1, access: read-write}
+      DMA: {description: "If 1, PIO0 can be accessed by the DMA, at security/privilege levels permitted by SP/NSP/SU/NSU in this register.", bitOffset: 6, bitWidth: 1, access: read-write}
+      CORE1: {description: "If 1, PIO0 can be accessed by core 1, at security/privilege levels permitted by SP/NSP/SU/NSU in this register.", bitOffset: 5, bitWidth: 1, access: read-write}
+      CORE0: {description: "If 1, PIO0 can be accessed by core 0, at security/privilege levels permitted by SP/NSP/SU/NSU in this register.", bitOffset: 4, bitWidth: 1, access: read-write}
+      SP: {description: "If 1, PIO0 can be accessed from a Secure, Privileged context.", bitOffset: 3, bitWidth: 1, access: read-write}
+      SU: {description: "If 1, and SP is also set, PIO0 can be accessed from a Secure, Unprivileged context.", bitOffset: 2, bitWidth: 1, access: read-write}
+      NSP: {description: "If 1, PIO0 can be accessed from a Non-secure, Privileged context.", bitOffset: 1, bitWidth: 1, access: read-write}
+      NSU: {description: "If 1, and NSP is also set, PIO0 can be accessed from a Non-secure, Unprivileged context. This bit is writable from a Non-secure, Privileged context, if and only if the NSP bit is set.", bitOffset: 0, bitWidth: 1, access: read-write}
+  PIO1:
+    description: "Control whether debugger, DMA, core 0 and core 1 can access PIO1, and at what security/privilege levels they can do so. Defaults to Secure access from any master. This register is writable only from a Secure, Privileged processor or debugger, with the exception of the NSU bit, which becomes Non-secure-Privileged-writable when the NSP bit is set."
+    addressOffset: 0x50
+    resetValue: 0xfc
+    fields:
+      DBG: {description: "If 1, PIO1 can be accessed by the debugger, at security/privilege levels permitted by SP/NSP/SU/NSU in this register.", bitOffset: 7, bitWidth: 1, access: read-write}
+      DMA: {description: "If 1, PIO1 can be accessed by the DMA, at security/privilege levels permitted by SP/NSP/SU/NSU in this register.", bitOffset: 6, bitWidth: 1, access: read-write}
+      CORE1: {description: "If 1, PIO1 can be accessed by core 1, at security/privilege levels permitted by SP/NSP/SU/NSU in this register.", bitOffset: 5, bitWidth: 1, access: read-write}
+      CORE0: {description: "If 1, PIO1 can be accessed by core 0, at security/privilege levels permitted by SP/NSP/SU/NSU in this register.", bitOffset: 4, bitWidth: 1, access: read-write}
+      SP: {description: "If 1, PIO1 can be accessed from a Secure, Privileged context.", bitOffset: 3, bitWidth: 1, access: read-write}
+      SU: {description: "If 1, and SP is also set, PIO1 can be accessed from a Secure, Unprivileged context.", bitOffset: 2, bitWidth: 1, access: read-write}
+      NSP: {description: "If 1, PIO1 can be accessed from a Non-secure, Privileged context.", bitOffset: 1, bitWidth: 1, access: read-write}
+      NSU: {description: "If 1, and NSP is also set, PIO1 can be accessed from a Non-secure, Unprivileged context. This bit is writable from a Non-secure, Privileged context, if and only if the NSP bit is set.", bitOffset: 0, bitWidth: 1, access: read-write}
+  PIO2:
+    description: "Control whether debugger, DMA, core 0 and core 1 can access PIO2, and at what security/privilege levels they can do so. Defaults to Secure access from any master. This register is writable only from a Secure, Privileged processor or debugger, with the exception of the NSU bit, which becomes Non-secure-Privileged-writable when the NSP bit is set."
+    addressOffset: 0x54
+    resetValue: 0xfc
+    fields:
+      DBG: {description: "If 1, PIO2 can be accessed by the debugger, at security/privilege levels permitted by SP/NSP/SU/NSU in this register.", bitOffset: 7, bitWidth: 1, access: read-write}
+      DMA: {description: "If 1, PIO2 can be accessed by the DMA, at security/privilege levels permitted by SP/NSP/SU/NSU in this register.", bitOffset: 6, bitWidth: 1, access: read-write}
+      CORE1: {description: "If 1, PIO2 can be accessed by core 1, at security/privilege levels permitted by SP/NSP/SU/NSU in this register.", bitOffset: 5, bitWidth: 1, access: read-write}
+      CORE0: {description: "If 1, PIO2 can be accessed by core 0, at security/privilege levels permitted by SP/NSP/SU/NSU in this register.", bitOffset: 4, bitWidth: 1, access: read-write}
+      SP: {description: "If 1, PIO2 can be accessed from a Secure, Privileged context.", bitOffset: 3, bitWidth: 1, access: read-write}
+      SU: {description: "If 1, and SP is also set, PIO2 can be accessed from a Secure, Unprivileged context.", bitOffset: 2, bitWidth: 1, access: read-write}
+      NSP: {description: "If 1, PIO2 can be accessed from a Non-secure, Privileged context.", bitOffset: 1, bitWidth: 1, access: read-write}
+      NSU: {description: "If 1, and NSP is also set, PIO2 can be accessed from a Non-secure, Unprivileged context. This bit is writable from a Non-secure, Privileged context, if and only if the NSP bit is set.", bitOffset: 0, bitWidth: 1, access: read-write}
+  CORESIGHT_TRACE:
+    description: "Control whether debugger, DMA, core 0 and core 1 can access CORESIGHT_TRACE, and at what security/privilege levels they can do so. Defaults to Secure, Privileged processor or debug access only. This register is writable only from a Secure, Privileged processor or debugger, with the exception of the NSU bit, which becomes Non-secure-Privileged-writable when the NSP bit is set."
+    addressOffset: 0x58
+    resetValue: 0xb8
+    fields:
+      DBG: {description: "If 1, CORESIGHT_TRACE can be accessed by the debugger, at security/privilege levels permitted by SP/NSP/SU/NSU in this register.", bitOffset: 7, bitWidth: 1, access: read-write}
+      DMA: {description: "If 1, CORESIGHT_TRACE can be accessed by the DMA, at security/privilege levels permitted by SP/NSP/SU/NSU in this register.", bitOffset: 6, bitWidth: 1, access: read-write}
+      CORE1: {description: "If 1, CORESIGHT_TRACE can be accessed by core 1, at security/privilege levels permitted by SP/NSP/SU/NSU in this register.", bitOffset: 5, bitWidth: 1, access: read-write}
+      CORE0: {description: "If 1, CORESIGHT_TRACE can be accessed by core 0, at security/privilege levels permitted by SP/NSP/SU/NSU in this register.", bitOffset: 4, bitWidth: 1, access: read-write}
+      SP: {description: "If 1, CORESIGHT_TRACE can be accessed from a Secure, Privileged context.", bitOffset: 3, bitWidth: 1, access: read-write}
+      SU: {description: "If 1, and SP is also set, CORESIGHT_TRACE can be accessed from a Secure, Unprivileged context.", bitOffset: 2, bitWidth: 1, access: read-write}
+      NSP: {description: "If 1, CORESIGHT_TRACE can be accessed from a Non-secure, Privileged context.", bitOffset: 1, bitWidth: 1, access: read-write}
+      NSU: {description: "If 1, and NSP is also set, CORESIGHT_TRACE can be accessed from a Non-secure, Unprivileged context. This bit is writable from a Non-secure, Privileged context, if and only if the NSP bit is set.", bitOffset: 0, bitWidth: 1, access: read-write}
+  CORESIGHT_PERIPH:
+    description: "Control whether debugger, DMA, core 0 and core 1 can access CORESIGHT_PERIPH, and at what security/privilege levels they can do so. Defaults to Secure, Privileged processor or debug access only. This register is writable only from a Secure, Privileged processor or debugger, with the exception of the NSU bit, which becomes Non-secure-Privileged-writable when the NSP bit is set."
+    addressOffset: 0x5c
+    resetValue: 0xb8
+    fields:
+      DBG: {description: "If 1, CORESIGHT_PERIPH can be accessed by the debugger, at security/privilege levels permitted by SP/NSP/SU/NSU in this register.", bitOffset: 7, bitWidth: 1, access: read-write}
+      DMA: {description: "If 1, CORESIGHT_PERIPH can be accessed by the DMA, at security/privilege levels permitted by SP/NSP/SU/NSU in this register.", bitOffset: 6, bitWidth: 1, access: read-write}
+      CORE1: {description: "If 1, CORESIGHT_PERIPH can be accessed by core 1, at security/privilege levels permitted by SP/NSP/SU/NSU in this register.", bitOffset: 5, bitWidth: 1, access: read-write}
+      CORE0: {description: "If 1, CORESIGHT_PERIPH can be accessed by core 0, at security/privilege levels permitted by SP/NSP/SU/NSU in this register.", bitOffset: 4, bitWidth: 1, access: read-write}
+      SP: {description: "If 1, CORESIGHT_PERIPH can be accessed from a Secure, Privileged context.", bitOffset: 3, bitWidth: 1, access: read-write}
+      SU: {description: "If 1, and SP is also set, CORESIGHT_PERIPH can be accessed from a Secure, Unprivileged context.", bitOffset: 2, bitWidth: 1, access: read-write}
+      NSP: {description: "If 1, CORESIGHT_PERIPH can be accessed from a Non-secure, Privileged context.", bitOffset: 1, bitWidth: 1, access: read-write}
+      NSU: {description: "If 1, and NSP is also set, CORESIGHT_PERIPH can be accessed from a Non-secure, Unprivileged context. This bit is writable from a Non-secure, Privileged context, if and only if the NSP bit is set.", bitOffset: 0, bitWidth: 1, access: read-write}
+  SYSINFO:
+    description: "Control whether debugger, DMA, core 0 and core 1 can access SYSINFO, and at what security/privilege levels they can do so. Defaults to fully open access. This register is writable only from a Secure, Privileged processor or debugger, with the exception of the NSU bit, which becomes Non-secure-Privileged-writable when the NSP bit is set."
+    addressOffset: 0x60
+    resetValue: 0xff
+    fields:
+      DBG: {description: "If 1, SYSINFO can be accessed by the debugger, at security/privilege levels permitted by SP/NSP/SU/NSU in this register.", bitOffset: 7, bitWidth: 1, access: read-write}
+      DMA: {description: "If 1, SYSINFO can be accessed by the DMA, at security/privilege levels permitted by SP/NSP/SU/NSU in this register.", bitOffset: 6, bitWidth: 1, access: read-write}
+      CORE1: {description: "If 1, SYSINFO can be accessed by core 1, at security/privilege levels permitted by SP/NSP/SU/NSU in this register.", bitOffset: 5, bitWidth: 1, access: read-write}
+      CORE0: {description: "If 1, SYSINFO can be accessed by core 0, at security/privilege levels permitted by SP/NSP/SU/NSU in this register.", bitOffset: 4, bitWidth: 1, access: read-write}
+      SP: {description: "If 1, SYSINFO can be accessed from a Secure, Privileged context.", bitOffset: 3, bitWidth: 1, access: read-write}
+      SU: {description: "If 1, and SP is also set, SYSINFO can be accessed from a Secure, Unprivileged context.", bitOffset: 2, bitWidth: 1, access: read-write}
+      NSP: {description: "If 1, SYSINFO can be accessed from a Non-secure, Privileged context.", bitOffset: 1, bitWidth: 1, access: read-write}
+      NSU: {description: "If 1, and NSP is also set, SYSINFO can be accessed from a Non-secure, Unprivileged context. This bit is writable from a Non-secure, Privileged context, if and only if the NSP bit is set.", bitOffset: 0, bitWidth: 1, access: read-write}
+  RESETS:
+    description: "Control whether debugger, DMA, core 0 and core 1 can access RESETS, and at what security/privilege levels they can do so. Defaults to Secure access from any master. This register is writable only from a Secure, Privileged processor or debugger, with the exception of the NSU bit, which becomes Non-secure-Privileged-writable when the NSP bit is set."
+    addressOffset: 0x64
+    resetValue: 0xfc
+    fields:
+      DBG: {description: "If 1, RESETS can be accessed by the debugger, at security/privilege levels permitted by SP/NSP/SU/NSU in this register.", bitOffset: 7, bitWidth: 1, access: read-write}
+      DMA: {description: "If 1, RESETS can be accessed by the DMA, at security/privilege levels permitted by SP/NSP/SU/NSU in this register.", bitOffset: 6, bitWidth: 1, access: read-write}
+      CORE1: {description: "If 1, RESETS can be accessed by core 1, at security/privilege levels permitted by SP/NSP/SU/NSU in this register.", bitOffset: 5, bitWidth: 1, access: read-write}
+      CORE0: {description: "If 1, RESETS can be accessed by core 0, at security/privilege levels permitted by SP/NSP/SU/NSU in this register.", bitOffset: 4, bitWidth: 1, access: read-write}
+      SP: {description: "If 1, RESETS can be accessed from a Secure, Privileged context.", bitOffset: 3, bitWidth: 1, access: read-write}
+      SU: {description: "If 1, and SP is also set, RESETS can be accessed from a Secure, Unprivileged context.", bitOffset: 2, bitWidth: 1, access: read-write}
+      NSP: {description: "If 1, RESETS can be accessed from a Non-secure, Privileged context.", bitOffset: 1, bitWidth: 1, access: read-write}
+      NSU: {description: "If 1, and NSP is also set, RESETS can be accessed from a Non-secure, Unprivileged context. This bit is writable from a Non-secure, Privileged context, if and only if the NSP bit is set.", bitOffset: 0, bitWidth: 1, access: read-write}
+  IO_BANK0:
+    description: "Control whether debugger, DMA, core 0 and core 1 can access IO_BANK0, and at what security/privilege levels they can do so. Defaults to Secure access from any master. This register is writable only from a Secure, Privileged processor or debugger, with the exception of the NSU bit, which becomes Non-secure-Privileged-writable when the NSP bit is set."
+    addressOffset: 0x68
+    resetValue: 0xfc
+    fields:
+      DBG: {description: "If 1, IO_BANK0 can be accessed by the debugger, at security/privilege levels permitted by SP/NSP/SU/NSU in this register.", bitOffset: 7, bitWidth: 1, access: read-write}
+      DMA: {description: "If 1, IO_BANK0 can be accessed by the DMA, at security/privilege levels permitted by SP/NSP/SU/NSU in this register.", bitOffset: 6, bitWidth: 1, access: read-write}
+      CORE1: {description: "If 1, IO_BANK0 can be accessed by core 1, at security/privilege levels permitted by SP/NSP/SU/NSU in this register.", bitOffset: 5, bitWidth: 1, access: read-write}
+      CORE0: {description: "If 1, IO_BANK0 can be accessed by core 0, at security/privilege levels permitted by SP/NSP/SU/NSU in this register.", bitOffset: 4, bitWidth: 1, access: read-write}
+      SP: {description: "If 1, IO_BANK0 can be accessed from a Secure, Privileged context.", bitOffset: 3, bitWidth: 1, access: read-write}
+      SU: {description: "If 1, and SP is also set, IO_BANK0 can be accessed from a Secure, Unprivileged context.", bitOffset: 2, bitWidth: 1, access: read-write}
+      NSP: {description: "If 1, IO_BANK0 can be accessed from a Non-secure, Privileged context.", bitOffset: 1, bitWidth: 1, access: read-write}
+      NSU: {description: "If 1, and NSP is also set, IO_BANK0 can be accessed from a Non-secure, Unprivileged context. This bit is writable from a Non-secure, Privileged context, if and only if the NSP bit is set.", bitOffset: 0, bitWidth: 1, access: read-write}
+  IO_BANK1:
+    description: "Control whether debugger, DMA, core 0 and core 1 can access IO_BANK1, and at what security/privilege levels they can do so. Defaults to Secure access from any master. This register is writable only from a Secure, Privileged processor or debugger, with the exception of the NSU bit, which becomes Non-secure-Privileged-writable when the NSP bit is set."
+    addressOffset: 0x6c
+    resetValue: 0xfc
+    fields:
+      DBG: {description: "If 1, IO_BANK1 can be accessed by the debugger, at security/privilege levels permitted by SP/NSP/SU/NSU in this register.", bitOffset: 7, bitWidth: 1, access: read-write}
+      DMA: {description: "If 1, IO_BANK1 can be accessed by the DMA, at security/privilege levels permitted by SP/NSP/SU/NSU in this register.", bitOffset: 6, bitWidth: 1, access: read-write}
+      CORE1: {description: "If 1, IO_BANK1 can be accessed by core 1, at security/privilege levels permitted by SP/NSP/SU/NSU in this register.", bitOffset: 5, bitWidth: 1, access: read-write}
+      CORE0: {description: "If 1, IO_BANK1 can be accessed by core 0, at security/privilege levels permitted by SP/NSP/SU/NSU in this register.", bitOffset: 4, bitWidth: 1, access: read-write}
+      SP: {description: "If 1, IO_BANK1 can be accessed from a Secure, Privileged context.", bitOffset: 3, bitWidth: 1, access: read-write}
+      SU: {description: "If 1, and SP is also set, IO_BANK1 can be accessed from a Secure, Unprivileged context.", bitOffset: 2, bitWidth: 1, access: read-write}
+      NSP: {description: "If 1, IO_BANK1 can be accessed from a Non-secure, Privileged context.", bitOffset: 1, bitWidth: 1, access: read-write}
+      NSU: {description: "If 1, and NSP is also set, IO_BANK1 can be accessed from a Non-secure, Unprivileged context. This bit is writable from a Non-secure, Privileged context, if and only if the NSP bit is set.", bitOffset: 0, bitWidth: 1, access: read-write}
+  PADS_BANK0:
+    description: "Control whether debugger, DMA, core 0 and core 1 can access PADS_BANK0, and at what security/privilege levels they can do so. Defaults to Secure access from any master. This register is writable only from a Secure, Privileged processor or debugger, with the exception of the NSU bit, which becomes Non-secure-Privileged-writable when the NSP bit is set."
+    addressOffset: 0x70
+    resetValue: 0xfc
+    fields:
+      DBG: {description: "If 1, PADS_BANK0 can be accessed by the debugger, at security/privilege levels permitted by SP/NSP/SU/NSU in this register.", bitOffset: 7, bitWidth: 1, access: read-write}
+      DMA: {description: "If 1, PADS_BANK0 can be accessed by the DMA, at security/privilege levels permitted by SP/NSP/SU/NSU in this register.", bitOffset: 6, bitWidth: 1, access: read-write}
+      CORE1: {description: "If 1, PADS_BANK0 can be accessed by core 1, at security/privilege levels permitted by SP/NSP/SU/NSU in this register.", bitOffset: 5, bitWidth: 1, access: read-write}
+      CORE0: {description: "If 1, PADS_BANK0 can be accessed by core 0, at security/privilege levels permitted by SP/NSP/SU/NSU in this register.", bitOffset: 4, bitWidth: 1, access: read-write}
+      SP: {description: "If 1, PADS_BANK0 can be accessed from a Secure, Privileged context.", bitOffset: 3, bitWidth: 1, access: read-write}
+      SU: {description: "If 1, and SP is also set, PADS_BANK0 can be accessed from a Secure, Unprivileged context.", bitOffset: 2, bitWidth: 1, access: read-write}
+      NSP: {description: "If 1, PADS_BANK0 can be accessed from a Non-secure, Privileged context.", bitOffset: 1, bitWidth: 1, access: read-write}
+      NSU: {description: "If 1, and NSP is also set, PADS_BANK0 can be accessed from a Non-secure, Unprivileged context. This bit is writable from a Non-secure, Privileged context, if and only if the NSP bit is set.", bitOffset: 0, bitWidth: 1, access: read-write}
+  PADS_QSPI:
+    description: "Control whether debugger, DMA, core 0 and core 1 can access PADS_QSPI, and at what security/privilege levels they can do so. Defaults to Secure access from any master. This register is writable only from a Secure, Privileged processor or debugger, with the exception of the NSU bit, which becomes Non-secure-Privileged-writable when the NSP bit is set."
+    addressOffset: 0x74
+    resetValue: 0xfc
+    fields:
+      DBG: {description: "If 1, PADS_QSPI can be accessed by the debugger, at security/privilege levels permitted by SP/NSP/SU/NSU in this register.", bitOffset: 7, bitWidth: 1, access: read-write}
+      DMA: {description: "If 1, PADS_QSPI can be accessed by the DMA, at security/privilege levels permitted by SP/NSP/SU/NSU in this register.", bitOffset: 6, bitWidth: 1, access: read-write}
+      CORE1: {description: "If 1, PADS_QSPI can be accessed by core 1, at security/privilege levels permitted by SP/NSP/SU/NSU in this register.", bitOffset: 5, bitWidth: 1, access: read-write}
+      CORE0: {description: "If 1, PADS_QSPI can be accessed by core 0, at security/privilege levels permitted by SP/NSP/SU/NSU in this register.", bitOffset: 4, bitWidth: 1, access: read-write}
+      SP: {description: "If 1, PADS_QSPI can be accessed from a Secure, Privileged context.", bitOffset: 3, bitWidth: 1, access: read-write}
+      SU: {description: "If 1, and SP is also set, PADS_QSPI can be accessed from a Secure, Unprivileged context.", bitOffset: 2, bitWidth: 1, access: read-write}
+      NSP: {description: "If 1, PADS_QSPI can be accessed from a Non-secure, Privileged context.", bitOffset: 1, bitWidth: 1, access: read-write}
+      NSU: {description: "If 1, and NSP is also set, PADS_QSPI can be accessed from a Non-secure, Unprivileged context. This bit is writable from a Non-secure, Privileged context, if and only if the NSP bit is set.", bitOffset: 0, bitWidth: 1, access: read-write}
+  BUSCTRL:
+    description: "Control whether debugger, DMA, core 0 and core 1 can access BUSCTRL, and at what security/privilege levels they can do so. Defaults to Secure access from any master. This register is writable only from a Secure, Privileged processor or debugger, with the exception of the NSU bit, which becomes Non-secure-Privileged-writable when the NSP bit is set."
+    addressOffset: 0x78
+    resetValue: 0xfc
+    fields:
+      DBG: {description: "If 1, BUSCTRL can be accessed by the debugger, at security/privilege levels permitted by SP/NSP/SU/NSU in this register.", bitOffset: 7, bitWidth: 1, access: read-write}
+      DMA: {description: "If 1, BUSCTRL can be accessed by the DMA, at security/privilege levels permitted by SP/NSP/SU/NSU in this register.", bitOffset: 6, bitWidth: 1, access: read-write}
+      CORE1: {description: "If 1, BUSCTRL can be accessed by core 1, at security/privilege levels permitted by SP/NSP/SU/NSU in this register.", bitOffset: 5, bitWidth: 1, access: read-write}
+      CORE0: {description: "If 1, BUSCTRL can be accessed by core 0, at security/privilege levels permitted by SP/NSP/SU/NSU in this register.", bitOffset: 4, bitWidth: 1, access: read-write}
+      SP: {description: "If 1, BUSCTRL can be accessed from a Secure, Privileged context.", bitOffset: 3, bitWidth: 1, access: read-write}
+      SU: {description: "If 1, and SP is also set, BUSCTRL can be accessed from a Secure, Unprivileged context.", bitOffset: 2, bitWidth: 1, access: read-write}
+      NSP: {description: "If 1, BUSCTRL can be accessed from a Non-secure, Privileged context.", bitOffset: 1, bitWidth: 1, access: read-write}
+      NSU: {description: "If 1, and NSP is also set, BUSCTRL can be accessed from a Non-secure, Unprivileged context. This bit is writable from a Non-secure, Privileged context, if and only if the NSP bit is set.", bitOffset: 0, bitWidth: 1, access: read-write}
+  ADC:
+    description: "Control whether debugger, DMA, core 0 and core 1 can access ADC, and at what security/privilege levels they can do so. Defaults to Secure access from any master. This register is writable only from a Secure, Privileged processor or debugger, with the exception of the NSU bit, which becomes Non-secure-Privileged-writable when the NSP bit is set."
+    addressOffset: 0x7c
+    resetValue: 0xfc
+    fields:
+      DBG: {description: "If 1, ADC can be accessed by the debugger, at security/privilege levels permitted by SP/NSP/SU/NSU in this register.", bitOffset: 7, bitWidth: 1, access: read-write}
+      DMA: {description: "If 1, ADC can be accessed by the DMA, at security/privilege levels permitted by SP/NSP/SU/NSU in this register.", bitOffset: 6, bitWidth: 1, access: read-write}
+      CORE1: {description: "If 1, ADC can be accessed by core 1, at security/privilege levels permitted by SP/NSP/SU/NSU in this register.", bitOffset: 5, bitWidth: 1, access: read-write}
+      CORE0: {description: "If 1, ADC can be accessed by core 0, at security/privilege levels permitted by SP/NSP/SU/NSU in this register.", bitOffset: 4, bitWidth: 1, access: read-write}
+      SP: {description: "If 1, ADC can be accessed from a Secure, Privileged context.", bitOffset: 3, bitWidth: 1, access: read-write}
+      SU: {description: "If 1, and SP is also set, ADC can be accessed from a Secure, Unprivileged context.", bitOffset: 2, bitWidth: 1, access: read-write}
+      NSP: {description: "If 1, ADC can be accessed from a Non-secure, Privileged context.", bitOffset: 1, bitWidth: 1, access: read-write}
+      NSU: {description: "If 1, and NSP is also set, ADC can be accessed from a Non-secure, Unprivileged context. This bit is writable from a Non-secure, Privileged context, if and only if the NSP bit is set.", bitOffset: 0, bitWidth: 1, access: read-write}
+  HSTX:
+    description: "Control whether debugger, DMA, core 0 and core 1 can access HSTX, and at what security/privilege levels they can do so. Defaults to Secure access from any master. This register is writable only from a Secure, Privileged processor or debugger, with the exception of the NSU bit, which becomes Non-secure-Privileged-writable when the NSP bit is set."
+    addressOffset: 0x80
+    resetValue: 0xfc
+    fields:
+      DBG: {description: "If 1, HSTX can be accessed by the debugger, at security/privilege levels permitted by SP/NSP/SU/NSU in this register.", bitOffset: 7, bitWidth: 1, access: read-write}
+      DMA: {description: "If 1, HSTX can be accessed by the DMA, at security/privilege levels permitted by SP/NSP/SU/NSU in this register.", bitOffset: 6, bitWidth: 1, access: read-write}
+      CORE1: {description: "If 1, HSTX can be accessed by core 1, at security/privilege levels permitted by SP/NSP/SU/NSU in this register.", bitOffset: 5, bitWidth: 1, access: read-write}
+      CORE0: {description: "If 1, HSTX can be accessed by core 0, at security/privilege levels permitted by SP/NSP/SU/NSU in this register.", bitOffset: 4, bitWidth: 1, access: read-write}
+      SP: {description: "If 1, HSTX can be accessed from a Secure, Privileged context.", bitOffset: 3, bitWidth: 1, access: read-write}
+      SU: {description: "If 1, and SP is also set, HSTX can be accessed from a Secure, Unprivileged context.", bitOffset: 2, bitWidth: 1, access: read-write}
+      NSP: {description: "If 1, HSTX can be accessed from a Non-secure, Privileged context.", bitOffset: 1, bitWidth: 1, access: read-write}
+      NSU: {description: "If 1, and NSP is also set, HSTX can be accessed from a Non-secure, Unprivileged context. This bit is writable from a Non-secure, Privileged context, if and only if the NSP bit is set.", bitOffset: 0, bitWidth: 1, access: read-write}
+  I2C0:
+    description: "Control whether debugger, DMA, core 0 and core 1 can access I2C0, and at what security/privilege levels they can do so. Defaults to Secure access from any master. This register is writable only from a Secure, Privileged processor or debugger, with the exception of the NSU bit, which becomes Non-secure-Privileged-writable when the NSP bit is set."
+    addressOffset: 0x84
+    resetValue: 0xfc
+    fields:
+      DBG: {description: "If 1, I2C0 can be accessed by the debugger, at security/privilege levels permitted by SP/NSP/SU/NSU in this register.", bitOffset: 7, bitWidth: 1, access: read-write}
+      DMA: {description: "If 1, I2C0 can be accessed by the DMA, at security/privilege levels permitted by SP/NSP/SU/NSU in this register.", bitOffset: 6, bitWidth: 1, access: read-write}
+      CORE1: {description: "If 1, I2C0 can be accessed by core 1, at security/privilege levels permitted by SP/NSP/SU/NSU in this register.", bitOffset: 5, bitWidth: 1, access: read-write}
+      CORE0: {description: "If 1, I2C0 can be accessed by core 0, at security/privilege levels permitted by SP/NSP/SU/NSU in this register.", bitOffset: 4, bitWidth: 1, access: read-write}
+      SP: {description: "If 1, I2C0 can be accessed from a Secure, Privileged context.", bitOffset: 3, bitWidth: 1, access: read-write}
+      SU: {description: "If 1, and SP is also set, I2C0 can be accessed from a Secure, Unprivileged context.", bitOffset: 2, bitWidth: 1, access: read-write}
+      NSP: {description: "If 1, I2C0 can be accessed from a Non-secure, Privileged context.", bitOffset: 1, bitWidth: 1, access: read-write}
+      NSU: {description: "If 1, and NSP is also set, I2C0 can be accessed from a Non-secure, Unprivileged context. This bit is writable from a Non-secure, Privileged context, if and only if the NSP bit is set.", bitOffset: 0, bitWidth: 1, access: read-write}
+  I2C1:
+    description: "Control whether debugger, DMA, core 0 and core 1 can access I2C1, and at what security/privilege levels they can do so. Defaults to Secure access from any master. This register is writable only from a Secure, Privileged processor or debugger, with the exception of the NSU bit, which becomes Non-secure-Privileged-writable when the NSP bit is set."
+    addressOffset: 0x88
+    resetValue: 0xfc
+    fields:
+      DBG: {description: "If 1, I2C1 can be accessed by the debugger, at security/privilege levels permitted by SP/NSP/SU/NSU in this register.", bitOffset: 7, bitWidth: 1, access: read-write}
+      DMA: {description: "If 1, I2C1 can be accessed by the DMA, at security/privilege levels permitted by SP/NSP/SU/NSU in this register.", bitOffset: 6, bitWidth: 1, access: read-write}
+      CORE1: {description: "If 1, I2C1 can be accessed by core 1, at security/privilege levels permitted by SP/NSP/SU/NSU in this register.", bitOffset: 5, bitWidth: 1, access: read-write}
+      CORE0: {description: "If 1, I2C1 can be accessed by core 0, at security/privilege levels permitted by SP/NSP/SU/NSU in this register.", bitOffset: 4, bitWidth: 1, access: read-write}
+      SP: {description: "If 1, I2C1 can be accessed from a Secure, Privileged context.", bitOffset: 3, bitWidth: 1, access: read-write}
+      SU: {description: "If 1, and SP is also set, I2C1 can be accessed from a Secure, Unprivileged context.", bitOffset: 2, bitWidth: 1, access: read-write}
+      NSP: {description: "If 1, I2C1 can be accessed from a Non-secure, Privileged context.", bitOffset: 1, bitWidth: 1, access: read-write}
+      NSU: {description: "If 1, and NSP is also set, I2C1 can be accessed from a Non-secure, Unprivileged context. This bit is writable from a Non-secure, Privileged context, if and only if the NSP bit is set.", bitOffset: 0, bitWidth: 1, access: read-write}
+  PWM:
+    description: "Control whether debugger, DMA, core 0 and core 1 can access PWM, and at what security/privilege levels they can do so. Defaults to Secure access from any master. This register is writable only from a Secure, Privileged processor or debugger, with the exception of the NSU bit, which becomes Non-secure-Privileged-writable when the NSP bit is set."
+    addressOffset: 0x8c
+    resetValue: 0xfc
+    fields:
+      DBG: {description: "If 1, PWM can be accessed by the debugger, at security/privilege levels permitted by SP/NSP/SU/NSU in this register.", bitOffset: 7, bitWidth: 1, access: read-write}
+      DMA: {description: "If 1, PWM can be accessed by the DMA, at security/privilege levels permitted by SP/NSP/SU/NSU in this register.", bitOffset: 6, bitWidth: 1, access: read-write}
+      CORE1: {description: "If 1, PWM can be accessed by core 1, at security/privilege levels permitted by SP/NSP/SU/NSU in this register.", bitOffset: 5, bitWidth: 1, access: read-write}
+      CORE0: {description: "If 1, PWM can be accessed by core 0, at security/privilege levels permitted by SP/NSP/SU/NSU in this register.", bitOffset: 4, bitWidth: 1, access: read-write}
+      SP: {description: "If 1, PWM can be accessed from a Secure, Privileged context.", bitOffset: 3, bitWidth: 1, access: read-write}
+      SU: {description: "If 1, and SP is also set, PWM can be accessed from a Secure, Unprivileged context.", bitOffset: 2, bitWidth: 1, access: read-write}
+      NSP: {description: "If 1, PWM can be accessed from a Non-secure, Privileged context.", bitOffset: 1, bitWidth: 1, access: read-write}
+      NSU: {description: "If 1, and NSP is also set, PWM can be accessed from a Non-secure, Unprivileged context. This bit is writable from a Non-secure, Privileged context, if and only if the NSP bit is set.", bitOffset: 0, bitWidth: 1, access: read-write}
+  SPI0:
+    description: "Control whether debugger, DMA, core 0 and core 1 can access SPI0, and at what security/privilege levels they can do so. Defaults to Secure access from any master. This register is writable only from a Secure, Privileged processor or debugger, with the exception of the NSU bit, which becomes Non-secure-Privileged-writable when the NSP bit is set."
+    addressOffset: 0x90
+    resetValue: 0xfc
+    fields:
+      DBG: {description: "If 1, SPI0 can be accessed by the debugger, at security/privilege levels permitted by SP/NSP/SU/NSU in this register.", bitOffset: 7, bitWidth: 1, access: read-write}
+      DMA: {description: "If 1, SPI0 can be accessed by the DMA, at security/privilege levels permitted by SP/NSP/SU/NSU in this register.", bitOffset: 6, bitWidth: 1, access: read-write}
+      CORE1: {description: "If 1, SPI0 can be accessed by core 1, at security/privilege levels permitted by SP/NSP/SU/NSU in this register.", bitOffset: 5, bitWidth: 1, access: read-write}
+      CORE0: {description: "If 1, SPI0 can be accessed by core 0, at security/privilege levels permitted by SP/NSP/SU/NSU in this register.", bitOffset: 4, bitWidth: 1, access: read-write}
+      SP: {description: "If 1, SPI0 can be accessed from a Secure, Privileged context.", bitOffset: 3, bitWidth: 1, access: read-write}
+      SU: {description: "If 1, and SP is also set, SPI0 can be accessed from a Secure, Unprivileged context.", bitOffset: 2, bitWidth: 1, access: read-write}
+      NSP: {description: "If 1, SPI0 can be accessed from a Non-secure, Privileged context.", bitOffset: 1, bitWidth: 1, access: read-write}
+      NSU: {description: "If 1, and NSP is also set, SPI0 can be accessed from a Non-secure, Unprivileged context. This bit is writable from a Non-secure, Privileged context, if and only if the NSP bit is set.", bitOffset: 0, bitWidth: 1, access: read-write}
+  SPI1:
+    description: "Control whether debugger, DMA, core 0 and core 1 can access SPI1, and at what security/privilege levels they can do so. Defaults to Secure access from any master. This register is writable only from a Secure, Privileged processor or debugger, with the exception of the NSU bit, which becomes Non-secure-Privileged-writable when the NSP bit is set."
+    addressOffset: 0x94
+    resetValue: 0xfc
+    fields:
+      DBG: {description: "If 1, SPI1 can be accessed by the debugger, at security/privilege levels permitted by SP/NSP/SU/NSU in this register.", bitOffset: 7, bitWidth: 1, access: read-write}
+      DMA: {description: "If 1, SPI1 can be accessed by the DMA, at security/privilege levels permitted by SP/NSP/SU/NSU in this register.", bitOffset: 6, bitWidth: 1, access: read-write}
+      CORE1: {description: "If 1, SPI1 can be accessed by core 1, at security/privilege levels permitted by SP/NSP/SU/NSU in this register.", bitOffset: 5, bitWidth: 1, access: read-write}
+      CORE0: {description: "If 1, SPI1 can be accessed by core 0, at security/privilege levels permitted by SP/NSP/SU/NSU in this register.", bitOffset: 4, bitWidth: 1, access: read-write}
+      SP: {description: "If 1, SPI1 can be accessed from a Secure, Privileged context.", bitOffset: 3, bitWidth: 1, access: read-write}
+      SU: {description: "If 1, and SP is also set, SPI1 can be accessed from a Secure, Unprivileged context.", bitOffset: 2, bitWidth: 1, access: read-write}
+      NSP: {description: "If 1, SPI1 can be accessed from a Non-secure, Privileged context.", bitOffset: 1, bitWidth: 1, access: read-write}
+      NSU: {description: "If 1, and NSP is also set, SPI1 can be accessed from a Non-secure, Unprivileged context. This bit is writable from a Non-secure, Privileged context, if and only if the NSP bit is set.", bitOffset: 0, bitWidth: 1, access: read-write}
+  TIMER0:
+    description: "Control whether debugger, DMA, core 0 and core 1 can access TIMER0, and at what security/privilege levels they can do so. Defaults to Secure access from any master. This register is writable only from a Secure, Privileged processor or debugger, with the exception of the NSU bit, which becomes Non-secure-Privileged-writable when the NSP bit is set."
+    addressOffset: 0x98
+    resetValue: 0xfc
+    fields:
+      DBG: {description: "If 1, TIMER0 can be accessed by the debugger, at security/privilege levels permitted by SP/NSP/SU/NSU in this register.", bitOffset: 7, bitWidth: 1, access: read-write}
+      DMA: {description: "If 1, TIMER0 can be accessed by the DMA, at security/privilege levels permitted by SP/NSP/SU/NSU in this register.", bitOffset: 6, bitWidth: 1, access: read-write}
+      CORE1: {description: "If 1, TIMER0 can be accessed by core 1, at security/privilege levels permitted by SP/NSP/SU/NSU in this register.", bitOffset: 5, bitWidth: 1, access: read-write}
+      CORE0: {description: "If 1, TIMER0 can be accessed by core 0, at security/privilege levels permitted by SP/NSP/SU/NSU in this register.", bitOffset: 4, bitWidth: 1, access: read-write}
+      SP: {description: "If 1, TIMER0 can be accessed from a Secure, Privileged context.", bitOffset: 3, bitWidth: 1, access: read-write}
+      SU: {description: "If 1, and SP is also set, TIMER0 can be accessed from a Secure, Unprivileged context.", bitOffset: 2, bitWidth: 1, access: read-write}
+      NSP: {description: "If 1, TIMER0 can be accessed from a Non-secure, Privileged context.", bitOffset: 1, bitWidth: 1, access: read-write}
+      NSU: {description: "If 1, and NSP is also set, TIMER0 can be accessed from a Non-secure, Unprivileged context. This bit is writable from a Non-secure, Privileged context, if and only if the NSP bit is set.", bitOffset: 0, bitWidth: 1, access: read-write}
+  TIMER1:
+    description: "Control whether debugger, DMA, core 0 and core 1 can access TIMER1, and at what security/privilege levels they can do so. Defaults to Secure access from any master. This register is writable only from a Secure, Privileged processor or debugger, with the exception of the NSU bit, which becomes Non-secure-Privileged-writable when the NSP bit is set."
+    addressOffset: 0x9c
+    resetValue: 0xfc
+    fields:
+      DBG: {description: "If 1, TIMER1 can be accessed by the debugger, at security/privilege levels permitted by SP/NSP/SU/NSU in this register.", bitOffset: 7, bitWidth: 1, access: read-write}
+      DMA: {description: "If 1, TIMER1 can be accessed by the DMA, at security/privilege levels permitted by SP/NSP/SU/NSU in this register.", bitOffset: 6, bitWidth: 1, access: read-write}
+      CORE1: {description: "If 1, TIMER1 can be accessed by core 1, at security/privilege levels permitted by SP/NSP/SU/NSU in this register.", bitOffset: 5, bitWidth: 1, access: read-write}
+      CORE0: {description: "If 1, TIMER1 can be accessed by core 0, at security/privilege levels permitted by SP/NSP/SU/NSU in this register.", bitOffset: 4, bitWidth: 1, access: read-write}
+      SP: {description: "If 1, TIMER1 can be accessed from a Secure, Privileged context.", bitOffset: 3, bitWidth: 1, access: read-write}
+      SU: {description: "If 1, and SP is also set, TIMER1 can be accessed from a Secure, Unprivileged context.", bitOffset: 2, bitWidth: 1, access: read-write}
+      NSP: {description: "If 1, TIMER1 can be accessed from a Non-secure, Privileged context.", bitOffset: 1, bitWidth: 1, access: read-write}
+      NSU: {description: "If 1, and NSP is also set, TIMER1 can be accessed from a Non-secure, Unprivileged context. This bit is writable from a Non-secure, Privileged context, if and only if the NSP bit is set.", bitOffset: 0, bitWidth: 1, access: read-write}
+  UART0:
+    description: "Control whether debugger, DMA, core 0 and core 1 can access UART0, and at what security/privilege levels they can do so. Defaults to Secure access from any master. This register is writable only from a Secure, Privileged processor or debugger, with the exception of the NSU bit, which becomes Non-secure-Privileged-writable when the NSP bit is set."
+    addressOffset: 0xa0
+    resetValue: 0xfc
+    fields:
+      DBG: {description: "If 1, UART0 can be accessed by the debugger, at security/privilege levels permitted by SP/NSP/SU/NSU in this register.", bitOffset: 7, bitWidth: 1, access: read-write}
+      DMA: {description: "If 1, UART0 can be accessed by the DMA, at security/privilege levels permitted by SP/NSP/SU/NSU in this register.", bitOffset: 6, bitWidth: 1, access: read-write}
+      CORE1: {description: "If 1, UART0 can be accessed by core 1, at security/privilege levels permitted by SP/NSP/SU/NSU in this register.", bitOffset: 5, bitWidth: 1, access: read-write}
+      CORE0: {description: "If 1, UART0 can be accessed by core 0, at security/privilege levels permitted by SP/NSP/SU/NSU in this register.", bitOffset: 4, bitWidth: 1, access: read-write}
+      SP: {description: "If 1, UART0 can be accessed from a Secure, Privileged context.", bitOffset: 3, bitWidth: 1, access: read-write}
+      SU: {description: "If 1, and SP is also set, UART0 can be accessed from a Secure, Unprivileged context.", bitOffset: 2, bitWidth: 1, access: read-write}
+      NSP: {description: "If 1, UART0 can be accessed from a Non-secure, Privileged context.", bitOffset: 1, bitWidth: 1, access: read-write}
+      NSU: {description: "If 1, and NSP is also set, UART0 can be accessed from a Non-secure, Unprivileged context. This bit is writable from a Non-secure, Privileged context, if and only if the NSP bit is set.", bitOffset: 0, bitWidth: 1, access: read-write}
+  UART1:
+    description: "Control whether debugger, DMA, core 0 and core 1 can access UART1, and at what security/privilege levels they can do so. Defaults to Secure access from any master. This register is writable only from a Secure, Privileged processor or debugger, with the exception of the NSU bit, which becomes Non-secure-Privileged-writable when the NSP bit is set."
+    addressOffset: 0xa4
+    resetValue: 0xfc
+    fields:
+      DBG: {description: "If 1, UART1 can be accessed by the debugger, at security/privilege levels permitted by SP/NSP/SU/NSU in this register.", bitOffset: 7, bitWidth: 1, access: read-write}
+      DMA: {description: "If 1, UART1 can be accessed by the DMA, at security/privilege levels permitted by SP/NSP/SU/NSU in this register.", bitOffset: 6, bitWidth: 1, access: read-write}
+      CORE1: {description: "If 1, UART1 can be accessed by core 1, at security/privilege levels permitted by SP/NSP/SU/NSU in this register.", bitOffset: 5, bitWidth: 1, access: read-write}
+      CORE0: {description: "If 1, UART1 can be accessed by core 0, at security/privilege levels permitted by SP/NSP/SU/NSU in this register.", bitOffset: 4, bitWidth: 1, access: read-write}
+      SP: {description: "If 1, UART1 can be accessed from a Secure, Privileged context.", bitOffset: 3, bitWidth: 1, access: read-write}
+      SU: {description: "If 1, and SP is also set, UART1 can be accessed from a Secure, Unprivileged context.", bitOffset: 2, bitWidth: 1, access: read-write}
+      NSP: {description: "If 1, UART1 can be accessed from a Non-secure, Privileged context.", bitOffset: 1, bitWidth: 1, access: read-write}
+      NSU: {description: "If 1, and NSP is also set, UART1 can be accessed from a Non-secure, Unprivileged context. This bit is writable from a Non-secure, Privileged context, if and only if the NSP bit is set.", bitOffset: 0, bitWidth: 1, access: read-write}
+  OTP:
+    description: "Control whether debugger, DMA, core 0 and core 1 can access OTP, and at what security/privilege levels they can do so. Defaults to Secure access from any master. This register is writable only from a Secure, Privileged processor or debugger, with the exception of the NSU bit, which becomes Non-secure-Privileged-writable when the NSP bit is set."
+    addressOffset: 0xa8
+    resetValue: 0xfc
+    fields:
+      DBG: {description: "If 1, OTP can be accessed by the debugger, at security/privilege levels permitted by SP/NSP/SU/NSU in this register.", bitOffset: 7, bitWidth: 1, access: read-write}
+      DMA: {description: "If 1, OTP can be accessed by the DMA, at security/privilege levels permitted by SP/NSP/SU/NSU in this register.", bitOffset: 6, bitWidth: 1, access: read-write}
+      CORE1: {description: "If 1, OTP can be accessed by core 1, at security/privilege levels permitted by SP/NSP/SU/NSU in this register.", bitOffset: 5, bitWidth: 1, access: read-write}
+      CORE0: {description: "If 1, OTP can be accessed by core 0, at security/privilege levels permitted by SP/NSP/SU/NSU in this register.", bitOffset: 4, bitWidth: 1, access: read-write}
+      SP: {description: "If 1, OTP can be accessed from a Secure, Privileged context.", bitOffset: 3, bitWidth: 1, access: read-write}
+      SU: {description: "If 1, and SP is also set, OTP can be accessed from a Secure, Unprivileged context.", bitOffset: 2, bitWidth: 1, access: read-write}
+      NSP: {description: "If 1, OTP can be accessed from a Non-secure, Privileged context.", bitOffset: 1, bitWidth: 1, access: read-write}
+      NSU: {description: "If 1, and NSP is also set, OTP can be accessed from a Non-secure, Unprivileged context. This bit is writable from a Non-secure, Privileged context, if and only if the NSP bit is set.", bitOffset: 0, bitWidth: 1, access: read-write}
+  TBMAN:
+    description: "Control whether debugger, DMA, core 0 and core 1 can access TBMAN, and at what security/privilege levels they can do so. Defaults to Secure access from any master. This register is writable only from a Secure, Privileged processor or debugger, with the exception of the NSU bit, which becomes Non-secure-Privileged-writable when the NSP bit is set."
+    addressOffset: 0xac
+    resetValue: 0xfc
+    fields:
+      DBG: {description: "If 1, TBMAN can be accessed by the debugger, at security/privilege levels permitted by SP/NSP/SU/NSU in this register.", bitOffset: 7, bitWidth: 1, access: read-write}
+      DMA: {description: "If 1, TBMAN can be accessed by the DMA, at security/privilege levels permitted by SP/NSP/SU/NSU in this register.", bitOffset: 6, bitWidth: 1, access: read-write}
+      CORE1: {description: "If 1, TBMAN can be accessed by core 1, at security/privilege levels permitted by SP/NSP/SU/NSU in this register.", bitOffset: 5, bitWidth: 1, access: read-write}
+      CORE0: {description: "If 1, TBMAN can be accessed by core 0, at security/privilege levels permitted by SP/NSP/SU/NSU in this register.", bitOffset: 4, bitWidth: 1, access: read-write}
+      SP: {description: "If 1, TBMAN can be accessed from a Secure, Privileged context.", bitOffset: 3, bitWidth: 1, access: read-write}
+      SU: {description: "If 1, and SP is also set, TBMAN can be accessed from a Secure, Unprivileged context.", bitOffset: 2, bitWidth: 1, access: read-write}
+      NSP: {description: "If 1, TBMAN can be accessed from a Non-secure, Privileged context.", bitOffset: 1, bitWidth: 1, access: read-write}
+      NSU: {description: "If 1, and NSP is also set, TBMAN can be accessed from a Non-secure, Unprivileged context. This bit is writable from a Non-secure, Privileged context, if and only if the NSP bit is set.", bitOffset: 0, bitWidth: 1, access: read-write}
+  POWMAN:
+    description: "Control whether debugger, DMA, core 0 and core 1 can access POWMAN, and at what security/privilege levels they can do so. Defaults to Secure, Privileged processor or debug access only. This register is writable only from a Secure, Privileged processor or debugger, with the exception of the NSU bit, which becomes Non-secure-Privileged-writable when the NSP bit is set."
+    addressOffset: 0xb0
+    resetValue: 0xb8
+    fields:
+      DBG: {description: "If 1, POWMAN can be accessed by the debugger, at security/privilege levels permitted by SP/NSP/SU/NSU in this register.", bitOffset: 7, bitWidth: 1, access: read-write}
+      DMA: {description: "If 1, POWMAN can be accessed by the DMA, at security/privilege levels permitted by SP/NSP/SU/NSU in this register.", bitOffset: 6, bitWidth: 1, access: read-write}
+      CORE1: {description: "If 1, POWMAN can be accessed by core 1, at security/privilege levels permitted by SP/NSP/SU/NSU in this register.", bitOffset: 5, bitWidth: 1, access: read-write}
+      CORE0: {description: "If 1, POWMAN can be accessed by core 0, at security/privilege levels permitted by SP/NSP/SU/NSU in this register.", bitOffset: 4, bitWidth: 1, access: read-write}
+      SP: {description: "If 1, POWMAN can be accessed from a Secure, Privileged context.", bitOffset: 3, bitWidth: 1, access: read-write}
+      SU: {description: "If 1, and SP is also set, POWMAN can be accessed from a Secure, Unprivileged context.", bitOffset: 2, bitWidth: 1, access: read-write}
+      NSP: {description: "If 1, POWMAN can be accessed from a Non-secure, Privileged context.", bitOffset: 1, bitWidth: 1, access: read-write}
+      NSU: {description: "If 1, and NSP is also set, POWMAN can be accessed from a Non-secure, Unprivileged context. This bit is writable from a Non-secure, Privileged context, if and only if the NSP bit is set.", bitOffset: 0, bitWidth: 1, access: read-write}
+  TRNG:
+    description: "Control whether debugger, DMA, core 0 and core 1 can access TRNG, and at what security/privilege levels they can do so. Defaults to Secure, Privileged processor or debug access only. This register is writable only from a Secure, Privileged processor or debugger, with the exception of the NSU bit, which becomes Non-secure-Privileged-writable when the NSP bit is set."
+    addressOffset: 0xb4
+    resetValue: 0xb8
+    fields:
+      DBG: {description: "If 1, TRNG can be accessed by the debugger, at security/privilege levels permitted by SP/NSP/SU/NSU in this register.", bitOffset: 7, bitWidth: 1, access: read-write}
+      DMA: {description: "If 1, TRNG can be accessed by the DMA, at security/privilege levels permitted by SP/NSP/SU/NSU in this register.", bitOffset: 6, bitWidth: 1, access: read-write}
+      CORE1: {description: "If 1, TRNG can be accessed by core 1, at security/privilege levels permitted by SP/NSP/SU/NSU in this register.", bitOffset: 5, bitWidth: 1, access: read-write}
+      CORE0: {description: "If 1, TRNG can be accessed by core 0, at security/privilege levels permitted by SP/NSP/SU/NSU in this register.", bitOffset: 4, bitWidth: 1, access: read-write}
+      SP: {description: "If 1, TRNG can be accessed from a Secure, Privileged context.", bitOffset: 3, bitWidth: 1, access: read-write}
+      SU: {description: "If 1, and SP is also set, TRNG can be accessed from a Secure, Unprivileged context.", bitOffset: 2, bitWidth: 1, access: read-write}
+      NSP: {description: "If 1, TRNG can be accessed from a Non-secure, Privileged context.", bitOffset: 1, bitWidth: 1, access: read-write}
+      NSU: {description: "If 1, and NSP is also set, TRNG can be accessed from a Non-secure, Unprivileged context. This bit is writable from a Non-secure, Privileged context, if and only if the NSP bit is set.", bitOffset: 0, bitWidth: 1, access: read-write}
+  SHA256:
+    description: "Control whether debugger, DMA, core 0 and core 1 can access SHA256, and at what security/privilege levels they can do so. Defaults to Secure, Privileged access only. This register is writable only from a Secure, Privileged processor or debugger, with the exception of the NSU bit, which becomes Non-secure-Privileged-writable when the NSP bit is set."
+    addressOffset: 0xb8
+    resetValue: 0xf8
+    fields:
+      DBG: {description: "If 1, SHA256 can be accessed by the debugger, at security/privilege levels permitted by SP/NSP/SU/NSU in this register.", bitOffset: 7, bitWidth: 1, access: read-write}
+      DMA: {description: "If 1, SHA256 can be accessed by the DMA, at security/privilege levels permitted by SP/NSP/SU/NSU in this register.", bitOffset: 6, bitWidth: 1, access: read-write}
+      CORE1: {description: "If 1, SHA256 can be accessed by core 1, at security/privilege levels permitted by SP/NSP/SU/NSU in this register.", bitOffset: 5, bitWidth: 1, access: read-write}
+      CORE0: {description: "If 1, SHA256 can be accessed by core 0, at security/privilege levels permitted by SP/NSP/SU/NSU in this register.", bitOffset: 4, bitWidth: 1, access: read-write}
+      SP: {description: "If 1, SHA256 can be accessed from a Secure, Privileged context.", bitOffset: 3, bitWidth: 1, access: read-write}
+      SU: {description: "If 1, and SP is also set, SHA256 can be accessed from a Secure, Unprivileged context.", bitOffset: 2, bitWidth: 1, access: read-write}
+      NSP: {description: "If 1, SHA256 can be accessed from a Non-secure, Privileged context.", bitOffset: 1, bitWidth: 1, access: read-write}
+      NSU: {description: "If 1, and NSP is also set, SHA256 can be accessed from a Non-secure, Unprivileged context. This bit is writable from a Non-secure, Privileged context, if and only if the NSP bit is set.", bitOffset: 0, bitWidth: 1, access: read-write}
+  SYSCFG:
+    description: "Control whether debugger, DMA, core 0 and core 1 can access SYSCFG, and at what security/privilege levels they can do so. Defaults to Secure, Privileged processor or debug access only. This register is writable only from a Secure, Privileged processor or debugger, with the exception of the NSU bit, which becomes Non-secure-Privileged-writable when the NSP bit is set."
+    addressOffset: 0xbc
+    resetValue: 0xb8
+    fields:
+      DBG: {description: "If 1, SYSCFG can be accessed by the debugger, at security/privilege levels permitted by SP/NSP/SU/NSU in this register.", bitOffset: 7, bitWidth: 1, access: read-write}
+      DMA: {description: "If 1, SYSCFG can be accessed by the DMA, at security/privilege levels permitted by SP/NSP/SU/NSU in this register.", bitOffset: 6, bitWidth: 1, access: read-write}
+      CORE1: {description: "If 1, SYSCFG can be accessed by core 1, at security/privilege levels permitted by SP/NSP/SU/NSU in this register.", bitOffset: 5, bitWidth: 1, access: read-write}
+      CORE0: {description: "If 1, SYSCFG can be accessed by core 0, at security/privilege levels permitted by SP/NSP/SU/NSU in this register.", bitOffset: 4, bitWidth: 1, access: read-write}
+      SP: {description: "If 1, SYSCFG can be accessed from a Secure, Privileged context.", bitOffset: 3, bitWidth: 1, access: read-write}
+      SU: {description: "If 1, and SP is also set, SYSCFG can be accessed from a Secure, Unprivileged context.", bitOffset: 2, bitWidth: 1, access: read-write}
+      NSP: {description: "If 1, SYSCFG can be accessed from a Non-secure, Privileged context.", bitOffset: 1, bitWidth: 1, access: read-write}
+      NSU: {description: "If 1, and NSP is also set, SYSCFG can be accessed from a Non-secure, Unprivileged context. This bit is writable from a Non-secure, Privileged context, if and only if the NSP bit is set.", bitOffset: 0, bitWidth: 1, access: read-write}
+  CLOCKS:
+    description: "Control whether debugger, DMA, core 0 and core 1 can access CLOCKS, and at what security/privilege levels they can do so. Defaults to Secure, Privileged processor or debug access only. This register is writable only from a Secure, Privileged processor or debugger, with the exception of the NSU bit, which becomes Non-secure-Privileged-writable when the NSP bit is set."
+    addressOffset: 0xc0
+    resetValue: 0xb8
+    fields:
+      DBG: {description: "If 1, CLOCKS can be accessed by the debugger, at security/privilege levels permitted by SP/NSP/SU/NSU in this register.", bitOffset: 7, bitWidth: 1, access: read-write}
+      DMA: {description: "If 1, CLOCKS can be accessed by the DMA, at security/privilege levels permitted by SP/NSP/SU/NSU in this register.", bitOffset: 6, bitWidth: 1, access: read-write}
+      CORE1: {description: "If 1, CLOCKS can be accessed by core 1, at security/privilege levels permitted by SP/NSP/SU/NSU in this register.", bitOffset: 5, bitWidth: 1, access: read-write}
+      CORE0: {description: "If 1, CLOCKS can be accessed by core 0, at security/privilege levels permitted by SP/NSP/SU/NSU in this register.", bitOffset: 4, bitWidth: 1, access: read-write}
+      SP: {description: "If 1, CLOCKS can be accessed from a Secure, Privileged context.", bitOffset: 3, bitWidth: 1, access: read-write}
+      SU: {description: "If 1, and SP is also set, CLOCKS can be accessed from a Secure, Unprivileged context.", bitOffset: 2, bitWidth: 1, access: read-write}
+      NSP: {description: "If 1, CLOCKS can be accessed from a Non-secure, Privileged context.", bitOffset: 1, bitWidth: 1, access: read-write}
+      NSU: {description: "If 1, and NSP is also set, CLOCKS can be accessed from a Non-secure, Unprivileged context. This bit is writable from a Non-secure, Privileged context, if and only if the NSP bit is set.", bitOffset: 0, bitWidth: 1, access: read-write}
+  XOSC:
+    description: "Control whether debugger, DMA, core 0 and core 1 can access XOSC, and at what security/privilege levels they can do so. Defaults to Secure, Privileged processor or debug access only. This register is writable only from a Secure, Privileged processor or debugger, with the exception of the NSU bit, which becomes Non-secure-Privileged-writable when the NSP bit is set."
+    addressOffset: 0xc4
+    resetValue: 0xb8
+    fields:
+      DBG: {description: "If 1, XOSC can be accessed by the debugger, at security/privilege levels permitted by SP/NSP/SU/NSU in this register.", bitOffset: 7, bitWidth: 1, access: read-write}
+      DMA: {description: "If 1, XOSC can be accessed by the DMA, at security/privilege levels permitted by SP/NSP/SU/NSU in this register.", bitOffset: 6, bitWidth: 1, access: read-write}
+      CORE1: {description: "If 1, XOSC can be accessed by core 1, at security/privilege levels permitted by SP/NSP/SU/NSU in this register.", bitOffset: 5, bitWidth: 1, access: read-write}
+      CORE0: {description: "If 1, XOSC can be accessed by core 0, at security/privilege levels permitted by SP/NSP/SU/NSU in this register.", bitOffset: 4, bitWidth: 1, access: read-write}
+      SP: {description: "If 1, XOSC can be accessed from a Secure, Privileged context.", bitOffset: 3, bitWidth: 1, access: read-write}
+      SU: {description: "If 1, and SP is also set, XOSC can be accessed from a Secure, Unprivileged context.", bitOffset: 2, bitWidth: 1, access: read-write}
+      NSP: {description: "If 1, XOSC can be accessed from a Non-secure, Privileged context.", bitOffset: 1, bitWidth: 1, access: read-write}
+      NSU: {description: "If 1, and NSP is also set, XOSC can be accessed from a Non-secure, Unprivileged context. This bit is writable from a Non-secure, Privileged context, if and only if the NSP bit is set.", bitOffset: 0, bitWidth: 1, access: read-write}
+  ROSC:
+    description: "Control whether debugger, DMA, core 0 and core 1 can access ROSC, and at what security/privilege levels they can do so. Defaults to Secure, Privileged processor or debug access only. This register is writable only from a Secure, Privileged processor or debugger, with the exception of the NSU bit, which becomes Non-secure-Privileged-writable when the NSP bit is set."
+    addressOffset: 0xc8
+    resetValue: 0xb8
+    fields:
+      DBG: {description: "If 1, ROSC can be accessed by the debugger, at security/privilege levels permitted by SP/NSP/SU/NSU in this register.", bitOffset: 7, bitWidth: 1, access: read-write}
+      DMA: {description: "If 1, ROSC can be accessed by the DMA, at security/privilege levels permitted by SP/NSP/SU/NSU in this register.", bitOffset: 6, bitWidth: 1, access: read-write}
+      CORE1: {description: "If 1, ROSC can be accessed by core 1, at security/privilege levels permitted by SP/NSP/SU/NSU in this register.", bitOffset: 5, bitWidth: 1, access: read-write}
+      CORE0: {description: "If 1, ROSC can be accessed by core 0, at security/privilege levels permitted by SP/NSP/SU/NSU in this register.", bitOffset: 4, bitWidth: 1, access: read-write}
+      SP: {description: "If 1, ROSC can be accessed from a Secure, Privileged context.", bitOffset: 3, bitWidth: 1, access: read-write}
+      SU: {description: "If 1, and SP is also set, ROSC can be accessed from a Secure, Unprivileged context.", bitOffset: 2, bitWidth: 1, access: read-write}
+      NSP: {description: "If 1, ROSC can be accessed from a Non-secure, Privileged context.", bitOffset: 1, bitWidth: 1, access: read-write}
+      NSU: {description: "If 1, and NSP is also set, ROSC can be accessed from a Non-secure, Unprivileged context. This bit is writable from a Non-secure, Privileged context, if and only if the NSP bit is set.", bitOffset: 0, bitWidth: 1, access: read-write}
+  PLL_SYS:
+    description: "Control whether debugger, DMA, core 0 and core 1 can access PLL_SYS, and at what security/privilege levels they can do so. Defaults to Secure, Privileged processor or debug access only. This register is writable only from a Secure, Privileged processor or debugger, with the exception of the NSU bit, which becomes Non-secure-Privileged-writable when the NSP bit is set."
+    addressOffset: 0xcc
+    resetValue: 0xb8
+    fields:
+      DBG: {description: "If 1, PLL_SYS can be accessed by the debugger, at security/privilege levels permitted by SP/NSP/SU/NSU in this register.", bitOffset: 7, bitWidth: 1, access: read-write}
+      DMA: {description: "If 1, PLL_SYS can be accessed by the DMA, at security/privilege levels permitted by SP/NSP/SU/NSU in this register.", bitOffset: 6, bitWidth: 1, access: read-write}
+      CORE1: {description: "If 1, PLL_SYS can be accessed by core 1, at security/privilege levels permitted by SP/NSP/SU/NSU in this register.", bitOffset: 5, bitWidth: 1, access: read-write}
+      CORE0: {description: "If 1, PLL_SYS can be accessed by core 0, at security/privilege levels permitted by SP/NSP/SU/NSU in this register.", bitOffset: 4, bitWidth: 1, access: read-write}
+      SP: {description: "If 1, PLL_SYS can be accessed from a Secure, Privileged context.", bitOffset: 3, bitWidth: 1, access: read-write}
+      SU: {description: "If 1, and SP is also set, PLL_SYS can be accessed from a Secure, Unprivileged context.", bitOffset: 2, bitWidth: 1, access: read-write}
+      NSP: {description: "If 1, PLL_SYS can be accessed from a Non-secure, Privileged context.", bitOffset: 1, bitWidth: 1, access: read-write}
+      NSU: {description: "If 1, and NSP is also set, PLL_SYS can be accessed from a Non-secure, Unprivileged context. This bit is writable from a Non-secure, Privileged context, if and only if the NSP bit is set.", bitOffset: 0, bitWidth: 1, access: read-write}
+  PLL_USB:
+    description: "Control whether debugger, DMA, core 0 and core 1 can access PLL_USB, and at what security/privilege levels they can do so. Defaults to Secure, Privileged processor or debug access only. This register is writable only from a Secure, Privileged processor or debugger, with the exception of the NSU bit, which becomes Non-secure-Privileged-writable when the NSP bit is set."
+    addressOffset: 0xd0
+    resetValue: 0xb8
+    fields:
+      DBG: {description: "If 1, PLL_USB can be accessed by the debugger, at security/privilege levels permitted by SP/NSP/SU/NSU in this register.", bitOffset: 7, bitWidth: 1, access: read-write}
+      DMA: {description: "If 1, PLL_USB can be accessed by the DMA, at security/privilege levels permitted by SP/NSP/SU/NSU in this register.", bitOffset: 6, bitWidth: 1, access: read-write}
+      CORE1: {description: "If 1, PLL_USB can be accessed by core 1, at security/privilege levels permitted by SP/NSP/SU/NSU in this register.", bitOffset: 5, bitWidth: 1, access: read-write}
+      CORE0: {description: "If 1, PLL_USB can be accessed by core 0, at security/privilege levels permitted by SP/NSP/SU/NSU in this register.", bitOffset: 4, bitWidth: 1, access: read-write}
+      SP: {description: "If 1, PLL_USB can be accessed from a Secure, Privileged context.", bitOffset: 3, bitWidth: 1, access: read-write}
+      SU: {description: "If 1, and SP is also set, PLL_USB can be accessed from a Secure, Unprivileged context.", bitOffset: 2, bitWidth: 1, access: read-write}
+      NSP: {description: "If 1, PLL_USB can be accessed from a Non-secure, Privileged context.", bitOffset: 1, bitWidth: 1, access: read-write}
+      NSU: {description: "If 1, and NSP is also set, PLL_USB can be accessed from a Non-secure, Unprivileged context. This bit is writable from a Non-secure, Privileged context, if and only if the NSP bit is set.", bitOffset: 0, bitWidth: 1, access: read-write}
+  TICKS:
+    description: "Control whether debugger, DMA, core 0 and core 1 can access TICKS, and at what security/privilege levels they can do so. Defaults to Secure, Privileged processor or debug access only. This register is writable only from a Secure, Privileged processor or debugger, with the exception of the NSU bit, which becomes Non-secure-Privileged-writable when the NSP bit is set."
+    addressOffset: 0xd4
+    resetValue: 0xb8
+    fields:
+      DBG: {description: "If 1, TICKS can be accessed by the debugger, at security/privilege levels permitted by SP/NSP/SU/NSU in this register.", bitOffset: 7, bitWidth: 1, access: read-write}
+      DMA: {description: "If 1, TICKS can be accessed by the DMA, at security/privilege levels permitted by SP/NSP/SU/NSU in this register.", bitOffset: 6, bitWidth: 1, access: read-write}
+      CORE1: {description: "If 1, TICKS can be accessed by core 1, at security/privilege levels permitted by SP/NSP/SU/NSU in this register.", bitOffset: 5, bitWidth: 1, access: read-write}
+      CORE0: {description: "If 1, TICKS can be accessed by core 0, at security/privilege levels permitted by SP/NSP/SU/NSU in this register.", bitOffset: 4, bitWidth: 1, access: read-write}
+      SP: {description: "If 1, TICKS can be accessed from a Secure, Privileged context.", bitOffset: 3, bitWidth: 1, access: read-write}
+      SU: {description: "If 1, and SP is also set, TICKS can be accessed from a Secure, Unprivileged context.", bitOffset: 2, bitWidth: 1, access: read-write}
+      NSP: {description: "If 1, TICKS can be accessed from a Non-secure, Privileged context.", bitOffset: 1, bitWidth: 1, access: read-write}
+      NSU: {description: "If 1, and NSP is also set, TICKS can be accessed from a Non-secure, Unprivileged context. This bit is writable from a Non-secure, Privileged context, if and only if the NSP bit is set.", bitOffset: 0, bitWidth: 1, access: read-write}
+  WATCHDOG:
+    description: "Control whether debugger, DMA, core 0 and core 1 can access WATCHDOG, and at what security/privilege levels they can do so. Defaults to Secure, Privileged processor or debug access only. This register is writable only from a Secure, Privileged processor or debugger, with the exception of the NSU bit, which becomes Non-secure-Privileged-writable when the NSP bit is set."
+    addressOffset: 0xd8
+    resetValue: 0xb8
+    fields:
+      DBG: {description: "If 1, WATCHDOG can be accessed by the debugger, at security/privilege levels permitted by SP/NSP/SU/NSU in this register.", bitOffset: 7, bitWidth: 1, access: read-write}
+      DMA: {description: "If 1, WATCHDOG can be accessed by the DMA, at security/privilege levels permitted by SP/NSP/SU/NSU in this register.", bitOffset: 6, bitWidth: 1, access: read-write}
+      CORE1: {description: "If 1, WATCHDOG can be accessed by core 1, at security/privilege levels permitted by SP/NSP/SU/NSU in this register.", bitOffset: 5, bitWidth: 1, access: read-write}
+      CORE0: {description: "If 1, WATCHDOG can be accessed by core 0, at security/privilege levels permitted by SP/NSP/SU/NSU in this register.", bitOffset: 4, bitWidth: 1, access: read-write}
+      SP: {description: "If 1, WATCHDOG can be accessed from a Secure, Privileged context.", bitOffset: 3, bitWidth: 1, access: read-write}
+      SU: {description: "If 1, and SP is also set, WATCHDOG can be accessed from a Secure, Unprivileged context.", bitOffset: 2, bitWidth: 1, access: read-write}
+      NSP: {description: "If 1, WATCHDOG can be accessed from a Non-secure, Privileged context.", bitOffset: 1, bitWidth: 1, access: read-write}
+      NSU: {description: "If 1, and NSP is also set, WATCHDOG can be accessed from a Non-secure, Unprivileged context. This bit is writable from a Non-secure, Privileged context, if and only if the NSP bit is set.", bitOffset: 0, bitWidth: 1, access: read-write}
+  PSM:
+    description: "Control whether debugger, DMA, core 0 and core 1 can access PSM, and at what security/privilege levels they can do so. Defaults to Secure, Privileged processor or debug access only. This register is writable only from a Secure, Privileged processor or debugger, with the exception of the NSU bit, which becomes Non-secure-Privileged-writable when the NSP bit is set."
+    addressOffset: 0xdc
+    resetValue: 0xb8
+    fields:
+      DBG: {description: "If 1, PSM can be accessed by the debugger, at security/privilege levels permitted by SP/NSP/SU/NSU in this register.", bitOffset: 7, bitWidth: 1, access: read-write}
+      DMA: {description: "If 1, PSM can be accessed by the DMA, at security/privilege levels permitted by SP/NSP/SU/NSU in this register.", bitOffset: 6, bitWidth: 1, access: read-write}
+      CORE1: {description: "If 1, PSM can be accessed by core 1, at security/privilege levels permitted by SP/NSP/SU/NSU in this register.", bitOffset: 5, bitWidth: 1, access: read-write}
+      CORE0: {description: "If 1, PSM can be accessed by core 0, at security/privilege levels permitted by SP/NSP/SU/NSU in this register.", bitOffset: 4, bitWidth: 1, access: read-write}
+      SP: {description: "If 1, PSM can be accessed from a Secure, Privileged context.", bitOffset: 3, bitWidth: 1, access: read-write}
+      SU: {description: "If 1, and SP is also set, PSM can be accessed from a Secure, Unprivileged context.", bitOffset: 2, bitWidth: 1, access: read-write}
+      NSP: {description: "If 1, PSM can be accessed from a Non-secure, Privileged context.", bitOffset: 1, bitWidth: 1, access: read-write}
+      NSU: {description: "If 1, and NSP is also set, PSM can be accessed from a Non-secure, Unprivileged context. This bit is writable from a Non-secure, Privileged context, if and only if the NSP bit is set.", bitOffset: 0, bitWidth: 1, access: read-write}
+  XIP_CTRL:
+    description: "Control whether debugger, DMA, core 0 and core 1 can access XIP_CTRL, and at what security/privilege levels they can do so. Defaults to Secure, Privileged processor or debug access only. This register is writable only from a Secure, Privileged processor or debugger, with the exception of the NSU bit, which becomes Non-secure-Privileged-writable when the NSP bit is set."
+    addressOffset: 0xe0
+    resetValue: 0xb8
+    fields:
+      DBG: {description: "If 1, XIP_CTRL can be accessed by the debugger, at security/privilege levels permitted by SP/NSP/SU/NSU in this register.", bitOffset: 7, bitWidth: 1, access: read-write}
+      DMA: {description: "If 1, XIP_CTRL can be accessed by the DMA, at security/privilege levels permitted by SP/NSP/SU/NSU in this register.", bitOffset: 6, bitWidth: 1, access: read-write}
+      CORE1: {description: "If 1, XIP_CTRL can be accessed by core 1, at security/privilege levels permitted by SP/NSP/SU/NSU in this register.", bitOffset: 5, bitWidth: 1, access: read-write}
+      CORE0: {description: "If 1, XIP_CTRL can be accessed by core 0, at security/privilege levels permitted by SP/NSP/SU/NSU in this register.", bitOffset: 4, bitWidth: 1, access: read-write}
+      SP: {description: "If 1, XIP_CTRL can be accessed from a Secure, Privileged context.", bitOffset: 3, bitWidth: 1, access: read-write}
+      SU: {description: "If 1, and SP is also set, XIP_CTRL can be accessed from a Secure, Unprivileged context.", bitOffset: 2, bitWidth: 1, access: read-write}
+      NSP: {description: "If 1, XIP_CTRL can be accessed from a Non-secure, Privileged context.", bitOffset: 1, bitWidth: 1, access: read-write}
+      NSU: {description: "If 1, and NSP is also set, XIP_CTRL can be accessed from a Non-secure, Unprivileged context. This bit is writable from a Non-secure, Privileged context, if and only if the NSP bit is set.", bitOffset: 0, bitWidth: 1, access: read-write}
+  XIP_QMI:
+    description: "Control whether debugger, DMA, core 0 and core 1 can access XIP_QMI, and at what security/privilege levels they can do so. Defaults to Secure, Privileged processor or debug access only. This register is writable only from a Secure, Privileged processor or debugger, with the exception of the NSU bit, which becomes Non-secure-Privileged-writable when the NSP bit is set."
+    addressOffset: 0xe4
+    resetValue: 0xb8
+    fields:
+      DBG: {description: "If 1, XIP_QMI can be accessed by the debugger, at security/privilege levels permitted by SP/NSP/SU/NSU in this register.", bitOffset: 7, bitWidth: 1, access: read-write}
+      DMA: {description: "If 1, XIP_QMI can be accessed by the DMA, at security/privilege levels permitted by SP/NSP/SU/NSU in this register.", bitOffset: 6, bitWidth: 1, access: read-write}
+      CORE1: {description: "If 1, XIP_QMI can be accessed by core 1, at security/privilege levels permitted by SP/NSP/SU/NSU in this register.", bitOffset: 5, bitWidth: 1, access: read-write}
+      CORE0: {description: "If 1, XIP_QMI can be accessed by core 0, at security/privilege levels permitted by SP/NSP/SU/NSU in this register.", bitOffset: 4, bitWidth: 1, access: read-write}
+      SP: {description: "If 1, XIP_QMI can be accessed from a Secure, Privileged context.", bitOffset: 3, bitWidth: 1, access: read-write}
+      SU: {description: "If 1, and SP is also set, XIP_QMI can be accessed from a Secure, Unprivileged context.", bitOffset: 2, bitWidth: 1, access: read-write}
+      NSP: {description: "If 1, XIP_QMI can be accessed from a Non-secure, Privileged context.", bitOffset: 1, bitWidth: 1, access: read-write}
+      NSU: {description: "If 1, and NSP is also set, XIP_QMI can be accessed from a Non-secure, Unprivileged context. This bit is writable from a Non-secure, Privileged context, if and only if the NSP bit is set.", bitOffset: 0, bitWidth: 1, access: read-write}
+  XIP_AUX:
+    description: "Control whether debugger, DMA, core 0 and core 1 can access XIP_AUX, and at what security/privilege levels they can do so. Defaults to Secure, Privileged access only. This register is writable only from a Secure, Privileged processor or debugger, with the exception of the NSU bit, which becomes Non-secure-Privileged-writable when the NSP bit is set."
+    addressOffset: 0xe8
+    resetValue: 0xf8
+    fields:
+      DBG: {description: "If 1, XIP_AUX can be accessed by the debugger, at security/privilege levels permitted by SP/NSP/SU/NSU in this register.", bitOffset: 7, bitWidth: 1, access: read-write}
+      DMA: {description: "If 1, XIP_AUX can be accessed by the DMA, at security/privilege levels permitted by SP/NSP/SU/NSU in this register.", bitOffset: 6, bitWidth: 1, access: read-write}
+      CORE1: {description: "If 1, XIP_AUX can be accessed by core 1, at security/privilege levels permitted by SP/NSP/SU/NSU in this register.", bitOffset: 5, bitWidth: 1, access: read-write}
+      CORE0: {description: "If 1, XIP_AUX can be accessed by core 0, at security/privilege levels permitted by SP/NSP/SU/NSU in this register.", bitOffset: 4, bitWidth: 1, access: read-write}
+      SP: {description: "If 1, XIP_AUX can be accessed from a Secure, Privileged context.", bitOffset: 3, bitWidth: 1, access: read-write}
+      SU: {description: "If 1, and SP is also set, XIP_AUX can be accessed from a Secure, Unprivileged context.", bitOffset: 2, bitWidth: 1, access: read-write}
+      NSP: {description: "If 1, XIP_AUX can be accessed from a Non-secure, Privileged context.", bitOffset: 1, bitWidth: 1, access: read-write}
+      NSU: {description: "If 1, and NSP is also set, XIP_AUX can be accessed from a Non-secure, Unprivileged context. This bit is writable from a Non-secure, Privileged context, if and only if the NSP bit is set.", bitOffset: 0, bitWidth: 1, access: read-write}

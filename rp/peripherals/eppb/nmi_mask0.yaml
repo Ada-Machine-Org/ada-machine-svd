@@ -1,0 +1,23 @@
+# SPDX-License-Identifier: BSD-3-Clause
+# Made by tools/import_svd.py. Do not edit: corrections go into patches/.
+_add:
+  NMI_MASK0:
+    description: "NMI mask for IRQs 0 through 31. This register is core-local, and is reset by a processor warm reset."
+    addressOffset: 0x0
+    resetValue: 0x0
+    fields:
+      NMI_MASK0: {bitOffset: 0, bitWidth: 32, access: read-write}
+  NMI_MASK1:
+    description: "NMI mask for IRQs 32 though 51. This register is core-local, and is reset by a processor warm reset."
+    addressOffset: 0x4
+    resetValue: 0x0
+    fields:
+      NMI_MASK1: {bitOffset: 0, bitWidth: 20, access: read-write}
+  SLEEPCTRL:
+    description: Nonstandard sleep control register
+    addressOffset: 0x8
+    resetValue: 0x2
+    fields:
+      WICENACK: {description: "Status signal from the processor's interrupt controller. Changes to WICENREQ are eventually reflected in WICENACK.", bitOffset: 2, bitWidth: 1, access: read-only}
+      WICENREQ: {description: "Request that the next processor deep sleep is a WIC sleep. After setting this bit, before sleeping, poll WICENACK to ensure the processor interrupt controller has acknowledged the change.", bitOffset: 1, bitWidth: 1, access: read-write}
+      LIGHT_SLEEP: {description: "By default, any processor sleep will deassert the system-level clock request. Reenabling the clocks incurs 5 cycles of additional latency on wakeup. Setting LIGHT_SLEEP to 1 keeps the clock request asserted during a normal sleep (Arm SCR.SLEEPDEEP = 0), for faster wakeup. Processor deep sleep (Arm SCR.SLEEPDEEP = 1) is not affected, and will always deassert the system-level clock request.", bitOffset: 0, bitWidth: 1, access: read-write}

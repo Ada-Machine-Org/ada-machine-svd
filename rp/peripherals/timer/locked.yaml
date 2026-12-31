@@ -1,0 +1,60 @@
+# SPDX-License-Identifier: BSD-3-Clause
+# Made by tools/import_svd.py. Do not edit: corrections go into patches/.
+_add:
+  _interrupts:
+    TIMER0_IRQ_0: {value: 0}
+    TIMER0_IRQ_1: {value: 1}
+    TIMER0_IRQ_2: {value: 2}
+    TIMER0_IRQ_3: {value: 3}
+  LOCKED:
+    description: "Set locked bit to disable write access to timer Once set, cannot be cleared (without a reset)"
+    addressOffset: 0x34
+    resetValue: 0x0
+    fields:
+      LOCKED: {bitOffset: 0, bitWidth: 1, access: read-write}
+  SOURCE:
+    description: Selects the source for the timer. Defaults to the normal tick configured in the ticks block (typically configured to 1 microsecond). Writing to 1 will ignore the tick and count clk_sys cycles instead.
+    addressOffset: 0x38
+    resetValue: 0x0
+    fields:
+      CLK_SYS: {bitOffset: 0, bitWidth: 1, access: read-write}
+  INTR:
+    description: Raw Interrupts
+    addressOffset: 0x3c
+    resetValue: 0x0
+    fields:
+      ALARM_3: {bitOffset: 3, bitWidth: 1, access: read-write, modifiedWriteValues: oneToClear}
+      ALARM_2: {bitOffset: 2, bitWidth: 1, access: read-write, modifiedWriteValues: oneToClear}
+      ALARM_1: {bitOffset: 1, bitWidth: 1, access: read-write, modifiedWriteValues: oneToClear}
+      ALARM_0: {bitOffset: 0, bitWidth: 1, access: read-write, modifiedWriteValues: oneToClear}
+  INTE:
+    description: Interrupt Enable
+    addressOffset: 0x40
+    resetValue: 0x0
+    fields:
+      ALARM_3: {bitOffset: 3, bitWidth: 1, access: read-write}
+      ALARM_2: {bitOffset: 2, bitWidth: 1, access: read-write}
+      ALARM_1: {bitOffset: 1, bitWidth: 1, access: read-write}
+      ALARM_0: {bitOffset: 0, bitWidth: 1, access: read-write}
+  INTF:
+    description: Interrupt Force
+    addressOffset: 0x44
+    resetValue: 0x0
+    fields:
+      ALARM_3: {bitOffset: 3, bitWidth: 1, access: read-write}
+      ALARM_2: {bitOffset: 2, bitWidth: 1, access: read-write}
+      ALARM_1: {bitOffset: 1, bitWidth: 1, access: read-write}
+      ALARM_0: {bitOffset: 0, bitWidth: 1, access: read-write}
+  INTS:
+    description: "Interrupt status after masking & forcing"
+    addressOffset: 0x48
+    resetValue: 0x0
+    fields:
+      ALARM_3: {bitOffset: 3, bitWidth: 1, access: read-only}
+      ALARM_2: {bitOffset: 2, bitWidth: 1, access: read-only}
+      ALARM_1: {bitOffset: 1, bitWidth: 1, access: read-only}
+      ALARM_0: {bitOffset: 0, bitWidth: 1, access: read-only}
+SOURCE:
+  CLK_SYS:
+    TICK: [0, ""]
+    CLK_SYS: [1, ""]
