@@ -1,0 +1,126 @@
+# SPDX-License-Identifier: Apache-2.0
+# Made by tools/import_svd.py. Do not edit: corrections go into patches/.
+_add:
+  MMCCR:
+    description: Ethernet MMC control register
+    addressOffset: 0x0
+    resetValue: 0x0
+    fields:
+      CR: {description: Counter reset, bitOffset: 0, bitWidth: 1}
+      CSR: {description: Counter stop rollover, bitOffset: 1, bitWidth: 1}
+      ROR: {description: Reset on read, bitOffset: 2, bitWidth: 1}
+      MCF: {description: MMC counter freeze, bitOffset: 3, bitWidth: 1}
+      MCP: {description: MMC counter preset, bitOffset: 4, bitWidth: 1}
+      MCFHP: {description: MMC counter Full-Half preset, bitOffset: 5, bitWidth: 1}
+  MMCRIR:
+    description: Ethernet MMC receive interrupt register
+    addressOffset: 0x4
+    resetValue: 0x0
+    fields:
+      RFCES: {description: Received frames CRC error status, bitOffset: 5, bitWidth: 1}
+      RFAES: {description: Received frames alignment error status, bitOffset: 6, bitWidth: 1}
+      RGUFS: {description: Received good Unicast frames status, bitOffset: 17, bitWidth: 1}
+  MMCTIR:
+    description: Ethernet MMC transmit interrupt register
+    addressOffset: 0x8
+    access: read-only
+    resetValue: 0x0
+    fields:
+      TGFSCS: {description: Transmitted good frames single collision status, bitOffset: 14, bitWidth: 1}
+      TGFMSCS: {description: Transmitted good frames more than single collision status, bitOffset: 15, bitWidth: 1}
+      TGFS: {description: Transmitted good frames status, bitOffset: 21, bitWidth: 1}
+  MMCRIMR:
+    description: Ethernet MMC receive interrupt mask register
+    addressOffset: 0xc
+    resetValue: 0x0
+    fields:
+      RFCEM: {description: Received frame CRC error mask, bitOffset: 5, bitWidth: 1}
+      RFAEM: {description: Received frames alignment error mask, bitOffset: 6, bitWidth: 1}
+      RGUFM: {description: Received good Unicast frames mask, bitOffset: 17, bitWidth: 1}
+  MMCTIMR:
+    description: Ethernet MMC transmit interrupt mask register
+    addressOffset: 0x10
+    resetValue: 0x0
+    fields:
+      TGFSCM: {description: Transmitted good frames single collision mask, bitOffset: 14, bitWidth: 1}
+      TGFMSCM: {description: Transmitted good frames more than single collision mask, bitOffset: 15, bitWidth: 1}
+      TGFM: {description: Transmitted good frames mask, bitOffset: 21, bitWidth: 1}
+  MMCTGFSCCR:
+    description: Ethernet MMC transmitted good frames after a single collision counter
+    addressOffset: 0x4c
+    access: read-only
+    resetValue: 0x0
+    fields:
+      TGFSCC: {description: Transmitted good frames single collision counter, bitOffset: 0, bitWidth: 32}
+  MMCTGFMSCCR:
+    description: Ethernet MMC transmitted good frames after more than a single collision
+    addressOffset: 0x50
+    access: read-only
+    resetValue: 0x0
+    fields:
+      TGFMSCC: {description: TGFMSCC, bitOffset: 0, bitWidth: 32}
+  MMCTGFCR:
+    description: Ethernet MMC transmitted good frames counter register
+    addressOffset: 0x68
+    access: read-only
+    resetValue: 0x0
+    fields:
+      TGFC: {description: HTL, bitOffset: 0, bitWidth: 32}
+  MMCRFCECR:
+    description: Ethernet MMC received frames with CRC error counter register
+    addressOffset: 0x94
+    access: read-only
+    resetValue: 0x0
+    fields:
+      RFCFC: {description: RFCFC, bitOffset: 0, bitWidth: 32}
+  MMCRFAECR:
+    description: Ethernet MMC received frames with alignment error counter register
+    addressOffset: 0x98
+    access: read-only
+    resetValue: 0x0
+    fields:
+      RFAEC: {description: RFAEC, bitOffset: 0, bitWidth: 32}
+  MMCRGUFCR:
+    description: MMC received good unicast frames counter register
+    addressOffset: 0xc4
+    access: read-only
+    resetValue: 0x0
+    fields:
+      RGUFC: {description: RGUFC, bitOffset: 0, bitWidth: 32}
+MMCCR:
+  CR:
+    Reset: [1, Reset all counters. Cleared automatically]
+  CSR:
+    Disabled: [0, Counters roll over to zero after reaching the maximum value]
+    Enabled: [1, Counters do not roll over to zero after reaching the maximum value]
+  ROR:
+    Disabled: [0, MMC counters do not reset on read]
+    Enabled: [1, MMC counters reset to zero after read]
+  MCF:
+    Unfrozen: [0, All MMC counters update normally]
+    Frozen: [1, All MMC counters frozen to their current value]
+  MCP:
+    Preset: [1, MMC counters will be preset to almost full or almost half. Cleared automatically]
+  MCFHP:
+    AlmostHalf: [0, "When MCP is set, MMC counters are preset to almost-half value 0x7FFF_FFF0"]
+    AlmostFull: [1, "When MCP is set, MMC counters are preset to almost-full value 0xFFFF_FFF0"]
+MMCRIMR:
+  RFCEM:
+    Unmasked: [0, Received-crc-error counter half-full interrupt enabled]
+    Masked: [1, Received-crc-error counter half-full interrupt disabled]
+  RFAEM:
+    Unmasked: [0, Received-alignment-error counter half-full interrupt enabled]
+    Masked: [1, Received-alignment-error counter half-full interrupt disabled]
+  RGUFM:
+    Unmasked: [0, Received-good-unicast counter half-full interrupt enabled]
+    Masked: [1, Received-good-unicast counter half-full interrupt disabled]
+MMCTIMR:
+  TGFSCM:
+    Unmasked: [0, Transmitted-good-single-collision half-full interrupt enabled]
+    Masked: [1, Transmitted-good-single-collision half-full interrupt disabled]
+  TGFMSCM:
+    Unmasked: [0, Transmitted-good-multiple-collision half-full interrupt enabled]
+    Masked: [1, Transmitted-good-multiple-collision half-full interrupt disabled]
+  TGFM:
+    Unmasked: [0, Transmitted-good counter half-full interrupt enabled]
+    Masked: [1, Transmitted-good counter half-full interrupt disabled]

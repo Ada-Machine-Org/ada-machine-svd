@@ -1,0 +1,12 @@
+# SPDX-License-Identifier: Apache-2.0
+# source: The SVDs of ST before the corrections of stm32-rs. Those derive TSTR from TR and TSDR
+#   from DR, but a time stamp has no year, is read-only and is 0 after a reset.
+# status: unverified
+# owner: Ada-Machine-Org
+# devices: stm32f*
+RTC:
+  _modify:
+    TSTR: {access: read-only}
+    TSDR: {access: read-only, resetValue: 0x0}
+  TSDR:
+    _delete: [YT, YU]

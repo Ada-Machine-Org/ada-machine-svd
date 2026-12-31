@@ -1,0 +1,193 @@
+# SPDX-License-Identifier: Apache-2.0
+# Made by tools/import_svd.py. Do not edit: corrections go into patches/.
+_add:
+  _clusters:
+    DIEP%s:
+      description: Device IN endpoint X
+      addressOffset: 0x120
+      dim: 8
+      dimIncrement: 0x20
+      dimIndex: "1-8"
+      registers:
+        CTL:
+          description: OTG device endpoint-1 control register
+          addressOffset: 0x0
+          resetValue: 0x0
+          fields:
+            MPSIZ: {description: Maximum packet size, bitOffset: 0, bitWidth: 11, access: read-write}
+            USBAEP: {description: USB active endpoint, bitOffset: 15, bitWidth: 1, access: read-write}
+            EONUM_DPID: {description: Even/odd frame, bitOffset: 16, bitWidth: 1, access: read-only}
+            NAKSTS: {description: NAK status, bitOffset: 17, bitWidth: 1, access: read-only}
+            EPTYP: {description: Endpoint type, bitOffset: 18, bitWidth: 2, access: read-write}
+            STALL: {description: STALL handshake, bitOffset: 21, bitWidth: 1, access: read-write}
+            TXFNUM: {description: TxFIFO number, bitOffset: 22, bitWidth: 4, access: read-write}
+            CNAK: {description: Clear NAK, bitOffset: 26, bitWidth: 1, access: write-only}
+            SNAK: {description: Set NAK, bitOffset: 27, bitWidth: 1, access: write-only}
+            SD0PID_SEVNFRM: {description: Set DATA0 PID, bitOffset: 28, bitWidth: 1, access: write-only}
+            SODDFRM: {description: Set odd frame, bitOffset: 29, bitWidth: 1, access: write-only}
+            EPDIS: {description: Endpoint disable, bitOffset: 30, bitWidth: 1, access: read-write}
+            EPENA: {description: Endpoint enable, bitOffset: 31, bitWidth: 1, access: read-write}
+        INT:
+          description: OTG device endpoint-1 interrupt register
+          addressOffset: 0x8
+          resetValue: 0x80
+          fields:
+            XFRC: {description: Transfer completed interrupt, bitOffset: 0, bitWidth: 1, access: read-write}
+            EPDISD: {description: Endpoint disabled interrupt, bitOffset: 1, bitWidth: 1, access: read-write}
+            TOC: {description: Timeout condition, bitOffset: 3, bitWidth: 1, access: read-write}
+            ITTXFE: {description: IN token received when TxFIFO is empty, bitOffset: 4, bitWidth: 1, access: read-write}
+            INEPNE: {description: IN endpoint NAK effective, bitOffset: 6, bitWidth: 1, access: read-write}
+            TXFE: {description: Transmit FIFO empty, bitOffset: 7, bitWidth: 1, access: read-only}
+            TXFIFOUDRN: {description: Transmit Fifo Underrun, bitOffset: 8, bitWidth: 1, access: read-write}
+            BNA: {description: Buffer not available interrupt, bitOffset: 9, bitWidth: 1, access: read-write}
+            PKTDRPSTS: {description: Packet dropped status, bitOffset: 11, bitWidth: 1, access: read-write}
+            BERR: {description: Babble error interrupt, bitOffset: 12, bitWidth: 1, access: read-write}
+            NAK: {description: NAK interrupt, bitOffset: 13, bitWidth: 1, access: read-write}
+        TSIZ:
+          description: OTG_HS device endpoint transfer size register
+          addressOffset: 0x10
+          resetValue: 0x0
+          fields:
+            XFRSIZ: {description: Transfer size, bitOffset: 0, bitWidth: 19}
+            PKTCNT: {description: Packet count, bitOffset: 19, bitWidth: 10}
+            MCNT: {description: Multi count, bitOffset: 29, bitWidth: 2}
+        DMA:
+          description: OTG_HS device endpoint-1 DMA address register
+          addressOffset: 0x14
+          resetValue: 0x0
+          fields:
+            DMAADDR: {description: DMA address, bitOffset: 0, bitWidth: 32}
+        TXFSTS:
+          description: OTG_HS device IN endpoint transmit FIFO status register
+          addressOffset: 0x18
+          access: read-only
+          resetValue: 0x0
+          fields:
+            INEPTFSAV: {description: IN endpoint TxFIFO space avail, bitOffset: 0, bitWidth: 16}
+    DOEP0:
+      description: Device OUT endpoint 0
+      addressOffset: 0x300
+      registers:
+        CTL:
+          description: OTG_HS device control OUT endpoint 0 control register
+          addressOffset: 0x0
+          resetValue: 0x8000
+          fields:
+            MPSIZ: {description: Maximum packet size, bitOffset: 0, bitWidth: 2, access: read-only}
+            USBAEP: {description: USB active endpoint, bitOffset: 15, bitWidth: 1, access: read-only}
+            NAKSTS: {description: NAK status, bitOffset: 17, bitWidth: 1, access: read-only}
+            EPTYP: {description: Endpoint type, bitOffset: 18, bitWidth: 2, access: read-only}
+            SNPM: {description: Snoop mode, bitOffset: 20, bitWidth: 1, access: read-write}
+            STALL: {description: STALL handshake, bitOffset: 21, bitWidth: 1, access: read-write}
+            CNAK: {description: Clear NAK, bitOffset: 26, bitWidth: 1, access: write-only}
+            SNAK: {description: Set NAK, bitOffset: 27, bitWidth: 1, access: write-only}
+            EPDIS: {description: Endpoint disable, bitOffset: 30, bitWidth: 1, access: read-only}
+            EPENA: {description: Endpoint enable, bitOffset: 31, bitWidth: 1, access: read-write}
+        INT:
+          description: OTG_HS device endpoint-0 interrupt register
+          addressOffset: 0x8
+          resetValue: 0x80
+          fields:
+            XFRC: {description: Transfer completed interrupt, bitOffset: 0, bitWidth: 1}
+            EPDISD: {description: Endpoint disabled interrupt, bitOffset: 1, bitWidth: 1}
+            STUP: {description: SETUP phase done, bitOffset: 3, bitWidth: 1}
+            OTEPDIS: {description: OUT token received when endpoint disabled, bitOffset: 4, bitWidth: 1}
+            B2BSTUP: {description: Back-to-back SETUP packets received, bitOffset: 6, bitWidth: 1}
+            NYET: {description: NYET interrupt, bitOffset: 14, bitWidth: 1}
+        TSIZ:
+          description: OTG_HS device endpoint-0 transfer size register
+          addressOffset: 0x10
+          resetValue: 0x0
+          fields:
+            XFRSIZ: {description: Transfer size, bitOffset: 0, bitWidth: 7}
+            PKTCNT: {description: Packet count, bitOffset: 19, bitWidth: 1}
+            STUPCNT: {description: SETUP packet count, bitOffset: 29, bitWidth: 2}
+        DMA:
+          description: OTG_HS device endpoint-0 DMA address register
+          addressOffset: 0x14
+          resetValue: 0x0
+          fields:
+            DMAADDR: {description: DMA address, bitOffset: 0, bitWidth: 32}
+    DOEP%s:
+      description: Device IN endpoint X
+      addressOffset: 0x320
+      dim: 8
+      dimIncrement: 0x20
+      dimIndex: "1-8"
+      registers:
+        CTL:
+          description: OTG device endpoint-1 control register
+          addressOffset: 0x0
+          resetValue: 0x0
+          fields:
+            MPSIZ: {description: Maximum packet size, bitOffset: 0, bitWidth: 11, access: read-write}
+            USBAEP: {description: USB active endpoint, bitOffset: 15, bitWidth: 1, access: read-write}
+            EONUM_DPID: {description: Even odd frame/Endpoint data PID, bitOffset: 16, bitWidth: 1, access: read-only}
+            NAKSTS: {description: NAK status, bitOffset: 17, bitWidth: 1, access: read-only}
+            EPTYP: {description: Endpoint type, bitOffset: 18, bitWidth: 2, access: read-write}
+            SNPM: {description: Snoop mode, bitOffset: 20, bitWidth: 1, access: read-write}
+            STALL: {description: STALL handshake, bitOffset: 21, bitWidth: 1, access: read-write}
+            CNAK: {description: Clear NAK, bitOffset: 26, bitWidth: 1, access: write-only}
+            SNAK: {description: Set NAK, bitOffset: 27, bitWidth: 1, access: write-only}
+            SD0PID_SEVNFRM: {description: Set DATA0 PID/Set even frame, bitOffset: 28, bitWidth: 1, access: write-only}
+            SODDFRM: {description: Set odd frame, bitOffset: 29, bitWidth: 1, access: write-only}
+            EPDIS: {description: Endpoint disable, bitOffset: 30, bitWidth: 1, access: read-write}
+            EPENA: {description: Endpoint enable, bitOffset: 31, bitWidth: 1, access: read-write}
+        INT:
+          description: OTG_HS device endpoint-1 interrupt register
+          addressOffset: 0x8
+          resetValue: 0x80
+          fields:
+            XFRC: {description: Transfer completed interrupt, bitOffset: 0, bitWidth: 1, access: read-write}
+            EPDISD: {description: Endpoint disabled interrupt, bitOffset: 1, bitWidth: 1, access: read-write}
+            TOC: {description: Timeout condition, bitOffset: 3, bitWidth: 1, access: read-write}
+            ITTXFE: {description: IN token received when TxFIFO is empty, bitOffset: 4, bitWidth: 1, access: read-write}
+            INEPNE: {description: IN endpoint NAK effective, bitOffset: 6, bitWidth: 1, access: read-write}
+            TXFE: {description: Transmit FIFO empty, bitOffset: 7, bitWidth: 1, access: read-only}
+            TXFIFOUDRN: {description: Transmit Fifo Underrun, bitOffset: 8, bitWidth: 1, access: read-write}
+            BNA: {description: Buffer not available interrupt, bitOffset: 9, bitWidth: 1, access: read-write}
+            PKTDRPSTS: {description: Packet dropped status, bitOffset: 11, bitWidth: 1, access: read-write}
+            BERR: {description: Babble error interrupt, bitOffset: 12, bitWidth: 1, access: read-write}
+            NAK: {description: NAK interrupt, bitOffset: 13, bitWidth: 1, access: read-write}
+        DMA:
+          description: OTG_HS device endpoint-1 DMA address register
+          addressOffset: 0x14
+          resetValue: 0x0
+          fields:
+            DMAADDR: {description: DMA address, bitOffset: 0, bitWidth: 32}
+        TSIZ:
+          description: OTG_HS device endpoint-1 transfer size register
+          addressOffset: 0x10
+          resetValue: 0x0
+          fields:
+            XFRSIZ: {description: Transfer size, bitOffset: 0, bitWidth: 19}
+            PKTCNT: {description: Packet count, bitOffset: 19, bitWidth: 10}
+            RXDPID_STUPCNT: {description: Received data PID/SETUP packet count, bitOffset: 29, bitWidth: 2}
+  DIEPEACHMSK1:
+    addressOffset: 0x44
+    resetValue: 0x0
+    fields:
+      XFRCM: {description: Transfer completed interrupt mask, bitOffset: 0, bitWidth: 1}
+      EPDM: {description: Endpoint disabled interrupt mask, bitOffset: 1, bitWidth: 1}
+      AHBERRM: {description: AHB error mask, bitOffset: 2, bitWidth: 1}
+      TOM: {description: Timeout condition mask (Non-isochronous endpoints), bitOffset: 3, bitWidth: 1}
+      ITTXFEMSK: {description: IN token received when TxFIFO empty mask, bitOffset: 4, bitWidth: 1}
+      INEPNEM: {description: IN endpoint NAK effective mask, bitOffset: 6, bitWidth: 1}
+      TXFURM: {description: FIFO underrun mask, bitOffset: 8, bitWidth: 1}
+      BNAM: {description: BNA interrupt mask, bitOffset: 9, bitWidth: 1}
+      NAKM: {description: NAK interrupt mask, bitOffset: 13, bitWidth: 1}
+  DOEPEACHMSK1:
+    addressOffset: 0x84
+    resetValue: 0x0
+    fields:
+      XFRCM: {description: Transfer completed interrupt mask, bitOffset: 0, bitWidth: 1}
+      EPDM: {description: Endpoint disabled interrupt mask, bitOffset: 1, bitWidth: 1}
+      AHBERRM: {description: AHB error mask, bitOffset: 2, bitWidth: 1}
+      STUPM: {description: SETUP phase done mask, bitOffset: 3, bitWidth: 1}
+      OTEPDM: {description: OUT token received when endpoint disabled mask, bitOffset: 4, bitWidth: 1}
+      B2BSTUPM: {description: Back-to-back SETUP packets received mask, bitOffset: 6, bitWidth: 1}
+      OUTPKTERRM: {description: Out packet error mask, bitOffset: 8, bitWidth: 1}
+      BNAM: {description: BNA interrupt mask, bitOffset: 9, bitWidth: 1}
+      BERRM: {description: Babble error interrupt mask, bitOffset: 12, bitWidth: 1}
+      NAKMSK: {description: NAK interrupt mask, bitOffset: 13, bitWidth: 1}
+      NYETMSK: {description: NYET interrupt mask, bitOffset: 14, bitWidth: 1}

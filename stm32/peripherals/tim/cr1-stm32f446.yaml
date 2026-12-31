@@ -1,0 +1,31 @@
+# SPDX-License-Identifier: Apache-2.0
+# Made by tools/import_svd.py. Do not edit: corrections go into patches/.
+_add:
+  CR1:
+    description: control register 1
+    addressOffset: 0x0
+    size: 16
+    resetValue: 0x0
+    fields:
+      CKD: {description: Clock division, bitOffset: 8, bitWidth: 2}
+      ARPE: {description: Auto-reload preload enable, bitOffset: 7, bitWidth: 1}
+      URS: {description: Update request source, bitOffset: 2, bitWidth: 1}
+      UDIS: {description: Update disable, bitOffset: 1, bitWidth: 1}
+      CEN: {description: Counter enable, bitOffset: 0, bitWidth: 1}
+CR1:
+  CKD:
+    Div1: [0, "t_DTS = t_CK_INT"]
+    Div2: [1, "t_DTS = 2 × t_CK_INT"]
+    Div4: [2, "t_DTS = 4 × t_CK_INT"]
+  ARPE:
+    Disabled: [0, TIMx_APRR register is not buffered]
+    Enabled: [1, TIMx_APRR register is buffered]
+  URS:
+    AnyEvent: [0, "Any of counter overflow/underflow, setting UG, or update through slave mode, generates an update interrupt or DMA request"]
+    CounterOnly: [1, Only counter overflow/underflow generates an update interrupt or DMA request]
+  UDIS:
+    Enabled: [0, Update event enabled]
+    Disabled: [1, Update event disabled]
+  CEN:
+    Disabled: [0, Counter disabled]
+    Enabled: [1, Counter enabled]

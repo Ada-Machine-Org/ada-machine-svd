@@ -1,0 +1,283 @@
+# SPDX-License-Identifier: Apache-2.0
+# Made by tools/import_svd.py. Do not edit: corrections go into patches/.
+_add:
+  TR:
+    description: time register
+    addressOffset: 0x0
+    resetValue: 0x0
+    fields:
+      PM: {description: AM/PM notation, bitOffset: 22, bitWidth: 1}
+      HT: {description: Hour tens in BCD format, bitOffset: 20, bitWidth: 2, writeConstraint: [0, 3]}
+      HU: {description: Hour units in BCD format, bitOffset: 16, bitWidth: 4, writeConstraint: [0, 15]}
+      MNT: {description: Minute tens in BCD format, bitOffset: 12, bitWidth: 3, writeConstraint: [0, 7]}
+      MNU: {description: Minute units in BCD format, bitOffset: 8, bitWidth: 4, writeConstraint: [0, 15]}
+      ST: {description: Second tens in BCD format, bitOffset: 4, bitWidth: 3, writeConstraint: [0, 7]}
+      SU: {description: Second units in BCD format, bitOffset: 0, bitWidth: 4, writeConstraint: [0, 15]}
+  DR:
+    description: date register
+    addressOffset: 0x4
+    resetValue: 0x2101
+    fields:
+      YT: {description: Year tens in BCD format, bitOffset: 20, bitWidth: 4, writeConstraint: [0, 15]}
+      YU: {description: Year units in BCD format, bitOffset: 16, bitWidth: 4, writeConstraint: [0, 15]}
+      WDU: {description: Week day units, bitOffset: 13, bitWidth: 3, writeConstraint: [1, 7]}
+      MT: {description: Month tens in BCD format, bitOffset: 12, bitWidth: 1}
+      MU: {description: Month units in BCD format, bitOffset: 8, bitWidth: 4, writeConstraint: [0, 15]}
+      DT: {description: Date tens in BCD format, bitOffset: 4, bitWidth: 2, writeConstraint: [0, 3]}
+      DU: {description: Date units in BCD format, bitOffset: 0, bitWidth: 4, writeConstraint: [0, 15]}
+  ISR:
+    description: initialization and status register
+    addressOffset: 0xc
+    resetValue: 0x7
+    fields:
+      ALR%sWF: {dim: 2, dimIncrement: 0x1, dimIndex: "A,B", description: "Alarm %s write flag", bitOffset: 0, bitWidth: 1, access: read-only}
+      WUTWF: {description: Wakeup timer write flag, bitOffset: 2, bitWidth: 1, access: read-only}
+      SHPF: {description: Shift operation pending, bitOffset: 3, bitWidth: 1, access: read-write}
+      INITS: {description: Initialization status flag, bitOffset: 4, bitWidth: 1, access: read-only}
+      RSF: {description: Registers synchronization flag, bitOffset: 5, bitWidth: 1, access: read-write, modifiedWriteValues: zeroToClear}
+      INITF: {description: Initialization flag, bitOffset: 6, bitWidth: 1, access: read-only}
+      INIT: {description: Initialization mode, bitOffset: 7, bitWidth: 1, access: read-write}
+      ALR%sF: {dim: 2, dimIncrement: 0x1, dimIndex: "A,B", description: "Alarm %s flag", bitOffset: 8, bitWidth: 1, access: read-write, modifiedWriteValues: zeroToClear}
+      WUTF: {description: Wakeup timer flag, bitOffset: 10, bitWidth: 1, access: read-write, modifiedWriteValues: zeroToClear}
+      TSF: {description: Time-stamp flag, bitOffset: 11, bitWidth: 1, access: read-write, modifiedWriteValues: zeroToClear}
+      TSOVF: {description: Time-stamp overflow flag, bitOffset: 12, bitWidth: 1, access: read-write, modifiedWriteValues: zeroToClear}
+      TAMP1F: {description: Tamper detection flag, bitOffset: 13, bitWidth: 1, access: read-write, modifiedWriteValues: zeroToClear}
+      TAMP2F: {description: TAMPER2 detection flag, bitOffset: 14, bitWidth: 1, access: read-write, modifiedWriteValues: zeroToClear}
+      RECALPF: {description: Recalibration pending Flag, bitOffset: 16, bitWidth: 1, access: read-only}
+  PRER:
+    description: prescaler register
+    addressOffset: 0x10
+    resetValue: 0x7f00ff
+    fields:
+      PREDIV_A: {description: Asynchronous prescaler factor, bitOffset: 16, bitWidth: 7, writeConstraint: [0, 127]}
+      PREDIV_S: {description: Synchronous prescaler factor, bitOffset: 0, bitWidth: 15, writeConstraint: [0, 32767]}
+  WUTR:
+    description: wakeup timer register
+    addressOffset: 0x14
+    resetValue: 0xffff
+    fields:
+      WUT: {description: Wakeup auto-reload value bits, bitOffset: 0, bitWidth: 16, writeConstraint: [0, 65535]}
+  CALIBR:
+    description: calibration register
+    addressOffset: 0x18
+    resetValue: 0x0
+    fields:
+      DCS: {description: Digital calibration sign, bitOffset: 7, bitWidth: 1}
+      DC: {description: Digital calibration, bitOffset: 0, bitWidth: 5}
+  ALRM%sR:
+    dim: 2
+    dimIncrement: 0x4
+    dimIndex: "A,B"
+    description: "Alarm %s register"
+    addressOffset: 0x1c
+    resetValue: 0x0
+    fields:
+      MSK1: {description: Alarm seconds mask, bitOffset: 7, bitWidth: 1}
+      MSK4: {description: Alarm date mask, bitOffset: 31, bitWidth: 1}
+      WDSEL: {description: Week day selection, bitOffset: 30, bitWidth: 1}
+      DT: {description: Date tens in BCD format, bitOffset: 28, bitWidth: 2, writeConstraint: [0, 3]}
+      DU: {description: Date units or day in BCD format, bitOffset: 24, bitWidth: 4, writeConstraint: [0, 15]}
+      MSK3: {description: Alarm hours mask, bitOffset: 23, bitWidth: 1}
+      PM: {description: AM/PM notation, bitOffset: 22, bitWidth: 1}
+      HT: {description: Hour tens in BCD format, bitOffset: 20, bitWidth: 2, writeConstraint: [0, 3]}
+      HU: {description: Hour units in BCD format, bitOffset: 16, bitWidth: 4, writeConstraint: [0, 15]}
+      MSK2: {description: Alarm minutes mask, bitOffset: 15, bitWidth: 1}
+      MNT: {description: Minute tens in BCD format, bitOffset: 12, bitWidth: 3, writeConstraint: [0, 7]}
+      MNU: {description: Minute units in BCD format, bitOffset: 8, bitWidth: 4, writeConstraint: [0, 15]}
+      ST: {description: Second tens in BCD format, bitOffset: 4, bitWidth: 3, writeConstraint: [0, 7]}
+      SU: {description: Second units in BCD format, bitOffset: 0, bitWidth: 4, writeConstraint: [0, 15]}
+  WPR:
+    description: write protection register
+    addressOffset: 0x24
+    access: write-only
+    resetValue: 0x0
+    fields:
+      KEY: {description: Write protection key, bitOffset: 0, bitWidth: 8, writeConstraint: [0, 255]}
+  SSR:
+    description: sub second register
+    addressOffset: 0x28
+    access: read-only
+    resetValue: 0x0
+    fields:
+      SS: {description: Sub second value, bitOffset: 0, bitWidth: 16, writeConstraint: [0, 65535]}
+  SHIFTR:
+    description: shift control register
+    addressOffset: 0x2c
+    access: write-only
+    resetValue: 0x0
+    fields:
+      ADD1S: {description: Add one second, bitOffset: 31, bitWidth: 1}
+      SUBFS: {description: Subtract a fraction of a second, bitOffset: 0, bitWidth: 15, writeConstraint: [0, 32767]}
+  TSTR:
+    description: time stamp time register
+    addressOffset: 0x30
+    resetValue: 0x0
+    fields:
+      PM: {description: AM/PM notation, bitOffset: 22, bitWidth: 1}
+      HT: {description: Hour tens in BCD format, bitOffset: 20, bitWidth: 2, writeConstraint: [0, 3]}
+      HU: {description: Hour units in BCD format, bitOffset: 16, bitWidth: 4, writeConstraint: [0, 15]}
+      MNT: {description: Minute tens in BCD format, bitOffset: 12, bitWidth: 3, writeConstraint: [0, 7]}
+      MNU: {description: Minute units in BCD format, bitOffset: 8, bitWidth: 4, writeConstraint: [0, 15]}
+      ST: {description: Second tens in BCD format, bitOffset: 4, bitWidth: 3, writeConstraint: [0, 7]}
+      SU: {description: Second units in BCD format, bitOffset: 0, bitWidth: 4, writeConstraint: [0, 15]}
+  TSDR:
+    description: time stamp date register
+    addressOffset: 0x34
+    resetValue: 0x2101
+    fields:
+      YT: {description: Year tens in BCD format, bitOffset: 20, bitWidth: 4, writeConstraint: [0, 15]}
+      YU: {description: Year units in BCD format, bitOffset: 16, bitWidth: 4, writeConstraint: [0, 15]}
+      WDU: {description: Week day units, bitOffset: 13, bitWidth: 3, writeConstraint: [1, 7]}
+      MT: {description: Month tens in BCD format, bitOffset: 12, bitWidth: 1}
+      MU: {description: Month units in BCD format, bitOffset: 8, bitWidth: 4, writeConstraint: [0, 15]}
+      DT: {description: Date tens in BCD format, bitOffset: 4, bitWidth: 2, writeConstraint: [0, 3]}
+      DU: {description: Date units in BCD format, bitOffset: 0, bitWidth: 4, writeConstraint: [0, 15]}
+  TSSSR:
+    description: timestamp sub second register
+    addressOffset: 0x38
+    access: read-only
+    resetValue: 0x0
+    fields:
+      SS: {description: Sub second value, bitOffset: 0, bitWidth: 16, writeConstraint: [0, 65535]}
+  CALR:
+    description: calibration register
+    addressOffset: 0x3c
+    resetValue: 0x0
+    fields:
+      CALP: {description: Increase frequency of RTC by 488.5 ppm, bitOffset: 15, bitWidth: 1}
+      CALW8: {description: Use an 8-second calibration cycle period, bitOffset: 14, bitWidth: 1}
+      CALW16: {description: Use a 16-second calibration cycle period, bitOffset: 13, bitWidth: 1}
+      CALM: {description: Calibration minus, bitOffset: 0, bitWidth: 9, writeConstraint: [0, 511]}
+  TAFCR:
+    description: tamper and alternate function configuration register
+    addressOffset: 0x40
+    resetValue: 0x0
+    fields:
+      ALARMOUTTYPE: {description: AFO_ALARM output type, bitOffset: 18, bitWidth: 1}
+      TSINSEL: {description: TIMESTAMP mapping, bitOffset: 17, bitWidth: 1}
+      TAMP1INSEL: {description: TAMPER1 mapping, bitOffset: 16, bitWidth: 1}
+      TAMPPUDIS: {description: TAMPER pull-up disable, bitOffset: 15, bitWidth: 1}
+      TAMPPRCH: {description: Tamper precharge duration, bitOffset: 13, bitWidth: 2}
+      TAMPFLT: {description: Tamper filter count, bitOffset: 11, bitWidth: 2}
+      TAMPFREQ: {description: Tamper sampling frequency, bitOffset: 8, bitWidth: 3}
+      TAMPTS: {description: Activate timestamp on tamper detection event, bitOffset: 7, bitWidth: 1}
+      TAMP2TRG: {description: Active level for tamper 2, bitOffset: 4, bitWidth: 1}
+      TAMP2E: {description: Tamper 2 detection enable, bitOffset: 3, bitWidth: 1}
+      TAMPIE: {description: Tamper interrupt enable, bitOffset: 2, bitWidth: 1}
+      TAMP1TRG: {description: Active level for tamper 1, bitOffset: 1, bitWidth: 1}
+      TAMP1E: {description: Tamper 1 detection enable, bitOffset: 0, bitWidth: 1}
+  ALRM%sSSR:
+    dim: 2
+    dimIncrement: 0x4
+    dimIndex: "A,B"
+    description: "Alarm %s sub-second register"
+    addressOffset: 0x44
+    resetValue: 0x0
+    fields:
+      MASKSS: {description: Mask the most-significant bits starting at this bit, bitOffset: 24, bitWidth: 4, writeConstraint: [0, 15]}
+      SS: {description: Sub seconds value, bitOffset: 0, bitWidth: 15, writeConstraint: [0, 32767]}
+  BKP%sR:
+    dim: 20
+    dimIncrement: 0x4
+    dimIndex: "0-19"
+    description: backup register
+    addressOffset: 0x50
+    resetValue: 0x0
+    fields:
+      BKP: {description: BKP, bitOffset: 0, bitWidth: 32, writeConstraint: [0, 4294967295]}
+"TR,TSTR":
+  PM:
+    AM: [0, AM or 24-hour format]
+    PM: [1, PM]
+"DR,TSDR":
+  MT:
+    Zero: [0, Month tens is 0]
+    One: [1, Month tens is 1]
+ISR:
+  ALR%sWF:
+    UpdateNotAllowed: [0, Alarm update not allowed]
+    UpdateAllowed: [1, Alarm update allowed]
+  WUTWF:
+    UpdateNotAllowed: [0, Wakeup timer configuration update not allowed]
+    UpdateAllowed: [1, Wakeup timer configuration update allowed]
+  SHPF:
+    _read:
+      NoShiftPending: [0, No shift operation is pending]
+      ShiftPending: [1, A shift operation is pending]
+  INITS:
+    NotInitalized: [0, Calendar has not been initialized]
+    Initalized: [1, Calendar has been initialized]
+  RSF:
+    _read:
+      NotSynced: [0, Calendar shadow registers not yet synchronized]
+      Synced: [1, Calendar shadow registers synchronized]
+    _write:
+      Clear: [0, This flag is cleared by software by writing 0]
+  INITF:
+    NotAllowed: [0, Calendar registers update is not allowed]
+    Allowed: [1, Calendar registers update is allowed]
+  INIT:
+    FreeRunningMode: [0, Free running mode]
+    InitMode: [1, "Initialization mode used to program time and date register (RTC_TR and RTC_DR), and prescaler register (RTC_PRER). Counters are stopped and start counting from the new value when INIT is reset."]
+  ALR%sF:
+    _read:
+      Match: [1, This flag is set by hardware when the time/date registers (RTC_TR and RTC_DR) match the Alarm register (RTC_ALRMxR)]
+    _write:
+      Clear: [0, This flag is cleared by software by writing 0]
+  WUTF:
+    _read:
+      Zero: [1, This flag is set by hardware when the wakeup auto-reload counter reaches 0]
+    _write:
+      Clear: [0, This flag is cleared by software by writing 0]
+  TSF:
+    _read:
+      TimestampEvent: [1, This flag is set by hardware when a time-stamp event occurs]
+    _write:
+      Clear: [0, This flag is cleared by software by writing 0]
+  TSOVF:
+    _read:
+      Overflow: [1, This flag is set by hardware when a time-stamp event occurs while TSF is already set]
+    _write:
+      Clear: [0, This flag is cleared by software by writing 0]
+  TAMP1F:
+    _read:
+      Tampered: [1, This flag is set by hardware when a tamper detection event is detected on the RTC_TAMPx input]
+    _write:
+      Clear: [0, Flag cleared by software writing 0]
+  TAMP2F:
+    _read:
+      Tampered: [1, This flag is set by hardware when a tamper detection event is detected on the RTC_TAMPx input]
+    _write:
+      Clear: [0, Flag cleared by software writing 0]
+  RECALPF:
+    Pending: [1, "The RECALPF status flag is automatically set to 1 when software writes to the RTC_CALR register, indicating that the RTC_CALR register is blocked. When the new calibration settings are taken into account, this bit returns to 0"]
+ALRM%sR:
+  MSK1:
+    Mask: [0, Alarm set if the date/day match]
+    NotMask: [1, "Date/day don’t care in Alarm comparison"]
+  MSK4:
+    Mask: [0, Alarm set if the date/day match]
+    NotMask: [1, "Date/day don’t care in Alarm comparison"]
+  WDSEL:
+    DateUnits: [0, "DU[3:0] represents the date units"]
+    WeekDay: [1, "DU[3:0] represents the week day. DT[1:0] is don’t care."]
+  MSK3:
+    Mask: [0, Alarm set if the date/day match]
+    NotMask: [1, "Date/day don’t care in Alarm comparison"]
+  PM:
+    AM: [0, AM or 24-hour format]
+    PM: [1, PM]
+  MSK2:
+    Mask: [0, Alarm set if the date/day match]
+    NotMask: [1, "Date/day don’t care in Alarm comparison"]
+SHIFTR:
+  ADD1S:
+    Add1: [1, Add one second to the clock/calendar]
+CALR:
+  CALP:
+    NoChange: [0, No RTCCLK pulses are added]
+    IncreaseFreq: [1, "One RTCCLK pulse is effectively inserted every 2^11 pulses (frequency increased by 488.5 ppm)"]
+  CALW8:
+    Eight_Second: [1, "When CALW8 is set to ‘1’, the 8-second calibration cycle period is selected"]
+  CALW16:
+    Sixteen_Second: [1, "When CALW16 is set to ‘1’, the 16-second calibration cycle period is selected.This bit must not be set to ‘1’ if CALW8=1"]

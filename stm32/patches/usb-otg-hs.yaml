@@ -1,0 +1,46 @@
+# SPDX-License-Identifier: Apache-2.0
+# source: The SVDs of ST before the corrections of stm32-rs. Those derive the interrupts of the
+#   OUT endpoints from the IN endpoint 0, instead of the OUT endpoint 0. The bits that they do
+#   not have are from the headers of ST (USB_OTG_DOEPINT_*, USB_OTG_DOEPMSK_*). PRTIM and FSLSS
+#   are written by stm32f4xx_ll_usb.c, but were read-only.
+# status: unverified
+# owner: Ada-Machine-Org
+# devices: stm32f407 stm32f446
+OTG_HS_GLOBAL:
+  GINTMSK:
+    _modify:
+      PRTIM: {access: read-write}
+OTG_HS_HOST:
+  HCFG:
+    _modify:
+      FSLSS: {access: read-write}
+OTG_HS_DEVICE:
+  DOEPMSK:
+    _add:
+      AHBERRM: {description: AHB error mask, bitOffset: 2, bitWidth: 1}
+      OTEPSPRM: {description: Status phase received mask, bitOffset: 5, bitWidth: 1}
+      BERRM: {description: Babble error interrupt mask, bitOffset: 12, bitWidth: 1}
+      NAKM: {description: NAK interrupt mask, bitOffset: 13, bitWidth: 1}
+      NYETM: {description: NYET interrupt mask, bitOffset: 14, bitWidth: 1}
+  _clusters:
+    "DOEP*":
+      INT:
+        _add:
+          AHBERR: {description: AHB error, bitOffset: 2, bitWidth: 1, modifiedWriteValues: oneToClear}
+          OTEPSPR: {description: Status phase received for a control write, bitOffset: 5, bitWidth: 1, modifiedWriteValues: oneToClear}
+          OUTPKTERR: {description: OUT packet error, bitOffset: 8, bitWidth: 1, modifiedWriteValues: oneToClear}
+          STPKTRX: {description: SETUP packet received, bitOffset: 15, bitWidth: 1, modifiedWriteValues: oneToClear}
+    DOEP0:
+      INT:
+        _add:
+          NAK: {description: NAK sent, bitOffset: 13, bitWidth: 1, modifiedWriteValues: oneToClear}
+    "DOEP%s":
+      _modify:
+        INT: {resetValue: 0x0}
+      INT:
+        _delete: [TOC, ITTXFE, INEPNE, TXFE, TXFIFOUDRN, BNA, PKTDRPSTS, BERR]
+        _add:
+          STUP: {description: SETUP phase done, bitOffset: 3, bitWidth: 1, modifiedWriteValues: oneToClear}
+          OTEPDIS: {description: OUT token received when endpoint disabled, bitOffset: 4, bitWidth: 1, modifiedWriteValues: oneToClear}
+          B2BSTUP: {description: Back-to-back SETUP packets received, bitOffset: 6, bitWidth: 1, modifiedWriteValues: oneToClear}
+          NYET: {description: NYET interrupt, bitOffset: 14, bitWidth: 1, modifiedWriteValues: oneToClear}

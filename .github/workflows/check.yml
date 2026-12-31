@@ -38,6 +38,13 @@ jobs:
           git sparse-checkout set src/rp2040/hardware_regs src/rp2350/hardware_regs
           git fetch -q --depth 1 --filter=blob:none "$url" "$commit" && git checkout -q FETCH_HEAD
           cd .. && python3 tools/check_pico_sdk.py pico-sdk build/svd
+      - name: Compare with the headers of ST
+        run: |
+          url=$(jq -r '."cmsis-device-f4".url' stm32/sources.json)
+          commit=$(jq -r '."cmsis-device-f4".commit' stm32/sources.json)
+          git init -q cmsis && git -C cmsis fetch -q --depth 1 "$url" "$commit"
+          git -C cmsis checkout -q FETCH_HEAD
+          python3 tools/check_st_headers.py cmsis build/svd
       - uses: actions/upload-artifact@v4
         with:
           name: svd
@@ -54,4 +61,4 @@ jobs:
           key: packs-${{ hashFiles('*/sources.json') }}
       - uses: ./.github/actions/tools
       - run: python3 tools/import_avr.py --check
-      - run: python3 tools/import_svd.py --check rp
+      - run: python3 tools/import_svd.py --check rp stm32

@@ -1,0 +1,25 @@
+# SPDX-License-Identifier: Apache-2.0
+# Made by tools/import_svd.py. Do not edit: corrections go into patches/.
+_add:
+  DR:
+    description: Data register
+    addressOffset: 0x0
+    resetValue: 0xffffffff
+    fields:
+      DR: {description: Data Register, bitOffset: 0, bitWidth: 32, writeConstraint: [0, 4294967295]}
+  IDR:
+    description: Independent Data register
+    addressOffset: 0x4
+    resetValue: 0x0
+    fields:
+      IDR: {description: Independent Data register, bitOffset: 0, bitWidth: 8, writeConstraint: [0, 255]}
+  CR:
+    description: Control register
+    addressOffset: 0x8
+    access: write-only
+    resetValue: 0x0
+    fields:
+      RESET: {description: Control regidter, bitOffset: 0, bitWidth: 1}
+CR:
+  RESET:
+    Reset: [1, Resets the CRC calculation unit and sets the data register to 0xFFFF FFFF]

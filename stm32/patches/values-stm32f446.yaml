@@ -1,0 +1,87 @@
+# SPDX-License-Identifier: Apache-2.0
+# source: STMicroelectronics stm32f4xx-hal-driver: FMC_CONTINUOUS_CLOCK_*, FMC_WAIT_SIGNAL_*,
+#   FMC_SDRAM_CMD_TARGET_* and QSPI_DDR_HHC_ANALOG_DELAY; RCC_SAI2CLKSOURCE_PLLSRC; SAI_SLOTACTIVE_*, one bit
+#   for each slot; LL_SYSCFG_EnableFMCMemorySwapping for SWP_FMC. cmsis_device_f4, stm32f446xx.h:
+#   RCC_CFGR_SW_PLLR, and the descriptions, which had been copied from a neighbour. For DHHC the HAL says half a
+#   cycle of the system clock, and the SVD a quarter of the output clock.
+# status: unverified
+# owner: Ada-Machine-Org
+# devices: stm32f446
+FMC:
+  "BCR*":
+    WAITEN:
+      _replace_enum:
+        Disabled: [0, "NWAIT signal disabled"]
+        Enabled: [1, "NWAIT signal enabled"]
+  BCR1:
+    CCLKEN:
+      _replace_enum:
+        Disabled: [0, "The FMC_CLK is only generated during the synchronous memory access (read/write transaction)"]
+        Enabled: [1, "The FMC_CLK is generated continuously during asynchronous and synchronous access"]
+  SDCMR:
+    CTB2:
+      _replace_enum:
+        NotIssued: [0, "Command not issued to SDRAM Bank 2"]
+        Issued: [1, "Command issued to SDRAM Bank 2"]
+QUADSPI:
+  CCR:
+    DHHC:
+      _replace_enum:
+        AnalogDelay: [0, "Delay the data output using analog delay"]
+        Delayed: [1, "Delay the data output by 1/4 of a QUADSPI output clock cycle."]
+RCC:
+  CFGR:
+    SW:
+      _replace_enum:
+        HSI: [0, "HSI selected as system clock"]
+        HSE: [1, "HSE selected as system clock"]
+        PLL: [2, "PLL selected as system clock"]
+        PLLR: [3, "PLL_R selected as system clock"]
+    SWS:
+      _read:
+        _replace_enum:
+          HSI: [0, "HSI oscillator used as system clock"]
+          HSE: [1, "HSE oscillator used as system clock"]
+          PLL: [2, "PLL used as system clock"]
+          PLLR: [3, "PLL_R used as system clock"]
+  DCKCFGR:
+    SAI2SRC:
+      _replace_enum:
+        PLLSAI: [0, "SAI2 clock frequency = f(PLLSAI_Q) / PLLSAIDIVQ"]
+        PLLI2S: [1, "SAI2 clock frequency = f(PLLI2S_Q) / PLLI2SDIVQ"]
+        PLLR: [2, "SAI2 clock frequency = f(PLL_R)"]
+        HSI_HSE: [3, "SAI2 clock frequency = HSI or HSE, as selected by PLLSRC in PLLCFGR"]
+  DCKCFGR2:
+    _modify:
+      FMPI2C1SEL: {description: FMPI2C1 kernel clock source selection}
+  PLLSAICFGR:
+    _modify:
+      PLLSAIN: {description: PLLSAI multiplication factor for VCO}
+SAI1:
+  _clusters:
+    "CH%s":
+      SLOTR:
+        _delete: [SLOTEN]
+        _add:
+          SLOTEN: {description: "Slot enable: bit n is for slot n", bitOffset: 16, bitWidth: 16}
+SPDIFRX:
+  DR:
+    _modify:
+      DR: {description: Data value}
+SYSCFG:
+  CFGR:
+    _modify:
+      FMPI2C1_SCL: {description: Forces FM+ drive capability on FMPI2C1_SCL pin}
+      FMPI2C1_SDA: {description: Forces FM+ drive capability on FMPI2C1_SDA pin}
+  MEMRMP:
+    MEM_MODE:
+      _replace_enum:
+        MainFlash: [0, "Main Flash memory mapped at 0x0000 0000"]
+        SystemFlash: [1, "System Flash memory mapped at 0x0000 0000"]
+        FMCBank1: [2, "FMC Bank1 (NOR/PSRAM 1 and 2) mapped at 0x0000 0000"]
+        EmbeddedSRAM: [3, "Embedded SRAM mapped at 0x0000 0000"]
+        FMCSDRAMBank1: [4, "FMC/SDRAM Bank 1 mapped at 0x0000 0000"]
+    SWP_FMC:
+      _replace_enum:
+        NoSwap: [0, "No FMC memory mapping swap"]
+        Swapped: [1, "SDRAM and NOR/PSRAM are swapped: SDRAM at 0x6000 0000, NOR/PSRAM at 0xC000 0000"]

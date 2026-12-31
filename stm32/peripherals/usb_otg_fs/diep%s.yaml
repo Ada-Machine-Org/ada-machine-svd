@@ -1,0 +1,98 @@
+# SPDX-License-Identifier: Apache-2.0
+# Made by tools/import_svd.py. Do not edit: corrections go into patches/.
+_add:
+  _clusters:
+    DIEP%s:
+      description: Device IN endpoint X
+      addressOffset: 0x120
+      dim: 3
+      dimIncrement: 0x20
+      dimIndex: "1-3"
+      registers:
+        CTL:
+          description: OTG device endpoint-1 control register
+          addressOffset: 0x0
+          resetValue: 0x0
+          fields:
+            EPENA: {description: EPENA, bitOffset: 31, bitWidth: 1, access: read-write}
+            EPDIS: {description: EPDIS, bitOffset: 30, bitWidth: 1, access: read-write}
+            SODDFRM_SD1PID: {description: SODDFRM/SD1PID, bitOffset: 29, bitWidth: 1, access: write-only}
+            SD0PID_SEVNFRM: {description: SD0PID/SEVNFRM, bitOffset: 28, bitWidth: 1, access: write-only}
+            SNAK: {description: SNAK, bitOffset: 27, bitWidth: 1, access: write-only}
+            CNAK: {description: CNAK, bitOffset: 26, bitWidth: 1, access: write-only}
+            TXFNUM: {description: TXFNUM, bitOffset: 22, bitWidth: 4, access: read-write}
+            STALL: {description: STALL handshake, bitOffset: 21, bitWidth: 1, access: read-write}
+            EPTYP: {description: EPTYP, bitOffset: 18, bitWidth: 2, access: read-write}
+            NAKSTS: {description: NAKSTS, bitOffset: 17, bitWidth: 1, access: read-only}
+            EONUM_DPID: {description: EONUM/DPID, bitOffset: 16, bitWidth: 1, access: read-only}
+            USBAEP: {description: USBAEP, bitOffset: 15, bitWidth: 1, access: read-write}
+            MPSIZ: {description: MPSIZ, bitOffset: 0, bitWidth: 11, access: read-write}
+        INT:
+          description: device endpoint-1 interrupt register
+          addressOffset: 0x8
+          resetValue: 0x80
+          fields:
+            TXFE: {description: TXFE, bitOffset: 7, bitWidth: 1, access: read-only}
+            INEPNE: {description: INEPNE, bitOffset: 6, bitWidth: 1, access: read-write}
+            ITTXFE: {description: ITTXFE, bitOffset: 4, bitWidth: 1, access: read-write}
+            TOC: {description: TOC, bitOffset: 3, bitWidth: 1, access: read-write}
+            EPDISD: {description: EPDISD, bitOffset: 1, bitWidth: 1, access: read-write}
+            XFRC: {description: XFRC, bitOffset: 0, bitWidth: 1, access: read-write}
+        TSIZ:
+          description: device endpoint-1 transfer size register
+          addressOffset: 0x10
+          resetValue: 0x0
+          fields:
+            MCNT: {description: Multi count, bitOffset: 29, bitWidth: 2}
+            PKTCNT: {description: Packet count, bitOffset: 19, bitWidth: 10}
+            XFRSIZ: {description: Transfer size, bitOffset: 0, bitWidth: 19}
+        TXFSTS:
+          description: OTG_FS device IN endpoint transmit FIFO status register
+          addressOffset: 0x18
+          access: read-only
+          resetValue: 0x0
+          fields:
+            INEPTFSAV: {description: IN endpoint TxFIFO space available, bitOffset: 0, bitWidth: 16}
+    DOEP%s:
+      description: Device IN endpoint X
+      addressOffset: 0x320
+      dim: 3
+      dimIncrement: 0x20
+      dimIndex: "1-3"
+      registers:
+        CTL:
+          description: device endpoint-1 control register
+          addressOffset: 0x0
+          resetValue: 0x0
+          fields:
+            EPENA: {description: EPENA, bitOffset: 31, bitWidth: 1, access: read-write}
+            EPDIS: {description: EPDIS, bitOffset: 30, bitWidth: 1, access: read-write}
+            SODDFRM: {description: SODDFRM, bitOffset: 29, bitWidth: 1, access: write-only}
+            SD0PID_SEVNFRM: {description: SD0PID/SEVNFRM, bitOffset: 28, bitWidth: 1, access: write-only}
+            SNAK: {description: SNAK, bitOffset: 27, bitWidth: 1, access: write-only}
+            CNAK: {description: CNAK, bitOffset: 26, bitWidth: 1, access: write-only}
+            STALL: {description: STALL handshake, bitOffset: 21, bitWidth: 1, access: read-write}
+            SNPM: {description: SNPM, bitOffset: 20, bitWidth: 1, access: read-write}
+            EPTYP: {description: EPTYP, bitOffset: 18, bitWidth: 2, access: read-write}
+            NAKSTS: {description: NAKSTS, bitOffset: 17, bitWidth: 1, access: read-only}
+            EONUM_DPID: {description: EONUM/DPID, bitOffset: 16, bitWidth: 1, access: read-only}
+            USBAEP: {description: USBAEP, bitOffset: 15, bitWidth: 1, access: read-write}
+            MPSIZ: {description: MPSIZ, bitOffset: 0, bitWidth: 11, access: read-write}
+        INT:
+          description: device endpoint-1 interrupt register
+          addressOffset: 0x8
+          resetValue: 0x80
+          fields:
+            B2BSTUP: {description: B2BSTUP, bitOffset: 6, bitWidth: 1}
+            OTEPDIS: {description: OTEPDIS, bitOffset: 4, bitWidth: 1}
+            STUP: {description: STUP, bitOffset: 3, bitWidth: 1}
+            EPDISD: {description: EPDISD, bitOffset: 1, bitWidth: 1}
+            XFRC: {description: XFRC, bitOffset: 0, bitWidth: 1}
+        TSIZ:
+          description: device OUT endpoint-1 transfer size register
+          addressOffset: 0x10
+          resetValue: 0x0
+          fields:
+            RXDPID_STUPCNT: {description: Received data PID/SETUP packet count, bitOffset: 29, bitWidth: 2}
+            PKTCNT: {description: Packet count, bitOffset: 19, bitWidth: 10}
+            XFRSIZ: {description: Transfer size, bitOffset: 0, bitWidth: 19}

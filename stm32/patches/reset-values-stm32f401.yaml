@@ -1,0 +1,16 @@
+# SPDX-License-Identifier: Apache-2.0
+# source: PWR.CR: the corrections of stm32-rs for the STM32F411 (devices/fields/pwr/pwr_f411.yaml): "Scale 2
+#   mode (reset value)". Users read the same from a STM32F401 (forum of ST). The SVDs had 0, which is a reserved
+#   value of VOS. The SVDs of ST have the same enable bits for Sleep mode for all chips, those of the STM32F407,
+#   where every bit with a field is 1. Here they are inferred from the fields in the same way.
+# status: unverified
+# owner: Ada-Machine-Org
+# devices: stm32f401 stm32f411
+PWR:
+  _modify:
+    CR: {resetValue: 0x00008000}
+RCC:
+  _modify:
+    AHB1LPENR: {resetValue: 0x0061909F}
+    AHB2LPENR: {resetValue: 0x00000080}
+    APB1LPENR: {resetValue: 0x10E2C80F}

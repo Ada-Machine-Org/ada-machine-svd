@@ -1,0 +1,19 @@
+# SPDX-License-Identifier: Apache-2.0
+# source: STMicroelectronics stm32f4xx-hal-driver: "reading RNG_DR register automatically clears RNG_IT_DRDY"
+#   (stm32f4xx_hal_rng.h), CRYP.DOUT is the end of a FIFO (stm32f4xx_hal_cryp.c), and
+#   __HAL_HASH_CLEAR_FLAG writes 0. The SVD had neither.
+# status: unverified
+# owner: Ada-Machine-Org
+# devices: stm32f407
+CRYP:
+  DOUT:
+    _modify:
+      "*": {readAction: modifyExternal}
+HASH:
+  SR:
+    _modify:
+      "DCIS,DINIS": {modifiedWriteValues: zeroToClear}
+RNG:
+  DR:
+    _modify:
+      "*": {readAction: modifyExternal}

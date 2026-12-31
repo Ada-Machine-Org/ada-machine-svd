@@ -1,0 +1,110 @@
+# SPDX-License-Identifier: Apache-2.0
+# source: STMicroelectronics stm32f4xx-hal-driver: OB_BOR_LEVEL3 is 0 and OB_BOR_OFF 3
+#   (stm32f4xx_hal_flash_ex.h), a set MSKx takes the field out of the comparison (RTC_ALARMMASK_* in
+#   stm32f4xx_hal_rtc.h). In SBF, stm32-rs has names that say the opposite of its own descriptions. OPTLOCK:
+#   HAL_FLASH_OB_Unlock. EOP is no error. PWRSAV: SDIO_CLOCK_POWER_SAVE_ENABLE is 1 (stm32f4xx_ll_sdmmc.h); the
+#   names were those of the clock. SMS and TS: TIM_ENCODERMODE_* and TIM_TS_ITR3 in stm32f4xx_hal_tim.h. The
+#   descriptions had been copied from a neighbour, or have the flag in the place of the bit that clears it.
+# status: unverified
+# owner: Ada-Machine-Org
+# devices: stm32f*
+FLASH:
+  OPTCR:
+    BOR_LEV:
+      _replace_enum:
+        BOR_Level3: [0, "Reset threshold level for VBOR3 (around 2.8 V)"]
+        BOR_Level2: [1, "Reset threshold level for VBOR2 (around 2.5 V)"]
+        BOR_Level1: [2, "Reset threshold level for VBOR1 (around 2.2 V)"]
+        BOR_Off: [3, "Reset threshold level for POR/PDR (around 1.7 V)"]
+    OPTLOCK:
+      _read:
+        _replace_enum:
+          Unlocked: [0, "The FLASH_OPTCR register is unlocked"]
+          Locked: [1, "The FLASH_OPTCR register is locked"]
+  SR:
+    EOP:
+      _read:
+        _replace_enum:
+          Inactive: [0, "No operation has completed"]
+          Active: [1, "One or more Flash operations has/have completed successfully"]
+      _write:
+        _replace_enum:
+          Clear: [1, "Clear the end of operation flag"]
+"DMA[12]":
+  LIFCR:
+    CFEIF0: {_replace_enum: {Clear: [1, "Clear the corresponding FEIFx flag"]}}
+    CFEIF1: {_replace_enum: {Clear: [1, "Clear the corresponding FEIFx flag"]}}
+    CFEIF2: {_replace_enum: {Clear: [1, "Clear the corresponding FEIFx flag"]}}
+    CFEIF3: {_replace_enum: {Clear: [1, "Clear the corresponding FEIFx flag"]}}
+  HIFCR:
+    CFEIF4: {_replace_enum: {Clear: [1, "Clear the corresponding FEIFx flag"]}}
+    CFEIF5: {_replace_enum: {Clear: [1, "Clear the corresponding FEIFx flag"]}}
+    CFEIF6: {_replace_enum: {Clear: [1, "Clear the corresponding FEIFx flag"]}}
+    CFEIF7: {_replace_enum: {Clear: [1, "Clear the corresponding FEIFx flag"]}}
+RCC:
+  AHB1RSTR:
+    _modify:
+      DMA1RST: {description: DMA1 reset}
+SDIO:
+  CLKCR:
+    PWRSAV:
+      _replace_enum:
+        Disabled: [0, "SDIO_CK clock is always enabled"]
+        Enabled: [1, "SDIO_CK is only enabled when the bus is active"]
+  STA:
+    RXFIFOF:
+      _replace_enum:
+        NotFull: [0, "Receive FIFO not full"]
+        Full: [1, "Receive FIFO full. When HW Flow Control is enabled, RXFIFOF signals becomes activated 2 words before the FIFO is full."]
+PWR:
+  CSR:
+    SBF:
+      _replace_enum:
+        NotInStandby: [0, "The device has not been in standby mode"]
+        InStandby: [1, "The device has been in standby mode"]
+RTC:
+  "ALRM%sR":
+    MSK4:
+      _replace_enum:
+        NotMask: [0, "The alarm needs the same date or day"]
+        Mask: [1, "Any date and day"]
+    MSK3:
+      _replace_enum:
+        NotMask: [0, "The alarm needs the same hours"]
+        Mask: [1, "Any hour"]
+    MSK2:
+      _replace_enum:
+        NotMask: [0, "The alarm needs the same minutes"]
+        Mask: [1, "Any minute"]
+    MSK1:
+      _replace_enum:
+        NotMask: [0, "The alarm needs the same seconds"]
+        Mask: [1, "Any second"]
+"TIM[1235]":
+  SMCR:
+    SMS:
+      _replace_enum:
+        Disabled: [0, "Slave mode disabled - if CEN = 1 then the prescaler is clocked directly by the internal clock."]
+        Encoder_Mode_1: [1, "Encoder mode 1 - Counter counts up/down on TI1FP1 edge depending on TI2FP2 level."]
+        Encoder_Mode_2: [2, "Encoder mode 2 - Counter counts up/down on TI2FP2 edge depending on TI1FP1 level."]
+        Encoder_Mode_3: [3, "Encoder mode 3 - Counter counts up/down on both TI1FP1 and TI2FP2 edges depending on the level of the other input."]
+        Reset_Mode: [4, "Reset Mode - Rising edge of the selected trigger input (TRGI) reinitializes the counter and generates an update of the registers."]
+        Gated_Mode: [5, "Gated Mode - The counter clock is enabled when the trigger input (TRGI) is high. The counter stops (but is not reset) as soon as the trigger becomes low. Both start and stop of the counter are controlled."]
+        Trigger_Mode: [6, "Trigger Mode - The counter starts at a rising edge of the trigger TRGI (but it is not reset). Only the start of the counter is controlled."]
+        Ext_Clock_Mode: [7, "External Clock Mode 1 - Rising edges of the selected trigger (TRGI) clock the counter."]
+    TS:
+      _replace_enum:
+        ITR0: [0, "Internal Trigger 0 (ITR0)"]
+        ITR1: [1, "Internal Trigger 1 (ITR1)"]
+        ITR2: [2, "Internal Trigger 2 (ITR2)"]
+        ITR3: [3, "Internal Trigger 3 (ITR3)"]
+        TI1F_ED: [4, "TI1 Edge Detector (TI1F_ED)"]
+        TI1FP1: [5, "Filtered Timer Input 1 (TI1FP1)"]
+        TI2FP2: [6, "Filtered Timer Input 2 (TI2FP2)"]
+        ETRF: [7, "External Trigger input (ETRF)"]
+TIM2:
+  _modify:
+    OR: {description: TIM2 option register}
+  OR:
+    _modify:
+      ITR1_RMP: {description: Internal trigger 1 remap}

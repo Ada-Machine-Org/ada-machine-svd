@@ -1,0 +1,179 @@
+# SPDX-License-Identifier: Apache-2.0
+# Made by tools/import_svd.py. Do not edit: corrections go into patches/.
+_add:
+  CR1:
+    description: control register 1
+    addressOffset: 0x0
+    size: 16
+    resetValue: 0x0
+    fields:
+      CKD: {description: Clock division, bitOffset: 8, bitWidth: 2}
+      ARPE: {description: Auto-reload preload enable, bitOffset: 7, bitWidth: 1}
+      OPM: {description: One-pulse mode, bitOffset: 3, bitWidth: 1}
+      URS: {description: Update request source, bitOffset: 2, bitWidth: 1}
+      UDIS: {description: Update disable, bitOffset: 1, bitWidth: 1}
+      CEN: {description: Counter enable, bitOffset: 0, bitWidth: 1}
+  SMCR:
+    description: slave mode control register
+    addressOffset: 0x8
+    size: 16
+    resetValue: 0x0
+    fields:
+      MSM: {description: Master/Slave mode, bitOffset: 7, bitWidth: 1}
+      TS: {description: Trigger selection, bitOffset: 4, bitWidth: 3}
+      SMS: {description: Slave mode selection, bitOffset: 0, bitWidth: 3}
+  DIER:
+    description: DMA/Interrupt enable register
+    addressOffset: 0xc
+    size: 16
+    resetValue: 0x0
+    fields:
+      TIE: {description: Trigger interrupt enable, bitOffset: 6, bitWidth: 1}
+      CC%sIE: {dim: 2, dimIncrement: 0x1, dimIndex: "1-2", description: "Capture/Compare %s interrupt enable", bitOffset: 1, bitWidth: 1}
+      UIE: {description: Update interrupt enable, bitOffset: 0, bitWidth: 1}
+  SR:
+    description: status register
+    addressOffset: 0x10
+    size: 16
+    resetValue: 0x0
+    fields:
+      CC%sOF: {dim: 2, dimIncrement: 0x1, dimIndex: "1-2", description: "Capture/Compare %s overcapture flag", bitOffset: 9, bitWidth: 1, modifiedWriteValues: zeroToClear}
+      TIF: {description: Trigger interrupt flag, bitOffset: 6, bitWidth: 1, modifiedWriteValues: zeroToClear}
+      CC%sIF: {dim: 2, dimIncrement: 0x1, dimIndex: "1-2", description: "Capture/compare %s interrupt flag", bitOffset: 1, bitWidth: 1, modifiedWriteValues: zeroToClear}
+      UIF: {description: Update interrupt flag, bitOffset: 0, bitWidth: 1, modifiedWriteValues: zeroToClear}
+  EGR:
+    description: event generation register
+    addressOffset: 0x14
+    size: 16
+    access: write-only
+    resetValue: 0x0
+    fields:
+      TG: {description: Trigger generation, bitOffset: 6, bitWidth: 1}
+      CC%sG: {dim: 2, dimIncrement: 0x1, dimIndex: "1-2", description: "Capture/compare %s generation", bitOffset: 1, bitWidth: 1}
+      UG: {description: Update generation, bitOffset: 0, bitWidth: 1}
+  CCMR1_Output:
+    description: capture/compare mode register 1 (output mode)
+    addressOffset: 0x18
+    size: 16
+    resetValue: 0x0
+    fields:
+      OC%sM: {dim: 2, dimIncrement: 0x8, dimIndex: "1-2", description: "Output compare %s mode", bitOffset: 4, bitWidth: 3}
+      OC%sPE: {dim: 2, dimIncrement: 0x8, dimIndex: "1-2", description: "Output compare %s preload enable", bitOffset: 3, bitWidth: 1}
+      OC%sFE: {dim: 2, dimIncrement: 0x8, dimIndex: "1-2", description: "Output compare %s fast enable", bitOffset: 2, bitWidth: 1}
+      CC%sS: {dim: 2, dimIncrement: 0x8, dimIndex: "1-2", description: "Capture/Compare %s selection", bitOffset: 0, bitWidth: 2}
+  CCER:
+    description: capture/compare enable register
+    addressOffset: 0x20
+    size: 16
+    resetValue: 0x0
+    fields:
+      CC%sNP: {dim: 2, dimIncrement: 0x4, dimIndex: "1-2", description: "Capture/Compare %s output Polarity", bitOffset: 3, bitWidth: 1}
+      CC%sP: {dim: 2, dimIncrement: 0x4, dimIndex: "1-2", description: "Capture/Compare %s output Polarity", bitOffset: 1, bitWidth: 1}
+      CC%sE: {dim: 2, dimIncrement: 0x4, dimIndex: "1-2", description: "Capture/Compare %s output enable", bitOffset: 0, bitWidth: 1}
+  CCR%s:
+    dim: 2
+    dimIncrement: 0x4
+    dimIndex: "1-2"
+    description: capture/compare register
+    addressOffset: 0x34
+    size: 16
+    resetValue: 0x0
+    fields:
+      CCR: {description: Capture/Compare value, bitOffset: 0, bitWidth: 16, writeConstraint: [0, 65535]}
+CR1:
+  CKD:
+    Div1: [0, "t_DTS = t_CK_INT"]
+    Div2: [1, "t_DTS = 2 × t_CK_INT"]
+    Div4: [2, "t_DTS = 4 × t_CK_INT"]
+  ARPE:
+    Disabled: [0, TIMx_APRR register is not buffered]
+    Enabled: [1, TIMx_APRR register is buffered]
+  OPM:
+    Disabled: [0, Counter is not stopped at update event]
+    Enabled: [1, Counter stops counting at the next update event (clearing the CEN bit)]
+  URS:
+    AnyEvent: [0, "Any of counter overflow/underflow, setting UG, or update through slave mode, generates an update interrupt or DMA request"]
+    CounterOnly: [1, Only counter overflow/underflow generates an update interrupt or DMA request]
+  UDIS:
+    Enabled: [0, Update event enabled]
+    Disabled: [1, Update event disabled]
+  CEN:
+    Disabled: [0, Counter disabled]
+    Enabled: [1, Counter enabled]
+SMCR:
+  MSM:
+    NoSync: [0, No action]
+    Sync: [1, The effect of an event on the trigger input (TRGI) is delayed to allow a perfect synchronization between the current timer and its slaves (through TRGO). It is useful if we want to synchronize several timers on a single external event.]
+  SMS:
+    Disabled: [0, "Slave mode disabled - if CEN = ‘1 then the prescaler is clocked directly by the internal clock."]
+    Reset_Mode: [4, "Reset Mode - Rising edge of the selected trigger input (TRGI) reinitializes the counter and generates an update of the registers."]
+    Gated_Mode: [5, "Gated Mode - The counter clock is enabled when the trigger input (TRGI) is high. The counter stops (but is not reset) as soon as the trigger becomes low. Both start and stop of the counter are controlled."]
+    Trigger_Mode: [6, "Trigger Mode - The counter starts at a rising edge of the trigger TRGI (but it is not reset). Only the start of the counter is controlled."]
+    Ext_Clock_Mode: [7, "External Clock Mode 1 - Rising edges of the selected trigger (TRGI) clock the counter."]
+DIER:
+  TIE:
+    Disabled: [0, Trigger interrupt disabled]
+    Enabled: [1, Trigger interrupt enabled]
+  CC%sIE:
+    Disabled: [0, CCx interrupt disabled]
+    Enabled: [1, CCx interrupt enabled]
+  UIE:
+    Disabled: [0, Update interrupt disabled]
+    Enabled: [1, Update interrupt enabled]
+SR:
+  CC%sOF:
+    _read:
+      NoOvercapture: [0, No overcapture has been detected]
+      Overcapture: [1, The counter value has been captured in TIMx_CCRx register while CCxIF flag was already set]
+    _write:
+      Clear: [0, Clear flag]
+  TIF:
+    _read:
+      NoTrigger: [0, No trigger event occurred]
+      Trigger: [1, Trigger interrupt pending]
+    _write:
+      Clear: [0, Clear flag]
+  CC%sIF:
+    _read:
+      NoMatch: [0, No campture/compare has been detected]
+      Match: [1, "If CC1 is an output: The content of the counter TIMx_CNT matches the content of the TIMx_CCR1 register. If CC1 is an input: The counter value has been captured in TIMx_CCR1 register."]
+    _write:
+      Clear: [0, Clear flag]
+  UIF:
+    _read:
+      NoUpdateOccurred: [0, No update occurred]
+      UpdatePending: [1, Update interrupt pending]
+    _write:
+      Clear: [0, Clear flag]
+EGR:
+  TG:
+    Trigger: [1, The TIF flag is set in TIMx_SR register. Related interrupt or DMA transfer can occur if enabled.]
+  CC%sG:
+    Trigger: [1, "If CC1 is an output: CC1IF flag is set, Corresponding interrupt or DMA request is sent if enabled. If CC1 is an input: The current value of the counter is captured in TIMx_CCR1 register."]
+  UG:
+    Update: [1, Re-initializes the timer counter and generates an update of the registers.]
+CCMR1_Output:
+  OC%sM:
+    Frozen: [0, The comparison between the output compare register TIMx_CCRy and the counter TIMx_CNT has no effect on the outputs]
+    ActiveOnMatch: [1, Set channel to active level on match. OCyREF signal is forced high when the counter matches the capture/compare register]
+    InactiveOnMatch: [2, Set channel to inactive level on match. OCyREF signal is forced low when the counter matches the capture/compare register]
+    Toggle: [3, "OCyREF toggles when TIMx_CNT=TIMx_CCRy"]
+    ForceInactive: [4, OCyREF is forced low]
+    ForceActive: [5, OCyREF is forced high]
+    PwmMode1: [6, "In upcounting, channel is active as long as TIMx_CNT<TIMx_CCRy else inactive. In downcounting, channel is inactive as long as TIMx_CNT>TIMx_CCRy else active"]
+    PwmMode2: [7, Inversely to PwmMode1]
+  OC%sPE:
+    Disabled: [0, Preload register on CCRx disabled. New values written to CCRx are taken into account immediately]
+    Enabled: [1, Preload register on CCRx enabled. Preload value is loaded into active register on each update event]
+  OC%sFE:
+    Disabled: [0, Fast output disabled]
+    Enabled: [1, Fast output enabled]
+  CC%sS:
+    Output: [0, CCx channel is configured as output]
+CCER:
+  CC%sP:
+    RisingEdge: [0, Noninverted/rising edge]
+    FallingEdge: [1, Inverted/falling edge]
+  CC%sE:
+    Disabled: [0, Capture disabled]
+    Enabled: [1, Capture enabled]

@@ -1,0 +1,41 @@
+# SPDX-License-Identifier: Apache-2.0
+# source: STMicroelectronics stm32f4xx-hal-driver: ADC_TRIPLEMODE_ALTERTRIG is 25 (stm32f4xx_hal_adc_ex.h), and
+#   DCMI_FLAG_FNE is "FIFO not empty flag" (stm32f4xx_hal_dcmi.h), as in the SVDs of ST for the STM32H5.
+#   MMS: TIM_TRGO_ENABLE in stm32f4xx_hal_tim.h. TME: CAN_TSR_TME0 in the headers.
+# status: unverified
+# owner: Ada-Machine-Org
+# devices: stm32f407 stm32f446
+ADC_Common:
+  CCR:
+    MULTI:
+      _replace_enum:
+        Independent: [0, "All the ADCs independent: independent mode"]
+        DualRJ: [1, "Dual ADC1 and ADC2, combined regular and injected simultaneous mode"]
+        DualRA: [2, "Dual ADC1 and ADC2, combined regular and alternate trigger mode"]
+        DualJ: [5, "Dual ADC1 and ADC2, injected simultaneous mode only"]
+        DualR: [6, "Dual ADC1 and ADC2, regular simultaneous mode only"]
+        DualI: [7, "Dual ADC1 and ADC2, interleaved mode only"]
+        DualA: [9, "Dual ADC1 and ADC2, alternate trigger mode only"]
+        TripleRJ: [17, "Triple ADC, regular and injected simultaneous mode"]
+        TripleRA: [18, "Triple ADC, regular and alternate trigger mode"]
+        TripleJ: [21, "Triple ADC, injected simultaneous mode only"]
+        TripleR: [22, "Triple ADC, regular simultaneous mode only"]
+        TripleI: [23, "Triple ADC, interleaved mode only"]
+        TripleA: [25, "Triple ADC, alternate trigger mode only"]
+CAN1:
+  TSR:
+    _modify:
+      "TME%s": {description: Transmit mailbox %s empty}
+DCMI:
+  SR:
+    FNE:
+      _replace_enum:
+        Empty: [0, "FIFO empty"]
+        NotEmpty: [1, "FIFO contains valid data"]
+TIM6:
+  CR2:
+    MMS:
+      _replace_enum:
+        Reset: [0, "Use UG bit from TIMx_EGR register"]
+        Enable: [1, "Use CEN bit from TIMx_CR1 register"]
+        Update: [2, "Use the update event"]

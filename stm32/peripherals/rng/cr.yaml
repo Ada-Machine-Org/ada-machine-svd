@@ -1,0 +1,56 @@
+# SPDX-License-Identifier: Apache-2.0
+# Made by tools/import_svd.py. Do not edit: corrections go into patches/.
+_add:
+  CR:
+    description: control register
+    addressOffset: 0x0
+    resetValue: 0x0
+    fields:
+      IE: {description: Interrupt enable, bitOffset: 3, bitWidth: 1}
+      RNGEN: {description: Random number generator enable, bitOffset: 2, bitWidth: 1}
+  SR:
+    description: status register
+    addressOffset: 0x4
+    resetValue: 0x0
+    fields:
+      CEIS: {description: Clock error interrupt status, bitOffset: 5, bitWidth: 1, access: read-write, modifiedWriteValues: zeroToClear}
+      SEIS: {description: Seed error interrupt status, bitOffset: 6, bitWidth: 1, access: read-write, modifiedWriteValues: zeroToClear}
+      SECS: {description: Seed error current status, bitOffset: 2, bitWidth: 1, access: read-only}
+      CECS: {description: Clock error current status, bitOffset: 1, bitWidth: 1, access: read-only}
+      DRDY: {description: Data ready, bitOffset: 0, bitWidth: 1, access: read-only}
+  DR:
+    description: data register
+    addressOffset: 0x8
+    access: read-only
+    resetValue: 0x0
+    fields:
+      RNDATA: {description: Random data, bitOffset: 0, bitWidth: 32, writeConstraint: [0, 4294967295]}
+CR:
+  IE:
+    Disabled: [0, RNG interrupt is disabled]
+    Enabled: [1, RNG interrupt is enabled]
+  RNGEN:
+    Disabled: [0, Random number generator is disabled]
+    Enabled: [1, Random number generator is enabled]
+SR:
+  CEIS:
+    _read:
+      Correct: [0, The RNG clock is correct]
+      Slow: [1, "The RNG has been detected too slow An interrupt is pending if IE = 1 in the RNG_CR register"]
+    _write:
+      Clear: [0, Clear flag]
+  SEIS:
+    _read:
+      NoFault: [0, No faulty sequence detected]
+      Fault: [1, "At least one faulty sequence has been detected. See **SECS** bit description for details. An interrupt is pending if IE = 1 in the RNG_CR register."]
+    _write:
+      Clear: [0, Clear flag]
+  SECS:
+    NoFault: [0, "No faulty sequence has currently been detected. If the SEIS bit is set, this means that a faulty sequence was detected and the situation has been recovered."]
+    Fault: [1, "At least one faulty sequence has been detected - see ref manual for details"]
+  CECS:
+    Correct: [0, "The RNG clock is correct. If the CEIS bit is set, this means that a slow clock was detected and the situation has been recovered."]
+    Slow: [1, The RNG clock is too slow]
+  DRDY:
+    Invalid: [0, "The RNG_DR register is not yet valid, no random data is available"]
+    Valid: [1, "The RNG_DR register contains valid random data. Once the RNG_DR register has been read, this bit returns to 0 until a new random value is generated."]

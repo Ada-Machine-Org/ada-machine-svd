@@ -1,0 +1,75 @@
+# SPDX-License-Identifier: Apache-2.0
+# Made by tools/import_svd.py. Do not edit: corrections go into patches/.
+_add:
+  CEC_CR:
+    description: CEC control register
+    addressOffset: 0x0
+    resetValue: 0x0
+    fields:
+      TXEOM: {description: Tx End Of Message, bitOffset: 2, bitWidth: 1, access: read-only}
+      TXSOM: {description: Tx Start Of Message, bitOffset: 1, bitWidth: 1, access: read-only}
+      CECEN: {description: CEC Enable, bitOffset: 0, bitWidth: 1, access: read-write}
+  CEC_CFGR:
+    description: CEC configuration register
+    addressOffset: 0x4
+    resetValue: 0x0
+    fields:
+      LSTN: {description: Listen mode, bitOffset: 31, bitWidth: 1}
+      OAR: {description: Own addresses configuration, bitOffset: 16, bitWidth: 15}
+      SFTOP: {description: SFT Option Bit, bitOffset: 8, bitWidth: 1}
+      BRDNOGEN: {description: Avoid Error-Bit Generation in Broadcast, bitOffset: 7, bitWidth: 1}
+      LBPEGEN: {description: Generate Error-Bit on Long Bit Period Error, bitOffset: 6, bitWidth: 1}
+      BREGEN: {description: Generate Error-Bit on Bit Rising Error, bitOffset: 5, bitWidth: 1}
+      BRESTP: {description: Rx-Stop on Bit Rising Error, bitOffset: 4, bitWidth: 1}
+      RXTOL: {description: Rx-Tolerance, bitOffset: 3, bitWidth: 1}
+      SFT: {description: Signal Free Time, bitOffset: 0, bitWidth: 3}
+  CEC_TXDR:
+    description: CEC Tx data register
+    addressOffset: 0x8
+    access: write-only
+    resetValue: 0x0
+    fields:
+      TXD: {description: Tx Data register, bitOffset: 0, bitWidth: 8}
+  CEC_RXDR:
+    description: CEC Rx Data Register
+    addressOffset: 0xc
+    access: read-only
+    resetValue: 0x0
+    fields:
+      RXD: {description: Rx Data register, bitOffset: 0, bitWidth: 8}
+  CEC_ISR:
+    description: CEC Interrupt and Status Register
+    addressOffset: 0x10
+    resetValue: 0x0
+    fields:
+      TXACKE: {description: Tx-Missing Acknowledge Error, bitOffset: 12, bitWidth: 1}
+      TXERR: {description: Tx-Error, bitOffset: 11, bitWidth: 1}
+      TXUDR: {description: Tx-Buffer Underrun, bitOffset: 10, bitWidth: 1}
+      TXEND: {description: End of Transmission, bitOffset: 9, bitWidth: 1}
+      TXBR: {description: Tx-Byte Request, bitOffset: 8, bitWidth: 1}
+      ARBLST: {description: Arbitration Lost, bitOffset: 7, bitWidth: 1}
+      RXACKE: {description: Rx-Missing Acknowledge, bitOffset: 6, bitWidth: 1}
+      LBPE: {description: Rx-Long Bit Period Error, bitOffset: 5, bitWidth: 1}
+      SBPE: {description: Rx-Short Bit Period Error, bitOffset: 4, bitWidth: 1}
+      BRE: {description: Rx-Bit Rising Error, bitOffset: 3, bitWidth: 1}
+      RXOVR: {description: Rx-Overrun, bitOffset: 2, bitWidth: 1}
+      RXEND: {description: End Of Reception, bitOffset: 1, bitWidth: 1}
+      RXBR: {description: Rx-Byte Received, bitOffset: 0, bitWidth: 1}
+  CEC_IER:
+    description: CEC interrupt enable register
+    addressOffset: 0x14
+    resetValue: 0x0
+    fields:
+      TXACKIE: {description: Tx-Missing Acknowledge Error Interrupt Enable, bitOffset: 12, bitWidth: 1}
+      TXERRIE: {description: Tx-Error Interrupt Enable, bitOffset: 11, bitWidth: 1}
+      TXUDRIE: {description: Tx-Underrun Interrupt Enable, bitOffset: 10, bitWidth: 1}
+      TXENDIE: {description: Tx-End Of Message Interrupt Enable, bitOffset: 9, bitWidth: 1}
+      TXBRIE: {description: Tx-Byte Request Interrupt Enable, bitOffset: 8, bitWidth: 1}
+      ARBLSTIE: {description: Arbitration Lost Interrupt Enable, bitOffset: 7, bitWidth: 1}
+      RXACKIE: {description: Rx-Missing Acknowledge Error Interrupt Enable, bitOffset: 6, bitWidth: 1}
+      LBPEIE: {description: Long Bit Period Error Interrupt Enable, bitOffset: 5, bitWidth: 1}
+      SBPEIE: {description: Short Bit Period Error Interrupt Enable, bitOffset: 4, bitWidth: 1}
+      BREIE: {description: Bit Rising Error Interrupt Enable, bitOffset: 3, bitWidth: 1}
+      RXOVRIE: {description: Rx-Buffer Overrun Interrupt Enable, bitOffset: 2, bitWidth: 1}
+      RXENDIE: {description: End Of Reception Interrupt Enable, bitOffset: 1, bitWidth: 1}
+      RXBRIE: {description: Rx-Byte Received Interrupt Enable, bitOffset: 0, bitWidth: 1}

@@ -1,0 +1,56 @@
+# SPDX-License-Identifier: Apache-2.0
+# Made by tools/import_svd.py. Do not edit: corrections go into patches/.
+_add:
+  CR:
+    description: control register 1
+    addressOffset: 0x0
+    resetValue: 0x0
+    fields:
+      ENABLE: {description: DCMI enable, bitOffset: 14, bitWidth: 1}
+      EDM: {description: Extended data mode, bitOffset: 10, bitWidth: 2}
+      FCRC: {description: Frame capture rate control, bitOffset: 8, bitWidth: 2}
+      VSPOL: {description: Vertical synchronization polarity, bitOffset: 7, bitWidth: 1}
+      HSPOL: {description: Horizontal synchronization polarity, bitOffset: 6, bitWidth: 1}
+      PCKPOL: {description: Pixel clock polarity, bitOffset: 5, bitWidth: 1}
+      ESS: {description: Embedded synchronization select, bitOffset: 4, bitWidth: 1}
+      JPEG: {description: JPEG format, bitOffset: 3, bitWidth: 1}
+      CROP: {description: Crop feature, bitOffset: 2, bitWidth: 1}
+      CM: {description: Capture mode, bitOffset: 1, bitWidth: 1}
+      CAPTURE: {description: Capture enable, bitOffset: 0, bitWidth: 1}
+CR:
+  ENABLE:
+    Disabled: [0, DCMI disabled]
+    Enabled: [1, DCMI enabled]
+  EDM:
+    BitWidth8: [0, Interface captures 8-bit data on every pixel clock]
+    BitWidth10: [1, Interface captures 10-bit data on every pixel clock]
+    BitWidth12: [2, Interface captures 12-bit data on every pixel clock]
+    BitWidth14: [3, Interface captures 14-bit data on every pixel clock]
+  FCRC:
+    All: [0, All frames are captured]
+    Alternate: [1, "Every alternate frame captured (50% bandwidth reduction)"]
+    OneOfFour: [2, "One frame out of four captured (75% bandwidth reduction)"]
+  VSPOL:
+    ActiveLow: [0, DCMI_VSYNC active low]
+    ActiveHigh: [1, DCMI_VSYNC active high]
+  HSPOL:
+    ActiveLow: [0, DCMI_HSYNC active low]
+    ActiveHigh: [1, DCMI_HSYNC active high]
+  PCKPOL:
+    FallingEdge: [0, Falling edge active]
+    RisingEdge: [1, Rising edge active]
+  ESS:
+    Hardware: [0, Hardware synchronization data capture (frame/line start/stop) is synchronized with the DCMI_HSYNC/DCMI_VSYNC signals]
+    Embedded: [1, Embedded synchronization data capture is synchronized with synchronization codes embedded in the data flow]
+  JPEG:
+    Uncompressed: [0, Uncompressed video format]
+    JPEG: [1, This bit is used for JPEG data transfers. The DCMI_HSYNC signal is used as data enable. The crop and embedded synchronization features (ESS bit) cannot be used in this mode]
+  CROP:
+    Full: [0, The full image is captured. In this case the total number of bytes in an image frame must be a multiple of four]
+    Cropped: [1, "Only the data inside the window specified by the crop register is captured. If the size of the crop window exceeds the picture size, then only the picture size is captured"]
+  CM:
+    Continuous: [0, "Continuous grab mode - The received data are transferred into the destination memory through the DMA. The buffer location and mode (linear or circular buffer) is controlled through the system DMA"]
+    Snapshot: [1, "Snapshot mode (single frame) - Once activated, the interface waits for the start of frame and then transfers a single frame through the DMA. At the end of the frame, the CAPTURE bit is automatically reset"]
+  CAPTURE:
+    Disabled: [0, Capture disabled]
+    Enabled: [1, Capture enabled]

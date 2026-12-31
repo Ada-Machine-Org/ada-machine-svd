@@ -1,0 +1,76 @@
+# SPDX-License-Identifier: Apache-2.0
+# Made by tools/import_svd.py. Do not edit: corrections go into patches/.
+_add:
+  CR:
+    description: control register
+    addressOffset: 0x0
+    resetValue: 0x0
+    fields:
+      INIT: {description: Initialize message digest calculation, bitOffset: 2, bitWidth: 1, access: write-only}
+      DMAE: {description: DMA enable, bitOffset: 3, bitWidth: 1, access: read-write}
+      DATATYPE: {description: Data type selection, bitOffset: 4, bitWidth: 2, access: read-write}
+      MODE: {description: Mode selection, bitOffset: 6, bitWidth: 1, access: read-write}
+      ALGO0: {description: Algorithm selection, bitOffset: 7, bitWidth: 1, access: read-write}
+      NBW: {description: Number of words already pushed, bitOffset: 8, bitWidth: 4, access: read-only}
+      DINNE: {description: DIN not empty, bitOffset: 12, bitWidth: 1, access: read-only}
+      MDMAT: {description: Multiple DMA Transfers, bitOffset: 13, bitWidth: 1, access: read-write}
+      LKEY: {description: Long key selection, bitOffset: 16, bitWidth: 1, access: read-write}
+      ALGO1: {description: ALGO, bitOffset: 18, bitWidth: 1, access: read-write}
+  DIN:
+    description: data input register
+    addressOffset: 0x4
+    resetValue: 0x0
+    fields:
+      DATAIN: {description: Data input, bitOffset: 0, bitWidth: 32}
+  STR:
+    description: start register
+    addressOffset: 0x8
+    resetValue: 0x0
+    fields:
+      DCAL: {description: Digest calculation, bitOffset: 8, bitWidth: 1, access: write-only}
+      NBLW: {description: Number of valid bits in the last word of the message, bitOffset: 0, bitWidth: 5, access: read-write}
+  HR%s:
+    dim: 5
+    dimIncrement: 0x4
+    dimIndex: "0-4"
+    description: digest registers
+    addressOffset: 0xc
+    access: read-only
+    resetValue: 0x0
+    fields:
+      H: {description: H0, bitOffset: 0, bitWidth: 32}
+  IMR:
+    description: interrupt enable register
+    addressOffset: 0x20
+    resetValue: 0x0
+    fields:
+      DCIE: {description: Digest calculation completion interrupt enable, bitOffset: 1, bitWidth: 1}
+      DINIE: {description: Data input interrupt enable, bitOffset: 0, bitWidth: 1}
+  SR:
+    description: status register
+    addressOffset: 0x24
+    resetValue: 0x1
+    fields:
+      BUSY: {description: Busy bit, bitOffset: 3, bitWidth: 1, access: read-only}
+      DMAS: {description: DMA Status, bitOffset: 2, bitWidth: 1, access: read-only}
+      DCIS: {description: Digest calculation completion interrupt status, bitOffset: 1, bitWidth: 1, access: read-write}
+      DINIS: {description: Data input interrupt status, bitOffset: 0, bitWidth: 1, access: read-write}
+  CSR%s:
+    dim: 54
+    dimIncrement: 0x4
+    dimIndex: "0-53"
+    description: context swap registers
+    addressOffset: 0xf8
+    resetValue: 0x0
+    fields:
+      CSR: {description: CSR0, bitOffset: 0, bitWidth: 32}
+  HASH_HR%s:
+    dim: 8
+    dimIncrement: 0x4
+    dimIndex: "0-7"
+    description: "HASH digest register %s"
+    addressOffset: 0x310
+    access: read-only
+    resetValue: 0x0
+    fields:
+      H: {description: H0, bitOffset: 0, bitWidth: 32}

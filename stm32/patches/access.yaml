@@ -1,0 +1,35 @@
+# SPDX-License-Identifier: Apache-2.0
+# source: SWS: the SVDs of ST before the corrections of stm32-rs, which merge two read-only fields into one that
+#   is not. CMPCR: STMicroelectronics stm32f4xx-hal-driver, HAL_EnableCompensationCell writes CMP_PD. SHPF and
+#   PTXFSAVL are states like their neighbours, and ST's code only reads them. EPDIS was read-only like EPENA
+#   before stm32-rs corrected that one; in the other USB controller both can be written, and there the four
+#   commands of DCTL are write-only, with the same code for both (stm32f4xx_ll_usb.c).
+# status: unverified
+# owner: Ada-Machine-Org
+# devices: stm32f*
+RCC:
+  CFGR:
+    _modify:
+      SWS: {access: read-only}
+RTC:
+  ISR:
+    _modify:
+      SHPF: {access: read-only}
+SYSCFG:
+  _modify:
+    CMPCR: {access: read-write}
+OTG_FS_DEVICE:
+  DCTL:
+    _modify:
+      "SGINAK,CGINAK,SGONAK,CGONAK": {access: write-only}
+  _clusters:
+    DIEP0:
+      CTL:
+        _modify:
+          EPDIS: {access: read-write}
+"OTG_*_HOST":
+  _modify:
+    HPTXSTS: {access: read-only}
+  HPTXSTS:
+    _modify:
+      PTXFSAVL: {access: read-only}

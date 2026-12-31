@@ -1,0 +1,88 @@
+# SPDX-License-Identifier: Apache-2.0
+# Made by tools/import_svd.py. Do not edit: corrections go into patches/.
+_add:
+  CR:
+    description: Control register
+    addressOffset: 0x0
+    resetValue: 0x0
+    fields:
+      SPDIFEN: {description: Peripheral Block Enable, bitOffset: 0, bitWidth: 2}
+      RXDMAEN: {description: Receiver DMA ENable for data flow, bitOffset: 2, bitWidth: 1}
+      RXSTEO: {description: STerEO Mode, bitOffset: 3, bitWidth: 1}
+      DRFMT: {description: RX Data format, bitOffset: 4, bitWidth: 2}
+      PMSK: {description: Mask Parity error bit, bitOffset: 6, bitWidth: 1}
+      VMSK: {description: Mask of Validity bit, bitOffset: 7, bitWidth: 1}
+      CUMSK: {description: Mask of channel status and user bits, bitOffset: 8, bitWidth: 1}
+      PTMSK: {description: Mask of Preamble Type bits, bitOffset: 9, bitWidth: 1}
+      CBDMAEN: {description: Control Buffer DMA ENable for control flow, bitOffset: 10, bitWidth: 1}
+      CHSEL: {description: Channel Selection, bitOffset: 11, bitWidth: 1}
+      NBTR: {description: Maximum allowed re-tries during synchronization phase, bitOffset: 12, bitWidth: 2}
+      WFA: {description: Wait For Activity, bitOffset: 14, bitWidth: 1}
+      INSEL: {description: input selection, bitOffset: 16, bitWidth: 3}
+  IMR:
+    description: Interrupt mask register
+    addressOffset: 0x4
+    resetValue: 0x0
+    fields:
+      RXNEIE: {description: RXNE interrupt enable, bitOffset: 0, bitWidth: 1}
+      CSRNEIE: {description: Control Buffer Ready Interrupt Enable, bitOffset: 1, bitWidth: 1}
+      PERRIE: {description: Parity error interrupt enable, bitOffset: 2, bitWidth: 1}
+      OVRIE: {description: Overrun error Interrupt Enable, bitOffset: 3, bitWidth: 1}
+      SBLKIE: {description: Synchronization Block Detected Interrupt Enable, bitOffset: 4, bitWidth: 1}
+      SYNCDIE: {description: Synchronization Done, bitOffset: 5, bitWidth: 1}
+      IFEIE: {description: Serial Interface Error Interrupt Enable, bitOffset: 6, bitWidth: 1}
+  SR:
+    description: Status register
+    addressOffset: 0x8
+    access: read-only
+    resetValue: 0x0
+    fields:
+      RXNE: {description: Read data register not empty, bitOffset: 0, bitWidth: 1}
+      CSRNE: {description: Control Buffer register is not empty, bitOffset: 1, bitWidth: 1}
+      PERR: {description: Parity error, bitOffset: 2, bitWidth: 1}
+      OVR: {description: Overrun error, bitOffset: 3, bitWidth: 1}
+      SBD: {description: Synchronization Block Detected, bitOffset: 4, bitWidth: 1}
+      SYNCD: {description: Synchronization Done, bitOffset: 5, bitWidth: 1}
+      FERR: {description: Framing error, bitOffset: 6, bitWidth: 1}
+      SERR: {description: Synchronization error, bitOffset: 7, bitWidth: 1}
+      TERR: {description: Time-out error, bitOffset: 8, bitWidth: 1}
+      WIDTH5: {description: Duration of 5 symbols counted with SPDIF_CLK, bitOffset: 16, bitWidth: 15}
+  IFCR:
+    description: Interrupt Flag Clear register
+    addressOffset: 0xc
+    access: write-only
+    resetValue: 0x0
+    fields:
+      PERRCF: {description: Clears the Parity error flag, bitOffset: 2, bitWidth: 1}
+      OVRCF: {description: Clears the Overrun error flag, bitOffset: 3, bitWidth: 1}
+      SBDCF: {description: Clears the Synchronization Block Detected flag, bitOffset: 4, bitWidth: 1}
+      SYNCDCF: {description: Clears the Synchronization Done flag, bitOffset: 5, bitWidth: 1}
+  DR:
+    description: Data input register
+    addressOffset: 0x10
+    access: read-only
+    resetValue: 0x0
+    fields:
+      DR: {description: Parity Error bit, bitOffset: 0, bitWidth: 24}
+      PE: {description: Parity Error bit, bitOffset: 24, bitWidth: 1}
+      V: {description: Validity bit, bitOffset: 25, bitWidth: 1}
+      U: {description: User bit, bitOffset: 26, bitWidth: 1}
+      C: {description: Channel Status bit, bitOffset: 27, bitWidth: 1}
+      PT: {description: Preamble Type, bitOffset: 28, bitWidth: 2}
+  CSR:
+    description: Channel Status register
+    addressOffset: 0x14
+    access: read-only
+    resetValue: 0x0
+    fields:
+      USR: {description: User data information, bitOffset: 0, bitWidth: 16}
+      CS: {description: Channel A status information, bitOffset: 16, bitWidth: 8}
+      SOB: {description: Start Of Block, bitOffset: 24, bitWidth: 1}
+  DIR:
+    description: Debug Information register
+    addressOffset: 0x18
+    access: read-only
+    resetValue: 0x0
+    fields:
+      THI: {description: Threshold HIGH, bitOffset: 0, bitWidth: 13}
+      TLO: {description: Threshold LOW, bitOffset: 16, bitWidth: 13}

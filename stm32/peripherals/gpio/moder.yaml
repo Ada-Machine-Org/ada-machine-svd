@@ -1,0 +1,26 @@
+# SPDX-License-Identifier: Apache-2.0
+# Made by tools/import_svd.py. Do not edit: corrections go into patches/.
+_add:
+  MODER:
+    description: GPIO port mode register
+    addressOffset: 0x0
+    resetValue: 0x0
+    fields:
+      MODER%s: {dim: 16, dimIncrement: 0x2, dimIndex: "0-15", description: "Port x configuration pin %s", bitOffset: 0, bitWidth: 2}
+  PUPDR:
+    description: GPIO port pull-up/pull-down register
+    addressOffset: 0xc
+    resetValue: 0x0
+    fields:
+      PUPDR%s: {dim: 16, dimIncrement: 0x2, dimIndex: "0-15", description: "Port x configuration pin %s", bitOffset: 0, bitWidth: 2}
+MODER:
+  MODER%s:
+    Input: [0, Input mode (reset state)]
+    Output: [1, General purpose output mode]
+    Alternate: [2, Alternate function mode]
+    Analog: [3, Analog mode]
+PUPDR:
+  PUPDR%s:
+    Floating: [0, "No pull-up, pull-down"]
+    PullUp: [1, Pull-up]
+    PullDown: [2, Pull-down]

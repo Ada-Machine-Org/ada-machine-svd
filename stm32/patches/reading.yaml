@@ -1,0 +1,67 @@
+# SPDX-License-Identifier: Apache-2.0
+# source: STMicroelectronics stm32f4xx-hal-driver. Reading SR and then DR clears PE, FE, NF, ORE and IDLE of a
+#   USART, reading DR also RXNE (stm32f4xx_hal_uart.h). SPI and I2S: OVR goes away when DR and then SR is read,
+#   UDR and FRE when SR is read, MODF when SR is read and then CR1 written (stm32f4xx_hal_spi.h,
+#   stm32f4xx_hal_i2s.h, stm32f4xx_ll_spi.h). I2C: ADDR when SR1 and then SR2 is read, STOPF when SR1 is read
+#   and then CR1 written (stm32f4xx_hal_i2c.h). Reading SSR or TR of the RTC locks the others until DR is read
+#   (stm32f4xx_ll_rtc.h). SDIO.FIFO and GRXSTSP take something out of a FIFO, as their descriptions in the SVD
+#   say. That reading ADC.DR clears EOC, DR of SPI and I2C RXNE, and TIM.CCR the flag of the capture, and that
+#   SB, BTF and ADD10 go away after reading SR1 and using DR, is general knowledge about these chips. The SVD
+#   had no readAction for them, so SPARK could take a read for one without effect.
+# status: unverified
+# owner: Ada-Machine-Org
+# devices: stm32f*
+USART1:
+  SR:
+    _modify:
+      "PE,FE,NF,ORE,IDLE": {readAction: modifyExternal}
+  DR:
+    _modify:
+      DR: {readAction: modifyExternal}
+SPI1:
+  SR:
+    _modify:
+      "OVR,MODF,UDR,FRE": {readAction: modifyExternal}
+  "DR,DR8":
+    _modify:
+      DR: {readAction: modifyExternal}
+I2C1:
+  SR1:
+    _modify:
+      "SB,ADDR,BTF,ADD10,STOPF": {readAction: modifyExternal}
+  SR2:
+    _modify:
+      "*": {readAction: modifyExternal}
+  DR:
+    _modify:
+      DR: {readAction: modifyExternal}
+ADC1:
+  DR:
+    _modify:
+      DATA: {readAction: modifyExternal}
+SDIO:
+  FIFO:
+    _modify:
+      FIFOData: {readAction: modifyExternal}
+RTC:
+  TR:
+    _modify:
+      "*": {readAction: modifyExternal}
+  SSR:
+    _modify:
+      "*": {readAction: modifyExternal}
+  DR:
+    _modify:
+      "*": {readAction: modifyExternal}
+"TIM[1235],TIM9,TIM1[01]":
+  "CCR%s":
+    _modify:
+      CCR: {readAction: modifyExternal}
+"TIM[1235]":
+  DMAR:
+    _modify:
+      DMAB: {readAction: modifyExternal}
+OTG_FS_GLOBAL:
+  "GRXSTSP_*":
+    _modify:
+      "*": {readAction: modifyExternal}

@@ -12,6 +12,7 @@ name the device. Needs svdtools (see tools/tools.env) and PyYAML, "check" also
 xmllint.
 """
 import argparse
+import collections
 import concurrent.futures
 import datetime
 import fnmatch
@@ -37,20 +38,23 @@ class Failed(Exception):
 
 
 #  What svdtools knows. It says nothing about a key that it doesn't know
+#  svdtools takes modifiedWriteValues and readAction of a register, and headerStructName, but does nothing with
+#  them. The tools here don't look at size, access and resetValue of a cluster
 KEYS_OF = {
     'peripheral': 'name description groupName baseAddress addressBlock addressBlocks derivedFrom interrupts '
-                  'registers displayName version headerStructName',
+                  'registers displayName version',
     'register': 'name description alternateGroup alternateRegister addressOffset size access resetValue '
-                'resetMask fields derivedFrom displayName modifiedWriteValues readAction',
-    'field': 'name description bitOffset bitWidth access derivedFrom modifiedWriteValues readAction',
-    'cluster': 'name description addressOffset registers derivedFrom headerStructName size access resetValue',
+                'resetMask fields derivedFrom displayName writeConstraint dim dimIncrement dimIndex',
+    'field': 'name description bitOffset bitWidth access derivedFrom modifiedWriteValues readAction writeConstraint '
+             'dim dimIncrement dimIndex',
+    'cluster': 'name description addressOffset registers derivedFrom dim dimIncrement dimIndex',
     'interrupt': 'name description value',
     'device': 'vendor vendorID name series version description licenseText cpu addressUnitBits width size '
               'access resetValue resetMask'}
 KEYS_OF = {k: set(v.split()) for k, v in KEYS_OF.items()}
 COMMANDS = {'_svd', '_include', '_add', '_modify', '_delete', '_clusters', '_interrupts', '_registers',
             '_peripherals', '_replace_enum', '_copy', '_derive', '_rebase', '_strip', '_strip_end', '_prefix',
-            '_suffix', '_array', '_cluster', '_merge', '_split', '_clear_fields', '_write_constraint'}
+            '_suffix', '_read', '_write', '_array', '_cluster', '_merge', '_split', '_clear_fields', '_write_constraint'}
 
 
 def header(path, chips):
@@ -190,6 +194,7 @@ class Family:
         for p in self.patches[dev]:
             before = fragments.peripherals(root)
             self.deleted(p, before)
+            self.modified(p, before)
             with tempfile.TemporaryDirectory() as t:
                 fragments.write(f'{t}/in.svd', root)
                 with open(f'{t}/patch.yaml', 'w', encoding='utf-8') as f:
@@ -235,6 +240,27 @@ class Family:
                 parts(y, [i for p in mine for i in (before[p['derivedFrom']] if p['derivedFrom'] else p)[
                     'registers'].items()], f'{k}.', [i for p in mine for i in p['interrupts']])
 
+    def modified(self, path, before):
+        """svdtools says nothing either if a peripheral or an interrupt to modify is not there"""
+        def interrupts(names, pers, where):
+            for n in names or ():
+                if not any(n in p['interrupts'] for p in pers):
+                    raise Failed(f'{path}: no interrupt {where}{n} to modify')
+
+        x = load(path) or {}
+        what = dict(x.get('_modify') or {})
+        what.update(what.pop('_peripherals', None) or {})
+        have = [*before, *(x.get('_copy') or {})]
+        for k, y in what.items():
+            if k not in KEYS_OF['device']:
+                for one in k.split(','):
+                    if not matches(have, one):
+                        raise Failed(f'{path}: no {one} to modify')
+                interrupts((y or {}).get('interrupts'), [before[p] for p in matches(before, k)], f'{k}.')
+        for k, y in x.items():
+            if k[0] != '_' and isinstance(y, dict):
+                interrupts((y.get('_modify') or {}).get('_interrupts'), [before[p] for p in matches(before, k)], f'{k}.')
+
     def unused(self):
         """Fragments that no device includes"""
         used = set()
@@ -263,9 +289,44 @@ def build(names, directory):
         return list(pool.map(one, todo))
 
 
+def elements(things, offset='addressOffset'):
+    """Registers, clusters or fields as a dict, with every element of an array"""
+    out = {}
+    for n, x in things.items():
+        if not x.get('dim'):
+            out[n] = x
+            continue
+        step, index = x['dimIncrement'], x['dimIndex'] or f'0-{x["dim"] - 1}'
+        if re.fullmatch(r'\d+-\d+', index):
+            first, last = map(int, index.split('-'))
+            index = ','.join(map(str, range(first, last + 1)))
+        names = [n.replace('[%s]', i).replace('%s', i) for i in index.split(',')]
+        if len(names) != x['dim'] or len(set(names)) != len(names):
+            raise Failed(f'{n}: dim is {x["dim"]}, dimIndex {index}')
+        for i, name in enumerate(names):
+            if name in out or name in things:
+                raise Failed(f'{n}: there is a {name} too')
+            out[name] = {**x, 'dim': None, offset: x[offset] + i * step}
+            if x.get('alternateRegister'):
+                number = index.split(',')[i]
+                out[name]['alternateRegister'] = x['alternateRegister'].replace('[%s]', number).replace('%s', number)
+    return out
+
+
 def plausible(path):
     """What the schema can't say: fields inside their register and not over another"""
     out, root = [], fragments.read(path)
+
+    def tree(x, where):
+        where += [x.findtext('name')] if x.find('name') is not None else []
+        if x.get('derivedFrom') and x.tag != 'peripheral':
+            out.append(f'{".".join(where)}: {x.tag} derived from {x.get("derivedFrom")}, only a peripheral can be')
+        names = collections.Counter((c.tag, c.findtext('name')) for c in x if c.find('name') is not None)
+        out.extend(f'{".".join(where)}: {tag} {n} is there twice' for (tag, n), i in names.items() if i > 1)
+        for c in x:
+            tree(c, where[:])
+    for x in root.iter('peripheral'):
+        tree(x, [])
     pers = fragments.peripherals(root)
     #  Two names for one interrupt are fine (TCA0_OVF, TCA0_LUNF), but not one name for two
     numbers, owners = {}, {}
@@ -273,23 +334,38 @@ def plausible(path):
         for n, i in x['interrupts'].items():
             if numbers.setdefault(n, i['value']) != i['value']:
                 out.append(f'interrupt {n} is {numbers[n]} and {i["value"]}')
-            if owners.setdefault(i['value'], p) != p:
-                out.append(f'interrupt {i["value"]} is in {owners[i["value"]]} and {p}')
+            other, name = owners.setdefault(i['value'], (p, n))
+            if other != p and name != n:            # Peripherals may share one
+                out.append(f'interrupt {i["value"]} is {name} of {other} and {n} of {p}')
         if x['derivedFrom']:
             if x['derivedFrom'] not in pers:
                 out.append(f'{p} is derived from nothing')
             continue
-        blocks = [('', 0, x['registers'])]
-        for n, c in x['registers'].items():
-            if c.get('cluster'):
-                blocks.append((f'{n}.', c['addressOffset'], c['registers']))
-        for before, at, registers in blocks:
+        #  Two clusters that begin at the same address are two views of it (TCA0.SINGLE, TCA0.SPLIT). All others,
+        #  and the elements of an array, must not lie over each other
+        plain, views = {}, []
+        things = elements(x['registers'])
+        starts = [c['addressOffset'] for c in things.values() if c.get('cluster') and c['dimIncrement'] is None]
+        for n, c in things.items():
+            if not c.get('cluster'):
+                plain[n] = c
+                continue
+            mine = elements(c['registers'])
+            inside = {f'{n}.{m}': {**r, 'addressOffset': c['addressOffset'] + r['addressOffset'],
+                                   'alternateRegister': f'{n}.{r["alternateRegister"]}'
+                                   if r['alternateRegister'] in mine else r['alternateRegister']}
+                      for m, r in mine.items()}
+            if c['dimIncrement'] is None and starts.count(c['addressOffset']) > 1:
+                views.append((c['addressOffset'], inside))
+            else:
+                plain.update(inside)
+        together = [{**plain, **v} for _, v in views] + [{**v, **w} for i, (a, v) in enumerate(views)
+                                                         for b, w in views[:i] if a != b]
+        for registers in together or [plain]:
             taken = {}
             for n, r in registers.items():
-                if r.get('cluster'):
-                    continue
-                where, size = f'{p}.{before}{n}', r['size'] // 8
-                if at + r['addressOffset'] + size > sum(x['block'] or (0, 0)):
+                where, size = f'{p}.{n}', r['size'] // 8
+                if r['addressOffset'] + size > sum(x['block'] or (0, 0)):
                     out.append(f'{where} is outside of the address block')
                 if (r['resetValue'] or 0) >> r['size']:
                     out.append(f'{where}: the reset value is too large')
@@ -297,20 +373,23 @@ def plausible(path):
                     out.append(f'{where}: there is no {r["alternateRegister"]}')
                 for m in sorted({m for a in range(r['addressOffset'], r['addressOffset'] + size)
                                  for m in taken.get(a, ())}):
-                    if r['alternateRegister'] != m and registers[m]['alternateRegister'] != n:
+                    other = registers[m]['alternateRegister']
+                    if r['alternateRegister'] not in (m, other or m) and other != n:
                         out.append(f'{where} is over {m} without alternateRegister')
                 for a in range(r['addressOffset'], r['addressOffset'] + size):
                     taken.setdefault(a, []).append(n)
                 used = 0
-                for f, y in r['fields'].items():
+                for f, y in elements(r['fields'], 'bitOffset').items():
+                    if r['access'] in ('read-only', 'write-only') and y['access'] not in (None, r['access']):
+                        out.append(f'{where}.{f} is {y["access"]}, but the register {r["access"]}')
                     mask = (1 << y['bitWidth']) - 1 << y['bitOffset']
                     if mask >> r['size']:
                         out.append(f'{where}.{f} is outside of the register')
                     if used & mask:
                         out.append(f'{where}.{f} is over another field')
                     used |= mask
-                    for v, (value, _) in y['values'].items():
-                        if value >> y['bitWidth']:
+                    for v, (value, _) in (i for u in ('values', '_read', '_write') for i in y[u].items()):
+                        if value > 0 and value >> y['bitWidth']:
                             out.append(f'{where}.{f}: value {v} is too large')
     #  regs, io and RAM follow each other, and there is flash at 0
     spaces = {}
@@ -322,7 +401,7 @@ def plausible(path):
             out.append(f'data space: {a:#x} with {size:#x} bytes, and then {b:#x}')
     if spaces and min((m[0] for m in spaces.get('flash', ())), default=1):
         out.append('no flash at 0')
-    return [f'{os.path.basename(path)}: {x}' for x in out]
+    return [f'{os.path.basename(path)}: {x}' for x in dict.fromkeys(out)]
 
 
 def check(directory):
@@ -353,9 +432,9 @@ def check(directory):
     def one(path):
         try:
             run(['svdtools', 'convert', path, path[:-4] + '.json', '--expand'])
+            return plausible(path)
         except Failed as e:
-            return [str(e)]
-        return plausible(path)
+            return [f'{os.path.basename(path)}: {e}']
     with concurrent.futures.ThreadPoolExecutor(os.cpu_count()) as pool:
         for out in pool.map(one, paths):
             bad += out

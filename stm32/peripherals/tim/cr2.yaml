@@ -1,0 +1,190 @@
+# SPDX-License-Identifier: Apache-2.0
+# Made by tools/import_svd.py. Do not edit: corrections go into patches/.
+_add:
+  CR2:
+    description: control register 2
+    addressOffset: 0x4
+    size: 16
+    resetValue: 0x0
+    fields:
+      OIS%s: {dim: 4, dimIncrement: 0x2, dimIndex: "1-4", description: "Output Idle state (OC%s output)", bitOffset: 8, bitWidth: 1}
+      OIS%sN: {dim: 3, dimIncrement: 0x2, dimIndex: "1-3", description: "Output Idle state (OC%sN output)", bitOffset: 9, bitWidth: 1}
+      TI1S: {description: TI1 selection, bitOffset: 7, bitWidth: 1}
+      MMS: {description: Master mode selection, bitOffset: 4, bitWidth: 3}
+      CCDS: {description: Capture/compare DMA selection, bitOffset: 3, bitWidth: 1}
+      CCUS: {description: Capture/compare control update selection, bitOffset: 2, bitWidth: 1}
+      CCPC: {description: Capture/compare preloaded control, bitOffset: 0, bitWidth: 1}
+  SR:
+    description: status register
+    addressOffset: 0x10
+    size: 16
+    resetValue: 0x0
+    fields:
+      CC%sOF: {dim: 4, dimIncrement: 0x1, dimIndex: "1-4", description: "Capture/Compare %s overcapture flag", bitOffset: 9, bitWidth: 1, modifiedWriteValues: zeroToClear}
+      BIF: {description: Break interrupt flag, bitOffset: 7, bitWidth: 1, modifiedWriteValues: zeroToClear}
+      TIF: {description: Trigger interrupt flag, bitOffset: 6, bitWidth: 1, modifiedWriteValues: zeroToClear}
+      COMIF: {description: COM interrupt flag, bitOffset: 5, bitWidth: 1, modifiedWriteValues: zeroToClear}
+      CC%sIF: {dim: 4, dimIncrement: 0x1, dimIndex: "1-4", description: "Capture/compare %s interrupt flag", bitOffset: 1, bitWidth: 1, modifiedWriteValues: zeroToClear}
+      UIF: {description: Update interrupt flag, bitOffset: 0, bitWidth: 1, modifiedWriteValues: zeroToClear}
+  EGR:
+    description: event generation register
+    addressOffset: 0x14
+    size: 16
+    access: write-only
+    resetValue: 0x0
+    fields:
+      BG: {description: Break generation, bitOffset: 7, bitWidth: 1}
+      TG: {description: Trigger generation, bitOffset: 6, bitWidth: 1}
+      COMG: {description: Capture/Compare control update generation, bitOffset: 5, bitWidth: 1}
+      CC%sG: {dim: 4, dimIncrement: 0x1, dimIndex: "1-4", description: "Capture/compare %s generation", bitOffset: 1, bitWidth: 1}
+      UG: {description: Update generation, bitOffset: 0, bitWidth: 1}
+  CCER:
+    description: capture/compare enable register
+    addressOffset: 0x20
+    size: 16
+    resetValue: 0x0
+    fields:
+      CC%sP: {dim: 4, dimIncrement: 0x4, dimIndex: "1-4", description: "Capture/Compare %s output Polarity", bitOffset: 1, bitWidth: 1}
+      CC%sE: {dim: 4, dimIncrement: 0x4, dimIndex: "1-4", description: "Capture/Compare %s output enable", bitOffset: 0, bitWidth: 1}
+      CC%sNP: {dim: 3, dimIncrement: 0x4, dimIndex: "1-3", description: "Capture/Compare %s output Polarity", bitOffset: 3, bitWidth: 1}
+      CC%sNE: {dim: 3, dimIncrement: 0x4, dimIndex: "1-3", description: "Capture/Compare %s complementary output enable", bitOffset: 2, bitWidth: 1}
+  DMAR:
+    description: DMA address for full transfer
+    addressOffset: 0x4c
+    resetValue: 0x0
+    fields:
+      DMAB: {description: DMA register for burst accesses, bitOffset: 0, bitWidth: 32}
+  RCR:
+    description: repetition counter register
+    addressOffset: 0x30
+    size: 16
+    resetValue: 0x0
+    fields:
+      REP: {description: Repetition counter value, bitOffset: 0, bitWidth: 8, writeConstraint: [0, 255]}
+  BDTR:
+    description: break and dead-time register
+    addressOffset: 0x44
+    size: 16
+    resetValue: 0x0
+    fields:
+      MOE: {description: Main output enable, bitOffset: 15, bitWidth: 1}
+      AOE: {description: Automatic output enable, bitOffset: 14, bitWidth: 1}
+      BKP: {description: Break polarity, bitOffset: 13, bitWidth: 1}
+      BKE: {description: Break enable, bitOffset: 12, bitWidth: 1}
+      OSSR: {description: Off-state selection for Run mode, bitOffset: 11, bitWidth: 1}
+      OSSI: {description: Off-state selection for Idle mode, bitOffset: 10, bitWidth: 1}
+      LOCK: {description: Lock configuration, bitOffset: 8, bitWidth: 2}
+      DTG: {description: Dead-time generator setup, bitOffset: 0, bitWidth: 8, writeConstraint: [0, 255]}
+CR2:
+  OIS%s:
+    Reset: [0, "OCx=0 (after a dead-time if OCx(N) is implemented) when MOE=0"]
+    Set: [1, "OCx=1 (after a dead-time if OCx(N) is implemented) when MOE=0"]
+  OIS%sN:
+    Reset: [0, "OCxN=0 after a dead-time when MOE=0"]
+    Set: [1, "OCxN=1 after a dead-time when MOE=0"]
+  TI1S:
+    Normal: [0, The TIMx_CH1 pin is connected to TI1 input]
+    XOR: [1, "The TIMx_CH1, CH2, CH3 pins are connected to TI1 input"]
+  MMS:
+    Reset: [0, The UG bit from the TIMx_EGR register is used as trigger output]
+    Enable: [1, "The counter enable signal, CNT_EN, is used as trigger output"]
+    Update: [2, The update event is selected as trigger output]
+    ComparePulse: [3, "The trigger output send a positive pulse when the CC1IF flag it to be set, as soon as a capture or a compare match occurred"]
+    CompareOC1: [4, OC1REF signal is used as trigger output]
+    CompareOC2: [5, OC2REF signal is used as trigger output]
+    CompareOC3: [6, OC3REF signal is used as trigger output]
+    CompareOC4: [7, OC4REF signal is used as trigger output]
+  CCDS:
+    OnCompare: [0, CCx DMA request sent when CCx event occurs]
+    OnUpdate: [1, CCx DMA request sent when update event occurs]
+  CCUS:
+    Sw: [0, "When capture/compare control bits are preloaded (CCPC=1), they are updated by setting the COMG bit only"]
+    SwOrEdge: [1, "When capture/compare control bits are preloaded (CCPC=1), they are updated by setting the COMG bit or when an rising edge occurs on TRGI"]
+  CCPC:
+    NotPreloaded: [0, "CCxE, CCxNE and OCxM bits are not preloaded"]
+    Preloaded: [1, "CCxE, CCxNE and OCxM bits are preloaded"]
+SR:
+  CC%sOF:
+    _read:
+      NoOvercapture: [0, No overcapture has been detected]
+      Overcapture: [1, The counter value has been captured in TIMx_CCRx register while CCxIF flag was already set]
+    _write:
+      Clear: [0, Clear flag]
+  BIF:
+    _read:
+      NoTrigger: [0, No break event occurred]
+      Trigger: [1, "An active level has been detected on the break input. An interrupt is generated if BIE=1 in the TIMx_DIER register"]
+    _write:
+      Clear: [0, Clear flag]
+  TIF:
+    _read:
+      NoTrigger: [0, No trigger event occurred]
+      Trigger: [1, Trigger interrupt pending]
+    _write:
+      Clear: [0, Clear flag]
+  COMIF:
+    _read:
+      NoCOM: [0, No COM event occurred]
+      COM: [1, COM interrupt pending]
+    _write:
+      Clear: [0, Clear flag]
+  CC%sIF:
+    _read:
+      NoMatch: [0, No campture/compare has been detected]
+      Match: [1, "If CC1 is an output: The content of the counter TIMx_CNT matches the content of the TIMx_CCR1 register. If CC1 is an input: The counter value has been captured in TIMx_CCR1 register."]
+    _write:
+      Clear: [0, Clear flag]
+  UIF:
+    _read:
+      NoUpdateOccurred: [0, No update occurred]
+      UpdatePending: [1, Update interrupt pending]
+    _write:
+      Clear: [0, Clear flag]
+EGR:
+  BG:
+    Trigger: [1, A break event is generated. MOE bit is cleared and BIF flag is set. Related interrupt or DMA transfer can occur if enabled]
+  TG:
+    Trigger: [1, The TIF flag is set in TIMx_SR register. Related interrupt or DMA transfer can occur if enabled.]
+  COMG:
+    Trigger: [1, "When CCPC bit is set, it allows CCxE, CCxNE and OCxM bits to be updated"]
+  CC%sG:
+    Trigger: [1, "If CC1 is an output: CC1IF flag is set, Corresponding interrupt or DMA request is sent if enabled. If CC1 is an input: The current value of the counter is captured in TIMx_CCR1 register."]
+  UG:
+    Update: [1, Re-initializes the timer counter and generates an update of the registers.]
+CCER:
+  CC%sP:
+    RisingEdge: [0, Noninverted/rising edge]
+    FallingEdge: [1, Inverted/falling edge]
+  CC%sE:
+    Disabled: [0, Capture disabled]
+    Enabled: [1, Capture enabled]
+  CC%sNP:
+    ActiveHigh: [0, OCxN active high]
+    ActiveLow: [1, OCxN active low]
+  CC%sNE:
+    Disabled: [0, Complementary output disabled]
+    Enabled: [1, Complementary output enabled]
+BDTR:
+  MOE:
+    DisabledIdle: [0, OC/OCN are disabled or forced idle depending on OSSI]
+    Enabled: [1, OC/OCN are enabled if CCxE/CCxNE are set]
+  AOE:
+    Manual: [0, MOE can be set only by software]
+    Automatic: [1, MOE can be set by software or automatically at the next update event (if none of the break inputs BRK and BRK2 is active)]
+  BKP:
+    ActiveLow: [0, Break input BRKx is active low]
+    ActiveHigh: [1, Break input BRKx is active high]
+  BKE:
+    Disabled: [0, Break function x disabled]
+    Enabled: [1, Break function x enabled]
+  OSSR:
+    HiZ: [0, "When inactive, OC/OCN outputs are disabled"]
+    IdleLevel: [1, "When inactive, OC/OCN outputs are enabled with their inactive level"]
+  OSSI:
+    HiZ: [0, "When inactive, OC/OCN outputs are disabled"]
+    IdleLevel: [1, "When inactive, OC/OCN outputs are forced to idle level"]
+  LOCK:
+    "Off": [0, No bit is write protected]
+    Level1: [1, "Any bits except MOE, OSSR, OSSI and LOCK in TIMx_BDTR register, OISx and OISxN bits in TIMx_CR2 register can no longer be written"]
+    Level2: [2, "LOCK Level 1 + CC Polarity bits (CCxP/CCxNP bits in TIMx_CCER register, as long as the related channel is configured in output through the CCxS bits) as well as OSSR and OSSI bits can no longer be written"]
+    Level3: [3, "LOCK Level 2 + CC Control bits (OCxM and OCxPE bits in TIMx_CCMRx registers, as long as the related channel is configured in output through the CCxS bits) can no longer be written"]

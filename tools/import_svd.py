@@ -5,7 +5,8 @@
     import_svd.py [--check] FAMILY...
 
 Downloads the files in FAMILY/sources.json into .cache/, checks their SHA-256, and
-writes FAMILY/peripherals/ and FAMILY/devices/. With --check, writes nothing. It
+writes FAMILY/peripherals/ and FAMILY/devices/. For the STM32, that is the
+repository of stm32-rs, which has the SVDs of ST and corrections of them. With --check, writes nothing. It
 says whether the files are what the vendor gives, and whether svdtools makes
 exactly the registers, fields, values and interrupts of the vendor from them.
 FAMILY/patches/ is made by hand and stays as it is.
@@ -13,23 +14,30 @@ FAMILY/patches/ is made by hand and stays as it is.
 What is not as the vendor has it, because svdtools can't write it, or for the
 fragments:
 
+- What is derived from another register, field or list of values is written out.
+  Registers of the same kind share it in the fragments anyway.
 - Text has no line breaks.
+- A register whose access is not given is read-write.
 - The name of a value begins with a letter: V8K for 8K.
 - A peripheral has a groupName. If there is none, it is the name without the
   number at its end, and that of a derived peripheral is that of the other one.
 """
 import argparse
+import copy
 import io
+import os
 import re
+import shutil
 import sys
+import tempfile
+import zipfile
 
 import fragments
 import svd
 import vendor
 
 
-def convert(data):
-    root = fragments.read(io.BytesIO(data))
+def convert(root):
     for x in root.iter():
         if x.text:
             x.text = ' '.join(x.text.split())
@@ -39,6 +47,9 @@ def convert(data):
     for x in root.iter('enumeratedValue'):
         if x.findtext('name')[0].isdigit():
             x.find('name').text = 'V' + x.findtext('name')
+    if root.find('access') is None:
+        root.insert(list(root).index(root.find('peripherals')), fragments.ET.Element('access'))
+        root.find('access').text = 'read-write'
     groups = {}
     for p in root.iter('peripheral'):
         name = p.findtext('name')
@@ -49,6 +60,72 @@ def convert(data):
     return root
 
 
+PARTS = 'peripheral', 'cluster', 'register', 'field', 'enumeratedValues'
+
+
+def resolve(root):
+    """Replace derivedFrom, but not that of peripherals"""
+    parent = {c: p for p in root.iter() for c in p}
+
+    def up(x):
+        """The path to x from outside: peripheral, clusters, register, field"""
+        out = []
+        while x is not None:
+            if x.tag in PARTS:
+                out.insert(0, x)
+            x = parent.get(x)
+        return out
+
+    def name(x):
+        return x.findtext('name') or ''
+
+    def base(x):
+        want, mine = x.get('derivedFrom').split('.'), up(x)
+        #  The nearest one: first in the same register, then in the same peripheral, then anywhere
+        found = [(sum(a is b for a, b in zip(mine, up(y))), y) for y in root.iter(x.tag)
+                 if y is not x and [name(z) for z in up(y)][-len(want):] == want]
+        near = [y for depth, y in found if depth == max(d for d, _ in found)]
+        if len(near) != 1:
+            raise fragments.SvdError(f'{".".join(map(name, mine))}: {len(near)} times {x.get("derivedFrom")}')
+        return near[0]
+
+    def fill(x, busy=()):
+        if x in busy:
+            raise fragments.SvdError(f'{name(x)} is derived from itself')
+        for c in list(x):
+            fill(c, (*busy, x))
+        if x.get('derivedFrom') and x.tag != 'peripheral':
+            y = base(x)
+            fill(y, (*busy, x))
+            if (y.find('dim') is None) < (x.find('dim') is None):
+                raise fragments.SvdError(f'{name(x)}: derived from an array')
+            have = {c.tag for c in x}
+            for c in y:
+                if c.tag not in have | {'name', 'displayName'} and not c.tag.startswith('dim'):
+                    c = copy.deepcopy(c)
+                    x.append(c)
+                    parent[c] = x
+                    parent.update((e, p) for p in c.iter() for e in p)
+            del x.attrib['derivedFrom']
+    fill(root)
+    return root
+
+
+def stm32_rs(entry):
+    """device -> SVD of ST with the corrections"""
+    path = vendor.checkout(entry)
+    with tempfile.TemporaryDirectory() as t:
+        shutil.copytree(f'{path}/devices', f'{t}/devices')
+        os.mkdir(f'{t}/svd')
+        for z in entry['zips']:
+            with zipfile.ZipFile(f'{path}/svd/vendor/{z}') as f:
+                for n in f.namelist():
+                    if n.endswith('.svd'):
+                        with open(f'{t}/svd/{os.path.basename(n).lower()}', 'wb') as out:
+                            out.write(f.read(n))
+        return {d: svd.svdtools_patch(f'{t}/devices/{d}.yaml') for d in entry['devices']}
+
+
 def main():
     a = argparse.ArgumentParser(description=__doc__.split('\n')[0])
     a.add_argument('--check', action='store_true')
@@ -57,8 +134,12 @@ def main():
     bad = 0
     for family in a.family:
         sources = vendor.sources(family)
-        devices = {e['device']: convert(vendor.download(e)) for e in sources['svd']}
-        bad |= vendor.store(family, devices, sources['licence'], 'import_svd.py', a.check)
+        found = {e['device']: fragments.read(io.BytesIO(vendor.download(e))) for e in sources.get('svd', ())}
+        if 'stm32-rs' in sources:
+            found.update(stm32_rs(sources['stm32-rs']))
+        found = {d: convert(r) for d, r in found.items()}
+        devices = {d: resolve(copy.deepcopy(r)) for d, r in found.items()}
+        bad |= vendor.store(family, devices, sources['licence'], 'import_svd.py', a.check, found)
     return bad
 
 

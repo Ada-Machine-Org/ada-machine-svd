@@ -1,0 +1,42 @@
+# SPDX-License-Identifier: Apache-2.0
+# Made by tools/import_svd.py. Do not edit: corrections go into patches/.
+_add:
+  BDCR:
+    description: Backup domain control register
+    addressOffset: 0x70
+    resetValue: 0x0
+    fields:
+      BDRST: {description: Backup domain software reset, bitOffset: 16, bitWidth: 1, access: read-write}
+      RTCEN: {description: RTC clock enable, bitOffset: 15, bitWidth: 1, access: read-write}
+      RTCSEL: {description: RTC clock source selection, bitOffset: 8, bitWidth: 2}
+      LSEBYP: {description: External low-speed oscillator bypass, bitOffset: 2, bitWidth: 1, access: read-write}
+      LSERDY: {description: External low-speed oscillator ready, bitOffset: 1, bitWidth: 1, access: read-only}
+      LSEON: {description: External low-speed oscillator enable, bitOffset: 0, bitWidth: 1, access: read-write}
+  PLLI2SCFGR:
+    description: PLLI2S configuration register
+    addressOffset: 0x84
+    resetValue: 0x20003000
+    fields:
+      PLLI2SR: {description: PLLI2S division factor for I2S clocks, bitOffset: 28, bitWidth: 3, writeConstraint: [2, 7]}
+      PLLI2SN: {description: PLLI2S multiplication factor for VCO, bitOffset: 6, bitWidth: 9, writeConstraint: [50, 432]}
+BDCR:
+  BDRST:
+    Disabled: [0, Reset not activated]
+    Enabled: [1, Reset the entire RTC domain]
+  RTCEN:
+    Disabled: [0, RTC clock disabled]
+    Enabled: [1, RTC clock enabled]
+  RTCSEL:
+    NoClock: [0, No clock]
+    LSE: [1, LSE oscillator clock used as RTC clock]
+    LSI: [2, LSI oscillator clock used as RTC clock]
+    HSE: [3, HSE oscillator clock divided by a prescaler used as RTC clock]
+  LSEBYP:
+    NotBypassed: [0, LSE crystal oscillator not bypassed]
+    Bypassed: [1, LSE crystal oscillator bypassed with external clock]
+  LSERDY:
+    NotReady: [0, LSE oscillator not ready]
+    Ready: [1, LSE oscillator ready]
+  LSEON:
+    "Off": [0, LSE oscillator Off]
+    "On": [1, LSE oscillator On]

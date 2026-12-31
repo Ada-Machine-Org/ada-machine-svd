@@ -24,6 +24,7 @@ import xml.etree.ElementTree as ET
 HEADER = '# SPDX-License-Identifier: {}\n# Made by tools/{}. Do not edit: corrections go into patches/.\n'
 XSI = '{http://www.w3.org/2001/XMLSchema-instance}'
 ACTIONS = 'modifiedWriteValues', 'readAction'
+DIMS = 'dim', 'dimIncrement', 'dimIndex'
 #  Every element that is kept, or is not needed: displayName is for a debugger, and the name of
 #  enumeratedValues only for derivedFrom. What is not here must not get lost without a word
 ELEMENTS = {
@@ -33,13 +34,16 @@ ELEMENTS = {
     'addressBlock': 'offset size usage',
     'interrupt': 'name description value',
     'registers': 'register cluster',
-    'cluster': 'name description addressOffset register',
+    'cluster': 'name description addressOffset register dim dimIncrement dimIndex',
     'register': 'name displayName description alternateRegister addressOffset size access resetValue resetMask fields '
-                'modifiedWriteValues readAction',
+                'modifiedWriteValues readAction writeConstraint dim dimIncrement dimIndex',
     'fields': 'field',
-    'field': 'name description bitOffset bitWidth bitRange access modifiedWriteValues readAction enumeratedValues',
+    'field': 'name description bitOffset bitWidth bitRange access modifiedWriteValues readAction writeConstraint '
+             'enumeratedValues dim dimIncrement dimIndex',
+    'writeConstraint': 'range',
+    'range': 'minimum maximum',
     'enumeratedValues': 'name usage enumeratedValue',
-    'enumeratedValue': 'name description value'}
+    'enumeratedValue': 'name description value isDefault'}
 ELEMENTS = {k: set(v.split()) for k, v in ELEMENTS.items()}
 #  Fewer interrupts than this, and those of a derived peripheral, are written in the device
 SHARED_INTERRUPTS = 4
@@ -85,6 +89,25 @@ def bits(field):
     return low + number(field.findtext('bitWidth') or '1') - 1, low
 
 
+def dims(x):
+    """What makes an array of a register, a cluster or a field"""
+    return {k: x.findtext(k) and (number(x.findtext(k)) if k != 'dimIndex' else x.findtext(k)) for k in DIMS}
+
+
+def constraint(x):
+    """[lowest, highest] value that may be written"""
+    r = x.find('writeConstraint/range')
+    return None if r is None else [number(r.findtext('minimum')), number(r.findtext('maximum'))]
+
+
+def values(f, usage):
+    """name -> [value, description]. The value for all others is -1, as in svdtools"""
+    return {x.findtext('name'): [-1 if x.findtext('isDefault') == 'true' else number(x.findtext('value')),
+                                 x.findtext('description') or '']
+            for v in f.findall('enumeratedValues') if (v.findtext('usage') or 'read-write') == usage
+            for x in v.iter('enumeratedValue')}
+
+
 def register(r, root):
     """What a register says, with what it inherits from the device"""
     def actions(x):
@@ -92,19 +115,17 @@ def register(r, root):
     fields = {}
     for f in r.iter('field'):
         high, low = bits(f)
-        v = f.find('enumeratedValues')
         fields[f.findtext('name')] = {
             'description': f.findtext('description'), 'bitOffset': low, 'bitWidth': high - low + 1,
-            'access': f.findtext('access'), **actions(f),
-            'values': {x.findtext('name'): [number(x.findtext('value')), x.findtext('description') or '']
-                       for x in v.iter('enumeratedValue')} if v is not None else {}}
+            'access': f.findtext('access'), **actions(f), **dims(f), 'writeConstraint': constraint(f),
+            'values': values(f, 'read-write'), '_read': values(f, 'read'), '_write': values(f, 'write')}
     return {'description': r.findtext('description'),
             'alternateRegister': r.findtext('alternateRegister'),
             'addressOffset': number(r.findtext('addressOffset')),
             'size': number(r.findtext('size') or root.findtext('size')),
             'access': r.findtext('access') or root.findtext('access'),
             **{k: number(r.findtext(k)) if r.findtext(k) else None for k in ('resetValue', 'resetMask')}, **actions(r),
-            'fields': fields}
+            **dims(r), 'writeConstraint': constraint(r), 'fields': fields}
 
 
 def interrupts(p):
@@ -124,9 +145,9 @@ def complete(root):
             fail(x, 'only a peripheral can be derived from another one, and without registers of its own')
         if len(x.findall('addressBlock')) > 1 or (x.findtext('addressBlock/usage') or 'registers') != 'registers':
             fail(x, 'only one address block, for registers')
-        if x.tag == 'field' and (len(x.findall('enumeratedValues')) > 1 or x.findtext('enumeratedValues/usage')
-                                 not in (None, 'read-write')):
-            fail(x, 'only one list of values, for reading and writing')
+        usages = [v.findtext('usage') or 'read-write' for v in x.findall('enumeratedValues')]
+        if usages not in ([], ['read-write'], ['read'], ['write'], ['read', 'write'], ['write', 'read']):
+            fail(x, 'only one list of values for reading and one for writing')
         #  The same thing twice is fine
         for tag in ('interrupt', 'field', 'enumeratedValue'):
             seen = {}
@@ -146,7 +167,7 @@ def peripherals(root):
         for x in regs if regs is not None else ():
             if x.tag == 'cluster':
                 part = {'cluster': True, 'description': x.findtext('description'),
-                        'addressOffset': number(x.findtext('addressOffset')),
+                        'addressOffset': number(x.findtext('addressOffset')), **dims(x),
                         'registers': {r.findtext('name'): register(r, root) for r in x.findall('register')}}
             else:
                 part = register(x, root)
@@ -180,12 +201,18 @@ def text(v):
     return None if v is None else scalar(v)
 
 
+def array(x):
+    return {'dim': x['dim'], 'dimIncrement': None if x['dimIncrement'] is None else hex(x['dimIncrement']),
+            'dimIndex': x['dimIndex'] and f'"{x["dimIndex"]}"'}
+
+
 def head(r, size):
-    return {'description': text(r['description']), 'alternateRegister': r['alternateRegister'],
+    return {**array(r), 'description': text(r['description']), 'alternateRegister': r['alternateRegister'],
             'addressOffset': hex(r['addressOffset']),
             'size': None if r['size'] == size else r['size'],
             'access': None if r['access'] == 'read-write' else r['access'],
-            **{k: None if r[k] is None else hex(r[k]) for k in ('resetValue', 'resetMask')}, **{k: r[k] for k in ACTIONS}}
+            **{k: None if r[k] is None else hex(r[k]) for k in ('resetValue', 'resetMask')},
+            **{k: r[k] for k in (*ACTIONS, 'writeConstraint')}}
 
 
 def add_register(name, r, pad, size):
@@ -194,9 +221,9 @@ def add_register(name, r, pad, size):
     out = [f'{pad}{name}:'] + [f'{pad}  {k}: {v}' for k, v in head(r, size).items() if v is not None]
     out.append(f'{pad}  fields:')
     for n, f in r['fields'].items():
-        out.append(f'{pad}    {n}: ' + flow({'description': text(f['description']), 'bitOffset': f['bitOffset'],
+        out.append(f'{pad}    {n}: ' + flow({**array(f), 'description': text(f['description']), 'bitOffset': f['bitOffset'],
                                              'bitWidth': f['bitWidth'], 'access': f['access'],
-                                             **{k: f[k] for k in ACTIONS}}))
+                                             **{k: f[k] for k in (*ACTIONS, 'writeConstraint')}}))
     return out
 
 
@@ -204,7 +231,8 @@ def add_values(registers, pad):
     """The lists of values. Registers with the same lists share them"""
     out, same = [], collections.OrderedDict()
     for n, r in registers.items():
-        v = {k: f['values'] for k, f in r['fields'].items() if f['values']}
+        v = {k: {u: f[u] for u in ('values', '_read', '_write') if f[u]} for k, f in r['fields'].items()
+             if f['values'] or f['_read'] or f['_write']}
         if v:
             same.setdefault(str(v), (v, []))[1].append(n)
     for lists, names in same.values():
@@ -212,7 +240,10 @@ def add_values(registers, pad):
         out.append(f'{pad}{key}:')
         for n, values in lists.items():
             out.append(f'{pad}  {n}:')
-            out += [f'{pad}    {scalar(k)}: [{x}, {scalar(d)}]' for k, (x, d) in values.items()]
+            for usage, one in values.items():
+                more = '' if usage == 'values' else '  '
+                out += [f'{pad}    {usage}:'] if more else []
+                out += [f'{pad}    {more}{scalar(k)}: [{x}, {scalar(d)}]' for k, (x, d) in one.items()]
     return out
 
 
@@ -229,7 +260,8 @@ def add_parts(parts, irqs, size, pad=''):
         out.append(f'{pad}  _clusters:')
         for n, c in clusters.items():
             out += [f'{pad}    {n}:', f'{pad}      description: {text(c["description"])}',
-                    f'{pad}      addressOffset: {c["addressOffset"]:#x}', f'{pad}      registers:']
+                    f'{pad}      addressOffset: {c["addressOffset"]:#x}',
+                    *(f'{pad}      {k}: {v}' for k, v in array(c).items() if v), f'{pad}      registers:']
             for m, r in c['registers'].items():
                 out += add_register(m, r, pad + ' ' * 8, size)
     for n, r in registers.items():
@@ -249,7 +281,8 @@ def device_yaml(root, common, pers, includes):
     out = ['_svd: ../device.svd', '_modify:']
     for tag in ('name', 'series', 'version', 'description'):
         v = root.findtext(tag)
-        out.append(f'  {tag}: ' + (f'"{v}"' if tag == 'version' else scalar(v)))
+        if v:
+            out.append(f'  {tag}: ' + (f'"{v}"' if tag == 'version' else scalar(v)))
     cpu, same = ({x.tag: x.text for x in r.find('cpu')} for r in (root, common))
     if cpu != same:
         out.append('  cpu: ' + flow({k: v if v in ('true', 'false') or v.isdigit() else scalar(v) for k, v in cpu.items()}))

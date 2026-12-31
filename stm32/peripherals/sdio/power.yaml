@@ -1,0 +1,260 @@
+# SPDX-License-Identifier: Apache-2.0
+# Made by tools/import_svd.py. Do not edit: corrections go into patches/.
+_add:
+  POWER:
+    description: power control register
+    addressOffset: 0x0
+    resetValue: 0x0
+    fields:
+      PWRCTRL: {description: PWRCTRL, bitOffset: 0, bitWidth: 2}
+  CLKCR:
+    description: SDI clock control register
+    addressOffset: 0x4
+    resetValue: 0x0
+    fields:
+      HWFC_EN: {description: HW Flow Control enable, bitOffset: 14, bitWidth: 1}
+      NEGEDGE: {description: SDIO_CK dephasing selection bit, bitOffset: 13, bitWidth: 1}
+      WIDBUS: {description: Wide bus mode enable bit, bitOffset: 11, bitWidth: 2}
+      BYPASS: {description: Clock divider bypass enable bit, bitOffset: 10, bitWidth: 1}
+      PWRSAV: {description: Power saving configuration bit, bitOffset: 9, bitWidth: 1}
+      CLKEN: {description: Clock enable bit, bitOffset: 8, bitWidth: 1}
+      CLKDIV: {description: Clock divide factor, bitOffset: 0, bitWidth: 8, writeConstraint: [0, 255]}
+  ARG:
+    description: argument register
+    addressOffset: 0x8
+    resetValue: 0x0
+    fields:
+      CMDARG: {description: Command argument, bitOffset: 0, bitWidth: 32, writeConstraint: [0, 4294967295]}
+  RESPCMD:
+    description: command response register
+    addressOffset: 0x10
+    access: read-only
+    resetValue: 0x0
+    fields:
+      RESPCMD: {description: Response command index, bitOffset: 0, bitWidth: 6, writeConstraint: [0, 63]}
+  RESP%s:
+    dim: 4
+    dimIncrement: 0x4
+    dimIndex: "1-4"
+    description: "SDIO response %s register"
+    addressOffset: 0x14
+    access: read-only
+    resetValue: 0x0
+    fields:
+      CARDSTATUS: {description: "Status of a card, which is part of the received response", bitOffset: 0, bitWidth: 32, writeConstraint: [0, 4294967295]}
+  DTIMER:
+    description: data timer register
+    addressOffset: 0x24
+    resetValue: 0x0
+    fields:
+      DATATIME: {description: Data timeout period, bitOffset: 0, bitWidth: 32, writeConstraint: [0, 4294967295]}
+  DLEN:
+    description: data length register
+    addressOffset: 0x28
+    resetValue: 0x0
+    fields:
+      DATALENGTH: {description: Data length value, bitOffset: 0, bitWidth: 25, writeConstraint: [0, 33554431]}
+  DCOUNT:
+    description: data counter register
+    addressOffset: 0x30
+    access: read-only
+    resetValue: 0x0
+    fields:
+      DATACOUNT: {description: Data count value, bitOffset: 0, bitWidth: 25, writeConstraint: [0, 33554431]}
+  ICR:
+    description: interrupt clear register
+    addressOffset: 0x38
+    resetValue: 0x0
+    fields:
+      CCRCFAILC: {description: CCRCFAIL flag clear bit, bitOffset: 0, bitWidth: 1}
+      CEATAENDC: {description: CEATAEND flag clear bit, bitOffset: 23, bitWidth: 1}
+      SDIOITC: {description: SDIOIT flag clear bit, bitOffset: 22, bitWidth: 1}
+      DBCKENDC: {description: DBCKEND flag clear bit, bitOffset: 10, bitWidth: 1}
+      STBITERRC: {description: STBITERR flag clear bit, bitOffset: 9, bitWidth: 1}
+      DATAENDC: {description: DATAEND flag clear bit, bitOffset: 8, bitWidth: 1}
+      CMDSENTC: {description: CMDSENT flag clear bit, bitOffset: 7, bitWidth: 1}
+      CMDRENDC: {description: CMDREND flag clear bit, bitOffset: 6, bitWidth: 1}
+      RXOVERRC: {description: RXOVERR flag clear bit, bitOffset: 5, bitWidth: 1}
+      TXUNDERRC: {description: TXUNDERR flag clear bit, bitOffset: 4, bitWidth: 1}
+      DTIMEOUTC: {description: DTIMEOUT flag clear bit, bitOffset: 3, bitWidth: 1}
+      CTIMEOUTC: {description: CTIMEOUT flag clear bit, bitOffset: 2, bitWidth: 1}
+      DCRCFAILC: {description: DCRCFAIL flag clear bit, bitOffset: 1, bitWidth: 1}
+  MASK:
+    description: mask register
+    addressOffset: 0x3c
+    resetValue: 0x0
+    fields:
+      CCRCFAILIE: {description: Command CRC fail interrupt enable, bitOffset: 0, bitWidth: 1}
+      CEATAENDIE: {description: CE-ATA command completion signal received interrupt enable, bitOffset: 23, bitWidth: 1}
+      SDIOITIE: {description: SDIO mode interrupt received interrupt enable, bitOffset: 22, bitWidth: 1}
+      RXDAVLIE: {description: Data available in Rx FIFO interrupt enable, bitOffset: 21, bitWidth: 1}
+      TXDAVLIE: {description: Data available in Tx FIFO interrupt enable, bitOffset: 20, bitWidth: 1}
+      RXFIFOEIE: {description: Rx FIFO empty interrupt enable, bitOffset: 19, bitWidth: 1}
+      TXFIFOEIE: {description: Tx FIFO empty interrupt enable, bitOffset: 18, bitWidth: 1}
+      RXFIFOFIE: {description: Rx FIFO full interrupt enable, bitOffset: 17, bitWidth: 1}
+      TXFIFOFIE: {description: Tx FIFO full interrupt enable, bitOffset: 16, bitWidth: 1}
+      RXFIFOHFIE: {description: Rx FIFO half full interrupt enable, bitOffset: 15, bitWidth: 1}
+      TXFIFOHEIE: {description: Tx FIFO half empty interrupt enable, bitOffset: 14, bitWidth: 1}
+      RXACTIE: {description: Data receive acting interrupt enable, bitOffset: 13, bitWidth: 1}
+      TXACTIE: {description: Data transmit acting interrupt enable, bitOffset: 12, bitWidth: 1}
+      CMDACTIE: {description: Command acting interrupt enable, bitOffset: 11, bitWidth: 1}
+      DBCKENDIE: {description: Data block end interrupt enable, bitOffset: 10, bitWidth: 1}
+      STBITERRIE: {description: Start bit error interrupt enable, bitOffset: 9, bitWidth: 1}
+      DATAENDIE: {description: Data end interrupt enable, bitOffset: 8, bitWidth: 1}
+      CMDSENTIE: {description: Command sent interrupt enable, bitOffset: 7, bitWidth: 1}
+      CMDRENDIE: {description: Command response received interrupt enable, bitOffset: 6, bitWidth: 1}
+      RXOVERRIE: {description: Rx FIFO overrun error interrupt enable, bitOffset: 5, bitWidth: 1}
+      TXUNDERRIE: {description: Tx FIFO underrun error interrupt enable, bitOffset: 4, bitWidth: 1}
+      DTIMEOUTIE: {description: Data timeout interrupt enable, bitOffset: 3, bitWidth: 1}
+      CTIMEOUTIE: {description: Command timeout interrupt enable, bitOffset: 2, bitWidth: 1}
+      DCRCFAILIE: {description: Data CRC fail interrupt enable, bitOffset: 1, bitWidth: 1}
+  FIFOCNT:
+    description: FIFO counter register
+    addressOffset: 0x48
+    access: read-only
+    resetValue: 0x0
+    fields:
+      FIFOCOUNT: {description: Remaining number of words to be written to or read from the FIFO., bitOffset: 0, bitWidth: 24, writeConstraint: [0, 16777215]}
+  FIFO:
+    description: data FIFO register
+    addressOffset: 0x80
+    resetValue: 0x0
+    fields:
+      FIFOData: {description: Receive and transmit FIFO data, bitOffset: 0, bitWidth: 32, writeConstraint: [0, 4294967295]}
+POWER:
+  PWRCTRL:
+    PowerOff: [0, Power off]
+    PowerOn: [3, Power on]
+CLKCR:
+  HWFC_EN:
+    Disabled: [0, HW Flow Control is disabled]
+    Enabled: [1, HW Flow Control is enabled]
+  NEGEDGE:
+    Rising: [0, SDIO_CK generated on the rising edge]
+    Falling: [1, SDIO_CK generated on the falling edge]
+  WIDBUS:
+    BusWidth1: [0, "1 lane wide bus"]
+    BusWidth4: [1, "4 lane wide bus"]
+    BusWidth8: [2, "8 lane wide bus"]
+  BYPASS:
+    Disabled: [0, SDIOCLK is divided according to the CLKDIV value before driving the SDIO_CK output signal.]
+    Enabled: [1, SDIOCLK directly drives the SDIO_CK output signal]
+  PWRSAV:
+    Enabled: [0, SDIO_CK clock is always enabled]
+    Disabled: [1, SDIO_CK is only enabled when the bus is active]
+  CLKEN:
+    Disabled: [0, Disable clock]
+    Enabled: [1, Enable clock]
+ICR:
+  CCRCFAILC:
+    _write:
+      Clear: [1, Clear flag]
+  CEATAENDC:
+    _write:
+      Clear: [1, Clear flag]
+  SDIOITC:
+    _write:
+      Clear: [1, Clear flag]
+  DBCKENDC:
+    _write:
+      Clear: [1, Clear flag]
+  STBITERRC:
+    _write:
+      Clear: [1, Clear flag]
+  DATAENDC:
+    _write:
+      Clear: [1, Clear flag]
+  CMDSENTC:
+    _write:
+      Clear: [1, Clear flag]
+  CMDRENDC:
+    _write:
+      Clear: [1, Clear flag]
+  RXOVERRC:
+    _write:
+      Clear: [1, Clear flag]
+  TXUNDERRC:
+    _write:
+      Clear: [1, Clear flag]
+  DTIMEOUTC:
+    _write:
+      Clear: [1, Clear flag]
+  CTIMEOUTC:
+    _write:
+      Clear: [1, Clear flag]
+  DCRCFAILC:
+    _write:
+      Clear: [1, Clear flag]
+MASK:
+  CCRCFAILIE:
+    Disabled: [0, Interrupt disabled]
+    Enabled: [1, Interrupt enabled]
+  CEATAENDIE:
+    Disabled: [0, Interrupt disabled]
+    Enabled: [1, Interrupt enabled]
+  SDIOITIE:
+    Disabled: [0, Interrupt disabled]
+    Enabled: [1, Interrupt enabled]
+  RXDAVLIE:
+    Disabled: [0, Interrupt disabled]
+    Enabled: [1, Interrupt enabled]
+  TXDAVLIE:
+    Disabled: [0, Interrupt disabled]
+    Enabled: [1, Interrupt enabled]
+  RXFIFOEIE:
+    Disabled: [0, Interrupt disabled]
+    Enabled: [1, Interrupt enabled]
+  TXFIFOEIE:
+    Disabled: [0, Interrupt disabled]
+    Enabled: [1, Interrupt enabled]
+  RXFIFOFIE:
+    Disabled: [0, Interrupt disabled]
+    Enabled: [1, Interrupt enabled]
+  TXFIFOFIE:
+    Disabled: [0, Interrupt disabled]
+    Enabled: [1, Interrupt enabled]
+  RXFIFOHFIE:
+    Disabled: [0, Interrupt disabled]
+    Enabled: [1, Interrupt enabled]
+  TXFIFOHEIE:
+    Disabled: [0, Interrupt disabled]
+    Enabled: [1, Interrupt enabled]
+  RXACTIE:
+    Disabled: [0, Interrupt disabled]
+    Enabled: [1, Interrupt enabled]
+  TXACTIE:
+    Disabled: [0, Interrupt disabled]
+    Enabled: [1, Interrupt enabled]
+  CMDACTIE:
+    Disabled: [0, Interrupt disabled]
+    Enabled: [1, Interrupt enabled]
+  DBCKENDIE:
+    Disabled: [0, Interrupt disabled]
+    Enabled: [1, Interrupt enabled]
+  STBITERRIE:
+    Disabled: [0, Interrupt disabled]
+    Enabled: [1, Interrupt enabled]
+  DATAENDIE:
+    Disabled: [0, Interrupt disabled]
+    Enabled: [1, Interrupt enabled]
+  CMDSENTIE:
+    Disabled: [0, Interrupt disabled]
+    Enabled: [1, Interrupt enabled]
+  CMDRENDIE:
+    Disabled: [0, Interrupt disabled]
+    Enabled: [1, Interrupt enabled]
+  RXOVERRIE:
+    Disabled: [0, Interrupt disabled]
+    Enabled: [1, Interrupt enabled]
+  TXUNDERRIE:
+    Disabled: [0, Interrupt disabled]
+    Enabled: [1, Interrupt enabled]
+  DTIMEOUTIE:
+    Disabled: [0, Interrupt disabled]
+    Enabled: [1, Interrupt enabled]
+  CTIMEOUTIE:
+    Disabled: [0, Interrupt disabled]
+    Enabled: [1, Interrupt enabled]
+  DCRCFAILIE:
+    Disabled: [0, Interrupt disabled]
+    Enabled: [1, Interrupt enabled]

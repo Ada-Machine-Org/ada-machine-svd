@@ -1,0 +1,186 @@
+# Where the SVDs of the STM32 differ from the C headers of ST, and why.
+# Made with tools/check_st_headers.py, which fails if there is another one.
+# The reasons come from comparing the two: the reference manuals were not at hand.
+
+# One of the two has a name for the parts, or for all of it. Endpoint 0 of the USB controllers has smaller fields
+# than the others, DR8 and DR16 are for narrow access to DR, and CNT and ARR have 16 bits in most timers
+CAN#.FB#_FR#: fields [31:0], in the header 32 times 1 bit from 0 to 31: stm32f407 stm32f446
+CRYP.CR: fields [19:19], in the header [19:3]: stm32f407
+FLASH.CR: fields [6:3], in the header [7:3]: stm32f401 stm32f407 stm32f411 stm32f446
+FLASH.OPTCR: fields 12 times 1 bit from 16 to 27, in the header [27:16]: stm32f401 stm32f407 stm32f411
+FLASH.OPTCR: fields 8 times 1 bit from 16 to 23, in the header [27:16]: stm32f446
+I#C#.OAR#: fields [9:0], in the header 10 times 1 bit from 0 to 9: stm32f401 stm32f407 stm32f411 stm32f446
+OTG_FS_DEVICE.DIEP#_CTL: fields [1:0], in the header [10:0]: stm32f401 stm32f407 stm32f411 stm32f446
+OTG_FS_DEVICE.DIEP#_TSIZ: fields [20:19], in the header [28:19]: stm32f401 stm32f407 stm32f411 stm32f446
+OTG_FS_DEVICE.DIEP#_TSIZ: fields [6:0], in the header [18:0]: stm32f401 stm32f407 stm32f411 stm32f446
+OTG_FS_DEVICE.DOEP#_CTL: fields [1:0], in the header [10:0]: stm32f401 stm32f407 stm32f411 stm32f446
+OTG_FS_DEVICE.DOEP#_TSIZ: fields [19:19], in the header [28:19]: stm32f401 stm32f407 stm32f411 stm32f446
+OTG_FS_DEVICE.DOEP#_TSIZ: fields [6:0], in the header [18:0]: stm32f401 stm32f407 stm32f411 stm32f446
+OTG_HS_DEVICE.DIEP#_TSIZ: fields [20:19], in the header [28:19]: stm32f407 stm32f446
+OTG_HS_DEVICE.DIEP#_TSIZ: fields [6:0], in the header [18:0]: stm32f407 stm32f446
+OTG_HS_DEVICE.DOEP#_CTL: fields [1:0], in the header [10:0]: stm32f407 stm32f446
+OTG_HS_DEVICE.DOEP#_TSIZ: fields [19:19], in the header [28:19]: stm32f407 stm32f446
+OTG_HS_DEVICE.DOEP#_TSIZ: fields [6:0], in the header [18:0]: stm32f407 stm32f446
+QUADSPI.DR#: fields [15:0], in the header [31:0]: stm32f446
+QUADSPI.DR#: fields [7:0], in the header [31:0]: stm32f446
+SPI#.DR#: fields [7:0], in the header [15:0]: stm32f401 stm32f407 stm32f411 stm32f446
+TIM#.ARR: fields [15:0], in the header [31:0]: stm32f401 stm32f407 stm32f411 stm32f446
+TIM#.CNT: fields [15:0], in the header [31:0]: stm32f401 stm32f407 stm32f411 stm32f446
+
+# UART4 and UART5 have no synchronous mode, no smartcard mode and, on the STM32F407, no flow control. DR8 is the low
+# byte of DR
+SPI1.DR8: only the header has bits 8 9 10 11 12 13 14 15: stm32f401 stm32f407 stm32f411 stm32f446
+UART4.CR2: only the header has bits 8 9 10 11: stm32f407 stm32f446
+UART4.CR3: only the header has bits 4 5 8 9 10: stm32f407
+UART4.GTPR: only the header has bits 8 9 10 11 12 13 14 15: stm32f407 stm32f446
+UART4.SR: only the header has bits 9: stm32f407
+
+# stm32-rs makes DMAB of TIM1 and TIM8 32 bits wide, as the manual contradicts itself (patches/tim/dmab_32.yaml)
+TIM1.DMAR: the header has no bits 16 17 18 19 20 21 22 23 24 25 26 27 28 29 30 31: stm32f401 stm32f407 stm32f411 stm32f446
+
+# Registers that are one value: the SVD has a field for it, the header no mask
+CAN#.FB#_FR#: fields only in the SVD: stm32f407 stm32f446
+CRYP.CSGCM#R: fields only in the SVD: stm32f407
+CRYP.CSGCMCCM#R: fields only in the SVD: stm32f407
+CRYP.DIN: fields only in the SVD: stm32f407
+CRYP.DOUT: fields only in the SVD: stm32f407
+CRYP.INIT#_IVLR: fields only in the SVD: stm32f407
+CRYP.INIT#_IVRR: fields only in the SVD: stm32f407
+CRYP.KEY#_KLR: fields only in the SVD: stm32f407
+CRYP.KEY#_KRR: fields only in the SVD: stm32f407
+Ethernet_DMA.DMARSWTR: fields only in the SVD: stm32f407
+FLASH.KEYR: fields only in the SVD: stm32f401 stm32f407 stm32f411 stm32f446
+FLASH.OPTKEYR: fields only in the SVD: stm32f401 stm32f407 stm32f411 stm32f446
+HASH.CSR#: fields only in the SVD: stm32f407
+HASH.DIN: fields only in the SVD: stm32f407
+HASH.HASH_HR#: fields only in the SVD: stm32f407
+HASH.HR#: fields only in the SVD: stm32f407
+RNG.DR: fields only in the SVD: stm32f407
+
+# The header is for all STM32F4. These chips have one ADC, one bank of flash, no external memory
+ADC1_COMMON: only the header has CSR CDR: stm32f401 stm32f411
+ADC_Common.CCR: only the header has bits 0 1 2 3 4 8 9 10 11 13 14 15: stm32f401 stm32f411
+FLASH.CR: only the header has bits 7: stm32f401 stm32f407 stm32f411
+FLASH.CR: only the header has bits 7 15: stm32f446
+FLASH.OPTCR: only the header has bits 4 24 25 26 27 30: stm32f446
+FLASH: only the header has OPTCR1: stm32f401 stm32f407 stm32f411 stm32f446
+RCC: only the header has AHB3RSTR AHB3ENR AHB3LPENR: stm32f401 stm32f411
+SYSCFG.MEMRMP: only the header has bits 8: stm32f446
+
+# The header has one description for both USB controllers, with what only the one for high speed has, and
+# 15 FIFOs. Endpoint 0 is compared on its own
+OTG_FS_DEVICE.DCFG: only the header has bits 14 15 24 25: stm32f401 stm32f407 stm32f411 stm32f446
+OTG_FS_DEVICE.DIEP0_CTL: only the header has bits 2 3 4 5 6 7 8 9 10 16 28 29: stm32f401 stm32f407 stm32f411 stm32f446
+OTG_FS_DEVICE.DIEP0_INT: only the header has bits 2 5 8 9 11 12 13: stm32f401 stm32f407 stm32f411 stm32f446
+OTG_FS_DEVICE.DIEP0_TSIZ: only the header has bits 7 8 9 10 11 12 13 14 15 16 17 18 21 22 23 24 25 26 27 28 29 30: stm32f401 stm32f407 stm32f411 stm32f446
+OTG_FS_DEVICE.DIEP1_INT: only the header has bits 2 5 8 9 11 12 13: stm32f401 stm32f407 stm32f411 stm32f446
+OTG_FS_DEVICE.DIEPMSK: only the header has bits 8 9: stm32f401 stm32f407 stm32f411 stm32f446
+OTG_FS_DEVICE.DOEP0_CTL: only the header has bits 2 3 4 5 6 7 8 9 10 28 29: stm32f401 stm32f407 stm32f411 stm32f446
+OTG_FS_DEVICE.DOEP0_INT: only the header has bits 2 5 8 13 14 15: stm32f401 stm32f407 stm32f411 stm32f446
+OTG_FS_DEVICE.DOEP0_TSIZ: only the header has bits 7 8 9 10 11 12 13 14 15 16 17 18 20 21 22 23 24 25 26 27 28: stm32f401 stm32f407 stm32f411 stm32f446
+OTG_FS_DEVICE.DOEP1_INT: only the header has bits 2 5 8 13 14 15: stm32f401 stm32f407 stm32f411 stm32f446
+OTG_FS_DEVICE.DOEPMSK: only the header has bits 2 5 6 8 9 12 13 14: stm32f401 stm32f407 stm32f411 stm32f446
+OTG_FS_GLOBAL.GAHBCFG: only the header has bits 1 2 3 4 5: stm32f401 stm32f407 stm32f411 stm32f446
+OTG_FS_GLOBAL.GCCFG: only the header has bits 17: stm32f401 stm32f407 stm32f411
+OTG_FS_GLOBAL.GINTMSK: only the header has bits 17 22: stm32f446
+OTG_FS_GLOBAL.GINTMSK: only the header has bits 22: stm32f401 stm32f407 stm32f411
+OTG_FS_GLOBAL.GINTSTS: only the header has bits 22: stm32f401 stm32f407 stm32f411 stm32f446
+OTG_FS_GLOBAL.GRSTCTL: only the header has bits 30: stm32f401 stm32f407 stm32f411 stm32f446
+OTG_FS_GLOBAL.GUSBCFG: only the header has bits 15 17 18 19 20 21 22 23 24 25: stm32f401 stm32f407 stm32f411
+OTG_FS_GLOBAL.GUSBCFG: only the header has bits 15 17 18 19 20 21 22 23 24 25 31: stm32f446
+OTG_FS_HOST.HC0_INT: only the header has bits 2 6: stm32f401 stm32f407 stm32f411 stm32f446
+OTG_FS_HOST.HC0_INTMSK: only the header has bits 2: stm32f401 stm32f407 stm32f411 stm32f446
+OTG_FS_HOST.HC0_TSIZ: only the header has bits 31: stm32f401 stm32f407 stm32f411 stm32f446
+USB_OTG_FS: only the header has DIEPTXF[3] DIEPTXF[4] DIEPTXF[5] DIEPTXF[6] DIEPTXF[7] DIEPTXF[8] DIEPTXF[9] DIEPTXF[10] DIEPTXF[11] DIEPTXF[12] DIEPTXF[13] DIEPTXF[14] HCSPLT HCDMA DTHRCTL DEACHINT DEACHMSK DINEP1MSK DOUTEP1MSK DIEPDMA DOEPDMA: stm32f401 stm32f407 stm32f411
+USB_OTG_FS: only the header has GHWCFG3 GDFIFOCFG DIEPTXF[5] DIEPTXF[6] DIEPTXF[7] DIEPTXF[8] DIEPTXF[9] DIEPTXF[10] DIEPTXF[11] DIEPTXF[12] DIEPTXF[13] DIEPTXF[14] HCSPLT HCDMA DTHRCTL DEACHINT DEACHMSK DINEP1MSK DOUTEP1MSK DIEPDMA DOEPDMA: stm32f446
+USB_OTG_HS: only the header has DIEPTXF[5] DIEPTXF[6] DIEPTXF[7] DIEPTXF[8] DIEPTXF[9] DIEPTXF[10] DIEPTXF[11] DIEPTXF[12] DIEPTXF[13] DIEPTXF[14]: stm32f407
+USB_OTG_HS: only the header has GHWCFG3 GDFIFOCFG DIEPTXF[8] DIEPTXF[9] DIEPTXF[10] DIEPTXF[11] DIEPTXF[12] DIEPTXF[13] DIEPTXF[14]: stm32f446
+
+# In the SVD, but without a mask in the header. TIM2 and TIM5 have 32 bits, the mask of CCR in the header 16, and
+# in SPDIFRX.DIR and PTPTSSR the two have different bits. The device view of GRXSTSR and GRXSTSP has
+# more than the one view of the header
+DCMI.CR: the header has no bits 8 9 10 11: stm32f407
+DCMI.CR: the header has no bits 8 9 10 11 16 17: stm32f446
+Ethernet_MAC.MACA0HR: the header has no bits 31: stm32f407
+Ethernet_PTP.PTPPPSCR: not in the header: stm32f407
+Ethernet_PTP.PTPTSSR: only the header has bits 4 5: stm32f407
+Ethernet_PTP.PTPTSSR: the header has no bits 0 1: stm32f407
+FLASH.ACR: the header has no bits 3: stm32f401 stm32f411
+FLASH.OPTCR: the header has no bits 31: stm32f401 stm32f411
+FMC.BCR1: the header has no bits 10: stm32f446
+FMC.BCR2: the header has no bits 10 16 17 18: stm32f446
+FMC.BCR3: the header has no bits 10 16 17 18: stm32f446
+FMC.BCR4: the header has no bits 10 16 17 18: stm32f446
+OTG_FS_DEVICE.DOEP1_CTL: the header has no bits 16: stm32f401 stm32f407 stm32f411 stm32f446
+OTG_FS_DEVICE.DOEP2_CTL: the header has no bits 16: stm32f401 stm32f407 stm32f411 stm32f446
+OTG_FS_DEVICE.DOEP3_CTL: the header has no bits 16: stm32f401 stm32f407 stm32f411 stm32f446
+OTG_FS_DEVICE.DOEP4_CTL: the header has no bits 16: stm32f446
+OTG_FS_DEVICE.DOEP5_CTL: the header has no bits 16: stm32f446
+OTG_FS_GLOBAL.GOTGCTL: the header has no bits 21: stm32f446
+OTG_FS_GLOBAL.GRXSTSP_Device: the header has no bits 21 22 23 24: stm32f401 stm32f407 stm32f411
+OTG_FS_GLOBAL.GRXSTSP_Device: the header has no bits 21 22 23 24 27: stm32f446
+OTG_FS_GLOBAL.GRXSTSR_Device: the header has no bits 21 22 23 24: stm32f401 stm32f407 stm32f411
+OTG_FS_GLOBAL.GRXSTSR_Device: the header has no bits 21 22 23 24 27: stm32f446
+OTG_HS_DEVICE.DIEPEACHMSK1: the header has no bits 2: stm32f446
+OTG_HS_DEVICE.DOEP1_CTL: the header has no bits 16: stm32f407 stm32f446
+OTG_HS_DEVICE.DOEP2_CTL: the header has no bits 16: stm32f407 stm32f446
+OTG_HS_DEVICE.DOEP3_CTL: the header has no bits 16: stm32f407 stm32f446
+OTG_HS_DEVICE.DOEP4_CTL: the header has no bits 16: stm32f407 stm32f446
+OTG_HS_DEVICE.DOEP5_CTL: the header has no bits 16: stm32f407 stm32f446
+OTG_HS_DEVICE.DOEP6_CTL: the header has no bits 16: stm32f446
+OTG_HS_DEVICE.DOEP7_CTL: the header has no bits 16: stm32f446
+OTG_HS_DEVICE.DOEP8_CTL: the header has no bits 16: stm32f446
+OTG_HS_DEVICE.DOEPEACHMSK1: the header has no bits 2: stm32f446
+OTG_HS_GLOBAL.GOTGCTL: the header has no bits 21: stm32f446
+OTG_HS_GLOBAL.GRXSTSP_Device: the header has no bits 21 22 23 24: stm32f407 stm32f446
+OTG_HS_GLOBAL.GRXSTSR_Device: the header has no bits 21 22 23 24: stm32f407 stm32f446
+OTG_HS_HOST.HFIR: the header has no bits 16: stm32f407
+SPDIFRX.DIR: the header has no bits 10 11: stm32f446
+TIM2.CCR1: the header has no bits 16 17 18 19 20 21 22 23 24 25 26 27 28 29 30 31: stm32f401 stm32f407 stm32f411 stm32f446
+TIM2.CCR2: the header has no bits 16 17 18 19 20 21 22 23 24 25 26 27 28 29 30 31: stm32f401 stm32f407 stm32f411 stm32f446
+TIM2.CCR3: the header has no bits 16 17 18 19 20 21 22 23 24 25 26 27 28 29 30 31: stm32f401 stm32f407 stm32f411 stm32f446
+TIM2.CCR4: the header has no bits 16 17 18 19 20 21 22 23 24 25 26 27 28 29 30 31: stm32f401 stm32f407 stm32f411 stm32f446
+TIM5.CCR1: the header has no bits 16 17 18 19 20 21 22 23 24 25 26 27 28 29 30 31: stm32f401 stm32f407 stm32f411 stm32f446
+TIM5.CCR2: the header has no bits 16 17 18 19 20 21 22 23 24 25 26 27 28 29 30 31: stm32f401 stm32f407 stm32f411 stm32f446
+TIM5.CCR3: the header has no bits 16 17 18 19 20 21 22 23 24 25 26 27 28 29 30 31: stm32f401 stm32f407 stm32f411 stm32f446
+TIM5.CCR4: the header has no bits 16 17 18 19 20 21 22 23 24 25 26 27 28 29 30 31: stm32f401 stm32f407 stm32f411 stm32f446
+
+# Registers of 32 bits, of which the header describes the part that is used
+CRC.IDR: 32 bits, in the header 8: stm32f401 stm32f407 stm32f411 stm32f446
+SPDIFRX.IFCR: 32 bits, in the header 16: stm32f446
+SPDIFRX.IMR: 32 bits, in the header 16: stm32f446
+
+# Not in the SVD of ST, or taken out by stm32-rs
+ADC1.DR: only the header has bits 16 17 18 19 20 21 22 23 24 25 26 27 28 29 30 31: stm32f401 stm32f407 stm32f411 stm32f446
+DCMI.CR: only the header has bits 13: stm32f446
+DMA1.ST0_CR: only the header has bits 20: stm32f411
+DMA2.ST0_CR: only the header has bits 20: stm32f401 stm32f407 stm32f446
+ETH: only the header has MACRWUFFR: stm32f407
+OTG_HS_DEVICE.DCFG: only the header has bits 14 15: stm32f407 stm32f446
+OTG_HS_DEVICE.DIEP0_INT: only the header has bits 2 5: stm32f407 stm32f446
+OTG_HS_DEVICE.DIEP0_TSIZ: only the header has bits 7 8 9 10 11 12 13 14 15 16 17 18 21 22 23 24 25 26 27 28 29 30: stm32f407 stm32f446
+OTG_HS_DEVICE.DIEP1_INT: only the header has bits 2 5: stm32f407 stm32f446
+OTG_HS_DEVICE.DOEP0_CTL: only the header has bits 2 3 4 5 6 7 8 9 10 28 29: stm32f407 stm32f446
+OTG_HS_DEVICE.DOEP0_TSIZ: only the header has bits 7 8 9 10 11 12 13 14 15 16 17 18 20 21 22 23 24 25 26 27 28: stm32f407 stm32f446
+OTG_HS_DEVICE.DOEPEACHMSK1: only the header has bits 5: stm32f446
+OTG_HS_GLOBAL.GINTMSK: only the header has bits 17: stm32f446
+OTG_HS_GLOBAL.GUSBCFG: only the header has bits 31: stm32f446
+OTG_HS_HOST.HC0_TSIZ: only the header has bits 31: stm32f407 stm32f446
+SAI1.CHA_CLRFR: only the header has bits 3: stm32f446
+
+# Open: CE-ATA and the start bit error are in the SVD of the STM32F446, but not in its header
+SDIO.CMD: the header has no bits 12 13 14: stm32f446
+SDIO.ICR: the header has no bits 9 23: stm32f446
+SDIO.MASK: the header has no bits 9 23: stm32f446
+SDIO.STA: the header has no bits 9 23: stm32f446
+
+# Other names of the same interrupts
+interrupt EXTI16_PVD: 1, in the header 1 is PVD: stm32f401
+interrupt EXTI17_RTC_Alarm: 41, in the header 41 is RTC_Alarm: stm32f401
+interrupt EXTI18_OTG_FS_WKUP: 42, in the header 42 is OTG_FS_WKUP: stm32f401
+interrupt EXTI22_RTC_WKUP: 3, in the header 3 is RTC_WKUP: stm32f401
+interrupt FMPI2C1: 95, in the header 95 is FMPI2C1_EV: stm32f446
+interrupt FMPI2C1_error: 96, in the header 96 is FMPI2C1_ER: stm32f446
+interrupt HDMI_CEC: 93, in the header 93 is CEC: stm32f446
+interrupt QuadSPI: 92, in the header 92 is QUADSPI: stm32f446
+interrupt SPDIF_Rx: 94, in the header 94 is SPDIF_RX: stm32f446

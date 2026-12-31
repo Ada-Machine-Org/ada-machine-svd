@@ -1,0 +1,85 @@
+# SPDX-License-Identifier: Apache-2.0
+# Made by tools/import_svd.py. Do not edit: corrections go into patches/.
+_add:
+  SR:
+    description: Status register
+    addressOffset: 0x0
+    size: 16
+    resetValue: 0xc0
+    fields:
+      LBD: {description: LIN break detection flag, bitOffset: 8, bitWidth: 1, access: read-write, modifiedWriteValues: zeroToClear}
+      TXE: {description: Transmit data register empty, bitOffset: 7, bitWidth: 1, access: read-only}
+      TC: {description: Transmission complete, bitOffset: 6, bitWidth: 1, access: read-write, modifiedWriteValues: zeroToClear}
+      RXNE: {description: Read data register not empty, bitOffset: 5, bitWidth: 1, access: read-write, modifiedWriteValues: zeroToClear}
+      IDLE: {description: IDLE line detected, bitOffset: 4, bitWidth: 1, access: read-only}
+      ORE: {description: Overrun error, bitOffset: 3, bitWidth: 1, access: read-only}
+      NF: {description: Noise detected flag, bitOffset: 2, bitWidth: 1, access: read-only}
+      FE: {description: Framing error, bitOffset: 1, bitWidth: 1, access: read-only}
+      PE: {description: Parity error, bitOffset: 0, bitWidth: 1, access: read-only}
+  CR2:
+    description: Control register 2
+    addressOffset: 0x10
+    size: 16
+    resetValue: 0x0
+    fields:
+      LINEN: {description: LIN mode enable, bitOffset: 14, bitWidth: 1}
+      STOP: {description: STOP bits, bitOffset: 12, bitWidth: 2}
+      LBDIE: {description: LIN break detection interrupt enable, bitOffset: 6, bitWidth: 1}
+      LBDL: {description: lin break detection length, bitOffset: 5, bitWidth: 1}
+      ADD: {description: Address of the USART node, bitOffset: 0, bitWidth: 4, writeConstraint: [0, 15]}
+  GTPR:
+    description: Guard Time and Prescaler Register
+    addressOffset: 0x18
+    size: 16
+    fields:
+      PSC: {description: IrDA Low-Power pulse width peripheral clock prescaler, bitOffset: 0, bitWidth: 8, writeConstraint: [1, 255]}
+SR:
+  LBD:
+    _read:
+      NotDetected: [0, LIN break not detected]
+      Detected: [1, LIN break detected]
+    _write:
+      Clear: [0, Clear LIN break detection flag]
+  TXE:
+    TxNotEmpty: [0, Data is not transferred to the shift register]
+    TxEmpty: [1, Data is transferred to the shift register]
+  TC:
+    _read:
+      TxNotComplete: [0, Transmission is not complete]
+      TxComplete: [1, Transmission is complete]
+    _write:
+      Clear: [0, Clear transmission complete flag]
+  RXNE:
+    _read:
+      NoData: [0, Data is not received]
+      DataReady: [1, Received data is ready to be read]
+    _write:
+      Clear: [0, Clear received data ready flag]
+  IDLE:
+    NoIdle: [0, No Idle Line is detected]
+    Idle: [1, Idle Line is detected]
+  ORE:
+    NoOverrun: [0, No Overrun error]
+    Overrun: [1, Overrun error is detected]
+  NF:
+    NoNoise: [0, No noise is detected]
+    Noise: [1, Noise is detected]
+  FE:
+    NoError: [0, No Framing error is detected]
+    Error: [1, Framing error or break character is detected]
+  PE:
+    NoError: [0, No parity error]
+    Error: [1, Parity error]
+CR2:
+  LINEN:
+    Disabled: [0, LIN mode disabled]
+    Enabled: [1, LIN mode enabled]
+  STOP:
+    Stop1: [0, "1 stop bit"]
+    Stop2: [2, "2 stop bits"]
+  LBDIE:
+    Disabled: [0, LIN break detection interrupt disabled]
+    Enabled: [1, LIN break detection interrupt enabled]
+  LBDL:
+    LBDL10: [0, "10-bit break detection"]
+    LBDL11: [1, "11-bit break detection"]

@@ -1,0 +1,129 @@
+# SPDX-License-Identifier: Apache-2.0
+# Made by tools/import_svd.py. Do not edit: corrections go into patches/.
+_add:
+  _clusters:
+    KEY%s:
+      description: "Cluster KEY%s, containing K?LR, K?RR"
+      addressOffset: 0x20
+      dim: 4
+      dimIncrement: 0x8
+      dimIndex: "0-3"
+      registers:
+        KLR:
+          description: key registers
+          addressOffset: 0x0
+          access: write-only
+          resetValue: 0x0
+          fields:
+            b2: {description: b224, bitOffset: 0, bitWidth: 32}
+        KRR:
+          description: key registers
+          addressOffset: 0x4
+          access: write-only
+          resetValue: 0x0
+          fields:
+            b: {description: b192, bitOffset: 0, bitWidth: 32}
+    INIT%s:
+      description: "Cluster INIT%s, containing IV?LR, IV?RR"
+      addressOffset: 0x40
+      dim: 2
+      dimIncrement: 0x8
+      dimIndex: "0-1"
+      registers:
+        IVLR:
+          description: initialization vector registers
+          addressOffset: 0x0
+          resetValue: 0x0
+          fields:
+            IV: {description: IV31, bitOffset: 0, bitWidth: 32}
+        IVRR:
+          description: initialization vector registers
+          addressOffset: 0x4
+          resetValue: 0x0
+          fields:
+            IV: {description: IV63, bitOffset: 0, bitWidth: 32}
+  CR:
+    description: control register
+    addressOffset: 0x0
+    resetValue: 0x0
+    fields:
+      ALGODIR: {description: Algorithm direction, bitOffset: 2, bitWidth: 1, access: read-write}
+      ALGOMODE0: {description: Algorithm mode, bitOffset: 3, bitWidth: 3, access: read-write}
+      DATATYPE: {description: Data type selection, bitOffset: 6, bitWidth: 2, access: read-write}
+      KEYSIZE: {description: Key size selection (AES mode only), bitOffset: 8, bitWidth: 2, access: read-write}
+      FFLUSH: {description: FIFO flush, bitOffset: 14, bitWidth: 1, access: write-only}
+      CRYPEN: {description: Cryptographic processor enable, bitOffset: 15, bitWidth: 1, access: read-write}
+      GCM_CCMPH: {description: GCM_CCMPH, bitOffset: 16, bitWidth: 2, access: read-write}
+      ALGOMODE3: {description: ALGOMODE, bitOffset: 19, bitWidth: 1, access: read-write}
+  SR:
+    description: status register
+    addressOffset: 0x4
+    access: read-only
+    resetValue: 0x3
+    fields:
+      BUSY: {description: Busy bit, bitOffset: 4, bitWidth: 1}
+      OFFU: {description: Output FIFO full, bitOffset: 3, bitWidth: 1}
+      OFNE: {description: Output FIFO not empty, bitOffset: 2, bitWidth: 1}
+      IFNF: {description: Input FIFO not full, bitOffset: 1, bitWidth: 1}
+      IFEM: {description: Input FIFO empty, bitOffset: 0, bitWidth: 1}
+  DIN:
+    description: data input register
+    addressOffset: 0x8
+    resetValue: 0x0
+    fields:
+      DATAIN: {description: Data input, bitOffset: 0, bitWidth: 32}
+  DOUT:
+    description: data output register
+    addressOffset: 0xc
+    access: read-only
+    resetValue: 0x0
+    fields:
+      DATAOUT: {description: Data output, bitOffset: 0, bitWidth: 32}
+  DMACR:
+    description: DMA control register
+    addressOffset: 0x10
+    resetValue: 0x0
+    fields:
+      DOEN: {description: DMA output enable, bitOffset: 1, bitWidth: 1}
+      DIEN: {description: DMA input enable, bitOffset: 0, bitWidth: 1}
+  IMSCR:
+    description: interrupt mask set/clear register
+    addressOffset: 0x14
+    resetValue: 0x0
+    fields:
+      OUTIM: {description: Output FIFO service interrupt mask, bitOffset: 1, bitWidth: 1}
+      INIM: {description: Input FIFO service interrupt mask, bitOffset: 0, bitWidth: 1}
+  RISR:
+    description: raw interrupt status register
+    addressOffset: 0x18
+    access: read-only
+    resetValue: 0x1
+    fields:
+      OUTRIS: {description: Output FIFO service raw interrupt status, bitOffset: 1, bitWidth: 1}
+      INRIS: {description: Input FIFO service raw interrupt status, bitOffset: 0, bitWidth: 1}
+  MISR:
+    description: masked interrupt status register
+    addressOffset: 0x1c
+    access: read-only
+    resetValue: 0x0
+    fields:
+      OUTMIS: {description: Output FIFO service masked interrupt status, bitOffset: 1, bitWidth: 1}
+      INMIS: {description: Input FIFO service masked interrupt status, bitOffset: 0, bitWidth: 1}
+  CSGCMCCM%sR:
+    dim: 8
+    dimIncrement: 0x4
+    dimIndex: "0-7"
+    description: context swap register
+    addressOffset: 0x50
+    resetValue: 0x0
+    fields:
+      CSGCMCCMR: {description: CSGCMCCM0R, bitOffset: 0, bitWidth: 32}
+  CSGCM%sR:
+    dim: 8
+    dimIncrement: 0x4
+    dimIndex: "0-7"
+    description: context swap register
+    addressOffset: 0x70
+    resetValue: 0x0
+    fields:
+      CSGCMR: {description: CSGCM0R, bitOffset: 0, bitWidth: 32}

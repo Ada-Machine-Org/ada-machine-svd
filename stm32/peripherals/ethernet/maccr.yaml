@@ -1,0 +1,350 @@
+# SPDX-License-Identifier: Apache-2.0
+# Made by tools/import_svd.py. Do not edit: corrections go into patches/.
+_add:
+  MACCR:
+    description: Ethernet MAC configuration register
+    addressOffset: 0x0
+    resetValue: 0x8000
+    fields:
+      RE: {description: Receiver enable, bitOffset: 2, bitWidth: 1}
+      TE: {description: Transmitter enable, bitOffset: 3, bitWidth: 1}
+      DC: {description: Deferral check, bitOffset: 4, bitWidth: 1}
+      BL: {description: Back-off limit, bitOffset: 5, bitWidth: 2}
+      APCS: {description: Automatic pad/CRC stripping, bitOffset: 7, bitWidth: 1}
+      RD: {description: Retry disable, bitOffset: 9, bitWidth: 1}
+      IPCO: {description: IPv4 checksum offload, bitOffset: 10, bitWidth: 1}
+      DM: {description: Duplex mode, bitOffset: 11, bitWidth: 1}
+      LM: {description: Loopback mode, bitOffset: 12, bitWidth: 1}
+      ROD: {description: Receive own disable, bitOffset: 13, bitWidth: 1}
+      FES: {description: Fast Ethernet speed, bitOffset: 14, bitWidth: 1}
+      CSD: {description: Carrier sense disable, bitOffset: 16, bitWidth: 1}
+      IFG: {description: Interframe gap, bitOffset: 17, bitWidth: 3}
+      JD: {description: Jabber disable, bitOffset: 22, bitWidth: 1}
+      WD: {description: Watchdog disable, bitOffset: 23, bitWidth: 1}
+      CSTF: {description: CRC stripping for type frames, bitOffset: 25, bitWidth: 1}
+  MACFFR:
+    description: Ethernet MAC frame filter register
+    addressOffset: 0x4
+    resetValue: 0x0
+    fields:
+      PM: {description: Promiscuous mode, bitOffset: 0, bitWidth: 1}
+      HU: {description: Hash unicast, bitOffset: 1, bitWidth: 1}
+      HM: {description: Hash multicast, bitOffset: 2, bitWidth: 1}
+      DAIF: {description: Destination address unique filtering, bitOffset: 3, bitWidth: 1}
+      PAM: {description: Pass all multicast, bitOffset: 4, bitWidth: 1}
+      BFD: {description: Broadcast frames disable, bitOffset: 5, bitWidth: 1}
+      PCF: {description: Pass control frames, bitOffset: 6, bitWidth: 2}
+      SAIF: {description: Source address inverse filtering, bitOffset: 8, bitWidth: 1}
+      SAF: {description: Source address filter, bitOffset: 9, bitWidth: 1}
+      HPF: {description: Hash or perfect filter, bitOffset: 10, bitWidth: 1}
+      RA: {description: Receive all, bitOffset: 31, bitWidth: 1}
+  MACHTHR:
+    description: Ethernet MAC hash table high register
+    addressOffset: 0x8
+    resetValue: 0x0
+    fields:
+      HTH: {description: Upper 32 bits of hash table, bitOffset: 0, bitWidth: 32, writeConstraint: [0, 4294967295]}
+  MACHTLR:
+    description: Ethernet MAC hash table low register
+    addressOffset: 0xc
+    resetValue: 0x0
+    fields:
+      HTL: {description: Lower 32 bits of hash table, bitOffset: 0, bitWidth: 32, writeConstraint: [0, 4294967295]}
+  MACMIIAR:
+    description: Ethernet MAC MII address register
+    addressOffset: 0x10
+    resetValue: 0x0
+    fields:
+      MB: {description: MII busy, bitOffset: 0, bitWidth: 1}
+      MW: {description: MII write, bitOffset: 1, bitWidth: 1}
+      CR: {description: Clock range, bitOffset: 2, bitWidth: 3}
+      MR: {description: "MII register - select the desired MII register in the PHY device", bitOffset: 6, bitWidth: 5, writeConstraint: [0, 31]}
+      PA: {description: "PHY address - select which of possible 32 PHYs is being accessed", bitOffset: 11, bitWidth: 5, writeConstraint: [0, 31]}
+  MACMIIDR:
+    description: Ethernet MAC MII data register
+    addressOffset: 0x14
+    resetValue: 0x0
+    fields:
+      MD: {description: MII data read from/written to the PHY, bitOffset: 0, bitWidth: 16, writeConstraint: [0, 65535]}
+  MACFCR:
+    description: Ethernet MAC flow control register
+    addressOffset: 0x18
+    resetValue: 0x0
+    fields:
+      FCB: {description: Flow control busy/back pressure activate, bitOffset: 0, bitWidth: 1}
+      TFCE: {description: Transmit flow control enable, bitOffset: 1, bitWidth: 1}
+      RFCE: {description: Receive flow control enable, bitOffset: 2, bitWidth: 1}
+      UPFD: {description: Unicast pause frame detect, bitOffset: 3, bitWidth: 1}
+      PLT: {description: Pause low threshold, bitOffset: 4, bitWidth: 2}
+      ZQPD: {description: Zero-quanta pause disable, bitOffset: 7, bitWidth: 1}
+      PT: {description: Pause time, bitOffset: 16, bitWidth: 16, writeConstraint: [0, 65535]}
+  MACVLANTR:
+    description: Ethernet MAC VLAN tag register
+    addressOffset: 0x1c
+    resetValue: 0x0
+    fields:
+      VLANTI: {description: VLAN tag identifier (for receive frames), bitOffset: 0, bitWidth: 16, writeConstraint: [0, 65535]}
+      VLANTC: {description: "12-bit VLAN tag comparison", bitOffset: 16, bitWidth: 1}
+  MACPMTCSR:
+    description: Ethernet MAC PMT control and status register
+    addressOffset: 0x2c
+    resetValue: 0x0
+    fields:
+      PD: {description: Power down, bitOffset: 0, bitWidth: 1}
+      MPE: {description: Magic packet enable, bitOffset: 1, bitWidth: 1}
+      WFE: {description: Wakeup frame enable, bitOffset: 2, bitWidth: 1}
+      MPR: {description: Magic packet received, bitOffset: 5, bitWidth: 1}
+      WFR: {description: Wakeup frame received, bitOffset: 6, bitWidth: 1}
+      GU: {description: Global unicast, bitOffset: 9, bitWidth: 1}
+      WFFRPR: {description: Wakeup frame filter register pointer reset, bitOffset: 31, bitWidth: 1}
+  MACDBGR:
+    description: Ethernet MAC debug register
+    addressOffset: 0x34
+    access: read-only
+    resetValue: 0x0
+    fields:
+      TFF: {description: Tx FIFO full, bitOffset: 25, bitWidth: 1}
+      TFNE: {description: Tx FIFO not empty, bitOffset: 24, bitWidth: 1}
+      TFWA: {description: Tx FIFO write active, bitOffset: 22, bitWidth: 1}
+      TFRS: {description: Tx FIFO read status, bitOffset: 20, bitWidth: 2}
+      MTP: {description: MAC transmitter in pause, bitOffset: 19, bitWidth: 1}
+      MTFCS: {description: MAC transmit frame controller status, bitOffset: 17, bitWidth: 2}
+      MMTEA: {description: MAC MII transmit engine active, bitOffset: 16, bitWidth: 1}
+      RFFL: {description: Rx FIFO fill level, bitOffset: 8, bitWidth: 2}
+      RFRCS: {description: Rx FIFO read controller status, bitOffset: 5, bitWidth: 2}
+      RFWRA: {description: Rx FIFO write controller active, bitOffset: 4, bitWidth: 1}
+      MSFRWCS: {description: MAC small FIFO read/write controllers status, bitOffset: 1, bitWidth: 2}
+      MMRPEA: {description: MAC MII receive protocol engine active, bitOffset: 0, bitWidth: 1}
+  MACSR:
+    description: Ethernet MAC interrupt status register
+    addressOffset: 0x38
+    resetValue: 0x0
+    fields:
+      PMTS: {description: PMT status, bitOffset: 3, bitWidth: 1, access: read-only}
+      MMCS: {description: MMC status, bitOffset: 4, bitWidth: 1, access: read-only}
+      MMCRS: {description: MMC receive status, bitOffset: 5, bitWidth: 1, access: read-only}
+      MMCTS: {description: MMC transmit status, bitOffset: 6, bitWidth: 1, access: read-only}
+      TSTS: {description: Time stamp trigger status, bitOffset: 9, bitWidth: 1, access: read-write}
+  MACIMR:
+    description: Ethernet MAC interrupt mask register
+    addressOffset: 0x3c
+    resetValue: 0x0
+    fields:
+      PMTIM: {description: PMT interrupt mask, bitOffset: 3, bitWidth: 1}
+      TSTIM: {description: Time stamp trigger interrupt mask, bitOffset: 9, bitWidth: 1}
+  MACA0HR:
+    description: Ethernet MAC address 0 high register
+    addressOffset: 0x40
+    resetValue: 0x10ffff
+    fields:
+      MACA0H: {description: MAC address0 high, bitOffset: 0, bitWidth: 16, access: read-write, writeConstraint: [0, 65535]}
+      MO: {description: Always 1, bitOffset: 31, bitWidth: 1, access: read-only}
+  MACA0LR:
+    description: Ethernet MAC address 0 low register
+    addressOffset: 0x44
+    resetValue: 0xffffffff
+    fields:
+      MACA0L: {description: "0", bitOffset: 0, bitWidth: 32, writeConstraint: [0, 4294967295]}
+  MACA1HR:
+    description: Ethernet MAC address 1 high register
+    addressOffset: 0x48
+    resetValue: 0xffff
+    fields:
+      MACA1H: {description: MACA1H, bitOffset: 0, bitWidth: 16, writeConstraint: [0, 65535]}
+      MBC: {description: MBC, bitOffset: 24, bitWidth: 6, writeConstraint: [0, 63]}
+      SA: {description: SA, bitOffset: 30, bitWidth: 1}
+      AE: {description: AE, bitOffset: 31, bitWidth: 1}
+  MACA1LR:
+    description: Ethernet MAC address1 low register
+    addressOffset: 0x4c
+    resetValue: 0xffffffff
+    fields:
+      MACA1L: {description: MACA1LR, bitOffset: 0, bitWidth: 32, writeConstraint: [0, 4294967295]}
+  MACA2HR:
+    description: Ethernet MAC address 2 high register
+    addressOffset: 0x50
+    resetValue: 0xffff
+    fields:
+      MACA2H: {description: MAC2AH, bitOffset: 0, bitWidth: 16, writeConstraint: [0, 65535]}
+      MBC: {description: MBC, bitOffset: 24, bitWidth: 6, writeConstraint: [0, 63]}
+      SA: {description: SA, bitOffset: 30, bitWidth: 1}
+      AE: {description: AE, bitOffset: 31, bitWidth: 1}
+  MACA2LR:
+    description: Ethernet MAC address 2 low register
+    addressOffset: 0x54
+    resetValue: 0xffffffff
+    fields:
+      MACA2L: {description: MACA2L, bitOffset: 0, bitWidth: 32, writeConstraint: [0, 4294967295]}
+  MACA3HR:
+    description: Ethernet MAC address 3 high register
+    addressOffset: 0x58
+    resetValue: 0xffff
+    fields:
+      MACA3H: {description: MACA3H, bitOffset: 0, bitWidth: 16, writeConstraint: [0, 65535]}
+      MBC: {description: MBC, bitOffset: 24, bitWidth: 6, writeConstraint: [0, 63]}
+      SA: {description: SA, bitOffset: 30, bitWidth: 1}
+      AE: {description: AE, bitOffset: 31, bitWidth: 1}
+  MACA3LR:
+    description: Ethernet MAC address 3 low register
+    addressOffset: 0x5c
+    resetValue: 0xffffffff
+    fields:
+      MACA3L: {description: MBCA3L, bitOffset: 0, bitWidth: 32, writeConstraint: [0, 4294967295]}
+MACCR:
+  RE:
+    Disabled: [0, MAC receive state machine is disabled after the completion of the reception of the current frame]
+    Enabled: [1, MAC receive state machine is enabled]
+  TE:
+    Disabled: [0, MAC transmit state machine is disabled after completion of the transmission of the current frame]
+    Enabled: [1, MAC transmit state machine is enabled]
+  DC:
+    Disabled: [0, MAC defers until CRS signal goes inactive]
+    Enabled: [1, Deferral check function enabled]
+  BL:
+    BL10: [0, "For retransmission n, wait up to 2^min(n, 10) time slots"]
+    BL8: [1, "For retransmission n, wait up to 2^min(n, 8) time slots"]
+    BL4: [2, "For retransmission n, wait up to 2^min(n, 4) time slots"]
+    BL1: [3, "For retransmission n, wait up to 2^min(n, 1) time slots"]
+  APCS:
+    Disabled: [0, MAC passes all incoming frames unmodified]
+    Strip: [1, MAC strips the Pad/FCS field on incoming frames only for lengths less than or equal to 1500 bytes]
+  RD:
+    Enabled: [0, MAC attempts retries based on the settings of BL]
+    Disabled: [1, MAC attempts only 1 transmission]
+  IPCO:
+    Disabled: [0, IPv4 checksum offload disabled]
+    Offload: [1, IPv4 checksums are checked in received frames]
+  DM:
+    HalfDuplex: [0, MAC operates in half-duplex mode]
+    FullDuplex: [1, MAC operates in full-duplex mode]
+  LM:
+    Normal: [0, Normal mode]
+    Loopback: [1, MAC operates in loopback mode at the MII]
+  ROD:
+    Enabled: [0, MAC receives all packets from PHY while transmitting]
+    Disabled: [1, MAC disables reception of frames in half-duplex mode]
+  FES:
+    FES10: [0, "10 Mbit/s"]
+    FES100: [1, "100 Mbit/s"]
+  CSD:
+    Enabled: [0, Errors generated due to loss of carrier]
+    Disabled: [1, No error generated due to loss of carrier]
+  IFG:
+    IFG96: [0, "96 bit times"]
+    IFG88: [1, "88 bit times"]
+    IFG80: [2, "80 bit times"]
+    IFG72: [3, "72 bit times"]
+    IFG64: [4, "64 bit times"]
+    IFG56: [5, "56 bit times"]
+    IFG48: [6, "48 bit times"]
+    IFG40: [7, "40 bit times"]
+  JD:
+    Enabled: [0, "Jabber enabled, transmit frames up to 2048 bytes"]
+    Disabled: [1, "Jabber disabled, transmit frames up to 16384 bytes"]
+  WD:
+    Enabled: [0, "Watchdog enabled, receive frames limited to 2048 bytes"]
+    Disabled: [1, "Watchdog disabled, receive frames may be up to to 16384 bytes"]
+  CSTF:
+    Disabled: [0, CRC not stripped]
+    Enabled: [1, CRC stripped]
+MACFFR:
+  PM:
+    Disabled: [0, Normal address filtering]
+    Enabled: [1, Address filters pass all incoming frames regardless of their destination or source address]
+  HU:
+    Perfect: [0, MAC performs a perfect destination address filtering for unicast frames]
+    Hash: [1, MAC performs destination address filtering of received unicast frames according to the hash table]
+  HM:
+    Perfect: [0, MAC performs a perfect destination address filtering for multicast frames]
+    Hash: [1, MAC performs destination address filtering of received multicast frames according to the hash table]
+  DAIF:
+    Normal: [0, Normal filtering of frames]
+    Invert: [1, Address check block operates in inverse filtering mode for the DA address comparison]
+  PAM:
+    Disabled: [0, Filtering of multicast frames depends on HM]
+    Enabled: [1, All received frames with a multicast destination address are passed]
+  BFD:
+    Enabled: [0, Address filters pass all received broadcast frames]
+    Disabled: [1, Address filters filter all incoming broadcast frames]
+  PCF:
+    PreventAll: [0, MAC prevents all control frames from reaching the application]
+    ForwardAllExceptPause: [1, MAC forwards all control frames to application except Pause]
+    ForwardAll: [2, MAC forwards all control frames to application even if they fail the address filter]
+    ForwardAllFiltered: [3, MAC forwards control frames that pass the address filter]
+  SAIF:
+    Normal: [0, Source address filter operates normally]
+    Invert: [1, Source address filter operation inverted]
+  SAF:
+    Disabled: [0, Source address ignored]
+    Enabled: [1, MAC drops frames that fail the source address filter]
+  HPF:
+    HashOnly: [0, "If HM or HU is set, only frames that match the Hash filter are passed"]
+    HashOrPerfect: [1, "If HM or HU is set, frames that match either the perfect filter or the hash filter are passed"]
+  RA:
+    Disabled: [0, MAC receiver passes on to the application only those frames that have passed the SA/DA address file]
+    Enabled: [1, MAC receiver passes oll received frames on to the application]
+MACMIIAR:
+  MB:
+    Busy: [1, This bit is set to 1 by the application to indicate that a read or write access is in progress]
+  MW:
+    Read: [0, Read operation]
+    Write: [1, Write operation]
+  CR:
+    CR_60_100: [0, "60-100MHz HCLK/42"]
+    CR_100_150: [1, "100-150 MHz HCLK/62"]
+    CR_20_35: [2, "20-35MHz HCLK/16"]
+    CR_35_60: [3, "35-60MHz HCLK/16"]
+    CR_150_168: [4, "150-168MHz HCLK/102"]
+MACFCR:
+  FCB:
+    DisableBackPressure: [0, "In half duplex only, deasserts back pressure"]
+    PauseOrBackPressure: [1, "In full duplex, initiate a Pause control frame. In half duplex, assert back pressure"]
+  TFCE:
+    Disabled: [0, "In full duplex, flow control is disabled. In half duplex, back pressure is disabled"]
+    Enabled: [1, "In full duplex, flow control is enabled. In half duplex, back pressure is enabled"]
+  RFCE:
+    Disabled: [0, Pause frames are not decoded]
+    Enabled: [1, MAC decodes received Pause frames and disables its transmitted for a specified time]
+  UPFD:
+    Disabled: [0, MAC detects only a Pause frame with the multicast address specified in the 802.3x standard]
+    Enabled: [1, "MAC additionally detects Pause frames with the station's unicast address"]
+  PLT:
+    PLT4: [0, Pause time minus 4 slot times]
+    PLT28: [1, Pause time minus 28 slot times]
+    PLT144: [2, Pause time minus 144 slot times]
+    PLT256: [3, Pause time minus 256 slot times]
+  ZQPD:
+    Enabled: [0, Normal operation with automatic zero-quanta pause control frame generation]
+    Disabled: [1, Automatic generation of zero-quanta pause control frames is disabled]
+MACVLANTR:
+  VLANTC:
+    VLANTC16: [0, Full 16 bit VLAN identifiers are used for comparison and filtering]
+    VLANTC12: [1, "12 bit VLAN identifies are used for comparison and filtering"]
+MACPMTCSR:
+  PD:
+    Enabled: [1, All received frames will be dropped. Cleared automatically when a magic packet or wakeup frame is received]
+  MPE:
+    Disabled: [0, No power management event generated due to Magic Packet reception]
+    Enabled: [1, Enable generation of a power management event due to Magic Packet reception]
+  WFE:
+    Disabled: [0, No power management event generated due to wakeup frame reception]
+    Enabled: [1, Enable generation of a power management event due to wakeup frame reception]
+  GU:
+    Disabled: [0, Normal operation]
+    Enabled: [1, Any unicast packet filtered by the MAC address recognition may be a wakeup frame]
+  WFFRPR:
+    Reset: [1, Reset wakeup frame filter register point to 0b000. Automatically cleared]
+MACIMR:
+  PMTIM:
+    Unmasked: [0, PMT Status interrupt generation enabled]
+    Masked: [1, PMT Status interrupt generation disabled]
+  TSTIM:
+    Unmasked: [0, Time stamp interrupt generation enabled]
+    Masked: [1, Time stamp interrupt generation disabled]
+"MACA1HR,MACA2HR,MACA3HR":
+  SA:
+    Destination: [0, This address is used for comparison with DA fields of the received frame]
+    Source: [1, This address is used for comparison with SA fields of received frames]
+  AE:
+    Disabled: [0, Address filters ignore this address]
+    Enabled: [1, Address filters use this address]

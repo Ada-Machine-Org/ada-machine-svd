@@ -1,0 +1,205 @@
+# SPDX-License-Identifier: Apache-2.0
+# Made by tools/import_svd.py. Do not edit: corrections go into patches/.
+_add:
+  GOTGCTL:
+    description: OTG_FS control and status register (OTG_FS_GOTGCTL)
+    addressOffset: 0x0
+    resetValue: 0x800
+    fields:
+      SRQSCS: {description: Session request success, bitOffset: 0, bitWidth: 1, access: read-only}
+      SRQ: {description: Session request, bitOffset: 1, bitWidth: 1, access: read-write}
+      HNGSCS: {description: Host negotiation success, bitOffset: 8, bitWidth: 1, access: read-only}
+      HNPRQ: {description: HNP request, bitOffset: 9, bitWidth: 1, access: read-write}
+      HSHNPEN: {description: Host set HNP enable, bitOffset: 10, bitWidth: 1, access: read-write}
+      DHNPEN: {description: Device HNP enabled, bitOffset: 11, bitWidth: 1, access: read-write}
+      CIDSTS: {description: Connector ID status, bitOffset: 16, bitWidth: 1, access: read-only}
+      DBCT: {description: Long/short debounce time, bitOffset: 17, bitWidth: 1, access: read-only}
+      ASVLD: {description: A-session valid, bitOffset: 18, bitWidth: 1, access: read-only}
+      BSVLD: {description: B-session valid, bitOffset: 19, bitWidth: 1, access: read-only}
+      VBVALOEN: {description: VBUS valid override enable, bitOffset: 2, bitWidth: 1, access: read-write}
+      VBVALOVAL: {description: VBUS valid override value, bitOffset: 3, bitWidth: 1, access: read-write}
+      AVALOEN: {description: A-peripheral session valid override enable, bitOffset: 4, bitWidth: 1, access: read-write}
+      AVALOVAL: {description: A-peripheral session valid override value, bitOffset: 5, bitWidth: 1, access: read-write}
+      BVALOEN: {description: B-peripheral session valid override enable, bitOffset: 6, bitWidth: 1, access: read-write}
+      BVALOVAL: {description: B-peripheral session valid override value, bitOffset: 7, bitWidth: 1, access: read-write}
+      EHEN: {description: Embedded host enable, bitOffset: 12, bitWidth: 1, access: read-write}
+      OTGVER: {description: OTG version, bitOffset: 20, bitWidth: 1, access: read-write}
+      CURMOD: {description: Current mode of operation, bitOffset: 21, bitWidth: 1, access: read-only}
+  GOTGINT:
+    description: OTG_FS interrupt register (OTG_FS_GOTGINT)
+    addressOffset: 0x4
+    resetValue: 0x0
+    fields:
+      SEDET: {description: Session end detected, bitOffset: 2, bitWidth: 1}
+      SRSSCHG: {description: Session request success status change, bitOffset: 8, bitWidth: 1}
+      HNSSCHG: {description: Host negotiation success status change, bitOffset: 9, bitWidth: 1}
+      HNGDET: {description: Host negotiation detected, bitOffset: 17, bitWidth: 1}
+      ADTOCHG: {description: A-device timeout change, bitOffset: 18, bitWidth: 1}
+      DBCDNE: {description: Debounce done, bitOffset: 19, bitWidth: 1}
+      IDCHNG: {description: ID input pin changed, bitOffset: 20, bitWidth: 1}
+  GUSBCFG:
+    description: OTG_FS USB configuration register (OTG_FS_GUSBCFG)
+    addressOffset: 0xc
+    resetValue: 0xa00
+    fields:
+      TOCAL: {description: FS timeout calibration, bitOffset: 0, bitWidth: 3, access: read-write}
+      PHYSEL: {description: Full Speed serial transceiver select, bitOffset: 6, bitWidth: 1, access: write-only}
+      SRPCAP: {description: SRP-capable, bitOffset: 8, bitWidth: 1, access: read-write}
+      HNPCAP: {description: HNP-capable, bitOffset: 9, bitWidth: 1, access: read-write}
+      TRDT: {description: USB turnaround time, bitOffset: 10, bitWidth: 4, access: read-write}
+      FHMOD: {description: Force host mode, bitOffset: 29, bitWidth: 1, access: read-write}
+      FDMOD: {description: Force device mode, bitOffset: 30, bitWidth: 1, access: read-write}
+  GINTSTS:
+    description: OTG_FS core interrupt register (OTG_FS_GINTSTS)
+    addressOffset: 0x14
+    resetValue: 0x4000020
+    fields:
+      CMOD: {description: Current mode of operation, bitOffset: 0, bitWidth: 1, access: read-only}
+      MMIS: {description: Mode mismatch interrupt, bitOffset: 1, bitWidth: 1, access: read-write}
+      OTGINT: {description: OTG interrupt, bitOffset: 2, bitWidth: 1, access: read-only}
+      SOF: {description: Start of frame, bitOffset: 3, bitWidth: 1, access: read-write}
+      RXFLVL: {description: RxFIFO non-empty, bitOffset: 4, bitWidth: 1, access: read-only}
+      NPTXFE: {description: Non-periodic TxFIFO empty, bitOffset: 5, bitWidth: 1, access: read-only}
+      GINAKEFF: {description: Global IN non-periodic NAK effective, bitOffset: 6, bitWidth: 1, access: read-only}
+      GOUTNAKEFF: {description: Global OUT NAK effective, bitOffset: 7, bitWidth: 1, access: read-only}
+      ESUSP: {description: Early suspend, bitOffset: 10, bitWidth: 1, access: read-write}
+      USBSUSP: {description: USB suspend, bitOffset: 11, bitWidth: 1, access: read-write}
+      USBRST: {description: USB reset, bitOffset: 12, bitWidth: 1, access: read-write}
+      ENUMDNE: {description: Enumeration done, bitOffset: 13, bitWidth: 1, access: read-write}
+      ISOODRP: {description: Isochronous OUT packet dropped interrupt, bitOffset: 14, bitWidth: 1, access: read-write}
+      EOPF: {description: End of periodic frame interrupt, bitOffset: 15, bitWidth: 1, access: read-write}
+      IEPINT: {description: IN endpoint interrupt, bitOffset: 18, bitWidth: 1, access: read-only}
+      OEPINT: {description: OUT endpoint interrupt, bitOffset: 19, bitWidth: 1, access: read-only}
+      IISOIXFR: {description: Incomplete isochronous IN transfer, bitOffset: 20, bitWidth: 1, access: read-write}
+      IPXFR_INCOMPISOOUT: {description: Incomplete periodic transfer(Host mode)/Incomplete isochronous OUT transfer(Device mode), bitOffset: 21, bitWidth: 1, access: read-write}
+      HPRTINT: {description: Host port interrupt, bitOffset: 24, bitWidth: 1, access: read-only}
+      HCINT: {description: Host channels interrupt, bitOffset: 25, bitWidth: 1, access: read-only}
+      PTXFE: {description: Periodic TxFIFO empty, bitOffset: 26, bitWidth: 1, access: read-only}
+      CIDSCHG: {description: Connector ID status change, bitOffset: 28, bitWidth: 1, access: read-write}
+      DISCINT: {description: Disconnect detected interrupt, bitOffset: 29, bitWidth: 1, access: read-write}
+      SRQINT: {description: Session request/new session detected interrupt, bitOffset: 30, bitWidth: 1, access: read-write}
+      WKUPINT: {description: Resume/remote wakeup detected interrupt, bitOffset: 31, bitWidth: 1, access: read-write}
+      RSTDET: {description: Reset detected interrupt, bitOffset: 23, bitWidth: 1, access: read-write}
+  GINTMSK:
+    description: OTG_FS interrupt mask register (OTG_FS_GINTMSK)
+    addressOffset: 0x18
+    resetValue: 0x0
+    fields:
+      MMISM: {description: Mode mismatch interrupt mask, bitOffset: 1, bitWidth: 1, access: read-write}
+      OTGINT: {description: OTG interrupt mask, bitOffset: 2, bitWidth: 1, access: read-write}
+      SOFM: {description: Start of frame mask, bitOffset: 3, bitWidth: 1, access: read-write}
+      RXFLVLM: {description: Receive FIFO non-empty mask, bitOffset: 4, bitWidth: 1, access: read-write}
+      NPTXFEM: {description: Non-periodic TxFIFO empty mask, bitOffset: 5, bitWidth: 1, access: read-write}
+      GINAKEFFM: {description: Global non-periodic IN NAK effective mask, bitOffset: 6, bitWidth: 1, access: read-write}
+      GONAKEFFM: {description: Global OUT NAK effective mask, bitOffset: 7, bitWidth: 1, access: read-write}
+      ESUSPM: {description: Early suspend mask, bitOffset: 10, bitWidth: 1, access: read-write}
+      USBSUSPM: {description: USB suspend mask, bitOffset: 11, bitWidth: 1, access: read-write}
+      USBRST: {description: USB reset mask, bitOffset: 12, bitWidth: 1, access: read-write}
+      ENUMDNEM: {description: Enumeration done mask, bitOffset: 13, bitWidth: 1, access: read-write}
+      ISOODRPM: {description: Isochronous OUT packet dropped interrupt mask, bitOffset: 14, bitWidth: 1, access: read-write}
+      EOPFM: {description: End of periodic frame interrupt mask, bitOffset: 15, bitWidth: 1, access: read-write}
+      IEPINT: {description: IN endpoints interrupt mask, bitOffset: 18, bitWidth: 1, access: read-write}
+      OEPINT: {description: OUT endpoints interrupt mask, bitOffset: 19, bitWidth: 1, access: read-write}
+      IISOIXFRM: {description: Incomplete isochronous IN transfer mask, bitOffset: 20, bitWidth: 1, access: read-write}
+      IPXFRM_IISOOXFRM: {description: Incomplete periodic transfer mask(Host mode)/Incomplete isochronous OUT transfer mask(Device mode), bitOffset: 21, bitWidth: 1, access: read-write}
+      PRTIM: {description: Host port interrupt mask, bitOffset: 24, bitWidth: 1, access: read-write}
+      HCIM: {description: Host channels interrupt mask, bitOffset: 25, bitWidth: 1, access: read-write}
+      PTXFEM: {description: Periodic TxFIFO empty mask, bitOffset: 26, bitWidth: 1, access: read-write}
+      CIDSCHGM: {description: Connector ID status change mask, bitOffset: 28, bitWidth: 1, access: read-write}
+      DISCINT: {description: Disconnect detected interrupt mask, bitOffset: 29, bitWidth: 1, access: read-write}
+      SRQIM: {description: Session request/new session detected interrupt mask, bitOffset: 30, bitWidth: 1, access: read-write}
+      WUIM: {description: Resume/remote wakeup detected interrupt mask, bitOffset: 31, bitWidth: 1, access: read-write}
+      RSTDETM: {description: Reset detected interrupt mask, bitOffset: 23, bitWidth: 1, access: read-write}
+      LPMIN: {description: LPM interrupt mask, bitOffset: 27, bitWidth: 1, access: read-write}
+  GRXSTSR_Host:
+    description: OTG_FS Receive status debug read(Host mode)
+    alternateRegister: GRXSTSR_Device
+    addressOffset: 0x1c
+    access: read-only
+    resetValue: 0x0
+    fields:
+      CHNUM: {description: Endpoint number, bitOffset: 0, bitWidth: 4}
+      BCNT: {description: Byte count, bitOffset: 4, bitWidth: 11}
+      DPID: {description: Data PID, bitOffset: 15, bitWidth: 2}
+      PKTSTS: {description: Packet status, bitOffset: 17, bitWidth: 4}
+      STSPHST: {description: Status phase start, bitOffset: 27, bitWidth: 1}
+  DIEPTXF0:
+    description: OTG_FS Endpoint 0 Transmit FIFO size
+    addressOffset: 0x28
+    resetValue: 0x200
+    fields:
+      TX0FSA: {description: Endpoint 0 transmit RAM start address, bitOffset: 0, bitWidth: 16}
+      TX0FD: {description: Endpoint 0 TxFIFO depth, bitOffset: 16, bitWidth: 16}
+  HNPTXFSIZ_Host:
+    description: OTG_FS Host non-periodic transmit FIFO size register
+    alternateRegister: DIEPTXF0
+    addressOffset: 0x28
+    resetValue: 0x200
+    fields:
+      NPTXFSA: {description: Non-periodic transmit RAM start address, bitOffset: 0, bitWidth: 16}
+      NPTXFD: {description: Non-periodic TxFIFO depth, bitOffset: 16, bitWidth: 16}
+  HNPTXSTS:
+    description: OTG_FS non-periodic transmit FIFO/queue status register (OTG_FS_GNPTXSTS)
+    addressOffset: 0x2c
+    access: read-only
+    resetValue: 0x80200
+    fields:
+      NPTXFSAV: {description: Non-periodic TxFIFO space available, bitOffset: 0, bitWidth: 16}
+      NPTQXSAV: {description: Non-periodic transmit request queue space available, bitOffset: 16, bitWidth: 8}
+      NPTXQTOP: {description: Top of the non-periodic transmit request queue, bitOffset: 24, bitWidth: 7}
+  GCCFG:
+    description: OTG_FS general core configuration register (OTG_FS_GCCFG)
+    addressOffset: 0x38
+    resetValue: 0x0
+    fields:
+      PWRDWN: {description: Power down, bitOffset: 16, bitWidth: 1}
+      VBDEN: {description: USB VBUS detection enable, bitOffset: 21, bitWidth: 1}
+  CID:
+    description: core ID register
+    addressOffset: 0x3c
+    resetValue: 0x2000
+    fields:
+      PRODUCT_ID: {description: Product ID field, bitOffset: 0, bitWidth: 32}
+  GRXSTSP_Device:
+    description: OTG status read and pop register (Device mode)
+    addressOffset: 0x20
+    access: read-only
+    resetValue: 0x2000400
+    fields:
+      EPNUM: {description: Endpoint number, bitOffset: 0, bitWidth: 4}
+      BCNT: {description: Byte count, bitOffset: 4, bitWidth: 11}
+      DPID: {description: Data PID, bitOffset: 15, bitWidth: 2}
+      PKTSTS: {description: Packet status, bitOffset: 17, bitWidth: 4}
+      FRMNUM: {description: Frame number, bitOffset: 21, bitWidth: 4}
+  GRXSTSP_Host:
+    description: OTG status read and pop register (Host mode)
+    alternateRegister: GRXSTSP_Device
+    addressOffset: 0x20
+    access: read-only
+    resetValue: 0x2000400
+    fields:
+      CHNUM: {description: Channel number, bitOffset: 0, bitWidth: 4}
+      BCNT: {description: Byte count, bitOffset: 4, bitWidth: 11}
+      DPID: {description: Data PID, bitOffset: 15, bitWidth: 2}
+      PKTSTS: {description: Packet status, bitOffset: 17, bitWidth: 4}
+      STSPHST: {description: Status phase start, bitOffset: 27, bitWidth: 1}
+  GLPMCFG:
+    description: OTG core LPM configuration register
+    addressOffset: 0x54
+    resetValue: 0x0
+    fields:
+      LPMEN: {description: LPM support enable, bitOffset: 0, bitWidth: 1, access: read-write}
+      LPMACK: {description: LPM token acknowledge enable, bitOffset: 1, bitWidth: 1, access: read-write}
+      BESL: {description: Best effort service latency, bitOffset: 2, bitWidth: 4, access: read-write}
+      REMWAKE: {description: bRemoteWake value, bitOffset: 6, bitWidth: 1, access: read-write}
+      L1SSEN: {description: L1 Shallow Sleep enable, bitOffset: 7, bitWidth: 1, access: read-write}
+      BESLTHRS: {description: BESL threshold, bitOffset: 8, bitWidth: 4, access: read-write}
+      L1DSEN: {description: L1 deep sleep enable, bitOffset: 12, bitWidth: 1, access: read-write}
+      LPMRST: {description: LPM response, bitOffset: 13, bitWidth: 2, access: read-only}
+      SLPSTS: {description: Port sleep status, bitOffset: 15, bitWidth: 1, access: read-only}
+      L1RSMOK: {description: Sleep State Resume OK, bitOffset: 16, bitWidth: 1, access: read-only}
+      LPMCHIDX: {description: LPM Channel Index, bitOffset: 17, bitWidth: 4, access: read-write}
+      LPMRCNT: {description: LPM retry count, bitOffset: 21, bitWidth: 3, access: read-write}
+      SNDLPM: {description: Send LPM transaction, bitOffset: 24, bitWidth: 1, access: read-write}
+      LPMRCNTSTS: {description: LPM retry count status, bitOffset: 25, bitWidth: 3, access: read-only}
+      ENBESL: {description: Enable best effort service latency, bitOffset: 28, bitWidth: 1, access: read-write}

@@ -1,0 +1,18 @@
+# SPDX-License-Identifier: Apache-2.0
+# source: OPTCR: the SVD of ST for the STM32F417, and RM0383 as cited in a forum of ST for the STM32F411. The bits
+#   come from the option bytes, so a chip can have others, but 0x14 would be a write protection of all
+#   sectors. For the STM32F401 it is taken from the others. OSPEEDR: SWDIO is fast; stm32-rs has it for the
+#   STM32F407, and RM0383 and RM0390 were only seen in excerpts of a web search. I2SPR: the SVD had 10, which
+#   ST wrote as 00000010, in binary; stm32f4xx_ll_spi.c resets it to 2.
+# status: unverified
+# owner: Ada-Machine-Org
+# devices: stm32f*
+FLASH:
+  _modify:
+    OPTCR: {resetValue: 0x0FFFAAED}
+GPIOA:
+  _modify:
+    OSPEEDR: {resetValue: 0x0C000000}
+SPI1:
+  _modify:
+    I2SPR: {resetValue: 0x2}

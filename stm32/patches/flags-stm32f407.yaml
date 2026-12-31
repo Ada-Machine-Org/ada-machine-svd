@@ -1,0 +1,54 @@
+# SPDX-License-Identifier: Apache-2.0
+# source: STMicroelectronics stm32f4xx-hal-driver: __HAL_CAN_CLEAR_FLAG, __HAL_DAC_CLEAR_FLAG,
+#   __HAL_DCMI_CLEAR_FLAG and those of flags.yaml for the other USB controller. RFOM and ABRQ:
+#   HAL_CAN_GetRxMessage and HAL_CAN_AbortTxRequest write 1, and the hardware clears them.
+# status: unverified
+# owner: Ada-Machine-Org
+# devices: stm32f407 stm32f446
+CAN1:
+  MSR:
+    _modify:
+      "SLAKI,WKUI,ERRI": {modifiedWriteValues: oneToClear}
+  TSR:
+    _modify:
+      "TERR%s,ALST%s,TXOK%s,RQCP%s": {modifiedWriteValues: oneToClear}
+      "ABRQ%s": {modifiedWriteValues: oneToSet}
+  "RF%sR":
+    _modify:
+      "FOVR,FULL": {modifiedWriteValues: oneToClear}
+      RFOM: {modifiedWriteValues: oneToSet}
+DAC:
+  SR:
+    _modify:
+      "DMAUDR%s": {modifiedWriteValues: oneToClear}
+DCMI:
+  ICR:
+    _modify:
+      "*": {modifiedWriteValues: oneToClear}
+OTG_HS_GLOBAL:
+  GINTSTS:
+    _modify:
+      "MMIS,SOF,ESUSP,USBSUSP,USBRST,ENUMDNE,ISOODRP,EOPF,IISOIXFR,PXFR_INCOMPISOOUT,DATAFSUSP,CIDSCHG,DISCINT,SRQINT,WKUINT":
+        {modifiedWriteValues: oneToClear}
+  GOTGINT:
+    _modify:
+      "*": {modifiedWriteValues: oneToClear}
+OTG_HS_HOST:
+  HPRT:
+    _modify:
+      "PCDET,PENA,PENCHNG,POCCHNG": {modifiedWriteValues: oneToClear}
+  _clusters:
+    "HC%s":
+      INT:
+        _modify:
+          "*": {modifiedWriteValues: oneToClear}
+OTG_HS_DEVICE:
+  _clusters:
+    "DIEP*":
+      INT:
+        _modify:
+          "XFRC,EPDISD,TOC,ITTXFE,INEPNE,TXFIFOUDRN,BNA,PKTDRPSTS,BERR,NAK": {modifiedWriteValues: oneToClear}
+    "DOEP*":
+      INT:
+        _modify:
+          "*": {modifiedWriteValues: oneToClear}

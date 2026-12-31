@@ -1,0 +1,138 @@
+# SPDX-License-Identifier: Apache-2.0
+# Made by tools/import_svd.py. Do not edit: corrections go into patches/.
+_add:
+  ACR:
+    description: Flash access control register
+    addressOffset: 0x0
+    resetValue: 0x0
+    fields:
+      LATENCY: {description: Latency, bitOffset: 0, bitWidth: 3, access: read-write}
+      PRFTEN: {description: Prefetch enable, bitOffset: 8, bitWidth: 1, access: read-write}
+      ICEN: {description: Instruction cache enable, bitOffset: 9, bitWidth: 1, access: read-write}
+      DCEN: {description: Data cache enable, bitOffset: 10, bitWidth: 1, access: read-write}
+      ICRST: {description: Instruction cache reset, bitOffset: 11, bitWidth: 1, access: write-only}
+      DCRST: {description: Data cache reset, bitOffset: 12, bitWidth: 1, access: read-write}
+  SR:
+    description: Status register
+    addressOffset: 0xc
+    resetValue: 0x0
+    fields:
+      EOP: {description: End of operation, bitOffset: 0, bitWidth: 1, access: read-write, modifiedWriteValues: oneToClear}
+      OPERR: {description: Operation error, bitOffset: 1, bitWidth: 1, access: read-write, modifiedWriteValues: oneToClear}
+      WRPERR: {description: Write protection error, bitOffset: 4, bitWidth: 1, access: read-write, modifiedWriteValues: oneToClear}
+      PGAERR: {description: Programming alignment error, bitOffset: 5, bitWidth: 1, access: read-write, modifiedWriteValues: oneToClear}
+      PGPERR: {description: Programming parallelism error, bitOffset: 6, bitWidth: 1, access: read-write, modifiedWriteValues: oneToClear}
+      PGSERR: {description: Programming sequence error, bitOffset: 7, bitWidth: 1, access: read-write, modifiedWriteValues: oneToClear}
+      BSY: {description: Busy, bitOffset: 16, bitWidth: 1, access: read-only}
+  OPTCR:
+    description: Flash option control register
+    addressOffset: 0x14
+    resetValue: 0x14
+    fields:
+      OPTLOCK: {description: Option lock, bitOffset: 0, bitWidth: 1}
+      OPTSTRT: {description: Option start, bitOffset: 1, bitWidth: 1}
+      BOR_LEV: {description: BOR reset Level, bitOffset: 2, bitWidth: 2}
+      WDG_SW: {description: WDG_SW User option bytes, bitOffset: 5, bitWidth: 1}
+      nRST_STOP: {description: nRST_STOP User option bytes, bitOffset: 6, bitWidth: 1}
+      nRST_STDBY: {description: nRST_STDBY User option bytes, bitOffset: 7, bitWidth: 1}
+      RDP: {description: Read protect, bitOffset: 8, bitWidth: 8}
+      nWRP%s: {dim: 12, dimIncrement: 0x1, dimIndex: "0-11", description: Not write protect, bitOffset: 16, bitWidth: 1}
+ACR:
+  LATENCY:
+    WS0: [0, "0 wait states"]
+    WS1: [1, "1 wait states"]
+    WS2: [2, "2 wait states"]
+    WS3: [3, "3 wait states"]
+    WS4: [4, "4 wait states"]
+    WS5: [5, "5 wait states"]
+    WS6: [6, "6 wait states"]
+    WS7: [7, "7 wait states"]
+  PRFTEN:
+    Disabled: [0, Prefetch is disabled]
+    Enabled: [1, Prefetch is enabled]
+  ICEN:
+    Disabled: [0, Instruction cache is disabled]
+    Enabled: [1, Instruction cache is enabled]
+  DCEN:
+    Disabled: [0, Data cache is disabled]
+    Enabled: [1, Data cache is enabled]
+  ICRST:
+    NoReset: [0, Instruction cache is not reset]
+    Reset: [1, Instruction cache is reset]
+  DCRST:
+    NoReset: [0, Data cache is not reset]
+    Reset: [1, Data cache is reset]
+SR:
+  EOP:
+    _read:
+      Inactive: [0, No error]
+      Active: [1, One or more Flash operations has/have completed successfully]
+    _write:
+      Clear: [1, Clear error flag]
+  OPERR:
+    _read:
+      Inactive: [0, No error]
+      Active: [1, A Flash operation request is detected and cannot be run because of parallelism]
+    _write:
+      Clear: [1, Clear error flag]
+  WRPERR:
+    _read:
+      Inactive: [0, No error]
+      Active: [1, The address to be erased/programmed belongs to a write-protected part of the Flash memory]
+    _write:
+      Clear: [1, Clear error flag]
+  PGAERR:
+    _read:
+      Inactive: [0, No error]
+      Active: [1, The data to program cannot be contained in the same 128-bit Flash memory row]
+    _write:
+      Clear: [1, Clear error flag]
+  PGPERR:
+    _read:
+      Inactive: [0, No error]
+      Active: [1, "The size of the access during the program sequence doesn't correspond to the parallelism configuration PSIZE"]
+    _write:
+      Clear: [1, Clear error flag]
+  PGSERR:
+    _read:
+      Inactive: [0, No error]
+      Active: [1, A write access to the Flash memory is performed by the code while the control register has not been correctly configured]
+    _write:
+      Clear: [1, Clear error flag]
+  BSY:
+    NotBusy: [0, No Flash memory operation ongoing]
+    Busy: [1, Flash memory operation ongoing]
+OPTCR:
+  OPTLOCK:
+    _read:
+      Unlocked: [0, The write and erase operations in the Option bytes area are disabled]
+      Locked: [1, The write and erase operations in the Option bytes area are enabled]
+    _write:
+      Set: [1, Lock the FLASH_OPTCR register]
+  OPTSTRT:
+    _read:
+      Complete: [0, Cleared when BSY bit is cleared in SR]
+      Requested: [1, Options modification requested]
+    _write:
+      Set: [1, This bit triggers an options operation when set]
+  BOR_LEV:
+    BOR_Off: [0, Reset threshold level for POR/PDR (around 1.7V)]
+    BOR_Level1: [1, Reset threshold level for VBOR1 (around 2.2 V)]
+    BOR_Level2: [2, Reset threshold level for VBOR2 (around 2.5 V)]
+    BOR_Level3: [3, Reset threshold level for VBOR3 (around 2.8 V)]
+  WDG_SW:
+    Hardware: [0, Hardware watchdog]
+    Software: [1, Software watchdog]
+  nRST_STOP:
+    Reset: [0, Reset generated when entering Stop mode]
+    NoReset: [1, No reset generated]
+  nRST_STDBY:
+    Reset: [0, Reset generated when entering Standby mode]
+    NoReset: [1, No reset generated]
+  RDP:
+    Level0: [170, Read protection not active]
+    Level2: [204, Chip read protection active]
+    Level1: [-1, Read protection of memories active]
+  nWRP%s:
+    Active: [0, "Write protection active on sector %s"]
+    Inactive: [1, "Write protection inactive on sector %s"]

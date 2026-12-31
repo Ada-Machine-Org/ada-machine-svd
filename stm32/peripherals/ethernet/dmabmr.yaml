@@ -1,0 +1,251 @@
+# SPDX-License-Identifier: Apache-2.0
+# Made by tools/import_svd.py. Do not edit: corrections go into patches/.
+_add:
+  DMABMR:
+    description: Ethernet DMA bus mode register
+    addressOffset: 0x0
+    resetValue: 0x2101
+    fields:
+      SR: {description: Software reset, bitOffset: 0, bitWidth: 1}
+      DA: {description: DMA arbitration, bitOffset: 1, bitWidth: 1}
+      DSL: {description: Descriptor skip length, bitOffset: 2, bitWidth: 5, writeConstraint: [0, 31]}
+      EDFE: {description: Enhanced descriptor format enable, bitOffset: 7, bitWidth: 1}
+      PBL: {description: Programmable burst length, bitOffset: 8, bitWidth: 6}
+      PM: {description: Rx-Tx priority ratio, bitOffset: 14, bitWidth: 2}
+      FB: {description: Fixed burst, bitOffset: 16, bitWidth: 1}
+      RDP: {description: Rx DMA PBL, bitOffset: 17, bitWidth: 6}
+      USP: {description: Use separate PBL, bitOffset: 23, bitWidth: 1}
+      FPM: {description: "4xPBL mode", bitOffset: 24, bitWidth: 1}
+      AAB: {description: Address-aligned beats, bitOffset: 25, bitWidth: 1}
+      MB: {description: Mixed burst, bitOffset: 26, bitWidth: 1}
+  DMATPDR:
+    description: Ethernet DMA transmit poll demand register
+    addressOffset: 0x4
+    resetValue: 0x0
+    fields:
+      TPD: {description: Transmit poll demand, bitOffset: 0, bitWidth: 32}
+  DMARPDR:
+    description: EHERNET DMA receive poll demand register
+    addressOffset: 0x8
+    resetValue: 0x0
+    fields:
+      RPD: {description: Receive poll demand, bitOffset: 0, bitWidth: 32}
+  DMARDLAR:
+    description: Ethernet DMA receive descriptor list address register
+    addressOffset: 0xc
+    resetValue: 0x0
+    fields:
+      SRL: {description: Start of receive list, bitOffset: 0, bitWidth: 32}
+  DMATDLAR:
+    description: Ethernet DMA transmit descriptor list address register
+    addressOffset: 0x10
+    resetValue: 0x0
+    fields:
+      STL: {description: Start of transmit list, bitOffset: 0, bitWidth: 32}
+  DMASR:
+    description: Ethernet DMA status register
+    addressOffset: 0x14
+    resetValue: 0x0
+    fields:
+      TS: {description: Transmit status, bitOffset: 0, bitWidth: 1, access: read-write}
+      TPSS: {description: Transmit process stopped status, bitOffset: 1, bitWidth: 1, access: read-write}
+      TBUS: {description: Transmit buffer unavailable status, bitOffset: 2, bitWidth: 1, access: read-write}
+      TJTS: {description: Transmit jabber timeout status, bitOffset: 3, bitWidth: 1, access: read-write}
+      ROS: {description: Receive overflow status, bitOffset: 4, bitWidth: 1, access: read-write}
+      TUS: {description: Transmit underflow status, bitOffset: 5, bitWidth: 1, access: read-write}
+      RS: {description: Receive status, bitOffset: 6, bitWidth: 1, access: read-write}
+      RBUS: {description: Receive buffer unavailable status, bitOffset: 7, bitWidth: 1, access: read-write}
+      RPSS: {description: Receive process stopped status, bitOffset: 8, bitWidth: 1, access: read-write}
+      PWTS: {description: PWTS, bitOffset: 9, bitWidth: 1, access: read-write}
+      ETS: {description: Early transmit status, bitOffset: 10, bitWidth: 1, access: read-write}
+      FBES: {description: Fatal bus error status, bitOffset: 13, bitWidth: 1, access: read-write}
+      ERS: {description: Early receive status, bitOffset: 14, bitWidth: 1, access: read-write}
+      AIS: {description: Abnormal interrupt summary, bitOffset: 15, bitWidth: 1, access: read-write}
+      NIS: {description: Normal interrupt summary, bitOffset: 16, bitWidth: 1, access: read-write}
+      RPS: {description: Receive process state, bitOffset: 17, bitWidth: 3, access: read-only}
+      TPS: {description: Transmit process state, bitOffset: 20, bitWidth: 3, access: read-only}
+      EBS: {description: Error bits status, bitOffset: 23, bitWidth: 3, access: read-only}
+      MMCS: {description: MMC status, bitOffset: 27, bitWidth: 1, access: read-only}
+      PMTS: {description: PMT status, bitOffset: 28, bitWidth: 1, access: read-only}
+      TSTS: {description: Time stamp trigger status, bitOffset: 29, bitWidth: 1, access: read-only}
+  DMAOMR:
+    description: Ethernet DMA operation mode register
+    addressOffset: 0x18
+    resetValue: 0x0
+    fields:
+      SR: {description: Start/stop receive, bitOffset: 1, bitWidth: 1}
+      OSF: {description: Operate on second frame, bitOffset: 2, bitWidth: 1}
+      RTC: {description: Receive threshold control, bitOffset: 3, bitWidth: 2}
+      FUGF: {description: Forward undersized good frames, bitOffset: 6, bitWidth: 1}
+      FEF: {description: Forward error frames, bitOffset: 7, bitWidth: 1}
+      ST: {description: Start/stop transmission, bitOffset: 13, bitWidth: 1}
+      TTC: {description: Transmit threshold control, bitOffset: 14, bitWidth: 3}
+      FTF: {description: Flush transmit FIFO, bitOffset: 20, bitWidth: 1}
+      TSF: {description: Transmit store and forward, bitOffset: 21, bitWidth: 1}
+      DFRF: {description: Disable flushing of received frames, bitOffset: 24, bitWidth: 1}
+      RSF: {description: Receive store and forward, bitOffset: 25, bitWidth: 1}
+      DTCEFD: {description: Dropping of TCP/IP checksum error frames disable, bitOffset: 26, bitWidth: 1}
+  DMAIER:
+    description: Ethernet DMA interrupt enable register
+    addressOffset: 0x1c
+    resetValue: 0x0
+    fields:
+      TIE: {description: Transmit interrupt enable, bitOffset: 0, bitWidth: 1}
+      TPSIE: {description: Transmit process stopped interrupt enable, bitOffset: 1, bitWidth: 1}
+      TBUIE: {description: Transmit buffer unavailable interrupt enable, bitOffset: 2, bitWidth: 1}
+      TJTIE: {description: Transmit jabber timeout interrupt enable, bitOffset: 3, bitWidth: 1}
+      ROIE: {description: Receive overflow interrupt enable, bitOffset: 4, bitWidth: 1}
+      TUIE: {description: Transmit underflow interrupt enable, bitOffset: 5, bitWidth: 1}
+      RIE: {description: Receive interrupt enable, bitOffset: 6, bitWidth: 1}
+      RBUIE: {description: Receive buffer unavailable interrupt enable, bitOffset: 7, bitWidth: 1}
+      RPSIE: {description: Receive process stopped interrupt enable, bitOffset: 8, bitWidth: 1}
+      RWTIE: {description: Receive watchdog timeout interrupt enable, bitOffset: 9, bitWidth: 1}
+      ETIE: {description: Early transmit interrupt enable, bitOffset: 10, bitWidth: 1}
+      FBEIE: {description: Fatal bus error interrupt enable, bitOffset: 13, bitWidth: 1}
+      ERIE: {description: Early receive interrupt enable, bitOffset: 14, bitWidth: 1}
+      AISE: {description: Abnormal interrupt summary enable, bitOffset: 15, bitWidth: 1}
+      NISE: {description: Normal interrupt summary enable, bitOffset: 16, bitWidth: 1}
+  DMAMFBOCR:
+    description: Ethernet DMA missed frame and buffer overflow counter register
+    addressOffset: 0x20
+    resetValue: 0x0
+    fields:
+      MFC: {description: Missed frames by the controller, bitOffset: 0, bitWidth: 16}
+      OMFC: {description: Overflow bit for missed frame counter, bitOffset: 16, bitWidth: 1}
+      MFA: {description: Missed frames by the application, bitOffset: 17, bitWidth: 11}
+      OFOC: {description: Overflow bit for FIFO overflow counter, bitOffset: 28, bitWidth: 1}
+  DMARSWTR:
+    description: Ethernet DMA receive status watchdog timer register
+    addressOffset: 0x24
+    resetValue: 0x0
+    fields:
+      RSWTC: {description: Receive status watchdog timer count, bitOffset: 0, bitWidth: 8, writeConstraint: [0, 255]}
+  DMACHTDR:
+    description: Ethernet DMA current host transmit descriptor register
+    addressOffset: 0x48
+    access: read-only
+    resetValue: 0x0
+    fields:
+      HTDAP: {description: Host transmit descriptor address pointer, bitOffset: 0, bitWidth: 32}
+  DMACHRDR:
+    description: Ethernet DMA current host receive descriptor register
+    addressOffset: 0x4c
+    access: read-only
+    resetValue: 0x0
+    fields:
+      HRDAP: {description: Host receive descriptor address pointer, bitOffset: 0, bitWidth: 32}
+  DMACHTBAR:
+    description: Ethernet DMA current host transmit buffer address register
+    addressOffset: 0x50
+    access: read-only
+    resetValue: 0x0
+    fields:
+      HTBAP: {description: Host transmit buffer address pointer, bitOffset: 0, bitWidth: 32}
+  DMACHRBAR:
+    description: Ethernet DMA current host receive buffer address register
+    addressOffset: 0x54
+    access: read-only
+    resetValue: 0x0
+    fields:
+      HRBAP: {description: Host receive buffer address pointer, bitOffset: 0, bitWidth: 32}
+DMABMR:
+  SR:
+    Reset: [1, Reset all MAC subsystem internal registers and logic. Cleared automatically]
+  DA:
+    RoundRobin: [0, "Round-robin with Rx:Tx priority given by PM"]
+    RxPriority: [1, Rx has priority over Tx]
+  EDFE:
+    Disabled: [0, Normal descriptor format]
+    Enabled: [1, "Enhanced 32-byte descriptor format, required for timestamping and IPv4 checksum offload"]
+  PBL:
+    PBL1: [1, Maximum of 1 beat per DMA transaction]
+    PBL2: [2, Maximum of 2 beats per DMA transaction]
+    PBL4: [4, Maximum of 4 beats per DMA transaction]
+    PBL8: [8, Maximum of 8 beats per DMA transaction]
+    PBL16: [16, Maximum of 16 beats per DMA transaction]
+    PBL32: [32, Maximum of 32 beats per DMA transaction]
+  PM:
+    OneToOne: [0, "RxDMA priority over TxDMA is 1:1"]
+    TwoToOne: [1, "RxDMA priority over TxDMA is 2:1"]
+    ThreeToOne: [2, "RxDMA priority over TxDMA is 3:1"]
+    FourToOne: [3, "RxDMA priority over TxDMA is 4:1"]
+  FB:
+    Variable: [0, AHB uses SINGLE and INCR burst transfers]
+    Fixed: [1, AHB uses only fixed burst transfers]
+  RDP:
+    RDP1: [1, "1 beat per RxDMA transaction"]
+    RDP2: [2, "2 beats per RxDMA transaction"]
+    RDP4: [4, "4 beats per RxDMA transaction"]
+    RDP8: [8, "8 beats per RxDMA transaction"]
+    RDP16: [16, "16 beats per RxDMA transaction"]
+    RDP32: [32, "32 beats per RxDMA transaction"]
+  USP:
+    Combined: [0, PBL value used for both Rx and Tx DMA]
+    Separate: [1, "RxDMA uses RDP value, TxDMA uses PBL value"]
+  FPM:
+    x1: [0, PBL values used as-is]
+    x4: [1, PBL values multiplied by 4]
+  AAB:
+    Unaligned: [0, Bursts are not aligned]
+    Aligned: [1, Align bursts to start address LS bits. First burst alignment depends on FB bit]
+  MB:
+    Normal: [0, Fixed burst transfers (INCRx and SINGLE) for burst lengths of 16 and below]
+    Mixed: [1, "If FB is low, start all bursts greater than 16 with INCR (undefined burst)"]
+DMATPDR:
+  TPD:
+    Poll: [0, Poll the transmit descriptor list]
+DMARPDR:
+  RPD:
+    Poll: [0, Poll the receive descriptor list]
+DMASR:
+  RPS:
+    Stopped: [0, "Stopped, reset or Stop Receive command issued"]
+    RunningFetching: [1, "Running, fetching receive transfer descriptor"]
+    RunningWaiting: [3, "Running, waiting for receive packet"]
+    Suspended: [4, "Suspended, receive descriptor unavailable"]
+    RunningWriting: [7, "Running, writing data to host memory buffer"]
+  TPS:
+    Stopped: [0, "Stopped, Reset or Stop Transmit command issued"]
+    RunningFetching: [1, "Running, fetching transmit transfer descriptor"]
+    RunningWaiting: [2, "Running, waiting for status"]
+    RunningReading: [3, "Running, reading data from host memory buffer"]
+    Suspended: [6, "Suspended, transmit descriptor unavailable or transmit buffer underflow"]
+    Running: [7, "Running, closing transmit descriptor"]
+DMAOMR:
+  SR:
+    Stopped: [0, Reception is stopped after transfer of the current frame]
+    Started: [1, Reception is placed in the Running state]
+  RTC:
+    RTC64: [0, "64 bytes"]
+    RTC32: [1, "32 bytes"]
+    RTC96: [2, "96 bytes"]
+    RTC128: [3, "128 bytes"]
+  FUGF:
+    Drop: [0, Rx FIFO drops all frames of less than 64 bytes]
+    Forward: [1, Rx FIFO forwards undersized frames]
+  FEF:
+    Drop: [0, Rx FIFO drops frames with error status]
+    Forward: [1, All frames except runt error frames are forwarded to the DMA]
+  ST:
+    Stopped: [0, Transmission is placed in the Stopped state]
+    Started: [1, Transmission is placed in Running state]
+  TTC:
+    TTC64: [0, "64 bytes"]
+    TTC128: [1, "128 bytes"]
+    TTC192: [2, "192 bytes"]
+    TTC256: [3, "256 bytes"]
+    TTC40: [4, "40 bytes"]
+    TTC32: [5, "32 bytes"]
+    TTC24: [6, "24 bytes"]
+    TTC16: [7, "16 bytes"]
+  FTF:
+    Flush: [1, Transmit FIFO controller logic is reset to its default values. Cleared automatically]
+  TSF:
+    CutThrough: [0, Transmission starts when the frame size in the Tx FIFO exceeds TTC threshold]
+    StoreForward: [1, Transmission starts when a full frame is in the Tx FIFO]
+  RSF:
+    CutThrough: [0, "Rx FIFO operates in cut-through mode, subject to RTC bits"]
+    StoreForward: [1, Frames are read from Rx FIFO after complete frame has been written]
+  DTCEFD:
+    Enabled: [0, Drop frames with errors only in the receive checksum offload engine]
+    Disabled: [1, Do not drop frames that only have errors in the receive checksum offload engine]
