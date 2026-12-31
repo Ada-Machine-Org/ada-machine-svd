@@ -137,6 +137,49 @@ chip.
 Data of many vendors has no common compatibility that a semantic version could promise. A version is
 a date and a number: `yyyy.mm.nnn`, for example `2027.01.001`. `nnn` counts the versions of the month.
 
+## Releases
+
+Nobody has to build anything to use the data. A
+[release](https://github.com/Ada-Machine-Org/ada-machine-svd/releases) has
+
+| File | Content |
+|---|---|
+| `svd-VERSION.tar.gz` | the SVDs of all chips |
+| `FAMILY_pac-CRATE.tar.gz` | the register packages of a family, as an [Alire](https://alire.ada.dev) crate |
+| `svdgen-VERSION-x86_64-linux.tar.gz` | the generator, with the licences of the libraries in it. Needs glibc 2.38 or later and libgmp.so.10 (`libgmp10` in Debian and Ubuntu) |
+| `SHA256SUMS` | checksums |
+
+Alire wants a semantic version, and that has no zeros in front: the crates of `2027.01.001` are `2027.1.1`.
+Until they are in the [index of Ada-Machine](https://github.com/Ada-Machine-Org/ada-machine-index), unpack a
+crate next to your program, and choose the chip in the `alire.toml` of the program:
+
+```toml
+[configuration.values]
+stm32_pac.Device = "stm32f446"
+```
+
+```bash
+alr with stm32_pac --use=../stm32_pac-2027.1.1
+```
+
+The package is `STM32_PAC` for all of the family, with a child for each kind of peripheral.
+Link the program with `-Wl,--gc-sections`, or it has functions for all types of the packages that it uses.
+
+A runtime should not depend on a crate. It takes the SVDs and `svdgen private`, and keeps the result.
+
+To make a release, start the workflow `release` on `main`. It runs all checks, makes the files, and uses the
+crates with Alire. Only with `publish` it also makes the tag and the release; without, the files are an
+artifact of the run. The notes say which SVDs have changed. If a workflow changes on `main` in the meantime, GitHub refuses
+the release, and a new run is needed.
+
+After that, make the entries for the index of Ada-Machine. The command writes
+`alire/releases/stm32_pac-2027.1.1.toml` with the checksums; the README of the index says where it goes. The build is
+skipped because Alire would do it without a chip; the workflow has built the crates.
+
+```bash
+alr publish --skip-build --for-private-index https://github.com/Ada-Machine-Org/ada-machine-svd/releases/download/2027.01.001/stm32_pac-2027.1.1.tar.gz
+```
+
 ## Licence
 
 Apache-2.0, see `LICENSE`, except for the data in `rp`. Sources of the data:
