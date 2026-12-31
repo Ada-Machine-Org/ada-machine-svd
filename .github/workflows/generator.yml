@@ -1,0 +1,43 @@
+# SPDX-License-Identifier: Apache-2.0
+name: generator
+
+on:
+  push:
+    branches: [main]
+  pull_request:
+    #  Data too: every SVD must give packages that compile
+    paths: [generator/**, .github/**, "*/**.yaml", tools/**]
+  workflow_dispatch:
+
+concurrency:
+  group: ${{ github.workflow }}-${{ github.ref }}
+  cancel-in-progress: true
+
+permissions:
+  contents: read
+
+jobs:
+  generator:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 90
+    steps:
+      - uses: actions/checkout@v4
+      - uses: ./.github/actions/tools
+      - run: sudo apt-get install -yq libgmp-dev
+      - uses: alire-project/setup-alire@v6
+        with:
+          version: 2.1.0
+          toolchain: gnat_native=16.1.0 gprbuild
+      #  libadalang and gnatformat take most of the time, and change only with alire.toml
+      - uses: actions/cache@v4
+        with:
+          path: |
+            ~/.local/share/alire/builds
+            ~/.local/share/alire/releases
+          key: generator-${{ runner.os }}-gnat16.1.0-${{ hashFiles('generator/alire.toml') }}
+      - run: alr -n build
+        working-directory: generator
+      - run: python3 tools/svd.py build
+      - name: Packages of all chips
+        run: alr -n exec -- sh tests/run.sh ../build/svd/*.svd
+        working-directory: generator

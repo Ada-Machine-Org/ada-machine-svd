@@ -2,8 +2,8 @@
 
 Register descriptions in [CMSIS-SVD](https://open-cmsis-pack.github.io/svd-spec/main/index.html)
 for the chips that [Ada-Machine](https://github.com/Ada-Machine-Org/ada-machine) supports, also
-for those whose vendor publishes no SVD. Register packages in Ada are generated from them. Generated
-code has no place here.
+for those whose vendor publishes no SVD. Register packages in Ada are generated from them with
+[`generator/`](generator/README.md). Generated code has no place here.
 
 | Family | Devices | Made from |
 |---|---|---|
@@ -103,6 +103,9 @@ compares the registers, vectors, memories and signatures with the headers of
 register in both directions. For those with UPDI it only compares the masks that both know by the same
 name. `avr/differences.txt` has the differences that are known, and who is right. A new difference
 fails, and so does one that no longer exists.
+
+A change of a SVD can also break the packages made from it, so CI makes and compiles those of every
+chip.
 
 ## Versions
 

@@ -1,0 +1,1140 @@
+--  SPDX-License-Identifier: Apache-2.0
+
+with Ada.Characters.Handling; use Ada.Characters.Handling;
+with Ada.Containers.Ordered_Sets;
+with Ada.Containers.Vectors;
+with Ada.Strings.Unbounded;   use Ada.Strings.Unbounded;
+with Ada.Text_IO;
+with Names;                   use Names;
+with Output;                  use Output;
+with Roles;
+
+package body Generator is
+
+   use type SVD.Word;
+   use type SVD.Value;
+   use type SVD.Access_Kind;
+   use type Ada.Containers.Count_Type;
+
+   package Text_Maps is new
+     Ada.Containers.Indefinite_Ordered_Maps (String, String);
+   package Number_Sets is new Ada.Containers.Ordered_Sets (Positive);
+
+   type Scope is record
+      Used         : Sets.Set;           --  Names of the package
+      Codes        :
+        Sets.Set;           --  Names of values in enumerations: they may be
+      --  the same in two types, but not as another name
+      Types        :
+        Text_Maps.Map;      --  What a type of a field has -> its name
+      Widths       : Number_Sets.Set;    --  Which Bits_N of the root it needs
+      Decls        : Source;             --  The types
+      Record_There : Boolean := False;   --  A record is among them
+   end record;
+   --  A package that is being written
+
+   type Order is (On_Chip, Little_Endian, Big_Endian);
+   --  Where the registers are, and in which order a remote chip sends the bytes
+
+   function Head (D : SVD.Device) return Source;
+   --  The comment at the top of each file
+
+   function Bits (Width : Positive; S : in out Scope) return String;
+   --  The name of the unsigned type with this width
+
+   function Is_Enumeration (F : SVD.Field) return Boolean
+   is (F.High - F.Low < 8
+       and then Natural (F.Values.Length) = 2 ** (F.High - F.Low + 1)
+       and then
+         (for all I in F.Values.First_Index .. F.Values.Last_Index =>
+            F.Values (I).Number = SVD.Word (I - F.Values.First_Index)));
+   --  Every value has a name. Otherwise hardware may give one without, and an
+   --  enumeration would be invalid
+
+   function Declare_Field_Type
+     (F : SVD.Field; Register : String; S : in out Scope) return String;
+   --  The type of a field. Declares it if it is not there
+
+   function Declare_Register_Type
+     (R : SVD.Register; Name : String; S : in out Scope; O : Order)
+      return String;
+   --  A record, or an unsigned type if the register has no fields and Ada has
+   --  that type in this size and order
+
+   function Plain (Size : Positive; O : Order) return Boolean
+   is (Size = 8 or else (O = On_Chip and then Size in 16 | 32 | 64));
+   --  A number of 24 bits would be 32 bits in memory, and one of 16 bits has the
+   --  byte order of the processor. A record can have the right size and order
+
+   function Is_Whole (R : SVD.Register) return Boolean
+   is (R.Fields.Length = 1
+       and then R.Fields (1).High - R.Fields (1).Low + 1 = R.Size
+       and then R.Fields (1).Values.Is_Empty);
+   --  It has only one field, which has no names for values
+
+   function Overlap (R : SVD.Register) return Boolean
+   is (for some I in R.Fields.First_Index + 1 .. R.Fields.Last_Index =>
+         (for some J in R.Fields.First_Index .. I - 1 =>
+            R.Fields (J).High >= R.Fields (I).Low));
+
+   function Has_Record (R : SVD.Register) return Boolean
+   is (not Plain (R.Size, On_Chip)
+       or else
+         not (R.Fields.Is_Empty or else Is_Whole (R) or else Overlap (R)));
+   --  In pac mode
+
+   function Readable (R : SVD.Register) return Boolean
+   is (R.Kind not in SVD.Write_Only | SVD.Write_Once);
+
+   function Writable (R : SVD.Register) return Boolean
+   is (R.Kind /= SVD.Read_Only);
+
+   function Reading_Matters (R : SVD.Register) return Boolean
+   is (Readable (R)
+       and then
+         (R.Read_Action or else (for some F of R.Fields => F.Read_Action)));
+
+   function Aspects (R : SVD.Register; Width : Positive) return String;
+   --  How the object behaves, for the compiler and for SPARK
+
+   procedure Declare_Object
+     (To                       : in out Source;
+      R                        : SVD.Register;
+      Name, Type_Name, Address : String;
+      Aligned                  : Boolean;
+      Width                    : Positive);
+   --  Aligned: the address is a multiple of the size
+
+   function Remark (R : SVD.Register) return String;
+   function Remark
+     (F : SVD.Field; Of_Register : SVD.Access_Kind) return String;
+   --  The description, and what the types can't say
+
+   function Remark (K : SVD.Access_Kind) return String
+   is (case K is
+         when SVD.Read_Write      => "",
+         when SVD.Read_Only       => "Read only.",
+         when SVD.Write_Only      => "Write only.",
+         when SVD.Write_Once      => "Write only, and once.",
+         when SVD.Read_Write_Once => "Can be written once.");
+
+   function Aligned (Address : SVD.Word; R : SVD.Register) return Boolean
+   is (Address mod SVD.Word (R.Size / 8) = 0);
+
+   function Layout (P : SVD.Peripheral) return String;
+   --  Equal for peripherals with the same registers
+
+   type Group is record
+      Name    : Unbounded_String;
+      Members : Roles.Index_Vectors.Vector;     --  Indexes in D.Peripherals
+   end record;
+   package Group_Vectors is new Ada.Containers.Vectors (Positive, Group);
+
+   function Groups_Of (D : SVD.Device) return Group_Vectors.Vector;
+
+   procedure Add_Root
+     (Files  : in out File_Maps.Map;
+      D      : SVD.Device;
+      Root   : String;
+      Widths : Number_Sets.Set);
+
+   ----------
+   -- Head --
+   ----------
+
+   function Head (D : SVD.Device) return Source is
+      S : Source;
+   begin
+      Comment
+        (S,
+         "Generated by svdgen from the SVD of "
+         & To_String (D.Name)
+         & ", version "
+         & To_String (D.Version)
+         & ". Do not edit: corrections belong into the SVD.",
+         0);
+      Put (S, "");
+      return S;
+   end Head;
+
+   ----------
+   -- Bits --
+   ----------
+
+   function Bits (Width : Positive; S : in out Scope) return String is
+   begin
+      S.Widths.Include (Width);
+      return "Bits_" & Image (Width);
+   end Bits;
+
+   ------------
+   -- Remark --
+   ------------
+
+   function Writing (S : String) return String
+   is (if S = "" or else S = "modify"
+       then ""
+       elsif S = "oneToClear"
+       then "Write 1 to clear."
+       elsif S = "oneToSet"
+       then "Write 1 to set."
+       elsif S = "oneToToggle"
+       then "Write 1 to toggle."
+       elsif S = "zeroToClear"
+       then "Write 0 to clear."
+       elsif S = "zeroToSet"
+       then "Write 0 to set."
+       elsif S = "zeroToToggle"
+       then "Write 0 to toggle."
+       elsif S = "clear"
+       then "A write clears it."
+       elsif S = "set"
+       then "A write sets it."
+       else "");
+
+   function Join (A, B : String) return String
+   is (if A = ""
+       then B
+       elsif B = ""
+       then A
+       elsif A (A'Last) = '.'
+       then A & " " & B
+       else A & ". " & B);
+
+   function Remark (F : SVD.Field; Of_Register : SVD.Access_Kind) return String
+   is (Join
+         (Join
+            (Join
+               (To_String (F.Description),
+                (if F.Kind = Of_Register then "" else Remark (F.Kind))),
+             Writing (To_String (F.Writing))),
+          (if F.Read_Action then "Reading changes it." else "")));
+
+   function Remark (R : SVD.Register) return String is
+      Text : constant String :=
+        Join
+          (Join
+             (Join (To_String (R.Description), Remark (R.Kind)),
+              Writing (To_String (R.Writing))),
+           (if R.Read_Action and then Readable (R)
+            then "Reading changes it."
+            else ""));
+   begin
+      if Has_Record (R) then
+         return Text;
+      end if;
+      --  There is no component that can have the remark of the field and the value
+      --  after a reset
+      return
+        Join
+          (Join
+             (Text,
+              (if not Is_Whole (R)
+                 or else Remark (R.Fields (1), R.Kind) = ""
+                 or else R.Fields (1).Description = R.Description
+               then
+                 (if Is_Whole (R)
+                  then
+                    Remark
+                      ((R.Fields (1)
+                        with delta Description => Null_Unbounded_String),
+                       R.Kind)
+                  else "")
+               elsif R.Fields (1).Name = R.Name
+               then Remark (R.Fields (1), R.Kind)
+               else
+                 To_String (R.Fields (1).Name)
+                 & ": "
+                 & Remark (R.Fields (1), R.Kind))),
+           (if R.Reset = 0 then "" else "Reset value " & Hex (R.Reset) & "."));
+   end Remark;
+
+   ------------------------
+   -- Declare_Field_Type --
+   ------------------------
+
+   function Declare_Field_Type
+     (F : SVD.Field; Register : String; S : in out Scope) return String
+   is
+      Width  : constant Positive := F.High - F.Low + 1;
+      Key    : Unbounded_String := To_Unbounded_String (Width'Image);
+      Simple : constant String := Identifier (To_String (F.Name)) & "_Field";
+   begin
+      if F.Values.Is_Empty then
+         return (if Width = 1 then "Boolean" else Bits (Width, S));
+      end if;
+      for V of F.Values loop
+         Append (Key, "|" & To_String (V.Name) & V.Number'Image);
+      end loop;
+      Append (Key, "|" & To_Lower (Simple));
+      if S.Types.Contains (To_String (Key)) then
+         return S.Types (To_String (Key));
+      end if;
+      declare
+         Name  : constant String :=
+           Unique
+             ((if S.Used.Contains (To_Lower (Simple))
+               then Register & "_" & Simple
+               else Simple),
+              S.Used,
+              S.Codes);
+         Stem  : constant String := Name (Name'First .. Name'Last - 6);
+         Codes : Unbounded_String;
+         Mine  : Sets.Set;
+      begin
+         S.Types.Insert (To_String (Key), Name);
+         if Is_Enumeration (F) then
+            for V of F.Values loop
+               declare
+                  Literal : constant String :=
+                    Unique (Identifier (To_String (V.Name)), Mine, S.Used);
+               begin
+                  Put
+                    (S.Decls,
+                     (if Length (Codes) = 0
+                      then "   type " & Name & " is" & ASCII.LF & "     ("
+                      else "      ")
+                     & Literal
+                     & (if V = F.Values.Last_Element then "" else ","));
+                  Comment (S.Decls, To_String (V.Description), 6);
+                  Append
+                    (Codes,
+                     (if Length (Codes) = 0 then "" else ", ")
+                     & Literal
+                     & " =>"
+                     & V.Number'Image);
+               end;
+            end loop;
+            Put (S.Decls, "     ) with Size => " & Image (Width) & ";");
+            S.Codes.Union (Mine);
+            Put
+              (S.Decls,
+               "   for " & Name & " use (" & To_String (Codes) & ");");
+            Put (S.Decls, "");
+         else
+            Put
+              (S.Decls,
+               "   type "
+               & Name
+               & " is mod 2 ** "
+               & Image (Width)
+               & " with Size => "
+               & Image (Width)
+               & ";");
+            for V of F.Values loop
+               Put
+                 (S.Decls,
+                  "   "
+                  & Unique
+                      (Stem & "_" & Identifier (To_String (V.Name)),
+                       S.Used,
+                       S.Codes)
+                  & " : constant "
+                  & Name
+                  & " :="
+                  & V.Number'Image
+                  & ";");
+               Comment (S.Decls, To_String (V.Description), 3);
+            end loop;
+            Put (S.Decls, "");
+         end if;
+         return Name;
+      end;
+   end Declare_Field_Type;
+
+   ---------------------------
+   -- Declare_Register_Type --
+   ---------------------------
+
+   function Declare_Register_Type
+     (R : SVD.Register; Name : String; S : in out Scope; O : Order)
+      return String
+   is
+      Components : Sets.Set;
+      Kinds      : Name_Vectors.Vector;          --  The types of the fields
+      Rec, Rep   : Source;
+      Next       : Natural := 0;
+
+      procedure Component
+        (Name, Type_Name, Default, Text : String; Low, High : Natural);
+
+      procedure Component
+        (Name, Type_Name, Default, Text : String; Low, High : Natural)
+      is
+         --  With the highest bit first, bit 0 is the highest one
+         First : constant Natural :=
+           (if O = Big_Endian then R.Size - 1 - High else Low);
+      begin
+         Put
+           (Rec, "      " & Name & " : " & Type_Name & " := " & Default & ";");
+         Comment (Rec, Text, 6);
+         Put
+           (Rep,
+            "      "
+            & Name
+            & " at 0 range "
+            & Image (First)
+            & " .. "
+            & Image (First + High - Low)
+            & ";");
+      end Component;
+
+      procedure Gap (Low, High : Natural);
+
+      function Reset (Low, High : Natural) return SVD.Word
+      is (if High - Low = 63
+          then R.Reset
+          else (R.Reset / 2 ** Low) mod 2 ** (High - Low + 1));
+
+      procedure Gap (Low, High : Natural) is
+      begin
+         Component
+           (Unique ("Reserved_" & Image (Low), Components),
+            (if Low = High
+             then "Bits_1"
+             else "Bits_" & Image (High - Low + 1)),
+            Hex (Reset (Low, High)),
+            "",
+            Low,
+            High);
+         S.Widths.Include (High - Low + 1);
+      end Gap;
+
+   begin
+      if Overlap (R) then
+         Ada.Text_IO.Put_Line
+           (Ada.Text_IO.Standard_Error,
+            Name
+            & ": the fields are over each other, so the register is only a number");
+      end if;
+      if R.Fields.Is_Empty or else Overlap (R) or else Is_Whole (R) then
+         if Plain (R.Size, O) then
+            return Bits (R.Size, S);
+         end if;
+         Component
+           (Unique
+              ((if Is_Whole (R)
+                then Identifier (To_String (R.Fields (1).Name))
+                else "Value"),
+               Components),
+            Bits (R.Size, S),
+            Hex (R.Reset),
+            (if Is_Whole (R) then Remark (R.Fields (1), R.Kind) else ""),
+            0,
+            R.Size - 1);
+         Next := R.Size;
+      else
+         --  A component must not have the name of a type that the record needs
+         for F of R.Fields loop
+            Kinds.Append (Declare_Field_Type (F, Name, S));
+            Components.Include (To_Lower (Kinds.Last_Element));
+         end loop;
+         for I in R.Fields.First_Index .. R.Fields.Last_Index loop
+            declare
+               F     : SVD.Field renames R.Fields (I);
+               Kind  : constant String := Kinds (I);
+               Start : constant SVD.Word := Reset (F.Low, F.High);
+               Field : constant String :=
+                 Unique (Identifier (To_String (F.Name)), Components);
+            begin
+               if F.Low > Next then
+                  Gap (Next, F.Low - 1);
+               end if;
+               Component
+                 (Field,
+                  Kind,
+                  (if Kind = "Boolean"
+                   then (if Start = 0 then "False" else "True")
+                   elsif Is_Enumeration (F)
+                   then Kind & "'Enum_Val (" & Hex (Start) & ")"
+                   else Hex (Start)),
+                  Remark (F, R.Kind),
+                  F.Low,
+                  F.High);
+               Next := F.High + 1;
+            end;
+         end loop;
+      end if;
+      if Next < R.Size then
+         Gap (Next, R.Size - 1);
+      end if;
+      S.Record_There := True;
+      Put (S.Decls, "   type " & Name & " is record");
+      Put (S.Decls, Raw (Rec) & "   end record");
+      Put
+        (S.Decls,
+         "     with Object_Size => "
+         & Image (R.Size)
+         & ", Size => "
+         & Image (R.Size)
+         & (case O is
+              when On_Chip       => ", Bit_Order => System.Low_Order_First",
+              when Little_Endian =>
+                ", Bit_Order => System.Low_Order_First,"
+                & " Scalar_Storage_Order => System.Low_Order_First",
+              when Big_Endian    =>
+                ", Bit_Order => System.High_Order_First,"
+                & " Scalar_Storage_Order => System.High_Order_First")
+         & ";");
+      Put (S.Decls, "   for " & Name & " use record");
+      Put (S.Decls, Raw (Rep) & "   end record;");
+      Put (S.Decls, "");
+      return Name;
+   end Declare_Register_Type;
+
+   -------------
+   -- Aspects --
+   -------------
+
+   function Aspects (R : SVD.Register; Width : Positive) return String is
+      Result : Unbounded_String;
+
+      procedure Add (S : String);
+
+      procedure Add (S : String) is
+      begin
+         Append (Result, (if Length (Result) = 0 then "" else ", ") & S);
+      end Add;
+   begin
+      --  Full access: writing one field reads and writes the register once. The bus
+      --  can't do that with a register that is wider
+      Add
+        (if R.Size <= Width and then R.Size in 8 | 16 | 32 | 64
+         then "Volatile_Full_Access"
+         else "Volatile");
+      Add ("Import");
+      if Writable (R) or else Reading_Matters (R) then
+         Add ("Async_Readers");
+      end if;
+      --  Also if it can't be read: otherwise SPARK would believe that reading it
+      --  gives what was written
+      Add ("Async_Writers");
+      if Writable (R) or else Reading_Matters (R) then
+         Add ("Effective_Writes");
+      end if;
+      if Reading_Matters (R) then
+         Add ("Effective_Reads");
+      end if;
+      return To_String (Result);
+   end Aspects;
+
+   --------------------
+   -- Declare_Object --
+   --------------------
+
+   procedure Declare_Object
+     (To                       : in out Source;
+      R                        : SVD.Register;
+      Name, Type_Name, Address : String;
+      Aligned                  : Boolean;
+      Width                    : Positive)
+   is
+      Alignment : constant String :=
+        (if (R.Size in 16 | 32 | 64 and then not Aligned)
+           or else (R.Size not in 16 | 32 | 64 and then Has_Record (R))
+         then ", Alignment => 1"
+         else "");
+      --  A pair of bytes of an 8-bit chip, at an odd address. For the other sizes
+      --  it keeps GNAT from a check at run time, for which it would warn
+   begin
+      Put (To, "      " & Name & " : " & Type_Name);
+      Put
+        (To,
+         "        with "
+         & Aspects (R, Width)
+         & ", Address => System'To_Address ("
+         & Address
+         & ")"
+         & Alignment
+         & ";");
+      Comment (To, Remark (R), 6);
+      Put (To, "");
+   end Declare_Object;
+
+   ---------------
+   -- File_Name --
+   ---------------
+
+   function File_Name (Unit : String) return String is
+      R : String := To_Lower (Unit);
+   begin
+      for C of R loop
+         if C = '.' then
+            C := '-';
+         end if;
+      end loop;
+      return R & ".ads";
+   end File_Name;
+
+   ------------
+   -- Layout --
+   ------------
+
+   function Layout (P : SVD.Peripheral) return String is
+      Key : Unbounded_String;
+   begin
+      for R of P.Registers loop
+         Append
+           (Key,
+            To_String (R.Name)
+            & R.Offset'Image
+            & R.Size'Image
+            & R.Kind'Image
+            & R.Read_Action'Image
+            & To_String (R.Writing)
+            & R.Reset'Image
+            & R.Count'Image
+            & "{");
+         for F of R.Fields loop
+            Append
+              (Key,
+               To_String (F.Name)
+               & F.Low'Image
+               & F.High'Image
+               & F.Kind'Image
+               & F.Read_Action'Image
+               & To_String (F.Writing)
+               & "(");
+            for V of F.Values loop
+               Append (Key, To_String (V.Name) & V.Number'Image & ",");
+            end loop;
+         end loop;
+      end loop;
+      return To_String (Key);
+   end Layout;
+
+   ---------------
+   -- Groups_Of --
+   ---------------
+
+   function Groups_Of (D : SVD.Device) return Group_Vectors.Vector is
+      package Index_Maps is new
+        Ada.Containers.Indefinite_Ordered_Maps (String, Positive);
+      Where  : Index_Maps.Map;
+      Result : Group_Vectors.Vector;
+      Used   : Sets.Set;
+   begin
+      Used.Insert ("interrupts");
+      for I in D.Peripherals.First_Index .. D.Peripherals.Last_Index loop
+         declare
+            Key : constant String := Layout (D.Peripherals (I));
+         begin
+            if not Where.Contains (Key) then
+               Result.Append (Group'(others => <>));
+               Where.Insert (Key, Result.Last_Index);
+            end if;
+            Result (Where (Key)).Members.Append (I);
+         end;
+      end loop;
+      --  A single peripheral has the first right to its name
+      for G of Result loop
+         if G.Members.Length = 1 then
+            G.Name :=
+              To_Unbounded_String
+                (Unique
+                   (Identifier
+                      (To_String (D.Peripherals (G.Members (1)).Name)),
+                    Used));
+         end if;
+      end loop;
+      for G of Result loop
+         if G.Members.Length > 1 then
+            --  What the names have in common: UART for UART0 and UART1
+            declare
+               First : constant String :=
+                 To_String (D.Peripherals (G.Members (1)).Name);
+               Same  : Natural := First'Length;
+            begin
+               for M of G.Members loop
+                  declare
+                     N : constant String := To_String (D.Peripherals (M).Name);
+                     K : Natural := 0;
+                  begin
+                     while K < Same
+                       and then K < N'Length
+                       and then N (K + 1) = First (K + 1)
+                     loop
+                        K := K + 1;
+                     end loop;
+                     Same := K;
+                  end;
+               end loop;
+               while Same > 0 and then First (Same) in '0' .. '9' | '_' loop
+                  Same := Same - 1;
+               end loop;
+               G.Name :=
+                 To_Unbounded_String
+                   (Unique
+                      (Identifier
+                         (if Same < 2 then First else First (1 .. Same)),
+                       Used));
+            end;
+         end if;
+      end loop;
+      return Result;
+   end Groups_Of;
+
+   --------------
+   -- Add_Root --
+   --------------
+
+   procedure Add_Root
+     (Files  : in out File_Maps.Map;
+      D      : SVD.Device;
+      Root   : String;
+      Widths : Number_Sets.Set)
+   is
+      S : Source := Head (D);
+   begin
+      if (for some W of Widths => W in 8 | 16 | 32 | 64) then
+         Put (S, "with Interfaces;");
+         Put (S, "");
+      end if;
+      Put
+        (S,
+         "package "
+         & Root
+         & " with SPARK_Mode, Pure, No_Elaboration_Code_All is");
+      Comment (S, To_String (D.Description), 3);
+      Put (S, "");
+      for W of Widths loop
+         Put
+           (S,
+            (if W in 8 | 16 | 32 | 64
+             then
+               "   subtype Bits_"
+               & Image (W)
+               & " is Interfaces.Unsigned_"
+               & Image (W)
+               & ";"
+             else
+               "   type Bits_"
+               & Image (W)
+               & " is mod 2 ** "
+               & Image (W)
+               & " with Size => "
+               & Image (W)
+               & ";"));
+      end loop;
+      Put (S, "end " & Root & ";");
+      Files.Insert (File_Name (Root), Contents (S));
+   end Add_Root;
+
+   ------------------
+   -- Type_Name_Of --
+   ------------------
+
+   function Type_Name_Of (Name : String; S : in out Scope) return String
+   is (Unique (Name & "_Register", S.Used, S.Codes));
+
+   -----------------------
+   -- Peripheral_Access --
+   -----------------------
+
+   function Peripheral_Access
+     (D : SVD.Device; Root : String) return File_Maps.Map
+   is
+      Files  : File_Maps.Map;
+      Widths : Number_Sets.Set;
+   begin
+      for G of Groups_Of (D) loop
+         declare
+            Unit    : constant String := Root & "." & To_String (G.Name);
+            P       : SVD.Peripheral renames D.Peripherals (G.Members (1));
+            Several : constant Boolean := G.Members.Length > 1;
+            S       : Scope;
+            Objects : Source;
+            Result  : Source := Head (D);
+            Labels  : Name_Vectors.Vector;
+            Members : Name_Vectors.Vector;     --  The names of the instances
+            Taken   : Sets.Set;
+            Uses    : constant Roles.Role_Vectors.Vector :=
+              Roles.Roles_Of (D, G.Members);
+            Marks   : Name_Vectors.Vector;     --  The names of the interrupts
+            Formals : Name_Vectors.Vector;     --  Those of the generic
+            Nothing : Unbounded_String;        --  That of No_Interrupt
+
+            function Numbers (Member : Positive) return String;
+            --  The other actuals of an instance
+
+            function Numbers (Member : Positive) return String is
+               Result : Unbounded_String;
+            begin
+               for I in Marks.First_Index .. Marks.Last_Index loop
+                  Append
+                    (Result,
+                     ", "
+                     & Formals (I)
+                     & " => "
+                     & (if Uses (I).Numbers (Member) = Roles.No_Interrupt
+                        then To_String (Nothing)
+                        else Image (Uses (I).Numbers (Member))));
+               end loop;
+               return To_String (Result);
+            end Numbers;
+         begin
+            --  The registers have the first right to their names
+            for R of P.Registers loop
+               Labels.Append
+                 (Unique (Identifier (To_String (R.Name)), S.Used));
+            end loop;
+            for M of G.Members loop
+               Members.Append
+                 (Unique
+                    (Identifier (To_String (D.Peripherals (M).Name)), Taken));
+            end loop;
+            S.Used.Union (Taken);
+            for I in P.Registers.First_Index .. P.Registers.Last_Index loop
+               declare
+                  R          : SVD.Register renames P.Registers (I);
+                  Label      : constant String := Labels (I);
+                  Kind       : constant String :=
+                    Declare_Register_Type
+                      (R, Type_Name_Of (Label, S), S, On_Chip);
+                  Address    : constant String :=
+                    (if Several
+                     then "Base + " & Hex (R.Offset)
+                     else Hex (P.Base + R.Offset));
+                  Everywhere : constant Boolean :=
+                    (for all M of G.Members =>
+                       Aligned (D.Peripherals (M).Base + R.Offset, R));
+               begin
+                  if R.Count > 1 then
+                     --  The element is volatile, so that each access is to a whole one
+                     declare
+                        Element : constant String :=
+                          Unique (Label & "_Element", S.Used, S.Codes);
+                        Many    : constant String :=
+                          Unique (Label & "_Array", S.Used, S.Codes);
+                        Full    : constant String :=
+                          (if R.Size <= D.Width
+                             and then R.Size in 8 | 16 | 32 | 64
+                           then "Volatile_Full_Access"
+                           else "Volatile");
+                     begin
+                        Put
+                          (S.Decls,
+                           "   type "
+                           & Element
+                           & " is new "
+                           & Kind
+                           & " with "
+                           & Full
+                           & ";");
+                        Put
+                          (S.Decls,
+                           "   type "
+                           & Many
+                           & " is array (0 .. "
+                           & Image (R.Count - 1)
+                           & ") of "
+                           & Element
+                           & " with Component_Size => "
+                           & Image (R.Size)
+                           & ";");
+                        Put (S.Decls, "");
+                        Declare_Object
+                          (Objects, R, Label, Many, Address, Everywhere, 1);
+                     end;
+                  else
+                     Declare_Object
+                       (Objects, R, Label, Kind, Address, Everywhere, D.Width);
+                  end if;
+               end;
+            end loop;
+            for U of Uses loop
+               Marks.Append
+                 (Unique
+                    (Identifier
+                       (To_String (U.Name)
+                        & (if U.Name = "" then "" else "_")
+                        & "Interrupt"),
+                     S.Used,
+                     S.Codes));
+            end loop;
+            for M of Marks loop
+               Formals.Append (Unique (M & "_Number", S.Used, S.Codes));
+            end loop;
+            Nothing :=
+              To_Unbounded_String (Unique ("No_Interrupt", S.Used, S.Codes));
+            Put (Result, "with System;");
+            if Several then
+               Put (Result, "with System.Storage_Elements;");
+            end if;
+            Put (Result, "");
+            Put
+              (Result,
+               "package "
+               & Unit
+               & " with SPARK_Mode, Preelaborate, No_Elaboration_Code_All is");
+            Comment (Result, To_String (P.Description), 3);
+            Put (Result, "");
+            Put (Result, Raw (S.Decls));
+            if Several then
+               if (for some U of Uses =>
+                     U.Numbers.Contains (Roles.No_Interrupt))
+               then
+                  Put
+                    (Result,
+                     "   "
+                     & To_String (Nothing)
+                     & " : constant := Integer'First;");
+                  Comment (Result, "Of a peripheral that lacks this interrupt. No runtime has this number", 3);
+                  Put (Result, "");
+               end if;
+               Put (Result, "   generic");
+               Put
+                 (Result,
+                  "      Base : System.Storage_Elements.Integer_Address;");
+               for F of Formals loop
+                  Put (Result, "      " & F & " : Integer;");
+               end loop;
+               Put (Result, "   package Instance is");
+               Put
+                 (Result,
+                  "      use type System.Storage_Elements.Integer_Address;");
+               Put (Result, "");
+               for I in Marks.First_Index .. Marks.Last_Index loop
+                  Put
+                    (Result,
+                     "      "
+                     & Marks (I)
+                     & " : constant Integer := "
+                     & Formals (I)
+                     & ";");
+                  Comment (Result, To_String (Uses (I).Remark), 6);
+               end loop;
+               if not Marks.Is_Empty then
+                  Put (Result, "");
+               end if;
+               Put (Result, Raw (Objects) & "   end Instance;");
+               Put (Result, "");
+               for I in Members.First_Index .. Members.Last_Index loop
+                  Put
+                    (Result,
+                     "   package "
+                     & Members (I)
+                     & " is new Instance ("
+                     & (if Marks.Is_Empty then "" else "Base => ")
+                     & Hex (D.Peripherals (G.Members (I)).Base)
+                     & Numbers (I)
+                     & ");");
+               end loop;
+            else
+               for I in Marks.First_Index .. Marks.Last_Index loop
+                  Put
+                    (Result,
+                     "   "
+                     & Marks (I)
+                     & " : constant :="
+                     & Integer'Image (Uses (I).Numbers (1))
+                     & ";");
+                  Comment (Result, To_String (Uses (I).Remark), 3);
+               end loop;
+               if not Marks.Is_Empty then
+                  Put (Result, "");
+               end if;
+               Put (Result, Raw (Objects));
+            end if;
+            Put (Result, "end " & Unit & ";");
+            Files.Insert (File_Name (Unit), Contents (Result));
+            Widths.Union (S.Widths);
+         end;
+      end loop;
+      if not D.Interrupts.Is_Empty then
+         declare
+            S    : Source := Head (D);
+            Used : Sets.Set;
+         begin
+            Put
+              (S,
+               "package "
+               & Root
+               & ".Interrupts with SPARK_Mode, Pure, No_Elaboration_Code_All is");
+            Put (S, "");
+            for I of D.Interrupts loop
+               Put
+                 (S,
+                  "   "
+                  & Unique (Identifier (To_String (I.Name)), Used)
+                  & " : constant :="
+                  & I.Number'Image
+                  & ";");
+               Comment (S, To_String (I.Description), 3);
+            end loop;
+            Put (S, "");
+            Put (S, "end " & Root & ".Interrupts;");
+            Files.Insert (File_Name (Root & ".Interrupts"), Contents (S));
+         end;
+      end if;
+      Add_Root (Files, D, Root, Widths);
+      return Files;
+   end Peripheral_Access;
+
+   -----------------------
+   -- Private_Registers --
+   -----------------------
+
+   function Private_Registers
+     (D : SVD.Device; Unit : String; Registers : Name_Vectors.Vector)
+      return File_Maps.Map
+   is
+      Files  : File_Maps.Map;
+      Result : Source := Head (D);
+      Used   : Sets.Set;
+   begin
+      Put (Result, "with Interfaces;");
+      Put (Result, "with System;");
+      Put (Result, "");
+      Put
+        (Result,
+         (if (for some C of Unit => C = '.') then "private " else "")
+         & "package "
+         & Unit
+         & " with SPARK_Mode, Preelaborate, No_Elaboration_Code_All is");
+      Put (Result, "");
+      for Wanted of Registers loop
+         declare
+            Found : Boolean := False;
+         begin
+            for P of D.Peripherals loop
+               for R of P.Registers loop
+                  if To_String (P.Name) & "." & To_String (R.Name) = Wanted
+                  then
+                     Found := True;
+                     if R.Size not in 8 | 16 | 32 | 64 or else R.Count > 1 then
+                        raise Generator_Error with Wanted & " is not a word";
+                     end if;
+                     declare
+                        Name : constant String :=
+                          Unique (Identifier (Wanted), Used);
+                        Word : constant String :=
+                          "Interfaces.Unsigned_" & Image (R.Size);
+                     begin
+                        Declare_Object
+                          (Result,
+                           R,
+                           Name,
+                           Word,
+                           Hex (P.Base + R.Offset),
+                           Aligned (P.Base + R.Offset, R),
+                           D.Width);
+                        for F of R.Fields loop
+                           Put
+                             (Result,
+                              "   "
+                              & Unique
+                                  (Name
+                                   & "_"
+                                   & Identifier (To_String (F.Name)),
+                                   Used)
+                              & " : constant "
+                              & Word
+                              & " := "
+                              & Hex
+                                  (((if F.High - F.Low = 63
+                                     then SVD.Word'Last
+                                     else 2 ** (F.High - F.Low + 1) - 1))
+                                   * 2 ** F.Low)
+                              & ";");
+                           Comment (Result, Remark (F, R.Kind), 3);
+                        end loop;
+                        Put (Result, "");
+                     end;
+                  end if;
+               end loop;
+            end loop;
+            if not Found then
+               raise Generator_Error with "there is no register " & Wanted;
+            end if;
+         end;
+      end loop;
+      Put (Result, "end " & Unit & ";");
+      Files.Insert (File_Name (Unit), Contents (Result));
+      return Files;
+   end Private_Registers;
+
+   ----------------------
+   -- Remote_Registers --
+   ----------------------
+
+   function Remote_Registers
+     (D : SVD.Device; Root : String) return File_Maps.Map
+   is
+      Files  : File_Maps.Map;
+      Widths : Number_Sets.Set;
+   begin
+      for G of Groups_Of (D) loop
+         declare
+            Unit    : constant String := Root & "." & To_String (G.Name);
+            P       : SVD.Peripheral renames D.Peripherals (G.Members (1));
+            S       : Scope;
+            Numbers : Source;
+            Result  : Source := Head (D);
+            Labels  : Name_Vectors.Vector;
+            Places  : Name_Vectors.Vector;     --  The names of the addresses
+         begin
+            if G.Members.Length > 1 then
+               raise Generator_Error
+                 with
+                   To_String (P.Name)
+                   & " is there several times, which a remote chip can't have";
+            end if;
+            for R of P.Registers loop
+               Labels.Append
+                 (Unique (Identifier (To_String (R.Name)), S.Used));
+            end loop;
+            for L of Labels loop
+               Places.Append (Unique (L & "_Address", S.Used));
+            end loop;
+            for I in P.Registers.First_Index .. P.Registers.Last_Index loop
+               declare
+                  R    : SVD.Register renames P.Registers (I);
+                  Kind : constant String :=
+                    Declare_Register_Type
+                      (R,
+                       Type_Name_Of (Labels (I), S),
+                       S,
+                       (if D.Big_Endian then Big_Endian else Little_Endian));
+               begin
+                  Put
+                    (Numbers,
+                     "   "
+                     & Places (I)
+                     & " : constant := "
+                     & Hex (P.Base + R.Offset)
+                     & ";");
+                  Comment
+                    (Numbers,
+                     Join
+                       (Remark (R),
+                        Kind
+                        & (if R.Count > 1
+                           then "," & R.Count'Image & " times"
+                           else "")),
+                     3);
+               end;
+            end loop;
+            if S.Record_There then
+               Put (Result, "with System;");
+            end if;
+            Put (Result, "");
+            Put
+              (Result,
+               "package "
+               & Unit
+               & " with SPARK_Mode, Pure, No_Elaboration_Code_All is");
+            Comment (Result, To_String (P.Description), 3);
+            Put (Result, "");
+            Put (Result, Raw (S.Decls));
+            Put (Result, Raw (Numbers));
+            Put (Result, "end " & Unit & ";");
+            Files.Insert (File_Name (Unit), Contents (Result));
+            Widths.Union (S.Widths);
+         end;
+      end loop;
+      Add_Root (Files, D, Root, Widths);
+      return Files;
+   end Remote_Registers;
+
+end Generator;
