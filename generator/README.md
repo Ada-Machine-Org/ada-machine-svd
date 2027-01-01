@@ -42,6 +42,10 @@ of 24, 40, 48 or 56 bits do not compile.
   `Volatile` if the register is wider than the bus. A copy in a local variable is an ordinary variable,
   so it is legal in SPARK, and changing three fields of it does not cost three accesses. Only the element
   of an array of registers has a volatile type: convert it to `NAME_Register` for a copy.
+- **Write a record that is wider than the bus from a constant or a variable**, as `UBRR` in the
+  [example below](#names-with-the-number-of-the-peripheral). On an AVR, these are the records of 16 bits. They can't have
+  `Volatile_Full_Access`. If you assign an aggregate to the register itself, the compiler may read it and write it in
+  several steps, and GNAT with GCC even writes the low byte first. The same is so for a single component.
 - **Equal peripherals share their types.** The package has a generic `Instance` with the registers, and
   an instance for each peripheral. A driver takes any of them:
   `generic with package U is new Chip.UART.Instance (<>);`
@@ -122,13 +126,14 @@ with AVR_PAC.USART;
 generic
    with package U is new AVR_PAC.USART.Instance (<>);
 package Serial is
-   procedure Start (Divider : AVR_PAC.Bits_16);
+   procedure Start (Divider : AVR_PAC.Bits_12);
 end Serial;
 
 package body Serial is
-   procedure Start (Divider : AVR_PAC.Bits_16) is
+   procedure Start (Divider : AVR_PAC.Bits_12) is
+      Rate : constant AVR_PAC.USART.UBRR_Register := (UBRR => Divider, others => <>);
    begin
-      U.UBRR  := Divider;
+      U.UBRR  := Rate;
       U.UCSRB := (TXEN => True, RXEN => True, others => <>);
    end Start;
 end Serial;
@@ -154,10 +159,12 @@ What to know:
   `use` of two of them they are ambiguous: use only one, or write `USART0.V1_BIT`.
 - `USART0` is a child of `AVR_PAC` and an instance in `AVR_PAC.USART`. With `use AVR_PAC, AVR_PAC.USART;` the name alone
   means neither: write `AVR_PAC.USART0` or `USART.USART0`.
-- The types are those of the device file, and it can differ for equal peripherals. `UBRR` is a number, but on the
-  ATmega16U2, ATmega169PA, ATmega328 and ATmega1284P it is a record with the component `UBRR`, so the driver above is
-  not for them. The ATmega64, ATmega128 and ATmega162 have `UBRRH` and `UBRRL`. Of
-  these, only the ATmega162 has `UBRRH` as a record, because it has one more bit there, `URSEL`.
+- The driver above is for a USART with a number and the baud rate in one register, `UBRR0` to `UBRR3`. It is not for
+  `USART1` of the ATtiny441 and ATtiny841: this has no `Instance`, because only `USART0` has the register `REMAP`.
+- Other AVRs need another driver. The ATmega64, ATmega128 and ATmega162 have `UBRRH` and `UBRRL`. Of these, only the
+  ATmega162 has `UBRRH` as a record, because it has one more bit there, `URSEL`. Newer chips, as the ATmega4809 and the
+  ATtiny817, have `BAUD`. The ATmega165, ATmega169, ATtiny102, ATtiny104 and ATtiny828 have one `USART` without a number,
+  so there is no `Instance` of it.
 - `TCCRC` of `TC16` is a number on the ATmega64HVE and a record on the others: we found no data sheet of this chip that
   says what its bits are.
 

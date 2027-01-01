@@ -77,6 +77,11 @@ python3 tools/import_svd.py stm32         # every other family, from the SVDs of
 - **The vendor has no file, or none with a free licence:** add a device to `additions/`. It includes the fragments of similar
   chips, and has the other registers in itself.
 
+Some device files have a field for the number in a register, and others have none for the same register. A patch makes
+them equal: no field if the number uses all bits, and a field if the bits above it are reserved, as in `UBRR0`. So the
+register is a number or a record in Ada, and every value that the hardware returns is valid. A number with a range would
+not be: if a reserved bit is set for any reason, it is invalid, and GNATprove assumes that what it reads is valid.
+
 Both begin with a header, and so does a fragment made by hand, which `svd.py check` wants to see:
 
 ```yaml
