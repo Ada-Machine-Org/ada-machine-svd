@@ -1,0 +1,182 @@
+# SPDX-License-Identifier: Apache-2.0
+# Made by tools/import_svd.py. Do not edit: corrections go into patches/.
+_add:
+  CH%s_CONF0:
+    dim: 8
+    dimIncrement: 0x14
+    description: "Configuration register 0 for channel %s"
+    addressOffset: 0x0
+    fields:
+      TIMER_SEL: {description: "This field is used to select one of timers for channel %s. 0: select timer0 1: select timer1 2: select timer2 3: select timer3", bitOffset: 0, bitWidth: 2, access: read-write}
+      SIG_OUT_EN: {description: "Set this bit to enable signal output on channel %s.", bitOffset: 2, bitWidth: 1, access: read-write}
+      IDLE_LV: {description: "This bit is used to control the output value when channel %s is inactive (when LEDC_SIG_OUT_EN_CH%s is 0).", bitOffset: 3, bitWidth: 1, access: read-write}
+      PARA_UP: {description: "This bit is used to update LEDC_HPOINT_CH%s, LEDC_DUTY_START_CH%s, LEDC_SIG_OUT_EN_CH%s, LEDC_TIMER_SEL_CH%s, LEDC_DUTY_NUM_CH%s, LEDC_DUTY_CYCLE_CH%s, LEDC_DUTY_SCALE_CH%s, LEDC_DUTY_INC_CH%s, and LEDC_OVF_CNT_EN_CH%s fields for channel %s, and will be automatically cleared by hardware.", bitOffset: 4, bitWidth: 1, access: write-only}
+      OVF_NUM: {description: "This register is used to configure the maximum times of overflow minus 1. The LEDC_OVF_CNT_CH%s_INT interrupt will be triggered when channel %s overflows for (LEDC_OVF_NUM_CH%s + 1) times.", bitOffset: 5, bitWidth: 10, access: read-write}
+      OVF_CNT_EN: {description: "This bit is used to enable the ovf_cnt of channel %s.", bitOffset: 15, bitWidth: 1, access: read-write}
+      OVF_CNT_RESET: {description: "Set this bit to reset the ovf_cnt of channel %s.", bitOffset: 16, bitWidth: 1, access: write-only}
+      OVF_CNT_RESET_ST: {description: "This is the status bit of LEDC_OVF_CNT_RESET_CH%s.", bitOffset: 17, bitWidth: 1, access: read-write}
+  CH%s_HPOINT:
+    dim: 8
+    dimIncrement: 0x14
+    description: "High point register for channel %s"
+    addressOffset: 0x4
+    fields:
+      HPOINT: {description: The output value changes to high when the selected timers has reached the value specified by this register., bitOffset: 0, bitWidth: 14, access: read-write}
+  CH%s_DUTY:
+    dim: 8
+    dimIncrement: 0x14
+    description: "Initial duty cycle for channel %s"
+    addressOffset: 0x8
+    fields:
+      DUTY: {description: This register is used to change the output duty by controlling the Lpoint. The output value turns to low when the selected timers has reached the Lpoint., bitOffset: 0, bitWidth: 19, access: read-write}
+  CH%s_CONF1:
+    dim: 8
+    dimIncrement: 0x14
+    description: "Configuration register 1 for channel %s"
+    addressOffset: 0xc
+    resetValue: 0x40000000
+    fields:
+      DUTY_SCALE: {description: "This register is used to configure the changing step scale of duty on channel %s.", bitOffset: 0, bitWidth: 10, access: read-write}
+      DUTY_CYCLE: {description: "The duty will change every LEDC_DUTY_CYCLE_CH%s on channel %s.", bitOffset: 10, bitWidth: 10, access: read-write}
+      DUTY_NUM: {description: This register is used to control the number of times the duty cycle will be changed., bitOffset: 20, bitWidth: 10, access: read-write}
+      DUTY_INC: {description: "This register is used to increase or decrease the duty of output signal on channel %s. 1: Increase; 0: Decrease.", bitOffset: 30, bitWidth: 1, access: read-write}
+      DUTY_START: {description: "Other configured fields in LEDC_CH%s_CONF1_REG will start to take effect when this bit is set to 1.", bitOffset: 31, bitWidth: 1, access: read-write}
+  CH%s_DUTY_R:
+    dim: 8
+    dimIncrement: 0x14
+    description: "Current duty cycle for channel %s"
+    addressOffset: 0x10
+    access: read-only
+    fields:
+      DUTY_R: {description: "This register stores the current duty of output signal on channel %s.", bitOffset: 0, bitWidth: 19, access: read-only}
+  TIMER%s_CONF:
+    dim: 4
+    dimIncrement: 0x8
+    description: "Timer %s configuration"
+    addressOffset: 0xa0
+    resetValue: 0x800000
+    fields:
+      DUTY_RES: {description: "This register is used to control the range of the counter in timer %s.", bitOffset: 0, bitWidth: 4, access: read-write}
+      CLK_DIV: {description: "This register is used to configure the divisor for the divider in timer %s. The least significant eight bits represent the fractional part.", bitOffset: 4, bitWidth: 18, access: read-write}
+      PAUSE: {description: "This bit is used to suspend the counter in timer %s.", bitOffset: 22, bitWidth: 1, access: read-write}
+      RST: {description: "This bit is used to reset timer %s. The counter will show 0 after reset.", bitOffset: 23, bitWidth: 1, access: read-write}
+      TICK_SEL: {description: "This bit is used to select clock for timer %s. When this bit is set to 1 LEDC_APB_CLK_SEL[1:0] should be 1, otherwise the timer clock may be not accurate. 1'h0: SLOW_CLK 1'h1: REF_TICK", bitOffset: 24, bitWidth: 1, access: read-write}
+      PARA_UP: {description: "Set this bit to update LEDC_CLK_DIV_TIMER%s and LEDC_TIMER%s_DUTY_RES.", bitOffset: 25, bitWidth: 1, access: write-only}
+  TIMER%s_VALUE:
+    dim: 4
+    dimIncrement: 0x8
+    description: "Timer %s current counter value"
+    addressOffset: 0xa4
+    access: read-only
+    fields:
+      CNT: {description: "This register stores the current counter value of timer %s.", bitOffset: 0, bitWidth: 14, access: read-only}
+  INT_RAW:
+    description: Raw interrupt status
+    addressOffset: 0xc0
+    fields:
+      TIMER0_OVF_INT_RAW: {description: Triggered when the timer0 has reached its maximum counter value., bitOffset: 0, bitWidth: 1, access: read-write}
+      TIMER1_OVF_INT_RAW: {description: Triggered when the timer1 has reached its maximum counter value., bitOffset: 1, bitWidth: 1, access: read-write}
+      TIMER2_OVF_INT_RAW: {description: Triggered when the timer2 has reached its maximum counter value., bitOffset: 2, bitWidth: 1, access: read-write}
+      TIMER3_OVF_INT_RAW: {description: Triggered when the timer3 has reached its maximum counter value., bitOffset: 3, bitWidth: 1, access: read-write}
+      DUTY_CHNG_END_CH0_INT_RAW: {description: Interrupt raw bit for channel 0. Triggered when the gradual change of duty has finished., bitOffset: 4, bitWidth: 1, access: read-write}
+      DUTY_CHNG_END_CH1_INT_RAW: {description: Interrupt raw bit for channel 1. Triggered when the gradual change of duty has finished., bitOffset: 5, bitWidth: 1, access: read-write}
+      DUTY_CHNG_END_CH2_INT_RAW: {description: Interrupt raw bit for channel 2. Triggered when the gradual change of duty has finished., bitOffset: 6, bitWidth: 1, access: read-write}
+      DUTY_CHNG_END_CH3_INT_RAW: {description: Interrupt raw bit for channel 3. Triggered when the gradual change of duty has finished., bitOffset: 7, bitWidth: 1, access: read-write}
+      DUTY_CHNG_END_CH4_INT_RAW: {description: Interrupt raw bit for channel 4. Triggered when the gradual change of duty has finished., bitOffset: 8, bitWidth: 1, access: read-write}
+      DUTY_CHNG_END_CH5_INT_RAW: {description: Interrupt raw bit for channel 5. Triggered when the gradual change of duty has finished., bitOffset: 9, bitWidth: 1, access: read-write}
+      DUTY_CHNG_END_CH6_INT_RAW: {description: Interrupt raw bit for channel 6. Triggered when the gradual change of duty has finished., bitOffset: 10, bitWidth: 1, access: read-write}
+      DUTY_CHNG_END_CH7_INT_RAW: {description: Interrupt raw bit for channel 7. Triggered when the gradual change of duty has finished., bitOffset: 11, bitWidth: 1, access: read-write}
+      OVF_CNT_CH0_INT_RAW: {description: Interrupt raw bit for channel 0. Triggered when the ovf_cnt has reached the value specified by LEDC_OVF_NUM_CH0., bitOffset: 12, bitWidth: 1, access: read-write}
+      OVF_CNT_CH1_INT_RAW: {description: Interrupt raw bit for channel 1. Triggered when the ovf_cnt has reached the value specified by LEDC_OVF_NUM_CH1., bitOffset: 13, bitWidth: 1, access: read-write}
+      OVF_CNT_CH2_INT_RAW: {description: Interrupt raw bit for channel 2. Triggered when the ovf_cnt has reached the value specified by LEDC_OVF_NUM_CH2., bitOffset: 14, bitWidth: 1, access: read-write}
+      OVF_CNT_CH3_INT_RAW: {description: Interrupt raw bit for channel 3. Triggered when the ovf_cnt has reached the value specified by LEDC_OVF_NUM_CH3., bitOffset: 15, bitWidth: 1, access: read-write}
+      OVF_CNT_CH4_INT_RAW: {description: Interrupt raw bit for channel 4. Triggered when the ovf_cnt has reached the value specified by LEDC_OVF_NUM_CH4., bitOffset: 16, bitWidth: 1, access: read-write}
+      OVF_CNT_CH5_INT_RAW: {description: Interrupt raw bit for channel 5. Triggered when the ovf_cnt has reached the value specified by LEDC_OVF_NUM_CH5., bitOffset: 17, bitWidth: 1, access: read-write}
+      OVF_CNT_CH6_INT_RAW: {description: Interrupt raw bit for channel 6. Triggered when the ovf_cnt has reached the value specified by LEDC_OVF_NUM_CH6., bitOffset: 18, bitWidth: 1, access: read-write}
+      OVF_CNT_CH7_INT_RAW: {description: Interrupt raw bit for channel 7. Triggered when the ovf_cnt has reached the value specified by LEDC_OVF_NUM_CH7., bitOffset: 19, bitWidth: 1, access: read-write}
+  INT_ST:
+    description: Masked interrupt status
+    addressOffset: 0xc4
+    access: read-only
+    fields:
+      TIMER0_OVF_INT_ST: {description: This is the masked interrupt status bit for the LEDC_TIMER0_OVF_INT interrupt when LEDC_TIMER0_OVF_INT_ENA is set to 1., bitOffset: 0, bitWidth: 1, access: read-only}
+      TIMER1_OVF_INT_ST: {description: This is the masked interrupt status bit for the LEDC_TIMER1_OVF_INT interrupt when LEDC_TIMER1_OVF_INT_ENA is set to 1., bitOffset: 1, bitWidth: 1, access: read-only}
+      TIMER2_OVF_INT_ST: {description: This is the masked interrupt status bit for the LEDC_TIMER2_OVF_INT interrupt when LEDC_TIMER2_OVF_INT_ENA is set to 1., bitOffset: 2, bitWidth: 1, access: read-only}
+      TIMER3_OVF_INT_ST: {description: This is the masked interrupt status bit for the LEDC_TIMER3_OVF_INT interrupt when LEDC_TIMER3_OVF_INT_ENA is set to 1., bitOffset: 3, bitWidth: 1, access: read-only}
+      DUTY_CHNG_END_CH0_INT_ST: {description: This is the masked interrupt status bit for the LEDC_DUTY_CHNG_END_CH0_INT interrupt when LEDC_DUTY_CHNG_END_CH0_INT_ENAIS set to 1., bitOffset: 4, bitWidth: 1, access: read-only}
+      DUTY_CHNG_END_CH1_INT_ST: {description: This is the masked interrupt status bit for the LEDC_DUTY_CHNG_END_CH1_INT interrupt when LEDC_DUTY_CHNG_END_CH1_INT_ENAIS set to 1., bitOffset: 5, bitWidth: 1, access: read-only}
+      DUTY_CHNG_END_CH2_INT_ST: {description: This is the masked interrupt status bit for the LEDC_DUTY_CHNG_END_CH2_INT interrupt when LEDC_DUTY_CHNG_END_CH2_INT_ENAIS set to 1., bitOffset: 6, bitWidth: 1, access: read-only}
+      DUTY_CHNG_END_CH3_INT_ST: {description: This is the masked interrupt status bit for the LEDC_DUTY_CHNG_END_CH3_INT interrupt when LEDC_DUTY_CHNG_END_CH3_INT_ENAIS set to 1., bitOffset: 7, bitWidth: 1, access: read-only}
+      DUTY_CHNG_END_CH4_INT_ST: {description: This is the masked interrupt status bit for the LEDC_DUTY_CHNG_END_CH4_INT interrupt when LEDC_DUTY_CHNG_END_CH4_INT_ENAIS set to 1., bitOffset: 8, bitWidth: 1, access: read-only}
+      DUTY_CHNG_END_CH5_INT_ST: {description: This is the masked interrupt status bit for the LEDC_DUTY_CHNG_END_CH5_INT interrupt when LEDC_DUTY_CHNG_END_CH5_INT_ENAIS set to 1., bitOffset: 9, bitWidth: 1, access: read-only}
+      DUTY_CHNG_END_CH6_INT_ST: {description: This is the masked interrupt status bit for the LEDC_DUTY_CHNG_END_CH6_INT interrupt when LEDC_DUTY_CHNG_END_CH6_INT_ENAIS set to 1., bitOffset: 10, bitWidth: 1, access: read-only}
+      DUTY_CHNG_END_CH7_INT_ST: {description: This is the masked interrupt status bit for the LEDC_DUTY_CHNG_END_CH7_INT interrupt when LEDC_DUTY_CHNG_END_CH7_INT_ENAIS set to 1., bitOffset: 11, bitWidth: 1, access: read-only}
+      OVF_CNT_CH0_INT_ST: {description: This is the masked interrupt status bit for the LEDC_OVF_CNT_CH0_INT interrupt when LEDC_OVF_CNT_CH0_INT_ENA is set to 1., bitOffset: 12, bitWidth: 1, access: read-only}
+      OVF_CNT_CH1_INT_ST: {description: This is the masked interrupt status bit for the LEDC_OVF_CNT_CH1_INT interrupt when LEDC_OVF_CNT_CH1_INT_ENA is set to 1., bitOffset: 13, bitWidth: 1, access: read-only}
+      OVF_CNT_CH2_INT_ST: {description: This is the masked interrupt status bit for the LEDC_OVF_CNT_CH2_INT interrupt when LEDC_OVF_CNT_CH2_INT_ENA is set to 1., bitOffset: 14, bitWidth: 1, access: read-only}
+      OVF_CNT_CH3_INT_ST: {description: This is the masked interrupt status bit for the LEDC_OVF_CNT_CH3_INT interrupt when LEDC_OVF_CNT_CH3_INT_ENA is set to 1., bitOffset: 15, bitWidth: 1, access: read-only}
+      OVF_CNT_CH4_INT_ST: {description: This is the masked interrupt status bit for the LEDC_OVF_CNT_CH4_INT interrupt when LEDC_OVF_CNT_CH4_INT_ENA is set to 1., bitOffset: 16, bitWidth: 1, access: read-only}
+      OVF_CNT_CH5_INT_ST: {description: This is the masked interrupt status bit for the LEDC_OVF_CNT_CH5_INT interrupt when LEDC_OVF_CNT_CH5_INT_ENA is set to 1., bitOffset: 17, bitWidth: 1, access: read-only}
+      OVF_CNT_CH6_INT_ST: {description: This is the masked interrupt status bit for the LEDC_OVF_CNT_CH6_INT interrupt when LEDC_OVF_CNT_CH6_INT_ENA is set to 1., bitOffset: 18, bitWidth: 1, access: read-only}
+      OVF_CNT_CH7_INT_ST: {description: This is the masked interrupt status bit for the LEDC_OVF_CNT_CH7_INT interrupt when LEDC_OVF_CNT_CH7_INT_ENA is set to 1., bitOffset: 19, bitWidth: 1, access: read-only}
+  INT_ENA:
+    description: Interrupt enable bits
+    addressOffset: 0xc8
+    fields:
+      TIMER0_OVF_INT_ENA: {description: The interrupt enable bit for the LEDC_TIMER0_OVF_INT interrupt., bitOffset: 0, bitWidth: 1, access: read-write}
+      TIMER1_OVF_INT_ENA: {description: The interrupt enable bit for the LEDC_TIMER1_OVF_INT interrupt., bitOffset: 1, bitWidth: 1, access: read-write}
+      TIMER2_OVF_INT_ENA: {description: The interrupt enable bit for the LEDC_TIMER2_OVF_INT interrupt., bitOffset: 2, bitWidth: 1, access: read-write}
+      TIMER3_OVF_INT_ENA: {description: The interrupt enable bit for the LEDC_TIMER3_OVF_INT interrupt., bitOffset: 3, bitWidth: 1, access: read-write}
+      DUTY_CHNG_END_CH0_INT_ENA: {description: The interrupt enable bit for the LEDC_DUTY_CHNG_END_CH0_INT interrupt., bitOffset: 4, bitWidth: 1, access: read-write}
+      DUTY_CHNG_END_CH1_INT_ENA: {description: The interrupt enable bit for the LEDC_DUTY_CHNG_END_CH1_INT interrupt., bitOffset: 5, bitWidth: 1, access: read-write}
+      DUTY_CHNG_END_CH2_INT_ENA: {description: The interrupt enable bit for the LEDC_DUTY_CHNG_END_CH2_INT interrupt., bitOffset: 6, bitWidth: 1, access: read-write}
+      DUTY_CHNG_END_CH3_INT_ENA: {description: The interrupt enable bit for the LEDC_DUTY_CHNG_END_CH3_INT interrupt., bitOffset: 7, bitWidth: 1, access: read-write}
+      DUTY_CHNG_END_CH4_INT_ENA: {description: The interrupt enable bit for the LEDC_DUTY_CHNG_END_CH4_INT interrupt., bitOffset: 8, bitWidth: 1, access: read-write}
+      DUTY_CHNG_END_CH5_INT_ENA: {description: The interrupt enable bit for the LEDC_DUTY_CHNG_END_CH5_INT interrupt., bitOffset: 9, bitWidth: 1, access: read-write}
+      DUTY_CHNG_END_CH6_INT_ENA: {description: The interrupt enable bit for the LEDC_DUTY_CHNG_END_CH6_INT interrupt., bitOffset: 10, bitWidth: 1, access: read-write}
+      DUTY_CHNG_END_CH7_INT_ENA: {description: The interrupt enable bit for the LEDC_DUTY_CHNG_END_CH7_INT interrupt., bitOffset: 11, bitWidth: 1, access: read-write}
+      OVF_CNT_CH0_INT_ENA: {description: The interrupt enable bit for the LEDC_OVF_CNT_CH0_INT interrupt., bitOffset: 12, bitWidth: 1, access: read-write}
+      OVF_CNT_CH1_INT_ENA: {description: The interrupt enable bit for the LEDC_OVF_CNT_CH1_INT interrupt., bitOffset: 13, bitWidth: 1, access: read-write}
+      OVF_CNT_CH2_INT_ENA: {description: The interrupt enable bit for the LEDC_OVF_CNT_CH2_INT interrupt., bitOffset: 14, bitWidth: 1, access: read-write}
+      OVF_CNT_CH3_INT_ENA: {description: The interrupt enable bit for the LEDC_OVF_CNT_CH3_INT interrupt., bitOffset: 15, bitWidth: 1, access: read-write}
+      OVF_CNT_CH4_INT_ENA: {description: The interrupt enable bit for the LEDC_OVF_CNT_CH4_INT interrupt., bitOffset: 16, bitWidth: 1, access: read-write}
+      OVF_CNT_CH5_INT_ENA: {description: The interrupt enable bit for the LEDC_OVF_CNT_CH5_INT interrupt., bitOffset: 17, bitWidth: 1, access: read-write}
+      OVF_CNT_CH6_INT_ENA: {description: The interrupt enable bit for the LEDC_OVF_CNT_CH6_INT interrupt., bitOffset: 18, bitWidth: 1, access: read-write}
+      OVF_CNT_CH7_INT_ENA: {description: The interrupt enable bit for the LEDC_OVF_CNT_CH7_INT interrupt., bitOffset: 19, bitWidth: 1, access: read-write}
+  INT_CLR:
+    description: Interrupt clear bits
+    addressOffset: 0xcc
+    access: write-only
+    fields:
+      TIMER0_OVF_INT_CLR: {description: Set this bit to clear the LEDC_TIMER0_OVF_INT interrupt., bitOffset: 0, bitWidth: 1, access: write-only}
+      TIMER1_OVF_INT_CLR: {description: Set this bit to clear the LEDC_TIMER1_OVF_INT interrupt., bitOffset: 1, bitWidth: 1, access: write-only}
+      TIMER2_OVF_INT_CLR: {description: Set this bit to clear the LEDC_TIMER2_OVF_INT interrupt., bitOffset: 2, bitWidth: 1, access: write-only}
+      TIMER3_OVF_INT_CLR: {description: Set this bit to clear the LEDC_TIMER3_OVF_INT interrupt., bitOffset: 3, bitWidth: 1, access: write-only}
+      DUTY_CHNG_END_CH0_INT_CLR: {description: Set this bit to clear the LEDC_DUTY_CHNG_END_CH0_INT interrupt., bitOffset: 4, bitWidth: 1, access: write-only}
+      DUTY_CHNG_END_CH1_INT_CLR: {description: Set this bit to clear the LEDC_DUTY_CHNG_END_CH1_INT interrupt., bitOffset: 5, bitWidth: 1, access: write-only}
+      DUTY_CHNG_END_CH2_INT_CLR: {description: Set this bit to clear the LEDC_DUTY_CHNG_END_CH2_INT interrupt., bitOffset: 6, bitWidth: 1, access: write-only}
+      DUTY_CHNG_END_CH3_INT_CLR: {description: Set this bit to clear the LEDC_DUTY_CHNG_END_CH3_INT interrupt., bitOffset: 7, bitWidth: 1, access: write-only}
+      DUTY_CHNG_END_CH4_INT_CLR: {description: Set this bit to clear the LEDC_DUTY_CHNG_END_CH4_INT interrupt., bitOffset: 8, bitWidth: 1, access: write-only}
+      DUTY_CHNG_END_CH5_INT_CLR: {description: Set this bit to clear the LEDC_DUTY_CHNG_END_CH5_INT interrupt., bitOffset: 9, bitWidth: 1, access: write-only}
+      DUTY_CHNG_END_CH6_INT_CLR: {description: Set this bit to clear the LEDC_DUTY_CHNG_END_CH6_INT interrupt., bitOffset: 10, bitWidth: 1, access: write-only}
+      DUTY_CHNG_END_CH7_INT_CLR: {description: Set this bit to clear the LEDC_DUTY_CHNG_END_CH7_INT interrupt., bitOffset: 11, bitWidth: 1, access: write-only}
+      OVF_CNT_CH0_INT_CLR: {description: Set this bit to clear the LEDC_OVF_CNT_CH0_INT interrupt., bitOffset: 12, bitWidth: 1, access: write-only}
+      OVF_CNT_CH1_INT_CLR: {description: Set this bit to clear the LEDC_OVF_CNT_CH1_INT interrupt., bitOffset: 13, bitWidth: 1, access: write-only}
+      OVF_CNT_CH2_INT_CLR: {description: Set this bit to clear the LEDC_OVF_CNT_CH2_INT interrupt., bitOffset: 14, bitWidth: 1, access: write-only}
+      OVF_CNT_CH3_INT_CLR: {description: Set this bit to clear the LEDC_OVF_CNT_CH3_INT interrupt., bitOffset: 15, bitWidth: 1, access: write-only}
+      OVF_CNT_CH4_INT_CLR: {description: Set this bit to clear the LEDC_OVF_CNT_CH4_INT interrupt., bitOffset: 16, bitWidth: 1, access: write-only}
+      OVF_CNT_CH5_INT_CLR: {description: Set this bit to clear the LEDC_OVF_CNT_CH5_INT interrupt., bitOffset: 17, bitWidth: 1, access: write-only}
+      OVF_CNT_CH6_INT_CLR: {description: Set this bit to clear the LEDC_OVF_CNT_CH6_INT interrupt., bitOffset: 18, bitWidth: 1, access: write-only}
+      OVF_CNT_CH7_INT_CLR: {description: Set this bit to clear the LEDC_OVF_CNT_CH7_INT interrupt., bitOffset: 19, bitWidth: 1, access: write-only}
+  CONF:
+    description: Global ledc configuration register
+    addressOffset: 0xd0
+    fields:
+      APB_CLK_SEL: {description: "This bit is used to select clock source for the 4 timers . 2'd1: APB_CLK 2'd2: RTC8M_CLK 2'd3: XTAL_CLK", bitOffset: 0, bitWidth: 2, access: read-write}
+      CLK_EN: {description: "This bit is used to control clock. 1'b1: Force clock on for register. 1'h0: Support clock only when application writes registers.", bitOffset: 31, bitWidth: 1, access: read-write}
+  DATE:
+    description: Version control register
+    addressOffset: 0xfc
+    resetValue: 0x19040200
+    fields:
+      DATE: {description: This is the version control register., bitOffset: 0, bitWidth: 32, access: read-write}

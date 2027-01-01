@@ -1,0 +1,715 @@
+# SPDX-License-Identifier: Apache-2.0
+# source: Espressif has no SVD for this chip. The names, addresses and bits are facts from the headers in
+#   components/esp8266/include of ESP8266_RTOS_SDK (commit 858c7c2e); the descriptions are not from there.
+#     esp8266/uart_register.h, spi_register.h and gpio_struct.h, Apache-2.0: UART, SPI, GPIO, the bits of the pads in
+#       IO_MUX (gpio_pin_reg_t; pin_mux_register.h has SLEEP_OE at bit 1), and SEGMENT and MAP_* of CACHE_CTRL. The mask
+#       there has two bits for SEGMENT, teatime-os and esp-rs/esp8266 have three.
+#     esp8266/timer_struct.h, Apache-2.0: FRC1, load, count and the flag. The bits of its control register are those
+#       of the ESP32 (soc/frc_timer_reg.h of ESP-IDF, Apache-2.0), to which esp-rs/esp8266 agrees.
+#     esp8266/eagle_soc.h: DPORT and WDT. timer_register.h: INT_STATUS of FRC1. pin_mux_register.h: pads in IO_MUX.
+#       gpio_register.h: bits of GPIO. rom/ets_sys.h: interrupts. Their licence is for the chips of Espressif only,
+#       so nothing but names and numbers is from there.
+#   Not in these headers:
+#     FLUSH, FLUSHED and CACHE_32K of CACHE_CTRL, and CACHE_CTRL2: src/system/start.c of teatime-os (MIT, commit 0cd0483f)
+#       and the patches of esp-rs/esp8266 (MIT OR Apache-2.0, commit 3e531bf2), which call CACHE_CTRL2 unconfirmed.
+#     I2C_ANA_MST: src/device/wifi/rf_i2c.c of teatime-os and the patches of esp-rs/esp8266.
+#   Left out: the radio, DMA, I2S, SDIO, RTC and fuses. Reset values are not known, 0 stands for all.
+# status: unverified
+# owner: Ada-Machine-Org
+_svd: ../device.svd
+_modify:
+  name: ESP8266
+  series: ESP8266
+  version: "2026.12"
+  description: "ESP8266, Xtensa LX106"
+  licenseText: "Written for ada-machine-svd. SPDX-License-Identifier: Apache-2.0"
+  cpu: {fpuPresent: false}
+_add:
+  DPORT:
+    description: "Clock, cache and interrupts of the processor"
+    groupName: DPORT
+    baseAddress: 0x3FF00000
+    addressBlock: {offset: 0x0, size: 0x2C, usage: registers}
+  UART0:
+    description: Serial port
+    groupName: UART
+    baseAddress: 0x60000000
+    addressBlock: {offset: 0x0, size: 0x80, usage: registers}
+  SPI0:
+    description: "SPI, for the flash"
+    groupName: SPI
+    baseAddress: 0x60000200
+    addressBlock: {offset: 0x0, size: 0x100, usage: registers}
+  GPIO:
+    description: Pins
+    groupName: GPIO
+    baseAddress: 0x60000300
+    addressBlock: {offset: 0x0, size: 0x74, usage: registers}
+  FRC1:
+    description: Timer of 23 bits that counts down
+    groupName: FRC
+    baseAddress: 0x60000600
+    addressBlock: {offset: 0x0, size: 0x10, usage: registers}
+  IO_MUX:
+    description: Functions of the pins
+    groupName: IO_MUX
+    baseAddress: 0x60000800
+    addressBlock: {offset: 0x0, size: 0x44, usage: registers}
+  WDT:
+    description: Watchdog
+    groupName: WDT
+    baseAddress: 0x60000900
+    addressBlock: {offset: 0x0, size: 0x18, usage: registers}
+  I2C_ANA_MST:
+    description: Bus to the PLL and the other analogue parts
+    groupName: I2C_ANA_MST
+    baseAddress: 0x60000D00
+    addressBlock: {offset: 0x0, size: 0x14, usage: registers}
+  UART1:
+    derivedFrom: UART0
+    description: Serial port without a receiver on a free pin
+    baseAddress: 0x60000F00
+  SPI1:
+    derivedFrom: SPI0
+    description: SPI, free for the program
+    baseAddress: 0x60000100
+  VIRTUAL:
+    description: Interrupts whose peripheral is not described, or that come from the processor
+    groupName: VIRTUAL
+    baseAddress: 0x0000
+    interrupts:
+      SLC: {description: DMA of SDIO and I2S, value: 1}
+      CCOMPARE0: {description: Timer of the processor, value: 6}
+      SOFTWARE: {description: Set by the program, value: 7}
+DPORT:
+  _add:
+    EDGE_INT_ENABLE:
+      description: Interrupts that come as an edge
+      addressOffset: 0x4
+      fields:
+        WDT: {description: Interrupt of the watchdog, bitOffset: 0, bitWidth: 1}
+        TIMER1: {description: Interrupt of FRC1, bitOffset: 1, bitWidth: 1}
+    CACHE_CTRL:
+      description: Cache of the flash
+      addressOffset: 0xC
+      fields:
+        FLUSH: {description: A change from 0 to 1 empties the cache, bitOffset: 0, bitWidth: 1}
+        FLUSHED: {description: The cache is empty, bitOffset: 1, bitWidth: 1, access: read-only}
+        CACHE_ENABLE: {description: The flash can be read through the cache, bitOffset: 8, bitWidth: 1}
+        SEGMENT: {description: Which 2 MB of the flash are mapped, bitOffset: 16, bitWidth: 3}
+        MAP_2M: {description: "1: 2 MB are mapped, 0: 1 MB", bitOffset: 24, bitWidth: 1}
+        MAP_1M_HIGH: {description: "1: the upper MB of the two is mapped", bitOffset: 25, bitWidth: 1}
+        CACHE_32K: {description: "1: 32 KB of IRAM are cache, 0: 16 KB", bitOffset: 26, bitWidth: 1}
+    CTL:
+      description: Clock of the processor
+      addressOffset: 0x14
+      fields:
+        DOUBLE_CLK: {description: "1: 160 MHz, 0: 80 MHz", bitOffset: 0, bitWidth: 1}
+    CACHE_CTRL2:
+      description: Memory of the cache
+      addressOffset: 0x24
+      fields:
+        CACHE_IRAM: {description: "3: the cache has its IRAM. The single bits are not known", bitOffset: 3, bitWidth: 2}
+    PERI_IO_SWAP:
+      description: Exchange of pins
+      addressOffset: 0x28
+      fields:
+        SWAP: {description: Which peripherals have other pins, bitOffset: 0, bitWidth: 8}
+UART0:
+  _add:
+    _interrupts:
+      UART: {description: Both serial ports, value: 5}
+    FIFO:
+      description: "Received byte, or byte to send"
+      addressOffset: 0x0
+      fields:
+        RXFIFO_RD_BYTE:
+          description: "Reading takes a byte from one FIFO, writing adds one to the other"
+          bitOffset: 0
+          bitWidth: 8
+          readAction: modify
+    INT_RAW:
+      description: "Interrupts, enabled or not"
+      addressOffset: 0x4
+      access: read-only
+      fields:
+        RXFIFO_FULL_INT_RAW: {description: Receive FIFO has RXFIFO_FULL_THRHD bytes, bitOffset: 0, bitWidth: 1}
+        TXFIFO_EMPTY_INT_RAW:
+          description: Transmit FIFO has less than TXFIFO_EMPTY_THRHD bytes
+          bitOffset: 1
+          bitWidth: 1
+        PARITY_ERR_INT_RAW: {description: Parity error, bitOffset: 2, bitWidth: 1}
+        FRM_ERR_INT_RAW: {description: Stop bit missing, bitOffset: 3, bitWidth: 1}
+        RXFIFO_OVF_INT_RAW: {description: Receive FIFO overflow, bitOffset: 4, bitWidth: 1}
+        DSR_CHG_INT_RAW: {description: DSR changed, bitOffset: 5, bitWidth: 1}
+        CTS_CHG_INT_RAW: {description: CTS changed, bitOffset: 6, bitWidth: 1}
+        BRK_DET_INT_RAW: {description: Break received, bitOffset: 7, bitWidth: 1}
+        RXFIFO_TOUT_INT_RAW: {description: Nothing received for RX_TOUT_THRHD, bitOffset: 8, bitWidth: 1}
+    INT_ST:
+      description: Enabled interrupts that are pending
+      addressOffset: 0x8
+      access: read-only
+      fields:
+        RXFIFO_FULL_INT_ST: {description: Receive FIFO has RXFIFO_FULL_THRHD bytes, bitOffset: 0, bitWidth: 1}
+        TXFIFO_EMPTY_INT_ST:
+          description: Transmit FIFO has less than TXFIFO_EMPTY_THRHD bytes
+          bitOffset: 1
+          bitWidth: 1
+        PARITY_ERR_INT_ST: {description: Parity error, bitOffset: 2, bitWidth: 1}
+        FRM_ERR_INT_ST: {description: Stop bit missing, bitOffset: 3, bitWidth: 1}
+        RXFIFO_OVF_INT_ST: {description: Receive FIFO overflow, bitOffset: 4, bitWidth: 1}
+        DSR_CHG_INT_ST: {description: DSR changed, bitOffset: 5, bitWidth: 1}
+        CTS_CHG_INT_ST: {description: CTS changed, bitOffset: 6, bitWidth: 1}
+        BRK_DET_INT_ST: {description: Break received, bitOffset: 7, bitWidth: 1}
+        RXFIFO_TOUT_INT_ST: {description: Nothing received for RX_TOUT_THRHD, bitOffset: 8, bitWidth: 1}
+    INT_ENA:
+      description: Enabled interrupts
+      addressOffset: 0xC
+      fields:
+        RXFIFO_FULL_INT_ENA: {description: Receive FIFO has RXFIFO_FULL_THRHD bytes, bitOffset: 0, bitWidth: 1}
+        TXFIFO_EMPTY_INT_ENA:
+          description: Transmit FIFO has less than TXFIFO_EMPTY_THRHD bytes
+          bitOffset: 1
+          bitWidth: 1
+        PARITY_ERR_INT_ENA: {description: Parity error, bitOffset: 2, bitWidth: 1}
+        FRM_ERR_INT_ENA: {description: Stop bit missing, bitOffset: 3, bitWidth: 1}
+        RXFIFO_OVF_INT_ENA: {description: Receive FIFO overflow, bitOffset: 4, bitWidth: 1}
+        DSR_CHG_INT_ENA: {description: DSR changed, bitOffset: 5, bitWidth: 1}
+        CTS_CHG_INT_ENA: {description: CTS changed, bitOffset: 6, bitWidth: 1}
+        BRK_DET_INT_ENA: {description: Break received, bitOffset: 7, bitWidth: 1}
+        RXFIFO_TOUT_INT_ENA: {description: Nothing received for RX_TOUT_THRHD, bitOffset: 8, bitWidth: 1}
+    INT_CLR:
+      description: Clears interrupts
+      addressOffset: 0x10
+      access: write-only
+      fields:
+        RXFIFO_FULL_INT_CLR:
+          description: Receive FIFO has RXFIFO_FULL_THRHD bytes
+          bitOffset: 0
+          bitWidth: 1
+          modifiedWriteValues: oneToClear
+        TXFIFO_EMPTY_INT_CLR:
+          description: Transmit FIFO has less than TXFIFO_EMPTY_THRHD bytes
+          bitOffset: 1
+          bitWidth: 1
+          modifiedWriteValues: oneToClear
+        PARITY_ERR_INT_CLR: {description: Parity error, bitOffset: 2, bitWidth: 1, modifiedWriteValues: oneToClear}
+        FRM_ERR_INT_CLR: {description: Stop bit missing, bitOffset: 3, bitWidth: 1, modifiedWriteValues: oneToClear}
+        RXFIFO_OVF_INT_CLR:
+          description: Receive FIFO overflow
+          bitOffset: 4
+          bitWidth: 1
+          modifiedWriteValues: oneToClear
+        DSR_CHG_INT_CLR: {description: DSR changed, bitOffset: 5, bitWidth: 1, modifiedWriteValues: oneToClear}
+        CTS_CHG_INT_CLR: {description: CTS changed, bitOffset: 6, bitWidth: 1, modifiedWriteValues: oneToClear}
+        BRK_DET_INT_CLR: {description: Break received, bitOffset: 7, bitWidth: 1, modifiedWriteValues: oneToClear}
+        RXFIFO_TOUT_INT_CLR:
+          description: Nothing received for RX_TOUT_THRHD
+          bitOffset: 8
+          bitWidth: 1
+          modifiedWriteValues: oneToClear
+    CLKDIV:
+      description: Baud rate
+      addressOffset: 0x14
+      fields:
+        CLKDIV: {description: 80 MHz divided by the baud rate, bitOffset: 0, bitWidth: 20}
+    AUTOBAUD:
+      description: Measuring the baud rate
+      addressOffset: 0x18
+      fields:
+        AUTOBAUD_EN: {description: Measure the pulses, bitOffset: 0, bitWidth: 1}
+        GLITCH_FILT: {description: Shorter pulses are ignored, bitOffset: 8, bitWidth: 8}
+    STATUS:
+      description: FIFOs and lines
+      addressOffset: 0x1C
+      access: read-only
+      fields:
+        RXFIFO_CNT: {description: Bytes in the receive FIFO, bitOffset: 0, bitWidth: 8}
+        DSRN: {description: Level of DSR, bitOffset: 13, bitWidth: 1}
+        CTSN: {description: Level of CTS, bitOffset: 14, bitWidth: 1}
+        RXD: {description: Level of RXD, bitOffset: 15, bitWidth: 1}
+        TXFIFO_CNT: {description: Bytes in the transmit FIFO, bitOffset: 16, bitWidth: 8}
+        DTRN: {description: Level of DTR, bitOffset: 29, bitWidth: 1}
+        RTSN: {description: Level of RTS, bitOffset: 30, bitWidth: 1}
+        TXD: {description: Level of TXD, bitOffset: 31, bitWidth: 1}
+    CONF0:
+      description: Format and lines
+      addressOffset: 0x20
+      fields:
+        PARITY: {description: "1: odd, 0: even", bitOffset: 0, bitWidth: 1}
+        PARITY_EN: {description: With parity, bitOffset: 1, bitWidth: 1}
+        BIT_NUM: {description: "0: 5 bits, 1: 6 bits, 2: 7 bits, 3: 8 bits", bitOffset: 2, bitWidth: 2}
+        STOP_BIT_NUM: {description: "1: 1 stop bit, 2: 1.5 stop bits, 3: 2 stop bits", bitOffset: 4, bitWidth: 2}
+        SW_RTS: {description: RTS, bitOffset: 6, bitWidth: 1}
+        SW_DTR: {description: DTR, bitOffset: 7, bitWidth: 1}
+        TXD_BRK: {description: Send a break, bitOffset: 8, bitWidth: 1}
+        IRDA_DPLX: {description: IrDA in both directions, bitOffset: 9, bitWidth: 1}
+        IRDA_TX_EN: {description: IrDA sends, bitOffset: 10, bitWidth: 1}
+        IRDA_WCTL: {description: IrDA control bit, bitOffset: 11, bitWidth: 1}
+        IRDA_TX_INV: {description: Invert what IrDA sends, bitOffset: 12, bitWidth: 1}
+        IRDA_RX_INV: {description: Invert what IrDA receives, bitOffset: 13, bitWidth: 1}
+        LOOPBACK: {description: Receive what is sent, bitOffset: 14, bitWidth: 1}
+        TX_FLOW_EN: {description: Wait for CTS, bitOffset: 15, bitWidth: 1}
+        IRDA_EN: {description: IrDA, bitOffset: 16, bitWidth: 1}
+        RXFIFO_RST: {description: Empty the receive FIFO while 1, bitOffset: 17, bitWidth: 1}
+        TXFIFO_RST: {description: Empty the transmit FIFO while 1, bitOffset: 18, bitWidth: 1}
+        RXD_INV: {description: Invert RXD, bitOffset: 19, bitWidth: 1}
+        CTS_INV: {description: Invert CTS, bitOffset: 20, bitWidth: 1}
+        DSR_INV: {description: Invert DSR, bitOffset: 21, bitWidth: 1}
+        TXD_INV: {description: Invert TXD, bitOffset: 22, bitWidth: 1}
+        RTS_INV: {description: Invert RTS, bitOffset: 23, bitWidth: 1}
+        DTR_INV: {description: Invert DTR, bitOffset: 24, bitWidth: 1}
+    CONF1:
+      description: Levels of the FIFOs
+      addressOffset: 0x24
+      fields:
+        RXFIFO_FULL_THRHD: {description: Bytes in the receive FIFO for the interrupt, bitOffset: 0, bitWidth: 7}
+        TXFIFO_EMPTY_THRHD: {description: Bytes in the transmit FIFO for the interrupt, bitOffset: 8, bitWidth: 7}
+        RX_FLOW_THRHD: {description: Bytes in the receive FIFO for RTS, bitOffset: 16, bitWidth: 7}
+        RX_FLOW_EN: {description: Use RTS, bitOffset: 23, bitWidth: 1}
+        RX_TOUT_THRHD: {description: Time without a byte for the interrupt, bitOffset: 24, bitWidth: 7}
+        RX_TOUT_EN: {description: Measure the time without a byte, bitOffset: 31, bitWidth: 1}
+    LOWPULSE:
+      description: Shortest low pulse
+      addressOffset: 0x28
+      access: read-only
+      fields:
+        LOWPULSE_MIN_CNT: {description: In clocks, bitOffset: 0, bitWidth: 20}
+    HIGHPULSE:
+      description: Shortest high pulse
+      addressOffset: 0x2C
+      access: read-only
+      fields:
+        HIGHPULSE_MIN_CNT: {description: In clocks, bitOffset: 0, bitWidth: 20}
+    PULSE_NUM:
+      description: Edges that were counted
+      addressOffset: 0x30
+      access: read-only
+      fields:
+        PULSE_NUM_CNT: {description: Number of edges, bitOffset: 0, bitWidth: 10}
+    DATE:
+      description: Version
+      addressOffset: 0x78
+    ID:
+      description: Identification
+      addressOffset: 0x7C
+SPI0:
+  _add:
+    _interrupts:
+      SPI: {description: SPI0 and SPI1, value: 2}
+    CMD:
+      description: Commands. A bit is 1 until its command is done
+      addressOffset: 0x0
+      fields:
+        USR: {description: The transfer that USER describes, bitOffset: 18, bitWidth: 1, modifiedWriteValues: modify}
+        FLASH_HPM: {description: High performance mode, bitOffset: 19, bitWidth: 1, modifiedWriteValues: modify}
+        FLASH_RES: {description: Leave deep power-down, bitOffset: 20, bitWidth: 1, modifiedWriteValues: modify}
+        FLASH_DPD: {description: Deep power-down, bitOffset: 21, bitWidth: 1, modifiedWriteValues: modify}
+        FLASH_CE: {description: Erase the chip, bitOffset: 22, bitWidth: 1, modifiedWriteValues: modify}
+        FLASH_BE: {description: Erase a block, bitOffset: 23, bitWidth: 1, modifiedWriteValues: modify}
+        FLASH_SE: {description: Erase a sector, bitOffset: 24, bitWidth: 1, modifiedWriteValues: modify}
+        FLASH_PP: {description: Write a page, bitOffset: 25, bitWidth: 1, modifiedWriteValues: modify}
+        FLASH_WRSR: {description: Write the status register, bitOffset: 26, bitWidth: 1, modifiedWriteValues: modify}
+        FLASH_RDSR: {description: Read the status register, bitOffset: 27, bitWidth: 1, modifiedWriteValues: modify}
+        FLASH_RDID: {description: Read the identification, bitOffset: 28, bitWidth: 1, modifiedWriteValues: modify}
+        FLASH_WRDI: {description: Write disable, bitOffset: 29, bitWidth: 1, modifiedWriteValues: modify}
+        FLASH_WREN: {description: Write enable, bitOffset: 30, bitWidth: 1, modifiedWriteValues: modify}
+        FLASH_READ: {description: Read, bitOffset: 31, bitWidth: 1, modifiedWriteValues: modify}
+    ADDR:
+      description: "Address, and the length for commands of the flash"
+      addressOffset: 0x4
+    CTRL:
+      description: How the flash is read
+      addressOffset: 0x8
+      fields:
+        FLASH_CLK_EQU_SYSCLK: {description: SPI runs at the system clock, bitOffset: 12, bitWidth: 1}
+        FASTRD_MODE: {description: Fast read commands, bitOffset: 13, bitWidth: 1}
+        DOUT_MODE: {description: Data on 2 lines, bitOffset: 14, bitWidth: 1}
+        ENABLE_AHB: {description: The cache may read the flash, bitOffset: 17, bitWidth: 1}
+        QOUT_MODE: {description: Data on 4 lines, bitOffset: 20, bitWidth: 1}
+        DIO_MODE: {description: Address and data on 2 lines, bitOffset: 23, bitWidth: 1}
+        QIO_MODE: {description: Address and data on 4 lines, bitOffset: 24, bitWidth: 1}
+        RD_BIT_ORDER: {description: "1: bit 0 is received first", bitOffset: 25, bitWidth: 1}
+        WR_BIT_ORDER: {description: "1: bit 0 is sent first", bitOffset: 26, bitWidth: 1}
+    CTRL1:
+      description: Time of CS
+      addressOffset: 0xC
+      fields:
+        CS_HOLD_DELAY_RES: {description: Delay of CS after leaving deep power-down, bitOffset: 16, bitWidth: 12}
+        CS_HOLD_DELAY: {description: Delay of CS, bitOffset: 28, bitWidth: 4}
+    RD_STATUS:
+      description: "Status register of the flash, as read"
+      addressOffset: 0x10
+      fields:
+        WIP: {description: The flash is busy, bitOffset: 0, bitWidth: 1}
+        WEL: {description: Writing is enabled, bitOffset: 1, bitWidth: 1}
+        BP: {description: Blocks that are protected, bitOffset: 2, bitWidth: 3}
+        TB: {description: Protect from the top or the bottom, bitOffset: 5, bitWidth: 1}
+        SRP: {description: The status register is protected, bitOffset: 7, bitWidth: 1}
+    CTRL2:
+      description: Delays
+      addressOffset: 0x14
+      fields:
+        MISO_DELAY_MODE: {description: Edge for MISO, bitOffset: 16, bitWidth: 2}
+        MISO_DELAY_NUM: {description: Delay of MISO in system clocks, bitOffset: 18, bitWidth: 3}
+        MOSI_DELAY_MODE: {description: Edge for MOSI, bitOffset: 21, bitWidth: 2}
+        MOSI_DELAY_NUM: {description: Delay of MOSI in system clocks, bitOffset: 23, bitWidth: 3}
+        CS_DELAY_MODE: {description: Edge for CS, bitOffset: 26, bitWidth: 2}
+        CS_DELAY_NUM: {description: Delay of CS in system clocks, bitOffset: 28, bitWidth: 4}
+    CLOCK:
+      description: Clock
+      addressOffset: 0x18
+      fields:
+        CLKCNT_L: {description: End of the low part, bitOffset: 0, bitWidth: 6}
+        CLKCNT_H: {description: End of the high part, bitOffset: 6, bitWidth: 6}
+        CLKCNT_N: {description: Length of a bit minus 1, bitOffset: 12, bitWidth: 6}
+        CLKDIV_PRE: {description: Divider before that minus 1, bitOffset: 18, bitWidth: 13}
+        CLK_EQU_SYSCLK: {description: SPI runs at the system clock, bitOffset: 31, bitWidth: 1}
+    USER:
+      description: Parts of a transfer
+      addressOffset: 0x1C
+      fields:
+        FLASH_MODE: {description: The commands of the flash work, bitOffset: 2, bitWidth: 1}
+        CS_HOLD: {description: CS stays on after the clock, bitOffset: 4, bitWidth: 1}
+        CS_SETUP: {description: CS is on before the clock, bitOffset: 5, bitWidth: 1}
+        CK_I_EDGE: {description: Edge of the clock for receiving, bitOffset: 6, bitWidth: 1}
+        CK_OUT_EDGE: {description: Edge of the clock for sending, bitOffset: 7, bitWidth: 1}
+        RD_BYTE_ORDER: {description: "1: most significant byte received first", bitOffset: 10, bitWidth: 1}
+        WR_BYTE_ORDER: {description: "1: most significant byte sent first", bitOffset: 11, bitWidth: 1}
+        FWRITE_DUAL: {description: Write data on 2 lines, bitOffset: 12, bitWidth: 1}
+        FWRITE_QUAD: {description: Write data on 4 lines, bitOffset: 13, bitWidth: 1}
+        FWRITE_DIO: {description: Write address and data on 2 lines, bitOffset: 14, bitWidth: 1}
+        FWRITE_QIO: {description: Write address and data on 4 lines, bitOffset: 15, bitWidth: 1}
+        SIO: {description: One line for both directions, bitOffset: 16, bitWidth: 1}
+        USR_MISO_HIGHPART: {description: Receive into W8 to W15, bitOffset: 24, bitWidth: 1}
+        USR_MOSI_HIGHPART: {description: Send from W8 to W15, bitOffset: 25, bitWidth: 1}
+        USR_MOSI: {description: With data to send, bitOffset: 27, bitWidth: 1}
+        USR_MISO: {description: With data to receive, bitOffset: 28, bitWidth: 1}
+        USR_DUMMY: {description: With clocks without data, bitOffset: 29, bitWidth: 1}
+        USR_ADDR: {description: With an address, bitOffset: 30, bitWidth: 1}
+        USR_COMMAND: {description: With a command, bitOffset: 31, bitWidth: 1}
+    USER1:
+      description: "Lengths of a transfer, each minus 1"
+      addressOffset: 0x20
+      fields:
+        USR_DUMMY_CYCLELEN: {description: Clocks without data, bitOffset: 0, bitWidth: 8}
+        USR_MISO_BITLEN: {description: Bits to receive, bitOffset: 8, bitWidth: 9}
+        USR_MOSI_BITLEN: {description: Bits to send, bitOffset: 17, bitWidth: 9}
+        USR_ADDR_BITLEN: {description: Bits of the address, bitOffset: 26, bitWidth: 6}
+    USER2:
+      description: Command of a transfer
+      addressOffset: 0x24
+      fields:
+        USR_COMMAND_VALUE: {description: Command, bitOffset: 0, bitWidth: 16}
+        USR_COMMAND_BITLEN: {description: Bits of the command minus 1, bitOffset: 28, bitWidth: 4}
+    WR_STATUS:
+      description: "Status register of the flash, to be written"
+      addressOffset: 0x28
+    PIN:
+      description: CS and idle level
+      addressOffset: 0x2C
+      fields:
+        CS0_DIS: {description: CS0 stays off, bitOffset: 0, bitWidth: 1}
+        CS1_DIS: {description: CS1 stays off, bitOffset: 1, bitWidth: 1}
+        CS2_DIS: {description: CS2 stays off, bitOffset: 2, bitWidth: 1}
+        IDLE_EDGE: {description: "1: the clock is high when idle", bitOffset: 29, bitWidth: 1}
+    SLAVE:
+      description: "Slave mode, and interrupts of both modes"
+      addressOffset: 0x30
+      fields:
+        SLV_RD_BUF_DONE: {description: The buffer was read, bitOffset: 0, bitWidth: 1}
+        SLV_WR_BUF_DONE: {description: The buffer was written, bitOffset: 1, bitWidth: 1}
+        SLV_RD_STA_DONE: {description: The status was read, bitOffset: 2, bitWidth: 1}
+        SLV_WR_STA_DONE: {description: The status was written, bitOffset: 3, bitWidth: 1}
+        TRANS_DONE: {description: A transfer is done, bitOffset: 4, bitWidth: 1}
+        SLV_RD_BUF_DONE_EN: {description: Interrupt for SLV_RD_BUF_DONE, bitOffset: 5, bitWidth: 1}
+        SLV_WR_BUF_DONE_EN: {description: Interrupt for SLV_WR_BUF_DONE, bitOffset: 6, bitWidth: 1}
+        SLV_RD_STA_DONE_EN: {description: Interrupt for SLV_RD_STA_DONE, bitOffset: 7, bitWidth: 1}
+        SLV_WR_STA_DONE_EN: {description: Interrupt for SLV_WR_STA_DONE, bitOffset: 8, bitWidth: 1}
+        TRANS_DONE_EN: {description: Interrupt for TRANS_DONE, bitOffset: 9, bitWidth: 1}
+        TRANS_CNT: {description: Transfers that were done, bitOffset: 23, bitWidth: 4, access: read-only}
+        SLV_CMD_DEFINE: {description: The commands are those of SLAVE3, bitOffset: 27, bitWidth: 1}
+        SLV_WR_RD_STA_EN: {description: The master can use the status, bitOffset: 28, bitWidth: 1}
+        SLV_WR_RD_BUF_EN: {description: The master can use the buffer, bitOffset: 29, bitWidth: 1}
+        SLAVE_MODE: {description: "1: slave, 0: master", bitOffset: 30, bitWidth: 1}
+        SYNC_RESET: {description: Reset of the port, bitOffset: 31, bitWidth: 1}
+    SLAVE1:
+      description: Lengths in slave mode
+      addressOffset: 0x34
+      fields:
+        SLV_RDBUF_DUMMY_EN: {description: Clocks without data for reading the buffer, bitOffset: 0, bitWidth: 1}
+        SLV_WRBUF_DUMMY_EN: {description: Clocks without data for writing the buffer, bitOffset: 1, bitWidth: 1}
+        SLV_RDSTA_DUMMY_EN: {description: Clocks without data for reading the status, bitOffset: 2, bitWidth: 1}
+        SLV_WRSTA_DUMMY_EN: {description: Clocks without data for writing the status, bitOffset: 3, bitWidth: 1}
+        SLV_WR_ADDR_BITLEN: {description: Bits of the address for writing minus 1, bitOffset: 4, bitWidth: 6}
+        SLV_RD_ADDR_BITLEN: {description: Bits of the address for reading minus 1, bitOffset: 10, bitWidth: 6}
+        SLV_BUF_BITLEN: {description: Bits of the buffer minus 1, bitOffset: 16, bitWidth: 9}
+        SLV_STATUS_BITLEN: {description: Bits of the status minus 1, bitOffset: 27, bitWidth: 5}
+    SLAVE2:
+      description: "Clocks without data in slave mode, each minus 1"
+      addressOffset: 0x38
+      fields:
+        SLV_RDSTR_DUMMY_CYCLELEN: {description: Reading the status, bitOffset: 0, bitWidth: 8}
+        SLV_WRSTR_DUMMY_CYCLELEN: {description: Writing the status, bitOffset: 8, bitWidth: 8}
+        SLV_RDBUF_DUMMY_CYCLELEN: {description: Reading the buffer, bitOffset: 16, bitWidth: 8}
+        SLV_WRBUF_DUMMY_CYCLELEN: {description: Writing the buffer, bitOffset: 24, bitWidth: 8}
+    SLAVE3:
+      description: Commands in slave mode
+      addressOffset: 0x3C
+      fields:
+        SLV_RDBUF_CMD_VALUE: {description: Reading the buffer, bitOffset: 0, bitWidth: 8}
+        SLV_WRBUF_CMD_VALUE: {description: Writing the buffer, bitOffset: 8, bitWidth: 8}
+        SLV_RDSTA_CMD_VALUE: {description: Reading the status, bitOffset: 16, bitWidth: 8}
+        SLV_WRSTA_CMD_VALUE: {description: Writing the status, bitOffset: 24, bitWidth: 8}
+    "W%s":
+      description: Data
+      addressOffset: 0x40
+      dim: 16
+      dimIncrement: 0x4
+    EXT2:
+      description: State of the port
+      addressOffset: 0xF8
+    EXT3:
+      description: Which port waits
+      addressOffset: 0xFC
+      fields:
+        INT_HOLD_ENA: {description: How the two ports share the pins of the flash, bitOffset: 0, bitWidth: 2}
+GPIO:
+  _add:
+    _interrupts:
+      GPIO: {description: Pins, value: 4}
+    OUT:
+      description: Level of the outputs
+      addressOffset: 0x0
+      fields:
+        OUT_DATA: {description: One bit for each pin, bitOffset: 0, bitWidth: 16}
+    OUT_W1TS:
+      description: Sets bits of OUT
+      addressOffset: 0x4
+      access: write-only
+      fields:
+        OUT_DATA_W1TS: {description: One bit for each pin, bitOffset: 0, bitWidth: 16, modifiedWriteValues: oneToSet}
+    OUT_W1TC:
+      description: Clears bits of OUT
+      addressOffset: 0x8
+      access: write-only
+      fields:
+        OUT_DATA_W1TC: {description: One bit for each pin, bitOffset: 0, bitWidth: 16, modifiedWriteValues: oneToClear}
+    ENABLE:
+      description: Pins that are outputs
+      addressOffset: 0xC
+      fields:
+        ENABLE_DATA: {description: One bit for each pin, bitOffset: 0, bitWidth: 16}
+    ENABLE_W1TS:
+      description: Sets bits of ENABLE
+      addressOffset: 0x10
+      access: write-only
+      fields:
+        ENABLE_DATA_W1TS: {description: One bit for each pin, bitOffset: 0, bitWidth: 16, modifiedWriteValues: oneToSet}
+    ENABLE_W1TC:
+      description: Clears bits of ENABLE
+      addressOffset: 0x14
+      access: write-only
+      fields:
+        ENABLE_DATA_W1TC:
+          description: One bit for each pin
+          bitOffset: 0
+          bitWidth: 16
+          modifiedWriteValues: oneToClear
+    IN:
+      description: Level of the pins
+      addressOffset: 0x18
+      access: read-only
+      fields:
+        IN_DATA: {description: One bit for each pin, bitOffset: 0, bitWidth: 16}
+        STRAPPING: {description: Levels at the reset, bitOffset: 16, bitWidth: 16}
+    STATUS:
+      description: Interrupts of the pins
+      addressOffset: 0x1C
+      fields:
+        STATUS_INTERRUPT: {description: One bit for each pin, bitOffset: 0, bitWidth: 16}
+    STATUS_W1TS:
+      description: Sets bits of STATUS
+      addressOffset: 0x20
+      access: write-only
+      fields:
+        STATUS_INTERRUPT_W1TS:
+          description: One bit for each pin
+          bitOffset: 0
+          bitWidth: 16
+          modifiedWriteValues: oneToSet
+    STATUS_W1TC:
+      description: Clears bits of STATUS
+      addressOffset: 0x24
+      access: write-only
+      fields:
+        STATUS_INTERRUPT_W1TC:
+          description: One bit for each pin
+          bitOffset: 0
+          bitWidth: 16
+          modifiedWriteValues: oneToClear
+    "PIN%s":
+      description: Settings of a pin
+      addressOffset: 0x28
+      dim: 16
+      dimIncrement: 0x4
+      fields:
+        SOURCE: {description: "1: sigma-delta, 0: OUT", bitOffset: 0, bitWidth: 1}
+        DRIVER: {description: "1: open drain", bitOffset: 2, bitWidth: 1}
+        INT_TYPE:
+          description: "0: no interrupt, 1: rising edge, 2: falling edge, 3: both, 4: low level, 5: high level"
+          bitOffset: 7
+          bitWidth: 3
+        WAKEUP_ENABLE: {description: The level of INT_TYPE ends light sleep, bitOffset: 10, bitWidth: 1}
+    SIGMA_DELTA:
+      description: Sigma-delta for the pins
+      addressOffset: 0x68
+    RTC_CALIB_SYNC:
+      description: Measuring the slow clock
+      addressOffset: 0x6C
+    RTC_CALIB_VALUE:
+      description: Result of RTC_CALIB_SYNC
+      addressOffset: 0x70
+FRC1:
+  _add:
+    _interrupts:
+      TIMER1: {description: FRC1, value: 9}
+    LOAD:
+      description: Value to start with
+      addressOffset: 0x0
+      fields:
+        VALUE: {description: Value, bitOffset: 0, bitWidth: 23}
+    COUNT:
+      description: Counter
+      addressOffset: 0x4
+      access: read-only
+      fields:
+        VALUE: {description: Value, bitOffset: 0, bitWidth: 23}
+    CTRL:
+      description: Settings
+      addressOffset: 0x8
+      fields:
+        LEVEL_INT: {description: "1: level, 0: edge", bitOffset: 0, bitWidth: 1}
+        PRESCALER: {description: "0: 1, 1: 16, 2: 256", bitOffset: 2, bitWidth: 2}
+        AUTOLOAD: {description: Starts again with LOAD at 0, bitOffset: 6, bitWidth: 1}
+        ENABLE: {description: The timer counts, bitOffset: 7, bitWidth: 1}
+        INT_STATUS: {description: The counter was 0, bitOffset: 8, bitWidth: 1, access: read-only}
+    INT:
+      description: Interrupt
+      addressOffset: 0xC
+      fields:
+        CLR: {description: Writing 1 clears the interrupt, bitOffset: 0, bitWidth: 1, modifiedWriteValues: oneToClear}
+IO_MUX:
+  _add:
+    CONF:
+      description: Clock of the SPI ports
+      addressOffset: 0x0
+      fields:
+        SPI0_CLK_EQU_SYS_CLK: {description: SPI0 runs at the system clock, bitOffset: 8, bitWidth: 1}
+        SPI1_CLK_EQU_SYS_CLK: {description: SPI1 runs at the system clock, bitOffset: 9, bitWidth: 1}
+    MTDI:
+      description: "Pad MTDI, GPIO12"
+      addressOffset: 0x4
+      fields: &pad
+        SLEEP_OE: {description: Output in sleep mode, bitOffset: 0, bitWidth: 1}
+        SLEEP_SEL: {description: The settings for sleep mode are used, bitOffset: 1, bitWidth: 1}
+        SLEEP_PULLUP: {description: Pull-up in sleep mode, bitOffset: 3, bitWidth: 1}
+        FUNC_LOW: {description: "Function, bits 1 and 0", bitOffset: 4, bitWidth: 2}
+        PULLUP: {description: Pull-up, bitOffset: 7, bitWidth: 1}
+        FUNC_HIGH: {description: "Function, bit 2", bitOffset: 8, bitWidth: 1}
+    MTCK:
+      description: "Pad MTCK, GPIO13"
+      addressOffset: 0x8
+      fields: *pad
+    MTMS:
+      description: "Pad MTMS, GPIO14"
+      addressOffset: 0xC
+      fields: *pad
+    MTDO:
+      description: "Pad MTDO, GPIO15"
+      addressOffset: 0x10
+      fields: *pad
+    U0RXD:
+      description: "Pad U0RXD, GPIO3"
+      addressOffset: 0x14
+      fields: *pad
+    U0TXD:
+      description: "Pad U0TXD, GPIO1"
+      addressOffset: 0x18
+      fields: *pad
+    SD_CLK:
+      description: "Pad SD_CLK, GPIO6"
+      addressOffset: 0x1C
+      fields: *pad
+    SD_DATA0:
+      description: "Pad SD_DATA0, GPIO7"
+      addressOffset: 0x20
+      fields: *pad
+    SD_DATA1:
+      description: "Pad SD_DATA1, GPIO8"
+      addressOffset: 0x24
+      fields: *pad
+    SD_DATA2:
+      description: "Pad SD_DATA2, GPIO9"
+      addressOffset: 0x28
+      fields: *pad
+    SD_DATA3:
+      description: "Pad SD_DATA3, GPIO10"
+      addressOffset: 0x2C
+      fields: *pad
+    SD_CMD:
+      description: "Pad SD_CMD, GPIO11"
+      addressOffset: 0x30
+      fields: *pad
+    GPIO0:
+      description: Pad GPIO0
+      addressOffset: 0x34
+      fields: *pad
+    GPIO2:
+      description: Pad GPIO2
+      addressOffset: 0x38
+      fields: *pad
+    GPIO4:
+      description: Pad GPIO4
+      addressOffset: 0x3C
+      fields: *pad
+    GPIO5:
+      description: Pad GPIO5
+      addressOffset: 0x40
+      fields: *pad
+WDT:
+  _add:
+    _interrupts:
+      WDT: {description: Watchdog, value: 8}
+    CTL:
+      description: Settings
+      addressOffset: 0x0
+      fields:
+        ENABLE: {description: The watchdog runs, bitOffset: 0, bitWidth: 1}
+        RESPONSE_MODE: {description: "Stages of the watchdog, 0: both, then a reset", bitOffset: 1, bitWidth: 2}
+        RESET_LENGTH: {description: Length of the reset, bitOffset: 3, bitWidth: 3}
+    OP:
+      description: Length of the first stage
+      addressOffset: 0x4
+    OP_ND:
+      description: Length of the second stage
+      addressOffset: 0x8
+    RST:
+      description: Writing 0x73 starts the time again
+      addressOffset: 0x14
+      access: write-only
+      fields:
+        FEED: {description: "0x73", bitOffset: 0, bitWidth: 8}
+I2C_ANA_MST:
+  _add:
+    "HOST%s":
+      description: A byte of a register behind the bus
+      addressOffset: 0x0
+      dim: 5
+      dimIncrement: 0x4
+      fields:
+        BLOCK: {description: Part of the chip, bitOffset: 0, bitWidth: 8}
+        ADDR: {description: Register, bitOffset: 8, bitWidth: 8}
+        DATA: {description: "Byte that is written, or was read", bitOffset: 16, bitWidth: 8}
+        WRITE: {description: "1: write, 0: read", bitOffset: 24, bitWidth: 1}
+        BUSY: {description: The bus is busy, bitOffset: 25, bitWidth: 1, access: read-only}

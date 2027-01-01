@@ -1,0 +1,77 @@
+# SPDX-License-Identifier: Apache-2.0
+# Made by tools/import_svd.py. Do not edit: corrections go into patches/.
+_add:
+  SCL_LOW_PERIOD:
+    addressOffset: 0x0
+    fields:
+      SCL_LOW_PERIOD: {description: "number of cycles that scl == 0", bitOffset: 0, bitWidth: 25, access: read-write}
+  CTRL:
+    addressOffset: 0x4
+    fields:
+      SDA_FORCE_OUT: {description: SDA is push-pull (1) or open-drain (0), bitOffset: 0, bitWidth: 1, access: read-write}
+      SCL_FORCE_OUT: {description: SCL is push-pull (1) or open-drain (0), bitOffset: 1, bitWidth: 1, access: read-write}
+      MS_MODE: {description: Master (1) or slave (0), bitOffset: 4, bitWidth: 1, access: read-write}
+      TRANS_START: {description: Force to generate start condition, bitOffset: 5, bitWidth: 1, access: read-write}
+      TX_LSB_FIRST: {description: Send LSB first, bitOffset: 6, bitWidth: 1, access: read-write}
+      RX_LSB_FIRST: {description: Receive LSB first, bitOffset: 7, bitWidth: 1, access: read-write}
+  DEBUG_STATUS:
+    addressOffset: 0x8
+    fields:
+      ACK_VAL: {description: The value of an acknowledge signal on the bus, bitOffset: 0, bitWidth: 1, access: read-write}
+      SLAVE_RW: {description: "When working as a slave, the value of R/W bit received", bitOffset: 1, bitWidth: 1, access: read-write}
+      TIMED_OUT: {description: Transfer has timed out, bitOffset: 2, bitWidth: 1, access: read-write}
+      ARB_LOST: {description: "When working as a master, lost control of I2C bus", bitOffset: 3, bitWidth: 1, access: read-write}
+      BUS_BUSY: {description: operation is in progress, bitOffset: 4, bitWidth: 1, access: read-write}
+      SLAVE_ADDR_MATCH: {description: "When working as a slave, whether address was matched", bitOffset: 5, bitWidth: 1, access: read-write}
+      BYTE_TRANS: {description: "8 bit transmit done", bitOffset: 6, bitWidth: 1, access: read-write}
+      MAIN_STATE: {description: state of the main state machine, bitOffset: 25, bitWidth: 3, access: read-write}
+      SCL_STATE: {description: state of SCL state machine, bitOffset: 28, bitWidth: 3, access: read-write}
+  TIMEOUT:
+    addressOffset: 0xc
+    fields:
+      TIMEOUT: {description: Maximum number of FAST_CLK cycles that the transmission can take, bitOffset: 0, bitWidth: 20, access: read-write}
+  SLAVE_ADDR:
+    addressOffset: 0x10
+    fields:
+      SLAVE_ADDR: {description: local slave address, bitOffset: 0, bitWidth: 15, access: read-write}
+      _10BIT: {description: Set if local slave address is 10-bit, bitOffset: 31, bitWidth: 1, access: read-write}
+  DATA: {addressOffset: 0x1c}
+  INT_RAW:
+    addressOffset: 0x20
+    fields:
+      SLAVE_TRANS_COMPLETE_INT_RAW: {description: Slave accepted 1 byte and address matched, bitOffset: 3, bitWidth: 1, access: read-write}
+      ARBITRATION_LOST_INT_RAW: {description: Master lost arbitration, bitOffset: 4, bitWidth: 1, access: read-write}
+      MASTER_TRANS_COMPLETE_INT_RAW: {bitOffset: 5, bitWidth: 1, access: read-write}
+      TRANS_COMPLETE_INT_RAW: {description: Stop condition has been detected interrupt raw status, bitOffset: 6, bitWidth: 1, access: read-write}
+      TIME_OUT_INT_RAW: {description: time out interrupt raw status, bitOffset: 7, bitWidth: 1, access: read-only}
+  INT_CLR:
+    addressOffset: 0x24
+    fields:
+      SLAVE_TRANS_COMPLETE_INT_CLR: {bitOffset: 4, bitWidth: 1, access: read-write}
+      ARBITRATION_LOST_INT_CLR: {bitOffset: 5, bitWidth: 1, access: read-write}
+      MASTER_TRANS_COMPLETE_INT_CLR: {bitOffset: 6, bitWidth: 1, access: read-write}
+      TRANS_COMPLETE_INT_CLR: {bitOffset: 7, bitWidth: 1, access: read-write}
+      TIME_OUT_INT_CLR: {bitOffset: 8, bitWidth: 1, access: write-only}
+  INT_EN: {addressOffset: 0x28}
+  INT_ST: {addressOffset: 0x2c}
+  SDA_DUTY:
+    addressOffset: 0x30
+    fields:
+      SDA_DUTY: {description: Number of FAST_CLK cycles SDA will switch after falling edge of SCL, bitOffset: 0, bitWidth: 20, access: read-write}
+  SCL_HIGH_PERIOD:
+    addressOffset: 0x38
+    fields:
+      SCL_HIGH_PERIOD: {description: Number of FAST_CLK cycles for SCL to be high, bitOffset: 0, bitWidth: 20, access: read-write}
+  SCL_START_PERIOD:
+    addressOffset: 0x40
+    fields:
+      SCL_START_PERIOD: {description: Number of FAST_CLK cycles to wait before generating start condition, bitOffset: 0, bitWidth: 20, access: read-write}
+  SCL_STOP_PERIOD:
+    addressOffset: 0x44
+    fields:
+      SCL_STOP_PERIOD: {description: Number of FAST_CLK cycles to wait before generating stop condition, bitOffset: 0, bitWidth: 20, access: read-write}
+  CMD:
+    addressOffset: 0x48
+    fields:
+      VAL: {description: Command content, bitOffset: 0, bitWidth: 14, access: read-write}
+      DONE: {description: Bit is set by HW when command is done, bitOffset: 31, bitWidth: 1, access: read-write}

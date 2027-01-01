@@ -1,0 +1,47 @@
+# SPDX-License-Identifier: Apache-2.0
+# Made by tools/import_svd.py. Do not edit: corrections go into patches/.
+_add:
+  CONF1:
+    description: Configuration register 1
+    addressOffset: 0x24
+    resetValue: 0x18060
+    fields:
+      RXFIFO_FULL_THRHD: {description: It will produce rxfifo_full_int interrupt when receiver receives more data than this register value., bitOffset: 0, bitWidth: 10, access: read-write}
+      TXFIFO_EMPTY_THRHD: {description: It will produce txfifo_empty_int interrupt when the data amount in Tx-FIFO is less than this register value., bitOffset: 10, bitWidth: 10, access: read-write}
+      DIS_RX_DAT_OVF: {description: Disable UART Rx data overflow detect., bitOffset: 20, bitWidth: 1, access: read-write}
+      RX_TOUT_FLOW_DIS: {description: Set this bit to stop accumulating idle_cnt when hardware flow control works., bitOffset: 21, bitWidth: 1, access: read-write}
+      RX_FLOW_EN: {description: This is the flow enable bit for UART receiver., bitOffset: 22, bitWidth: 1, access: read-write}
+      RX_TOUT_EN: {description: "This is the enble bit for uart receiver's timeout function.", bitOffset: 23, bitWidth: 1, access: read-write}
+  SWFC_CONF0:
+    description: Software flow-control character configuration
+    addressOffset: 0x3c
+    resetValue: 0x4ce0
+    fields:
+      XOFF_THRESHOLD: {description: "When the data amount in Rx-FIFO is more than this register value with uart_sw_flow_con_en set to 1, it will send a Xoff char.", bitOffset: 0, bitWidth: 10, access: read-write}
+      XOFF_CHAR: {description: This register stores the Xoff flow control char., bitOffset: 10, bitWidth: 8, access: read-write}
+  SWFC_CONF1:
+    description: Software flow-control character configuration
+    addressOffset: 0x40
+    resetValue: 0x4400
+    fields:
+      XON_THRESHOLD: {description: "When the data amount in Rx-FIFO is less than this register value with uart_sw_flow_con_en set to 1, it will send a Xon char.", bitOffset: 0, bitWidth: 10, access: read-write}
+      XON_CHAR: {description: This register stores the Xon flow control char., bitOffset: 10, bitWidth: 8, access: read-write}
+  MEM_CONF:
+    description: UART threshold and allocation configuration
+    addressOffset: 0x60
+    resetValue: 0x140012
+    fields:
+      RX_SIZE: {description: This register is used to configure the amount of mem allocated for receive-FIFO. The default number is 128 bytes., bitOffset: 1, bitWidth: 3, access: read-write}
+      TX_SIZE: {description: This register is used to configure the amount of mem allocated for transmit-FIFO. The default number is 128 bytes., bitOffset: 4, bitWidth: 3, access: read-write}
+      RX_FLOW_THRHD: {description: This register is used to configure the maximum amount of data that can be received when hardware flow control works., bitOffset: 7, bitWidth: 10, access: read-write}
+      RX_TOUT_THRHD: {description: This register is used to configure the threshold time that receiver takes to receive one byte. The rxfifo_tout_int interrupt will be trigger when the receiver takes more time to receive one byte with rx_tout_en set to 1., bitOffset: 17, bitWidth: 10, access: read-write}
+      MEM_FORCE_PD: {description: Set this bit to force power down UART memory., bitOffset: 27, bitWidth: 1, access: read-write}
+      MEM_FORCE_PU: {description: Set this bit to force power up UART memory., bitOffset: 28, bitWidth: 1, access: read-write}
+  MEM_RX_STATUS:
+    description: Rx-FIFO write and read offset address.
+    addressOffset: 0x68
+    access: read-only
+    resetValue: 0x100200
+    fields:
+      APB_RX_RADDR: {description: "This register stores the offset address in RX-FIFO when software reads data from Rx-FIFO via APB. UART0 is 10'h200. UART1 is 10'h280. UART2 is 10'h300.", bitOffset: 0, bitWidth: 10, access: read-only}
+      RX_WADDR: {description: "This register stores the offset address in Rx-FIFO when Rx-FIFO_Ctrl writes Rx-FIFO. UART0 is 10'h200. UART1 is 10'h280. UART2 is 10'h300.", bitOffset: 11, bitWidth: 10, access: read-only}

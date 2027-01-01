@@ -1,0 +1,386 @@
+# SPDX-License-Identifier: Apache-2.0
+# Made by tools/import_svd.py. Do not edit: corrections go into patches/.
+_add:
+  CTRL:
+    description: SPI0 control register.
+    addressOffset: 0x8
+    resetValue: 0x2c2000
+    fields:
+      FDUMMY_OUT: {description: In the DUMMY phase the signal level of SPI bus is output by the SPI0 controller., bitOffset: 3, bitWidth: 1, access: read-write}
+      FDOUT_OCT: {description: Set this bit to enable 8-bit-mode(8-bm) in DOUT phase., bitOffset: 4, bitWidth: 1, access: read-write}
+      FDIN_OCT: {description: Set this bit to enable 8-bit-mode(8-bm) in DIN phase., bitOffset: 5, bitWidth: 1, access: read-write}
+      FADDR_OCT: {description: Set this bit to enable 8-bit-mode(8-bm) in ADDR phase., bitOffset: 6, bitWidth: 1, access: read-write}
+      FCMD_DUAL: {description: Set this bit to enable 2-bit-mode(2-bm) in CMD phase., bitOffset: 7, bitWidth: 1, access: read-write}
+      FCMD_QUAD: {description: Set this bit to enable 4-bit-mode(4-bm) in CMD phase., bitOffset: 8, bitWidth: 1, access: read-write}
+      FCMD_OCT: {description: Set this bit to enable 8-bit-mode(8-bm) in CMD phase., bitOffset: 9, bitWidth: 1, access: read-write}
+      FASTRD_MODE: {description: "This bit should be set when SPI_MEM_FREAD_QIO, SPI_MEM_FREAD_DIO, SPI_MEM_FREAD_QUAD or SPI_MEM_FREAD_DUAL is set.", bitOffset: 13, bitWidth: 1, access: read-write}
+      FREAD_DUAL: {description: "In hardware 0x3B read operation, DIN phase apply 2 signals. 1: enable 0: disable.", bitOffset: 14, bitWidth: 1, access: read-write}
+      Q_POL: {description: "The bit is used to set MISO line polarity, 1: high 0, low", bitOffset: 18, bitWidth: 1, access: read-write}
+      D_POL: {description: "The bit is used to set MOSI line polarity, 1: high 0, low", bitOffset: 19, bitWidth: 1, access: read-write}
+      FREAD_QUAD: {description: "In hardware 0x6B read operation, DIN phase apply 4 signals(4-bit-mode). 1: enable 0: disable.", bitOffset: 20, bitWidth: 1, access: read-write}
+      WP: {description: "Write protect signal output when SPI is idle. 1: output high, 0: output low.", bitOffset: 21, bitWidth: 1, access: read-write}
+      FREAD_DIO: {description: "In hardware 0xBB read operation, ADDR phase and DIN phase apply 2 signals(2-bit-mode). 1: enable 0: disable.", bitOffset: 23, bitWidth: 1, access: read-write}
+      FREAD_QIO: {description: "In hardware 0xEB read operation, ADDR phase and DIN phase apply 4 signals(4-bit-mode). 1: enable 0: disable.", bitOffset: 24, bitWidth: 1, access: read-write}
+  CTRL1:
+    description: SPI0 control 1 register.
+    addressOffset: 0xc
+    fields:
+      CLK_MODE: {description: "SPI Bus clock (SPI_CLK) mode bits. 0: SPI Bus clock (SPI_CLK) is off when CS inactive 1: SPI_CLK is delayed one cycle after SPI_CS inactive 2: SPI_CLK is delayed two cycles after SPI_CS inactive 3: SPI_CLK is always on.", bitOffset: 0, bitWidth: 2, access: read-write}
+      RXFIFO_RST: {description: SPI0 RX FIFO reset signal. Set this bit and clear it before SPI0 transfer starts., bitOffset: 30, bitWidth: 1, access: read-write}
+  CTRL2:
+    description: SPI0 control 2 register.
+    addressOffset: 0x10
+    resetValue: 0x2c21
+    fields:
+      CS_SETUP_TIME: {description: "(cycles-1) of PREP phase by SPI_CLK, which is the SPI_CS setup time. These bits are combined with SPI_MEM_CS_SETUP bit.", bitOffset: 0, bitWidth: 5, access: read-write}
+      CS_HOLD_TIME: {description: "SPI Bus CS (SPI_CS) signal is delayed to inactive by SPI Bus clock (SPI_CLK), which is the SPI_CS hold time in non-ECC mode. These bits are combined with SPI_MEM_CS_HOLD bit.", bitOffset: 5, bitWidth: 5, access: read-write}
+      ECC_CS_HOLD_TIME: {description: "SPI_MEM_CS_HOLD_TIME + SPI_MEM_ECC_CS_HOLD_TIME is the SPI_CS hold cycle in ECC mode when accessed flash.", bitOffset: 10, bitWidth: 3, access: read-write}
+      ECC_SKIP_PAGE_CORNER: {description: "1: MSPI skips page corner when accesses flash. 0: Not skip page corner when accesses flash.", bitOffset: 13, bitWidth: 1, access: read-write}
+      ECC_16TO18_BYTE_EN: {description: Set this bit to enable MSPI ECC 16 bytes data with 2 ECC bytes mode when accesses flash., bitOffset: 14, bitWidth: 1, access: read-write}
+      CS_HOLD_DELAY: {description: "These bits are used to set the minimum CS high time tSHSL between SPI burst transfer when accesses to flash. tSHSL is (SPI_MEM_CS_HOLD_DELAY[5:0] + 1) MSPI core clock cycles.", bitOffset: 25, bitWidth: 6, access: read-write}
+      SYNC_RESET: {description: The FSM will be reset., bitOffset: 31, bitWidth: 1, access: read-write}
+  CLOCK:
+    description: SPI_CLK clock division register when SPI0 accesses to flash.
+    addressOffset: 0x14
+    resetValue: 0x30103
+    fields:
+      CLKCNT_L: {description: It must equal to the value of SPI_MEM_CLKCNT_N., bitOffset: 0, bitWidth: 8, access: read-write}
+      CLKCNT_H: {description: "It must be a floor value of ((SPI_MEM_CLKCNT_N+1)/2-1).", bitOffset: 8, bitWidth: 8, access: read-write}
+      CLKCNT_N: {description: "When SPI0 accesses flash, f_SPI_CLK = f_MSPI_CORE_CLK/(SPI_MEM_CLKCNT_N+1)", bitOffset: 16, bitWidth: 8, access: read-write}
+      CLK_EQU_SYSCLK: {description: "When SPI0 accesses flash, set this bit in 1-division mode, f_SPI_CLK = f_MSPI_CORE_CLK.", bitOffset: 31, bitWidth: 1, access: read-write}
+  USER:
+    description: SPI0 user register.
+    addressOffset: 0x18
+    fields:
+      CS_HOLD: {description: Set this bit to keep SPI_CS low when MSPI is in DONE state., bitOffset: 6, bitWidth: 1, access: read-write}
+      CS_SETUP: {description: Set this bit to keep SPI_CS low when MSPI is in PREP state., bitOffset: 7, bitWidth: 1, access: read-write}
+      CK_OUT_EDGE: {description: "This bit, combined with SPI_MEM_CK_IDLE_EDGE bit, is used to change the clock mode 0~3 of SPI_CLK.", bitOffset: 9, bitWidth: 1, access: read-write}
+      USR_DUMMY_IDLE: {description: SPI_CLK is disabled(No clock edges) in DUMMY phase when the bit is enable., bitOffset: 26, bitWidth: 1, access: read-write}
+      USR_DUMMY: {description: This bit enable the DUMMY phase of an SPI transfer., bitOffset: 29, bitWidth: 1, access: read-write}
+  USER1:
+    description: SPI0 user1 register.
+    addressOffset: 0x1c
+    resetValue: 0x5c000007
+    fields:
+      USR_DUMMY_CYCLELEN: {description: The SPI_CLK cycle length minus 1 of DUMMY phase., bitOffset: 0, bitWidth: 6, access: read-write}
+      USR_ADDR_BITLEN: {description: The length in bits of ADDR phase. The register value shall be (bit_num-1)., bitOffset: 26, bitWidth: 6, access: read-write}
+  USER2:
+    description: SPI0 user2 register.
+    addressOffset: 0x20
+    resetValue: 0x70000000
+    fields:
+      USR_COMMAND_VALUE: {description: The value of user defined(USR) command., bitOffset: 0, bitWidth: 16, access: read-write}
+      USR_COMMAND_BITLEN: {description: The length in bits of CMD phase. The register value shall be (bit_num-1), bitOffset: 28, bitWidth: 4, access: read-write}
+  RD_STATUS:
+    description: SPI0 read control register.
+    addressOffset: 0x2c
+    fields:
+      WB_MODE: {description: Mode bits in the flash fast read mode it is combined with SPI_MEM_FASTRD_MODE bit., bitOffset: 16, bitWidth: 8, access: read-write}
+  EXT_ADDR:
+    description: SPI0 extended address register.
+    addressOffset: 0x30
+    fields:
+      EXT_ADDR: {description: The register are the higher 32bits in the 64 bits address mode., bitOffset: 0, bitWidth: 32, access: read-write}
+  MISC:
+    description: SPI0 misc register
+    addressOffset: 0x34
+    fields:
+      FSUB_PIN: {description: Flash is connected to SPI SUBPIN bus., bitOffset: 7, bitWidth: 1, access: read-write}
+      SSUB_PIN: {description: Ext_RAM is connected to SPI SUBPIN bus., bitOffset: 8, bitWidth: 1, access: read-write}
+      CK_IDLE_EDGE: {description: "1: SPI_CLK line is high when idle. 0: SPI_CLK line is low when idle", bitOffset: 9, bitWidth: 1, access: read-write}
+      CS_KEEP_ACTIVE: {description: SPI_CS line keep low when the bit is set., bitOffset: 10, bitWidth: 1, access: read-write}
+  CACHE_FCTRL:
+    description: SPI0 external RAM bit mode control register.
+    addressOffset: 0x3c
+    fields:
+      CACHE_REQ_EN: {description: "Set this bit to enable Cache's access and SPI0's transfer.", bitOffset: 0, bitWidth: 1, access: read-write}
+      CACHE_USR_CMD_4BYTE: {description: Set this bit to enable SPI0 read flash with 32 bits address. The value of SPI_MEM_USR_ADDR_BITLEN should be 31., bitOffset: 1, bitWidth: 1, access: read-write}
+      CACHE_FLASH_USR_CMD: {description: "1: The command value of SPI0 reads flash is SPI_MEM_USR_COMMAND_VALUE. 0: Hardware read command value, controlled by SPI_MEM_FREAD_QIO, SPI_MEM_FREAD_DIO, SPI_MEM_FREAD_QUAD, SPI_MEM_FREAD_DUAL and SPI_MEM_FASTRD_MODE bits.", bitOffset: 2, bitWidth: 1, access: read-write}
+      FDIN_DUAL: {description: "When SPI0 accesses to flash, set this bit to enable 2-bm in DIN phase.", bitOffset: 3, bitWidth: 1, access: read-write}
+      FDOUT_DUAL: {description: "When SPI0 accesses to flash, set this bit to enable 2-bm in DOUT phase.", bitOffset: 4, bitWidth: 1, access: read-write}
+      FADDR_DUAL: {description: "When SPI0 accesses to flash, set this bit to enable 2-bm in ADDR phase.", bitOffset: 5, bitWidth: 1, access: read-write}
+      FDIN_QUAD: {description: "When SPI0 accesses to flash, set this bit to enable 4-bm in DIN phase.", bitOffset: 6, bitWidth: 1, access: read-write}
+      FDOUT_QUAD: {description: "When SPI0 accesses to flash, set this bit to enable 4-bm in DOUT phase.", bitOffset: 7, bitWidth: 1, access: read-write}
+      FADDR_QUAD: {description: "When SPI0 accesses to flash, set this bit to enable 4-bm in ADDR phase.", bitOffset: 8, bitWidth: 1, access: read-write}
+  CACHE_SCTRL:
+    description: SPI0 external RAM control register
+    addressOffset: 0x40
+    resetValue: 0x55c070
+    fields:
+      CACHE_USR_SCMD_4BYTE: {description: Set this bit to enable SPI0 read Ext_RAM with 32 bits address. The value of SPI_MEM_SRAM_ADDR_BITLEN should be 31., bitOffset: 0, bitWidth: 1, access: read-write}
+      USR_SRAM_DIO: {description: Set the bit to enable 2-bm in all the phases of SPI0 Ext_RAM transfer., bitOffset: 1, bitWidth: 1, access: read-write}
+      USR_SRAM_QIO: {description: Set the bit to enable QPI mode in all SPI0 Ext_RAM transfer., bitOffset: 2, bitWidth: 1, access: read-write}
+      USR_WR_SRAM_DUMMY: {description: "When SPI0 accesses to Ext_RAM, set this bit to enable DUMMY phase in write operations.", bitOffset: 3, bitWidth: 1, access: read-write}
+      USR_RD_SRAM_DUMMY: {description: "When SPI0 accesses to Ext_RAM, set this bit to enable DUMMY phase in read operations.", bitOffset: 4, bitWidth: 1, access: read-write}
+      CACHE_SRAM_USR_RCMD: {description: "1: The command value of SPI0 read Ext_RAM is SPI_MEM_CACHE_SRAM_USR_WR_CMD_VALUE. 0: The value is 0x2.", bitOffset: 5, bitWidth: 1, access: read-write}
+      SRAM_RDUMMY_CYCLELEN: {description: "When SPI0 accesses to Ext_RAM, it is the SPI_CLK cycles minus 1 of DUMMY phase in read data transfer.", bitOffset: 6, bitWidth: 6, access: read-write}
+      SRAM_ADDR_BITLEN: {description: "When SPI0 accesses to Ext_RAM, it is the length in bits of ADDR phase. The register value shall be (bit_num-1).", bitOffset: 14, bitWidth: 6, access: read-write}
+      CACHE_SRAM_USR_WCMD: {description: "1: The command value of SPI0 write Ext_RAM is SPI_MEM_CACHE_SRAM_USR_RD_CMD_VALUE. 0: The value is 0x3.", bitOffset: 20, bitWidth: 1, access: read-write}
+      SRAM_OCT: {description: Set the bit to enable OPI mode in all SPI0 Ext_RAM transfer., bitOffset: 21, bitWidth: 1, access: read-write}
+      SRAM_WDUMMY_CYCLELEN: {description: "When SPI0 accesses to Ext_RAM, it is the SPI_CLK cycles minus 1 of DUMMY phase in write data transfer.", bitOffset: 22, bitWidth: 6, access: read-write}
+  SRAM_CMD:
+    description: SPI0 external RAM mode control register
+    addressOffset: 0x44
+    fields:
+      SCLK_MODE: {description: "SPI_CLK mode bits when SPI0 accesses to Ext_RAM. 0: SPI_CLK is off when CS inactive 1: SPI_CLK is delayed one cycle after CS inactive 2: SPI_CLK is delayed two cycles after CS inactive 3: SPI_CLK is always on.", bitOffset: 0, bitWidth: 2, access: read-write}
+      SWB_MODE: {description: Mode bits when SPI0 accesses to Ext_RAM., bitOffset: 2, bitWidth: 8, access: read-write}
+      SDIN_DUAL: {description: "When SPI0 accesses to Ext_RAM, set this bit to enable 2-bm in DIN phase.", bitOffset: 10, bitWidth: 1, access: read-write}
+      SDOUT_DUAL: {description: "When SPI0 accesses to Ext_RAM, set this bit to enable 2-bm in DOUT phase.", bitOffset: 11, bitWidth: 1, access: read-write}
+      SADDR_DUAL: {description: "When SPI0 accesses to Ext_RAM, set this bit to enable 2-bm in ADDR phase.", bitOffset: 12, bitWidth: 1, access: read-write}
+      SCMD_DUAL: {description: "When SPI0 accesses to Ext_RAM, set this bit to enable 2-bm in CMD phase.", bitOffset: 13, bitWidth: 1, access: read-write}
+      SDIN_QUAD: {description: "When SPI0 accesses to Ext_RAM, set this bit to enable 4-bm in DIN phase.", bitOffset: 14, bitWidth: 1, access: read-write}
+      SDOUT_QUAD: {description: "When SPI0 accesses to Ext_RAM, set this bit to enable 4-bm in DOUT phase.", bitOffset: 15, bitWidth: 1, access: read-write}
+      SADDR_QUAD: {description: "When SPI0 accesses to Ext_RAM, set this bit to enable 4-bm in ADDR phase.", bitOffset: 16, bitWidth: 1, access: read-write}
+      SCMD_QUAD: {description: "When SPI0 accesses to Ext_RAM, set this bit to enable 4-bm in CMD phase.", bitOffset: 17, bitWidth: 1, access: read-write}
+      SDIN_OCT: {description: "When SPI0 accesses to Ext_RAM, set this bit to enable 8-bm in DIN phase.", bitOffset: 18, bitWidth: 1, access: read-write}
+      SDOUT_OCT: {description: "When SPI0 accesses to Ext_RAM, set this bit to enable 8-bm in DOUT phase.", bitOffset: 19, bitWidth: 1, access: read-write}
+      SADDR_OCT: {description: "When SPI0 accesses to Ext_RAM, set this bit to enable 8-bm in ADDR phase.", bitOffset: 20, bitWidth: 1, access: read-write}
+      SCMD_OCT: {description: "When SPI0 accesses to Ext_RAM, set this bit to enable 8-bm in CMD phase.", bitOffset: 21, bitWidth: 1, access: read-write}
+      SDUMMY_OUT: {description: "When SPI0 accesses to Ext_RAM, in the DUMMY phase the signal level of SPI bus is output by the SPI0 controller.", bitOffset: 22, bitWidth: 1, access: read-write}
+  SRAM_DRD_CMD:
+    description: SPI0 external RAM DDR read command control register
+    addressOffset: 0x48
+    fields:
+      CACHE_SRAM_USR_RD_CMD_VALUE: {description: "When SPI0 reads Ext_RAM, it is the command value of CMD phase.", bitOffset: 0, bitWidth: 16, access: read-write}
+      CACHE_SRAM_USR_RD_CMD_BITLEN: {description: "When SPI0 reads Ext_RAM, it is the length in bits of CMD phase. The register value shall be (bit_num-1).", bitOffset: 28, bitWidth: 4, access: read-write}
+  SRAM_DWR_CMD:
+    description: SPI0 external RAM DDR write command control register
+    addressOffset: 0x4c
+    fields:
+      CACHE_SRAM_USR_WR_CMD_VALUE: {description: "When SPI0 writes Ext_RAM, it is the command value of CMD phase.", bitOffset: 0, bitWidth: 16, access: read-write}
+      CACHE_SRAM_USR_WR_CMD_BITLEN: {description: "When SPI0 writes Ext_RAM, it is the length in bits of CMD phase. The register value shall be (bit_num-1).", bitOffset: 28, bitWidth: 4, access: read-write}
+  SRAM_CLK:
+    description: SPI_CLK clock division register when SPI0 accesses to Ext_RAM.
+    addressOffset: 0x50
+    resetValue: 0x30103
+    fields:
+      SCLKCNT_L: {description: It must equal to the value of SPI_MEM_SCLKCNT_N., bitOffset: 0, bitWidth: 8, access: read-write}
+      SCLKCNT_H: {description: "It must be a floor value of ((SPI_MEM_SCLKCNT_N+1)/2-1).", bitOffset: 8, bitWidth: 8, access: read-write}
+      SCLKCNT_N: {description: "When SPI0 accesses to Ext_RAM, f_SPI_CLK = f_MSPI_CORE_CLK/(SPI_MEM_SCLKCNT_N+1)", bitOffset: 16, bitWidth: 8, access: read-write}
+      SCLK_EQU_SYSCLK: {description: "When SPI0 accesses to Ext_RAM, set this bit in 1-division mode, f_SPI_CLK = f_MSPI_CORE_CLK.", bitOffset: 31, bitWidth: 1, access: read-write}
+  FSM:
+    description: SPI0 state machine(FSM) status register.
+    addressOffset: 0x54
+    access: read-only
+    fields:
+      ST: {description: "The status of SPI0 state machine. 0: idle state(IDLE), 1: preparation state(PREP), 2: send command state(CMD), 3: send address state(ADDR), 4: red data state(DIN), 5:write data state(DOUT), 6: wait state(DUMMY), 7: done state(DONE).", bitOffset: 0, bitWidth: 3, access: read-only}
+  TIMING_CALI:
+    description: SPI0 timing compensation register when accesses to flash.
+    addressOffset: 0xa8
+    fields:
+      TIMING_CLK_ENA: {description: "Set this bit to power on HCLK. When PLL is powered on, the frequency of HCLK equals to that of PLL. Otherwise, the frequency equals to that of XTAL.", bitOffset: 0, bitWidth: 1, access: read-write}
+      TIMING_CALI: {description: Set this bit to add extra SPI_CLK cycles in DUMMY phase for all reading operations., bitOffset: 1, bitWidth: 1, access: read-write}
+      EXTRA_DUMMY_CYCLELEN: {description: "Extra SPI_CLK cycles added in DUMMY phase for timing compensation, when SPI0 accesses to flash. Active when SPI_MEM_TIMING_CALI bit is set.", bitOffset: 2, bitWidth: 3, access: read-write}
+  DIN_MODE:
+    description: MSPI input timing delay mode control register when accesses to flash.
+    addressOffset: 0xac
+    fields:
+      DIN0_MODE: {description: "SPI_D input delay mode. 0: No delay. 1: Delay for (SPI_MEM_DIN0_NUM+1) cycles at MSPI_CORE_CLK negative edge. 2: Delay for (SPI_MEM_DIN0_NUM+1) cycles at HCLK positive edge and one cycle at MSPI_CORE_CLK positive edge. 3: Delay for (SPI_MEM_DIN0_NUM+1) cycles at HCLK positive edge and one cycle at MSPI_CORE_CLK negative edge. 4: Delay for (SPI_MEM_DIN0_NUM+1) cycles at HCLK negative edge and one cycle at MSPI_CORE_CLK positive edge. 5: Delay for (SPI_MEM_DIN0_NUM+1) cycles at HCLK negative edge and one cycle at MSPI_CORE_CLK negative edge.", bitOffset: 0, bitWidth: 3, access: read-write}
+      DIN1_MODE: {description: "SPI_Q input delay mode. 0: No delay. 1: Delay for (SPI_MEM_DIN3_NUM+1) cycles at MSPI_CORE_CLK negative edge. 2: Delay for (SPI_MEM_DIN3_NUM+1) cycles at HCLK positive edge and one cycle at MSPI_CORE_CLK positive edge. 3: Delay for (SPI_MEM_DIN3_NUM+1) cycles at HCLK positive edge and one cycle at MSPI_CORE_CLK negative edge. 4: Delay for (SPI_MEM_DIN3_NUM+1) cycles at HCLK negative edge and one cycle at MSPI_CORE_CLK positive edge. 5: Delay for (SPI_MEM_DIN3_NUM+1) cycles at HCLK negative edge and one cycle at MSPI_CORE_CLK negative edge.", bitOffset: 3, bitWidth: 3, access: read-write}
+      DIN2_MODE: {description: "SPI_WP input delay mode. 0: No delay. 1: Delay for (SPI_MEM_DIN6_NUM+1) cycles at MSPI_CORE_CLK negative edge. 2: Delay for (SPI_MEM_DIN6_NUM+1) cycles at HCLK positive edge and one cycle at MSPI_CORE_CLK positive edge. 3: Delay for (SPI_MEM_DIN6_NUM+1) cycles at HCLK positive edge and one cycle at MSPI_CORE_CLK negative edge. 4: Delay for (SPI_MEM_DIN6_NUM+1) cycles at HCLK negative edge and one cycle at MSPI_CORE_CLK positive edge. 5: Delay for (SPI_MEM_DIN6_NUM+1) cycles at HCLK negative edge and one cycle at MSPI_CORE_CLK negative edge.", bitOffset: 6, bitWidth: 3, access: read-write}
+      DIN3_MODE: {description: "SPI_HD input delay mode. 0: No delay. 1: Delay for (SPI_MEM_DIN9_NUM+1) cycles at MSPI_CORE_CLK negative edge. 2: Delay for (SPI_MEM_DIN9_NUM+1) cycles at HCLK positive edge and one cycle at MSPI_CORE_CLK positive edge. 3: Delay for (SPI_MEM_DIN9_NUM+1) cycles at HCLK positive edge and one cycle at MSPI_CORE_CLK negative edge. 4: Delay for (SPI_MEM_DIN9_NUM+1) cycles at HCLK negative edge and one cycle at MSPI_CORE_CLK positive edge. 5: Delay for (SPI_MEM_DIN9_NUM+1) cycles at HCLK negative edge and one cycle at MSPI_CORE_CLK negative edge.", bitOffset: 9, bitWidth: 3, access: read-write}
+      DIN4_MODE: {description: "SPI_IO4 input delay mode. 0: No delay. 1: Delay for (SPI_MEM_DIN12_NUM+1) cycles at MSPI_CORE_CLK negative edge. 2: Delay for (SPI_MEM_DIN12_NUM+1) cycles at HCLK positive edge and one cycle at MSPI_CORE_CLK positive edge. 3: Delay for (SPI_MEM_DIN12_NUM+1) cycles at HCLK positive edge and one cycle at MSPI_CORE_CLK negative edge. 4: Delay for (SPI_MEM_DIN12_NUM+1) cycles at HCLK negative edge and one cycle at MSPI_CORE_CLK positive edge. 5: Delay for (SPI_MEM_DIN12_NUM+1) cycles at HCLK negative edge and one cycle at MSPI_CORE_CLK negative edge.", bitOffset: 12, bitWidth: 3, access: read-write}
+      DIN5_MODE: {description: "SPI_IO5 input delay mode. 0: No delay. 1: Delay for (SPI_MEM_DIN15_NUM+1) cycles at MSPI_CORE_CLK negative edge. 2: Delay for (SPI_MEM_DIN15_NUM+1) cycles at HCLK positive edge and one cycle at MSPI_CORE_CLK positive edge. 3: Delay for (SPI_MEM_DIN15_NUM+1) cycles at HCLK positive edge and one cycle at MSPI_CORE_CLK negative edge. 4: Delay for (SPI_MEM_DIN15_NUM+1) cycles at HCLK negative edge and one cycle at MSPI_CORE_CLK positive edge. 5: Delay for (SPI_MEM_DIN15_NUM+1) cycles at HCLK negative edge and one cycle at MSPI_CORE_CLK negative edge.", bitOffset: 15, bitWidth: 3, access: read-write}
+      DIN6_MODE: {description: "SPI_IO6 input delay mode. 0: No delay. 1: Delay for (SPI_MEM_DIN18_NUM+1) cycles at MSPI_CORE_CLK negative edge. 2: Delay for (SPI_MEM_DIN18_NUM+1) cycles at HCLK positive edge and one cycle at MSPI_CORE_CLK positive edge. 3: Delay for (SPI_MEM_DIN18_NUM+1) cycles at HCLK positive edge and one cycle at MSPI_CORE_CLK negative edge. 4: Delay for (SPI_MEM_DIN18_NUM+1) cycles at HCLK negative edge and one cycle at MSPI_CORE_CLK positive edge. 5: Delay for (SPI_MEM_DIN18_NUM+1) cycles at HCLK negative edge and one cycle at MSPI_CORE_CLK negative edge.", bitOffset: 18, bitWidth: 3, access: read-write}
+      DIN7_MODE: {description: "SPI_IO7 input delay mode. 0: No delay. 1: Delay for (SPI_MEM_DIN21_NUM+1) cycles at MSPI_CORE_CLK negative edge. 2: Delay for (SPI_MEM_DIN21_NUM+1) cycles at HCLK positive edge and one cycle at MSPI_CORE_CLK positive edge. 3: Delay for (SPI_MEM_DIN21_NUM+1) cycles at HCLK positive edge and one cycle at MSPI_CORE_CLK negative edge. 4: Delay for (SPI_MEM_DIN21_NUM+1) cycles at HCLK negative edge and one cycle at MSPI_CORE_CLK positive edge. 5: Delay for (SPI_MEM_DIN21_NUM+1) cycles at HCLK negative edge and one cycle at MSPI_CORE_CLK negative edge.", bitOffset: 21, bitWidth: 3, access: read-write}
+      DINS_MODE: {description: "SPI_DQS input delay mode. 0: No delay. 1: Delay for (SPI_MEM_DINS_NUM+1) cycles at MSPI_CORE_CLK negative edge. 2: Delay for (SPI_MEM_DINS_NUM+1) cycles at HCLK positive edge and one cycle at MSPI_CORE_CLK positive edge. 3: Delay for (SPI_MEM_DINS_NUM+1) cycles at HCLK positive edge and one cycle at MSPI_CORE_CLK negative edge. 4: Delay for (SPI_MEM_DINS_NUM+1) cycles at HCLK negative edge and one cycle at MSPI_CORE_CLK positive edge. 5: Delay for (SPI_MEM_DINS_NUM+1) cycles at HCLK negative edge and one cycle at MSPI_CORE_CLK negative edge.", bitOffset: 24, bitWidth: 3, access: read-write}
+  DIN_NUM:
+    description: MSPI input timing delay number control register when accesses to flash.
+    addressOffset: 0xb0
+    fields:
+      DIN0_NUM: {description: SPI_D input delay number., bitOffset: 0, bitWidth: 2, access: read-write}
+      DIN1_NUM: {description: SPI_Q input delay number., bitOffset: 2, bitWidth: 2, access: read-write}
+      DIN2_NUM: {description: SPI_WP input delay number., bitOffset: 4, bitWidth: 2, access: read-write}
+      DIN3_NUM: {description: SPI_HD input delay number., bitOffset: 6, bitWidth: 2, access: read-write}
+      DIN4_NUM: {description: SPI_IO4 input delay number., bitOffset: 8, bitWidth: 2, access: read-write}
+      DIN5_NUM: {description: SPI_IO5 input delay number., bitOffset: 10, bitWidth: 2, access: read-write}
+      DIN6_NUM: {description: SPI_IO6 input delay number., bitOffset: 12, bitWidth: 2, access: read-write}
+      DIN7_NUM: {description: SPI_IO7 input delay number., bitOffset: 14, bitWidth: 2, access: read-write}
+      DINS_NUM: {description: SPI_DQS input delay number., bitOffset: 16, bitWidth: 2, access: read-write}
+  DOUT_MODE:
+    description: MSPI output timing delay mode control register when accesses to flash.
+    addressOffset: 0xb4
+    fields:
+      DOUT0_MODE: {description: "SPI_D output delay mode. 0: No delay. 1: Delay one cycle at MSPI_CORE_CLK negative edge.", bitOffset: 0, bitWidth: 1, access: read-write}
+      DOUT1_MODE: {description: "SPI_Q output delay mode. 0: No delay. 1: Delay one cycle at MSPI_CORE_CLK negative edge.", bitOffset: 1, bitWidth: 1, access: read-write}
+      DOUT2_MODE: {description: "SPI_WP output delay mode. 0: No delay. 1: Delay one cycle at MSPI_CORE_CLK negative edge.", bitOffset: 2, bitWidth: 1, access: read-write}
+      DOUT3_MODE: {description: "SPI_HD output delay mode. 0: No delay. 1: Delay one cycle at MSPI_CORE_CLK negative edge.", bitOffset: 3, bitWidth: 1, access: read-write}
+      DOUT4_MODE: {description: "SPI_IO4 output delay mode. 0: No delay. 1: Delay one cycle at MSPI_CORE_CLK negative edge.", bitOffset: 4, bitWidth: 1, access: read-write}
+      DOUT5_MODE: {description: "SPI_IO5 output delay mode. 0: No delay. 1: Delay one cycle at MSPI_CORE_CLK negative edge.", bitOffset: 5, bitWidth: 1, access: read-write}
+      DOUT6_MODE: {description: "SPI_IO6 output delay mode. 0: No delay. 1: Delay one cycle at MSPI_CORE_CLK negative edge.", bitOffset: 6, bitWidth: 1, access: read-write}
+      DOUT7_MODE: {description: "SPI_IO7 output delay mode. 0: No delay. 1: Delay one cycle at MSPI_CORE_CLK negative edge.", bitOffset: 7, bitWidth: 1, access: read-write}
+      DOUTS_MODE: {description: "SPI_DQS output delay mode. 0: No delay. 1: Delay one cycle at MSPI_CORE_CLK negative edge.", bitOffset: 8, bitWidth: 1, access: read-write}
+  SPI_SMEM_TIMING_CALI:
+    description: SPI0 Ext_RAM timing compensation register.
+    addressOffset: 0xbc
+    fields:
+      SPI_SMEM_TIMING_CLK_ENA: {description: "Set this bit to power on HCLK. When PLL is powered on, the frequency of HCLK equals to that of PLL. Otherwise, the frequency equals to that of XTAL.", bitOffset: 0, bitWidth: 1, access: read-write}
+      SPI_SMEM_TIMING_CALI: {description: Set this bit to add extra SPI_CLK cycles in DUMMY phase for all reading operations., bitOffset: 1, bitWidth: 1, access: read-write}
+      SPI_SMEM_EXTRA_DUMMY_CYCLELEN: {description: "Extra SPI_CLK cycles added in DUMMY phase for timing compensation, when SPI0 accesses to Ext_RAM. Active when SPI_SMEM_TIMING_CALI bit is set.", bitOffset: 2, bitWidth: 3, access: read-write}
+  SPI_SMEM_DIN_MODE:
+    description: MSPI input timing delay mode control register when accesses to Ext_RAM.
+    addressOffset: 0xc0
+    fields:
+      SPI_SMEM_DIN0_MODE: {description: "SPI_D input delay mode. 0: No delay. 1: Delay for (SPI_SMEM_DIN0_NUM+1) cycles at MSPI_CORE_CLK negative edge. 2: Delay for (SPI_SMEM_DIN0_NUM+1) cycles at HCLK positive edge and one cycle at MSPI_CORE_CLK positive edge. 3: Delay for (SPI_SMEM_DIN0_NUM+1) cycles at HCLK positive edge and one cycle at MSPI_CORE_CLK negative edge. 4: Delay for (SPI_SMEM_DIN0_NUM+1) cycles at HCLK negative edge and one cycle at MSPI_CORE_CLK positive edge. 5: Delay for (SPI_SMEM_DIN0_NUM+1) cycles at HCLK negative edge and one cycle at MSPI_CORE_CLK negative edge.", bitOffset: 0, bitWidth: 3, access: read-write}
+      SPI_SMEM_DIN1_MODE: {description: "SPI_Q input delay mode. 0: No delay. 1: Delay for (SPI_SMEM_DIN3_NUM+1) cycles at MSPI_CORE_CLK negative edge. 2: Delay for (SPI_SMEM_DIN3_NUM+1) cycles at HCLK positive edge and one cycle at MSPI_CORE_CLK positive edge. 3: Delay for (SPI_SMEM_DIN3_NUM+1) cycles at HCLK positive edge and one cycle at MSPI_CORE_CLK negative edge. 4: Delay for (SPI_SMEM_DIN3_NUM+1) cycles at HCLK negative edge and one cycle at MSPI_CORE_CLK positive edge. 5: Delay for (SPI_SMEM_DIN3_NUM+1) cycles at HCLK negative edge and one cycle at MSPI_CORE_CLK negative edge.", bitOffset: 3, bitWidth: 3, access: read-write}
+      SPI_SMEM_DIN2_MODE: {description: "SPI_WP input delay mode. 0: No delay. 1: Delay for (SPI_SMEM_DIN6_NUM+1) cycles at MSPI_CORE_CLK negative edge. 2: Delay for (SPI_SMEM_DIN6_NUM+1) cycles at HCLK positive edge and one cycle at MSPI_CORE_CLK positive edge. 3: Delay for (SPI_SMEM_DIN6_NUM+1) cycles at HCLK positive edge and one cycle at MSPI_CORE_CLK negative edge. 4: Delay for (SPI_SMEM_DIN6_NUM+1) cycles at HCLK negative edge and one cycle at MSPI_CORE_CLK positive edge. 5: Delay for (SPI_SMEM_DIN6_NUM+1) cycles at HCLK negative edge and one cycle at MSPI_CORE_CLK negative edge.", bitOffset: 6, bitWidth: 3, access: read-write}
+      SPI_SMEM_DIN3_MODE: {description: "SPI_HD input delay mode. 0: No delay. 1: Delay for (SPI_SMEM_DIN9_NUM+1) cycles at MSPI_CORE_CLK negative edge. 2: Delay for (SPI_SMEM_DIN9_NUM+1) cycles at HCLK positive edge and one cycle at MSPI_CORE_CLK positive edge. 3: Delay for (SPI_SMEM_DIN9_NUM+1) cycles at HCLK positive edge and one cycle at MSPI_CORE_CLK negative edge. 4: Delay for (SPI_SMEM_DIN9_NUM+1) cycles at HCLK negative edge and one cycle at MSPI_CORE_CLK positive edge. 5: Delay for (SPI_SMEM_DIN9_NUM+1) cycles at HCLK negative edge and one cycle at MSPI_CORE_CLK negative edge.", bitOffset: 9, bitWidth: 3, access: read-write}
+      SPI_SMEM_DIN4_MODE: {description: "SPI_IO4 input delay mode. 0: No delay. 1: Delay for (SPI_SMEM_DIN12_NUM+1) cycles at MSPI_CORE_CLK negative edge. 2: Delay for (SPI_SMEM_DIN12_NUM+1) cycles at HCLK positive edge and one cycle at MSPI_CORE_CLK positive edge. 3: Delay for (SPI_SMEM_DIN12_NUM+1) cycles at HCLK positive edge and one cycle at MSPI_CORE_CLK negative edge. 4: Delay for (SPI_SMEM_DIN12_NUM+1) cycles at HCLK negative edge and one cycle at MSPI_CORE_CLK positive edge. 5: Delay for (SPI_SMEM_DIN12_NUM+1) cycles at HCLK negative edge and one cycle at MSPI_CORE_CLK negative edge.", bitOffset: 12, bitWidth: 3, access: read-write}
+      SPI_SMEM_DIN5_MODE: {description: "SPI_IO5 input delay mode. 0: No delay. 1: Delay for (SPI_SMEM_DIN15_NUM+1) cycles at MSPI_CORE_CLK negative edge. 2: Delay for (SPI_SMEM_DIN15_NUM+1) cycles at HCLK positive edge and one cycle at MSPI_CORE_CLK positive edge. 3: Delay for (SPI_SMEM_DIN15_NUM+1) cycles at HCLK positive edge and one cycle at MSPI_CORE_CLK negative edge. 4: Delay for (SPI_SMEM_DIN15_NUM+1) cycles at HCLK negative edge and one cycle at MSPI_CORE_CLK positive edge. 5: Delay for (SPI_SMEM_DIN15_NUM+1) cycles at HCLK negative edge and one cycle at MSPI_CORE_CLK negative edge.", bitOffset: 15, bitWidth: 3, access: read-write}
+      SPI_SMEM_DIN6_MODE: {description: "SPI_IO6 input delay mode. 0: No delay. 1: Delay for (SPI_SMEM_DIN18_NUM+1) cycles at MSPI_CORE_CLK negative edge. 2: Delay for (SPI_SMEM_DIN18_NUM+1) cycles at HCLK positive edge and one cycle at MSPI_CORE_CLK positive edge. 3: Delay for (SPI_SMEM_DIN18_NUM+1) cycles at HCLK positive edge and one cycle at MSPI_CORE_CLK negative edge. 4: Delay for (SPI_SMEM_DIN18_NUM+1) cycles at HCLK negative edge and one cycle at MSPI_CORE_CLK positive edge. 5: Delay for (SPI_SMEM_DIN18_NUM+1) cycles at HCLK negative edge and one cycle at MSPI_CORE_CLK negative edge.", bitOffset: 18, bitWidth: 3, access: read-write}
+      SPI_SMEM_DIN7_MODE: {description: "SPI_IO7 input delay mode. 0: No delay. 1: Delay for (SPI_SMEM_DIN21_NUM+1) cycles at MSPI_CORE_CLK negative edge. 2: Delay for (SPI_SMEM_DIN21_NUM+1) cycles at HCLK positive edge and one cycle at MSPI_CORE_CLK positive edge. 3: Delay for (SPI_SMEM_DIN21_NUM+1) cycles at HCLK positive edge and one cycle at MSPI_CORE_CLK negative edge. 4: Delay for (SPI_SMEM_DIN21_NUM+1) cycles at HCLK negative edge and one cycle at MSPI_CORE_CLK positive edge. 5: Delay for (SPI_SMEM_DIN21_NUM+1) cycles at HCLK negative edge and one cycle at MSPI_CORE_CLK negative edge.", bitOffset: 21, bitWidth: 3, access: read-write}
+      SPI_SMEM_DINS_MODE: {description: "SPI_DQS input delay mode. 0: No delay. 1: Delay for (SPI_SMEM_DINS_NUM+1) cycles at MSPI_CORE_CLK negative edge. 2: Delay for (SPI_SMEM_DINS_NUM+1) cycles at HCLK positive edge and one cycle at MSPI_CORE_CLK positive edge. 3: Delay for (SPI_SMEM_DINS_NUM+1) cycles at HCLK positive edge and one cycle at MSPI_CORE_CLK negative edge. 4: Delay for (SPI_SMEM_DINS_NUM+1) cycles at HCLK negative edge and one cycle at MSPI_CORE_CLK positive edge. 5: Delay for (SPI_SMEM_DINS_NUM+1) cycles at HCLK negative edge and one cycle at MSPI_CORE_CLK negative edge.", bitOffset: 24, bitWidth: 3, access: read-write}
+  SPI_SMEM_DIN_NUM:
+    description: MSPI input timing delay number control register when accesses to Ext_RAM.
+    addressOffset: 0xc4
+    fields:
+      SPI_SMEM_DIN0_NUM: {description: SPI_D input delay number., bitOffset: 0, bitWidth: 2, access: read-write}
+      SPI_SMEM_DIN1_NUM: {description: SPI_Q input delay number., bitOffset: 2, bitWidth: 2, access: read-write}
+      SPI_SMEM_DIN2_NUM: {description: SPI_WP input delay number., bitOffset: 4, bitWidth: 2, access: read-write}
+      SPI_SMEM_DIN3_NUM: {description: SPI_HD input delay number., bitOffset: 6, bitWidth: 2, access: read-write}
+      SPI_SMEM_DIN4_NUM: {description: SPI_IO4 input delay number., bitOffset: 8, bitWidth: 2, access: read-write}
+      SPI_SMEM_DIN5_NUM: {description: SPI_IO5 input delay number., bitOffset: 10, bitWidth: 2, access: read-write}
+      SPI_SMEM_DIN6_NUM: {description: SPI_IO6 input delay number., bitOffset: 12, bitWidth: 2, access: read-write}
+      SPI_SMEM_DIN7_NUM: {description: SPI_IO7 input delay number., bitOffset: 14, bitWidth: 2, access: read-write}
+      SPI_SMEM_DINS_NUM: {description: SPI_DQS input delay number., bitOffset: 16, bitWidth: 2, access: read-write}
+  SPI_SMEM_DOUT_MODE:
+    description: MSPI output timing delay mode control register when accesses to Ext_RAM.
+    addressOffset: 0xc8
+    fields:
+      SPI_SMEM_DOUT0_MODE: {description: "SPI_D output delay mode. 0: No delay. 1: Delay one cycle at MSPI_CORE_CLK negative edge.", bitOffset: 0, bitWidth: 1, access: read-write}
+      SPI_SMEM_DOUT1_MODE: {description: "SPI_Q output delay mode. 0: No delay. 1: Delay one cycle at MSPI_CORE_CLK negative edge.", bitOffset: 1, bitWidth: 1, access: read-write}
+      SPI_SMEM_DOUT2_MODE: {description: "SPI_WP output delay mode. 0: No delay. 1: Delay one cycle at MSPI_CORE_CLK negative edge.", bitOffset: 2, bitWidth: 1, access: read-write}
+      SPI_SMEM_DOUT3_MODE: {description: "SPI_HD output delay mode. 0: No delay. 1: Delay one cycle at MSPI_CORE_CLK negative edge.", bitOffset: 3, bitWidth: 1, access: read-write}
+      SPI_SMEM_DOUT4_MODE: {description: "SPI_IO4 output delay mode. 0: No delay. 1: Delay one cycle at MSPI_CORE_CLK negative edge.", bitOffset: 4, bitWidth: 1, access: read-write}
+      SPI_SMEM_DOUT5_MODE: {description: "SPI_IO5 output delay mode. 0: No delay. 1: Delay one cycle at MSPI_CORE_CLK negative edge.", bitOffset: 5, bitWidth: 1, access: read-write}
+      SPI_SMEM_DOUT6_MODE: {description: "SPI_IO6 output delay mode. 0: No delay. 1: Delay one cycle at MSPI_CORE_CLK negative edge.", bitOffset: 6, bitWidth: 1, access: read-write}
+      SPI_SMEM_DOUT7_MODE: {description: "SPI_IO7 output delay mode. 0: No delay. 1: Delay one cycle at MSPI_CORE_CLK negative edge.", bitOffset: 7, bitWidth: 1, access: read-write}
+      SPI_SMEM_DOUTS_MODE: {description: "SPI_DQS output delay mode. 0: No delay. 1: Delay one cycle at MSPI_CORE_CLK negative edge.", bitOffset: 8, bitWidth: 1, access: read-write}
+  ECC_CTRL:
+    description: MSPI ECC control register
+    addressOffset: 0xcc
+    resetValue: 0xa
+    fields:
+      ECC_ERR_INT_NUM: {description: Set the error times of MSPI ECC read to generate MSPI SPI_MEM_ECC_ERR_INT interrupt., bitOffset: 0, bitWidth: 8, access: read-write}
+      SPI_FMEM_ECC_ERR_INT_EN: {description: Set this bit to calculate the error times of MSPI ECC read when accesses to flash., bitOffset: 8, bitWidth: 1, access: read-write}
+  ECC_ERR_ADDR:
+    description: MSPI ECC error address register
+    addressOffset: 0xd0
+    access: read-only
+    fields:
+      ECC_ERR_ADDR: {description: "These bits show the first MSPI ECC error address when SPI_FMEM_ECC_ERR_INT_EN/SPI_SMEM_ECC_ERR_INT_EN is set and accessed to flash/Ext_RAM, including ECC byte error and data error. It is cleared by when SPI_MEM_ECC_ERR_INT_CLR bit is set.", bitOffset: 0, bitWidth: 32, access: read-only}
+  ECC_ERR_BIT:
+    description: MSPI ECC error bits register
+    addressOffset: 0xd4
+    access: read-only
+    fields:
+      ECC_DATA_ERR_BIT: {description: "It records the first ECC data error bit number when SPI_FMEM_ECC_ERR_INT_EN/SPI_SMEM_ECC_ERR_INT_EN is set and accessed to flash/Ext_RAM. The value ranges from 0~127, corresponding to the bit number in 16 data bytes. It is cleared by SPI_MEM_ECC_ERR_INT_CLR bit.", bitOffset: 6, bitWidth: 7, access: read-only}
+      ECC_CHK_ERR_BIT: {description: "When SPI_MEM_ECC_BYTE_ERR is set, these bits show the error bit number of ECC byte.", bitOffset: 13, bitWidth: 3, access: read-only}
+      ECC_BYTE_ERR: {description: It records the first ECC byte error when SPI_FMEM_ECC_ERR_INT_EN/SPI_SMEM_ECC_ERR_INT_EN is set and accessed to flash/Ext_RAM. It is cleared by SPI_MEM_ECC_ERR_INT_CLR bit., bitOffset: 16, bitWidth: 1, access: read-only}
+      ECC_ERR_CNT: {description: "This bits show the error times of MSPI ECC read, including ECC byte error and data byte error. It is cleared by when SPI_MEM_ECC_ERR_INT_CLR bit is set.", bitOffset: 17, bitWidth: 8, access: read-only}
+  SPI_SMEM_AC:
+    description: MSPI external RAM ECC and SPI CS timing control register
+    addressOffset: 0xdc
+    resetValue: 0xb084
+    fields:
+      SPI_SMEM_CS_SETUP: {description: Set this bit to keep SPI_CS low when MSPI is in PREP state., bitOffset: 0, bitWidth: 1, access: read-write}
+      SPI_SMEM_CS_HOLD: {description: Set this bit to keep SPI_CS low when MSPI is in DONE state., bitOffset: 1, bitWidth: 1, access: read-write}
+      SPI_SMEM_CS_SETUP_TIME: {description: "(cycles-1) of PREP phase by SPI_CLK, which is the SPI_CS setup time. These bits are combined with SPI_MEM_CS_SETUP bit.", bitOffset: 2, bitWidth: 5, access: read-write}
+      SPI_SMEM_CS_HOLD_TIME: {description: "SPI Bus CS (SPI_CS) signal is delayed to inactive by SPI Bus clock (SPI_CLK), which is the SPI_CS hold time in non-ECC mode. These bits are combined with SPI_MEM_CS_HOLD bit.", bitOffset: 7, bitWidth: 5, access: read-write}
+      SPI_SMEM_ECC_CS_HOLD_TIME: {description: "SPI_SMEM_CS_HOLD_TIME + SPI_SMEM_ECC_CS_HOLD_TIME is the MSPI CS hold cycles in ECC mode when accesses to external RAM.", bitOffset: 12, bitWidth: 3, access: read-write}
+      SPI_SMEM_ECC_SKIP_PAGE_CORNER: {description: "1: MSPI skips page corner when accesses to external RAM. 0: Not skip page corner when accesses to external RAM.", bitOffset: 15, bitWidth: 1, access: read-write}
+      SPI_SMEM_ECC_16TO18_BYTE_EN: {description: Set this bit to enable MSPI ECC 16 bytes data with 2 ECC bytes mode when accesses to external RAM., bitOffset: 16, bitWidth: 1, access: read-write}
+      SPI_SMEM_ECC_ERR_INT_EN: {description: Set this bit to calculate the error times of MSPI ECC read when accesses to external RAM., bitOffset: 24, bitWidth: 1, access: read-write}
+      SPI_SMEM_CS_HOLD_DELAY: {description: "These bits are used to set the minimum CS high time tSHSL between SPI burst transfer when accesses to external RAM. tSHSL is (SPI_SMEM_CS_HOLD_DELAY[5:0] + 1) MSPI core clock cycles.", bitOffset: 25, bitWidth: 6, access: read-write}
+  DDR:
+    description: SPI0 flash DDR mode control register
+    addressOffset: 0xe0
+    resetValue: 0x3020
+    fields:
+      SPI_FMEM_DDR_EN: {description: "1: in ddr mode, 0 in sdr mode", bitOffset: 0, bitWidth: 1, access: read-write}
+      SPI_FMEM_VAR_DUMMY: {description: Set the bit to enable variable dummy cycle in DDR mode., bitOffset: 1, bitWidth: 1, access: read-write}
+      SPI_FMEM_DDR_RDAT_SWP: {description: Set the bit to reorder RX data of the word in DDR mode., bitOffset: 2, bitWidth: 1, access: read-write}
+      SPI_FMEM_DDR_WDAT_SWP: {description: Set the bit to swap TX data of a word in DDR mode., bitOffset: 3, bitWidth: 1, access: read-write}
+      SPI_FMEM_DDR_CMD_DIS: {description: the bit is used to disable dual edge in CMD phase when ddr mode., bitOffset: 4, bitWidth: 1, access: read-write}
+      SPI_FMEM_OUTMINBYTELEN: {description: It is the minimum output data length in the panda device., bitOffset: 5, bitWidth: 7, access: read-write}
+      SPI_FMEM_TX_DDR_MSK_EN: {description: "Set this bit to mask the first or the last byte in MSPI ECC DDR write mode, when accesses to flash.", bitOffset: 12, bitWidth: 1, access: read-write}
+      SPI_FMEM_RX_DDR_MSK_EN: {description: "Set this bit to mask the first or the last byte in MSPI ECC DDR read mode, when accesses to flash.", bitOffset: 13, bitWidth: 1, access: read-write}
+      SPI_FMEM_USR_DDR_DQS_THD: {description: The delay number of data strobe which from memory based on SPI_CLK., bitOffset: 14, bitWidth: 7, access: read-write}
+      SPI_FMEM_DDR_DQS_LOOP: {description: "1: Use internal signal as data strobe, the strobe can not be delayed by input timing module. 0: Use input SPI_DQS signal from PAD as data strobe, the strobe can be delayed by input timing module", bitOffset: 21, bitWidth: 1, access: read-write}
+      SPI_FMEM_DDR_DQS_LOOP_MODE: {description: "When SPI_FMEM_DDR_DQS_LOOP and SPI_FMEM_DDR_EN are set, 1: Use internal SPI_CLK as data strobe. 0: Use internal ~SPI_CLK as data strobe. Otherwise this bit is not active.", bitOffset: 22, bitWidth: 1, access: read-write}
+      SPI_FMEM_CLK_DIFF_EN: {description: "Set this bit to enable the differential SPI_CLK#.", bitOffset: 24, bitWidth: 1, access: read-write}
+      SPI_FMEM_HYPERBUS_MODE: {description: Set this bit to enable the SPI HyperBus mode., bitOffset: 25, bitWidth: 1, access: read-write}
+      SPI_FMEM_DQS_CA_IN: {description: Set this bit to enable the input of SPI_DQS signal in SPI phases of CMD and ADDR., bitOffset: 26, bitWidth: 1, access: read-write}
+      SPI_FMEM_HYPERBUS_DUMMY_2X: {description: "Set this bit to enable the vary dummy function in SPI HyperBus mode, when SPI0 accesses to flash or SPI1 accesses flash or sram.", bitOffset: 27, bitWidth: 1, access: read-write}
+      SPI_FMEM_CLK_DIFF_INV: {description: "Set this bit to invert SPI_DIFF when accesses to flash. .", bitOffset: 28, bitWidth: 1, access: read-write}
+      SPI_FMEM_OCTA_RAM_ADDR: {description: "Set this bit to enable octa_ram address out when accesses to flash, which means ADDR_OUT[31:0] = {spi_usr_addr_value[25:4], 6'd0, spi_usr_addr_value[3:1], 1'b0}.", bitOffset: 29, bitWidth: 1, access: read-write}
+      SPI_FMEM_HYPERBUS_CA: {description: "Set this bit to enable HyperRAM address out when accesses to flash, which means ADDR_OUT[31:0] = {spi_usr_addr_value[19:4], 13'd0, spi_usr_addr_value[3:1]}.", bitOffset: 30, bitWidth: 1, access: read-write}
+  SPI_SMEM_DDR:
+    description: SPI0 external RAM DDR mode control register
+    addressOffset: 0xe4
+    resetValue: 0x3020
+    fields:
+      EN: {description: "1: in ddr mode, 0 in sdr mode", bitOffset: 0, bitWidth: 1, access: read-write}
+      SPI_SMEM_VAR_DUMMY: {description: Set the bit to enable variable dummy cycle in spi ddr mode., bitOffset: 1, bitWidth: 1, access: read-write}
+      RDAT_SWP: {description: Set the bit to reorder rx data of the word in spi ddr mode., bitOffset: 2, bitWidth: 1, access: read-write}
+      WDAT_SWP: {description: Set the bit to reorder tx data of the word in spi ddr mode., bitOffset: 3, bitWidth: 1, access: read-write}
+      CMD_DIS: {description: the bit is used to disable dual edge in CMD phase when ddr mode., bitOffset: 4, bitWidth: 1, access: read-write}
+      SPI_SMEM_OUTMINBYTELEN: {description: It is the minimum output data length in the ddr psram., bitOffset: 5, bitWidth: 7, access: read-write}
+      SPI_SMEM_TX_DDR_MSK_EN: {description: "Set this bit to mask the first or the last byte in MSPI ECC DDR write mode, when accesses to external RAM.", bitOffset: 12, bitWidth: 1, access: read-write}
+      SPI_SMEM_RX_DDR_MSK_EN: {description: "Set this bit to mask the first or the last byte in MSPI ECC DDR read mode, when accesses to external RAM.", bitOffset: 13, bitWidth: 1, access: read-write}
+      SPI_SMEM_USR_DDR_DQS_THD: {description: The delay number of data strobe which from memory based on SPI_CLK., bitOffset: 14, bitWidth: 7, access: read-write}
+      DQS_LOOP: {description: "1: Use internal signal as data strobe, the strobe can not be delayed by input timing module. 0: Use input SPI_DQS signal from PAD as data strobe, the strobe can be delayed by input timing module", bitOffset: 21, bitWidth: 1, access: read-write}
+      DQS_LOOP_MODE: {description: "When SPI_SMEM_DDR_DQS_LOOP and SPI_SMEM_DDR_EN are set, 1: Use internal SPI_CLK as data strobe. 0: Use internal ~SPI_CLK as data strobe. Otherwise this bit is not active.", bitOffset: 22, bitWidth: 1, access: read-write}
+      SPI_SMEM_CLK_DIFF_EN: {description: "Set this bit to enable the differential SPI_CLK#.", bitOffset: 24, bitWidth: 1, access: read-write}
+      SPI_SMEM_HYPERBUS_MODE: {description: Set this bit to enable the SPI HyperBus mode., bitOffset: 25, bitWidth: 1, access: read-write}
+      SPI_SMEM_DQS_CA_IN: {description: Set this bit to enable the input of SPI_DQS signal in SPI phases of CMD and ADDR., bitOffset: 26, bitWidth: 1, access: read-write}
+      SPI_SMEM_HYPERBUS_DUMMY_2X: {description: "Set this bit to enable the vary dummy function in SPI HyperBus mode, when SPI0 accesses to flash or SPI1 accesses flash or sram.", bitOffset: 27, bitWidth: 1, access: read-write}
+      SPI_SMEM_CLK_DIFF_INV: {description: "Set this bit to invert SPI_DIFF when accesses to external RAM. .", bitOffset: 28, bitWidth: 1, access: read-write}
+      SPI_SMEM_OCTA_RAM_ADDR: {description: "Set this bit to enable octa_ram address out when accesses to external RAM, which means ADDR_OUT[31:0] = {spi_usr_addr_value[25:4], 6'd0, spi_usr_addr_value[3:1], 1'b0}.", bitOffset: 29, bitWidth: 1, access: read-write}
+      SPI_SMEM_HYPERBUS_CA: {description: "Set this bit to enable HyperRAM address out when accesses to external RAM, which means ADDR_OUT[31:0] = {spi_usr_addr_value[19:4], 13'd0, spi_usr_addr_value[3:1]}.", bitOffset: 30, bitWidth: 1, access: read-write}
+  CLOCK_GATE:
+    description: SPI0 clk_gate register
+    addressOffset: 0xe8
+    resetValue: 0x1
+    fields:
+      CLK_EN: {description: "Register clock gate enable signal. 1: Enable. 0: Disable.", bitOffset: 0, bitWidth: 1, access: read-write}
+  CORE_CLK_SEL:
+    description: SPI0 module clock select register
+    addressOffset: 0xec
+    fields:
+      CORE_CLK_SEL: {description: "When the digital system clock selects PLL clock and the frequency of PLL clock is 480MHz, the value of SPI_MEM_CORE_CLK_SEL: 0: SPI0/1 module clock (MSPI_CORE_CLK) is 80MHz. 1: MSPI_CORE_CLK is 120MHz. 2: MSPI_CORE_CLK is 160MHz. 3: MSPI_CORE_CLK is 240MHz. When the digital system clock selects PLL clock and the frequency of PLL clock is 320MHz, the value of SPI_MEM_CORE_CLK_SEL: 0: MSPI_CORE_CLK is 80MHz. 1: MSPI_CORE_CLK is 80MHz. 2: MSPI_CORE_CLK 160MHz. 3: Not used.", bitOffset: 0, bitWidth: 2, access: read-write}
+  INT_ENA:
+    description: SPI1 interrupt enable register
+    addressOffset: 0xf0
+    fields:
+      TOTAL_TRANS_END_INT_ENA: {description: The enable bit for SPI_MEM_TOTAL_TRANS_END_INT interrupt., bitOffset: 2, bitWidth: 1, access: read-write}
+      ECC_ERR_INT_ENA: {description: The enable bit for SPI_MEM_ECC_ERR_INT interrupt., bitOffset: 4, bitWidth: 1, access: read-write}
+  INT_CLR:
+    description: SPI1 interrupt clear register
+    addressOffset: 0xf4
+    access: write-only
+    fields:
+      TOTAL_TRANS_END_INT_CLR: {description: The clear bit for SPI_MEM_TOTAL_TRANS_END_INT interrupt., bitOffset: 2, bitWidth: 1, access: write-only}
+      ECC_ERR_INT_CLR: {description: The clear bit for SPI_MEM_ECC_ERR_INT interrupt. SPI_MEM_ECC_ERR_ADDR and SPI_MEM_ECC_ERR_CNT will be cleared by the pulse of this bit., bitOffset: 4, bitWidth: 1, access: write-only}
+  INT_RAW:
+    description: SPI1 interrupt raw register
+    addressOffset: 0xf8
+    fields:
+      TOTAL_TRANS_END_INT_RAW: {description: "The raw bit for SPI_MEM_TOTAL_TRANS_END_INT interrupt. 1: Triggered when SPI1 transfer is done and flash is already idle. When WRSR/PP/SE/BE/CE is sent and PES/PER command is sent, this bit is set when WRSR/PP/SE/BE/CE is success. 0: Others.", bitOffset: 2, bitWidth: 1, access: read-write}
+      ECC_ERR_INT_RAW: {description: "The raw bit for SPI_MEM_ECC_ERR_INT interrupt. When APB_CTRL_FECC_ERR_INT_EN is set and APB_CTRL_SECC_ERR_INT_EN is cleared, this bit is triggered when the error times of SPI0/1 ECC read flash are equal or bigger than APB_CTRL_ECC_ERR_INT_NUM. When APB_CTRL_FECC_ERR_INT_EN is cleared and APB_CTRL_SECC_ERR_INT_EN is set, this bit is triggered when the error times of SPI0/1 ECC read external RAM are equal or bigger than APB_CTRL_ECC_ERR_INT_NUM. When APB_CTRL_FECC_ERR_INT_EN and APB_CTRL_SECC_ERR_INT_EN are set, this bit is triggered when the total error times of SPI0/1 ECC read external RAM and flash are equal or bigger than APB_CTRL_ECC_ERR_INT_NUM. When APB_CTRL_FECC_ERR_INT_EN and APB_CTRL_SECC_ERR_INT_EN are cleared, this bit will not be triggered.", bitOffset: 4, bitWidth: 1, access: read-write}
+  INT_ST:
+    description: SPI1 interrupt status register
+    addressOffset: 0xfc
+    access: read-only
+    fields:
+      TOTAL_TRANS_END_INT_ST: {description: The status bit for SPI_MEM_TOTAL_TRANS_END_INT interrupt., bitOffset: 2, bitWidth: 1, access: read-only}
+      ECC_ERR_INT_ST: {description: The status bit for SPI_MEM_ECC_ERR_INT interrupt., bitOffset: 4, bitWidth: 1, access: read-only}
+  DATE:
+    description: SPI0 version control register
+    addressOffset: 0x3fc
+    resetValue: 0x2101040
+    fields:
+      SPI_SMEM_SPICLK_FUN_DRV: {description: "The driver of SPI_CLK PAD is controlled by the bits SPI_SMEM_SPICLK_FUN_DRV[1:0] when the bit SPI_SPICLK_PAD_DRV_CTL_EN is set and MSPI accesses to external RAM.", bitOffset: 0, bitWidth: 2, access: read-write}
+      SPI_FMEM_SPICLK_FUN_DRV: {description: "The driver of SPI_CLK PAD is controlled by the bits SPI_FMEM_SPICLK_FUN_DRV[1:0] when the bit SPI_SPICLK_PAD_DRV_CTL_EN is set and MSPI accesses to flash.", bitOffset: 2, bitWidth: 2, access: read-write}
+      SPI_SPICLK_PAD_DRV_CTL_EN: {description: "SPI_CLK PAD driver control signal. 1: The driver of SPI_CLK PAD is controlled by the bits SPI_FMEM_SPICLK_FUN_DRV[1:0] and SPI_SMEM_SPICLK_FUN_DRV[1:0]. 0: The driver of SPI_CLK PAD is controlled by the bits IO_MUX_FUNC_DRV[1:0] of SPICLK PAD.", bitOffset: 4, bitWidth: 1, access: read-write}
+      DATE: {description: SPI register version., bitOffset: 5, bitWidth: 23, access: read-write}

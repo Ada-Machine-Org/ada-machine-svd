@@ -1,0 +1,56 @@
+# SPDX-License-Identifier: Apache-2.0
+# Made by tools/import_svd.py. Do not edit: corrections go into patches/.
+_add:
+  C_MEM[%s]: {dim: 396, dimIncrement: 0x4, description: Memory C, addressOffset: 0x0}
+  IV_%s:
+    dim: 4
+    dimIncrement: 0x4
+    description: IV block data
+    addressOffset: 0x630
+    fields:
+      IV: {description: Stores IV block data, bitOffset: 0, bitWidth: 32, access: read-write}
+  X_MEM[%s]: {dim: 128, dimIncrement: 0x4, description: Memory X, addressOffset: 0x800}
+  Z_MEM[%s]: {dim: 128, dimIncrement: 0x4, description: Memory Z, addressOffset: 0xa00}
+  SET_START:
+    description: Activates the DS peripheral
+    addressOffset: 0xe00
+    access: write-only
+    fields:
+      SET_START: {description: Write 1 to this register to active the DS peripheral, bitOffset: 0, bitWidth: 1, access: write-only}
+  SET_ME:
+    description: Starts DS operation
+    addressOffset: 0xe04
+    access: write-only
+    fields:
+      SET_ME: {description: Write 1 to this register to start DS operation., bitOffset: 0, bitWidth: 1, access: write-only}
+  SET_FINISH:
+    description: Ends DS operation
+    addressOffset: 0xe08
+    access: write-only
+    fields:
+      SET_FINISH: {description: Write 1 to this register to end DS operation., bitOffset: 0, bitWidth: 1, access: write-only}
+  QUERY_BUSY:
+    description: Status of the DS perihperal
+    addressOffset: 0xe0c
+    access: read-only
+    fields:
+      QUERY_BUSY: {description: "Stores the status of the DS peripheral. 1: The DS peripheral is busy. 0: The DS peripheral is idle.", bitOffset: 0, bitWidth: 1, access: read-only}
+  QUERY_KEY_WRONG:
+    description: Checks the reason why DS_KEY is not ready
+    addressOffset: 0xe10
+    access: read-only
+    fields:
+      QUERY_KEY_WRONG: {description: "1-15: HMAC was activated, but the DS peripheral did not successfully receive the DS_KEY from the HMAC peripheral. (The biggest value is 15). 0: HMAC is not activated.", bitOffset: 0, bitWidth: 4, access: read-only}
+  QUERY_CHECK:
+    description: Queries DS check result
+    addressOffset: 0xe14
+    access: read-only
+    fields:
+      MD_ERROR: {description: "MD checkout result. 1: The MD check fails. 0: The MD check passes.", bitOffset: 0, bitWidth: 1, access: read-only}
+      PADDING_BAD: {description: "padding checkout result. 1: The padding check fails. 0: The padding check passes.", bitOffset: 1, bitWidth: 1, access: read-only}
+  DATE:
+    description: DS version control register
+    addressOffset: 0xe20
+    resetValue: 0x20191217
+    fields:
+      DATE: {description: ds version information, bitOffset: 0, bitWidth: 30, access: read-write}

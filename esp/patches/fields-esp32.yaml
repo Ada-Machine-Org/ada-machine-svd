@@ -1,0 +1,66 @@
+# SPDX-License-Identifier: Apache-2.0
+# source: ESP-IDF v5.5.2 (30aaf645): soc/*_reg.h of the ESP32. Where the SVD has a field for the whole and others for
+#   its parts, or one meaning beside another, only one of them stays. DPORT_WIFI_CLK_EN: the masks for Wi-Fi and
+#   Bluetooth have gaps, so here are the single bits. What the SVD has in GPIO_CPUSDIO_INT1, and RTC_MEM_* in
+#   RTC_CNTL_BROWN_OUT, belongs to other registers.
+# status: unverified
+# owner: Ada-Machine-Org
+# devices: esp32
+DPORT:
+  WIFI_CLK_EN:
+    _delete: ["WIFI_CLK_*"]
+    _add:
+      WIFI_CLK_SDIOSLAVE_EN: {description: SDIO slave clock, bitOffset: 4, bitWidth: 1}
+      BT_BASEBAND_EN: {description: Bluetooth baseband clock, bitOffset: 11, bitWidth: 1}
+      WIFI_CLK_SDIO_HOST_EN: {description: SDIO host clock, bitOffset: 13, bitWidth: 1}
+      WIFI_CLK_EMAC_EN: {description: Ethernet clock, bitOffset: 14, bitWidth: 1}
+      WIFI_CLK_RNG_EN: {description: Random number generator clock, bitOffset: 15, bitWidth: 1}
+      BT_LC_EN: {description: Bluetooth link controller clock, bitOffset: 16, bitWidth: 2}
+  PRO_DCACHE_DBUG0:
+    _delete: [PRO_SLAVE_WDATA]
+  APP_DCACHE_DBUG0:
+    _delete: [APP_SLAVE_WDATA]
+  PRO_DCACHE_DBUG3:
+    _delete: [PRO_CPU_DISABLED_CACHE_IA]
+    _modify:
+      "PRO_CPU_DISABLED_CACHE_IA_*": {access: read-only}
+  APP_DCACHE_DBUG3:
+    _delete: [APP_CPU_DISABLED_CACHE_IA]
+    _modify:
+      "APP_CPU_DISABLED_CACHE_IA_*": {access: read-only}
+  "PRO_CPU_RECORD_PDEBUGINST":
+    _delete: ["RECORD_PRO_PDEBUGINST"]
+    _modify:
+      "RECORD_PDEBUGINST_*": {access: read-only}
+  "PRO_CPU_RECORD_PDEBUGSTATUS":
+    _delete: ["RECORD_PDEBUGSTATUS_*"]
+  "PRO_CPU_RECORD_PDEBUGDATA":
+    _delete: ["RECORD_PDEBUGDATA_*"]
+  "PRO_CPU_RECORD_PDEBUGLS0STAT":
+    _delete: ["RECORD_PRO_PDEBUGLS0STAT"]
+    _modify:
+      "RECORD_PDEBUGLS0STAT_*": {access: read-only}
+  CACHE_IA_INT_EN:
+    _delete: [CACHE_IA_INT_EN]
+GPIO:
+  CPUSDIO_INT1:
+    _delete: ["PIN_*"]
+PCNT:
+  "U%s_STATUS":
+    _delete: ["CORE_STATUS_U*"]
+    _modify:
+      "*": {access: read-only}
+RMT:
+  "CH%sSTATUS":
+    _delete: [STATUS]
+RTC_CNTL:
+  LOW_POWER_ST:
+    _delete: [LOW_POWER_DIAG0]
+  BROWN_OUT:
+    _delete: ["RTC_MEM_*"]
+SENS:
+  SAR_MEAS_WAIT2:
+    _delete: [FORCE_XPD_SAR_SW]
+"UART?":
+  MEM_RX_STATUS:
+    _delete: [MEM_RX_STATUS]

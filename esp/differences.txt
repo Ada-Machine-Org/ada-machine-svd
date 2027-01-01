@@ -1,0 +1,266 @@
+# Where the SVDs of the ESPs differ from the headers of ESP-IDF, and why. Each # stands for a number.
+# Made with tools/check_esp_idf.py, which fails if there is another one.
+# The reasons come from comparing the two: the reference manuals were not at hand.
+
+# emac_mac_struct.h lacks a word before emaccstatus: its comment says 0x10d4 for the word before it, which makes 0x10D8,
+# as in the SVD, but the struct puts it at 0x10D4
+EMAC_MAC.EMACCSTATUS: only the SVD has LINK_MODE [0:0], LINK_SPEED [2:1], JABBER_TIMEOUT [4:4]: esp32
+EMAC_MAC.EMACCSTATUS: only the header has EMACWDOGTO_WDOGTO [13:0], EMACWDOGTO_PWDOGEN [16:16]: esp32
+EMAC_MAC.EMACWDOGTO: not in the header: esp32
+EMAC_MAC: only the header has EMACADDR_EMACADDRHIGH EMACADDR_EMACADDRLOW EMACCSTATUS: esp32
+
+# A macro of the header makes more registers than there are, or only the first one of several. The header of the
+# ESP32-S3 also has the SDIO slave, which the SVD does not have
+FLASH_ENCRYPTION.BUFFER_#: not in the header: esp32
+FRC_TIMER: only the header has FRC_TIMER_ALARM FRC_TIMER_LOAD FRC_TIMER_COUNT FRC_TIMER_CTRL FRC_TIMER_INT: esp32
+FRC_TIMER: the header has no fields for TIMER_LOAD TIMER_COUNT TIMER_CTRL TIMER#_LOAD TIMER#_COUNT TIMER#_CTRL: esp32
+RTC_I#C: only the header has RTC_I#C_CMD: esp32
+nowhere: only the header has HINF_CFG_DATA# HINF_CIS_CONF# HINF_DATE HOST_SLCHOST_FUNC#_# HOST_SLCHOST_GPIO_STATUS# HOST_SLCHOST_GPIO_IN# HOST_SLC#HOST_TOKEN_RDATA HOST_SLC#_HOST_PF HOST_SLC#HOST_INT_RAW HOST_SLC#HOST_INT_ST HOST_SLCHOST_PKT_LEN HOST_SLCHOST_STATE_W# HOST_SLCHOST_CONF_W# HOST_SLCHOST_WIN_CMD HOST_SLCHOST_PKT_LEN# HOST_SLCHOST_CHECK_SUM# HOST_SLC#HOST_TOKEN_WDATA HOST_SLCHOST_TOKEN_CON HOST_SLC#HOST_INT_CLR HOST_SLC#HOST_FUNC#_INT_ENA HOST_SLC#HOST_INT_ENA HOST_SLC#HOST_RX_INFOR HOST_SLC#HOST_LEN_WD HOST_SLC_APBWIN_WDATA HOST_SLC_APBWIN_CONF HOST_SLC_APBWIN_RDATA HOST_SLCHOST_RDCLR# HOST_SLC#HOST_INT_ENA# HOST_SLCHOSTDATE HOST_SLCHOSTID HOST_SLCHOST_CONF HOST_SLCHOST_INF_ST: esp32s3
+
+# RO is right for what comes out of the FIFO, but writing to the same address fills the other one: uart_ll_write_txfifo
+# and i2c_ll_write_txfifo do it. For RMT only the SVD says so
+I#C#.DATA.FIFO_RDATA: read-write, in the header RO: esp32c3 esp32s3
+RMT.CH#DATA.DATA: read-write, in the header RO: esp32s3
+UART#.FIFO.RXFIFO_RD_BYTE: read-write, in the header RO: esp32 esp32c3 esp32s3
+
+# The header has the address, but no fields that belong to it: the accelerators, the memories, and the pins, whose
+# fields are the same for all and defined without a register
+AES: the header has no fields for KEY# TEXT_IN# TEXT_OUT# MODE TRIGGER STATE DMA_ENABLE BLOCK_MODE BLOCK_NUM INC_SEL AAD_BLOCK_NUM REMAINDER_BIT_NUM CONTINUE INT_CLR INT_ENA DATE DMA_EXIT: esp32s3
+AES: the header has no fields for KEY_# TEXT_IN_# TEXT_OUT_# MODE ENDIAN TRIGGER STATE DMA_ENABLE BLOCK_MODE BLOCK_NUM INC_SEL AAD_BLOCK_NUM REMAINDER_BIT_NUM CONTINUE INT_CLEAR INT_ENA DATE DMA_EXIT: esp32c3
+AES: the header has no fields for START IDLE MODE KEY# TEXT# ENDIAN: esp32
+DPORT: the header has no fields for CORE_RST_EN: esp32
+DS: the header has no fields for IV_# SET_START SET_ME SET_FINISH QUERY_BUSY QUERY_KEY_WRONG QUERY_CHECK DATE: esp32s3
+DS: the header has no fields for SET_START SET_CONTINUE SET_FINISH QUERY_BUSY QUERY_KEY_WRONG QUERY_CHECK DATE: esp32c3
+FLASH_ENCRYPTION: the header has no fields for BUFFER_# START ADDRESS DONE: esp32
+HMAC: the header has no fields for SET_START SET_PARA_PURPOSE SET_PARA_KEY SET_PARA_FINISH SET_MESSAGE_ONE SET_MESSAGE_ING SET_MESSAGE_END SET_RESULT_FINISH SET_INVALIDATE_DS QUERY_ERROR QUERY_BUSY SET_MESSAGE_PAD ONE_BLOCK SOFT_JTAG_CTRL WR_JTAG: esp32c3 esp32s3
+I#C#: the header has no fields for TXFIFO_START_ADDR RXFIFO_START_ADDR: esp32c3
+I#C_ANA_MST: the header has no fields for ANA_CONFIG: esp32
+I#C_ANA_MST: the header has no fields for ANA_CONFIG ANA_CONFIG#: esp32c3 esp32s3
+IO_MUX: the header has no fields for GPIO#: esp32
+IO_MUX: the header has no fields for GPIO# DATE: esp32c3 esp32s3
+MMU_TABLE: the header has no fields for ENTRY#: esp32 esp32c3 esp32s3
+RMT: the header has no fields for CH#DATA: esp32 esp32c3
+RSA: the header has no fields for M_PRIME MODE CLEAN MODEXP_START MODMULT_START MULT_START IDLE CLEAR_INTERRUPT CONSTANT_TIME SEARCH_ENABLE SEARCH_POS INTERRUPT_ENA: esp32s3
+RSA: the header has no fields for M_PRIME MODE QUERY_CLEAN SET_START_MODEXP SET_START_MODMULT SET_START_MULT QUERY_IDLE INT_CLR CONSTANT_TIME SEARCH_ENABLE SEARCH_POS INT_ENA: esp32c3
+RSA: the header has no fields for M_PRIME MODEXP_MODE MODEXP_START MULT_MODE MULT_START INTERRUPT CLEAN: esp32
+SDHOST: the header has no fields for CTRL CLKDIV CLKSRC CLKENA TMOUT CTYPE BLKSIZ BYTCNT INTMASK CMDARG CMD RESP# MINTSTS RINTSTS STATUS FIFOTH CDETECT WRTPRT TCBCNT TBBCNT DEBNCE USRID VERID HCON UHS RST_N BMOD PLDMND DBADDR IDSTS IDINTEN DSCADDR BUFADDR CARDTHRCTL EMMCDDR ENSHIFT CLK_EDGE_SEL: esp32 esp32s3
+SHA: the header has no fields for MODE DMA_BLOCK_NUM START CONTINUE BUSY DMA_START DMA_CONTINUE CLEAR_IRQ IRQ_ENA DATE: esp32c3
+SHA: the header has no fields for MODE T_STRING T_LENGTH DMA_BLOCK_NUM START CONTINUE BUSY DMA_START DMA_CONTINUE CLEAR_IRQ IRQ_ENA: esp32s3
+SHA: the header has no fields for TEXT# SHA#_START SHA#_CONTINUE SHA#_LOAD SHA#_BUSY: esp32
+XTS_AES: the header has no fields for PLAIN_# LINESIZE DESTINATION PHYSICAL_ADDRESS TRIGGER RELEASE DESTROY STATE DATE: esp32s3
+
+# spi_mem_reg.h has all registers for SPI0 and for SPI1, though each one has only some of them
+SPI#.CACHE_FCTRL: only the header has SPI_MEM_CACHE_REQ_EN [0:0], SPI_MEM_CACHE_FLASH_USR_CMD [2:2]: esp32c3 esp32s3
+SPI#.CTRL#: only the header has SPI_MEM_CS_HOLD_DLY_RES [11:2]: esp32s3
+SPI#.CTRL#: only the header has SPI_MEM_CS_HOLD_DLY_RES [11:2], SPI_MEM_RXFIFO_WFULL_ERR [31:31]: esp32c3
+SPI#.CTRL#: only the header has SPI_MEM_CS_SETUP_TIME [4:0], SPI_MEM_CS_HOLD_TIME [9:5], SPI_MEM_CS_HOLD_DELAY [30:25]: esp32c3
+SPI#.CTRL#: only the header has SPI_MEM_CS_SETUP_TIME [4:0], SPI_MEM_CS_HOLD_TIME [9:5], SPI_MEM_ECC_CS_HOLD_TIME [12:10], SPI_MEM_ECC_SKIP_PAGE_CORNER [13:13], SPI_MEM_ECC_#TO#_BYTE_EN [14:14], SPI_MEM_CS_HOLD_DELAY [30:25]: esp32s3
+SPI#.CTRL#: only the header has SPI_MEM_RXFIFO_RST [30:30]: esp32s3
+SPI#.CTRL#: only the header has SPI_MEM_RXFIFO_RST [30:30], SPI_MEM_RXFIFO_WFULL_ERR [31:31]: esp32c3
+SPI#.CTRL: only the header has SPI_MEM_FCS_CRC_EN [10:10], SPI_MEM_TX_CRC_EN [11:11], SPI_MEM_RESANDRES [15:15], SPI_MEM_WRSR_#B [22:22]: esp32c3 esp32s3
+SPI#.DATE: only the SVD has DATE [27:0]: esp32s3
+SPI#.DATE: only the header has SPI_MEM_SPI_SMEM_SPICLK_FUN_DRV [1:0], SPI_MEM_SPI_FMEM_SPICLK_FUN_DRV [3:2], SPI_MEM_SPICLK_PAD_DRV_CTL_EN [4:4], SPI_MEM_DATE [27:5]: esp32s3
+SPI#.DDR: only the header has SPI_MEM_SPI_FMEM_TX_DDR_MSK_EN [12:12], SPI_MEM_SPI_FMEM_RX_DDR_MSK_EN [13:13]: esp32s3
+SPI#.INT_CLR: only the header has SPI_MEM_ECC_ERR_INT_CLR [4:4]: esp32s3
+SPI#.INT_CLR: only the header has SPI_MEM_PER_END_INT_CLR [0:0], SPI_MEM_PES_END_INT_CLR [1:1], SPI_MEM_BROWN_OUT_INT_CLR [3:3]: esp32s3
+SPI#.INT_ENA: only the header has SPI_MEM_ECC_ERR_INT_ENA [4:4]: esp32s3
+SPI#.INT_ENA: only the header has SPI_MEM_PER_END_INT_ENA [0:0], SPI_MEM_PES_END_INT_ENA [1:1], SPI_MEM_BROWN_OUT_INT_ENA [3:3]: esp32s3
+SPI#.INT_RAW: only the header has SPI_MEM_ECC_ERR_INT_RAW [4:4]: esp32s3
+SPI#.INT_RAW: only the header has SPI_MEM_PER_END_INT_RAW [0:0], SPI_MEM_PES_END_INT_RAW [1:1], SPI_MEM_BROWN_OUT_INT_RAW [3:3]: esp32s3
+SPI#.INT_ST: only the header has SPI_MEM_ECC_ERR_INT_ST [4:4]: esp32s3
+SPI#.INT_ST: only the header has SPI_MEM_PER_END_INT_ST [0:0], SPI_MEM_PES_END_INT_ST [1:1], SPI_MEM_BROWN_OUT_INT_ST [3:3]: esp32s3
+SPI#.MISC: only the header has SPI_MEM_CS#_DIS [0:0], SPI_MEM_CS#_DIS [1:1], SPI_MEM_AUTO_PER [11:11]: esp32s3
+SPI#.MISC: only the header has SPI_MEM_CS#_DIS [0:0], SPI_MEM_CS#_DIS [1:1], SPI_MEM_TRANS_END_INT_ENA [2:2]: esp32c3
+SPI#.MISC: only the header has SPI_MEM_FSUB_PIN [7:7], SPI_MEM_SSUB_PIN [8:8]: esp32s3
+SPI#.MISC: only the header has SPI_MEM_TRANS_END_INT_ENA [2:2], SPI_MEM_CSPI_ST_TRANS_END [3:3], SPI_MEM_CSPI_ST_TRANS_END_INT_ENA [4:4], SPI_MEM_SLV_ST_TRANS_END [5:5], SPI_MEM_SLV_ST_TRANS_END_INT_ENA [6:6]: esp32c3
+SPI#.RD_STATUS: only the header has SPI_MEM_STATUS [15:0]: esp32c3 esp32s3
+SPI#.TIMING_CALI: only the header has SPI_MEM_TIMING_CLK_ENA [0:0]: esp32c3 esp32s3
+SPI#.USER: only the header has SPI_MEM_CS_HOLD [6:6], SPI_MEM_CS_SETUP [7:7]: esp32c3 esp32s3
+SPI#.USER: only the header has SPI_MEM_FWRITE_DUAL [12:12], SPI_MEM_FWRITE_QUAD [13:13], SPI_MEM_FWRITE_DIO [14:14], SPI_MEM_FWRITE_QIO [15:15], SPI_MEM_USR_MISO_HIGHPART [24:24], SPI_MEM_USR_MOSI_HIGHPART [25:25], SPI_MEM_USR_MOSI [27:27], SPI_MEM_USR_MISO [28:28], SPI_MEM_USR_ADDR [30:30], SPI_MEM_USR_COMMAND [31:31]: esp32c3 esp32s3
+SPI#: only the header has SPI_MEM_CACHE_SCTRL SPI_MEM_SRAM_CMD SPI_MEM_SRAM_DRD_CMD SPI_MEM_SRAM_DWR_CMD SPI_MEM_SRAM_CLK SPI_MEM_DIN_MODE SPI_MEM_DIN_NUM SPI_MEM_DOUT_MODE SPI_MEM_SPI_SMEM_TIMING_CALI SPI_MEM_SPI_SMEM_DIN_MODE SPI_MEM_SPI_SMEM_DIN_NUM SPI_MEM_SPI_SMEM_DOUT_MODE SPI_MEM_ECC_CTRL SPI_MEM_ECC_ERR_ADDR SPI_MEM_ECC_ERR_BIT SPI_MEM_SPI_SMEM_AC SPI_MEM_SPI_SMEM_DDR SPI_MEM_CORE_CLK_SEL: esp32s3
+SPI#: only the header has SPI_MEM_CMD SPI_MEM_ADDR SPI_MEM_MOSI_DLEN SPI_MEM_MISO_DLEN SPI_MEM_TX_CRC SPI_MEM_W# SPI_MEM_FLASH_WAITI_CTRL SPI_MEM_FLASH_SUS_CMD SPI_MEM_FLASH_SUS_CTRL SPI_MEM_SUS_STATUS: esp32s3
+SPI#: only the header has SPI_MEM_CMD SPI_MEM_ADDR SPI_MEM_MOSI_DLEN SPI_MEM_MISO_DLEN SPI_MEM_TX_CRC SPI_MEM_W# SPI_MEM_FLASH_WAITI_CTRL SPI_MEM_FLASH_SUS_CTRL SPI_MEM_FLASH_SUS_CMD SPI_MEM_SUS_STATUS SPI_MEM_INT_ENA SPI_MEM_INT_CLR SPI_MEM_INT_RAW SPI_MEM_INT_ST: esp32c3
+SPI#: only the header has SPI_MEM_FSM SPI_MEM_DIN_MODE SPI_MEM_DIN_NUM SPI_MEM_DOUT_MODE SPI_MEM_CORE_CLK_SEL: esp32c3
+
+# Another version of the chip, or a mistake in one of the two. In the header of the ESP32-C3, all fields of the DMA
+# controller are 0 after a reset, but in that of the ESP32-S3, the same ones are as in the SVD
+ASSIST_DEBUG.CORE_#_SP_UNSTABLE.CORE_#_SP_UNSTABLE: 0xb after a reset, in the header 8'b0: esp32s3
+DMA.INFIFO_STATUS_CH#.INFIFO_EMPTY: 0x1 after a reset, in the header 0: esp32c3
+DMA.INFIFO_STATUS_CH#.INFIFO_FULL: 0x1 after a reset, in the header 0: esp32c3
+DMA.INFIFO_STATUS_CH#.IN_REMAIN_UNDER_#B: 0x1 after a reset, in the header 0: esp32c3
+DMA.IN_LINK_CH#.INLINK_AUTO_RET: 0x1 after a reset, in the header 0: esp32c3
+DMA.IN_LINK_CH#.INLINK_PARK: 0x1 after a reset, in the header 0: esp32c3
+DMA.OUTFIFO_STATUS_CH#.OUTFIFO_EMPTY: 0x1 after a reset, in the header 0: esp32c3
+DMA.OUTFIFO_STATUS_CH#.OUT_REMAIN_UNDER_#B: 0x1 after a reset, in the header 0: esp32c3
+DMA.OUT_CONF#_CH#.OUT_EOF_MODE: 0x1 after a reset, in the header 0: esp32c3
+DMA.OUT_LINK_CH#.OUTLINK_PARK: 0x1 after a reset, in the header 0: esp32c3
+EXTMEM.CACHE_STATE.DCACHE_STATE: 0x0 after a reset, in the header 12'h001: esp32s3
+EXTMEM.CACHE_STATE.ICACHE_STATE: 0x0 after a reset, in the header 12'h001: esp32s3
+I#S#.DATE.DATE: 0x2007220 after a reset, in the header 28'h2003230: esp32c3
+MCPWM#.VERSION.DATE: 0x1509110 after a reset, in the header 34632240: esp32s3
+PCNT.CTRL.CNT_RST_U#: 0x0 after a reset, in the header 1: esp32s3
+RTC_CNTL.REG.FORCE_PU: 0x0 after a reset, in the header 1'd1: esp32
+RTC_CNTL.SWD_WPROTECT.SWD_WKEY: 0x0 after a reset, in the header 32'h8f1d312a: esp32c3
+RTC_CNTL.WDTWPROTECT.WDT_WKEY: 0x0 after a reset, in the header 32'h50d83aa1: esp32c3
+SPI#.DATE.DATE: 0x2007130 after a reset, in the header 28'h2007170: esp32c3
+SPI#.SLAVE.INT_EN: 0x1 after a reset, in the header 5'b1_0000: esp32
+
+# The header has R/W for these, but USB_DWC_LL_HPRT_W1C_MSK in hal/usb_dwc_ll.h says that writing 1 clears them
+USB#.HPRT.PRTCONNDET: writing is oneToClear, after the header None: esp32s3
+USB#.HPRT.PRTENA: writing is oneToClear, after the header None: esp32s3
+USB#.HPRT.PRTENCHNG: writing is oneToClear, after the header None: esp32s3
+USB#.HPRT.PRTOVRCURRCHNG: writing is oneToClear, after the header None: esp32s3
+
+# The header of the ESP32-C3 has no base for it, and interrupts.h only one UHCI
+UHCI1: not the base of one in the header: esp32c3
+
+# Dates, and what the headers leave out
+AES.H_MEM#: not in the header: esp32s3
+AES.J#_MEM#: not in the header: esp32s3
+AES.T#_MEM#: not in the header: esp32s3
+DMA.AHB_TEST: not in the header: esp32c3
+HMAC.DATE: not in the header: esp32s3
+RSA.DATE: not in the header: esp32c3 esp32s3
+SDHOST.BUFFIFO: not in the header: esp32 esp32s3
+SHA.DATE: not in the header: esp32s3
+SHA.T_LENGTH: not in the header: esp32c3
+SHA.T_STRING: not in the header: esp32c3
+USB#.HCDMAB#: not in the header: esp32s3
+
+# Another name for the same interrupt
+interrupt MCPWM0: PWM0 in the header: esp32 esp32s3
+interrupt MCPWM1: PWM1 in the header: esp32 esp32s3
+interrupt TWAI0: TWAI in the header: esp32 esp32c3 esp32s3
+interrupt USB_DEVICE: USB_SERIAL_JTAG in the header: esp32c3 esp32s3
+interrupt WIFI_NMI: WIFI_MAC_NMI in the header: esp32 esp32s3
+
+# The names of these are one block apart. Which ones are right is not known
+EFUSE.RD_RS_ERR#.KEY#_FAIL: EFUSE_USR_DATA_FAIL in the header: esp32c3
+EFUSE.RD_RS_ERR#.MAC_SPI_#M_FAIL: EFUSE_RESERVED_FAIL in the header: esp32c3
+EFUSE.RD_RS_ERR#.SYS_PART#_FAIL: EFUSE_KEY#_FAIL in the header: esp32c3
+EFUSE.RD_RS_ERR#.SYS_PART#_FAIL: EFUSE_MAC_SPI_#M_FAIL in the header: esp32c3
+EFUSE.RD_RS_ERR#.USR_DATA_FAIL: EFUSE_SYS_PART#_FAIL in the header: esp32c3
+
+# The SVD takes these for states of the processor, which nobody writes
+ASSIST_DEBUG.CORE_#_AREA_PC.CORE_#_AREA_PC: read-only, in the header R/W: esp32s3
+ASSIST_DEBUG.CORE_#_AREA_SP.CORE_#_AREA_SP: read-only, in the header R/W: esp32s3
+
+# Another name for the same thing. VREFH and VREFL are exchanged in the header of the ESP32-C3, not in that of the S3
+AES.REMAINDER_BIT_NUM: AES_BIT_VALID_NUM in the header: esp32c3 esp32s3
+APB_SARADC.SAR#DATA_STATUS: APB_SARADC_#_DATA_STATUS in the header: esp32c3
+ASSIST_DEBUG.C#RE_#_DEBUG_MODE: ASSIST_DEBUG_CORE_#_DEBUG_MODE in the header: esp32c3
+ASSIST_DEBUG.C#RE_#_LASTPC_BEFORE_EXCEPTION: ASSIST_DEBUG_CORE_#_LASTPC_BEFORE_EXCEPTION in the header: esp32c3
+ASSIST_DEBUG.CORE_#_INTR_ENA.CORE_#_AREA_DRAM#_#_RD_INTR_ENA: ASSIST_DEBUG_CORE_#_AREA_DRAM#_#_RD_RLS in the header: esp32c3 esp32s3
+ASSIST_DEBUG.CORE_#_INTR_ENA.CORE_#_AREA_DRAM#_#_WR_INTR_ENA: ASSIST_DEBUG_CORE_#_AREA_DRAM#_#_WR_RLS in the header: esp32c3 esp32s3
+ASSIST_DEBUG.CORE_#_INTR_ENA.CORE_#_AREA_PIF_#_RD_INTR_ENA: ASSIST_DEBUG_CORE_#_AREA_PIF_#_RD_RLS in the header: esp32c3 esp32s3
+ASSIST_DEBUG.CORE_#_INTR_ENA.CORE_#_AREA_PIF_#_WR_INTR_ENA: ASSIST_DEBUG_CORE_#_AREA_PIF_#_WR_RLS in the header: esp32c3 esp32s3
+ASSIST_DEBUG.CORE_#_INTR_ENA.CORE_#_DRAM#_EXCEPTION_MONITOR_INTR_ENA: ASSIST_DEBUG_CORE_#_DRAM#_EXCEPTION_MONITOR_RLS in the header: esp32s3
+ASSIST_DEBUG.CORE_#_INTR_ENA.CORE_#_IRAM#_EXCEPTION_MONITOR_INTR_ENA: ASSIST_DEBUG_CORE_#_IRAM#_EXCEPTION_MONITOR_RLS in the header: esp32s3
+ASSIST_DEBUG.CORE_#_INTR_ENA.CORE_#_SP_SPILL_MAX_INTR_ENA: ASSIST_DEBUG_CORE_#_SP_SPILL_MAX_RLS in the header: esp32c3 esp32s3
+ASSIST_DEBUG.CORE_#_INTR_ENA.CORE_#_SP_SPILL_MIN_INTR_ENA: ASSIST_DEBUG_CORE_#_SP_SPILL_MIN_RLS in the header: esp32c3 esp32s3
+ASSIST_DEBUG.CORE_#_MONTR_ENA: ASSIST_DEBUG_CORE_#_INTERRUPT_ENA in the header: esp32s3
+ASSIST_DEBUG.CORE_#_MONTR_ENA: ASSIST_DEBUG_CORE_#_INTR_ENA in the header: esp32c3
+DS.BOX_MEM#: DS_C_BOX in the header: esp32c3
+DS.C_MEM#: DS_C_BOX in the header: esp32s3
+DS.C_MEM#: DS_C_M in the header: esp32s3
+DS.C_MEM#: DS_C_RB in the header: esp32s3
+DS.M_MEM#: DS_C_M in the header: esp32c3
+DS.RB_MEM#: DS_C_RB in the header: esp32c3
+DS.SET_CONTINUE: DS_SET_ME in the header: esp32c3
+DS.Y_MEM#: DS_C DS_C_Y in the header: esp32c3
+EFUSE.RD_REPEAT_DATA#.DIS_CAN: EFUSE_DIS_TWAI in the header: esp32c3 esp32s3
+EFUSE.RD_REPEAT_DATA#.DIS_LEGACY_SPI_BOOT: EFUSE_DIS_DIRECT_BOOT in the header: esp32c3 esp32s3
+EFUSE.RD_REPEAT_DATA#.DIS_USB_DEVICE: EFUSE_DIS_USB_SERIAL_JTAG in the header: esp32c3 esp32s3
+EFUSE.RD_REPEAT_DATA#.RPT#_RESERVED#: EFUSE_DIS_USB_OTG_DOWNLOAD_MODE in the header: esp32s3
+EFUSE.RD_REPEAT_DATA#.UART_PRINT_CHANNEL: EFUSE_DIS_USB_SERIAL_JTAG_ROM_PRINT in the header: esp32c3 esp32s3
+EFUSE.RD_SYS_PART#_DATA#.SYS_DATA_PART#_#: EFUSE_OPTIONAL_UNIQUE_ID in the header: esp32c3 esp32s3
+EFUSE.RD_SYS_PART#_DATA#.SYS_DATA_PART#_#: EFUSE_OPTIONAL_UNIQUE_ID_# in the header: esp32c3 esp32s3
+GPIO.IN#.DATA_NEXT: GPIO_IN#_DATA in the header: esp32 esp32s3
+GPIO.IN.DATA_NEXT: GPIO_IN_DATA in the header: esp32 esp32c3 esp32s3
+GPIO.OUT#.DATA_ORIG: GPIO_OUT#_DATA in the header: esp32s3
+GPIO.OUT.DATA_ORIG: GPIO_OUT_DATA in the header: esp32c3 esp32s3
+HMAC.RD_RESULT_MEM#: HMAC_RDATA in the header: esp32c3 esp32s3
+HMAC.WR_MESSAGE_MEM#: HMAC_WDATA in the header: esp32c3 esp32s3
+I#C#.TO.TIME_OUT_VALUE: I#C_TIME_OUT_REG in the header: esp32c3
+INTERRUPT_CORE#.APP_INTR_STATUS_#: INTERRUPT_CORE#_INTR_STATUS_# in the header: esp32s3
+INTERRUPT_CORE#.APP_MAC_INTR_MAP: INTERRUPT_CORE#_MAC_INTR_MAP in the header: esp32s3
+INTERRUPT_CORE#.CLOCK_GATE.REG_CLK_EN: INTERRUPT_CORE#_CLK_EN in the header: esp32c3 esp32s3
+INTERRUPT_CORE#.DATE.INTERRUPT_REG_DATE: INTERRUPT_CORE#_INTERRUPT_DATE in the header: esp32s3
+INTERRUPT_CORE#.INTERRUPT_REG_DATE.INTERRUPT_REG_DATE: INTERRUPT_CORE#_INTERRUPT_DATE in the header: esp32c3
+INTERRUPT_CORE#.INTERRUPT_REG_DATE: INTERRUPT_CORE#_INTERRUPT_DATE in the header: esp32c3
+INTERRUPT_CORE#.INTR_STATUS_REG_#: INTERRUPT_CORE#_INTR_STATUS_# in the header: esp32c3
+INTERRUPT_CORE#.PRO_INTR_STATUS_#: INTERRUPT_CORE#_INTR_STATUS_# in the header: esp32s3
+INTERRUPT_CORE#.PRO_MAC_INTR_MAP: INTERRUPT_CORE#_MAC_INTR_MAP in the header: esp32s3
+LEDC.CH#_DUTY_R.DUTY_R: LEDC_DUTY_LSCH# in the header: esp32c3 esp32s3
+LEDC.HSCH#_DUTY_R.DUTY_R: LEDC_DUTY_HSCH# in the header: esp32
+LEDC.LSCH#_DUTY_R.DUTY_R: LEDC_DUTY_LSCH# in the header: esp32
+PCNT.U#_STATUS.ZERO_MODE: PCNT_STATUS_CNT_MODE in the header: esp32
+RMT.INT_CLR.CH#_RX_ERR: RMT_CH#_ERR_INT_CLR in the header: esp32c3 esp32s3
+RMT.INT_CLR.CH#_TX_ERR: RMT_CH#_ERR_INT_CLR in the header: esp32c3 esp32s3
+RMT.INT_CLR.RX_CH#_DMA_ACCESS_FAIL: RMT_CH#_DMA_ACCESS_FAIL_INT_CLR in the header: esp32s3
+RMT.INT_CLR.TX_CH#_DMA_ACCESS_FAIL: RMT_CH#_DMA_ACCESS_FAIL_INT_CLR in the header: esp32s3
+RMT.INT_ENA.CH#_RX_ERR: RMT_CH#_ERR_INT_ENA in the header: esp32c3 esp32s3
+RMT.INT_ENA.CH#_TX_ERR: RMT_CH#_ERR_INT_ENA in the header: esp32c3 esp32s3
+RMT.INT_ENA.RX_CH#_DMA_ACCESS_FAIL: RMT_CH#_DMA_ACCESS_FAIL_INT_ENA in the header: esp32s3
+RMT.INT_ENA.TX_CH#_DMA_ACCESS_FAIL: RMT_CH#_DMA_ACCESS_FAIL_INT_ENA in the header: esp32s3
+RMT.INT_RAW.CH#_RX_ERR: RMT_CH#_ERR_INT_RAW in the header: esp32c3 esp32s3
+RMT.INT_RAW.CH#_TX_ERR: RMT_CH#_ERR_INT_RAW in the header: esp32c3 esp32s3
+RMT.INT_RAW.RX_CH#_DMA_ACCESS_FAIL: RMT_CH#_DMA_ACCESS_FAIL_INT_RAW in the header: esp32s3
+RMT.INT_RAW.TX_CH#_DMA_ACCESS_FAIL: RMT_CH#_DMA_ACCESS_FAIL_INT_RAW in the header: esp32s3
+RMT.INT_ST.CH#_RX_ERR: RMT_CH#_ERR_INT_ST in the header: esp32c3 esp32s3
+RMT.INT_ST.CH#_TX_ERR: RMT_CH#_ERR_INT_ST in the header: esp32c3 esp32s3
+RMT.INT_ST.RX_CH#_DMA_ACCESS_FAIL: RMT_CH#_DMA_ACCESS_FAIL_INT_ST in the header: esp32s3
+RMT.INT_ST.TX_CH#_DMA_ACCESS_FAIL: RMT_CH#_DMA_ACCESS_FAIL_INT_ST in the header: esp32s3
+RNG.DATA: WDEV_RND in the header: esp32 esp32s3
+RSA.IDLE: RSA_QUERY_INTERRUPT in the header: esp32s3
+RSA.MODE: RSA_LENGTH in the header: esp32c3 esp32s3
+RSA.QUERY_IDLE: RSA_QUERY_INTERRUPT in the header: esp32c3
+RSA.SEARCH_ENABLE: RSA_SEARCH_OPEN in the header: esp32s3
+RSA.SET_START_MODMULT: RSA_MOD_MULT_START in the header: esp32c3
+RTC_CNTL.REG: RTC_CNTL in the header: esp32
+RTC_CNTL.RTC.DIG_REG_CAL_EN: RTC_CNTL_DIG_CAL_EN in the header: esp32s3
+RTC_CNTL.RTC_CNTL.DIG_REG_CAL_EN: RTC_CNTL_DIG_CAL_EN in the header: esp32c3
+RTC_CNTL.SDIO_CONF.SDIO_REG_PD_EN: RTC_CNTL_SDIO_PD_EN in the header: esp32c3 esp32s3
+RTC_CNTL.TOUCH_FILTER_CTRL.TOUCH_BYPASS_NEG_NOISE_THRES: RTC_CNTL_TOUCH_BYPASS_NN_THRES in the header: esp32s3
+RTC_CNTL.TOUCH_FILTER_CTRL.TOUCH_HYSTERESIS: RTC_CNTL_TOUCH_CONFIG# in the header: esp32s3
+RTC_CNTL.TOUCH_FILTER_CTRL.TOUCH_NEG_NOISE_LIMIT: RTC_CNTL_TOUCH_CONFIG# in the header: esp32s3
+RTC_CNTL.TOUCH_FILTER_CTRL.TOUCH_NEG_NOISE_THRES: RTC_CNTL_TOUCH_CONFIG# in the header: esp32s3
+SDHOST.BUFADDR: SDMMC_DSCADDRL in the header: esp32 esp32s3
+SDHOST.CLK_EDGE_SEL: SDMMC_CLOCK in the header: esp32 esp32s3
+SDHOST.EMMCDDR: SDMMC_EMMC_DDR_REG in the header: esp32 esp32s3
+SDHOST.ENSHIFT: SDMMC_ENABLE_SHIFT in the header: esp32 esp32s3
+SHA.M_MEM#: SHA_TEXT in the header: esp32c3 esp32s3
+SPI#.CMD.MSPI_ST: SPI_MEM_SLV_ST in the header: esp32c3
+SPI#.MISC.CSPI_ST_TRANS_END: SPI_MEM_SLV_ST_TRANS_END in the header: esp32c3
+SPI#.MISC.CSPI_ST_TRANS_END_INT_ENA: SPI_MEM_SLV_ST_TRANS_END_INT_ENA in the header: esp32c3
+TIMG#.NTIMG_DATE: TIMG_NTIMERS_DATE in the header: esp32c3
+UHCI#.INT_RAW.OUT_EOF_INT_RAW: UHCI_OUTLINK_EOF_ERR_INT_RAW in the header: esp32c3 esp32s3
+USB_DEVICE.CONF#.VREFH: USB_SERIAL_JTAG_VREFL in the header: esp32c3
+USB_DEVICE.CONF#.VREFL: USB_SERIAL_JTAG_VREFH in the header: esp32c3
+XTS_AES.PHYSICAL_ADDRESS: AES_XTS_PHYSICAL_ADDR in the header: esp32s3
+
+# Only one of the two has it
+AES: only the header has AES_ENDIAN: esp32s3
+I#S#.RX_CONF: only the header has I#S_RX_PDM#PCM_EN [21:21], I#S_RX_PDM_SINC_DSR_#_EN [22:22]: esp32s3
+I#S#.RX_TIMING: only the header has I#S_RX_SD#_IN_DM [5:4], I#S_RX_SD#_IN_DM [9:8], I#S_RX_SD#_IN_DM [13:12]: esp32s3
+I#S#.TX_CONF#: only the SVD has TX_BCK_NO_DLY [30:30]: esp32c3
+I#S#: only the header has I#S_TX_PCM#PDM_CONF I#S_TX_PCM#PDM_CONF#: esp32s3
+IO_MUX.PIN_CTRL: only the header has PAD_POWER_SWITCH_DELAY [14:12], PAD_POWER_SEL [15:15]: esp32c3 esp32s3
+LCD_CAM.LCD_RGB_YUV: only the header has LCD_CAM_LCD_CONV_TXTORX [21:21]: esp32s3
+LEDC.HSCH#_CONF#: only the header has LEDC_CLK_EN [31:31]: esp32
+PCNT.U#_STATUS: only the SVD has ZERO_MODE [1:0], THRES# [2:2], THRES# [3:3], L_LIM [4:4], H_LIM [5:5], ZERO [6:6]: esp32
+PCNT.U#_STATUS: only the header has PCNT_CORE_STATUS_U# [31:0]: esp32
+RMT.CH#CONF#: only the SVD has MEM_PD [30:30], CLK_EN [31:31]: esp32
+RNG.DATA: only the header has APB_CTRL_RND_DATA [31:0]: esp32c3
+RTC_CNTL.DIG_PWC: only the SVD has BT_PD_EN [27:27]: esp32s3
+RTC_CNTL.LOW_POWER_ST: only the SVD has RDY_FOR_WAKEUP [19:19]: esp32
+RTC_CNTL.LOW_POWER_ST: only the header has RTC_CNTL_LOW_POWER_DIAG# [31:0]: esp32
+SDHOST: only the header has SDMMC_PWREN SDMMC_GPIO SDMMC_DSCADDRU SDMMC_BUFADDRL SDMMC_BUFADDRU SDMMC_BACK_END_POWER SDMMC_UHS_REG_EXT: esp32 esp32s3
+SENS.SAR_TOUCH_STATUS#: only the header has SENS_TOUCH_DENOISE_DATA [21:0]: esp32s3
+SPI#.CTRL#: only the SVD has CK_OUT_LOW_MODE [11:8], CK_OUT_HIGH_MODE [15:12]: esp32
+SYSTEM.PERIP_CLK_EN#: only the SVD has I#S#_CLK_EN [4:4]: esp32c3
+SYSTEM.PERIP_CLK_EN#: only the SVD has UART#_CLK_EN [9:9]: esp32c3
+SYSTEM.PERIP_RST_EN#: only the SVD has I#S#_RST [4:4]: esp32c3
+SYSTEM.PERIP_RST_EN#: only the SVD has UART#_RST [9:9]: esp32c3
+TWAI#.STATUS: only the SVD has MISS_ST [8:8]: esp32
+USB#.GDFIFOCFG: only the SVD has EPINFOBASEADDR [31:16]: esp32s3

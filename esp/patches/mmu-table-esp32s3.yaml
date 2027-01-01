@@ -1,0 +1,25 @@
+# SPDX-License-Identifier: Apache-2.0
+# source: ESP-IDF v5.5.2 (30aaf645): DR_REG_MMU_TABLE in soc/soc.h of the ESP32-S3, and SOC_MMU_ENTRY_NUM,
+#   SOC_MMU_INVALID, SOC_MMU_TYPE and SOC_MMU_VALID_VAL_MASK in soc/ext_mem_defs.h. The SVD has nothing there.
+# status: unverified
+# owner: Ada-Machine-Org
+# devices: esp32s3
+_add:
+  MMU_TABLE:
+    description: Pages of the external memory for the cache
+    groupName: MMU_TABLE
+    baseAddress: 0x600C5000
+    addressBlock: {offset: 0x0, size: 0x800, usage: registers}
+    registers:
+      "ENTRY%s":
+        description: Where a window of 64 KB points to
+        addressOffset: 0x0
+        dim: 512
+        dimIncrement: 0x4
+        fields:
+          PAGE: {description: Number of the page in the external memory, bitOffset: 0, bitWidth: 14}
+          INVALID: {description: The window is not mapped, bitOffset: 14, bitWidth: 1}
+          TYPE:
+            description: Which memory
+            bitOffset: 15
+            bitWidth: 1

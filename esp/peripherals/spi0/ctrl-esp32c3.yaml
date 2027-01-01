@@ -1,0 +1,151 @@
+# SPDX-License-Identifier: Apache-2.0
+# Made by tools/import_svd.py. Do not edit: corrections go into patches/.
+_add:
+  CTRL:
+    description: SPI0 control register.
+    addressOffset: 0x8
+    resetValue: 0x2c2000
+    fields:
+      FDUMMY_OUT: {description: In the dummy phase the signal level of spi is output by the spi controller., bitOffset: 3, bitWidth: 1, access: read-write}
+      FCMD_DUAL: {description: "Apply 2 signals during command phase 1:enable 0: disable", bitOffset: 7, bitWidth: 1, access: read-write}
+      FCMD_QUAD: {description: "Apply 4 signals during command phase 1:enable 0: disable", bitOffset: 8, bitWidth: 1, access: read-write}
+      FASTRD_MODE: {description: "This bit enable the bits: spi_mem_fread_qio, spi_mem_fread_dio, spi_mem_fread_qout and spi_mem_fread_dout. 1: enable 0: disable.", bitOffset: 13, bitWidth: 1, access: read-write}
+      FREAD_DUAL: {description: "In the read operations, read-data phase apply 2 signals. 1: enable 0: disable.", bitOffset: 14, bitWidth: 1, access: read-write}
+      Q_POL: {description: "The bit is used to set MISO line polarity, 1: high 0, low", bitOffset: 18, bitWidth: 1, access: read-write}
+      D_POL: {description: "The bit is used to set MOSI line polarity, 1: high 0, low", bitOffset: 19, bitWidth: 1, access: read-write}
+      FREAD_QUAD: {description: "In the read operations read-data phase apply 4 signals. 1: enable 0: disable.", bitOffset: 20, bitWidth: 1, access: read-write}
+      WP: {description: "Write protect signal output when SPI is idle. 1: output high, 0: output low.", bitOffset: 21, bitWidth: 1, access: read-write}
+      FREAD_DIO: {description: "In the read operations address phase and read-data phase apply 2 signals. 1: enable 0: disable.", bitOffset: 23, bitWidth: 1, access: read-write}
+      FREAD_QIO: {description: "In the read operations address phase and read-data phase apply 4 signals. 1: enable 0: disable.", bitOffset: 24, bitWidth: 1, access: read-write}
+  CTRL1:
+    description: SPI0 control1 register.
+    addressOffset: 0xc
+    fields:
+      CLK_MODE: {description: "SPI clock mode bits. 0: SPI clock is off when CS inactive 1: SPI clock is delayed one cycle after CS inactive 2: SPI clock is delayed two cycles after CS inactive 3: SPI clock is alwasy on.", bitOffset: 0, bitWidth: 2, access: read-write}
+      RXFIFO_RST: {description: SPI0 RX FIFO reset signal., bitOffset: 30, bitWidth: 1, access: write-only}
+  CTRL2:
+    description: SPI0 control2 register.
+    addressOffset: 0x10
+    resetValue: 0x21
+    fields:
+      CS_SETUP_TIME: {description: "(cycles-1) of prepare phase by spi clock this bits are combined with spi_mem_cs_setup bit.", bitOffset: 0, bitWidth: 5, access: read-write}
+      CS_HOLD_TIME: {description: Spi cs signal is delayed to inactive by spi clock this bits are combined with spi_mem_cs_hold bit., bitOffset: 5, bitWidth: 5, access: read-write}
+      CS_HOLD_DELAY: {description: "These bits are used to set the minimum CS high time tSHSL between SPI burst transfer when accesses to flash. tSHSL is (SPI_MEM_CS_HOLD_DELAY[5:0] + 1) MSPI core clock cycles.", bitOffset: 25, bitWidth: 6, access: read-write}
+      SYNC_RESET: {description: The FSM will be reset., bitOffset: 31, bitWidth: 1, access: write-only}
+  CLOCK:
+    description: SPI clock division control register.
+    addressOffset: 0x14
+    resetValue: 0x30103
+    fields:
+      CLKCNT_L: {description: In the master mode it must be equal to spi_mem_clkcnt_N., bitOffset: 0, bitWidth: 8, access: read-write}
+      CLKCNT_H: {description: "In the master mode it must be floor((spi_mem_clkcnt_N+1)/2-1).", bitOffset: 8, bitWidth: 8, access: read-write}
+      CLKCNT_N: {description: "In the master mode it is the divider of spi_mem_clk. So spi_mem_clk frequency is system/(spi_mem_clkcnt_N+1)", bitOffset: 16, bitWidth: 8, access: read-write}
+      CLK_EQU_SYSCLK: {description: Set this bit in 1-division mode., bitOffset: 31, bitWidth: 1, access: read-write}
+  USER:
+    description: SPI0 user register.
+    addressOffset: 0x18
+    fields:
+      CS_HOLD: {description: "spi cs keep low when spi is in done phase. 1: enable 0: disable.", bitOffset: 6, bitWidth: 1, access: read-write}
+      CS_SETUP: {description: "spi cs is enable when spi is in prepare phase. 1: enable 0: disable.", bitOffset: 7, bitWidth: 1, access: read-write}
+      CK_OUT_EDGE: {description: the bit combined with spi_mem_mosi_delay_mode bits to set mosi signal delay mode., bitOffset: 9, bitWidth: 1, access: read-write}
+      USR_DUMMY_IDLE: {description: spi clock is disable in dummy phase when the bit is enable., bitOffset: 26, bitWidth: 1, access: read-write}
+      USR_DUMMY: {description: This bit enable the dummy phase of an operation., bitOffset: 29, bitWidth: 1, access: read-write}
+  USER1:
+    description: SPI0 user1 register.
+    addressOffset: 0x1c
+    resetValue: 0x5c000007
+    fields:
+      USR_DUMMY_CYCLELEN: {description: The length in spi_mem_clk cycles of dummy phase. The register value shall be (cycle_num-1)., bitOffset: 0, bitWidth: 6, access: read-write}
+      USR_ADDR_BITLEN: {description: The length in bits of address phase. The register value shall be (bit_num-1)., bitOffset: 26, bitWidth: 6, access: read-write}
+  USER2:
+    description: SPI0 user2 register.
+    addressOffset: 0x20
+    resetValue: 0x70000000
+    fields:
+      USR_COMMAND_VALUE: {description: The value of command., bitOffset: 0, bitWidth: 16, access: read-write}
+      USR_COMMAND_BITLEN: {description: The length in bits of command phase. The register value shall be (bit_num-1), bitOffset: 28, bitWidth: 4, access: read-write}
+  RD_STATUS:
+    description: SPI0 read control register.
+    addressOffset: 0x2c
+    fields:
+      WB_MODE: {description: Mode bits in the flash fast read mode it is combined with spi_mem_fastrd_mode bit., bitOffset: 16, bitWidth: 8, access: read-write}
+  MISC:
+    description: SPI0 misc register
+    addressOffset: 0x34
+    fields:
+      TRANS_END: {description: The bit is used to indicate the spi0_mst_st controlled transmitting is done., bitOffset: 3, bitWidth: 1, access: read-write}
+      TRANS_END_INT_ENA: {description: The bit is used to enable the interrupt of spi0_mst_st controlled transmitting is done., bitOffset: 4, bitWidth: 1, access: read-write}
+      CSPI_ST_TRANS_END: {description: The bit is used to indicate the spi0_slv_st controlled transmitting is done., bitOffset: 5, bitWidth: 1, access: read-write}
+      CSPI_ST_TRANS_END_INT_ENA: {description: The bit is used to enable the interrupt of spi0_slv_st controlled transmitting is done., bitOffset: 6, bitWidth: 1, access: read-write}
+      CK_IDLE_EDGE: {description: "1: spi clk line is high when idle 0: spi clk line is low when idle", bitOffset: 9, bitWidth: 1, access: read-write}
+      CS_KEEP_ACTIVE: {description: spi cs line keep low when the bit is set., bitOffset: 10, bitWidth: 1, access: read-write}
+  CACHE_FCTRL:
+    description: SPI0 bit mode control register.
+    addressOffset: 0x3c
+    fields:
+      CACHE_REQ_EN: {description: "For SPI0, Cache access enable, 1: enable, 0:disable.", bitOffset: 0, bitWidth: 1, access: read-write}
+      CACHE_USR_ADDR_4BYTE: {description: "For SPI0, cache read flash with 4 bytes address, 1: enable, 0:disable.", bitOffset: 1, bitWidth: 1, access: read-write}
+      CACHE_FLASH_USR_CMD: {description: "For SPI0, cache read flash for user define command, 1: enable, 0:disable.", bitOffset: 2, bitWidth: 1, access: read-write}
+      FDIN_DUAL: {description: "For SPI0 flash, din phase apply 2 signals. 1: enable 0: disable. The bit is the same with spi_mem_fread_dio.", bitOffset: 3, bitWidth: 1, access: read-write}
+      FDOUT_DUAL: {description: "For SPI0 flash, dout phase apply 2 signals. 1: enable 0: disable. The bit is the same with spi_mem_fread_dio.", bitOffset: 4, bitWidth: 1, access: read-write}
+      FADDR_DUAL: {description: "For SPI0 flash, address phase apply 2 signals. 1: enable 0: disable. The bit is the same with spi_mem_fread_dio.", bitOffset: 5, bitWidth: 1, access: read-write}
+      FDIN_QUAD: {description: "For SPI0 flash, din phase apply 4 signals. 1: enable 0: disable. The bit is the same with spi_mem_fread_qio.", bitOffset: 6, bitWidth: 1, access: read-write}
+      FDOUT_QUAD: {description: "For SPI0 flash, dout phase apply 4 signals. 1: enable 0: disable. The bit is the same with spi_mem_fread_qio.", bitOffset: 7, bitWidth: 1, access: read-write}
+      FADDR_QUAD: {description: "For SPI0 flash, address phase apply 4 signals. 1: enable 0: disable. The bit is the same with spi_mem_fread_qio.", bitOffset: 8, bitWidth: 1, access: read-write}
+  FSM:
+    description: SPI0 FSM status register
+    addressOffset: 0x54
+    resetValue: 0x200
+    fields:
+      CSPI_ST: {description: "The current status of SPI0 slave FSM: spi0_slv_st. 0: idle state, 1: preparation state, 2: send command state, 3: send address state, 4: wait state, 5: read data state, 6:write data state, 7: done state, 8: read data end state.", bitOffset: 0, bitWidth: 4, access: read-only}
+      EM_ST: {description: "The current status of SPI0 master FSM: spi0_mst_st. 0: idle state, 1:EM_CACHE_GRANT , 2: program/erase suspend state, 3: SPI0 read data state, 4: wait cache/EDMA sent data is stored in SPI0 TX FIFO, 5: SPI0 write data state.", bitOffset: 4, bitWidth: 3, access: read-only}
+      CSPI_LOCK_DELAY_TIME: {description: "The lock delay time of SPI0/1 arbiter by spi0_slv_st, after PER is sent by SPI1.", bitOffset: 7, bitWidth: 5, access: read-write}
+  TIMING_CALI:
+    description: SPI0 timing calibration register
+    addressOffset: 0xa8
+    resetValue: 0x1
+    fields:
+      TIMING_CLK_ENA: {description: The bit is used to enable timing adjust clock for all reading operations., bitOffset: 0, bitWidth: 1, access: read-write}
+      TIMING_CALI: {description: The bit is used to enable timing auto-calibration for all reading operations., bitOffset: 1, bitWidth: 1, access: read-write}
+      EXTRA_DUMMY_CYCLELEN: {description: add extra dummy spi clock cycle length for spi clock calibration., bitOffset: 2, bitWidth: 3, access: read-write}
+  DIN_MODE:
+    description: SPI0 input delay mode control register
+    addressOffset: 0xac
+    fields:
+      DIN0_MODE: {description: "the input signals are delayed by system clock cycles, 0: input without delayed, 1: input with the posedge of clk_apb,2 input with the negedge of clk_apb, 3: input with the posedge of clk_160, 4 input with the negedge of clk_160, 5: input with the spi_clk high edge, 6: input with the spi_clk low edge", bitOffset: 0, bitWidth: 2, access: read-write}
+      DIN1_MODE: {description: "the input signals are delayed by system clock cycles, 0: input without delayed, 1: input with the posedge of clk_apb,2 input with the negedge of clk_apb, 3: input with the posedge of clk_160, 4 input with the negedge of clk_160, 5: input with the spi_clk high edge, 6: input with the spi_clk low edge", bitOffset: 2, bitWidth: 2, access: read-write}
+      DIN2_MODE: {description: "the input signals are delayed by system clock cycles, 0: input without delayed, 1: input with the posedge of clk_apb,2 input with the negedge of clk_apb, 3: input with the posedge of clk_160, 4 input with the negedge of clk_160, 5: input with the spi_clk high edge, 6: input with the spi_clk low edge", bitOffset: 4, bitWidth: 2, access: read-write}
+      DIN3_MODE: {description: "the input signals are delayed by system clock cycles, 0: input without delayed, 1: input with the posedge of clk_apb,2 input with the negedge of clk_apb, 3: input with the posedge of clk_160, 4 input with the negedge of clk_160, 5: input with the spi_clk high edge, 6: input with the spi_clk low edge", bitOffset: 6, bitWidth: 2, access: read-write}
+  DIN_NUM:
+    description: SPI0 input delay number control register
+    addressOffset: 0xb0
+    fields:
+      DIN0_NUM: {description: "the input signals are delayed by system clock cycles, 0: delayed by 1 cycle, 1: delayed by 2 cycles,...", bitOffset: 0, bitWidth: 2, access: read-write}
+      DIN1_NUM: {description: "the input signals are delayed by system clock cycles, 0: delayed by 1 cycle, 1: delayed by 2 cycles,...", bitOffset: 2, bitWidth: 2, access: read-write}
+      DIN2_NUM: {description: "the input signals are delayed by system clock cycles, 0: delayed by 1 cycle, 1: delayed by 2 cycles,...", bitOffset: 4, bitWidth: 2, access: read-write}
+      DIN3_NUM: {description: "the input signals are delayed by system clock cycles, 0: delayed by 1 cycle, 1: delayed by 2 cycles,...", bitOffset: 6, bitWidth: 2, access: read-write}
+  DOUT_MODE:
+    description: SPI0 output delay mode control register
+    addressOffset: 0xb4
+    fields:
+      DOUT0_MODE: {description: "the output signals are delayed by system clock cycles, 0: output without delayed, 1: output with the posedge of clk_apb,2 output with the negedge of clk_apb, 3: output with the posedge of clk_160,4 output with the negedge of clk_160,5: output with the spi_clk high edge ,6: output with the spi_clk low edge", bitOffset: 0, bitWidth: 1, access: read-write}
+      DOUT1_MODE: {description: "the output signals are delayed by system clock cycles, 0: output without delayed, 1: output with the posedge of clk_apb,2 output with the negedge of clk_apb, 3: output with the posedge of clk_160,4 output with the negedge of clk_160,5: output with the spi_clk high edge ,6: output with the spi_clk low edge", bitOffset: 1, bitWidth: 1, access: read-write}
+      DOUT2_MODE: {description: "the output signals are delayed by system clock cycles, 0: output without delayed, 1: output with the posedge of clk_apb,2 output with the negedge of clk_apb, 3: output with the posedge of clk_160,4 output with the negedge of clk_160,5: output with the spi_clk high edge ,6: output with the spi_clk low edge", bitOffset: 2, bitWidth: 1, access: read-write}
+      DOUT3_MODE: {description: "the output signals are delayed by system clock cycles, 0: output without delayed, 1: output with the posedge of clk_apb,2 output with the negedge of clk_apb, 3: output with the posedge of clk_160,4 output with the negedge of clk_160,5: output with the spi_clk high edge ,6: output with the spi_clk low edge", bitOffset: 3, bitWidth: 1, access: read-write}
+  CLOCK_GATE:
+    description: SPI0 clk_gate register
+    addressOffset: 0xdc
+    resetValue: 0x1
+    fields:
+      CLK_EN: {description: "Register clock gate enable signal. 1: Enable. 0: Disable.", bitOffset: 0, bitWidth: 1, access: read-write}
+  CORE_CLK_SEL:
+    description: SPI0 module clock select register
+    addressOffset: 0xe0
+    fields:
+      SPI01_CLK_SEL: {description: "When the digital system clock selects PLL clock and the frequency of PLL clock is 480MHz, the value of reg_spi01_clk_sel: 0: SPI0/1 module clock (clk) is 80MHz. 1: SPI0/1 module clock (clk) is 120MHz. 2: SPI0/1 module clock (clk) 160MHz. 3: Not used. When the digital system clock selects PLL clock and the frequency of PLL clock is 320MHz, the value of reg_spi01_clk_sel: 0: SPI0/1 module clock (clk) is 80MHz. 1: SPI0/1 module clock (clk) is 80MHz. 2: SPI0/1 module clock (clk) 160MHz. 3: Not used.", bitOffset: 0, bitWidth: 2, access: read-write}
+  DATE:
+    description: Version control register
+    addressOffset: 0x3fc
+    resetValue: 0x2007130
+    fields:
+      DATE: {description: SPI register version., bitOffset: 0, bitWidth: 28, access: read-write}

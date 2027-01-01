@@ -1,0 +1,49 @@
+# SPDX-License-Identifier: Apache-2.0
+# Made by tools/import_svd.py. Do not edit: corrections go into patches/.
+_add:
+  PLAIN_MEM[%s]: {dim: 4, dimIncrement: 0x4, description: The memory that stores plaintext, addressOffset: 0x0}
+  LINESIZE:
+    description: XTS-AES line-size register
+    addressOffset: 0x40
+    fields:
+      LINESIZE: {description: "This bit stores the line size parameter. 0: 16Byte, 1: 32Byte.", bitOffset: 0, bitWidth: 1, access: read-write}
+  DESTINATION:
+    description: XTS-AES destination register
+    addressOffset: 0x44
+    fields:
+      DESTINATION: {description: "This bit stores the destination. 0: flash(default). 1: reserved.", bitOffset: 0, bitWidth: 1, access: read-write}
+  PHYSICAL_ADDRESS:
+    description: XTS-AES physical address register
+    addressOffset: 0x48
+    fields:
+      PHYSICAL_ADDRESS: {description: "Those bits stores the physical address. If linesize is 16-byte, the physical address should be aligned of 16 bytes. If linesize is 32-byte, the physical address should be aligned of 32 bytes.", bitOffset: 0, bitWidth: 30, access: read-write}
+  TRIGGER:
+    description: XTS-AES trigger register
+    addressOffset: 0x4c
+    access: write-only
+    fields:
+      TRIGGER: {description: Set this bit to start manual encryption calculation, bitOffset: 0, bitWidth: 1, access: write-only}
+  RELEASE:
+    description: XTS-AES release register
+    addressOffset: 0x50
+    access: write-only
+    fields:
+      RELEASE: {description: "Set this bit to release the manual encrypted result, after that the result will be visible to spi", bitOffset: 0, bitWidth: 1, access: write-only}
+  DESTROY:
+    description: XTS-AES destroy register
+    addressOffset: 0x54
+    access: write-only
+    fields:
+      DESTROY: {description: Set this bit to destroy XTS-AES result., bitOffset: 0, bitWidth: 1, access: write-only}
+  STATE:
+    description: XTS-AES status register
+    addressOffset: 0x58
+    access: read-only
+    fields:
+      STATE: {description: "Those bits shows XTS-AES status. 0=IDLE, 1=WORK, 2=RELEASE, 3=USE. IDLE means that XTS-AES is idle. WORK means that XTS-AES is busy with calculation. RELEASE means the encrypted result is generated but not visible to mspi. USE means that the encrypted result is visible to mspi.", bitOffset: 0, bitWidth: 2, access: read-only}
+  DATE:
+    description: XTS-AES version control register
+    addressOffset: 0x5c
+    resetValue: 0x20200623
+    fields:
+      DATE: {description: Those bits stores the version information of XTS-AES., bitOffset: 0, bitWidth: 30, access: read-write}

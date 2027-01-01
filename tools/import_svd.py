@@ -42,6 +42,13 @@ fragments:
   and alternateCluster. Clusters that begin at the same address are always views of it.
   The name of a field has no _ at its end, and a value is PSZ_8 if its name was 8, for PSZ: so
   the newer ones of the packs have it.
+
+And in the files of Espressif, which are not valid as they are:
+
+- The name of a chip has no hyphen, and the processor is "other".
+- An address counts bytes, not words of 32 bits.
+- A register has the access that all its fields have in common.
+- An address block that ends before the last register ends after it.
 """
 import argparse
 import copy
@@ -88,7 +95,29 @@ def binary(values):
             values.remove(x)
 
 
+def espressif(root):
+    def end(x):
+        """The first address after a register or a cluster, with all elements of an array"""
+        size = max((end(c) for c in x.findall('register')), default=0) if x.tag == 'cluster' else \
+            fragments.number(x.findtext('size') or root.findtext('size')) // 8
+        last = (fragments.number(x.findtext('dim') or '1') - 1) * fragments.number(x.findtext('dimIncrement') or '0')
+        return fragments.number(x.findtext('addressOffset')) + last + size
+    root.find('name').text = root.findtext('name').replace('-', '')
+    root.find('cpu/name').text = 'other'
+    root.find('addressUnitBits').text = '8'
+    for r in root.iter('register'):
+        access = {f.findtext('access') for f in r.iter('field')}
+        if r.find('access') is None and len(access) == 1:
+            fragments.ET.SubElement(r, 'access').text = access.pop()
+    for p in root.iter('peripheral'):
+        last = max(map(end, p.findall('registers/*')), default=0)
+        if last and last > fragments.number(p.findtext('addressBlock/size')):        # The offset is always 0
+            p.find('addressBlock/size').text = hex(last)
+
+
 def convert(root):
+    if root.findtext('vendorID') == 'ESPRESSIF':
+        espressif(root)
     for x in root.iter():
         if x.text:
             x.text = ' '.join(x.text.split())

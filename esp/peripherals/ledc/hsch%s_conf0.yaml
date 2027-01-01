@@ -1,0 +1,251 @@
+# SPDX-License-Identifier: Apache-2.0
+# Made by tools/import_svd.py. Do not edit: corrections go into patches/.
+_add:
+  HSCH%s_CONF0:
+    dim: 8
+    dimIncrement: 0x14
+    dimIndex: "0-7"
+    addressOffset: 0x0
+    fields:
+      TIMER_SEL: {description: "There are four high speed timers the two bits are used to select one of them for high speed channel0. 2'b00: seletc hstimer0. 2'b01: select hstimer1. 2'b10: select hstimer2. 2'b11: select hstimer3.", bitOffset: 0, bitWidth: 2, access: read-write}
+      SIG_OUT_EN: {description: This is the output enable control bit for high speed channel0, bitOffset: 2, bitWidth: 1, access: read-write}
+      IDLE_LV: {description: This bit is used to control the output value when high speed channel0 is off., bitOffset: 3, bitWidth: 1, access: read-write}
+  HSCH%s_HPOINT:
+    dim: 8
+    dimIncrement: 0x14
+    dimIndex: "0-7"
+    addressOffset: 0x4
+    fields:
+      HPOINT: {description: "The output value changes to high when htimerx(x=[0 3]) selected by high speed channel0 has reached reg_hpoint_hsch0[19:0]", bitOffset: 0, bitWidth: 20, access: read-write}
+  HSCH%s_DUTY:
+    dim: 8
+    dimIncrement: 0x14
+    dimIndex: "0-7"
+    addressOffset: 0x8
+    fields:
+      DUTY: {description: This register represents the current duty of the output signal for high speed channel0., bitOffset: 0, bitWidth: 25, access: read-write}
+  HSCH%s_CONF1:
+    dim: 8
+    dimIncrement: 0x14
+    dimIndex: "0-7"
+    addressOffset: 0xc
+    resetValue: 0x40000000
+    fields:
+      DUTY_SCALE: {description: This register controls the increase or decrease step scale for high speed channel0., bitOffset: 0, bitWidth: 10, access: read-write}
+      DUTY_CYCLE: {description: This register is used to increase or decrease the duty every reg_duty_cycle_hsch0 cycles for high speed channel0., bitOffset: 10, bitWidth: 10, access: read-write}
+      DUTY_NUM: {description: This register is used to control the num of increased or decreased times for high speed channel0., bitOffset: 20, bitWidth: 10, access: read-write}
+      DUTY_INC: {description: This register is used to increase the duty of output signal or decrease the duty of output signal for high speed channel0., bitOffset: 30, bitWidth: 1, access: read-write}
+      DUTY_START: {description: "When reg_duty_num_hsch0 reg_duty_cycle_hsch0 and reg_duty_scale_hsch0 has been configured. these register won't take effect until set reg_duty_start_hsch0. this bit is automatically cleared by hardware.", bitOffset: 31, bitWidth: 1, access: read-write}
+  HSCH%s_DUTY_R:
+    dim: 8
+    dimIncrement: 0x14
+    dimIndex: "0-7"
+    addressOffset: 0x10
+    access: read-only
+    fields:
+      DUTY_R: {description: "This register represents the current duty cycle of the output signal for high-speed channel %s", bitOffset: 0, bitWidth: 25, access: read-only}
+  LSCH%s_CONF0:
+    dim: 8
+    dimIncrement: 0x14
+    dimIndex: "0-7"
+    addressOffset: 0xa0
+    fields:
+      TIMER_SEL: {description: "There are four low speed timers the two bits are used to select one of them for low speed channel0. 2'b00: seletc lstimer0. 2'b01: select lstimer1. 2'b10: select lstimer2. 2'b11: select lstimer3.", bitOffset: 0, bitWidth: 2, access: read-write}
+      SIG_OUT_EN: {description: This is the output enable control bit for low speed channel0., bitOffset: 2, bitWidth: 1, access: read-write}
+      IDLE_LV: {description: This bit is used to control the output value when low speed channel0 is off., bitOffset: 3, bitWidth: 1, access: read-write}
+      PARA_UP: {description: This bit is used to update register LEDC_LSCH0_HPOINT and LEDC_LSCH0_DUTY for low speed channel0., bitOffset: 4, bitWidth: 1, access: read-write}
+  LSCH%s_HPOINT:
+    dim: 8
+    dimIncrement: 0x14
+    dimIndex: "0-7"
+    addressOffset: 0xa4
+    fields:
+      HPOINT: {description: "The output value changes to high when lstimerx(x=[0 3]) selected by low speed channel0 has reached reg_hpoint_lsch0[19:0]", bitOffset: 0, bitWidth: 20, access: read-write}
+  LSCH%s_DUTY:
+    dim: 8
+    dimIncrement: 0x14
+    dimIndex: "0-7"
+    addressOffset: 0xa8
+    fields:
+      DUTY: {description: This register represents the current duty of the output signal for low speed channel0., bitOffset: 0, bitWidth: 25, access: read-write}
+  LSCH%s_CONF1:
+    dim: 8
+    dimIncrement: 0x14
+    dimIndex: "0-7"
+    addressOffset: 0xac
+    resetValue: 0x40000000
+    fields:
+      DUTY_SCALE: {description: This register controls the increase or decrease step scale for low speed channel0., bitOffset: 0, bitWidth: 10, access: read-write}
+      DUTY_CYCLE: {description: This register is used to increase or decrease the duty every reg_duty_cycle_lsch0 cycles for low speed channel0., bitOffset: 10, bitWidth: 10, access: read-write}
+      DUTY_NUM: {description: This register is used to control the num of increased or decreased times for low speed channel6., bitOffset: 20, bitWidth: 10, access: read-write}
+      DUTY_INC: {description: This register is used to increase the duty of output signal or decrease the duty of output signal for low speed channel6., bitOffset: 30, bitWidth: 1, access: read-write}
+      DUTY_START: {description: "When reg_duty_num_hsch1 reg_duty_cycle_hsch1 and reg_duty_scale_hsch1 has been configured. these register won't take effect until set reg_duty_start_hsch1. this bit is automatically cleared by hardware.", bitOffset: 31, bitWidth: 1, access: read-write}
+  LSCH%s_DUTY_R:
+    dim: 8
+    dimIncrement: 0x14
+    dimIndex: "0-7"
+    addressOffset: 0xb0
+    access: read-only
+    fields:
+      DUTY_R: {description: "This register represents the current duty cycle of the output signal for low-speed channel %s", bitOffset: 0, bitWidth: 25, access: read-only}
+  HSTIMER%s_CONF:
+    dim: 4
+    dimIncrement: 0x8
+    dimIndex: "0-3"
+    addressOffset: 0x140
+    resetValue: 0x1000000
+    fields:
+      DUTY_RES: {description: "This register controls the range of the counter in high speed timer0. the counter range is [0 2**reg_hstimer0_lim] the max bit width for counter is 20.", bitOffset: 0, bitWidth: 5, access: read-write}
+      DIV_NUM: {description: This register is used to configure parameter for divider in high speed timer0 the least significant eight bits represent the decimal part., bitOffset: 5, bitWidth: 18, access: read-write}
+      PAUSE: {description: This bit is used to pause the counter in high speed timer0, bitOffset: 23, bitWidth: 1, access: read-write}
+      RST: {description: This bit is used to reset high speed timer0 the counter will be 0 after reset., bitOffset: 24, bitWidth: 1, access: read-write}
+      TICK_SEL: {description: "This bit is used to choose apb_clk or ref_tick for high speed timer0. 1'b1:apb_clk 0:ref_tick", bitOffset: 25, bitWidth: 1, access: read-write}
+  HSTIMER%s_VALUE:
+    dim: 4
+    dimIncrement: 0x8
+    dimIndex: "0-3"
+    addressOffset: 0x144
+    access: read-only
+    fields:
+      CNT: {description: software can read this register to get the current counter value in high speed timer0, bitOffset: 0, bitWidth: 20, access: read-only}
+  LSTIMER%s_CONF:
+    dim: 4
+    dimIncrement: 0x8
+    dimIndex: "0-3"
+    addressOffset: 0x160
+    resetValue: 0x1000000
+    fields:
+      DUTY_RES: {description: "This register controls the range of the counter in low speed timer0. the counter range is [0 2**reg_lstimer0_lim] the max bit width for counter is 20.", bitOffset: 0, bitWidth: 5, access: read-write}
+      DIV_NUM: {description: This register is used to configure parameter for divider in low speed timer0 the least significant eight bits represent the decimal part., bitOffset: 5, bitWidth: 18, access: read-write}
+      PAUSE: {description: This bit is used to pause the counter in low speed timer0., bitOffset: 23, bitWidth: 1, access: read-write}
+      RST: {description: This bit is used to reset low speed timer0 the counter will be 0 after reset., bitOffset: 24, bitWidth: 1, access: read-write}
+      TICK_SEL: {description: "This bit is used to choose slow_clk or ref_tick for low speed timer0. 1'b1:slow_clk 0:ref_tick", bitOffset: 25, bitWidth: 1, access: read-write}
+      PARA_UP: {description: Set this bit to update reg_div_num_lstime0 and reg_lstimer0_lim., bitOffset: 26, bitWidth: 1, access: read-write}
+  LSTIMER%s_VALUE:
+    dim: 4
+    dimIncrement: 0x8
+    dimIndex: "0-3"
+    addressOffset: 0x164
+    access: read-only
+    fields:
+      CNT: {description: software can read this register to get the current counter value in low speed timer0., bitOffset: 0, bitWidth: 20, access: read-only}
+  INT_RAW:
+    addressOffset: 0x180
+    access: read-only
+    fields:
+      HSTIMER0_OVF_INT_RAW: {description: The interrupt raw bit for high speed channel0 counter overflow., bitOffset: 0, bitWidth: 1, access: read-only}
+      HSTIMER1_OVF_INT_RAW: {description: The interrupt raw bit for high speed channel1 counter overflow., bitOffset: 1, bitWidth: 1, access: read-only}
+      HSTIMER2_OVF_INT_RAW: {description: The interrupt raw bit for high speed channel2 counter overflow., bitOffset: 2, bitWidth: 1, access: read-only}
+      HSTIMER3_OVF_INT_RAW: {description: The interrupt raw bit for high speed channel3 counter overflow., bitOffset: 3, bitWidth: 1, access: read-only}
+      LSTIMER0_OVF_INT_RAW: {description: The interrupt raw bit for low speed channel0 counter overflow., bitOffset: 4, bitWidth: 1, access: read-only}
+      LSTIMER1_OVF_INT_RAW: {description: The interrupt raw bit for low speed channel1 counter overflow., bitOffset: 5, bitWidth: 1, access: read-only}
+      LSTIMER2_OVF_INT_RAW: {description: The interrupt raw bit for low speed channel2 counter overflow., bitOffset: 6, bitWidth: 1, access: read-only}
+      LSTIMER3_OVF_INT_RAW: {description: The interrupt raw bit for low speed channel3 counter overflow., bitOffset: 7, bitWidth: 1, access: read-only}
+      DUTY_CHNG_END_HSCH0_INT_RAW: {description: The interrupt raw bit for high speed channel 0 duty change done., bitOffset: 8, bitWidth: 1, access: read-only}
+      DUTY_CHNG_END_HSCH1_INT_RAW: {description: The interrupt raw bit for high speed channel 1 duty change done., bitOffset: 9, bitWidth: 1, access: read-only}
+      DUTY_CHNG_END_HSCH2_INT_RAW: {description: The interrupt raw bit for high speed channel 2 duty change done., bitOffset: 10, bitWidth: 1, access: read-only}
+      DUTY_CHNG_END_HSCH3_INT_RAW: {description: The interrupt raw bit for high speed channel 3 duty change done., bitOffset: 11, bitWidth: 1, access: read-only}
+      DUTY_CHNG_END_HSCH4_INT_RAW: {description: The interrupt raw bit for high speed channel 4 duty change done., bitOffset: 12, bitWidth: 1, access: read-only}
+      DUTY_CHNG_END_HSCH5_INT_RAW: {description: The interrupt raw bit for high speed channel 5 duty change done., bitOffset: 13, bitWidth: 1, access: read-only}
+      DUTY_CHNG_END_HSCH6_INT_RAW: {description: The interrupt raw bit for high speed channel 6 duty change done., bitOffset: 14, bitWidth: 1, access: read-only}
+      DUTY_CHNG_END_HSCH7_INT_RAW: {description: The interrupt raw bit for high speed channel 7 duty change done., bitOffset: 15, bitWidth: 1, access: read-only}
+      DUTY_CHNG_END_LSCH0_INT_RAW: {description: The interrupt raw bit for low speed channel 0 duty change done., bitOffset: 16, bitWidth: 1, access: read-only}
+      DUTY_CHNG_END_LSCH1_INT_RAW: {description: The interrupt raw bit for low speed channel 1 duty change done., bitOffset: 17, bitWidth: 1, access: read-only}
+      DUTY_CHNG_END_LSCH2_INT_RAW: {description: The interrupt raw bit for low speed channel 2 duty change done., bitOffset: 18, bitWidth: 1, access: read-only}
+      DUTY_CHNG_END_LSCH3_INT_RAW: {description: The interrupt raw bit for low speed channel 3 duty change done., bitOffset: 19, bitWidth: 1, access: read-only}
+      DUTY_CHNG_END_LSCH4_INT_RAW: {description: The interrupt raw bit for low speed channel 4 duty change done., bitOffset: 20, bitWidth: 1, access: read-only}
+      DUTY_CHNG_END_LSCH5_INT_RAW: {description: The interrupt raw bit for low speed channel 5 duty change done., bitOffset: 21, bitWidth: 1, access: read-only}
+      DUTY_CHNG_END_LSCH6_INT_RAW: {description: The interrupt raw bit for low speed channel 6 duty change done., bitOffset: 22, bitWidth: 1, access: read-only}
+      DUTY_CHNG_END_LSCH7_INT_RAW: {description: The interrupt raw bit for low speed channel 7 duty change done., bitOffset: 23, bitWidth: 1, access: read-only}
+  INT_ST:
+    addressOffset: 0x184
+    access: read-only
+    fields:
+      HSTIMER0_OVF_INT_ST: {description: The interrupt status bit for high speed channel0 counter overflow event., bitOffset: 0, bitWidth: 1, access: read-only}
+      HSTIMER1_OVF_INT_ST: {description: The interrupt status bit for high speed channel1 counter overflow event., bitOffset: 1, bitWidth: 1, access: read-only}
+      HSTIMER2_OVF_INT_ST: {description: The interrupt status bit for high speed channel2 counter overflow event., bitOffset: 2, bitWidth: 1, access: read-only}
+      HSTIMER3_OVF_INT_ST: {description: The interrupt status bit for high speed channel3 counter overflow event., bitOffset: 3, bitWidth: 1, access: read-only}
+      LSTIMER0_OVF_INT_ST: {description: The interrupt status bit for low speed channel0 counter overflow event., bitOffset: 4, bitWidth: 1, access: read-only}
+      LSTIMER1_OVF_INT_ST: {description: The interrupt status bit for low speed channel1 counter overflow event., bitOffset: 5, bitWidth: 1, access: read-only}
+      LSTIMER2_OVF_INT_ST: {description: The interrupt status bit for low speed channel2 counter overflow event., bitOffset: 6, bitWidth: 1, access: read-only}
+      LSTIMER3_OVF_INT_ST: {description: The interrupt status bit for low speed channel3 counter overflow event., bitOffset: 7, bitWidth: 1, access: read-only}
+      DUTY_CHNG_END_HSCH0_INT_ST: {description: The interrupt status bit for high speed channel 0 duty change done event., bitOffset: 8, bitWidth: 1, access: read-only}
+      DUTY_CHNG_END_HSCH1_INT_ST: {description: The interrupt status bit for high speed channel 1 duty change done event., bitOffset: 9, bitWidth: 1, access: read-only}
+      DUTY_CHNG_END_HSCH2_INT_ST: {description: The interrupt status bit for high speed channel 2 duty change done event., bitOffset: 10, bitWidth: 1, access: read-only}
+      DUTY_CHNG_END_HSCH3_INT_ST: {description: The interrupt status bit for high speed channel 3 duty change done event., bitOffset: 11, bitWidth: 1, access: read-only}
+      DUTY_CHNG_END_HSCH4_INT_ST: {description: The interrupt status bit for high speed channel 4 duty change done event., bitOffset: 12, bitWidth: 1, access: read-only}
+      DUTY_CHNG_END_HSCH5_INT_ST: {description: The interrupt status bit for high speed channel 5 duty change done event., bitOffset: 13, bitWidth: 1, access: read-only}
+      DUTY_CHNG_END_HSCH6_INT_ST: {description: The interrupt status bit for high speed channel 6 duty change done event., bitOffset: 14, bitWidth: 1, access: read-only}
+      DUTY_CHNG_END_HSCH7_INT_ST: {description: The interrupt status bit for high speed channel 7 duty change done event., bitOffset: 15, bitWidth: 1, access: read-only}
+      DUTY_CHNG_END_LSCH0_INT_ST: {description: The interrupt status bit for low speed channel 0 duty change done event., bitOffset: 16, bitWidth: 1, access: read-only}
+      DUTY_CHNG_END_LSCH1_INT_ST: {description: The interrupt status bit for low speed channel 1 duty change done event., bitOffset: 17, bitWidth: 1, access: read-only}
+      DUTY_CHNG_END_LSCH2_INT_ST: {description: The interrupt status bit for low speed channel 2 duty change done event., bitOffset: 18, bitWidth: 1, access: read-only}
+      DUTY_CHNG_END_LSCH3_INT_ST: {description: The interrupt status bit for low speed channel 3 duty change done event., bitOffset: 19, bitWidth: 1, access: read-only}
+      DUTY_CHNG_END_LSCH4_INT_ST: {description: The interrupt status bit for low speed channel 4 duty change done event., bitOffset: 20, bitWidth: 1, access: read-only}
+      DUTY_CHNG_END_LSCH5_INT_ST: {description: The interrupt status bit for low speed channel 5 duty change done event., bitOffset: 21, bitWidth: 1, access: read-only}
+      DUTY_CHNG_END_LSCH6_INT_ST: {description: The interrupt status bit for low speed channel 6 duty change done event., bitOffset: 22, bitWidth: 1, access: read-only}
+      DUTY_CHNG_END_LSCH7_INT_ST: {description: The interrupt status bit for low speed channel 7 duty change done event, bitOffset: 23, bitWidth: 1, access: read-only}
+  INT_ENA:
+    addressOffset: 0x188
+    fields:
+      HSTIMER0_OVF_INT_ENA: {description: The interrupt enable bit for high speed channel0 counter overflow interrupt., bitOffset: 0, bitWidth: 1, access: read-write}
+      HSTIMER1_OVF_INT_ENA: {description: The interrupt enable bit for high speed channel1 counter overflow interrupt., bitOffset: 1, bitWidth: 1, access: read-write}
+      HSTIMER2_OVF_INT_ENA: {description: The interrupt enable bit for high speed channel2 counter overflow interrupt., bitOffset: 2, bitWidth: 1, access: read-write}
+      HSTIMER3_OVF_INT_ENA: {description: The interrupt enable bit for high speed channel3 counter overflow interrupt., bitOffset: 3, bitWidth: 1, access: read-write}
+      LSTIMER0_OVF_INT_ENA: {description: The interrupt enable bit for low speed channel0 counter overflow interrupt., bitOffset: 4, bitWidth: 1, access: read-write}
+      LSTIMER1_OVF_INT_ENA: {description: The interrupt enable bit for low speed channel1 counter overflow interrupt., bitOffset: 5, bitWidth: 1, access: read-write}
+      LSTIMER2_OVF_INT_ENA: {description: The interrupt enable bit for low speed channel2 counter overflow interrupt., bitOffset: 6, bitWidth: 1, access: read-write}
+      LSTIMER3_OVF_INT_ENA: {description: The interrupt enable bit for low speed channel3 counter overflow interrupt., bitOffset: 7, bitWidth: 1, access: read-write}
+      DUTY_CHNG_END_HSCH0_INT_ENA: {description: The interrupt enable bit for high speed channel 0 duty change done interrupt., bitOffset: 8, bitWidth: 1, access: read-write}
+      DUTY_CHNG_END_HSCH1_INT_ENA: {description: The interrupt enable bit for high speed channel 1 duty change done interrupt., bitOffset: 9, bitWidth: 1, access: read-write}
+      DUTY_CHNG_END_HSCH2_INT_ENA: {description: The interrupt enable bit for high speed channel 2 duty change done interrupt., bitOffset: 10, bitWidth: 1, access: read-write}
+      DUTY_CHNG_END_HSCH3_INT_ENA: {description: The interrupt enable bit for high speed channel 3 duty change done interrupt., bitOffset: 11, bitWidth: 1, access: read-write}
+      DUTY_CHNG_END_HSCH4_INT_ENA: {description: The interrupt enable bit for high speed channel 4 duty change done interrupt., bitOffset: 12, bitWidth: 1, access: read-write}
+      DUTY_CHNG_END_HSCH5_INT_ENA: {description: The interrupt enable bit for high speed channel 5 duty change done interrupt., bitOffset: 13, bitWidth: 1, access: read-write}
+      DUTY_CHNG_END_HSCH6_INT_ENA: {description: The interrupt enable bit for high speed channel 6 duty change done interrupt., bitOffset: 14, bitWidth: 1, access: read-write}
+      DUTY_CHNG_END_HSCH7_INT_ENA: {description: The interrupt enable bit for high speed channel 7 duty change done interrupt., bitOffset: 15, bitWidth: 1, access: read-write}
+      DUTY_CHNG_END_LSCH0_INT_ENA: {description: The interrupt enable bit for low speed channel 0 duty change done interrupt., bitOffset: 16, bitWidth: 1, access: read-write}
+      DUTY_CHNG_END_LSCH1_INT_ENA: {description: The interrupt enable bit for low speed channel 1 duty change done interrupt., bitOffset: 17, bitWidth: 1, access: read-write}
+      DUTY_CHNG_END_LSCH2_INT_ENA: {description: The interrupt enable bit for low speed channel 2 duty change done interrupt., bitOffset: 18, bitWidth: 1, access: read-write}
+      DUTY_CHNG_END_LSCH3_INT_ENA: {description: The interrupt enable bit for low speed channel 3 duty change done interrupt., bitOffset: 19, bitWidth: 1, access: read-write}
+      DUTY_CHNG_END_LSCH4_INT_ENA: {description: The interrupt enable bit for low speed channel 4 duty change done interrupt., bitOffset: 20, bitWidth: 1, access: read-write}
+      DUTY_CHNG_END_LSCH5_INT_ENA: {description: The interrupt enable bit for low speed channel 5 duty change done interrupt., bitOffset: 21, bitWidth: 1, access: read-write}
+      DUTY_CHNG_END_LSCH6_INT_ENA: {description: The interrupt enable bit for low speed channel 6 duty change done interrupt., bitOffset: 22, bitWidth: 1, access: read-write}
+      DUTY_CHNG_END_LSCH7_INT_ENA: {description: The interrupt enable bit for low speed channel 7 duty change done interrupt., bitOffset: 23, bitWidth: 1, access: read-write}
+  INT_CLR:
+    addressOffset: 0x18c
+    access: write-only
+    fields:
+      HSTIMER0_OVF_INT_CLR: {description: Set this bit to clear high speed channel0 counter overflow interrupt., bitOffset: 0, bitWidth: 1, access: write-only}
+      HSTIMER1_OVF_INT_CLR: {description: Set this bit to clear high speed channel1 counter overflow interrupt., bitOffset: 1, bitWidth: 1, access: write-only}
+      HSTIMER2_OVF_INT_CLR: {description: Set this bit to clear high speed channel2 counter overflow interrupt., bitOffset: 2, bitWidth: 1, access: write-only}
+      HSTIMER3_OVF_INT_CLR: {description: Set this bit to clear high speed channel3 counter overflow interrupt., bitOffset: 3, bitWidth: 1, access: write-only}
+      LSTIMER0_OVF_INT_CLR: {description: Set this bit to clear low speed channel0 counter overflow interrupt., bitOffset: 4, bitWidth: 1, access: write-only}
+      LSTIMER1_OVF_INT_CLR: {description: Set this bit to clear low speed channel1 counter overflow interrupt., bitOffset: 5, bitWidth: 1, access: write-only}
+      LSTIMER2_OVF_INT_CLR: {description: Set this bit to clear low speed channel2 counter overflow interrupt., bitOffset: 6, bitWidth: 1, access: write-only}
+      LSTIMER3_OVF_INT_CLR: {description: Set this bit to clear low speed channel3 counter overflow interrupt., bitOffset: 7, bitWidth: 1, access: write-only}
+      DUTY_CHNG_END_HSCH0_INT_CLR: {description: Set this bit to clear high speed channel 0 duty change done interrupt., bitOffset: 8, bitWidth: 1, access: write-only}
+      DUTY_CHNG_END_HSCH1_INT_CLR: {description: Set this bit to clear high speed channel 1 duty change done interrupt., bitOffset: 9, bitWidth: 1, access: write-only}
+      DUTY_CHNG_END_HSCH2_INT_CLR: {description: Set this bit to clear high speed channel 2 duty change done interrupt., bitOffset: 10, bitWidth: 1, access: write-only}
+      DUTY_CHNG_END_HSCH3_INT_CLR: {description: Set this bit to clear high speed channel 3 duty change done interrupt., bitOffset: 11, bitWidth: 1, access: write-only}
+      DUTY_CHNG_END_HSCH4_INT_CLR: {description: Set this bit to clear high speed channel 4 duty change done interrupt., bitOffset: 12, bitWidth: 1, access: write-only}
+      DUTY_CHNG_END_HSCH5_INT_CLR: {description: Set this bit to clear high speed channel 5 duty change done interrupt., bitOffset: 13, bitWidth: 1, access: write-only}
+      DUTY_CHNG_END_HSCH6_INT_CLR: {description: Set this bit to clear high speed channel 6 duty change done interrupt., bitOffset: 14, bitWidth: 1, access: write-only}
+      DUTY_CHNG_END_HSCH7_INT_CLR: {description: Set this bit to clear high speed channel 7 duty change done interrupt., bitOffset: 15, bitWidth: 1, access: write-only}
+      DUTY_CHNG_END_LSCH0_INT_CLR: {description: Set this bit to clear low speed channel 0 duty change done interrupt., bitOffset: 16, bitWidth: 1, access: write-only}
+      DUTY_CHNG_END_LSCH1_INT_CLR: {description: Set this bit to clear low speed channel 1 duty change done interrupt., bitOffset: 17, bitWidth: 1, access: write-only}
+      DUTY_CHNG_END_LSCH2_INT_CLR: {description: Set this bit to clear low speed channel 2 duty change done interrupt., bitOffset: 18, bitWidth: 1, access: write-only}
+      DUTY_CHNG_END_LSCH3_INT_CLR: {description: Set this bit to clear low speed channel 3 duty change done interrupt., bitOffset: 19, bitWidth: 1, access: write-only}
+      DUTY_CHNG_END_LSCH4_INT_CLR: {description: Set this bit to clear low speed channel 4 duty change done interrupt., bitOffset: 20, bitWidth: 1, access: write-only}
+      DUTY_CHNG_END_LSCH5_INT_CLR: {description: Set this bit to clear low speed channel 5 duty change done interrupt., bitOffset: 21, bitWidth: 1, access: write-only}
+      DUTY_CHNG_END_LSCH6_INT_CLR: {description: Set this bit to clear low speed channel 6 duty change done interrupt., bitOffset: 22, bitWidth: 1, access: write-only}
+      DUTY_CHNG_END_LSCH7_INT_CLR: {description: Set this bit to clear low speed channel 7 duty change done interrupt., bitOffset: 23, bitWidth: 1, access: write-only}
+  CONF:
+    addressOffset: 0x190
+    fields:
+      APB_CLK_SEL: {description: "This bit is used to set the frequency of slow_clk. 1'b1:80mhz 1'b0:8mhz", bitOffset: 0, bitWidth: 1, access: read-write}
+  DATE:
+    addressOffset: 0x1fc
+    resetValue: 0x16031700
+    fields:
+      DATE: {description: "This register represents the version .", bitOffset: 0, bitWidth: 32, access: read-write}

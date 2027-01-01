@@ -1,0 +1,32 @@
+# SPDX-License-Identifier: Apache-2.0
+# Which peripheral an interrupt belongs to, if its name does not say it. See tools/owners.py
+"RTC_CORE": {at: RTC_CNTL, bit: WDT_INT_ENA}
+"TG(\\d)_(T\\d|WDT|LACT)_(?:LEVEL|EDGE)": {at: 'TIMG\1', bit: '\2_INT_ENA'}
+"I2C_EXT(\\d)": {at: 'I2C\1', bit: 'TRANS_START_INT_ENA(?:_\w+)?'}
+# The DMA controller is not the one that enables these
+"SPI(\\d)_DMA": {at: 'SPI\1'}
+"DMA_EXTMEM_REJECT": {at: DMA, bit: EXTMEM_REJECT_INT_ENA}
+"DMA_APBPERI_PMS": {at: SENSITIVE, bit: DMA_APBPERI_PMS_MONITOR_VIOLATE_EN}
+"CORE(\\d)_([DI]RAM0|PIF)_PMS": {at: SENSITIVE, bit: 'CORE_\1_\2_PMS_MONITOR_VIOLATE_EN'}
+"CORE(\\d)_PIF_PMS_SIZE": {at: SENSITIVE, bit: 'CORE_\1_PIF_PMS_MONITOR_NONWORD_VIOLATE_EN'}
+"BACKUP_PMS_VIOLATE|BAK_PMS_VIOLATE": {at: SENSITIVE, bit: BACKUP_BUS_PMS_MONITOR_VIOLATE_EN}
+"FROM_CPU_INTR(\\d)": {at: [DPORT, SYSTEM], bit: 'CPU_INTR_FROM_CPU_\1'}
+"CACHE_IA": {at: [DPORT, EXTMEM], bit: 'CACHE_IA_INT_PRO_\w+|MMU_ENTRY_FAULT_INT_ENA'}
+"(M[MP]U_IA)": {at: DPORT, bit: '\1_INT_EN'}
+"([DI]CACHE_(?:PRELOAD|SYNC))0": {at: EXTMEM, bit: '\1_INT_ENA'}
+"CACHE_CORE(\\d)_ACS": {at: EXTMEM, bit: 'CORE\1_IBUS_REJECT_INT_ENA'}
+# No field enables it there, but the register that says what was rejected is
+"SPI_MEM_REJECT_CACHE": {at: APB_CTRL, bit: SPI_MEM_REJECT_INT}
+"APB_ADC": {at: APB_SARADC, bit: 'ADC1?_?DONE_INT_ENA|APB_SARADC1_DONE_INT_ENA'}
+"USB": {at: USB0}
+"SDIO_HOST": {at: SDHOST, bit: INT_MASK}
+"ETH_MAC": {at: EMAC_DMA, bit: DMAIN_NISE}
+# The SDIO slave is described only for the ESP32
+"SLC([01]?)": {at: SLC, or: VIRTUAL}
+# The ESP8266 has one interrupt for both
+"(UART|SPI)": {at: '\10'}
+# The radio is not described, and what these are for, no header says
+"WIFI_\\w+|BT_\\w+|RW\\w+": {at: VIRTUAL}
+"TIMER1": {at: FRC1, or: VIRTUAL}
+"WDT": {at: WDT, or: VIRTUAL}
+"TIMER2|I2C_MASTER|CCOMPARE0|SOFTWARE": {at: VIRTUAL}

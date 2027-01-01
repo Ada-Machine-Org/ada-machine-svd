@@ -1,0 +1,38 @@
+# SPDX-License-Identifier: Apache-2.0
+# Made by tools/import_svd.py. Do not edit: corrections go into patches/.
+_add:
+  M_PRIME:
+    addressOffset: 0x800
+    fields:
+      M_PRIME: {description: "This register contains M’.", bitOffset: 0, bitWidth: 8, access: read-write}
+  MODEXP_MODE:
+    addressOffset: 0x804
+    fields:
+      MODEXP_MODE: {description: This register contains the mode of modular exponentiation., bitOffset: 0, bitWidth: 3, access: read-write}
+  MODEXP_START:
+    addressOffset: 0x808
+    access: write-only
+    fields:
+      MODEXP_START: {description: Write 1 to start modular exponentiation., bitOffset: 0, bitWidth: 1, access: write-only}
+  MULT_MODE:
+    addressOffset: 0x80c
+    fields:
+      MULT_MODE: {description: This register contains the mode of modular multiplication and multiplication., bitOffset: 0, bitWidth: 4, access: read-write}
+  MULT_START:
+    addressOffset: 0x810
+    access: write-only
+    fields:
+      MULT_START: {description: Write 1 to start modular multiplication or multiplication., bitOffset: 0, bitWidth: 1, access: write-only}
+  INTERRUPT:
+    addressOffset: 0x814
+    fields:
+      INTERRUPT: {description: RSA interrupt status register. Will read 1 once an operation has completed., bitOffset: 0, bitWidth: 1, access: read-write}
+  CLEAN:
+    addressOffset: 0x818
+    access: read-only
+    fields:
+      CLEAN: {description: This bit will read 1 once the memory initialization is completed., bitOffset: 0, bitWidth: 1, access: read-only}
+  M_MEM[%s]: {dim: 32, dimIncrement: 0x4, description: Represents M, addressOffset: 0x0}
+  Z_MEM[%s]: {dim: 32, dimIncrement: 0x4, description: Represents Z, addressOffset: 0x200}
+  Y_MEM[%s]: {dim: 32, dimIncrement: 0x4, description: Represents Y, addressOffset: 0x400}
+  X_MEM[%s]: {dim: 32, dimIncrement: 0x4, description: Represents X, addressOffset: 0x600}

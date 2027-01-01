@@ -1,0 +1,283 @@
+# SPDX-License-Identifier: Apache-2.0
+# Made by tools/import_svd.py. Do not edit: corrections go into patches/.
+_svd: ../device.svd
+_modify:
+  name: ESP32C3
+  series: ESP32 C-Series
+  version: "18"
+  description: "32-bit RISC-V MCU & 2.4 GHz Wi-Fi & Bluetooth 5 (LE)"
+  cpu: {name: other, revision: r0p0, endian: little, mpuPresent: false, fpuPresent: false, nvicPrioBits: 0, vendorSystickConfig: false}
+_add:
+  AES:
+    description: AES (Advanced Encryption Standard) Accelerator
+    groupName: AES
+    baseAddress: 0x6003a000
+    addressBlock: {offset: 0x0, size: 0xbc, usage: registers}
+    interrupts:
+      AES: {value: 48}
+  APB_CTRL:
+    description: APB (Advanced Peripheral Bus) Controller
+    groupName: APB_CTRL
+    baseAddress: 0x60026000
+    addressBlock: {offset: 0x0, size: 0x400, usage: registers}
+    interrupts:
+      APB_CTRL: {value: 14}
+  APB_SARADC:
+    description: SAR (Successive Approximation Register) Analog-to-Digital Converter
+    groupName: APB_SARADC
+    baseAddress: 0x60040000
+    addressBlock: {offset: 0x0, size: 0x400, usage: registers}
+    interrupts:
+      APB_ADC: {value: 43}
+  ASSIST_DEBUG:
+    description: Debug Assist
+    groupName: ASSIST_DEBUG
+    baseAddress: 0x600ce000
+    addressBlock: {offset: 0x0, size: 0x200, usage: registers}
+    interrupts:
+      ASSIST_DEBUG: {value: 54}
+  BB: {description: BB Peripheral, groupName: BB, baseAddress: 0x6001d000, addressBlock: {offset: 0x0, size: 0x58, usage: registers}}
+  DMA: {description: DMA (Direct Memory Access) Controller, groupName: DMA, baseAddress: 0x6003f000, addressBlock: {offset: 0x0, size: 0x284, usage: registers}}
+  DS: {description: Digital Signature, groupName: DS, baseAddress: 0x6003d000, addressBlock: {offset: 0x0, size: 0x108c, usage: registers}}
+  EFUSE:
+    description: eFuse Controller
+    groupName: EFUSE
+    baseAddress: 0x60008800
+    addressBlock: {offset: 0x0, size: 0x200, usage: registers}
+    interrupts:
+      EFUSE: {value: 24}
+  EXTMEM: {description: External Memory, groupName: EXTMEM, baseAddress: 0x600c4000, addressBlock: {offset: 0x0, size: 0x400, usage: registers}}
+  GPIO: {description: General Purpose Input/Output, groupName: GPIO, baseAddress: 0x60004000, addressBlock: {offset: 0x0, size: 0x700, usage: registers}}
+  GPIO_SD: {description: Sigma-Delta Modulation, groupName: GPIOSD, baseAddress: 0x60004f00, addressBlock: {offset: 0x0, size: 0x2c, usage: registers}}
+  HMAC: {description: HMAC (Hash-based Message Authentication Code) Accelerator, groupName: HMAC, baseAddress: 0x6003e000, addressBlock: {offset: 0x0, size: 0x100, usage: registers}}
+  I2C0: {description: I2C (Inter-Integrated Circuit) Controller 0, groupName: I2C, baseAddress: 0x60013000, addressBlock: {offset: 0x0, size: 0x184, usage: registers}}
+  I2S0:
+    description: I2S (Inter-IC Sound) Controller 0
+    groupName: I2S
+    baseAddress: 0x6002d000
+    addressBlock: {offset: 0x0, size: 0x84, usage: registers}
+    interrupts:
+      I2S0: {value: 20}
+  INTERRUPT_CORE0: {description: Interrupt Controller (Core 0), groupName: INTERRUPT_CORE0, baseAddress: 0x600c2000, addressBlock: {offset: 0x0, size: 0x800, usage: registers}}
+  IO_MUX: {description: Input/Output Multiplexer, groupName: IO_MUX, baseAddress: 0x60009000, addressBlock: {offset: 0x0, size: 0x100, usage: registers}}
+  LEDC: {description: LED Control PWM (Pulse Width Modulation), groupName: LEDC, baseAddress: 0x60019000, addressBlock: {offset: 0x0, size: 0x100, usage: registers}}
+  RMT:
+    description: Remote Control
+    groupName: RMT
+    baseAddress: 0x60016000
+    addressBlock: {offset: 0x0, size: 0xd0, usage: registers}
+    interrupts:
+      RMT: {value: 28}
+  RNG: {description: Hardware Random Number Generator, groupName: RNG, baseAddress: 0x60026000, addressBlock: {offset: 0x0, size: 0xb4, usage: registers}}
+  RSA:
+    description: RSA (Rivest Shamir Adleman) Accelerator
+    groupName: RSA
+    baseAddress: 0x6003c000
+    addressBlock: {offset: 0x0, size: 0x834, usage: registers}
+    interrupts:
+      RSA: {value: 47}
+  RTC_CNTL:
+    description: Real-Time Clock Control
+    groupName: RTC_CNTL
+    baseAddress: 0x60008000
+    addressBlock: {offset: 0x0, size: 0x200, usage: registers}
+    interrupts:
+      RTC_CORE: {value: 27}
+  SENSITIVE: {description: SENSITIVE Peripheral, groupName: SENSITIVE, baseAddress: 0x600c1000, addressBlock: {offset: 0x0, size: 0x1000, usage: registers}}
+  SHA:
+    description: SHA (Secure Hash Algorithm) Accelerator
+    groupName: SHA
+    baseAddress: 0x6003b000
+    addressBlock: {offset: 0x0, size: 0xc0, usage: registers}
+    interrupts:
+      SHA: {value: 49}
+  SPI0:
+    description: SPI (Serial Peripheral Interface) Controller 0
+    groupName: SPI0
+    baseAddress: 0x60003000
+    addressBlock: {offset: 0x0, size: 0x400, usage: registers}
+    interrupts:
+      SPI_MEM_REJECT_CACHE: {value: 40}
+  SPI1:
+    description: SPI (Serial Peripheral Interface) Controller 1
+    groupName: SPI1
+    baseAddress: 0x60002000
+    addressBlock: {offset: 0x0, size: 0x400, usage: registers}
+    interrupts:
+      SPI1: {value: 18}
+  SPI2:
+    description: SPI (Serial Peripheral Interface) Controller 2
+    groupName: SPI2
+    baseAddress: 0x60024000
+    addressBlock: {offset: 0x0, size: 0xf4, usage: registers}
+    interrupts:
+      SPI2: {value: 19}
+  SYSTEM: {description: System Configuration Registers, groupName: SYSTEM, baseAddress: 0x600c0000, addressBlock: {offset: 0x0, size: 0x1000, usage: registers}}
+  SYSTIMER: {description: System Timer, groupName: SYSTIMER, baseAddress: 0x60023000, addressBlock: {offset: 0x0, size: 0x100, usage: registers}}
+  TIMG0: {description: Timer Group 0, groupName: TIMG, baseAddress: 0x6001f000, addressBlock: {offset: 0x0, size: 0x100, usage: registers}}
+  TIMG1:
+    description: Timer Group 1
+    groupName: TIMG
+    derivedFrom: TIMG0
+    baseAddress: 0x60020000
+    interrupts:
+      TG1_T0_LEVEL: {value: 34}
+      TG1_WDT_LEVEL: {value: 35}
+  TWAI0:
+    description: Two-Wire Automotive Interface
+    groupName: TWAI
+    baseAddress: 0x6002b000
+    addressBlock: {offset: 0x0, size: 0x80, usage: registers}
+    interrupts:
+      TWAI0: {value: 25}
+  UART0:
+    description: UART (Universal Asynchronous Receiver-Transmitter) Controller 0
+    groupName: UART
+    baseAddress: 0x60000000
+    addressBlock: {offset: 0x0, size: 0x84, usage: registers}
+    interrupts:
+      UART0: {value: 21}
+  UART1:
+    description: UART (Universal Asynchronous Receiver-Transmitter) Controller 1
+    groupName: UART
+    derivedFrom: UART0
+    baseAddress: 0x60010000
+    interrupts:
+      UART1: {value: 22}
+  UHCI0:
+    description: Universal Host Controller Interface 0
+    groupName: UHCI
+    baseAddress: 0x60014000
+    addressBlock: {offset: 0x0, size: 0x84, usage: registers}
+    interrupts:
+      UHCI0: {value: 15}
+  UHCI1: {description: Universal Host Controller Interface 1, groupName: UHCI, derivedFrom: UHCI0, baseAddress: 0x6000c000}
+  USB_DEVICE:
+    description: Full-speed USB Serial/JTAG Controller
+    groupName: USB_DEVICE
+    baseAddress: 0x60043000
+    addressBlock: {offset: 0x0, size: 0x84, usage: registers}
+    interrupts:
+      USB_DEVICE: {value: 26}
+  XTS_AES: {description: XTS-AES-128 Flash Encryption, groupName: XTS_AES, baseAddress: 0x600cc000, addressBlock: {offset: 0x0, size: 0x60, usage: registers}}
+AES:
+  _include:
+    - ../peripherals/aes/iv_mem.yaml
+    - ../peripherals/aes/key_0.yaml
+APB_CTRL:
+  _include:
+    - ../peripherals/apb_ctrl/sysclk_conf-esp32c3.yaml
+APB_SARADC:
+  _include:
+    - ../peripherals/apb_saradc/ctrl-esp32c3.yaml
+ASSIST_DEBUG:
+  _include:
+    - ../peripherals/assist_debug/core_0_montr_ena.yaml
+BB:
+  _include:
+    - ../peripherals/bb/bbpd_ctrl.yaml
+DMA:
+  _include:
+    - ../peripherals/dma/int_raw_ch%s.yaml
+    - ../peripherals/dma/interrupts-esp32c3.yaml
+DS:
+  _include:
+    - ../peripherals/ds/y_mem.yaml
+EFUSE:
+  _include:
+    - ../peripherals/efuse/pgm_data0.yaml
+    - ../peripherals/efuse/rd_repeat_data0-esp32c3.yaml
+EXTMEM:
+  _include:
+    - ../peripherals/extmem/icache_ctrl.yaml
+GPIO:
+  _include:
+    - ../peripherals/gpio/bt_select-esp32s3.yaml
+    - ../peripherals/gpio/out-esp32c3.yaml
+    - ../peripherals/gpio/interrupts-esp32c3.yaml
+GPIO_SD:
+  _include:
+    - ../peripherals/gpiosd/sigmadelta_cg.yaml
+    - ../peripherals/gpiosd/sigmadelta%s-esp32c3.yaml
+HMAC:
+  _include:
+    - ../peripherals/hmac/set_start.yaml
+I2C0:
+  _include:
+    - ../peripherals/i2c/scl_low_period-esp32c3.yaml
+    - ../peripherals/i2c/interrupts-esp32c3.yaml
+I2S0:
+  _include:
+    - ../peripherals/i2s/int_raw.yaml
+    - ../peripherals/i2s/rx_conf-esp32c3.yaml
+INTERRUPT_CORE0:
+  _include:
+    - ../peripherals/interrupt_core0/mac_intr_map.yaml
+    - ../peripherals/interrupt_core0/interrupts-esp32c3.yaml
+IO_MUX:
+  _include:
+    - ../peripherals/io_mux/pin_ctrl-esp32s3.yaml
+    - ../peripherals/io_mux/gpio%s-esp32c3.yaml
+LEDC:
+  _include:
+    - ../peripherals/ledc/ch%s_conf0-esp32c3.yaml
+    - ../peripherals/ledc/interrupts-esp32c3.yaml
+RMT:
+  _include:
+    - ../peripherals/rmt/ch%sdata-esp32c3.yaml
+RNG:
+  _include:
+    - ../peripherals/rng/data-esp32c3.yaml
+RSA:
+  _include:
+    - ../peripherals/rsa/m_mem-esp32c3.yaml
+RTC_CNTL:
+  _include:
+    - ../peripherals/rtc_cntl/options0-esp32c3.yaml
+SENSITIVE:
+  _include:
+    - ../peripherals/sensitive/rom_table_lock.yaml
+SHA:
+  _include:
+    - ../peripherals/sha/m_mem.yaml
+    - ../peripherals/sha/mode-esp32c3.yaml
+SPI0:
+  _include:
+    - ../peripherals/spi0/ctrl-esp32c3.yaml
+SPI1:
+  _include:
+    - ../peripherals/spi1/addr.yaml
+    - ../peripherals/spi1/cmd-esp32c3.yaml
+SPI2:
+  _include:
+    - ../peripherals/spi2/cmd.yaml
+    - ../peripherals/spi2/ctrl-esp32c3.yaml
+SYSTEM:
+  _include:
+    - ../peripherals/system/cpu_peri_clk_en.yaml
+SYSTIMER:
+  _include:
+    - ../peripherals/systimer/conf-esp32c3.yaml
+    - ../peripherals/systimer/interrupts-esp32c3.yaml
+TIMG0:
+  _include:
+    - ../peripherals/timg/t0config-esp32c3.yaml
+    - ../peripherals/timg/interrupts-esp32c3.yaml
+TWAI0:
+  _include:
+    - ../peripherals/twai/mode.yaml
+    - ../peripherals/twai/bus_timing_0-esp32s3.yaml
+    - ../peripherals/twai/data_0-esp32c3.yaml
+UART0:
+  _include:
+    - ../peripherals/uart/fifo-esp32s3.yaml
+    - ../peripherals/uart/conf1-esp32c3.yaml
+UHCI0:
+  _include:
+    - ../peripherals/uhci/conf0-esp32c3.yaml
+USB_DEVICE:
+  _include:
+    - ../peripherals/usb_device/ep1-esp32c3.yaml
+XTS_AES:
+  _include:
+    - ../peripherals/xts_aes/plain_mem.yaml

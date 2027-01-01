@@ -1,0 +1,52 @@
+# SPDX-License-Identifier: Apache-2.0
+# Made by tools/import_svd.py. Do not edit: corrections go into patches/.
+_add:
+  Y_MEM[%s]: {dim: 128, dimIncrement: 0x4, description: memory that stores Y, addressOffset: 0x0}
+  M_MEM[%s]: {dim: 128, dimIncrement: 0x4, description: memory that stores M, addressOffset: 0x200}
+  RB_MEM[%s]: {dim: 128, dimIncrement: 0x4, description: memory that stores Rb, addressOffset: 0x400}
+  BOX_MEM[%s]: {dim: 12, dimIncrement: 0x4, description: memory that stores BOX, addressOffset: 0x600}
+  X_MEM[%s]: {dim: 128, dimIncrement: 0x4, description: memory that stores X, addressOffset: 0x800}
+  Z_MEM[%s]: {dim: 128, dimIncrement: 0x4, description: memory that stores Z, addressOffset: 0xa00}
+  SET_START:
+    description: DS start control register
+    addressOffset: 0xe00
+    access: write-only
+    fields:
+      SET_START: {description: set this bit to start DS operation., bitOffset: 0, bitWidth: 1, access: write-only}
+  SET_CONTINUE:
+    description: DS continue control register
+    addressOffset: 0xe04
+    access: write-only
+    fields:
+      SET_CONTINUE: {description: set this bit to continue DS operation., bitOffset: 0, bitWidth: 1, access: write-only}
+  SET_FINISH:
+    description: DS finish control register
+    addressOffset: 0xe08
+    access: write-only
+    fields:
+      SET_FINISH: {description: Set this bit to finish DS process., bitOffset: 0, bitWidth: 1, access: write-only}
+  QUERY_BUSY:
+    description: DS query busy register
+    addressOffset: 0xe0c
+    access: read-only
+    fields:
+      QUERY_BUSY: {description: "digital signature state. 1'b0: idle, 1'b1: busy", bitOffset: 0, bitWidth: 1, access: read-only}
+  QUERY_KEY_WRONG:
+    description: DS query key-wrong counter register
+    addressOffset: 0xe10
+    access: read-only
+    fields:
+      QUERY_KEY_WRONG: {description: digital signature key wrong counter, bitOffset: 0, bitWidth: 4, access: read-only}
+  QUERY_CHECK:
+    description: DS query check result register
+    addressOffset: 0xe14
+    access: read-only
+    fields:
+      MD_ERROR: {description: "MD checkout result. 1'b0: MD check pass, 1'b1: MD check fail", bitOffset: 0, bitWidth: 1, access: read-only}
+      PADDING_BAD: {description: "padding checkout result. 1'b0: a good padding, 1'b1: a bad padding", bitOffset: 1, bitWidth: 1, access: read-only}
+  DATE:
+    description: DS version control register
+    addressOffset: 0xe20
+    resetValue: 0x20200618
+    fields:
+      DATE: {description: ds version information, bitOffset: 0, bitWidth: 30, access: read-write}

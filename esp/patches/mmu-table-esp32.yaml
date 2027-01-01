@@ -1,0 +1,26 @@
+# SPDX-License-Identifier: Apache-2.0
+# source: ESP-IDF v5.5.2 (30aaf645): DR_REG_FLASH_MMU_TABLE_PRO and _APP in soc/reg_base.h of the ESP32, and
+#   SOC_MMU_ENTRY_NUM, SOC_MMU_INVALID and DPORT_MMU_ADDRESS_MASK in soc/ext_mem_defs.h and soc/dport_reg.h. The SVD
+#   has nothing there.
+# status: unverified
+# owner: Ada-Machine-Org
+# devices: esp32
+_add:
+  MMU_TABLE:
+    description: Pages of the external memory for the cache of the PRO CPU
+    groupName: MMU_TABLE
+    baseAddress: 0x3FF10000
+    addressBlock: {offset: 0x0, size: 0x600, usage: registers}
+    registers:
+      "ENTRY%s":
+        description: Where a window of 64 KB points to
+        addressOffset: 0x0
+        dim: 384
+        dimIncrement: 0x4
+        fields:
+          PAGE: {description: Number of the page in the flash, bitOffset: 0, bitWidth: 8}
+          INVALID: {description: The window is not mapped, bitOffset: 8, bitWidth: 1}
+  MMU_TABLE_APP:
+    derivedFrom: MMU_TABLE
+    description: Pages of the external memory for the cache of the APP CPU
+    baseAddress: 0x3FF12000

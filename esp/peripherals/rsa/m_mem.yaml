@@ -1,0 +1,80 @@
+# SPDX-License-Identifier: Apache-2.0
+# Made by tools/import_svd.py. Do not edit: corrections go into patches/.
+_add:
+  M_MEM[%s]: {dim: 128, dimIncrement: 0x4, description: Memory M, addressOffset: 0x0, access: write-only}
+  Z_MEM[%s]: {dim: 128, dimIncrement: 0x4, description: Memory Z, addressOffset: 0x200}
+  Y_MEM[%s]: {dim: 128, dimIncrement: 0x4, description: Memory Y, addressOffset: 0x400, access: write-only}
+  X_MEM[%s]: {dim: 128, dimIncrement: 0x4, description: Memory X, addressOffset: 0x600, access: write-only}
+  M_PRIME:
+    description: "RSA M' register"
+    addressOffset: 0x800
+    fields:
+      M_PRIME: {description: "Stores M'", bitOffset: 0, bitWidth: 32, access: read-write}
+  MODE:
+    description: RSA length mode register
+    addressOffset: 0x804
+    fields:
+      MODE: {description: Stores the RSA length mode, bitOffset: 0, bitWidth: 7, access: read-write}
+  CLEAN:
+    description: RSA clean register
+    addressOffset: 0x808
+    access: read-only
+    fields:
+      CLEAN: {description: The content of this bit is 1 when memories complete initialization., bitOffset: 0, bitWidth: 1, access: read-only}
+  MODEXP_START:
+    description: Modular exponentiation trigger register.
+    addressOffset: 0x80c
+    access: write-only
+    fields:
+      MODEXP_START: {description: Set this bit to 1 to start the modular exponentiation., bitOffset: 0, bitWidth: 1, access: write-only}
+  MODMULT_START:
+    description: Modular multiplication trigger register.
+    addressOffset: 0x810
+    access: write-only
+    fields:
+      MODMULT_START: {description: Set this bit to 1 to start the modular multiplication, bitOffset: 0, bitWidth: 1, access: write-only}
+  MULT_START:
+    description: Normal multiplication trigger register.
+    addressOffset: 0x814
+    access: write-only
+    fields:
+      MULT_START: {description: Set this bit to 1 to start the multiplicaiton., bitOffset: 0, bitWidth: 1, access: write-only}
+  IDLE:
+    description: RSA idle register
+    addressOffset: 0x818
+    access: read-only
+    fields:
+      IDLE: {description: The content of this bit is 1 when the RSA accelerator is idle., bitOffset: 0, bitWidth: 1, access: read-only}
+  CLEAR_INTERRUPT:
+    description: RSA interrupt clear register
+    addressOffset: 0x81c
+    access: write-only
+    fields:
+      CLEAR_INTERRUPT: {description: set this bit to 1 to clear the RSA interrupt., bitOffset: 0, bitWidth: 1, access: write-only}
+  CONSTANT_TIME:
+    description: CONSTANT_TIME option control register
+    addressOffset: 0x820
+    resetValue: 0x1
+    fields:
+      CONSTANT_TIME: {description: "Controls the CONSTANT_TIME option. 0: acceleration. 1: no acceleration(by default).", bitOffset: 0, bitWidth: 1, access: read-write}
+  SEARCH_ENABLE:
+    description: SEARCH option enable register
+    addressOffset: 0x824
+    fields:
+      SEARCH_ENABLE: {description: "Controls the SEARCH option. 0: no acceleration(by default). 1: acceleration.", bitOffset: 0, bitWidth: 1, access: read-write}
+  SEARCH_POS:
+    description: RSA search position configure register
+    addressOffset: 0x828
+    fields:
+      SEARCH_POS: {description: This field is used to configure the starting search position when the acceleration option of SEARCH is used., bitOffset: 0, bitWidth: 12, access: read-write}
+  INTERRUPT_ENA:
+    description: RSA interrupt enable register
+    addressOffset: 0x82c
+    fields:
+      INTERRUPT_ENA: {description: Set this bit to 1 to enable the RSA interrupt. This option is enabled by default., bitOffset: 0, bitWidth: 1, access: read-write}
+  DATE:
+    description: RSA version control register
+    addressOffset: 0x830
+    resetValue: 0x20191231
+    fields:
+      DATE: {description: rsa version information, bitOffset: 0, bitWidth: 30, access: read-write}

@@ -1,0 +1,198 @@
+# SPDX-License-Identifier: Apache-2.0
+# Made by tools/import_svd.py. Do not edit: corrections go into patches/.
+_add:
+  T%sCONFIG:
+    dim: 2
+    dimIncrement: 0x24
+    description: "Timer %s configuration register"
+    addressOffset: 0x0
+    resetValue: 0x60002000
+    fields:
+      USE_XTAL: {description: "1: Use XTAL_CLK as the source clock of timer group. 0: Use APB_CLK as the source clock of timer group.", bitOffset: 9, bitWidth: 1, access: read-write}
+      ALARM_EN: {description: "When set, the alarm is enabled. This bit is automatically cleared once an alarm occurs.", bitOffset: 10, bitWidth: 1, access: read-write}
+      DIVIDER: {description: "Timer %s clock (T%s_clk) prescaler value.", bitOffset: 13, bitWidth: 16, access: read-write}
+      AUTORELOAD: {description: "When set, timer %s auto-reload at alarm is enabled.", bitOffset: 29, bitWidth: 1, access: read-write}
+      INCREASE: {description: "When set, the timer %s time-base counter will increment every clock tick. When cleared, the timer %s time-base counter will decrement.", bitOffset: 30, bitWidth: 1, access: read-write}
+      EN: {description: "When set, the timer %s time-base counter is enabled.", bitOffset: 31, bitWidth: 1, access: read-write}
+  T%sLO:
+    dim: 2
+    dimIncrement: 0x24
+    description: "Timer %s current value, low 32 bits"
+    addressOffset: 0x4
+    access: read-only
+    fields:
+      LO: {description: "After writing to TIMG_T%sUPDATE_REG, the low 32 bits of the time-base counter of timer %s can be read here.", bitOffset: 0, bitWidth: 32, access: read-only}
+  T%sHI:
+    dim: 2
+    dimIncrement: 0x24
+    description: "Timer %s current value, high 22 bits"
+    addressOffset: 0x8
+    access: read-only
+    fields:
+      HI: {description: "After writing to TIMG_T%sUPDATE_REG, the high 22 bits of the time-base counter of timer %s can be read here.", bitOffset: 0, bitWidth: 22, access: read-only}
+  T%sUPDATE:
+    dim: 2
+    dimIncrement: 0x24
+    description: "Write to copy current timer value to TIMGn_T%s_(LO/HI)_REG"
+    addressOffset: 0xc
+    fields:
+      UPDATE: {description: "After writing 0 or 1 to TIMG_T%sUPDATE_REG, the counter value is latched.", bitOffset: 31, bitWidth: 1, access: read-write}
+  T%sALARMLO:
+    dim: 2
+    dimIncrement: 0x24
+    description: "Timer %s alarm value, low 32 bits"
+    addressOffset: 0x10
+    fields:
+      ALARM_LO: {description: "Timer %s alarm trigger time-base counter value, low 32 bits.", bitOffset: 0, bitWidth: 32, access: read-write}
+  T%sALARMHI:
+    dim: 2
+    dimIncrement: 0x24
+    description: "Timer %s alarm value, high bits"
+    addressOffset: 0x14
+    fields:
+      ALARM_HI: {description: "Timer %s alarm trigger time-base counter value, high 22 bits.", bitOffset: 0, bitWidth: 22, access: read-write}
+  T%sLOADLO:
+    dim: 2
+    dimIncrement: 0x24
+    description: "Timer %s reload value, low 32 bits"
+    addressOffset: 0x18
+    fields:
+      LOAD_LO: {description: "Low 32 bits of the value that a reload will load onto timer %s time-base Counter.", bitOffset: 0, bitWidth: 32, access: read-write}
+  T%sLOADHI:
+    dim: 2
+    dimIncrement: 0x24
+    description: "Timer %s reload value, high 22 bits"
+    addressOffset: 0x1c
+    fields:
+      LOAD_HI: {description: "High 22 bits of the value that a reload will load onto timer %s time-base counter.", bitOffset: 0, bitWidth: 22, access: read-write}
+  T%sLOAD:
+    dim: 2
+    dimIncrement: 0x24
+    description: "Write to reload timer from TIMG_T%s_(LOADLOLOADHI)_REG"
+    addressOffset: 0x20
+    access: write-only
+    fields:
+      LOAD: {description: "Write any value to trigger a timer %s time-base counter reload.", bitOffset: 0, bitWidth: 32, access: write-only}
+  WDTCONFIG0:
+    description: Watchdog timer configuration register
+    addressOffset: 0x48
+    resetValue: 0x4c000
+    fields:
+      WDT_APPCPU_RESET_EN: {description: Reserved, bitOffset: 12, bitWidth: 1, access: read-write}
+      WDT_PROCPU_RESET_EN: {description: WDT reset CPU enable., bitOffset: 13, bitWidth: 1, access: read-write}
+      WDT_FLASHBOOT_MOD_EN: {description: "When set, Flash boot protection is enabled.", bitOffset: 14, bitWidth: 1, access: read-write}
+      WDT_SYS_RESET_LENGTH: {description: "System reset signal length selection. 0: 100 ns, 1: 200 ns, 2: 300 ns, 3: 400 ns, 4: 500 ns, 5: 800 ns, 6: 1.6 us, 7: 3.2 us.", bitOffset: 15, bitWidth: 3, access: read-write}
+      WDT_CPU_RESET_LENGTH: {description: "CPU reset signal length selection. 0: 100 ns, 1: 200 ns, 2: 300 ns, 3: 400 ns, 4: 500 ns, 5: 800 ns, 6: 1.6 us, 7: 3.2 us.", bitOffset: 18, bitWidth: 3, access: read-write}
+      WDT_STG3: {description: "Stage 3 configuration. 0: off, 1: interrupt, 2: reset CPU, 3: reset system.", bitOffset: 23, bitWidth: 2, access: read-write}
+      WDT_STG2: {description: "Stage 2 configuration. 0: off, 1: interrupt, 2: reset CPU, 3: reset system.", bitOffset: 25, bitWidth: 2, access: read-write}
+      WDT_STG1: {description: "Stage 1 configuration. 0: off, 1: interrupt, 2: reset CPU, 3: reset system.", bitOffset: 27, bitWidth: 2, access: read-write}
+      WDT_STG0: {description: "Stage 0 configuration. 0: off, 1: interrupt, 2: reset CPU, 3: reset system.", bitOffset: 29, bitWidth: 2, access: read-write}
+      WDT_EN: {description: "When set, MWDT is enabled.", bitOffset: 31, bitWidth: 1, access: read-write}
+  WDTCONFIG1:
+    description: Watchdog timer prescaler register
+    addressOffset: 0x4c
+    resetValue: 0x10000
+    fields:
+      WDT_CLK_PRESCALE: {description: "MWDT clock prescaler value. MWDT clock period = 12.5 ns * TIMG_WDT_CLK_PRESCALE.", bitOffset: 16, bitWidth: 16, access: read-write}
+  WDTCONFIG2:
+    description: Watchdog timer stage 0 timeout value
+    addressOffset: 0x50
+    resetValue: 0x18cba80
+    fields:
+      WDT_STG0_HOLD: {description: "Stage 0 timeout value, in MWDT clock cycles.", bitOffset: 0, bitWidth: 32, access: read-write}
+  WDTCONFIG3:
+    description: Watchdog timer stage 1 timeout value
+    addressOffset: 0x54
+    resetValue: 0x7ffffff
+    fields:
+      WDT_STG1_HOLD: {description: "Stage 1 timeout value, in MWDT clock cycles.", bitOffset: 0, bitWidth: 32, access: read-write}
+  WDTCONFIG4:
+    description: Watchdog timer stage 2 timeout value
+    addressOffset: 0x58
+    resetValue: 0xfffff
+    fields:
+      WDT_STG2_HOLD: {description: "Stage 2 timeout value, in MWDT clock cycles.", bitOffset: 0, bitWidth: 32, access: read-write}
+  WDTCONFIG5:
+    description: Watchdog timer stage 3 timeout value
+    addressOffset: 0x5c
+    resetValue: 0xfffff
+    fields:
+      WDT_STG3_HOLD: {description: "Stage 3 timeout value, in MWDT clock cycles.", bitOffset: 0, bitWidth: 32, access: read-write}
+  WDTFEED:
+    description: Write to feed the watchdog timer
+    addressOffset: 0x60
+    access: write-only
+    fields:
+      WDT_FEED: {description: Write any value to feed the MWDT. (WO), bitOffset: 0, bitWidth: 32, access: write-only}
+  WDTWPROTECT:
+    description: Watchdog write protect register
+    addressOffset: 0x64
+    resetValue: 0x50d83aa1
+    fields:
+      WDT_WKEY: {description: "If the register contains a different value than its reset value, write protection is enabled.", bitOffset: 0, bitWidth: 32, access: read-write}
+  RTCCALICFG:
+    description: RTC calibration configure register
+    addressOffset: 0x68
+    resetValue: 0x13000
+    fields:
+      RTC_CALI_START_CYCLING: {description: Reserved, bitOffset: 12, bitWidth: 1, access: read-write}
+      RTC_CALI_CLK_SEL: {description: "0:rtc slow clock. 1:clk_80m. 2:xtal_32k.", bitOffset: 13, bitWidth: 2, access: read-write}
+      RTC_CALI_RDY: {description: Reserved, bitOffset: 15, bitWidth: 1, access: read-only}
+      RTC_CALI_MAX: {description: Reserved, bitOffset: 16, bitWidth: 15, access: read-write}
+      RTC_CALI_START: {description: Reserved, bitOffset: 31, bitWidth: 1, access: read-write}
+  RTCCALICFG1:
+    description: RTC calibration configure1 register
+    addressOffset: 0x6c
+    access: read-only
+    fields:
+      RTC_CALI_CYCLING_DATA_VLD: {description: Reserved, bitOffset: 0, bitWidth: 1, access: read-only}
+      RTC_CALI_VALUE: {description: Reserved, bitOffset: 7, bitWidth: 25, access: read-only}
+  INT_ENA_TIMERS:
+    description: Interrupt enable bits
+    addressOffset: 0x70
+    fields:
+      T0_INT_ENA: {description: The interrupt enable bit for the TIMG_T0_INT interrupt., bitOffset: 0, bitWidth: 1, access: read-write}
+      T1_INT_ENA: {description: The interrupt enable bit for the TIMG_T1_INT interrupt., bitOffset: 1, bitWidth: 1, access: read-write}
+      WDT_INT_ENA: {description: The interrupt enable bit for the TIMG_WDT_INT interrupt., bitOffset: 2, bitWidth: 1, access: read-write}
+  INT_RAW_TIMERS:
+    description: Raw interrupt status
+    addressOffset: 0x74
+    fields:
+      T0_INT_RAW: {description: The raw interrupt status bit for the TIMG_T0_INT interrupt., bitOffset: 0, bitWidth: 1, access: read-write}
+      T1_INT_RAW: {description: The raw interrupt status bit for the TIMG_T1_INT interrupt., bitOffset: 1, bitWidth: 1, access: read-write}
+      WDT_INT_RAW: {description: The raw interrupt status bit for the TIMG_WDT_INT interrupt., bitOffset: 2, bitWidth: 1, access: read-write}
+  INT_ST_TIMERS:
+    description: Masked interrupt status
+    addressOffset: 0x78
+    access: read-only
+    fields:
+      T0_INT_ST: {description: The masked interrupt status bit for the TIMG_T0_INT interrupt., bitOffset: 0, bitWidth: 1, access: read-only}
+      T1_INT_ST: {description: The masked interrupt status bit for the TIMG_T1_INT interrupt., bitOffset: 1, bitWidth: 1, access: read-only}
+      WDT_INT_ST: {description: The masked interrupt status bit for the TIMG_WDT_INT interrupt., bitOffset: 2, bitWidth: 1, access: read-only}
+  INT_CLR_TIMERS:
+    description: Interrupt clear bits
+    addressOffset: 0x7c
+    access: write-only
+    fields:
+      T0_INT_CLR: {description: Set this bit to clear the TIMG_T0_INT interrupt., bitOffset: 0, bitWidth: 1, access: write-only}
+      T1_INT_CLR: {description: Set this bit to clear the TIMG_T1_INT interrupt., bitOffset: 1, bitWidth: 1, access: write-only}
+      WDT_INT_CLR: {description: Set this bit to clear the TIMG_WDT_INT interrupt., bitOffset: 2, bitWidth: 1, access: write-only}
+  RTCCALICFG2:
+    description: Timer group calibration register
+    addressOffset: 0x80
+    resetValue: 0xffffff98
+    fields:
+      RTC_CALI_TIMEOUT: {description: RTC calibration timeout indicator, bitOffset: 0, bitWidth: 1, access: read-only}
+      RTC_CALI_TIMEOUT_RST_CNT: {description: Cycles that release calibration timeout reset, bitOffset: 3, bitWidth: 4, access: read-write}
+      RTC_CALI_TIMEOUT_THRES: {description: "Threshold value for the RTC calibration timer. If the calibration timer's value exceeds this threshold, a timeout is triggered.", bitOffset: 7, bitWidth: 25, access: read-write}
+  NTIMERS_DATE:
+    description: Timer version control register
+    addressOffset: 0xf8
+    resetValue: 0x2003071
+    fields:
+      NTIMERS_DATE: {description: Timer version control register, bitOffset: 0, bitWidth: 28, access: read-write}
+  REGCLK:
+    description: Timer group clock gate register
+    addressOffset: 0xfc
+    fields:
+      CLK_EN: {description: "Register clock gate signal. 1: The clock for software to read and write registers is always on. 0: The clock for software to read and write registers only exits when the operation happens.", bitOffset: 31, bitWidth: 1, access: read-write}

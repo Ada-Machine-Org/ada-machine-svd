@@ -1,0 +1,379 @@
+# SPDX-License-Identifier: Apache-2.0
+# Made by tools/import_svd.py. Do not edit: corrections go into patches/.
+_add:
+  OUT:
+    addressOffset: 0x0
+    fields:
+      DATA: {description: "GPIO0~17 output value", bitOffset: 14, bitWidth: 18, access: read-write}
+  OUT_W1TS:
+    addressOffset: 0x4
+    access: write-only
+    fields:
+      OUT_DATA_W1TS: {description: "GPIO0~17 output value write 1 to set", bitOffset: 14, bitWidth: 18, access: write-only}
+  OUT_W1TC:
+    addressOffset: 0x8
+    access: write-only
+    fields:
+      OUT_DATA_W1TC: {description: "GPIO0~17 output value write 1 to clear", bitOffset: 14, bitWidth: 18, access: write-only}
+  ENABLE:
+    addressOffset: 0xc
+    fields:
+      ENABLE: {description: "GPIO0~17 output enable", bitOffset: 14, bitWidth: 18, access: read-write}
+  ENABLE_W1TS:
+    addressOffset: 0x10
+    access: write-only
+    fields:
+      ENABLE_W1TS: {description: "GPIO0~17 output enable write 1 to set", bitOffset: 14, bitWidth: 18, access: write-only}
+  ENABLE_W1TC:
+    addressOffset: 0x14
+    access: write-only
+    fields:
+      ENABLE_W1TC: {description: "GPIO0~17 output enable write 1 to clear", bitOffset: 14, bitWidth: 18, access: write-only}
+  STATUS:
+    addressOffset: 0x18
+    fields:
+      INT: {description: "GPIO0~17 interrupt status", bitOffset: 14, bitWidth: 18, access: read-write}
+  STATUS_W1TS:
+    addressOffset: 0x1c
+    access: write-only
+    fields:
+      STATUS_INT_W1TS: {description: "GPIO0~17 interrupt status write 1 to set", bitOffset: 14, bitWidth: 18, access: write-only}
+  STATUS_W1TC:
+    addressOffset: 0x20
+    access: write-only
+    fields:
+      STATUS_INT_W1TC: {description: "GPIO0~17 interrupt status write 1 to clear", bitOffset: 14, bitWidth: 18, access: write-only}
+  IN:
+    addressOffset: 0x24
+    access: read-only
+    fields:
+      NEXT: {description: "GPIO0~17 input value", bitOffset: 14, bitWidth: 18, access: read-only}
+  PIN%s:
+    dim: 18
+    dimIncrement: 0x4
+    dimIndex: "0-17"
+    addressOffset: 0x28
+    fields:
+      PAD_DRIVER: {description: "if set to 0: normal output if set to 1: open drain", bitOffset: 2, bitWidth: 1, access: read-write}
+      INT_TYPE: {description: "if set to 0: GPIO interrupt disable if set to 1: rising edge trigger if set to 2: falling edge trigger if set to 3: any edge trigger if set to 4: low level trigger if set to 5: high level trigger", bitOffset: 7, bitWidth: 3, access: read-write}
+      WAKEUP_ENABLE: {description: GPIO wake up enable only available in light sleep, bitOffset: 10, bitWidth: 1, access: read-write}
+  RTC_DEBUG_SEL:
+    addressOffset: 0x70
+    fields:
+      DEBUG_SEL0: {bitOffset: 0, bitWidth: 5, access: read-write}
+      DEBUG_SEL1: {bitOffset: 5, bitWidth: 5, access: read-write}
+      DEBUG_SEL2: {bitOffset: 10, bitWidth: 5, access: read-write}
+      DEBUG_SEL3: {bitOffset: 15, bitWidth: 5, access: read-write}
+      DEBUG_SEL4: {bitOffset: 20, bitWidth: 5, access: read-write}
+      DEBUG_12M_NO_GATING: {bitOffset: 25, bitWidth: 1, access: read-write}
+  DIG_PAD_HOLD:
+    addressOffset: 0x74
+    fields:
+      DIG_PAD_HOLD: {description: select the digital pad hold value., bitOffset: 0, bitWidth: 32, access: read-write}
+  HALL_SENS:
+    addressOffset: 0x78
+    fields:
+      HALL_PHASE: {description: Reverse phase of hall sensor, bitOffset: 30, bitWidth: 1, access: read-write}
+      XPD_HALL: {description: Power on hall sensor and connect to VP and VN, bitOffset: 31, bitWidth: 1, access: read-write}
+  SENSOR_PADS:
+    addressOffset: 0x7c
+    fields:
+      SENSE4_FUN_IE: {description: the input enable of the pad, bitOffset: 4, bitWidth: 1, access: read-write}
+      SENSE4_SLP_IE: {description: the input enable of the pad in sleep status, bitOffset: 5, bitWidth: 1, access: read-write}
+      SENSE4_SLP_SEL: {description: the sleep status selection signal of the pad, bitOffset: 6, bitWidth: 1, access: read-write}
+      SENSE4_FUN_SEL: {description: the functional selection signal of the pad, bitOffset: 7, bitWidth: 2, access: read-write}
+      SENSE3_FUN_IE: {description: the input enable of the pad, bitOffset: 9, bitWidth: 1, access: read-write}
+      SENSE3_SLP_IE: {description: the input enable of the pad in sleep status, bitOffset: 10, bitWidth: 1, access: read-write}
+      SENSE3_SLP_SEL: {description: the sleep status selection signal of the pad, bitOffset: 11, bitWidth: 1, access: read-write}
+      SENSE3_FUN_SEL: {description: the functional selection signal of the pad, bitOffset: 12, bitWidth: 2, access: read-write}
+      SENSE2_FUN_IE: {description: the input enable of the pad, bitOffset: 14, bitWidth: 1, access: read-write}
+      SENSE2_SLP_IE: {description: the input enable of the pad in sleep status, bitOffset: 15, bitWidth: 1, access: read-write}
+      SENSE2_SLP_SEL: {description: the sleep status selection signal of the pad, bitOffset: 16, bitWidth: 1, access: read-write}
+      SENSE2_FUN_SEL: {description: the functional selection signal of the pad, bitOffset: 17, bitWidth: 2, access: read-write}
+      SENSE1_FUN_IE: {description: the input enable of the pad, bitOffset: 19, bitWidth: 1, access: read-write}
+      SENSE1_SLP_IE: {description: the input enable of the pad in sleep status, bitOffset: 20, bitWidth: 1, access: read-write}
+      SENSE1_SLP_SEL: {description: the sleep status selection signal of the pad, bitOffset: 21, bitWidth: 1, access: read-write}
+      SENSE1_FUN_SEL: {description: the functional selection signal of the pad, bitOffset: 22, bitWidth: 2, access: read-write}
+      SENSE4_MUX_SEL: {description: "Ò1Ó select the digital function Ó0Óslection the rtc function", bitOffset: 24, bitWidth: 1, access: read-write}
+      SENSE3_MUX_SEL: {description: "Ò1Ó select the digital function Ó0Óslection the rtc function", bitOffset: 25, bitWidth: 1, access: read-write}
+      SENSE2_MUX_SEL: {description: "Ò1Ó select the digital function Ó0Óslection the rtc function", bitOffset: 26, bitWidth: 1, access: read-write}
+      SENSE1_MUX_SEL: {description: "Ò1Ó select the digital function Ó0Óslection the rtc function", bitOffset: 27, bitWidth: 1, access: read-write}
+      SENSE4_HOLD: {description: "hold the current value of the output when setting the hold to Ò1Ó", bitOffset: 28, bitWidth: 1, access: read-write}
+      SENSE3_HOLD: {description: "hold the current value of the output when setting the hold to Ò1Ó", bitOffset: 29, bitWidth: 1, access: read-write}
+      SENSE2_HOLD: {description: "hold the current value of the output when setting the hold to Ò1Ó", bitOffset: 30, bitWidth: 1, access: read-write}
+      SENSE1_HOLD: {description: "hold the current value of the output when setting the hold to Ò1Ó", bitOffset: 31, bitWidth: 1, access: read-write}
+  ADC_PAD:
+    addressOffset: 0x80
+    fields:
+      ADC2_FUN_IE: {description: the input enable of the pad, bitOffset: 18, bitWidth: 1, access: read-write}
+      ADC2_SLP_IE: {description: the input enable of the pad in sleep status, bitOffset: 19, bitWidth: 1, access: read-write}
+      ADC2_SLP_SEL: {description: the sleep status selection signal of the pad, bitOffset: 20, bitWidth: 1, access: read-write}
+      ADC2_FUN_SEL: {description: the functional selection signal of the pad, bitOffset: 21, bitWidth: 2, access: read-write}
+      ADC1_FUN_IE: {description: the input enable of the pad, bitOffset: 23, bitWidth: 1, access: read-write}
+      ADC1_SLP_IE: {description: the input enable of the pad in sleep status, bitOffset: 24, bitWidth: 1, access: read-write}
+      ADC1_SLP_SEL: {description: the sleep status selection signal of the pad, bitOffset: 25, bitWidth: 1, access: read-write}
+      ADC1_FUN_SEL: {description: the functional selection signal of the pad, bitOffset: 26, bitWidth: 2, access: read-write}
+      ADC2_MUX_SEL: {description: "Ò1Ó select the digital function Ó0Óslection the rtc function", bitOffset: 28, bitWidth: 1, access: read-write}
+      ADC1_MUX_SEL: {description: "Ò1Ó select the digital function Ó0Óslection the rtc function", bitOffset: 29, bitWidth: 1, access: read-write}
+      ADC2_HOLD: {description: "hold the current value of the output when setting the hold to Ò1Ó", bitOffset: 30, bitWidth: 1, access: read-write}
+      ADC1_HOLD: {description: "hold the current value of the output when setting the hold to Ò1Ó", bitOffset: 31, bitWidth: 1, access: read-write}
+  PAD_DAC1:
+    addressOffset: 0x84
+    resetValue: 0x80000000
+    fields:
+      PDAC1_DAC_XPD_FORCE: {description: "Power on DAC1. Usually we need to tristate PDAC1 if we power on the DAC i.e. IE=0 OE=0 RDE=0 RUE=0", bitOffset: 10, bitWidth: 1, access: read-write}
+      PDAC1_FUN_IE: {description: the input enable of the pad, bitOffset: 11, bitWidth: 1, access: read-write}
+      PDAC1_SLP_OE: {description: the output enable of the pad in sleep status, bitOffset: 12, bitWidth: 1, access: read-write}
+      PDAC1_SLP_IE: {description: the input enable of the pad in sleep status, bitOffset: 13, bitWidth: 1, access: read-write}
+      PDAC1_SLP_SEL: {description: the sleep status selection signal of the pad, bitOffset: 14, bitWidth: 1, access: read-write}
+      PDAC1_FUN_SEL: {description: the functional selection signal of the pad, bitOffset: 15, bitWidth: 2, access: read-write}
+      PDAC1_MUX_SEL: {description: "Ò1Ó select the digital function Ó0Óslection the rtc function", bitOffset: 17, bitWidth: 1, access: read-write}
+      PDAC1_XPD_DAC: {description: "Power on DAC1. Usually we need to tristate PDAC1 if we power on the DAC i.e. IE=0 OE=0 RDE=0 RUE=0", bitOffset: 18, bitWidth: 1, access: read-write}
+      PDAC1_DAC: {description: PAD DAC1 control code., bitOffset: 19, bitWidth: 8, access: read-write}
+      PDAC1_RUE: {description: the pull up enable of the pad, bitOffset: 27, bitWidth: 1, access: read-write}
+      PDAC1_RDE: {description: the pull down enable of the pad, bitOffset: 28, bitWidth: 1, access: read-write}
+      PDAC1_HOLD: {description: "hold the current value of the output when setting the hold to Ò1Ó", bitOffset: 29, bitWidth: 1, access: read-write}
+      PDAC1_DRV: {description: the driver strength of the pad, bitOffset: 30, bitWidth: 2, access: read-write}
+  PAD_DAC2:
+    addressOffset: 0x88
+    resetValue: 0x80000000
+    fields:
+      PDAC2_DAC_XPD_FORCE: {description: "Power on DAC2. Usually we need to tristate PDAC2 if we power on the DAC i.e. IE=0 OE=0 RDE=0 RUE=0", bitOffset: 10, bitWidth: 1, access: read-write}
+      PDAC2_FUN_IE: {description: the input enable of the pad, bitOffset: 11, bitWidth: 1, access: read-write}
+      PDAC2_SLP_OE: {description: the output enable of the pad in sleep status, bitOffset: 12, bitWidth: 1, access: read-write}
+      PDAC2_SLP_IE: {description: the input enable of the pad in sleep status, bitOffset: 13, bitWidth: 1, access: read-write}
+      PDAC2_SLP_SEL: {description: the sleep status selection signal of the pad, bitOffset: 14, bitWidth: 1, access: read-write}
+      PDAC2_FUN_SEL: {description: the functional selection signal of the pad, bitOffset: 15, bitWidth: 2, access: read-write}
+      PDAC2_MUX_SEL: {description: "Ò1Ó select the digital function Ó0Óslection the rtc function", bitOffset: 17, bitWidth: 1, access: read-write}
+      PDAC2_XPD_DAC: {description: "Power on DAC2. Usually we need to tristate PDAC1 if we power on the DAC i.e. IE=0 OE=0 RDE=0 RUE=0", bitOffset: 18, bitWidth: 1, access: read-write}
+      PDAC2_DAC: {description: PAD DAC2 control code., bitOffset: 19, bitWidth: 8, access: read-write}
+      PDAC2_RUE: {description: the pull up enable of the pad, bitOffset: 27, bitWidth: 1, access: read-write}
+      PDAC2_RDE: {description: the pull down enable of the pad, bitOffset: 28, bitWidth: 1, access: read-write}
+      PDAC2_HOLD: {description: "hold the current value of the output when setting the hold to Ò1Ó", bitOffset: 29, bitWidth: 1, access: read-write}
+      PDAC2_DRV: {description: the driver strength of the pad, bitOffset: 30, bitWidth: 2, access: read-write}
+  XTAL_32K_PAD:
+    addressOffset: 0x8c
+    resetValue: 0x84100010
+    fields:
+      DBIAS_XTAL_32K: {description: "32K XTAL self-bias reference control.", bitOffset: 1, bitWidth: 2, access: read-write}
+      DRES_XTAL_32K: {description: "32K XTAL resistor bias control.", bitOffset: 3, bitWidth: 2, access: read-write}
+      X32P_FUN_IE: {description: the input enable of the pad, bitOffset: 5, bitWidth: 1, access: read-write}
+      X32P_SLP_OE: {description: the output enable of the pad in sleep status, bitOffset: 6, bitWidth: 1, access: read-write}
+      X32P_SLP_IE: {description: the input enable of the pad in sleep status, bitOffset: 7, bitWidth: 1, access: read-write}
+      X32P_SLP_SEL: {description: the sleep status selection signal of the pad, bitOffset: 8, bitWidth: 1, access: read-write}
+      X32P_FUN_SEL: {description: the functional selection signal of the pad, bitOffset: 9, bitWidth: 2, access: read-write}
+      X32N_FUN_IE: {description: the input enable of the pad, bitOffset: 11, bitWidth: 1, access: read-write}
+      X32N_SLP_OE: {description: the output enable of the pad in sleep status, bitOffset: 12, bitWidth: 1, access: read-write}
+      X32N_SLP_IE: {description: the input enable of the pad in sleep status, bitOffset: 13, bitWidth: 1, access: read-write}
+      X32N_SLP_SEL: {description: the sleep status selection signal of the pad, bitOffset: 14, bitWidth: 1, access: read-write}
+      X32N_FUN_SEL: {description: the functional selection signal of the pad, bitOffset: 15, bitWidth: 2, access: read-write}
+      X32P_MUX_SEL: {description: "Ò1Ó select the digital function Ó0Óslection the rtc function", bitOffset: 17, bitWidth: 1, access: read-write}
+      X32N_MUX_SEL: {description: "Ò1Ó select the digital function Ó0Óslection the rtc function", bitOffset: 18, bitWidth: 1, access: read-write}
+      XPD_XTAL_32K: {description: Power up 32kHz crystal oscillator, bitOffset: 19, bitWidth: 1, access: read-write}
+      DAC_XTAL_32K: {description: "32K XTAL bias current DAC.", bitOffset: 20, bitWidth: 2, access: read-write}
+      X32P_RUE: {description: the pull up enable of the pad, bitOffset: 22, bitWidth: 1, access: read-write}
+      X32P_RDE: {description: the pull down enable of the pad, bitOffset: 23, bitWidth: 1, access: read-write}
+      X32P_HOLD: {description: "hold the current value of the output when setting the hold to Ò1Ó", bitOffset: 24, bitWidth: 1, access: read-write}
+      X32P_DRV: {description: the driver strength of the pad, bitOffset: 25, bitWidth: 2, access: read-write}
+      X32N_RUE: {description: the pull up enable of the pad, bitOffset: 27, bitWidth: 1, access: read-write}
+      X32N_RDE: {description: the pull down enable of the pad, bitOffset: 28, bitWidth: 1, access: read-write}
+      X32N_HOLD: {description: "hold the current value of the output when setting the hold to Ò1Ó", bitOffset: 29, bitWidth: 1, access: read-write}
+      X32N_DRV: {description: the driver strength of the pad, bitOffset: 30, bitWidth: 2, access: read-write}
+  TOUCH_CFG:
+    addressOffset: 0x90
+    resetValue: 0x66000000
+    fields:
+      TOUCH_DCUR: {description: touch sensor bias current. Should have option to tie with BIAS_SLEEP(When BIAS_SLEEP this setting is available, bitOffset: 23, bitWidth: 2, access: read-write}
+      TOUCH_DRANGE: {description: touch sensor saw wave voltage range., bitOffset: 25, bitWidth: 2, access: read-write}
+      TOUCH_DREFL: {description: touch sensor saw wave bottom voltage., bitOffset: 27, bitWidth: 2, access: read-write}
+      TOUCH_DREFH: {description: touch sensor saw wave top voltage., bitOffset: 29, bitWidth: 2, access: read-write}
+      TOUCH_XPD_BIAS: {description: touch sensor bias power on., bitOffset: 31, bitWidth: 1, access: read-write}
+  TOUCH_PAD0:
+    addressOffset: 0x94
+    resetValue: 0x52000000
+    fields:
+      TO_GPIO: {description: "connect the rtc pad input to digital pad input Ó0Ó is availbale GPIO4", bitOffset: 12, bitWidth: 1, access: read-write}
+      FUN_IE: {description: the input enable of the pad, bitOffset: 13, bitWidth: 1, access: read-write}
+      SLP_OE: {description: the output enable of the pad in sleep status, bitOffset: 14, bitWidth: 1, access: read-write}
+      SLP_IE: {description: the input enable of the pad in sleep status, bitOffset: 15, bitWidth: 1, access: read-write}
+      SLP_SEL: {description: the sleep status selection signal of the pad, bitOffset: 16, bitWidth: 1, access: read-write}
+      FUN_SEL: {description: the functional selection signal of the pad, bitOffset: 17, bitWidth: 2, access: read-write}
+      MUX_SEL: {description: "Ò1Ó select the digital function Ó0Óslection the rtc function", bitOffset: 19, bitWidth: 1, access: read-write}
+      XPD: {description: touch sensor power on., bitOffset: 20, bitWidth: 1, access: read-write}
+      TIE_OPT: {description: "default touch sensor tie option. 0: tie low 1: tie high.", bitOffset: 21, bitWidth: 1, access: read-write}
+      START: {description: start touch sensor., bitOffset: 22, bitWidth: 1, access: read-write}
+      DAC: {description: touch sensor slope control. 3-bit for each touch panel default 100., bitOffset: 23, bitWidth: 3, access: read-write}
+      RUE: {description: the pull up enable of the pad, bitOffset: 27, bitWidth: 1, access: read-write}
+      RDE: {description: the pull down enable of the pad, bitOffset: 28, bitWidth: 1, access: read-write}
+      DRV: {description: the driver strength of the pad, bitOffset: 29, bitWidth: 2, access: read-write}
+      HOLD: {description: "hold the current value of the output when setting the hold to Ò1Ó", bitOffset: 31, bitWidth: 1, access: read-write}
+  TOUCH_PAD1:
+    addressOffset: 0x98
+    resetValue: 0x4a000000
+    fields:
+      TO_GPIO: {description: "connect the rtc pad input to digital pad input Ó0Ó is availbale.GPIO0", bitOffset: 12, bitWidth: 1, access: read-write}
+      FUN_IE: {description: the input enable of the pad, bitOffset: 13, bitWidth: 1, access: read-write}
+      SLP_OE: {description: the output enable of the pad in sleep status, bitOffset: 14, bitWidth: 1, access: read-write}
+      SLP_IE: {description: the input enable of the pad in sleep status, bitOffset: 15, bitWidth: 1, access: read-write}
+      SLP_SEL: {description: the sleep status selection signal of the pad, bitOffset: 16, bitWidth: 1, access: read-write}
+      FUN_SEL: {description: the functional selection signal of the pad, bitOffset: 17, bitWidth: 2, access: read-write}
+      MUX_SEL: {description: "Ò1Ó select the digital function Ó0Óslection the rtc function", bitOffset: 19, bitWidth: 1, access: read-write}
+      XPD: {description: touch sensor power on., bitOffset: 20, bitWidth: 1, access: read-write}
+      TIE_OPT: {description: "default touch sensor tie option. 0: tie low 1: tie high.", bitOffset: 21, bitWidth: 1, access: read-write}
+      START: {description: start touch sensor., bitOffset: 22, bitWidth: 1, access: read-write}
+      DAC: {description: touch sensor slope control. 3-bit for each touch panel default 100., bitOffset: 23, bitWidth: 3, access: read-write}
+      RUE: {description: the pull up enable of the pad, bitOffset: 27, bitWidth: 1, access: read-write}
+      RDE: {description: the pull down enable of the pad, bitOffset: 28, bitWidth: 1, access: read-write}
+      DRV: {description: the driver strength of the pad, bitOffset: 29, bitWidth: 2, access: read-write}
+      HOLD: {bitOffset: 31, bitWidth: 1, access: read-write}
+  TOUCH_PAD2:
+    addressOffset: 0x9c
+    resetValue: 0x52000000
+    fields:
+      TO_GPIO: {description: "connect the rtc pad input to digital pad input Ó0Ó is availbale.GPIO2", bitOffset: 12, bitWidth: 1, access: read-write}
+      FUN_IE: {description: the input enable of the pad, bitOffset: 13, bitWidth: 1, access: read-write}
+      SLP_OE: {description: the output enable of the pad in sleep status, bitOffset: 14, bitWidth: 1, access: read-write}
+      SLP_IE: {description: the input enable of the pad in sleep status, bitOffset: 15, bitWidth: 1, access: read-write}
+      SLP_SEL: {description: the sleep status selection signal of the pad, bitOffset: 16, bitWidth: 1, access: read-write}
+      FUN_SEL: {description: the functional selection signal of the pad, bitOffset: 17, bitWidth: 2, access: read-write}
+      MUX_SEL: {description: "Ò1Ó select the digital function Ó0Óslection the rtc function", bitOffset: 19, bitWidth: 1, access: read-write}
+      XPD: {description: touch sensor power on., bitOffset: 20, bitWidth: 1, access: read-write}
+      TIE_OPT: {description: "default touch sensor tie option. 0: tie low 1: tie high.", bitOffset: 21, bitWidth: 1, access: read-write}
+      START: {description: start touch sensor., bitOffset: 22, bitWidth: 1, access: read-write}
+      DAC: {description: touch sensor slope control. 3-bit for each touch panel default 100., bitOffset: 23, bitWidth: 3, access: read-write}
+      RUE: {description: the pull up enable of the pad, bitOffset: 27, bitWidth: 1, access: read-write}
+      RDE: {description: the pull down enable of the pad, bitOffset: 28, bitWidth: 1, access: read-write}
+      DRV: {description: the driver strength of the pad, bitOffset: 29, bitWidth: 2, access: read-write}
+      HOLD: {description: "hold the current value of the output when setting the hold to Ò1Ó", bitOffset: 31, bitWidth: 1, access: read-write}
+  TOUCH_PAD3:
+    addressOffset: 0xa0
+    resetValue: 0x4a000000
+    fields:
+      TO_GPIO: {description: "connect the rtc pad input to digital pad input Ó0Ó is availbale.MTDO", bitOffset: 12, bitWidth: 1, access: read-write}
+      FUN_IE: {description: the input enable of the pad, bitOffset: 13, bitWidth: 1, access: read-write}
+      SLP_OE: {description: the output enable of the pad in sleep status, bitOffset: 14, bitWidth: 1, access: read-write}
+      SLP_IE: {description: the input enable of the pad in sleep status, bitOffset: 15, bitWidth: 1, access: read-write}
+      SLP_SEL: {description: the sleep status selection signal of the pad, bitOffset: 16, bitWidth: 1, access: read-write}
+      FUN_SEL: {description: the functional selection signal of the pad, bitOffset: 17, bitWidth: 2, access: read-write}
+      MUX_SEL: {description: "Ò1Ó select the digital function Ó0Óslection the rtc function", bitOffset: 19, bitWidth: 1, access: read-write}
+      XPD: {description: touch sensor power on., bitOffset: 20, bitWidth: 1, access: read-write}
+      TIE_OPT: {description: "default touch sensor tie option. 0: tie low 1: tie high.", bitOffset: 21, bitWidth: 1, access: read-write}
+      START: {description: start touch sensor., bitOffset: 22, bitWidth: 1, access: read-write}
+      DAC: {description: touch sensor slope control. 3-bit for each touch panel default 100., bitOffset: 23, bitWidth: 3, access: read-write}
+      RUE: {description: the pull up enable of the pad, bitOffset: 27, bitWidth: 1, access: read-write}
+      RDE: {description: the pull down enable of the pad, bitOffset: 28, bitWidth: 1, access: read-write}
+      DRV: {description: the driver strength of the pad, bitOffset: 29, bitWidth: 2, access: read-write}
+      HOLD: {description: "hold the current value of the output when setting the hold to Ò1Ó", bitOffset: 31, bitWidth: 1, access: read-write}
+  TOUCH_PAD4:
+    addressOffset: 0xa4
+    resetValue: 0x52000000
+    fields:
+      TO_GPIO: {description: "connect the rtc pad input to digital pad input Ó0Ó is availbale.MTCK", bitOffset: 12, bitWidth: 1, access: read-write}
+      FUN_IE: {description: the input enable of the pad, bitOffset: 13, bitWidth: 1, access: read-write}
+      SLP_OE: {description: the output enable of the pad in sleep status, bitOffset: 14, bitWidth: 1, access: read-write}
+      SLP_IE: {description: the input enable of the pad in sleep status, bitOffset: 15, bitWidth: 1, access: read-write}
+      SLP_SEL: {description: the sleep status selection signal of the pad, bitOffset: 16, bitWidth: 1, access: read-write}
+      FUN_SEL: {description: the functional selection signal of the pad, bitOffset: 17, bitWidth: 2, access: read-write}
+      MUX_SEL: {description: "Ò1Ó select the digital function Ó0Óslection the rtc function", bitOffset: 19, bitWidth: 1, access: read-write}
+      XPD: {description: touch sensor power on., bitOffset: 20, bitWidth: 1, access: read-write}
+      TIE_OPT: {description: "default touch sensor tie option. 0: tie low 1: tie high.", bitOffset: 21, bitWidth: 1, access: read-write}
+      START: {description: start touch sensor., bitOffset: 22, bitWidth: 1, access: read-write}
+      DAC: {description: touch sensor slope control. 3-bit for each touch panel default 100., bitOffset: 23, bitWidth: 3, access: read-write}
+      RUE: {description: the pull up enable of the pad, bitOffset: 27, bitWidth: 1, access: read-write}
+      RDE: {description: the pull down enable of the pad, bitOffset: 28, bitWidth: 1, access: read-write}
+      DRV: {description: the driver strength of the pad, bitOffset: 29, bitWidth: 2, access: read-write}
+      HOLD: {description: "hold the current value of the output when setting the hold to Ò1Ó", bitOffset: 31, bitWidth: 1, access: read-write}
+  TOUCH_PAD5:
+    addressOffset: 0xa8
+    resetValue: 0x52000000
+    fields:
+      TO_GPIO: {description: "connect the rtc pad input to digital pad input Ó0Ó is availbale.MTDI", bitOffset: 12, bitWidth: 1, access: read-write}
+      FUN_IE: {description: the input enable of the pad, bitOffset: 13, bitWidth: 1, access: read-write}
+      SLP_OE: {description: the output enable of the pad in sleep status, bitOffset: 14, bitWidth: 1, access: read-write}
+      SLP_IE: {description: the input enable of the pad in sleep status, bitOffset: 15, bitWidth: 1, access: read-write}
+      SLP_SEL: {description: the sleep status selection signal of the pad, bitOffset: 16, bitWidth: 1, access: read-write}
+      FUN_SEL: {description: the functional selection signal of the pad, bitOffset: 17, bitWidth: 2, access: read-write}
+      MUX_SEL: {description: "Ò1Ó select the digital function Ó0Óslection the rtc function", bitOffset: 19, bitWidth: 1, access: read-write}
+      XPD: {description: touch sensor power on., bitOffset: 20, bitWidth: 1, access: read-write}
+      TIE_OPT: {description: "default touch sensor tie option. 0: tie low 1: tie high.", bitOffset: 21, bitWidth: 1, access: read-write}
+      START: {description: start touch sensor., bitOffset: 22, bitWidth: 1, access: read-write}
+      DAC: {description: touch sensor slope control. 3-bit for each touch panel default 100., bitOffset: 23, bitWidth: 3, access: read-write}
+      RUE: {description: the pull up enable of the pad, bitOffset: 27, bitWidth: 1, access: read-write}
+      RDE: {description: the pull down enable of the pad, bitOffset: 28, bitWidth: 1, access: read-write}
+      DRV: {description: the driver strength of the pad, bitOffset: 29, bitWidth: 2, access: read-write}
+      HOLD: {description: "hold the current value of the output when setting the hold to Ò1Ó", bitOffset: 31, bitWidth: 1, access: read-write}
+  TOUCH_PAD6:
+    addressOffset: 0xac
+    resetValue: 0x4a000000
+    fields:
+      TO_GPIO: {description: "connect the rtc pad input to digital pad input Ó0Ó is availbale.MTMS", bitOffset: 12, bitWidth: 1, access: read-write}
+      FUN_IE: {description: the input enable of the pad, bitOffset: 13, bitWidth: 1, access: read-write}
+      SLP_OE: {description: the output enable of the pad in sleep status, bitOffset: 14, bitWidth: 1, access: read-write}
+      SLP_IE: {description: the input enable of the pad in sleep status, bitOffset: 15, bitWidth: 1, access: read-write}
+      SLP_SEL: {description: the sleep status selection signal of the pad, bitOffset: 16, bitWidth: 1, access: read-write}
+      FUN_SEL: {description: the functional selection signal of the pad, bitOffset: 17, bitWidth: 2, access: read-write}
+      MUX_SEL: {description: "Ò1Ó select the digital function Ó0Óslection the rtc function", bitOffset: 19, bitWidth: 1, access: read-write}
+      XPD: {description: touch sensor power on., bitOffset: 20, bitWidth: 1, access: read-write}
+      TIE_OPT: {description: "default touch sensor tie option. 0: tie low 1: tie high.", bitOffset: 21, bitWidth: 1, access: read-write}
+      START: {description: start touch sensor., bitOffset: 22, bitWidth: 1, access: read-write}
+      DAC: {description: touch sensor slope control. 3-bit for each touch panel default 100., bitOffset: 23, bitWidth: 3, access: read-write}
+      RUE: {description: the pull up enable of the pad, bitOffset: 27, bitWidth: 1, access: read-write}
+      RDE: {description: the pull down enable of the pad, bitOffset: 28, bitWidth: 1, access: read-write}
+      DRV: {description: the driver strength of the pad, bitOffset: 29, bitWidth: 2, access: read-write}
+      HOLD: {description: "hold the current value of the output when setting the hold to Ò1Ó", bitOffset: 31, bitWidth: 1, access: read-write}
+  TOUCH_PAD7:
+    addressOffset: 0xb0
+    resetValue: 0x42000000
+    fields:
+      TO_GPIO: {description: "connect the rtc pad input to digital pad input Ó0Ó is availbale.GPIO27", bitOffset: 12, bitWidth: 1, access: read-write}
+      FUN_IE: {description: the input enable of the pad, bitOffset: 13, bitWidth: 1, access: read-write}
+      SLP_OE: {description: the output enable of the pad in sleep status, bitOffset: 14, bitWidth: 1, access: read-write}
+      SLP_IE: {description: the input enable of the pad in sleep status, bitOffset: 15, bitWidth: 1, access: read-write}
+      SLP_SEL: {description: the sleep status selection signal of the pad, bitOffset: 16, bitWidth: 1, access: read-write}
+      FUN_SEL: {description: the functional selection signal of the pad, bitOffset: 17, bitWidth: 2, access: read-write}
+      MUX_SEL: {description: "Ò1Ó select the digital function Ó0Óslection the rtc function", bitOffset: 19, bitWidth: 1, access: read-write}
+      XPD: {description: touch sensor power on., bitOffset: 20, bitWidth: 1, access: read-write}
+      TIE_OPT: {description: "default touch sensor tie option. 0: tie low 1: tie high.", bitOffset: 21, bitWidth: 1, access: read-write}
+      START: {description: start touch sensor., bitOffset: 22, bitWidth: 1, access: read-write}
+      DAC: {description: touch sensor slope control. 3-bit for each touch panel default 100., bitOffset: 23, bitWidth: 3, access: read-write}
+      RUE: {description: the pull up enable of the pad, bitOffset: 27, bitWidth: 1, access: read-write}
+      RDE: {description: the pull down enable of the pad, bitOffset: 28, bitWidth: 1, access: read-write}
+      DRV: {description: the driver strength of the pad, bitOffset: 29, bitWidth: 2, access: read-write}
+      HOLD: {description: "hold the current value of the output when setting the hold to Ò1Ó", bitOffset: 31, bitWidth: 1, access: read-write}
+  TOUCH_PAD8:
+    addressOffset: 0xb4
+    resetValue: 0x2000000
+    fields:
+      TO_GPIO: {description: "connect the rtc pad input to digital pad input Ó0Ó is availbale", bitOffset: 19, bitWidth: 1, access: read-write}
+      XPD: {description: touch sensor power on., bitOffset: 20, bitWidth: 1, access: read-write}
+      TIE_OPT: {description: "default touch sensor tie option. 0: tie low 1: tie high.", bitOffset: 21, bitWidth: 1, access: read-write}
+      START: {description: start touch sensor., bitOffset: 22, bitWidth: 1, access: read-write}
+      DAC: {description: touch sensor slope control. 3-bit for each touch panel default 100., bitOffset: 23, bitWidth: 3, access: read-write}
+  TOUCH_PAD9:
+    addressOffset: 0xb8
+    resetValue: 0x2000000
+    fields:
+      TO_GPIO: {description: "connect the rtc pad input to digital pad input Ó0Ó is availbale", bitOffset: 19, bitWidth: 1, access: read-write}
+      XPD: {description: touch sensor power on., bitOffset: 20, bitWidth: 1, access: read-write}
+      TIE_OPT: {description: "default touch sensor tie option. 0: tie low 1: tie high.", bitOffset: 21, bitWidth: 1, access: read-write}
+      START: {description: start touch sensor., bitOffset: 22, bitWidth: 1, access: read-write}
+      DAC: {description: touch sensor slope control. 3-bit for each touch panel default 100., bitOffset: 23, bitWidth: 3, access: read-write}
+  EXT_WAKEUP0:
+    addressOffset: 0xbc
+    fields:
+      SEL: {description: "select the wakeup source Ó0Ó select GPIO0 Ó1Ó select GPIO2 ...Ò17Ó select GPIO17", bitOffset: 27, bitWidth: 5, access: read-write}
+  XTL_EXT_CTR:
+    addressOffset: 0xc0
+    fields:
+      SEL: {description: "select the external xtl power source Ó0Ó select GPIO0 Ó1Ó select GPIO2 ...Ò17Ó select GPIO17", bitOffset: 27, bitWidth: 5, access: read-write}
+  SAR_I2C_IO:
+    addressOffset: 0xc4
+    fields:
+      SAR_DEBUG_BIT_SEL: {bitOffset: 23, bitWidth: 5, access: read-write}
+      SAR_I2C_SCL_SEL: {description: "Ò0Ó using TOUCH_PAD[0] as i2c clk Ò1Ó using TOUCH_PAD[2] as i2c clk", bitOffset: 28, bitWidth: 2, access: read-write}
+      SAR_I2C_SDA_SEL: {description: "Ò0Ó using TOUCH_PAD[1] as i2c sda Ò1Ó using TOUCH_PAD[3] as i2c sda", bitOffset: 30, bitWidth: 2, access: read-write}
+  DATE:
+    addressOffset: 0xc8
+    resetValue: 0x1603160
+    fields:
+      IO_DATE: {description: date, bitOffset: 0, bitWidth: 28, access: read-write}

@@ -1,0 +1,35 @@
+# SPDX-License-Identifier: Apache-2.0
+# source: ESP-IDF v5.5.2 (30aaf645): the comments in soc/emac_mac_struct.h and soc/emac_dma_struct.h, which say
+#   what shows a state, and what a read clears. DMASTATUS: emac_ll_clear_corresponding_intr in hal/emac_ll.h writes
+#   1 to clear a flag. DMATXPOLLDEMAND, DMARXPOLLDEMAND: "When these bits are written with any value the DMA reads
+#   the current descriptor", and emac_ll_transmit_poll_demand does it. The SVD had registers that could only be
+#   read, but with fields to write.
+# status: unverified
+# owner: Ada-Machine-Org
+# devices: esp32
+EMAC_MAC:
+  _modify:
+    "PMT_RWUFFR,PMT_CSR,EMACLPI_CRS,EMACLPITIMERSCONTROL": {access: read-write}
+  "EMACDEBUG,EMACINTS,EMACCSTATUS":
+    _modify:
+      "*": {access: read-only}
+  PMT_CSR:
+    _modify:
+      "MGKPRCVD,RWKPRCVD": {access: read-only, readAction: clear}
+  EMACLPI_CRS:
+    _modify:
+      "TLPIEN,TLPIEX,RLPIEN,RLPIEX": {access: read-only, readAction: clear}
+      "TLPIST,RLPIST": {access: read-only}
+EMAC_DMA:
+  _modify:
+    "DMATXPOLLDEMAND,DMARXPOLLDEMAND": {access: read-write}
+  DMASTATUS:
+    _modify:
+      "TRANS_INT,TRANS_PROC_STOP,TRANS_BUF_UNAVAIL,TRANS_JABBER_TO": {modifiedWriteValues: oneToClear}
+      "RECV_OVFLOW,TRANS_UNDFLOW,RECV_INT,RECV_BUF_UNAVAIL": {modifiedWriteValues: oneToClear}
+      "RECV_PROC_STOP,RECV_WDT_TO,EARLY_TRANS_INT,FATAL_BUS_ERR_INT": {modifiedWriteValues: oneToClear}
+      "EARLY_RECV_INT,ABN_INT_SUMM,NORM_INT_SUMM": {modifiedWriteValues: oneToClear}
+      "RECV_PROC_STATE,TRANS_PROC_STATE,ERROR_BITS,PMT_INT,TS_TRI_INT": {access: read-only}
+  DMAMISSEDFR:
+    _modify:
+      "*": {access: read-only, readAction: clear}

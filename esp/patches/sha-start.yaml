@@ -1,0 +1,15 @@
+# SPDX-License-Identifier: Apache-2.0
+# source: ESP-IDF v5.5.2 (30aaf645): hal/sha_ll.h writes 1 to both registers. The SVD has only the bits 1 to 31,
+#   which are reserved, as the field.
+# status: unverified
+# owner: Ada-Machine-Org
+# devices: esp32s3 esp32c3
+SHA:
+  START:
+    _delete: [START]
+    _add:
+      START: {description: Writing 1 starts the first block, bitOffset: 0, bitWidth: 1, access: write-only}
+  CONTINUE:
+    _delete: [CONTINUE]
+    _add:
+      CONTINUE: {description: Writing 1 starts the next block, bitOffset: 0, bitWidth: 1, access: write-only}

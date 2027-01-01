@@ -1,0 +1,216 @@
+# SPDX-License-Identifier: Apache-2.0
+# Made by tools/import_svd.py. Do not edit: corrections go into patches/.
+_add:
+  CH%sDATA:
+    dim: 4
+    dimIncrement: 0x4
+    dimIndex: "0-3"
+    description: "RMT_CH%sDATA_REG."
+    addressOffset: 0x0
+    fields:
+      DATA: {description: Reserved., bitOffset: 0, bitWidth: 32, access: read-write}
+  CH%s_TX_CONF0:
+    dim: 2
+    dimIncrement: 0x4
+    dimIndex: "0-1"
+    description: "RMT_CH%sCONF%s_REG."
+    addressOffset: 0x10
+    resetValue: 0x710200
+    fields:
+      TX_START: {description: reg_tx_start_ch0., bitOffset: 0, bitWidth: 1, access: write-only}
+      MEM_RD_RST: {description: reg_mem_rd_rst_ch0., bitOffset: 1, bitWidth: 1, access: write-only}
+      APB_MEM_RST: {description: reg_apb_mem_rst_ch0., bitOffset: 2, bitWidth: 1, access: write-only}
+      TX_CONTI_MODE: {description: reg_tx_conti_mode_ch0., bitOffset: 3, bitWidth: 1, access: read-write}
+      MEM_TX_WRAP_EN: {description: reg_mem_tx_wrap_en_ch0., bitOffset: 4, bitWidth: 1, access: read-write}
+      IDLE_OUT_LV: {description: reg_idle_out_lv_ch0., bitOffset: 5, bitWidth: 1, access: read-write}
+      IDLE_OUT_EN: {description: reg_idle_out_en_ch0., bitOffset: 6, bitWidth: 1, access: read-write}
+      TX_STOP: {description: reg_tx_stop_ch0., bitOffset: 7, bitWidth: 1, access: read-write}
+      DIV_CNT: {description: reg_div_cnt_ch0., bitOffset: 8, bitWidth: 8, access: read-write}
+      MEM_SIZE: {description: reg_mem_size_ch0., bitOffset: 16, bitWidth: 3, access: read-write}
+      CARRIER_EFF_EN: {description: reg_carrier_eff_en_ch0., bitOffset: 20, bitWidth: 1, access: read-write}
+      CARRIER_EN: {description: reg_carrier_en_ch0., bitOffset: 21, bitWidth: 1, access: read-write}
+      CARRIER_OUT_LV: {description: reg_carrier_out_lv_ch0., bitOffset: 22, bitWidth: 1, access: read-write}
+      AFIFO_RST: {description: reg_afifo_rst_ch0., bitOffset: 23, bitWidth: 1, access: write-only}
+      CONF_UPDATE: {description: reg_reg_conf_update_ch0., bitOffset: 24, bitWidth: 1, access: write-only}
+  CH%s_RX_CONF0:
+    dim: 2
+    dimIncrement: 0x8
+    dimIndex: "2-3"
+    description: RMT_CH2CONF0_REG.
+    addressOffset: 0x18
+    resetValue: 0x30ffff02
+    fields:
+      DIV_CNT: {description: reg_div_cnt_ch2., bitOffset: 0, bitWidth: 8, access: read-write}
+      IDLE_THRES: {description: reg_idle_thres_ch2., bitOffset: 8, bitWidth: 15, access: read-write}
+      MEM_SIZE: {description: reg_mem_size_ch2., bitOffset: 23, bitWidth: 3, access: read-write}
+      CARRIER_EN: {description: reg_carrier_en_ch2., bitOffset: 28, bitWidth: 1, access: read-write}
+      CARRIER_OUT_LV: {description: reg_carrier_out_lv_ch2., bitOffset: 29, bitWidth: 1, access: read-write}
+  CH%s_RX_CONF1:
+    dim: 2
+    dimIncrement: 0x8
+    dimIndex: "2-3"
+    description: RMT_CH2CONF1_REG.
+    addressOffset: 0x1c
+    resetValue: 0x1e8
+    fields:
+      RX_EN: {description: reg_rx_en_ch2., bitOffset: 0, bitWidth: 1, access: read-write}
+      MEM_WR_RST: {description: reg_mem_wr_rst_ch2., bitOffset: 1, bitWidth: 1, access: write-only}
+      APB_MEM_RST: {description: reg_apb_mem_rst_ch2., bitOffset: 2, bitWidth: 1, access: write-only}
+      MEM_OWNER: {description: reg_mem_owner_ch2., bitOffset: 3, bitWidth: 1, access: read-write}
+      RX_FILTER_EN: {description: reg_rx_filter_en_ch2., bitOffset: 4, bitWidth: 1, access: read-write}
+      RX_FILTER_THRES: {description: reg_rx_filter_thres_ch2., bitOffset: 5, bitWidth: 8, access: read-write}
+      MEM_RX_WRAP_EN: {description: reg_mem_rx_wrap_en_ch2., bitOffset: 13, bitWidth: 1, access: read-write}
+      AFIFO_RST: {description: reg_afifo_rst_ch2., bitOffset: 14, bitWidth: 1, access: write-only}
+      CONF_UPDATE: {description: reg_conf_update_ch2., bitOffset: 15, bitWidth: 1, access: write-only}
+  CH%s_TX_STATUS:
+    dim: 2
+    dimIncrement: 0x4
+    dimIndex: "0-1"
+    description: "RMT_CH%sSTATUS_REG."
+    addressOffset: 0x28
+    access: read-only
+    fields:
+      MEM_RADDR_EX: {description: reg_mem_raddr_ex_ch0., bitOffset: 0, bitWidth: 9, access: read-only}
+      STATE: {description: reg_state_ch0., bitOffset: 9, bitWidth: 3, access: read-only}
+      APB_MEM_WADDR: {description: reg_apb_mem_waddr_ch0., bitOffset: 12, bitWidth: 9, access: read-only}
+      APB_MEM_RD_ERR: {description: reg_apb_mem_rd_err_ch0., bitOffset: 21, bitWidth: 1, access: read-only}
+      MEM_EMPTY: {description: reg_mem_empty_ch0., bitOffset: 22, bitWidth: 1, access: read-only}
+      APB_MEM_WR_ERR: {description: reg_apb_mem_wr_err_ch0., bitOffset: 23, bitWidth: 1, access: read-only}
+      APB_MEM_RADDR: {description: reg_apb_mem_raddr_ch0., bitOffset: 24, bitWidth: 8, access: read-only}
+  CH%s_RX_STATUS:
+    dim: 2
+    dimIncrement: 0x4
+    dimIndex: "2-3"
+    description: RMT_CH2STATUS_REG.
+    addressOffset: 0x30
+    access: read-only
+    fields:
+      MEM_WADDR_EX: {description: reg_mem_waddr_ex_ch2., bitOffset: 0, bitWidth: 9, access: read-only}
+      APB_MEM_RADDR: {description: reg_apb_mem_raddr_ch2., bitOffset: 12, bitWidth: 9, access: read-only}
+      STATE: {description: reg_state_ch2., bitOffset: 22, bitWidth: 3, access: read-only}
+      MEM_OWNER_ERR: {description: reg_mem_owner_err_ch2., bitOffset: 25, bitWidth: 1, access: read-only}
+      MEM_FULL: {description: reg_mem_full_ch2., bitOffset: 26, bitWidth: 1, access: read-only}
+      APB_MEM_RD_ERR: {description: reg_apb_mem_rd_err_ch2., bitOffset: 27, bitWidth: 1, access: read-only}
+  INT_RAW:
+    description: RMT_INT_RAW_REG.
+    addressOffset: 0x38
+    fields:
+      CH%s_TX_END: {dim: 2, dimIncrement: 0x1, dimIndex: "0-1", description: "reg_ch%s_tx_end_int_raw.", bitOffset: 0, bitWidth: 1, access: read-write}
+      CH%s_RX_END: {dim: 2, dimIncrement: 0x1, dimIndex: "2-3", description: reg_ch2_rx_end_int_raw., bitOffset: 2, bitWidth: 1, access: read-write}
+      CH%s_TX_ERR: {dim: 2, dimIncrement: 0x1, dimIndex: "0-1", description: "reg_ch%s_err_int_raw.", bitOffset: 4, bitWidth: 1, access: read-write}
+      CH%s_RX_ERR: {dim: 2, dimIncrement: 0x1, dimIndex: "2-3", description: reg_ch2_err_int_raw., bitOffset: 6, bitWidth: 1, access: read-write}
+      CH%s_TX_THR_EVENT: {dim: 2, dimIncrement: 0x1, dimIndex: "0-1", description: "reg_ch%s_tx_thr_event_int_raw.", bitOffset: 8, bitWidth: 1, access: read-write}
+      CH%s_RX_THR_EVENT: {dim: 2, dimIncrement: 0x1, dimIndex: "2-3", description: reg_ch2_rx_thr_event_int_raw., bitOffset: 10, bitWidth: 1, access: read-write}
+      CH%s_TX_LOOP: {dim: 2, dimIncrement: 0x1, dimIndex: "0-1", description: "reg_ch%s_tx_loop_int_raw.", bitOffset: 12, bitWidth: 1, access: read-write}
+  INT_ST:
+    description: RMT_INT_ST_REG.
+    addressOffset: 0x3c
+    access: read-only
+    fields:
+      CH%s_TX_END: {dim: 2, dimIncrement: 0x1, dimIndex: "0-1", description: "reg_ch%s_tx_end_int_st.", bitOffset: 0, bitWidth: 1, access: read-only}
+      CH%s_RX_END: {dim: 2, dimIncrement: 0x1, dimIndex: "2-3", description: reg_ch2_rx_end_int_st., bitOffset: 2, bitWidth: 1, access: read-only}
+      CH%s_TX_ERR: {dim: 2, dimIncrement: 0x1, dimIndex: "0-1", description: "reg_ch%s_err_int_st.", bitOffset: 4, bitWidth: 1, access: read-only}
+      CH%s_RX_ERR: {dim: 2, dimIncrement: 0x1, dimIndex: "2-3", description: reg_ch2_err_int_st., bitOffset: 6, bitWidth: 1, access: read-only}
+      CH%s_TX_THR_EVENT: {dim: 2, dimIncrement: 0x1, dimIndex: "0-1", description: "reg_ch%s_tx_thr_event_int_st.", bitOffset: 8, bitWidth: 1, access: read-only}
+      CH%s_RX_THR_EVENT: {dim: 2, dimIncrement: 0x1, dimIndex: "2-3", description: reg_ch2_rx_thr_event_int_st., bitOffset: 10, bitWidth: 1, access: read-only}
+      CH%s_TX_LOOP: {dim: 2, dimIncrement: 0x1, dimIndex: "0-1", description: "reg_ch%s_tx_loop_int_st.", bitOffset: 12, bitWidth: 1, access: read-only}
+  INT_ENA:
+    description: RMT_INT_ENA_REG.
+    addressOffset: 0x40
+    fields:
+      CH%s_TX_END: {dim: 2, dimIncrement: 0x1, dimIndex: "0-1", description: "reg_ch%s_tx_end_int_ena.", bitOffset: 0, bitWidth: 1, access: read-write}
+      CH%s_RX_END: {dim: 2, dimIncrement: 0x1, dimIndex: "2-3", description: reg_ch2_rx_end_int_ena., bitOffset: 2, bitWidth: 1, access: read-write}
+      CH%s_TX_ERR: {dim: 2, dimIncrement: 0x1, dimIndex: "0-1", description: "reg_ch%s_err_int_ena.", bitOffset: 4, bitWidth: 1, access: read-write}
+      CH%s_RX_ERR: {dim: 2, dimIncrement: 0x1, dimIndex: "2-3", description: reg_ch2_err_int_ena., bitOffset: 6, bitWidth: 1, access: read-write}
+      CH%s_TX_THR_EVENT: {dim: 2, dimIncrement: 0x1, dimIndex: "0-1", description: "reg_ch%s_tx_thr_event_int_ena.", bitOffset: 8, bitWidth: 1, access: read-write}
+      CH%s_RX_THR_EVENT: {dim: 2, dimIncrement: 0x1, dimIndex: "2-3", description: reg_ch2_rx_thr_event_int_ena., bitOffset: 10, bitWidth: 1, access: read-write}
+      CH%s_TX_LOOP: {dim: 2, dimIncrement: 0x1, dimIndex: "0-1", description: "reg_ch%s_tx_loop_int_ena.", bitOffset: 12, bitWidth: 1, access: read-write}
+  INT_CLR:
+    description: RMT_INT_CLR_REG.
+    addressOffset: 0x44
+    access: write-only
+    fields:
+      CH%s_TX_END: {dim: 2, dimIncrement: 0x1, dimIndex: "0-1", description: "reg_ch%s_tx_end_int_clr.", bitOffset: 0, bitWidth: 1, access: write-only}
+      CH%s_RX_END: {dim: 2, dimIncrement: 0x1, dimIndex: "2-3", description: reg_ch2_rx_end_int_clr., bitOffset: 2, bitWidth: 1, access: write-only}
+      CH%s_TX_ERR: {dim: 2, dimIncrement: 0x1, dimIndex: "0-1", description: "reg_ch%s_err_int_clr.", bitOffset: 4, bitWidth: 1, access: write-only}
+      CH%s_RX_ERR: {dim: 2, dimIncrement: 0x1, dimIndex: "2-3", description: reg_ch2_err_int_clr., bitOffset: 6, bitWidth: 1, access: write-only}
+      CH%s_TX_THR_EVENT: {dim: 2, dimIncrement: 0x1, dimIndex: "0-1", description: "reg_ch%s_tx_thr_event_int_clr.", bitOffset: 8, bitWidth: 1, access: write-only}
+      CH%s_RX_THR_EVENT: {dim: 2, dimIncrement: 0x1, dimIndex: "2-3", description: reg_ch2_rx_thr_event_int_clr., bitOffset: 10, bitWidth: 1, access: write-only}
+      CH%s_TX_LOOP: {dim: 2, dimIncrement: 0x1, dimIndex: "0-1", description: "reg_ch%s_tx_loop_int_clr.", bitOffset: 12, bitWidth: 1, access: write-only}
+  CH%sCARRIER_DUTY:
+    dim: 2
+    dimIncrement: 0x4
+    dimIndex: "0-1"
+    description: "RMT_CH%sCARRIER_DUTY_REG."
+    addressOffset: 0x48
+    resetValue: 0x400040
+    fields:
+      CARRIER_LOW: {description: reg_carrier_low_ch0., bitOffset: 0, bitWidth: 16, access: read-write}
+      CARRIER_HIGH: {description: reg_carrier_high_ch0., bitOffset: 16, bitWidth: 16, access: read-write}
+  CH%s_RX_CARRIER_RM:
+    dim: 2
+    dimIncrement: 0x4
+    dimIndex: "2-3"
+    description: RMT_CH2_RX_CARRIER_RM_REG.
+    addressOffset: 0x50
+    fields:
+      CARRIER_LOW_THRES: {description: reg_carrier_low_thres_ch2., bitOffset: 0, bitWidth: 16, access: read-write}
+      CARRIER_HIGH_THRES: {description: reg_carrier_high_thres_ch2., bitOffset: 16, bitWidth: 16, access: read-write}
+  CH%s_TX_LIM:
+    dim: 2
+    dimIncrement: 0x4
+    dimIndex: "0-1"
+    description: "RMT_CH%s_TX_LIM_REG."
+    addressOffset: 0x58
+    resetValue: 0x80
+    fields:
+      TX_LIM: {description: reg_rmt_tx_lim_ch0., bitOffset: 0, bitWidth: 9, access: read-write}
+      TX_LOOP_NUM: {description: reg_rmt_tx_loop_num_ch0., bitOffset: 9, bitWidth: 10, access: read-write}
+      TX_LOOP_CNT_EN: {description: reg_rmt_tx_loop_cnt_en_ch0., bitOffset: 19, bitWidth: 1, access: read-write}
+      LOOP_COUNT_RESET: {description: reg_loop_count_reset_ch0., bitOffset: 20, bitWidth: 1, access: write-only}
+  CH%s_RX_LIM:
+    dim: 2
+    dimIncrement: 0x4
+    dimIndex: "2-3"
+    description: RMT_CH2_RX_LIM_REG.
+    addressOffset: 0x60
+    resetValue: 0x80
+    fields:
+      RX_LIM: {description: reg_rmt_rx_lim_ch2., bitOffset: 0, bitWidth: 9, access: read-write}
+  SYS_CONF:
+    description: RMT_SYS_CONF_REG.
+    addressOffset: 0x68
+    resetValue: 0x5000010
+    fields:
+      APB_FIFO_MASK: {description: reg_apb_fifo_mask., bitOffset: 0, bitWidth: 1, access: read-write}
+      MEM_CLK_FORCE_ON: {description: reg_mem_clk_force_on., bitOffset: 1, bitWidth: 1, access: read-write}
+      MEM_FORCE_PD: {description: reg_rmt_mem_force_pd., bitOffset: 2, bitWidth: 1, access: read-write}
+      MEM_FORCE_PU: {description: reg_rmt_mem_force_pu., bitOffset: 3, bitWidth: 1, access: read-write}
+      SCLK_DIV_NUM: {description: reg_rmt_sclk_div_num., bitOffset: 4, bitWidth: 8, access: read-write}
+      SCLK_DIV_A: {description: reg_rmt_sclk_div_a., bitOffset: 12, bitWidth: 6, access: read-write}
+      SCLK_DIV_B: {description: reg_rmt_sclk_div_b., bitOffset: 18, bitWidth: 6, access: read-write}
+      SCLK_SEL: {description: reg_rmt_sclk_sel., bitOffset: 24, bitWidth: 2, access: read-write}
+      SCLK_ACTIVE: {description: reg_rmt_sclk_active., bitOffset: 26, bitWidth: 1, access: read-write}
+      CLK_EN: {description: reg_clk_en., bitOffset: 31, bitWidth: 1, access: read-write}
+  TX_SIM:
+    description: RMT_TX_SIM_REG.
+    addressOffset: 0x6c
+    fields:
+      TX_SIM_CH0: {description: reg_rmt_tx_sim_ch0., bitOffset: 0, bitWidth: 1, access: read-write}
+      TX_SIM_CH1: {description: reg_rmt_tx_sim_ch1., bitOffset: 1, bitWidth: 1, access: read-write}
+      TX_SIM_EN: {description: reg_rmt_tx_sim_en., bitOffset: 2, bitWidth: 1, access: read-write}
+  REF_CNT_RST:
+    description: RMT_REF_CNT_RST_REG.
+    addressOffset: 0x70
+    access: write-only
+    fields:
+      CH0: {description: reg_ref_cnt_rst_ch0., bitOffset: 0, bitWidth: 1, access: write-only}
+      CH1: {description: reg_ref_cnt_rst_ch1., bitOffset: 1, bitWidth: 1, access: write-only}
+      CH2: {description: reg_ref_cnt_rst_ch2., bitOffset: 2, bitWidth: 1, access: write-only}
+      CH3: {description: reg_ref_cnt_rst_ch3., bitOffset: 3, bitWidth: 1, access: write-only}
+  DATE:
+    description: RMT_DATE_REG.
+    addressOffset: 0xcc
+    resetValue: 0x2006231
+    fields:
+      DATE: {description: reg_rmt_date., bitOffset: 0, bitWidth: 28, access: read-write}

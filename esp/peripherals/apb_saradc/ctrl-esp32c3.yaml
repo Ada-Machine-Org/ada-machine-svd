@@ -1,0 +1,220 @@
+# SPDX-License-Identifier: Apache-2.0
+# Made by tools/import_svd.py. Do not edit: corrections go into patches/.
+_add:
+  CTRL:
+    description: digital saradc configure register
+    addressOffset: 0x0
+    resetValue: 0x40038240
+    fields:
+      SARADC_START_FORCE: {description: select software enable saradc sample, bitOffset: 0, bitWidth: 1, access: read-write}
+      SARADC_START: {description: software enable saradc sample, bitOffset: 1, bitWidth: 1, access: read-write}
+      SARADC_SAR_CLK_GATED: {description: SAR clock gated, bitOffset: 6, bitWidth: 1, access: read-write}
+      SARADC_SAR_CLK_DIV: {description: SAR clock divider, bitOffset: 7, bitWidth: 8, access: read-write}
+      SARADC_SAR_PATT_LEN: {description: "0 ~ 15 means length 1 ~ 16", bitOffset: 15, bitWidth: 3, access: read-write}
+      SARADC_SAR_PATT_P_CLEAR: {description: clear the pointer of pattern table for DIG ADC1 CTRL, bitOffset: 23, bitWidth: 1, access: read-write}
+      SARADC_XPD_SAR_FORCE: {description: force option to xpd sar blocks, bitOffset: 27, bitWidth: 2, access: read-write}
+      SARADC_WAIT_ARB_CYCLE: {description: wait arbit signal stable after sar_done, bitOffset: 30, bitWidth: 2, access: read-write}
+  CTRL2:
+    description: digital saradc configure register
+    addressOffset: 0x4
+    resetValue: 0xa1fe
+    fields:
+      SARADC_MEAS_NUM_LIMIT: {description: enable max meas num, bitOffset: 0, bitWidth: 1, access: read-write}
+      SARADC_MAX_MEAS_NUM: {description: max conversion number, bitOffset: 1, bitWidth: 8, access: read-write}
+      SARADC_SAR1_INV: {description: "1: data to DIG ADC1 CTRL is inverted, otherwise not", bitOffset: 9, bitWidth: 1, access: read-write}
+      SARADC_SAR2_INV: {description: "1: data to DIG ADC2 CTRL is inverted, otherwise not", bitOffset: 10, bitWidth: 1, access: read-write}
+      SARADC_TIMER_TARGET: {description: to set saradc timer target, bitOffset: 12, bitWidth: 12, access: read-write}
+      SARADC_TIMER_EN: {description: to enable saradc timer trigger, bitOffset: 24, bitWidth: 1, access: read-write}
+  FILTER_CTRL1:
+    description: digital saradc configure register
+    addressOffset: 0x8
+    fields:
+      APB_SARADC_FILTER_FACTOR1: {description: Factor of saradc filter1, bitOffset: 26, bitWidth: 3, access: read-write}
+      APB_SARADC_FILTER_FACTOR0: {description: Factor of saradc filter0, bitOffset: 29, bitWidth: 3, access: read-write}
+  FSM_WAIT:
+    description: digital saradc configure register
+    addressOffset: 0xc
+    resetValue: 0xff0808
+    fields:
+      SARADC_XPD_WAIT: {description: saradc_xpd_wait, bitOffset: 0, bitWidth: 8, access: read-write}
+      SARADC_RSTB_WAIT: {description: saradc_rstb_wait, bitOffset: 8, bitWidth: 8, access: read-write}
+      SARADC_STANDBY_WAIT: {description: saradc_standby_wait, bitOffset: 16, bitWidth: 8, access: read-write}
+  SAR1_STATUS:
+    description: digital saradc configure register
+    addressOffset: 0x10
+    access: read-only
+    fields:
+      SARADC_SAR1_STATUS: {description: saradc1 status about data and channel, bitOffset: 0, bitWidth: 32, access: read-only}
+  SAR2_STATUS:
+    description: digital saradc configure register
+    addressOffset: 0x14
+    access: read-only
+    fields:
+      SARADC_SAR2_STATUS: {description: saradc2 status about data and channel, bitOffset: 0, bitWidth: 32, access: read-only}
+  SAR_PATT_TAB1:
+    description: digital saradc configure register
+    addressOffset: 0x18
+    fields:
+      SARADC_SAR_PATT_TAB1: {description: "item 0 ~ 3 for pattern table 1 (each item one byte)", bitOffset: 0, bitWidth: 24, access: read-write}
+  SAR_PATT_TAB2:
+    description: digital saradc configure register
+    addressOffset: 0x1c
+    fields:
+      SARADC_SAR_PATT_TAB2: {description: "Item 4 ~ 7 for pattern table 1 (each item one byte)", bitOffset: 0, bitWidth: 24, access: read-write}
+  ONETIME_SAMPLE:
+    description: digital saradc configure register
+    addressOffset: 0x20
+    resetValue: 0x1a000000
+    fields:
+      SARADC_ONETIME_ATTEN: {description: configure onetime atten, bitOffset: 23, bitWidth: 2, access: read-write}
+      SARADC_ONETIME_CHANNEL: {description: configure onetime channel, bitOffset: 25, bitWidth: 4, access: read-write}
+      SARADC_ONETIME_START: {description: trigger adc onetime sample, bitOffset: 29, bitWidth: 1, access: read-write}
+      SARADC2_ONETIME_SAMPLE: {description: enable adc2 onetime sample, bitOffset: 30, bitWidth: 1, access: read-write}
+      SARADC1_ONETIME_SAMPLE: {description: enable adc1 onetime sample, bitOffset: 31, bitWidth: 1, access: read-write}
+  ARB_CTRL:
+    description: digital saradc configure register
+    addressOffset: 0x24
+    resetValue: 0x900
+    fields:
+      ADC_ARB_APB_FORCE: {description: adc2 arbiter force to enableapb controller, bitOffset: 2, bitWidth: 1, access: read-write}
+      ADC_ARB_RTC_FORCE: {description: adc2 arbiter force to enable rtc controller, bitOffset: 3, bitWidth: 1, access: read-write}
+      ADC_ARB_WIFI_FORCE: {description: adc2 arbiter force to enable wifi controller, bitOffset: 4, bitWidth: 1, access: read-write}
+      ADC_ARB_GRANT_FORCE: {description: adc2 arbiter force grant, bitOffset: 5, bitWidth: 1, access: read-write}
+      ADC_ARB_APB_PRIORITY: {description: Set adc2 arbiterapb priority, bitOffset: 6, bitWidth: 2, access: read-write}
+      ADC_ARB_RTC_PRIORITY: {description: Set adc2 arbiter rtc priority, bitOffset: 8, bitWidth: 2, access: read-write}
+      ADC_ARB_WIFI_PRIORITY: {description: Set adc2 arbiter wifi priority, bitOffset: 10, bitWidth: 2, access: read-write}
+      ADC_ARB_FIX_PRIORITY: {description: adc2 arbiter uses fixed priority, bitOffset: 12, bitWidth: 1, access: read-write}
+  FILTER_CTRL0:
+    description: digital saradc configure register
+    addressOffset: 0x28
+    resetValue: 0x3740000
+    fields:
+      APB_SARADC_FILTER_CHANNEL1: {description: configure filter1 to adc channel, bitOffset: 18, bitWidth: 4, access: read-write}
+      APB_SARADC_FILTER_CHANNEL0: {description: configure filter0 to adc channel, bitOffset: 22, bitWidth: 4, access: read-write}
+      APB_SARADC_FILTER_RESET: {description: enable apb_adc1_filter, bitOffset: 31, bitWidth: 1, access: read-write}
+  SAR1DATA_STATUS:
+    description: digital saradc configure register
+    addressOffset: 0x2c
+    access: read-only
+    fields:
+      APB_SARADC1_DATA: {description: saradc1 data, bitOffset: 0, bitWidth: 17, access: read-only}
+  SAR2DATA_STATUS:
+    description: digital saradc configure register
+    addressOffset: 0x30
+    access: read-only
+    fields:
+      APB_SARADC2_DATA: {description: saradc2 data, bitOffset: 0, bitWidth: 17, access: read-only}
+  THRES0_CTRL:
+    description: digital saradc configure register
+    addressOffset: 0x34
+    resetValue: 0x3ffed
+    fields:
+      APB_SARADC_THRES0_CHANNEL: {description: configure thres0 to adc channel, bitOffset: 0, bitWidth: 4, access: read-write}
+      APB_SARADC_THRES0_HIGH: {description: saradc thres0 monitor thres, bitOffset: 5, bitWidth: 13, access: read-write}
+      APB_SARADC_THRES0_LOW: {description: saradc thres0 monitor thres, bitOffset: 18, bitWidth: 13, access: read-write}
+  THRES1_CTRL:
+    description: digital saradc configure register
+    addressOffset: 0x38
+    resetValue: 0x3ffed
+    fields:
+      APB_SARADC_THRES1_CHANNEL: {description: configure thres1 to adc channel, bitOffset: 0, bitWidth: 4, access: read-write}
+      APB_SARADC_THRES1_HIGH: {description: saradc thres1 monitor thres, bitOffset: 5, bitWidth: 13, access: read-write}
+      APB_SARADC_THRES1_LOW: {description: saradc thres1 monitor thres, bitOffset: 18, bitWidth: 13, access: read-write}
+  THRES_CTRL:
+    description: digital saradc configure register
+    addressOffset: 0x3c
+    fields:
+      APB_SARADC_THRES_ALL_EN: {description: enable thres to all channel, bitOffset: 27, bitWidth: 1, access: read-write}
+      APB_SARADC_THRES1_EN: {description: enable thres1, bitOffset: 30, bitWidth: 1, access: read-write}
+      APB_SARADC_THRES0_EN: {description: enable thres0, bitOffset: 31, bitWidth: 1, access: read-write}
+  INT_ENA:
+    description: digital saradc int register
+    addressOffset: 0x40
+    fields:
+      APB_SARADC_THRES1_LOW_INT_ENA: {description: saradc thres1 low interrupt enable, bitOffset: 26, bitWidth: 1, access: read-write}
+      APB_SARADC_THRES0_LOW_INT_ENA: {description: saradc thres0 low interrupt enable, bitOffset: 27, bitWidth: 1, access: read-write}
+      APB_SARADC_THRES1_HIGH_INT_ENA: {description: saradc thres1 high interrupt enable, bitOffset: 28, bitWidth: 1, access: read-write}
+      APB_SARADC_THRES0_HIGH_INT_ENA: {description: saradc thres0 high interrupt enable, bitOffset: 29, bitWidth: 1, access: read-write}
+      APB_SARADC2_DONE_INT_ENA: {description: saradc2 done interrupt enable, bitOffset: 30, bitWidth: 1, access: read-write}
+      APB_SARADC1_DONE_INT_ENA: {description: saradc1 done interrupt enable, bitOffset: 31, bitWidth: 1, access: read-write}
+  INT_RAW:
+    description: digital saradc int register
+    addressOffset: 0x44
+    access: read-only
+    fields:
+      APB_SARADC_THRES1_LOW_INT_RAW: {description: saradc thres1 low interrupt raw, bitOffset: 26, bitWidth: 1, access: read-only}
+      APB_SARADC_THRES0_LOW_INT_RAW: {description: saradc thres0 low interrupt raw, bitOffset: 27, bitWidth: 1, access: read-only}
+      APB_SARADC_THRES1_HIGH_INT_RAW: {description: saradc thres1 high interrupt raw, bitOffset: 28, bitWidth: 1, access: read-only}
+      APB_SARADC_THRES0_HIGH_INT_RAW: {description: saradc thres0 high interrupt raw, bitOffset: 29, bitWidth: 1, access: read-only}
+      APB_SARADC2_DONE_INT_RAW: {description: saradc2 done interrupt raw, bitOffset: 30, bitWidth: 1, access: read-only}
+      APB_SARADC1_DONE_INT_RAW: {description: saradc1 done interrupt raw, bitOffset: 31, bitWidth: 1, access: read-only}
+  INT_ST:
+    description: digital saradc int register
+    addressOffset: 0x48
+    access: read-only
+    fields:
+      APB_SARADC_THRES1_LOW_INT_ST: {description: saradc thres1 low interrupt state, bitOffset: 26, bitWidth: 1, access: read-only}
+      APB_SARADC_THRES0_LOW_INT_ST: {description: saradc thres0 low interrupt state, bitOffset: 27, bitWidth: 1, access: read-only}
+      APB_SARADC_THRES1_HIGH_INT_ST: {description: saradc thres1 high interrupt state, bitOffset: 28, bitWidth: 1, access: read-only}
+      APB_SARADC_THRES0_HIGH_INT_ST: {description: saradc thres0 high interrupt state, bitOffset: 29, bitWidth: 1, access: read-only}
+      APB_SARADC2_DONE_INT_ST: {description: saradc2 done interrupt state, bitOffset: 30, bitWidth: 1, access: read-only}
+      APB_SARADC1_DONE_INT_ST: {description: saradc1 done interrupt state, bitOffset: 31, bitWidth: 1, access: read-only}
+  INT_CLR:
+    description: digital saradc int register
+    addressOffset: 0x4c
+    access: write-only
+    fields:
+      APB_SARADC_THRES1_LOW_INT_CLR: {description: saradc thres1 low interrupt clear, bitOffset: 26, bitWidth: 1, access: write-only}
+      APB_SARADC_THRES0_LOW_INT_CLR: {description: saradc thres0 low interrupt clear, bitOffset: 27, bitWidth: 1, access: write-only}
+      APB_SARADC_THRES1_HIGH_INT_CLR: {description: saradc thres1 high interrupt clear, bitOffset: 28, bitWidth: 1, access: write-only}
+      APB_SARADC_THRES0_HIGH_INT_CLR: {description: saradc thres0 high interrupt clear, bitOffset: 29, bitWidth: 1, access: write-only}
+      APB_SARADC2_DONE_INT_CLR: {description: saradc2 done interrupt clear, bitOffset: 30, bitWidth: 1, access: write-only}
+      APB_SARADC1_DONE_INT_CLR: {description: saradc1 done interrupt clear, bitOffset: 31, bitWidth: 1, access: write-only}
+  DMA_CONF:
+    description: digital saradc configure register
+    addressOffset: 0x50
+    resetValue: 0xff
+    fields:
+      APB_ADC_EOF_NUM: {description: "the dma_in_suc_eof gen when sample cnt = spi_eof_num", bitOffset: 0, bitWidth: 16, access: read-write}
+      APB_ADC_RESET_FSM: {description: reset_apb_adc_state, bitOffset: 30, bitWidth: 1, access: read-write}
+      APB_ADC_TRANS: {description: enable apb_adc use spi_dma, bitOffset: 31, bitWidth: 1, access: read-write}
+  CLKM_CONF:
+    description: digital saradc configure register
+    addressOffset: 0x54
+    resetValue: 0x4
+    fields:
+      CLKM_DIV_NUM: {description: Integral I2S clock divider value, bitOffset: 0, bitWidth: 8, access: read-write}
+      CLKM_DIV_B: {description: Fractional clock divider numerator value, bitOffset: 8, bitWidth: 6, access: read-write}
+      CLKM_DIV_A: {description: Fractional clock divider denominator value, bitOffset: 14, bitWidth: 6, access: read-write}
+      CLK_EN: {description: reg clk en, bitOffset: 20, bitWidth: 1, access: read-write}
+      CLK_SEL: {description: Set this bit to enable clk_apll, bitOffset: 21, bitWidth: 2, access: read-write}
+  APB_TSENS_CTRL:
+    description: digital tsens configure register
+    addressOffset: 0x58
+    resetValue: 0x18000
+    fields:
+      TSENS_OUT: {description: temperature sensor data out, bitOffset: 0, bitWidth: 8, access: read-only}
+      TSENS_IN_INV: {description: invert temperature sensor data, bitOffset: 13, bitWidth: 1, access: read-write}
+      TSENS_CLK_DIV: {description: temperature sensor clock divider, bitOffset: 14, bitWidth: 8, access: read-write}
+      TSENS_PU: {description: temperature sensor power up, bitOffset: 22, bitWidth: 1, access: read-write}
+  TSENS_CTRL2:
+    description: digital tsens configure register
+    addressOffset: 0x5c
+    resetValue: 0x4002
+    fields:
+      TSENS_XPD_WAIT: {description: the time that power up tsens need wait, bitOffset: 0, bitWidth: 12, access: read-write}
+      TSENS_XPD_FORCE: {description: force power up tsens, bitOffset: 12, bitWidth: 2, access: read-write}
+      TSENS_CLK_INV: {description: inv tsens clk, bitOffset: 14, bitWidth: 1, access: read-write}
+      TSENS_CLK_SEL: {description: tsens clk select, bitOffset: 15, bitWidth: 1, access: read-write}
+  CALI:
+    description: digital saradc configure register
+    addressOffset: 0x60
+    resetValue: 0x8000
+    fields:
+      APB_SARADC_CALI_CFG: {description: saradc cali factor, bitOffset: 0, bitWidth: 17, access: read-write}
+  CTRL_DATE:
+    description: version
+    addressOffset: 0x3fc
+    resetValue: 0x2007171
+    fields:
+      DATE: {description: version, bitOffset: 0, bitWidth: 32, access: read-write}

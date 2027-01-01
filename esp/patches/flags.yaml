@@ -1,0 +1,22 @@
+# SPDX-License-Identifier: Apache-2.0
+# source: ESP-IDF v5.5.2 (30aaf645): the headers soc/*_reg.h of each chip. Writing 1 clears a flag in the registers
+#   named INT_CLR and in the fields with W1C, and clears or sets a bit in W1TC and W1TS. Fields with WT or SC change
+#   by themselves after writing.
+# status: unverified
+# owner: Ada-Machine-Org
+# devices: esp32 esp32s3 esp32c3
+"EFUSE,I2C0,I2S0,LEDC,RMT,UART0,UHCI0":
+  INT_CLR:
+    _modify:
+      "*": {modifiedWriteValues: oneToClear}
+GPIO:
+  "ENABLE_W1TC,OUT_W1TC,STATUS_W1TC":
+    _modify:
+      "*": {modifiedWriteValues: oneToClear}
+  "ENABLE_W1TS,OUT_W1TS,STATUS_W1TS":
+    _modify:
+      "*": {modifiedWriteValues: oneToSet}
+TIMG0:
+  INT_CLR_TIMERS:
+    _modify:
+      "*": {modifiedWriteValues: oneToClear}

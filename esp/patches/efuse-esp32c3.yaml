@@ -1,0 +1,104 @@
+# SPDX-License-Identifier: Apache-2.0
+# source: ESP-IDF v5.5.2 (30aaf645): soc/efuse_reg.h. It has the fields of what the vendor programs, where the SVD has
+#   only whole words.
+# status: unverified
+# owner: Ada-Machine-Org
+# devices: esp32c3
+EFUSE:
+  RD_REPEAT_DATA3:
+    _delete: [RPT4_RESERVED1]
+    _add:
+      ERR_RST_ENABLE:
+        {description: "Use BLOCK0 to check error record registers", bitOffset: 31, bitWidth: 1, access: read-only}
+  RD_REPEAT_DATA4:
+    _delete: [RPT4_RESERVED4]
+    _add:
+      DISABLE_WAFER_VERSION_MAJOR:
+        {description: "Disables check of wafer version major", bitOffset: 0, bitWidth: 1, access: read-only}
+      DISABLE_BLK_VERSION_MAJOR:
+        {description: "Disables check of blk version major", bitOffset: 1, bitWidth: 1, access: read-only}
+  RD_MAC_SPI_SYS_1:
+    _delete: [SPI_PAD_CONF_0]
+    _add:
+      SPI_PAD_CONFIG_CLK: {description: "SPI PAD CLK", bitOffset: 16, bitWidth: 6, access: read-only}
+      SPI_PAD_CONFIG_Q: {description: "SPI PAD Q(D1)", bitOffset: 22, bitWidth: 6, access: read-only}
+      SPI_PAD_CONFIG_D: {description: "SPI PAD D(D0)", bitOffset: 28, bitWidth: 4, access: read-only}
+  RD_MAC_SPI_SYS_2:
+    _delete: [SPI_PAD_CONF_1]
+    _add:
+      SPI_PAD_CONFIG_D_1: {description: "SPI PAD D(D0)", bitOffset: 0, bitWidth: 2, access: read-only}
+      SPI_PAD_CONFIG_CS: {description: "SPI PAD CS", bitOffset: 2, bitWidth: 6, access: read-only}
+      SPI_PAD_CONFIG_HD: {description: "SPI PAD HD(D3)", bitOffset: 8, bitWidth: 6, access: read-only}
+      SPI_PAD_CONFIG_WP: {description: "SPI PAD WP(D2)", bitOffset: 14, bitWidth: 6, access: read-only}
+      SPI_PAD_CONFIG_DQS: {description: "SPI PAD DQS", bitOffset: 20, bitWidth: 6, access: read-only}
+      SPI_PAD_CONFIG_D4: {description: "SPI PAD D4", bitOffset: 26, bitWidth: 6, access: read-only}
+  RD_MAC_SPI_SYS_3:
+    _delete: [SPI_PAD_CONF_2, SYS_DATA_PART0_0]
+    _add:
+      SPI_PAD_CONFIG_D5: {description: "SPI PAD D5", bitOffset: 0, bitWidth: 6, access: read-only}
+      SPI_PAD_CONFIG_D6: {description: "SPI PAD D6", bitOffset: 6, bitWidth: 6, access: read-only}
+      SPI_PAD_CONFIG_D7: {description: "SPI PAD D7", bitOffset: 12, bitWidth: 6, access: read-only}
+      WAFER_VERSION_MINOR_LO:
+        {description: "WAFER_VERSION_MINOR least significant bits", bitOffset: 18, bitWidth: 3, access: read-only}
+      PKG_VERSION: {description: "Package version", bitOffset: 21, bitWidth: 3, access: read-only}
+      BLK_VERSION_MINOR: {description: "BLK_VERSION_MINOR", bitOffset: 24, bitWidth: 3, access: read-only}
+      FLASH_CAP: {description: "Flash capacity", bitOffset: 27, bitWidth: 3, access: read-only}
+      FLASH_TEMP: {description: "Flash temperature", bitOffset: 30, bitWidth: 2, access: read-only}
+  RD_MAC_SPI_SYS_4:
+    _delete: [SYS_DATA_PART0_1]
+    _add:
+      FLASH_VENDOR: {description: "Flash vendor", bitOffset: 0, bitWidth: 3, access: read-only}
+      K_RTC_LDO: {description: "BLOCK1 K_RTC_LDO", bitOffset: 7, bitWidth: 7, access: read-only}
+      K_DIG_LDO: {description: "BLOCK1 K_DIG_LDO", bitOffset: 14, bitWidth: 7, access: read-only}
+      V_RTC_DBIAS20: {description: "BLOCK1 voltage of rtc dbias20", bitOffset: 21, bitWidth: 8, access: read-only}
+      V_DIG_DBIAS20: {description: "BLOCK1 voltage of digital dbias20", bitOffset: 29, bitWidth: 3, access: read-only}
+  RD_MAC_SPI_SYS_5:
+    _delete: [SYS_DATA_PART0_2]
+    _add:
+      V_DIG_DBIAS20_1:
+        {description: "BLOCK1 voltage of digital dbias20", bitOffset: 0, bitWidth: 5, access: read-only}
+      DIG_DBIAS_HVT: {description: "BLOCK1 digital dbias when hvt", bitOffset: 5, bitWidth: 5, access: read-only}
+      THRES_HVT: {description: "BLOCK1 pvt threshold when hvt", bitOffset: 10, bitWidth: 10, access: read-only}
+      WAFER_VERSION_MINOR_HI:
+        {description: "WAFER_VERSION_MINOR most significant bit", bitOffset: 23, bitWidth: 1, access: read-only}
+      WAFER_VERSION_MAJOR: {description: "WAFER_VERSION_MAJOR", bitOffset: 24, bitWidth: 2, access: read-only}
+  RD_SYS_PART1_DATA4:
+    _delete: [SYS_DATA_PART1_4]
+    _add:
+      BLK_VERSION_MAJOR: {description: "BLK_VERSION_MAJOR of BLOCK2", bitOffset: 0, bitWidth: 2, access: read-only}
+      TEMP_CALIB: {description: "Temperature calibration data", bitOffset: 3, bitWidth: 9, access: read-only}
+      OCODE: {description: "ADC OCode", bitOffset: 12, bitWidth: 8, access: read-only}
+      ADC1_INIT_CODE_ATTEN0: {description: "ADC1 init code at atten0", bitOffset: 20, bitWidth: 10, access: read-only}
+      ADC1_INIT_CODE_ATTEN1: {description: "ADC1 init code at atten1", bitOffset: 30, bitWidth: 2, access: read-only}
+  RD_SYS_PART1_DATA5:
+    _delete: [SYS_DATA_PART1_5]
+    _add:
+      ADC1_INIT_CODE_ATTEN1_1: {description: "ADC1 init code at atten1", bitOffset: 0, bitWidth: 8, access: read-only}
+      ADC1_INIT_CODE_ATTEN2: {description: "ADC1 init code at atten2", bitOffset: 8, bitWidth: 10, access: read-only}
+      ADC1_INIT_CODE_ATTEN3: {description: "ADC1 init code at atten3", bitOffset: 18, bitWidth: 10, access: read-only}
+      ADC1_CAL_VOL_ATTEN0:
+        {description: "ADC1 calibration voltage at atten0", bitOffset: 28, bitWidth: 4, access: read-only}
+  RD_SYS_PART1_DATA6:
+    _delete: [SYS_DATA_PART1_6]
+    _add:
+      ADC1_CAL_VOL_ATTEN0_1:
+        {description: "ADC1 calibration voltage at atten0", bitOffset: 0, bitWidth: 6, access: read-only}
+      ADC1_CAL_VOL_ATTEN1:
+        {description: "ADC1 calibration voltage at atten1", bitOffset: 6, bitWidth: 10, access: read-only}
+      ADC1_CAL_VOL_ATTEN2:
+        {description: "ADC1 calibration voltage at atten2", bitOffset: 16, bitWidth: 10, access: read-only}
+      ADC1_CAL_VOL_ATTEN3:
+        {description: "ADC1 calibration voltage at atten3", bitOffset: 26, bitWidth: 6, access: read-only}
+  RD_SYS_PART1_DATA7:
+    _delete: [SYS_DATA_PART1_7]
+    _add:
+      ADC1_CAL_VOL_ATTEN3_1:
+        {description: "ADC1 calibration voltage at atten3", bitOffset: 0, bitWidth: 4, access: read-only}
+  RD_USR_DATA6:
+    _delete: [USR_DATA6]
+    _add:
+      CUSTOM_MAC: {description: "Custom MAC address", bitOffset: 8, bitWidth: 24, access: read-only}
+  RD_USR_DATA7:
+    _delete: [USR_DATA7]
+    _add:
+      CUSTOM_MAC_1: {description: "Custom MAC address", bitOffset: 0, bitWidth: 24, access: read-only}

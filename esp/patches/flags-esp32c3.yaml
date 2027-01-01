@@ -1,0 +1,55 @@
+# SPDX-License-Identifier: Apache-2.0
+# source: ESP-IDF v5.5.2 (30aaf645): the headers soc/*_reg.h of each chip. Writing 1 clears a flag in the registers
+#   named INT_CLR and in the fields with W1C, and clears or sets a bit in W1TC and W1TS. Fields with WT or SC change
+#   by themselves after writing.
+# status: unverified
+# owner: Ada-Machine-Org
+# devices: esp32c3
+AES:
+  INT_CLEAR:
+    _modify:
+      "*": {modifiedWriteValues: oneToClear}
+APB_CTRL:
+  PERI_BACKUP_INT_CLR:
+    _modify:
+      "*": {modifiedWriteValues: oneToClear}
+DMA:
+  "INT_CLR_CH%s":
+    _modify:
+      "*": {modifiedWriteValues: oneToClear}
+  "IN_POP_CH0,IN_POP_CH1,IN_POP_CH2":
+    _modify:
+      INFIFO_POP: {modifiedWriteValues: modify}
+  "OUT_PUSH_CH0,OUT_PUSH_CH1,OUT_PUSH_CH2":
+    _modify:
+      OUTFIFO_PUSH: {modifiedWriteValues: modify}
+RSA:
+  INT_CLR:
+    _modify:
+      "*": {modifiedWriteValues: oneToClear}
+SPI1:
+  CMD:
+    _modify:
+      "FLASH_BE,FLASH_CE,FLASH_DP,FLASH_HPM,FLASH_PE,FLASH_PP,FLASH_RDID,FLASH_RDSR": {modifiedWriteValues: modify}
+      "FLASH_READ,FLASH_RES,FLASH_SE,FLASH_WRDI,FLASH_WREN,FLASH_WRSR,USR": {modifiedWriteValues: modify}
+  FLASH_SUS_CTRL:
+    _modify:
+      "FLASH_PER,FLASH_PES": {modifiedWriteValues: modify}
+TIMG0:
+  T0CONFIG:
+    _modify:
+      ALARM_EN: {modifiedWriteValues: modify}
+  T0UPDATE:
+    _modify:
+      "*": {modifiedWriteValues: modify}
+UART0:
+  ID:
+    _modify:
+      REG_UPDATE: {modifiedWriteValues: modify}
+UHCI0:
+  CONF1:
+    _modify:
+      SW_START: {modifiedWriteValues: modify}
+  QUICK_SENT:
+    _modify:
+      SINGLE_SEND_EN: {modifiedWriteValues: modify}

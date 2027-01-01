@@ -1,0 +1,117 @@
+# SPDX-License-Identifier: Apache-2.0
+# Made by tools/import_svd.py. Do not edit: corrections go into patches/.
+_add:
+  U%s_CONF0:
+    dim: 4
+    dimIncrement: 0xc
+    description: "Configuration register 0 for unit %s"
+    addressOffset: 0x0
+    resetValue: 0x3c10
+    fields:
+      FILTER_THRES: {description: "This sets the maximum threshold, in APB_CLK cycles, for the filter. Any pulses with width less than this will be ignored when the filter is enabled.", bitOffset: 0, bitWidth: 10, access: read-write}
+      FILTER_EN: {description: "This is the enable bit for unit %s's input filter.", bitOffset: 10, bitWidth: 1, access: read-write}
+      THR_ZERO_EN: {description: "This is the enable bit for unit %s's zero comparator.", bitOffset: 11, bitWidth: 1, access: read-write}
+      THR_H_LIM_EN: {description: "This is the enable bit for unit %s's thr_h_lim comparator.", bitOffset: 12, bitWidth: 1, access: read-write}
+      THR_L_LIM_EN: {description: "This is the enable bit for unit %s's thr_l_lim comparator.", bitOffset: 13, bitWidth: 1, access: read-write}
+      THR_THRES0_EN: {description: "This is the enable bit for unit %s's thres0 comparator.", bitOffset: 14, bitWidth: 1, access: read-write}
+      THR_THRES1_EN: {description: "This is the enable bit for unit %s's thres1 comparator.", bitOffset: 15, bitWidth: 1, access: read-write}
+      CH0_NEG_MODE: {description: "This register sets the behavior when the signal input of channel 0 detects a negative edge. 1: Increase the counter;2: Decrease the counter;0, 3: No effect on counter", bitOffset: 16, bitWidth: 2, access: read-write}
+      CH0_POS_MODE: {description: "This register sets the behavior when the signal input of channel 0 detects a positive edge. 1: Increase the counter;2: Decrease the counter;0, 3: No effect on counter", bitOffset: 18, bitWidth: 2, access: read-write}
+      CH0_HCTRL_MODE: {description: "This register configures how the CH%s_POS_MODE/CH%s_NEG_MODE settings will be modified when the control signal is high. 0: No modification;1: Invert behavior (increase -> decrease, decrease -> increase);2, 3: Inhibit counter modification", bitOffset: 20, bitWidth: 2, access: read-write}
+      CH0_LCTRL_MODE: {description: "This register configures how the CH%s_POS_MODE/CH%s_NEG_MODE settings will be modified when the control signal is low. 0: No modification;1: Invert behavior (increase -> decrease, decrease -> increase);2, 3: Inhibit counter modification", bitOffset: 22, bitWidth: 2, access: read-write}
+      CH1_NEG_MODE: {description: "This register sets the behavior when the signal input of channel 1 detects a negative edge. 1: Increment the counter;2: Decrement the counter;0, 3: No effect on counter", bitOffset: 24, bitWidth: 2, access: read-write}
+      CH1_POS_MODE: {description: "This register sets the behavior when the signal input of channel 1 detects a positive edge. 1: Increment the counter;2: Decrement the counter;0, 3: No effect on counter", bitOffset: 26, bitWidth: 2, access: read-write}
+      CH1_HCTRL_MODE: {description: "This register configures how the CH%s_POS_MODE/CH%s_NEG_MODE settings will be modified when the control signal is high. 0: No modification;1: Invert behavior (increase -> decrease, decrease -> increase);2, 3: Inhibit counter modification", bitOffset: 28, bitWidth: 2, access: read-write}
+      CH1_LCTRL_MODE: {description: "This register configures how the CH%s_POS_MODE/CH%s_NEG_MODE settings will be modified when the control signal is low. 0: No modification;1: Invert behavior (increase -> decrease, decrease -> increase);2, 3: Inhibit counter modification", bitOffset: 30, bitWidth: 2, access: read-write}
+  U%s_CONF1:
+    dim: 4
+    dimIncrement: 0xc
+    description: "Configuration register 1 for unit %s"
+    addressOffset: 0x4
+    fields:
+      CNT_THRES0: {description: "This register is used to configure the thres0 value for unit %s.", bitOffset: 0, bitWidth: 16, access: read-write}
+      CNT_THRES1: {description: "This register is used to configure the thres1 value for unit %s.", bitOffset: 16, bitWidth: 16, access: read-write}
+  U%s_CONF2:
+    dim: 4
+    dimIncrement: 0xc
+    description: "Configuration register 2 for unit %s"
+    addressOffset: 0x8
+    fields:
+      CNT_H_LIM: {description: "This register is used to configure the thr_h_lim value for unit %s.", bitOffset: 0, bitWidth: 16, access: read-write}
+      CNT_L_LIM: {description: "This register is used to configure the thr_l_lim value for unit %s.", bitOffset: 16, bitWidth: 16, access: read-write}
+  U%s_CNT:
+    dim: 4
+    dimIncrement: 0x4
+    description: "Counter value for unit %s"
+    addressOffset: 0x30
+    access: read-only
+    fields:
+      CNT: {description: "This register stores the current pulse count value for unit %s.", bitOffset: 0, bitWidth: 16, access: read-only}
+  INT_RAW:
+    description: Interrupt raw status register
+    addressOffset: 0x40
+    access: read-only
+    fields:
+      CNT_THR_EVENT_U0: {description: The raw interrupt status bit for the PCNT_CNT_THR_EVENT_U0_INT interrupt., bitOffset: 0, bitWidth: 1, access: read-only}
+      CNT_THR_EVENT_U1: {description: The raw interrupt status bit for the PCNT_CNT_THR_EVENT_U1_INT interrupt., bitOffset: 1, bitWidth: 1, access: read-only}
+      CNT_THR_EVENT_U2: {description: The raw interrupt status bit for the PCNT_CNT_THR_EVENT_U2_INT interrupt., bitOffset: 2, bitWidth: 1, access: read-only}
+      CNT_THR_EVENT_U3: {description: The raw interrupt status bit for the PCNT_CNT_THR_EVENT_U3_INT interrupt., bitOffset: 3, bitWidth: 1, access: read-only}
+  INT_ST:
+    description: Interrupt status register
+    addressOffset: 0x44
+    access: read-only
+    fields:
+      CNT_THR_EVENT_U0: {description: The masked interrupt status bit for the PCNT_CNT_THR_EVENT_U0_INT interrupt., bitOffset: 0, bitWidth: 1, access: read-only}
+      CNT_THR_EVENT_U1: {description: The masked interrupt status bit for the PCNT_CNT_THR_EVENT_U1_INT interrupt., bitOffset: 1, bitWidth: 1, access: read-only}
+      CNT_THR_EVENT_U2: {description: The masked interrupt status bit for the PCNT_CNT_THR_EVENT_U2_INT interrupt., bitOffset: 2, bitWidth: 1, access: read-only}
+      CNT_THR_EVENT_U3: {description: The masked interrupt status bit for the PCNT_CNT_THR_EVENT_U3_INT interrupt., bitOffset: 3, bitWidth: 1, access: read-only}
+  INT_ENA:
+    description: Interrupt enable register
+    addressOffset: 0x48
+    fields:
+      CNT_THR_EVENT_U0: {description: The interrupt enable bit for the PCNT_CNT_THR_EVENT_U0_INT interrupt., bitOffset: 0, bitWidth: 1, access: read-write}
+      CNT_THR_EVENT_U1: {description: The interrupt enable bit for the PCNT_CNT_THR_EVENT_U1_INT interrupt., bitOffset: 1, bitWidth: 1, access: read-write}
+      CNT_THR_EVENT_U2: {description: The interrupt enable bit for the PCNT_CNT_THR_EVENT_U2_INT interrupt., bitOffset: 2, bitWidth: 1, access: read-write}
+      CNT_THR_EVENT_U3: {description: The interrupt enable bit for the PCNT_CNT_THR_EVENT_U3_INT interrupt., bitOffset: 3, bitWidth: 1, access: read-write}
+  INT_CLR:
+    description: Interrupt clear register
+    addressOffset: 0x4c
+    access: write-only
+    fields:
+      CNT_THR_EVENT_U0: {description: Set this bit to clear the PCNT_CNT_THR_EVENT_U0_INT interrupt., bitOffset: 0, bitWidth: 1, access: write-only}
+      CNT_THR_EVENT_U1: {description: Set this bit to clear the PCNT_CNT_THR_EVENT_U1_INT interrupt., bitOffset: 1, bitWidth: 1, access: write-only}
+      CNT_THR_EVENT_U2: {description: Set this bit to clear the PCNT_CNT_THR_EVENT_U2_INT interrupt., bitOffset: 2, bitWidth: 1, access: write-only}
+      CNT_THR_EVENT_U3: {description: Set this bit to clear the PCNT_CNT_THR_EVENT_U3_INT interrupt., bitOffset: 3, bitWidth: 1, access: write-only}
+  U%s_STATUS:
+    dim: 4
+    dimIncrement: 0x4
+    description: "PNCT UNIT%s status register"
+    addressOffset: 0x50
+    access: read-only
+    fields:
+      ZERO_MODE: {description: "The pulse counter status of PCNT_U%s corresponding to 0. 0: pulse counter decreases from positive to 0. 1: pulse counter increases from negative to 0. 2: pulse counter is negative. 3: pulse counter is positive.", bitOffset: 0, bitWidth: 2, access: read-only}
+      THRES1: {description: "The latched value of thres1 event of PCNT_U%s when threshold event interrupt is valid. 1: the current pulse counter equals to thres1 and thres1 event is valid. 0: others", bitOffset: 2, bitWidth: 1, access: read-only}
+      THRES0: {description: "The latched value of thres0 event of PCNT_U%s when threshold event interrupt is valid. 1: the current pulse counter equals to thres0 and thres0 event is valid. 0: others", bitOffset: 3, bitWidth: 1, access: read-only}
+      L_LIM: {description: "The latched value of low limit event of PCNT_U%s when threshold event interrupt is valid. 1: the current pulse counter equals to thr_l_lim and low limit event is valid. 0: others", bitOffset: 4, bitWidth: 1, access: read-only}
+      H_LIM: {description: "The latched value of high limit event of PCNT_U%s when threshold event interrupt is valid. 1: the current pulse counter equals to thr_h_lim and high limit event is valid. 0: others", bitOffset: 5, bitWidth: 1, access: read-only}
+      ZERO: {description: "The latched value of zero threshold event of PCNT_U%s when threshold event interrupt is valid. 1: the current pulse counter equals to 0 and zero threshold event is valid. 0: others", bitOffset: 6, bitWidth: 1, access: read-only}
+  CTRL:
+    description: Control register for all counters
+    addressOffset: 0x60
+    resetValue: 0x1
+    fields:
+      CNT_RST_U0: {description: "Set this bit to clear unit 0's counter.", bitOffset: 0, bitWidth: 1, access: read-write}
+      CNT_PAUSE_U0: {description: "Set this bit to freeze unit 0's counter.", bitOffset: 1, bitWidth: 1, access: read-write}
+      CNT_RST_U1: {description: "Set this bit to clear unit 1's counter.", bitOffset: 2, bitWidth: 1, access: read-write}
+      CNT_PAUSE_U1: {description: "Set this bit to freeze unit 1's counter.", bitOffset: 3, bitWidth: 1, access: read-write}
+      CNT_RST_U2: {description: "Set this bit to clear unit 2's counter.", bitOffset: 4, bitWidth: 1, access: read-write}
+      CNT_PAUSE_U2: {description: "Set this bit to freeze unit 2's counter.", bitOffset: 5, bitWidth: 1, access: read-write}
+      CNT_RST_U3: {description: "Set this bit to clear unit 3's counter.", bitOffset: 6, bitWidth: 1, access: read-write}
+      CNT_PAUSE_U3: {description: "Set this bit to freeze unit 3's counter.", bitOffset: 7, bitWidth: 1, access: read-write}
+      CLK_EN: {description: "The registers clock gate enable signal of PCNT module. 1: the registers can be read and written by application. 0: the registers can not be read or written by application", bitOffset: 16, bitWidth: 1, access: read-write}
+  DATE:
+    description: PCNT version control register
+    addressOffset: 0xfc
+    resetValue: 0x19072601
+    fields:
+      DATE: {description: This is the PCNT version control register., bitOffset: 0, bitWidth: 32, access: read-write}

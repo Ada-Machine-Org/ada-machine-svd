@@ -1,0 +1,71 @@
+# SPDX-License-Identifier: Apache-2.0
+# Made by tools/import_svd.py. Do not edit: corrections go into patches/.
+_add:
+  MODE:
+    description: Initial configuration register.
+    addressOffset: 0x0
+    fields:
+      MODE: {description: Sha mode., bitOffset: 0, bitWidth: 3, access: read-write}
+  T_STRING:
+    description: SHA 512/t configuration register 0.
+    addressOffset: 0x4
+    fields:
+      T_STRING: {description: "Sha t_string (used if and only if mode == SHA_512/t).", bitOffset: 0, bitWidth: 32, access: read-write}
+  T_LENGTH:
+    description: SHA 512/t configuration register 1.
+    addressOffset: 0x8
+    fields:
+      T_LENGTH: {description: "Sha t_length (used if and only if mode == SHA_512/t).", bitOffset: 0, bitWidth: 6, access: read-write}
+  DMA_BLOCK_NUM:
+    description: DMA configuration register 0.
+    addressOffset: 0xc
+    fields:
+      DMA_BLOCK_NUM: {description: Dma-sha block number., bitOffset: 0, bitWidth: 6, access: read-write}
+  START:
+    description: Typical SHA configuration register 0.
+    addressOffset: 0x10
+    access: write-only
+    fields:
+      START: {description: Reserved., bitOffset: 1, bitWidth: 31, access: write-only}
+  CONTINUE:
+    description: Typical SHA configuration register 1.
+    addressOffset: 0x14
+    access: write-only
+    fields:
+      CONTINUE: {description: Reserved., bitOffset: 1, bitWidth: 31, access: write-only}
+  BUSY:
+    description: Busy register.
+    addressOffset: 0x18
+    access: read-only
+    fields:
+      STATE: {description: "Sha busy state. 1'b0: idle. 1'b1: busy.", bitOffset: 0, bitWidth: 1, access: read-only}
+  DMA_START:
+    description: DMA configuration register 1.
+    addressOffset: 0x1c
+    access: write-only
+    fields:
+      DMA_START: {description: Start dma-sha., bitOffset: 0, bitWidth: 1, access: write-only}
+  DMA_CONTINUE:
+    description: DMA configuration register 2.
+    addressOffset: 0x20
+    access: write-only
+    fields:
+      DMA_CONTINUE: {description: Continue dma-sha., bitOffset: 0, bitWidth: 1, access: write-only}
+  CLEAR_IRQ:
+    description: Interrupt clear register.
+    addressOffset: 0x24
+    access: write-only
+    fields:
+      CLEAR_INTERRUPT: {description: Clear sha interrupt., bitOffset: 0, bitWidth: 1, access: write-only}
+  IRQ_ENA:
+    description: Interrupt enable register.
+    addressOffset: 0x28
+    fields:
+      INTERRUPT_ENA: {description: "Sha interrupt enable register. 1'b0: disable(default). 1'b1: enable.", bitOffset: 0, bitWidth: 1, access: read-write}
+  DATE:
+    description: Date register.
+    addressOffset: 0x2c
+    resetValue: 0x20200616
+    fields:
+      DATE: {description: Sha date information/ sha version information., bitOffset: 0, bitWidth: 30, access: read-write}
+  H_MEM[%s]: {dim: 8, dimIncrement: 0x4, description: Sha H memory which contains intermediate hash or finial hash., addressOffset: 0x40}

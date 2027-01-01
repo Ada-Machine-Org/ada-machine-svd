@@ -1,0 +1,120 @@
+# SPDX-License-Identifier: Apache-2.0
+# Made by tools/import_svd.py. Do not edit: corrections go into patches/.
+_add:
+  CH%sDATA: {dim: 8, dimIncrement: 0x4, dimIndex: "0-7", addressOffset: 0x0}
+  CH%sCONF0:
+    dim: 8
+    dimIncrement: 0x8
+    dimIndex: "0-7"
+    addressOffset: 0x20
+    resetValue: 0x31100002
+    fields:
+      DIV_CNT: {description: "This register is used to configure the frequency divider's factor in channel0.", bitOffset: 0, bitWidth: 8, access: read-write}
+      IDLE_THRES: {description: In receive mode when no edge is detected on the input signal for longer than reg_idle_thres_ch0 then the receive process is done., bitOffset: 8, bitWidth: 16, access: read-write}
+      MEM_SIZE: {description: This register is used to configure the the amount of memory blocks allocated to channel0., bitOffset: 24, bitWidth: 4, access: read-write}
+      CARRIER_EN: {description: This is the carrier modulation enable control bit for channel0., bitOffset: 28, bitWidth: 1, access: read-write}
+      CARRIER_OUT_LV: {description: "This bit is used to configure the way carrier wave is modulated for channel0.1'b1:transmit on low output level 1'b0:transmit on high output level.", bitOffset: 29, bitWidth: 1, access: read-write}
+      MEM_PD: {description: "This bit is used to reduce power consumed by mem. 1:mem is in low power state.", bitOffset: 30, bitWidth: 1, access: read-write}
+      CLK_EN: {description: This bit is used to control clock.when software config RMT internal registers it controls the register clock., bitOffset: 31, bitWidth: 1, access: read-write}
+  CH%sCONF1:
+    dim: 8
+    dimIncrement: 0x8
+    dimIndex: "0-7"
+    addressOffset: 0x24
+    resetValue: 0xf20
+    fields:
+      TX_START: {description: Set this bit to start sending data for channel0., bitOffset: 0, bitWidth: 1, access: read-write}
+      RX_EN: {description: Set this bit to enbale receving data for channel0., bitOffset: 1, bitWidth: 1, access: read-write}
+      MEM_WR_RST: {description: Set this bit to reset write ram address for channel0 by receiver access., bitOffset: 2, bitWidth: 1, access: read-write}
+      MEM_RD_RST: {description: Set this bit to reset read ram address for channel0 by transmitter access., bitOffset: 3, bitWidth: 1, access: read-write}
+      APB_MEM_RST: {description: Set this bit to reset W/R ram address for channel0 by apb fifo access, bitOffset: 4, bitWidth: 1, access: read-write}
+      MEM_OWNER: {description: "This is the mark of channel0's ram usage right.1'b1：receiver uses the ram 0：transmitter uses the ram", bitOffset: 5, bitWidth: 1, access: read-write}
+      TX_CONTI_MODE: {description: Set this bit to continue sending from the first data to the last data in channel0 again and again., bitOffset: 6, bitWidth: 1, access: read-write}
+      RX_FILTER_EN: {description: This is the receive filter enable bit for channel0., bitOffset: 7, bitWidth: 1, access: read-write}
+      RX_FILTER_THRES: {description: in receive mode channel0 ignore input pulse when the pulse width is smaller then this value., bitOffset: 8, bitWidth: 8, access: read-write}
+      REF_CNT_RST: {description: This bit is used to reset divider in channel0., bitOffset: 16, bitWidth: 1, access: read-write}
+      REF_ALWAYS_ON: {description: "This bit is used to select base clock. 1'b1:clk_apb 1'b0:clk_ref", bitOffset: 17, bitWidth: 1, access: read-write}
+      IDLE_OUT_LV: {description: "This bit configures the output signal's level for channel0 in IDLE state.", bitOffset: 18, bitWidth: 1, access: read-write}
+      IDLE_OUT_EN: {description: This is the output enable control bit for channel0 in IDLE state., bitOffset: 19, bitWidth: 1, access: read-write}
+  CH%sSTATUS:
+    dim: 8
+    dimIncrement: 0x4
+    dimIndex: "0-7"
+    addressOffset: 0x60
+    access: read-only
+    fields:
+      STATUS: {description: The status for channel0, bitOffset: 0, bitWidth: 32, access: read-only}
+      MEM_WADDR_EX: {description: The current memory read address of channel0., bitOffset: 0, bitWidth: 10, access: read-only}
+      MEM_RADDR_EX: {description: The current memory write address of channel0., bitOffset: 12, bitWidth: 10, access: read-only}
+      STATE: {description: "The channel0 state machine status register.3'h0 : idle, 3'h1 : send, 3'h2 : read memory, 3'h3 : receive, 3'h4 : wait.", bitOffset: 24, bitWidth: 3, access: read-only}
+      MEM_OWNER_ERR: {description: "When channel0 is configured for receive mode, this bit will turn to high level if rmt_mem_owner register is not set to 1.", bitOffset: 27, bitWidth: 1, access: read-only}
+      MEM_FULL: {description: The memory full status bit for channel0 turns to high level when mem_waddr_ex is greater than or equal to the configuration range., bitOffset: 28, bitWidth: 1, access: read-only}
+      MEM_EMPTY: {description: "The memory empty status bit for channel0. in acyclic mode, this bit turns to high level when mem_raddr_ex is greater than or equal to the configured range.", bitOffset: 29, bitWidth: 1, access: read-only}
+      APB_MEM_WR_ERR: {description: The apb write memory status bit for channel0 turns to high level when the apb write address exceeds the configuration range., bitOffset: 30, bitWidth: 1, access: read-only}
+      APB_MEM_RD_ERR: {description: The apb read memory status bit for channel0 turns to high level when the apb read address exceeds the configuration range., bitOffset: 31, bitWidth: 1, access: read-only}
+  CH%sADDR:
+    dim: 8
+    dimIncrement: 0x4
+    dimIndex: "0-7"
+    addressOffset: 0x80
+    access: read-only
+    fields:
+      APB_MEM_ADDR: {description: The ram relative address in channel0 by apb fifo access, bitOffset: 0, bitWidth: 32, access: read-only}
+  INT_RAW:
+    addressOffset: 0xa0
+    access: read-only
+    fields:
+      CH%s_TX_END: {dim: 8, dimIncrement: 0x3, dimIndex: "0-7", description: "The interrupt raw bit for channel %s turns to high level when the transmit process is done.", bitOffset: 0, bitWidth: 1, access: read-only}
+      CH%s_RX_END: {dim: 8, dimIncrement: 0x3, dimIndex: "0-7", description: "The interrupt raw bit for channel %s turns to high level when the receive process is done.", bitOffset: 1, bitWidth: 1, access: read-only}
+      CH%s_ERR: {dim: 8, dimIncrement: 0x3, dimIndex: "0-7", description: "The interrupt raw bit for channel %s turns to high level when channle %s detects some errors.", bitOffset: 2, bitWidth: 1, access: read-only}
+      CH%s_TX_THR_EVENT: {dim: 8, dimIncrement: 0x1, dimIndex: "0-7", description: "The interrupt raw bit for channel %s turns to high level when transmitter in channle%s have send datas more than reg_rmt_tx_lim_ch%s after detecting this interrupt software can updata the old datas with new datas.", bitOffset: 24, bitWidth: 1, access: read-only}
+  INT_ST:
+    addressOffset: 0xa4
+    access: read-only
+    fields:
+      CH%s_TX_END: {dim: 8, dimIncrement: 0x3, dimIndex: "0-7", description: "The interrupt state bit for channel %s's mt_ch%s_tx_end_int_raw when mt_ch%s_tx_end_int_ena is set to %s.", bitOffset: 0, bitWidth: 1, access: read-only}
+      CH%s_RX_END: {dim: 8, dimIncrement: 0x3, dimIndex: "0-7", description: "The interrupt state bit for channel %s's rmt_ch%s_rx_end_int_raw when rmt_ch%s_rx_end_int_ena is set to %s.", bitOffset: 1, bitWidth: 1, access: read-only}
+      CH%s_ERR: {dim: 8, dimIncrement: 0x3, dimIndex: "0-7", description: "The interrupt state bit for channel %s's rmt_ch%s_err_int_raw when rmt_ch%s_err_int_ena is set to %s.", bitOffset: 2, bitWidth: 1, access: read-only}
+      CH%s_TX_THR_EVENT: {dim: 8, dimIncrement: 0x1, dimIndex: "0-7", description: "The interrupt state bit for channel %s's rmt_ch%s_tx_thr_event_int_raw when mt_ch%s_tx_thr_event_int_ena is set to 1.", bitOffset: 24, bitWidth: 1, access: read-only}
+  INT_ENA:
+    addressOffset: 0xa8
+    fields:
+      CH%s_TX_END: {dim: 8, dimIncrement: 0x3, dimIndex: "0-7", description: "Set this bit to enable rmt_ch%s_tx_end_int_st.", bitOffset: 0, bitWidth: 1, access: read-write}
+      CH%s_RX_END: {dim: 8, dimIncrement: 0x3, dimIndex: "0-7", description: "Set this bit to enable rmt_ch%s_rx_end_int_st.", bitOffset: 1, bitWidth: 1, access: read-write}
+      CH%s_ERR: {dim: 8, dimIncrement: 0x3, dimIndex: "0-7", description: "Set this bit to enable rmt_ch%s_err_int_st.", bitOffset: 2, bitWidth: 1, access: read-write}
+      CH%s_TX_THR_EVENT: {dim: 8, dimIncrement: 0x1, dimIndex: "0-7", description: "Set this bit to enable rmt_ch%s_tx_thr_event_int_st.", bitOffset: 24, bitWidth: 1, access: read-write}
+  INT_CLR:
+    addressOffset: 0xac
+    access: write-only
+    fields:
+      CH%s_TX_END: {dim: 8, dimIncrement: 0x3, dimIndex: "0-7", description: "Set this bit to clear the rmt_ch%s_rx_end_int_raw..", bitOffset: 0, bitWidth: 1, access: write-only}
+      CH%s_RX_END: {dim: 8, dimIncrement: 0x3, dimIndex: "0-7", description: "Set this bit to clear the rmt_ch%s_tx_end_int_raw.", bitOffset: 1, bitWidth: 1, access: write-only}
+      CH%s_ERR: {dim: 8, dimIncrement: 0x3, dimIndex: "0-7", description: "Set this bit to clear the rmt_ch%s_err_int_raw.", bitOffset: 2, bitWidth: 1, access: write-only}
+      CH%s_TX_THR_EVENT: {dim: 8, dimIncrement: 0x1, dimIndex: "0-7", description: "Set this bit to clear the rmt_ch%s_tx_thr_event_int_raw interrupt.", bitOffset: 24, bitWidth: 1, access: write-only}
+  CH%sCARRIER_DUTY:
+    dim: 8
+    dimIncrement: 0x4
+    dimIndex: "0-7"
+    addressOffset: 0xb0
+    resetValue: 0x400040
+    fields:
+      CARRIER_LOW: {description: "This register is used to configure carrier wave's low level value for channel0.", bitOffset: 0, bitWidth: 16, access: read-write}
+      CARRIER_HIGH: {description: "This register is used to configure carrier wave's high level value for channel0.", bitOffset: 16, bitWidth: 16, access: read-write}
+  CH%s_TX_LIM:
+    dim: 8
+    dimIncrement: 0x4
+    dimIndex: "0-7"
+    addressOffset: 0xd0
+    resetValue: 0x80
+    fields:
+      TX_LIM: {description: When channel0 sends more than reg_rmt_tx_lim_ch0 datas then channel0 produce the relative interrupt., bitOffset: 0, bitWidth: 9, access: read-write}
+  APB_CONF:
+    addressOffset: 0xf0
+    fields:
+      APB_FIFO_MASK: {description: Set this bit to disable apb fifo access, bitOffset: 0, bitWidth: 1, access: read-write}
+      MEM_TX_WRAP_EN: {description: "when datas need to be send is more than channel's mem can store then set this bit to enable reusage of mem this bit is used together with reg_rmt_tx_lim_chn.", bitOffset: 1, bitWidth: 1, access: read-write}
+  DATE:
+    addressOffset: 0xfc
+    resetValue: 0x16022600
+    fields:
+      DATE: {description: This is the version register., bitOffset: 0, bitWidth: 32, access: read-write}

@@ -1,0 +1,251 @@
+# SPDX-License-Identifier: Apache-2.0
+# Made by tools/import_svd.py. Do not edit: corrections go into patches/.
+_add:
+  SCL_LOW:
+    description: configure low scl period
+    addressOffset: 0x0
+    resetValue: 0x100
+    fields:
+      PERIOD: {description: "time period that scl =0", bitOffset: 0, bitWidth: 20, access: read-write}
+  CTRL:
+    description: configure i2c ctrl
+    addressOffset: 0x4
+    fields:
+      SDA_FORCE_OUT: {description: "1=push pull,0=open drain", bitOffset: 0, bitWidth: 1, access: read-write}
+      SCL_FORCE_OUT: {description: "1=push pull,0=open drain", bitOffset: 1, bitWidth: 1, access: read-write}
+      MS_MODE: {description: "1=master,0=slave", bitOffset: 2, bitWidth: 1, access: read-write}
+      TRANS_START: {description: force start, bitOffset: 3, bitWidth: 1, access: read-write}
+      TX_LSB_FIRST: {description: transit lsb first, bitOffset: 4, bitWidth: 1, access: read-write}
+      RX_LSB_FIRST: {description: receive lsb first, bitOffset: 5, bitWidth: 1, access: read-write}
+      I2C_CTRL_CLK_GATE_EN: {description: configure i2c ctrl clk enable, bitOffset: 29, bitWidth: 1, access: read-write}
+      I2C_RESET: {description: rtc i2c sw reset, bitOffset: 30, bitWidth: 1, access: read-write}
+      I2CCLK_EN: {description: rtc i2c reg clk gating, bitOffset: 31, bitWidth: 1, access: read-write}
+  STATUS:
+    description: get i2c status
+    addressOffset: 0x8
+    access: read-only
+    fields:
+      ACK_REC: {description: ack response, bitOffset: 0, bitWidth: 1, access: read-only}
+      SLAVE_RW: {description: slave read or write, bitOffset: 1, bitWidth: 1, access: read-only}
+      ARB_LOST: {description: arbitration is lost, bitOffset: 2, bitWidth: 1, access: read-only}
+      BUS_BUSY: {description: bus is busy, bitOffset: 3, bitWidth: 1, access: read-only}
+      SLAVE_ADDRESSED: {description: slave reg sub address, bitOffset: 4, bitWidth: 1, access: read-only}
+      BYTE_TRANS: {description: One byte transit done, bitOffset: 5, bitWidth: 1, access: read-only}
+      OP_CNT: {description: which operation is working, bitOffset: 6, bitWidth: 2, access: read-only}
+      SHIFT: {description: shifter content, bitOffset: 16, bitWidth: 8, access: read-only}
+      SCL_MAIN_STATE_LAST: {description: i2c last main status, bitOffset: 24, bitWidth: 3, access: read-only}
+      SCL_STATE_LAST: {description: scl last status, bitOffset: 28, bitWidth: 3, access: read-only}
+  TO:
+    description: configure time out
+    addressOffset: 0xc
+    resetValue: 0x10000
+    fields:
+      TIME_OUT: {description: time out threshold, bitOffset: 0, bitWidth: 20, access: read-write}
+  SLAVE_ADDR:
+    description: configure slave id
+    addressOffset: 0x10
+    fields:
+      SLAVE_ADDR: {description: slave address, bitOffset: 0, bitWidth: 15, access: read-write}
+      ADDR_10BIT_EN: {description: i2c 10bit mode enable, bitOffset: 31, bitWidth: 1, access: read-write}
+  SCL_HIGH:
+    description: configure high scl period
+    addressOffset: 0x14
+    resetValue: 0x100
+    fields:
+      PERIOD: {description: "time period that scl = 1", bitOffset: 0, bitWidth: 20, access: read-write}
+  SDA_DUTY:
+    description: configure sda duty
+    addressOffset: 0x18
+    resetValue: 0x10
+    fields:
+      NUM: {description: time period for SDA to toggle after SCL goes low, bitOffset: 0, bitWidth: 20, access: read-write}
+  SCL_START_PERIOD:
+    description: configure scl start period
+    addressOffset: 0x1c
+    resetValue: 0x8
+    fields:
+      SCL_START_PERIOD: {description: time period for SCL to toggle after I2C start is triggered, bitOffset: 0, bitWidth: 20, access: read-write}
+  SCL_STOP_PERIOD:
+    description: configure scl stop period
+    addressOffset: 0x20
+    resetValue: 0x8
+    fields:
+      SCL_STOP_PERIOD: {description: time period for SCL to stop after I2C end is triggered, bitOffset: 0, bitWidth: 20, access: read-write}
+  INT_CLR:
+    description: interrupt clear register
+    addressOffset: 0x24
+    access: write-only
+    fields:
+      SLAVE_TRAN_COMP_INT_CLR: {description: clear slave transit complete interrupt, bitOffset: 0, bitWidth: 1, access: write-only}
+      ARBITRATION_LOST_INT_CLR: {description: clear arbitration lost interrupt, bitOffset: 1, bitWidth: 1, access: write-only}
+      MASTER_TRAN_COMP_INT_CLR: {description: clear master transit complete interrupt, bitOffset: 2, bitWidth: 1, access: write-only}
+      TRANS_COMPLETE_INT_CLR: {description: clear transit complete interrupt, bitOffset: 3, bitWidth: 1, access: write-only}
+      TIME_OUT_INT_CLR: {description: clear time out interrupt, bitOffset: 4, bitWidth: 1, access: write-only}
+      ACK_ERR_INT_CLR: {description: clear ack error interrupt, bitOffset: 5, bitWidth: 1, access: write-only}
+      RX_DATA_INT_CLR: {description: clear receive data interrupt, bitOffset: 6, bitWidth: 1, access: write-only}
+      TX_DATA_INT_CLR: {description: clear transit load data complete interrupt, bitOffset: 7, bitWidth: 1, access: write-only}
+      DETECT_START_INT_CLR: {description: clear detect start interrupt, bitOffset: 8, bitWidth: 1, access: write-only}
+  INT_RAW:
+    description: interrupt raw register
+    addressOffset: 0x28
+    access: read-only
+    fields:
+      SLAVE_TRAN_COMP_INT_RAW: {description: slave transit complete interrupt raw, bitOffset: 0, bitWidth: 1, access: read-only}
+      ARBITRATION_LOST_INT_RAW: {description: arbitration lost interrupt raw, bitOffset: 1, bitWidth: 1, access: read-only}
+      MASTER_TRAN_COMP_INT_RAW: {description: master transit complete interrupt raw, bitOffset: 2, bitWidth: 1, access: read-only}
+      TRANS_COMPLETE_INT_RAW: {description: transit complete interrupt raw, bitOffset: 3, bitWidth: 1, access: read-only}
+      TIME_OUT_INT_RAW: {description: time out interrupt raw, bitOffset: 4, bitWidth: 1, access: read-only}
+      ACK_ERR_INT_RAW: {description: ack error interrupt raw, bitOffset: 5, bitWidth: 1, access: read-only}
+      RX_DATA_INT_RAW: {description: receive data interrupt raw, bitOffset: 6, bitWidth: 1, access: read-only}
+      TX_DATA_INT_RAW: {description: transit data interrupt raw, bitOffset: 7, bitWidth: 1, access: read-only}
+      DETECT_START_INT_RAW: {description: detect start interrupt raw, bitOffset: 8, bitWidth: 1, access: read-only}
+  INT_ST:
+    description: interrupt state register
+    addressOffset: 0x2c
+    access: read-only
+    fields:
+      SLAVE_TRAN_COMP_INT_ST: {description: slave transit complete interrupt state, bitOffset: 0, bitWidth: 1, access: read-only}
+      ARBITRATION_LOST_INT_ST: {description: arbitration lost interrupt state, bitOffset: 1, bitWidth: 1, access: read-only}
+      MASTER_TRAN_COMP_INT_ST: {description: master transit complete interrupt state, bitOffset: 2, bitWidth: 1, access: read-only}
+      TRANS_COMPLETE_INT_ST: {description: transit complete interrupt state, bitOffset: 3, bitWidth: 1, access: read-only}
+      TIME_OUT_INT_ST: {description: time out interrupt state, bitOffset: 4, bitWidth: 1, access: read-only}
+      ACK_ERR_INT_ST: {description: ack error interrupt state, bitOffset: 5, bitWidth: 1, access: read-only}
+      RX_DATA_INT_ST: {description: receive data interrupt state, bitOffset: 6, bitWidth: 1, access: read-only}
+      TX_DATA_INT_ST: {description: transit data interrupt state, bitOffset: 7, bitWidth: 1, access: read-only}
+      DETECT_START_INT_ST: {description: detect start interrupt state, bitOffset: 8, bitWidth: 1, access: read-only}
+  INT_ENA:
+    description: interrupt enable register
+    addressOffset: 0x30
+    fields:
+      SLAVE_TRAN_COMP_INT_ENA: {description: enable slave transit complete interrupt, bitOffset: 0, bitWidth: 1, access: read-write}
+      ARBITRATION_LOST_INT_ENA: {description: enable arbitration lost interrupt, bitOffset: 1, bitWidth: 1, access: read-write}
+      MASTER_TRAN_COMP_INT_ENA: {description: enable master transit complete interrupt, bitOffset: 2, bitWidth: 1, access: read-write}
+      TRANS_COMPLETE_INT_ENA: {description: enable transit complete interrupt, bitOffset: 3, bitWidth: 1, access: read-write}
+      TIME_OUT_INT_ENA: {description: enable time out interrupt, bitOffset: 4, bitWidth: 1, access: read-write}
+      ACK_ERR_INT_ENA: {description: enable eack error interrupt, bitOffset: 5, bitWidth: 1, access: read-write}
+      RX_DATA_INT_ENA: {description: enable receive data interrupt, bitOffset: 6, bitWidth: 1, access: read-write}
+      TX_DATA_INT_ENA: {description: enable transit data interrupt, bitOffset: 7, bitWidth: 1, access: read-write}
+      DETECT_START_INT_ENA: {description: enable detect start interrupt, bitOffset: 8, bitWidth: 1, access: read-write}
+  DATA:
+    description: get i2c data status
+    addressOffset: 0x34
+    fields:
+      I2C_RDATA: {description: data received, bitOffset: 0, bitWidth: 8, access: read-only}
+      SLAVE_TX_DATA: {description: data sent by slave, bitOffset: 8, bitWidth: 8, access: read-write}
+      I2C_DONE: {description: i2c done, bitOffset: 31, bitWidth: 1, access: read-only}
+  CMD0:
+    description: i2c commond0 register
+    addressOffset: 0x38
+    resetValue: 0x903
+    fields:
+      COMMAND0: {description: command0, bitOffset: 0, bitWidth: 14, access: read-write}
+      COMMAND0_DONE: {description: command0_done, bitOffset: 31, bitWidth: 1, access: read-only}
+  CMD1:
+    description: i2c commond1 register
+    addressOffset: 0x3c
+    resetValue: 0x1901
+    fields:
+      COMMAND1: {description: command1, bitOffset: 0, bitWidth: 14, access: read-write}
+      COMMAND1_DONE: {description: command1_done, bitOffset: 31, bitWidth: 1, access: read-only}
+  CMD2:
+    description: i2c commond2 register
+    addressOffset: 0x40
+    resetValue: 0x902
+    fields:
+      COMMAND2: {description: command2, bitOffset: 0, bitWidth: 14, access: read-write}
+      COMMAND2_DONE: {description: command2_done, bitOffset: 31, bitWidth: 1, access: read-only}
+  CMD3:
+    description: i2c commond3 register
+    addressOffset: 0x44
+    resetValue: 0x101
+    fields:
+      COMMAND3: {description: command3, bitOffset: 0, bitWidth: 14, access: read-write}
+      COMMAND3_DONE: {description: command3_done, bitOffset: 31, bitWidth: 1, access: read-only}
+  CMD4:
+    description: i2c commond4 register
+    addressOffset: 0x48
+    resetValue: 0x901
+    fields:
+      COMMAND4: {description: command4, bitOffset: 0, bitWidth: 14, access: read-write}
+      COMMAND4_DONE: {description: command4_done, bitOffset: 31, bitWidth: 1, access: read-only}
+  CMD5:
+    description: i2c commond5_register
+    addressOffset: 0x4c
+    resetValue: 0x1701
+    fields:
+      COMMAND5: {description: command5, bitOffset: 0, bitWidth: 14, access: read-write}
+      COMMAND5_DONE: {description: command5_done, bitOffset: 31, bitWidth: 1, access: read-only}
+  CMD6:
+    description: i2c commond6 register
+    addressOffset: 0x50
+    resetValue: 0x1901
+    fields:
+      COMMAND6: {description: command6, bitOffset: 0, bitWidth: 14, access: read-write}
+      COMMAND6_DONE: {description: command6_done, bitOffset: 31, bitWidth: 1, access: read-only}
+  CMD7:
+    description: i2c commond7 register
+    addressOffset: 0x54
+    resetValue: 0x904
+    fields:
+      COMMAND7: {description: command7, bitOffset: 0, bitWidth: 14, access: read-write}
+      COMMAND7_DONE: {description: command7_done, bitOffset: 31, bitWidth: 1, access: read-only}
+  CMD8:
+    description: i2c commond8 register
+    addressOffset: 0x58
+    resetValue: 0x1901
+    fields:
+      COMMAND8: {description: command8, bitOffset: 0, bitWidth: 14, access: read-write}
+      COMMAND8_DONE: {description: command8_done, bitOffset: 31, bitWidth: 1, access: read-only}
+  CMD9:
+    description: i2c commond9 register
+    addressOffset: 0x5c
+    resetValue: 0x903
+    fields:
+      COMMAND9: {description: command9, bitOffset: 0, bitWidth: 14, access: read-write}
+      COMMAND9_DONE: {description: command9_done, bitOffset: 31, bitWidth: 1, access: read-only}
+  CMD10:
+    description: i2c commond10 register
+    addressOffset: 0x60
+    resetValue: 0x101
+    fields:
+      COMMAND10: {description: command10, bitOffset: 0, bitWidth: 14, access: read-write}
+      COMMAND10_DONE: {description: command10_done, bitOffset: 31, bitWidth: 1, access: read-only}
+  CMD11:
+    description: i2c commond11 register
+    addressOffset: 0x64
+    resetValue: 0x901
+    fields:
+      COMMAND11: {description: command11, bitOffset: 0, bitWidth: 14, access: read-write}
+      COMMAND11_DONE: {description: command11_done, bitOffset: 31, bitWidth: 1, access: read-only}
+  CMD12:
+    description: i2c commond12 register
+    addressOffset: 0x68
+    resetValue: 0x1701
+    fields:
+      COMMAND12: {description: command12, bitOffset: 0, bitWidth: 14, access: read-write}
+      COMMAND12_DONE: {description: command12_done, bitOffset: 31, bitWidth: 1, access: read-only}
+  CMD13:
+    description: i2c commond13 register
+    addressOffset: 0x6c
+    resetValue: 0x1901
+    fields:
+      COMMAND13: {description: command13, bitOffset: 0, bitWidth: 14, access: read-write}
+      COMMAND13_DONE: {description: command13_done, bitOffset: 31, bitWidth: 1, access: read-only}
+  CMD14:
+    description: i2c commond14 register
+    addressOffset: 0x70
+    fields:
+      COMMAND14: {description: command14, bitOffset: 0, bitWidth: 14, access: read-write}
+      COMMAND14_DONE: {description: command14_done, bitOffset: 31, bitWidth: 1, access: read-only}
+  CMD15:
+    description: i2c commond15 register
+    addressOffset: 0x74
+    fields:
+      COMMAND15: {description: command15, bitOffset: 0, bitWidth: 14, access: read-write}
+      COMMAND15_DONE: {description: command15_done, bitOffset: 31, bitWidth: 1, access: read-only}
+  DATE:
+    description: version register
+    addressOffset: 0xfc
+    resetValue: 0x1905310
+    fields:
+      I2C_DATE: {description: version, bitOffset: 0, bitWidth: 28, access: read-write}

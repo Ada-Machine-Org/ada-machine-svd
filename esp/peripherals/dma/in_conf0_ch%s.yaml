@@ -1,0 +1,480 @@
+# SPDX-License-Identifier: Apache-2.0
+# Made by tools/import_svd.py. Do not edit: corrections go into patches/.
+_add:
+  IN_CONF0_CH%s:
+    dim: 5
+    dimIncrement: 0xc0
+    description: Configure 0 register of Rx channel 0
+    addressOffset: 0x0
+    fields:
+      IN_RST: {description: This bit is used to reset DMA channel 0 Rx FSM and Rx FIFO pointer., bitOffset: 0, bitWidth: 1, access: read-write}
+      IN_LOOP_TEST: {description: reserved, bitOffset: 1, bitWidth: 1, access: read-write}
+      INDSCR_BURST_EN: {description: Set this bit to 1 to enable INCR burst transfer for Rx channel 0 reading link descriptor when accessing internal SRAM., bitOffset: 2, bitWidth: 1, access: read-write}
+      IN_DATA_BURST_EN: {description: Set this bit to 1 to enable INCR burst transfer for Rx channel 0 receiving data when accessing internal SRAM., bitOffset: 3, bitWidth: 1, access: read-write}
+      MEM_TRANS_EN: {description: Set this bit 1 to enable automatic transmitting data from memory to memory via DMA., bitOffset: 4, bitWidth: 1, access: read-write}
+  IN_CONF1_CH%s:
+    dim: 5
+    dimIncrement: 0xc0
+    description: Configure 1 register of Rx channel 0
+    addressOffset: 0x4
+    resetValue: 0xc
+    fields:
+      DMA_INFIFO_FULL_THRS: {description: This register is used to generate the INFIFO_FULL_WM_INT interrupt when Rx channel 0 received byte number in Rx FIFO is up to the value of the register., bitOffset: 0, bitWidth: 12, access: read-write}
+      IN_CHECK_OWNER: {description: Set this bit to enable checking the owner attribute of the link descriptor., bitOffset: 12, bitWidth: 1, access: read-write}
+      IN_EXT_MEM_BK_SIZE: {description: "Block size of Rx channel 0 when DMA access external SRAM. 0: 16 bytes 1: 32 bytes 2/3:reserved", bitOffset: 13, bitWidth: 2, access: read-write}
+  IN_INT_RAW_CH%s:
+    dim: 5
+    dimIncrement: 0xc0
+    description: Raw status interrupt of Rx channel 0
+    addressOffset: 0x8
+    fields:
+      IN_DONE: {description: The raw interrupt bit turns to high level when the last data pointed by one inlink descriptor has been received for Rx channel 0., bitOffset: 0, bitWidth: 1, access: read-write}
+      IN_SUC_EOF: {description: "The raw interrupt bit turns to high level when the last data pointed by one inlink descriptor has been received for Rx channel 0. For UHCI0, the raw interrupt bit turns to high level when the last data pointed by one inlink descriptor has been received and no data error is detected for Rx channel 0.", bitOffset: 1, bitWidth: 1, access: read-write}
+      IN_ERR_EOF: {description: "The raw interrupt bit turns to high level when data error is detected only in the case that the peripheral is UHCI0 for Rx channel 0. For other peripherals, this raw interrupt is reserved.", bitOffset: 2, bitWidth: 1, access: read-write}
+      IN_DSCR_ERR: {description: "The raw interrupt bit turns to high level when detecting inlink descriptor error, including owner error, the second and third word error of inlink descriptor for Rx channel 0.", bitOffset: 3, bitWidth: 1, access: read-write}
+      IN_DSCR_EMPTY: {description: "The raw interrupt bit turns to high level when Rx buffer pointed by inlink is full and receiving data is not completed, but there is no more inlink for Rx channel 0.", bitOffset: 4, bitWidth: 1, access: read-write}
+      INFIFO_FULL_WM: {description: The raw interrupt bit turns to high level when received data byte number is up to threshold configured by REG_DMA_INFIFO_FULL_THRS_CH0 in Rx FIFO of channel 0., bitOffset: 5, bitWidth: 1, access: read-write}
+      INFIFO_OVF_L1: {description: This raw interrupt bit turns to high level when level 1 fifo of Rx channel 0 is overflow., bitOffset: 6, bitWidth: 1, access: read-write}
+      INFIFO_UDF_L1: {description: This raw interrupt bit turns to high level when level 1 fifo of Rx channel 0 is underflow., bitOffset: 7, bitWidth: 1, access: read-write}
+      INFIFO_OVF_L3: {description: This raw interrupt bit turns to high level when level 3 fifo of Rx channel 0 is overflow., bitOffset: 8, bitWidth: 1, access: read-write}
+      INFIFO_UDF_L3: {description: This raw interrupt bit turns to high level when level 3 fifo of Rx channel 0 is underflow., bitOffset: 9, bitWidth: 1, access: read-write}
+  IN_INT_ST_CH%s:
+    dim: 5
+    dimIncrement: 0xc0
+    description: Masked interrupt of Rx channel 0
+    addressOffset: 0xc
+    access: read-only
+    fields:
+      IN_DONE: {description: The raw interrupt status bit for the IN_DONE_CH_INT interrupt., bitOffset: 0, bitWidth: 1, access: read-only}
+      IN_SUC_EOF: {description: The raw interrupt status bit for the IN_SUC_EOF_CH_INT interrupt., bitOffset: 1, bitWidth: 1, access: read-only}
+      IN_ERR_EOF: {description: The raw interrupt status bit for the IN_ERR_EOF_CH_INT interrupt., bitOffset: 2, bitWidth: 1, access: read-only}
+      IN_DSCR_ERR: {description: The raw interrupt status bit for the IN_DSCR_ERR_CH_INT interrupt., bitOffset: 3, bitWidth: 1, access: read-only}
+      IN_DSCR_EMPTY: {description: The raw interrupt status bit for the IN_DSCR_EMPTY_CH_INT interrupt., bitOffset: 4, bitWidth: 1, access: read-only}
+      INFIFO_FULL_WM: {description: The raw interrupt status bit for the INFIFO_FULL_WM_CH_INT interrupt., bitOffset: 5, bitWidth: 1, access: read-only}
+      INFIFO_OVF_L1: {description: The raw interrupt status bit for the INFIFO_OVF_L1_CH_INT interrupt., bitOffset: 6, bitWidth: 1, access: read-only}
+      INFIFO_UDF_L1: {description: The raw interrupt status bit for the INFIFO_UDF_L1_CH_INT interrupt., bitOffset: 7, bitWidth: 1, access: read-only}
+      INFIFO_OVF_L3: {description: The raw interrupt status bit for the INFIFO_OVF_L3_CH_INT interrupt., bitOffset: 8, bitWidth: 1, access: read-only}
+      INFIFO_UDF_L3: {description: The raw interrupt status bit for the INFIFO_UDF_L3_CH_INT interrupt., bitOffset: 9, bitWidth: 1, access: read-only}
+  IN_INT_ENA_CH%s:
+    dim: 5
+    dimIncrement: 0xc0
+    description: Interrupt enable bits of Rx channel 0
+    addressOffset: 0x10
+    fields:
+      IN_DONE: {description: The interrupt enable bit for the IN_DONE_CH_INT interrupt., bitOffset: 0, bitWidth: 1, access: read-write}
+      IN_SUC_EOF: {description: The interrupt enable bit for the IN_SUC_EOF_CH_INT interrupt., bitOffset: 1, bitWidth: 1, access: read-write}
+      IN_ERR_EOF: {description: The interrupt enable bit for the IN_ERR_EOF_CH_INT interrupt., bitOffset: 2, bitWidth: 1, access: read-write}
+      IN_DSCR_ERR: {description: The interrupt enable bit for the IN_DSCR_ERR_CH_INT interrupt., bitOffset: 3, bitWidth: 1, access: read-write}
+      IN_DSCR_EMPTY: {description: The interrupt enable bit for the IN_DSCR_EMPTY_CH_INT interrupt., bitOffset: 4, bitWidth: 1, access: read-write}
+      INFIFO_FULL_WM: {description: The interrupt enable bit for the INFIFO_FULL_WM_CH_INT interrupt., bitOffset: 5, bitWidth: 1, access: read-write}
+      INFIFO_OVF_L1: {description: The interrupt enable bit for the INFIFO_OVF_L1_CH_INT interrupt., bitOffset: 6, bitWidth: 1, access: read-write}
+      INFIFO_UDF_L1: {description: The interrupt enable bit for the INFIFO_UDF_L1_CH_INT interrupt., bitOffset: 7, bitWidth: 1, access: read-write}
+      INFIFO_OVF_L3: {description: The interrupt enable bit for the INFIFO_OVF_L3_CH_INT interrupt., bitOffset: 8, bitWidth: 1, access: read-write}
+      INFIFO_UDF_L3: {description: The interrupt enable bit for the INFIFO_UDF_L3_CH_INT interrupt., bitOffset: 9, bitWidth: 1, access: read-write}
+  IN_INT_CLR_CH%s:
+    dim: 5
+    dimIncrement: 0xc0
+    description: Interrupt clear bits of Rx channel 0
+    addressOffset: 0x14
+    access: write-only
+    fields:
+      IN_DONE: {description: Set this bit to clear the IN_DONE_CH_INT interrupt., bitOffset: 0, bitWidth: 1, access: write-only}
+      IN_SUC_EOF: {description: Set this bit to clear the IN_SUC_EOF_CH_INT interrupt., bitOffset: 1, bitWidth: 1, access: write-only}
+      IN_ERR_EOF: {description: Set this bit to clear the IN_ERR_EOF_CH_INT interrupt., bitOffset: 2, bitWidth: 1, access: write-only}
+      IN_DSCR_ERR: {description: Set this bit to clear the IN_DSCR_ERR_CH_INT interrupt., bitOffset: 3, bitWidth: 1, access: write-only}
+      IN_DSCR_EMPTY: {description: Set this bit to clear the IN_DSCR_EMPTY_CH_INT interrupt., bitOffset: 4, bitWidth: 1, access: write-only}
+      DMA_INFIFO_FULL_WM: {description: Set this bit to clear the INFIFO_FULL_WM_CH_INT interrupt., bitOffset: 5, bitWidth: 1, access: write-only}
+      INFIFO_OVF_L1: {description: Set this bit to clear the INFIFO_OVF_L1_CH_INT interrupt., bitOffset: 6, bitWidth: 1, access: write-only}
+      INFIFO_UDF_L1: {description: Set this bit to clear the INFIFO_UDF_L1_CH_INT interrupt., bitOffset: 7, bitWidth: 1, access: write-only}
+      INFIFO_OVF_L3: {description: Set this bit to clear the INFIFO_OVF_L3_CH_INT interrupt., bitOffset: 8, bitWidth: 1, access: write-only}
+      INFIFO_UDF_L3: {description: Set this bit to clear the INFIFO_UDF_L3_CH_INT interrupt., bitOffset: 9, bitWidth: 1, access: write-only}
+  INFIFO_STATUS_CH%s:
+    dim: 5
+    dimIncrement: 0xc0
+    description: Receive FIFO status of Rx channel 0
+    addressOffset: 0x18
+    access: read-only
+    resetValue: 0xf00003a
+    fields:
+      INFIFO_FULL_L1: {description: L1 Rx FIFO full signal for Rx channel 0., bitOffset: 0, bitWidth: 1, access: read-only}
+      INFIFO_EMPTY_L1: {description: L1 Rx FIFO empty signal for Rx channel 0., bitOffset: 1, bitWidth: 1, access: read-only}
+      INFIFO_FULL_L2: {description: L2 Rx FIFO full signal for Rx channel 0., bitOffset: 2, bitWidth: 1, access: read-only}
+      INFIFO_EMPTY_L2: {description: L2 Rx FIFO empty signal for Rx channel 0., bitOffset: 3, bitWidth: 1, access: read-only}
+      INFIFO_FULL_L3: {description: L3 Rx FIFO full signal for Rx channel 0., bitOffset: 4, bitWidth: 1, access: read-only}
+      INFIFO_EMPTY_L3: {description: L3 Rx FIFO empty signal for Rx channel 0., bitOffset: 5, bitWidth: 1, access: read-only}
+      INFIFO_CNT_L1: {description: The register stores the byte number of the data in L1 Rx FIFO for Rx channel 0., bitOffset: 6, bitWidth: 6, access: read-only}
+      INFIFO_CNT_L2: {description: The register stores the byte number of the data in L2 Rx FIFO for Rx channel 0., bitOffset: 12, bitWidth: 7, access: read-only}
+      INFIFO_CNT_L3: {description: The register stores the byte number of the data in L3 Rx FIFO for Rx channel 0., bitOffset: 19, bitWidth: 5, access: read-only}
+      IN_REMAIN_UNDER_1B_L3: {description: reserved, bitOffset: 24, bitWidth: 1, access: read-only}
+      IN_REMAIN_UNDER_2B_L3: {description: reserved, bitOffset: 25, bitWidth: 1, access: read-only}
+      IN_REMAIN_UNDER_3B_L3: {description: reserved, bitOffset: 26, bitWidth: 1, access: read-only}
+      IN_REMAIN_UNDER_4B_L3: {description: reserved, bitOffset: 27, bitWidth: 1, access: read-only}
+      IN_BUF_HUNGRY: {description: reserved, bitOffset: 28, bitWidth: 1, access: read-only}
+  IN_POP_CH%s:
+    dim: 5
+    dimIncrement: 0xc0
+    description: Pop control register of Rx channel 0
+    addressOffset: 0x1c
+    resetValue: 0x800
+    fields:
+      INFIFO_RDATA: {description: This register stores the data popping from DMA FIFO., bitOffset: 0, bitWidth: 12, access: read-only}
+      INFIFO_POP: {description: Set this bit to pop data from DMA FIFO., bitOffset: 12, bitWidth: 1, access: read-write}
+  IN_LINK_CH%s:
+    dim: 5
+    dimIncrement: 0xc0
+    description: Link descriptor configure and control register of Rx channel 0
+    addressOffset: 0x20
+    resetValue: 0x1100000
+    fields:
+      INLINK_ADDR: {description: "This register stores the 20 least significant bits of the first inlink descriptor's address.", bitOffset: 0, bitWidth: 20, access: read-write}
+      INLINK_AUTO_RET: {description: "Set this bit to return to current inlink descriptor's address, when there are some errors in current receiving data.", bitOffset: 20, bitWidth: 1, access: read-write}
+      INLINK_STOP: {description: Set this bit to stop dealing with the inlink descriptors., bitOffset: 21, bitWidth: 1, access: read-write}
+      INLINK_START: {description: Set this bit to start dealing with the inlink descriptors., bitOffset: 22, bitWidth: 1, access: read-write}
+      INLINK_RESTART: {description: Set this bit to mount a new inlink descriptor., bitOffset: 23, bitWidth: 1, access: read-write}
+      INLINK_PARK: {description: "1: the inlink descriptor's FSM is in idle state. 0: the inlink descriptor's FSM is working.", bitOffset: 24, bitWidth: 1, access: read-only}
+  IN_STATE_CH%s:
+    dim: 5
+    dimIncrement: 0xc0
+    description: Receive status of Rx channel 0
+    addressOffset: 0x24
+    access: read-only
+    fields:
+      INLINK_DSCR_ADDR: {description: "This register stores the current inlink descriptor's address.", bitOffset: 0, bitWidth: 18, access: read-only}
+      IN_DSCR_STATE: {description: reserved, bitOffset: 18, bitWidth: 2, access: read-only}
+      IN_STATE: {description: reserved, bitOffset: 20, bitWidth: 3, access: read-only}
+  IN_SUC_EOF_DES_ADDR_CH%s:
+    dim: 5
+    dimIncrement: 0xc0
+    description: Inlink descriptor address when EOF occurs of Rx channel 0
+    addressOffset: 0x28
+    access: read-only
+    fields:
+      IN_SUC_EOF_DES_ADDR: {description: This register stores the address of the inlink descriptor when the EOF bit in this descriptor is 1., bitOffset: 0, bitWidth: 32, access: read-only}
+  IN_ERR_EOF_DES_ADDR_CH%s:
+    dim: 5
+    dimIncrement: 0xc0
+    description: Inlink descriptor address when errors occur of Rx channel 0
+    addressOffset: 0x2c
+    access: read-only
+    fields:
+      IN_ERR_EOF_DES_ADDR: {description: This register stores the address of the inlink descriptor when there are some errors in current receiving data. Only used when peripheral is UHCI0., bitOffset: 0, bitWidth: 32, access: read-only}
+  IN_DSCR_CH%s:
+    dim: 5
+    dimIncrement: 0xc0
+    description: Current inlink descriptor address of Rx channel 0
+    addressOffset: 0x30
+    access: read-only
+    fields:
+      INLINK_DSCR: {description: The address of the current inlink descriptor x., bitOffset: 0, bitWidth: 32, access: read-only}
+  IN_DSCR_BF0_CH%s:
+    dim: 5
+    dimIncrement: 0xc0
+    description: The last inlink descriptor address of Rx channel 0
+    addressOffset: 0x34
+    access: read-only
+    fields:
+      INLINK_DSCR_BF0: {description: The address of the last inlink descriptor x-1., bitOffset: 0, bitWidth: 32, access: read-only}
+  IN_DSCR_BF1_CH%s:
+    dim: 5
+    dimIncrement: 0xc0
+    description: The second-to-last inlink descriptor address of Rx channel 0
+    addressOffset: 0x38
+    access: read-only
+    fields:
+      INLINK_DSCR_BF1: {description: The address of the second-to-last inlink descriptor x-2., bitOffset: 0, bitWidth: 32, access: read-only}
+  IN_WIGHT_CH%s:
+    dim: 5
+    dimIncrement: 0xc0
+    description: Weight register of Rx channel 0
+    addressOffset: 0x3c
+    resetValue: 0xf00
+    fields:
+      RX_WEIGHT: {description: The weight of Rx channel 0., bitOffset: 8, bitWidth: 4, access: read-write}
+  IN_PRI_CH%s:
+    dim: 5
+    dimIncrement: 0xc0
+    description: Priority register of Rx channel 0
+    addressOffset: 0x44
+    fields:
+      RX_PRI: {description: "The priority of Rx channel 0. The larger of the value, the higher of the priority.", bitOffset: 0, bitWidth: 4, access: read-write}
+  IN_PERI_SEL_CH%s:
+    dim: 5
+    dimIncrement: 0xc0
+    description: Peripheral selection of Rx channel 0
+    addressOffset: 0x48
+    resetValue: 0x3f
+    fields:
+      PERI_IN_SEL: {description: "This register is used to select peripheral for Rx channel 0. 0:SPI2. 1: SPI3. 2: UHCI0. 3: I2S0. 4: I2S1. 5: LCD_CAM. 6: AES. 7: SHA. 8: ADC_DAC. 9: RMT.", bitOffset: 0, bitWidth: 6, access: read-write}
+  OUT_CONF0_CH%s:
+    dim: 5
+    dimIncrement: 0xc0
+    description: Configure 0 register of Tx channel 0
+    addressOffset: 0x60
+    resetValue: 0x8
+    fields:
+      OUT_RST: {description: This bit is used to reset DMA channel 0 Tx FSM and Tx FIFO pointer., bitOffset: 0, bitWidth: 1, access: read-write}
+      OUT_LOOP_TEST: {description: reserved, bitOffset: 1, bitWidth: 1, access: read-write}
+      OUT_AUTO_WRBACK: {description: Set this bit to enable automatic outlink-writeback when all the data in tx buffer has been transmitted., bitOffset: 2, bitWidth: 1, access: read-write}
+      OUT_EOF_MODE: {description: "EOF flag generation mode when transmitting data. 1: EOF flag for Tx channel 0 is generated when data need to transmit has been popped from FIFO in DMA", bitOffset: 3, bitWidth: 1, access: read-write}
+      OUTDSCR_BURST_EN: {description: Set this bit to 1 to enable INCR burst transfer for Tx channel 0 reading link descriptor when accessing internal SRAM., bitOffset: 4, bitWidth: 1, access: read-write}
+      OUT_DATA_BURST_EN: {description: Set this bit to 1 to enable INCR burst transfer for Tx channel 0 transmitting data when accessing internal SRAM., bitOffset: 5, bitWidth: 1, access: read-write}
+  OUT_CONF1_CH%s:
+    dim: 5
+    dimIncrement: 0xc0
+    description: Configure 1 register of Tx channel 0
+    addressOffset: 0x64
+    fields:
+      OUT_CHECK_OWNER: {description: Set this bit to enable checking the owner attribute of the link descriptor., bitOffset: 12, bitWidth: 1, access: read-write}
+      OUT_EXT_MEM_BK_SIZE: {description: "Block size of Tx channel 0 when DMA access external SRAM. 0: 16 bytes 1: 32 bytes 2/3:reserved", bitOffset: 13, bitWidth: 2, access: read-write}
+  OUT_INT_RAW_CH%s:
+    dim: 5
+    dimIncrement: 0xc0
+    description: Raw status interrupt of Tx channel 0
+    addressOffset: 0x68
+    fields:
+      OUT_DONE: {description: The raw interrupt bit turns to high level when the last data pointed by one outlink descriptor has been transmitted to peripherals for Tx channel 0., bitOffset: 0, bitWidth: 1, access: read-write}
+      OUT_EOF: {description: The raw interrupt bit turns to high level when the last data pointed by one outlink descriptor has been read from memory for Tx channel 0., bitOffset: 1, bitWidth: 1, access: read-write}
+      OUT_DSCR_ERR: {description: "The raw interrupt bit turns to high level when detecting outlink descriptor error, including owner error, the second and third word error of outlink descriptor for Tx channel 0.", bitOffset: 2, bitWidth: 1, access: read-write}
+      OUT_TOTAL_EOF: {description: The raw interrupt bit turns to high level when data corresponding a outlink (includes one link descriptor or few link descriptors) is transmitted out for Tx channel 0., bitOffset: 3, bitWidth: 1, access: read-write}
+      OUTFIFO_OVF_L1: {description: This raw interrupt bit turns to high level when level 1 fifo of Tx channel 0 is overflow., bitOffset: 4, bitWidth: 1, access: read-write}
+      OUTFIFO_UDF_L1: {description: This raw interrupt bit turns to high level when level 1 fifo of Tx channel 0 is underflow., bitOffset: 5, bitWidth: 1, access: read-write}
+      OUTFIFO_OVF_L3: {description: This raw interrupt bit turns to high level when level 3 fifo of Tx channel 0 is overflow., bitOffset: 6, bitWidth: 1, access: read-write}
+      OUTFIFO_UDF_L3: {description: This raw interrupt bit turns to high level when level 3 fifo of Tx channel 0 is underflow., bitOffset: 7, bitWidth: 1, access: read-write}
+  OUT_INT_ST_CH%s:
+    dim: 5
+    dimIncrement: 0xc0
+    description: Masked interrupt of Tx channel 0
+    addressOffset: 0x6c
+    access: read-only
+    fields:
+      OUT_DONE: {description: The raw interrupt status bit for the OUT_DONE_CH_INT interrupt., bitOffset: 0, bitWidth: 1, access: read-only}
+      OUT_EOF: {description: The raw interrupt status bit for the OUT_EOF_CH_INT interrupt., bitOffset: 1, bitWidth: 1, access: read-only}
+      OUT_DSCR_ERR: {description: The raw interrupt status bit for the OUT_DSCR_ERR_CH_INT interrupt., bitOffset: 2, bitWidth: 1, access: read-only}
+      OUT_TOTAL_EOF: {description: The raw interrupt status bit for the OUT_TOTAL_EOF_CH_INT interrupt., bitOffset: 3, bitWidth: 1, access: read-only}
+      OUTFIFO_OVF_L1: {description: The raw interrupt status bit for the OUTFIFO_OVF_L1_CH_INT interrupt., bitOffset: 4, bitWidth: 1, access: read-only}
+      OUTFIFO_UDF_L1: {description: The raw interrupt status bit for the OUTFIFO_UDF_L1_CH_INT interrupt., bitOffset: 5, bitWidth: 1, access: read-only}
+      OUTFIFO_OVF_L3: {description: The raw interrupt status bit for the OUTFIFO_OVF_L3_CH_INT interrupt., bitOffset: 6, bitWidth: 1, access: read-only}
+      OUTFIFO_UDF_L3: {description: The raw interrupt status bit for the OUTFIFO_UDF_L3_CH_INT interrupt., bitOffset: 7, bitWidth: 1, access: read-only}
+  OUT_INT_ENA_CH%s:
+    dim: 5
+    dimIncrement: 0xc0
+    description: Interrupt enable bits of Tx channel 0
+    addressOffset: 0x70
+    fields:
+      OUT_DONE: {description: The interrupt enable bit for the OUT_DONE_CH_INT interrupt., bitOffset: 0, bitWidth: 1, access: read-write}
+      OUT_EOF: {description: The interrupt enable bit for the OUT_EOF_CH_INT interrupt., bitOffset: 1, bitWidth: 1, access: read-write}
+      OUT_DSCR_ERR: {description: The interrupt enable bit for the OUT_DSCR_ERR_CH_INT interrupt., bitOffset: 2, bitWidth: 1, access: read-write}
+      OUT_TOTAL_EOF: {description: The interrupt enable bit for the OUT_TOTAL_EOF_CH_INT interrupt., bitOffset: 3, bitWidth: 1, access: read-write}
+      OUTFIFO_OVF_L1: {description: The interrupt enable bit for the OUTFIFO_OVF_L1_CH_INT interrupt., bitOffset: 4, bitWidth: 1, access: read-write}
+      OUTFIFO_UDF_L1: {description: The interrupt enable bit for the OUTFIFO_UDF_L1_CH_INT interrupt., bitOffset: 5, bitWidth: 1, access: read-write}
+      OUTFIFO_OVF_L3: {description: The interrupt enable bit for the OUTFIFO_OVF_L3_CH_INT interrupt., bitOffset: 6, bitWidth: 1, access: read-write}
+      OUTFIFO_UDF_L3: {description: The interrupt enable bit for the OUTFIFO_UDF_L3_CH_INT interrupt., bitOffset: 7, bitWidth: 1, access: read-write}
+  OUT_INT_CLR_CH%s:
+    dim: 5
+    dimIncrement: 0xc0
+    description: Interrupt clear bits of Tx channel 0
+    addressOffset: 0x74
+    access: write-only
+    fields:
+      OUT_DONE: {description: Set this bit to clear the OUT_DONE_CH_INT interrupt., bitOffset: 0, bitWidth: 1, access: write-only}
+      OUT_EOF: {description: Set this bit to clear the OUT_EOF_CH_INT interrupt., bitOffset: 1, bitWidth: 1, access: write-only}
+      OUT_DSCR_ERR: {description: Set this bit to clear the OUT_DSCR_ERR_CH_INT interrupt., bitOffset: 2, bitWidth: 1, access: write-only}
+      OUT_TOTAL_EOF: {description: Set this bit to clear the OUT_TOTAL_EOF_CH_INT interrupt., bitOffset: 3, bitWidth: 1, access: write-only}
+      OUTFIFO_OVF_L1: {description: Set this bit to clear the OUTFIFO_OVF_L1_CH_INT interrupt., bitOffset: 4, bitWidth: 1, access: write-only}
+      OUTFIFO_UDF_L1: {description: Set this bit to clear the OUTFIFO_UDF_L1_CH_INT interrupt., bitOffset: 5, bitWidth: 1, access: write-only}
+      OUTFIFO_OVF_L3: {description: Set this bit to clear the OUTFIFO_OVF_L3_CH_INT interrupt., bitOffset: 6, bitWidth: 1, access: write-only}
+      OUTFIFO_UDF_L3: {description: Set this bit to clear the OUTFIFO_UDF_L3_CH_INT interrupt., bitOffset: 7, bitWidth: 1, access: write-only}
+  OUTFIFO_STATUS_CH%s:
+    dim: 5
+    dimIncrement: 0xc0
+    description: Transmit FIFO status of Tx channel 0
+    addressOffset: 0x78
+    access: read-only
+    resetValue: 0x780002a
+    fields:
+      OUTFIFO_FULL_L1: {description: L1 Tx FIFO full signal for Tx channel 0., bitOffset: 0, bitWidth: 1, access: read-only}
+      OUTFIFO_EMPTY_L1: {description: L1 Tx FIFO empty signal for Tx channel 0., bitOffset: 1, bitWidth: 1, access: read-only}
+      OUTFIFO_FULL_L2: {description: L2 Tx FIFO full signal for Tx channel 0., bitOffset: 2, bitWidth: 1, access: read-only}
+      OUTFIFO_EMPTY_L2: {description: L2 Tx FIFO empty signal for Tx channel 0., bitOffset: 3, bitWidth: 1, access: read-only}
+      OUTFIFO_FULL_L3: {description: L3 Tx FIFO full signal for Tx channel 0., bitOffset: 4, bitWidth: 1, access: read-only}
+      OUTFIFO_EMPTY_L3: {description: L3 Tx FIFO empty signal for Tx channel 0., bitOffset: 5, bitWidth: 1, access: read-only}
+      OUTFIFO_CNT_L1: {description: The register stores the byte number of the data in L1 Tx FIFO for Tx channel 0., bitOffset: 6, bitWidth: 5, access: read-only}
+      OUTFIFO_CNT_L2: {description: The register stores the byte number of the data in L2 Tx FIFO for Tx channel 0., bitOffset: 11, bitWidth: 7, access: read-only}
+      OUTFIFO_CNT_L3: {description: The register stores the byte number of the data in L3 Tx FIFO for Tx channel 0., bitOffset: 18, bitWidth: 5, access: read-only}
+      OUT_REMAIN_UNDER_1B_L3: {description: reserved, bitOffset: 23, bitWidth: 1, access: read-only}
+      OUT_REMAIN_UNDER_2B_L3: {description: reserved, bitOffset: 24, bitWidth: 1, access: read-only}
+      OUT_REMAIN_UNDER_3B_L3: {description: reserved, bitOffset: 25, bitWidth: 1, access: read-only}
+      OUT_REMAIN_UNDER_4B_L3: {description: reserved, bitOffset: 26, bitWidth: 1, access: read-only}
+  OUT_PUSH_CH%s:
+    dim: 5
+    dimIncrement: 0xc0
+    description: Push control register of Rx channel 0
+    addressOffset: 0x7c
+    fields:
+      OUTFIFO_WDATA: {description: This register stores the data that need to be pushed into DMA FIFO., bitOffset: 0, bitWidth: 9, access: read-write}
+      OUTFIFO_PUSH: {description: Set this bit to push data into DMA FIFO., bitOffset: 9, bitWidth: 1, access: read-write}
+  OUT_LINK_CH%s:
+    dim: 5
+    dimIncrement: 0xc0
+    description: Link descriptor configure and control register of Tx channel 0
+    addressOffset: 0x80
+    resetValue: 0x800000
+    fields:
+      OUTLINK_ADDR: {description: "This register stores the 20 least significant bits of the first outlink descriptor's address.", bitOffset: 0, bitWidth: 20, access: read-write}
+      OUTLINK_STOP: {description: Set this bit to stop dealing with the outlink descriptors., bitOffset: 20, bitWidth: 1, access: read-write}
+      OUTLINK_START: {description: Set this bit to start dealing with the outlink descriptors., bitOffset: 21, bitWidth: 1, access: read-write}
+      OUTLINK_RESTART: {description: Set this bit to restart a new outlink from the last address., bitOffset: 22, bitWidth: 1, access: read-write}
+      OUTLINK_PARK: {description: "1: the outlink descriptor's FSM is in idle state. 0: the outlink descriptor's FSM is working.", bitOffset: 23, bitWidth: 1, access: read-only}
+  OUT_STATE_CH%s:
+    dim: 5
+    dimIncrement: 0xc0
+    description: Transmit status of Tx channel 0
+    addressOffset: 0x84
+    access: read-only
+    fields:
+      OUTLINK_DSCR_ADDR: {description: "This register stores the current outlink descriptor's address.", bitOffset: 0, bitWidth: 18, access: read-only}
+      OUT_DSCR_STATE: {description: reserved, bitOffset: 18, bitWidth: 2, access: read-only}
+      OUT_STATE: {description: reserved, bitOffset: 20, bitWidth: 3, access: read-only}
+  OUT_EOF_DES_ADDR_CH%s:
+    dim: 5
+    dimIncrement: 0xc0
+    description: Outlink descriptor address when EOF occurs of Tx channel 0
+    addressOffset: 0x88
+    access: read-only
+    fields:
+      OUT_EOF_DES_ADDR: {description: This register stores the address of the outlink descriptor when the EOF bit in this descriptor is 1., bitOffset: 0, bitWidth: 32, access: read-only}
+  OUT_EOF_BFR_DES_ADDR_CH%s:
+    dim: 5
+    dimIncrement: 0xc0
+    description: The last outlink descriptor address when EOF occurs of Tx channel 0
+    addressOffset: 0x8c
+    access: read-only
+    fields:
+      OUT_EOF_BFR_DES_ADDR: {description: This register stores the address of the outlink descriptor before the last outlink descriptor., bitOffset: 0, bitWidth: 32, access: read-only}
+  OUT_DSCR_CH%s:
+    dim: 5
+    dimIncrement: 0xc0
+    description: Current inlink descriptor address of Tx channel 0
+    addressOffset: 0x90
+    access: read-only
+    fields:
+      OUTLINK_DSCR: {description: The address of the current outlink descriptor y., bitOffset: 0, bitWidth: 32, access: read-only}
+  OUT_DSCR_BF0_CH%s:
+    dim: 5
+    dimIncrement: 0xc0
+    description: The last inlink descriptor address of Tx channel 0
+    addressOffset: 0x94
+    access: read-only
+    fields:
+      OUTLINK_DSCR_BF0: {description: The address of the last outlink descriptor y-1., bitOffset: 0, bitWidth: 32, access: read-only}
+  OUT_DSCR_BF1_CH%s:
+    dim: 5
+    dimIncrement: 0xc0
+    description: The second-to-last inlink descriptor address of Tx channel 0
+    addressOffset: 0x98
+    access: read-only
+    fields:
+      OUTLINK_DSCR_BF1: {description: The address of the second-to-last inlink descriptor x-2., bitOffset: 0, bitWidth: 32, access: read-only}
+  OUT_WIGHT_CH%s:
+    dim: 5
+    dimIncrement: 0xc0
+    description: Weight register of Rx channel 0
+    addressOffset: 0x9c
+    resetValue: 0xf00
+    fields:
+      TX_WEIGHT: {description: The weight of Tx channel 0., bitOffset: 8, bitWidth: 4, access: read-write}
+  OUT_PRI_CH%s:
+    dim: 5
+    dimIncrement: 0xc0
+    description: Priority register of Tx channel 0.
+    addressOffset: 0xa4
+    fields:
+      TX_PRI: {description: "The priority of Tx channel 0. The larger of the value, the higher of the priority.", bitOffset: 0, bitWidth: 4, access: read-write}
+  OUT_PERI_SEL_CH%s:
+    dim: 5
+    dimIncrement: 0xc0
+    description: Peripheral selection of Tx channel 0
+    addressOffset: 0xa8
+    resetValue: 0x3f
+    fields:
+      PERI_OUT_SEL: {description: "This register is used to select peripheral for Tx channel 0. 0:SPI2. 1: SPI3. 2: UHCI0. 3: I2S0. 4: I2S1. 5: LCD_CAM. 6: AES. 7: SHA. 8: ADC_DAC. 9: RMT.", bitOffset: 0, bitWidth: 6, access: read-write}
+  AHB_TEST:
+    description: reserved
+    addressOffset: 0x3c0
+    fields:
+      AHB_TESTMODE: {description: reserved, bitOffset: 0, bitWidth: 3, access: read-write}
+      AHB_TESTADDR: {description: reserved, bitOffset: 4, bitWidth: 2, access: read-write}
+  PD_CONF:
+    description: reserved
+    addressOffset: 0x3c4
+    resetValue: 0x20
+    fields:
+      DMA_RAM_FORCE_PD: {description: Set this bit to force power down DMA internal memory., bitOffset: 4, bitWidth: 1, access: read-write}
+      DMA_RAM_FORCE_PU: {description: Set this bit to force power up DMA internal memory, bitOffset: 5, bitWidth: 1, access: read-write}
+      DMA_RAM_CLK_FO: {description: "1: Force to open the clock and bypass the gate-clock when accessing the RAM in DMA. 0: A gate-clock will be used when accessing the RAM in DMA.", bitOffset: 6, bitWidth: 1, access: read-write}
+  MISC_CONF:
+    description: MISC register
+    addressOffset: 0x3c8
+    fields:
+      AHBM_RST_INTER: {description: "Set this bit, then clear this bit to reset the internal ahb FSM.", bitOffset: 0, bitWidth: 1, access: read-write}
+      AHBM_RST_EXTER: {description: "Set this bit, then clear this bit to reset the external ahb FSM.", bitOffset: 1, bitWidth: 1, access: read-write}
+      ARB_PRI_DIS: {description: Set this bit to disable priority arbitration function., bitOffset: 2, bitWidth: 1, access: read-write}
+      CLK_EN: {description: "1'h1: Force clock on for register. 1'h0: Support clock only when application writes registers.", bitOffset: 4, bitWidth: 1, access: read-write}
+  IN_SRAM_SIZE_CH%s:
+    dim: 5
+    dimIncrement: 0x8
+    description: Receive L2 FIFO depth of Rx channel 0
+    addressOffset: 0x3cc
+    resetValue: 0xe
+    fields:
+      IN_SIZE: {description: "This register is used to configure the size of L2 Tx FIFO for Rx channel 0. 0:16 bytes. 1:24 bytes. 2:32 bytes. 3: 40 bytes. 4: 48 bytes. 5:56 bytes. 6: 64 bytes. 7: 72 bytes. 8: 80 bytes.", bitOffset: 0, bitWidth: 7, access: read-write}
+  OUT_SRAM_SIZE_CH%s:
+    dim: 5
+    dimIncrement: 0x8
+    description: Transmit L2 FIFO depth of Tx channel 0
+    addressOffset: 0x3d0
+    resetValue: 0xe
+    fields:
+      OUT_SIZE: {description: "This register is used to configure the size of L2 Tx FIFO for Tx channel 0. 0:16 bytes. 1:24 bytes. 2:32 bytes. 3: 40 bytes. 4: 48 bytes. 5:56 bytes. 6: 64 bytes. 7: 72 bytes. 8: 80 bytes.", bitOffset: 0, bitWidth: 7, access: read-write}
+  EXTMEM_REJECT_ADDR:
+    description: Reject address accessing external RAM
+    addressOffset: 0x3f4
+    access: read-only
+    fields:
+      EXTMEM_REJECT_ADDR: {description: This register store the first address rejected by permission control when accessing external RAM., bitOffset: 0, bitWidth: 32, access: read-only}
+  EXTMEM_REJECT_ST:
+    description: Reject status accessing external RAM
+    addressOffset: 0x3f8
+    access: read-only
+    fields:
+      EXTMEM_REJECT_ATRR: {description: "The reject accessing. Bit 0: if this bit is 1, the rejected accessing is READ. Bit 1: if this bit is 1, the rejected accessing is WRITE.", bitOffset: 0, bitWidth: 2, access: read-only}
+      EXTMEM_REJECT_CHANNEL_NUM: {description: The register indicate the reject accessing from which channel., bitOffset: 2, bitWidth: 4, access: read-only}
+      EXTMEM_REJECT_PERI_NUM: {description: This register indicate reject accessing from which peripheral., bitOffset: 6, bitWidth: 6, access: read-only}
+  EXTMEM_REJECT_INT_RAW:
+    description: Raw interrupt status of external RAM permission
+    addressOffset: 0x3fc
+    fields:
+      EXTMEM_REJECT_INT_RAW: {description: The raw interrupt bit turns to high level when accessing external RAM is rejected by permission control., bitOffset: 0, bitWidth: 1, access: read-write}
+  EXTMEM_REJECT_INT_ST:
+    description: Masked interrupt status of external RAM permission
+    addressOffset: 0x400
+    access: read-only
+    fields:
+      EXTMEM_REJECT_INT_ST: {description: The raw interrupt status bit for the EXTMEM_REJECT_INT interrupt., bitOffset: 0, bitWidth: 1, access: read-only}
+  EXTMEM_REJECT_INT_ENA:
+    description: Interrupt enable bits of external RAM permission
+    addressOffset: 0x404
+    fields:
+      EXTMEM_REJECT_INT_ENA: {description: The interrupt enable bit for the EXTMEM_REJECT_INT interrupt., bitOffset: 0, bitWidth: 1, access: read-write}
+  EXTMEM_REJECT_INT_CLR:
+    description: Interrupt clear bits of external RAM permission
+    addressOffset: 0x408
+    access: write-only
+    fields:
+      EXTMEM_REJECT_INT_CLR: {description: Set this bit to clear the EXTMEM_REJECT_INT interrupt., bitOffset: 0, bitWidth: 1, access: write-only}
+  DATE:
+    description: Version control register
+    addressOffset: 0x40c
+    resetValue: 0x2101180
+    fields:
+      DATE: {description: register version., bitOffset: 0, bitWidth: 32, access: read-write}

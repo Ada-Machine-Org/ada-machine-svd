@@ -1,0 +1,569 @@
+# SPDX-License-Identifier: Apache-2.0
+# Made by tools/import_svd.py. Do not edit: corrections go into patches/.
+_add:
+  SAR_READER1_CTRL:
+    description: configure saradc1 reader
+    addressOffset: 0x0
+    resetValue: 0x20040002
+    fields:
+      SAR_SAR1_CLK_DIV: {description: clock divider, bitOffset: 0, bitWidth: 8, access: read-write}
+      SAR_SAR1_CLK_GATED: {description: no public, bitOffset: 18, bitWidth: 1, access: read-write}
+      SAR_SAR1_SAMPLE_NUM: {description: no public, bitOffset: 19, bitWidth: 8, access: read-write}
+      SAR_SAR1_DATA_INV: {description: Invert SAR ADC1 data, bitOffset: 28, bitWidth: 1, access: read-write}
+      SAR_SAR1_INT_EN: {description: enable saradc1 to send out interrupt, bitOffset: 29, bitWidth: 1, access: read-write}
+  SAR_READER1_STATUS:
+    description: get saradc1 reader controller status
+    addressOffset: 0x4
+    access: read-only
+    fields:
+      SAR_SAR1_READER_STATUS: {description: get saradc1 reader controller status, bitOffset: 0, bitWidth: 32, access: read-only}
+  SAR_MEAS1_CTRL1:
+    description: no public
+    addressOffset: 0x8
+    fields:
+      FORCE_XPD_AMP: {description: no public, bitOffset: 24, bitWidth: 2, access: read-write}
+      AMP_RST_FB_FORCE: {description: no public, bitOffset: 26, bitWidth: 2, access: read-write}
+      AMP_SHORT_REF_FORCE: {description: no public, bitOffset: 28, bitWidth: 2, access: read-write}
+      AMP_SHORT_REF_GND_FORCE: {description: no public, bitOffset: 30, bitWidth: 2, access: read-write}
+  SAR_MEAS1_CTRL2:
+    description: configure saradc1 controller
+    addressOffset: 0xc
+    fields:
+      MEAS1_DATA_SAR: {description: SAR ADC1 data, bitOffset: 0, bitWidth: 16, access: read-only}
+      MEAS1_DONE_SAR: {description: SAR ADC1 conversion done indication, bitOffset: 16, bitWidth: 1, access: read-only}
+      MEAS1_START_SAR: {description: SAR ADC1 controller (in RTC) starts conversion, bitOffset: 17, bitWidth: 1, access: read-write}
+      MEAS1_START_FORCE: {description: "1: SAR ADC1 controller (in RTC) is started by SW", bitOffset: 18, bitWidth: 1, access: read-write}
+      SAR1_EN_PAD: {description: SAR ADC1 pad enable bitmap, bitOffset: 19, bitWidth: 12, access: read-write}
+      SAR1_EN_PAD_FORCE: {description: "1: SAR ADC1 pad enable bitmap is controlled by SW", bitOffset: 31, bitWidth: 1, access: read-write}
+  SAR_MEAS1_MUX:
+    description: configure saradc1 controller
+    addressOffset: 0x10
+    fields:
+      SAR1_DIG_FORCE: {description: "1: SAR ADC1 controlled by DIG ADC1 CTRL", bitOffset: 31, bitWidth: 1, access: read-write}
+  SAR_ATTEN1:
+    description: configure saradc1 controller
+    addressOffset: 0x14
+    resetValue: 0xffffffff
+    fields:
+      SAR1_ATTEN: {description: "2-bit attenuation for each pad", bitOffset: 0, bitWidth: 32, access: read-write}
+  SAR_AMP_CTRL1:
+    description: no public
+    addressOffset: 0x18
+    resetValue: 0xa000a
+    fields:
+      SAR_AMP_WAIT1: {description: no public, bitOffset: 0, bitWidth: 16, access: read-write}
+      SAR_AMP_WAIT2: {description: no public, bitOffset: 16, bitWidth: 16, access: read-write}
+  SAR_AMP_CTRL2:
+    description: no public
+    addressOffset: 0x1c
+    resetValue: 0xa0000
+    fields:
+      SAR_SAR1_DAC_XPD_FSM_IDLE: {description: no public, bitOffset: 0, bitWidth: 1, access: read-write}
+      SAR_XPD_SAR_AMP_FSM_IDLE: {description: no public, bitOffset: 1, bitWidth: 1, access: read-write}
+      SAR_AMP_RST_FB_FSM_IDLE: {description: no public, bitOffset: 2, bitWidth: 1, access: read-write}
+      SAR_AMP_SHORT_REF_FSM_IDLE: {description: no public, bitOffset: 3, bitWidth: 1, access: read-write}
+      SAR_AMP_SHORT_REF_GND_FSM_IDLE: {description: no public, bitOffset: 4, bitWidth: 1, access: read-write}
+      SAR_XPD_SAR_FSM_IDLE: {description: no public, bitOffset: 5, bitWidth: 1, access: read-write}
+      SAR_RSTB_FSM_IDLE: {description: no public, bitOffset: 6, bitWidth: 1, access: read-write}
+      SAR_AMP_WAIT3: {description: no public, bitOffset: 16, bitWidth: 16, access: read-write}
+  SAR_AMP_CTRL3:
+    description: no public
+    addressOffset: 0x20
+    resetValue: 0x7338f3
+    fields:
+      SAR1_DAC_XPD_FSM: {description: no public, bitOffset: 0, bitWidth: 4, access: read-write}
+      XPD_SAR_AMP_FSM: {description: no public, bitOffset: 4, bitWidth: 4, access: read-write}
+      AMP_RST_FB_FSM: {description: no public, bitOffset: 8, bitWidth: 4, access: read-write}
+      AMP_SHORT_REF_FSM: {description: no public, bitOffset: 12, bitWidth: 4, access: read-write}
+      AMP_SHORT_REF_GND_FSM: {description: no public, bitOffset: 16, bitWidth: 4, access: read-write}
+      XPD_SAR_FSM: {description: no public, bitOffset: 20, bitWidth: 4, access: read-write}
+      RSTB_FSM: {description: no public, bitOffset: 24, bitWidth: 4, access: read-write}
+  SAR_READER2_CTRL:
+    description: configure saradc2 reader
+    addressOffset: 0x24
+    resetValue: 0x40050002
+    fields:
+      SAR_SAR2_CLK_DIV: {description: clock divider, bitOffset: 0, bitWidth: 8, access: read-write}
+      SAR_SAR2_WAIT_ARB_CYCLE: {description: wait arbit stable after sar_done, bitOffset: 16, bitWidth: 2, access: read-write}
+      SAR_SAR2_CLK_GATED: {description: "******* Description ***********", bitOffset: 18, bitWidth: 1, access: read-write}
+      SAR_SAR2_SAMPLE_NUM: {description: "******* Description ***********", bitOffset: 19, bitWidth: 8, access: read-write}
+      SAR_SAR2_DATA_INV: {description: Invert SAR ADC2 data, bitOffset: 29, bitWidth: 1, access: read-write}
+      SAR_SAR2_INT_EN: {description: enable saradc2 to send out interrupt, bitOffset: 30, bitWidth: 1, access: read-write}
+  SAR_READER2_STATUS:
+    description: get saradc1 reader controller status
+    addressOffset: 0x28
+    access: read-only
+    fields:
+      SAR_SAR2_READER_STATUS: {description: get saradc1 reader controller status, bitOffset: 0, bitWidth: 32, access: read-only}
+  SAR_MEAS2_CTRL1:
+    description: configure saradc2 controller
+    addressOffset: 0x2c
+    resetValue: 0x7020200
+    fields:
+      SAR_SAR2_CNTL_STATE: {description: saradc2_cntl_fsm, bitOffset: 0, bitWidth: 3, access: read-only}
+      SAR_SAR2_PWDET_CAL_EN: {description: rtc control pwdet enable, bitOffset: 3, bitWidth: 1, access: read-write}
+      SAR_SAR2_PKDET_CAL_EN: {description: rtc control pkdet enable, bitOffset: 4, bitWidth: 1, access: read-write}
+      SAR_SAR2_EN_TEST: {description: SAR2_EN_TEST, bitOffset: 5, bitWidth: 1, access: read-write}
+      SAR_SAR2_RSTB_FORCE: {description: no public, bitOffset: 6, bitWidth: 2, access: read-write}
+      SAR_SAR2_STANDBY_WAIT: {description: no public, bitOffset: 8, bitWidth: 8, access: read-write}
+      SAR_SAR2_RSTB_WAIT: {description: no public, bitOffset: 16, bitWidth: 8, access: read-write}
+      SAR_SAR2_XPD_WAIT: {description: no public, bitOffset: 24, bitWidth: 8, access: read-write}
+  SAR_MEAS2_CTRL2:
+    description: configure saradc2 controller
+    addressOffset: 0x30
+    fields:
+      MEAS2_DATA_SAR: {description: SAR ADC2 data, bitOffset: 0, bitWidth: 16, access: read-only}
+      MEAS2_DONE_SAR: {description: SAR ADC2 conversion done indication, bitOffset: 16, bitWidth: 1, access: read-only}
+      MEAS2_START_SAR: {description: SAR ADC2 controller (in RTC) starts conversion, bitOffset: 17, bitWidth: 1, access: read-write}
+      MEAS2_START_FORCE: {description: "1: SAR ADC2 controller (in RTC) is started by SW", bitOffset: 18, bitWidth: 1, access: read-write}
+      SAR2_EN_PAD: {description: SAR ADC2 pad enable bitmap, bitOffset: 19, bitWidth: 12, access: read-write}
+      SAR2_EN_PAD_FORCE: {description: "1: SAR ADC2 pad enable bitmap is controlled by SW", bitOffset: 31, bitWidth: 1, access: read-write}
+  SAR_MEAS2_MUX:
+    description: configure saradc2 controller
+    addressOffset: 0x34
+    fields:
+      SAR2_PWDET_CCT: {description: SAR2_PWDET_CCT, bitOffset: 28, bitWidth: 3, access: read-write}
+      SAR2_RTC_FORCE: {description: "in sleep, force to use rtc to control ADC", bitOffset: 31, bitWidth: 1, access: read-write}
+  SAR_ATTEN2:
+    description: configure saradc2 controller
+    addressOffset: 0x38
+    resetValue: 0xffffffff
+    fields:
+      SAR2_ATTEN: {description: "2-bit attenuation for each pad", bitOffset: 0, bitWidth: 32, access: read-write}
+  SAR_POWER_XPD_SAR:
+    description: configure power of saradc
+    addressOffset: 0x3c
+    fields:
+      FORCE_XPD_SAR: {description: force power on/off saradc, bitOffset: 29, bitWidth: 2, access: read-write}
+      SARCLK_EN: {description: no public, bitOffset: 31, bitWidth: 1, access: read-write}
+  SAR_SLAVE_ADDR1:
+    description: configure i2c slave address
+    addressOffset: 0x40
+    fields:
+      SAR_I2C_SLAVE_ADDR1: {description: configure i2c slave address1, bitOffset: 0, bitWidth: 11, access: read-write}
+      SAR_I2C_SLAVE_ADDR0: {description: configure i2c slave address0, bitOffset: 11, bitWidth: 11, access: read-write}
+      SAR_SARADC_MEAS_STATUS: {description: no public, bitOffset: 22, bitWidth: 8, access: read-only}
+  SAR_SLAVE_ADDR2:
+    description: configure i2c slave address
+    addressOffset: 0x44
+    fields:
+      SAR_I2C_SLAVE_ADDR3: {description: configure i2c slave address3, bitOffset: 0, bitWidth: 11, access: read-write}
+      SAR_I2C_SLAVE_ADDR2: {description: configure i2c slave address2, bitOffset: 11, bitWidth: 11, access: read-write}
+  SAR_SLAVE_ADDR3:
+    description: configure i2c slave address
+    addressOffset: 0x48
+    fields:
+      SAR_I2C_SLAVE_ADDR5: {description: configure i2c slave address5, bitOffset: 0, bitWidth: 11, access: read-write}
+      SAR_I2C_SLAVE_ADDR4: {description: configure i2c slave address4, bitOffset: 11, bitWidth: 11, access: read-write}
+  SAR_SLAVE_ADDR4:
+    description: configure i2c slave address
+    addressOffset: 0x4c
+    fields:
+      SAR_I2C_SLAVE_ADDR7: {description: configure i2c slave address7, bitOffset: 0, bitWidth: 11, access: read-write}
+      SAR_I2C_SLAVE_ADDR6: {description: configure i2c slave address6, bitOffset: 11, bitWidth: 11, access: read-write}
+  SAR_TSENS_CTRL:
+    description: configure tsens controller
+    addressOffset: 0x50
+    resetValue: 0x19000
+    fields:
+      SAR_TSENS_OUT: {description: temperature sensor data out, bitOffset: 0, bitWidth: 8, access: read-only}
+      SAR_TSENS_READY: {description: indicate temperature sensor out ready, bitOffset: 8, bitWidth: 1, access: read-only}
+      SAR_TSENS_INT_EN: {description: enable temperature sensor to send out interrupt, bitOffset: 12, bitWidth: 1, access: read-write}
+      SAR_TSENS_IN_INV: {description: invert temperature sensor data, bitOffset: 13, bitWidth: 1, access: read-write}
+      SAR_TSENS_CLK_DIV: {description: temperature sensor clock divider, bitOffset: 14, bitWidth: 8, access: read-write}
+      SAR_TSENS_POWER_UP: {description: temperature sensor power up, bitOffset: 22, bitWidth: 1, access: read-write}
+      SAR_TSENS_POWER_UP_FORCE: {description: "1: dump out & power up controlled by SW 0: by FSM", bitOffset: 23, bitWidth: 1, access: read-write}
+      SAR_TSENS_DUMP_OUT: {description: "temperature sensor dump out only active when reg_tsens_power_up_force = 1", bitOffset: 24, bitWidth: 1, access: read-write}
+  SAR_TSENS_CTRL2:
+    description: configure tsens controller
+    addressOffset: 0x54
+    resetValue: 0x4002
+    fields:
+      SAR_TSENS_XPD_WAIT: {description: no public, bitOffset: 0, bitWidth: 12, access: read-write}
+      SAR_TSENS_XPD_FORCE: {description: no public, bitOffset: 12, bitWidth: 2, access: read-write}
+      SAR_TSENS_CLK_INV: {description: no public, bitOffset: 14, bitWidth: 1, access: read-write}
+  SAR_I2C_CTRL:
+    description: configure rtc i2c controller by sw
+    addressOffset: 0x58
+    fields:
+      SAR_I2C_CTRL: {description: "I2C control data only active when reg_sar_i2c_start_force = 1", bitOffset: 0, bitWidth: 28, access: read-write}
+      SAR_I2C_START: {description: "start I2C only active when reg_sar_i2c_start_force = 1", bitOffset: 28, bitWidth: 1, access: read-write}
+      SAR_I2C_START_FORCE: {description: "1: I2C started by SW 0: I2C started by FSM", bitOffset: 29, bitWidth: 1, access: read-write}
+  SAR_TOUCH_CONF:
+    description: configure touch controller
+    addressOffset: 0x5c
+    resetValue: 0xfff07fff
+    fields:
+      SAR_TOUCH_OUTEN: {description: touch controller output enable, bitOffset: 0, bitWidth: 15, access: read-write}
+      SAR_TOUCH_STATUS_CLR: {description: clear all touch active status, bitOffset: 15, bitWidth: 1, access: write-only}
+      SAR_TOUCH_DATA_SEL: {description: "3: smooth data 2: baseline 1,0: raw_data", bitOffset: 16, bitWidth: 2, access: read-write}
+      SAR_TOUCH_DENOISE_END: {description: touch_denoise_done, bitOffset: 18, bitWidth: 1, access: read-only}
+      SAR_TOUCH_UNIT_END: {description: touch_unit_done, bitOffset: 19, bitWidth: 1, access: read-only}
+      SAR_TOUCH_APPROACH_PAD2: {description: indicate which pad is approach pad2, bitOffset: 20, bitWidth: 4, access: read-write}
+      SAR_TOUCH_APPROACH_PAD1: {description: indicate which pad is approach pad1, bitOffset: 24, bitWidth: 4, access: read-write}
+      SAR_TOUCH_APPROACH_PAD0: {description: indicate which pad is approach pad0, bitOffset: 28, bitWidth: 4, access: read-write}
+  SAR_TOUCH_DENOISE:
+    description: configure touch controller
+    addressOffset: 0x60
+    access: read-only
+    fields:
+      DATA: {description: configure touch controller, bitOffset: 0, bitWidth: 22, access: read-only}
+  SAR_TOUCH_THRES1:
+    description: configure touch thres of touch pad
+    addressOffset: 0x64
+    fields:
+      SAR_TOUCH_OUT_TH1: {description: Finger threshold for touch pad 1, bitOffset: 0, bitWidth: 22, access: read-write}
+  SAR_TOUCH_THRES2:
+    description: configure touch thres of touch pad
+    addressOffset: 0x68
+    fields:
+      SAR_TOUCH_OUT_TH2: {description: Finger threshold for touch pad 2, bitOffset: 0, bitWidth: 22, access: read-write}
+  SAR_TOUCH_THRES3:
+    description: configure touch thres of touch pad
+    addressOffset: 0x6c
+    fields:
+      SAR_TOUCH_OUT_TH3: {description: Finger threshold for touch pad 3, bitOffset: 0, bitWidth: 22, access: read-write}
+  SAR_TOUCH_THRES4:
+    description: configure touch thres of touch pad
+    addressOffset: 0x70
+    fields:
+      SAR_TOUCH_OUT_TH4: {description: Finger threshold for touch pad 4, bitOffset: 0, bitWidth: 22, access: read-write}
+  SAR_TOUCH_THRES5:
+    description: configure touch thres of touch pad
+    addressOffset: 0x74
+    fields:
+      SAR_TOUCH_OUT_TH5: {description: Finger threshold for touch pad 5, bitOffset: 0, bitWidth: 22, access: read-write}
+  SAR_TOUCH_THRES6:
+    description: configure touch thres of touch pad
+    addressOffset: 0x78
+    fields:
+      SAR_TOUCH_OUT_TH6: {description: Finger threshold for touch pad 6, bitOffset: 0, bitWidth: 22, access: read-write}
+  SAR_TOUCH_THRES7:
+    description: configure touch thres of touch pad
+    addressOffset: 0x7c
+    fields:
+      SAR_TOUCH_OUT_TH7: {description: Finger threshold for touch pad 7, bitOffset: 0, bitWidth: 22, access: read-write}
+  SAR_TOUCH_THRES8:
+    description: configure touch thres of touch pad
+    addressOffset: 0x80
+    fields:
+      SAR_TOUCH_OUT_TH8: {description: Finger threshold for touch pad 8, bitOffset: 0, bitWidth: 22, access: read-write}
+  SAR_TOUCH_THRES9:
+    description: configure touch thres of touch pad
+    addressOffset: 0x84
+    fields:
+      SAR_TOUCH_OUT_TH9: {description: Finger threshold for touch pad 9, bitOffset: 0, bitWidth: 22, access: read-write}
+  SAR_TOUCH_THRES10:
+    description: configure touch thres of touch pad
+    addressOffset: 0x88
+    fields:
+      SAR_TOUCH_OUT_TH10: {description: Finger threshold for touch pad 10, bitOffset: 0, bitWidth: 22, access: read-write}
+  SAR_TOUCH_THRES11:
+    description: configure touch thres of touch pad
+    addressOffset: 0x8c
+    fields:
+      SAR_TOUCH_OUT_TH11: {description: Finger threshold for touch pad 11, bitOffset: 0, bitWidth: 22, access: read-write}
+  SAR_TOUCH_THRES12:
+    description: configure touch thres of touch pad
+    addressOffset: 0x90
+    fields:
+      SAR_TOUCH_OUT_TH12: {description: Finger threshold for touch pad 12, bitOffset: 0, bitWidth: 22, access: read-write}
+  SAR_TOUCH_THRES13:
+    description: configure touch thres of touch pad
+    addressOffset: 0x94
+    fields:
+      SAR_TOUCH_OUT_TH13: {description: Finger threshold for touch pad 13, bitOffset: 0, bitWidth: 22, access: read-write}
+  SAR_TOUCH_THRES14:
+    description: configure touch thres of touch pad
+    addressOffset: 0x98
+    fields:
+      SAR_TOUCH_OUT_TH14: {description: Finger threshold for touch pad 14, bitOffset: 0, bitWidth: 22, access: read-write}
+  SAR_TOUCH_CHN_ST:
+    description: Get touch channel status
+    addressOffset: 0x9c
+    fields:
+      SAR_TOUCH_PAD_ACTIVE: {description: touch active status, bitOffset: 0, bitWidth: 15, access: read-only}
+      SAR_TOUCH_CHANNEL_CLR: {description: Clear touch channel, bitOffset: 15, bitWidth: 15, access: write-only}
+      SAR_TOUCH_MEAS_DONE: {description: get touch meas done, bitOffset: 31, bitWidth: 1, access: read-only}
+  SAR_TOUCH_STATUS0:
+    description: get touch scan status
+    addressOffset: 0xa0
+    access: read-only
+    fields:
+      SAR_TOUCH_SCAN_CURR: {description: current sample channel, bitOffset: 22, bitWidth: 4, access: read-only}
+  SAR_TOUCH_STATUS1:
+    description: touch channel status of touch pad 1
+    addressOffset: 0xa4
+    access: read-only
+    fields:
+      SAR_TOUCH_PAD1_DATA: {description: touch data debounce of touch pad 1, bitOffset: 0, bitWidth: 22, access: read-only}
+      SAR_TOUCH_PAD1_DEBOUNCE: {description: touch current debounce of touch pad 1, bitOffset: 29, bitWidth: 3, access: read-only}
+  SAR_TOUCH_STATUS2:
+    description: touch channel status of touch pad 2
+    addressOffset: 0xa8
+    access: read-only
+    fields:
+      SAR_TOUCH_PAD2_DATA: {description: touch data debounce of touch pad 2, bitOffset: 0, bitWidth: 22, access: read-only}
+      SAR_TOUCH_PAD2_DEBOUNCE: {description: touch current debounce of touch pad 2, bitOffset: 29, bitWidth: 3, access: read-only}
+  SAR_TOUCH_STATUS3:
+    description: touch channel status of touch pad 3
+    addressOffset: 0xac
+    access: read-only
+    fields:
+      SAR_TOUCH_PAD3_DATA: {description: touch data debounce of touch pad 3, bitOffset: 0, bitWidth: 22, access: read-only}
+      SAR_TOUCH_PAD3_DEBOUNCE: {description: touch current debounce of touch pad 3, bitOffset: 29, bitWidth: 3, access: read-only}
+  SAR_TOUCH_STATUS4:
+    description: touch channel status of touch pad 4
+    addressOffset: 0xb0
+    access: read-only
+    fields:
+      SAR_TOUCH_PAD4_DATA: {description: touch data debounce of touch pad 4, bitOffset: 0, bitWidth: 22, access: read-only}
+      SAR_TOUCH_PAD4_DEBOUNCE: {description: touch current debounce of touch pad 4, bitOffset: 29, bitWidth: 3, access: read-only}
+  SAR_TOUCH_STATUS5:
+    description: touch channel status of touch pad 5
+    addressOffset: 0xb4
+    access: read-only
+    fields:
+      SAR_TOUCH_PAD5_DATA: {description: touch data debounce of touch pad 5, bitOffset: 0, bitWidth: 22, access: read-only}
+      SAR_TOUCH_PAD5_DEBOUNCE: {description: touch current debounce of touch pad 5, bitOffset: 29, bitWidth: 3, access: read-only}
+  SAR_TOUCH_STATUS6:
+    description: touch channel status of touch pad 6
+    addressOffset: 0xb8
+    access: read-only
+    fields:
+      SAR_TOUCH_PAD6_DATA: {description: touch data debounce of touch pad 6, bitOffset: 0, bitWidth: 22, access: read-only}
+      SAR_TOUCH_PAD6_DEBOUNCE: {description: touch current debounce of touch pad 6, bitOffset: 29, bitWidth: 3, access: read-only}
+  SAR_TOUCH_STATUS7:
+    description: touch channel status of touch pad 7
+    addressOffset: 0xbc
+    access: read-only
+    fields:
+      SAR_TOUCH_PAD7_DATA: {description: touch data debounce of touch pad 7, bitOffset: 0, bitWidth: 22, access: read-only}
+      SAR_TOUCH_PAD7_DEBOUNCE: {description: touch current debounce of touch pad 7, bitOffset: 29, bitWidth: 3, access: read-only}
+  SAR_TOUCH_STATUS8:
+    description: touch channel status of touch pad 8
+    addressOffset: 0xc0
+    access: read-only
+    fields:
+      SAR_TOUCH_PAD8_DATA: {description: touch data debounce of touch pad 8, bitOffset: 0, bitWidth: 22, access: read-only}
+      SAR_TOUCH_PAD8_DEBOUNCE: {description: touch current debounce of touch pad 8, bitOffset: 29, bitWidth: 3, access: read-only}
+  SAR_TOUCH_STATUS9:
+    description: touch channel status of touch pad 9
+    addressOffset: 0xc4
+    access: read-only
+    fields:
+      SAR_TOUCH_PAD9_DATA: {description: touch data debounce of touch pad 9, bitOffset: 0, bitWidth: 22, access: read-only}
+      SAR_TOUCH_PAD9_DEBOUNCE: {description: touch current debounce of touch pad 9, bitOffset: 29, bitWidth: 3, access: read-only}
+  SAR_TOUCH_STATUS10:
+    description: touch channel status of touch pad 10
+    addressOffset: 0xc8
+    access: read-only
+    fields:
+      SAR_TOUCH_PAD10_DATA: {description: touch data debounce of touch pad 10, bitOffset: 0, bitWidth: 22, access: read-only}
+      SAR_TOUCH_PAD10_DEBOUNCE: {description: touch current debounce of touch pad 10, bitOffset: 29, bitWidth: 3, access: read-only}
+  SAR_TOUCH_STATUS11:
+    description: touch channel status of touch pad 11
+    addressOffset: 0xcc
+    access: read-only
+    fields:
+      SAR_TOUCH_PAD11_DATA: {description: touch data debounce of touch pad 11, bitOffset: 0, bitWidth: 22, access: read-only}
+      SAR_TOUCH_PAD11_DEBOUNCE: {description: touch current debounce of touch pad 11, bitOffset: 29, bitWidth: 3, access: read-only}
+  SAR_TOUCH_STATUS12:
+    description: touch channel status of touch pad 12
+    addressOffset: 0xd0
+    access: read-only
+    fields:
+      SAR_TOUCH_PAD12_DATA: {description: touch data debounce of touch pad 12, bitOffset: 0, bitWidth: 22, access: read-only}
+      SAR_TOUCH_PAD12_DEBOUNCE: {description: touch current debounce of touch pad 12, bitOffset: 29, bitWidth: 3, access: read-only}
+  SAR_TOUCH_STATUS13:
+    description: touch channel status of touch pad 13
+    addressOffset: 0xd4
+    access: read-only
+    fields:
+      SAR_TOUCH_PAD13_DATA: {description: touch data debounce of touch pad 13, bitOffset: 0, bitWidth: 22, access: read-only}
+      SAR_TOUCH_PAD13_DEBOUNCE: {description: touch current debounce of touch pad 13, bitOffset: 29, bitWidth: 3, access: read-only}
+  SAR_TOUCH_STATUS14:
+    description: touch channel status of touch pad 14
+    addressOffset: 0xd8
+    access: read-only
+    fields:
+      SAR_TOUCH_PAD14_DATA: {description: touch data debounce of touch pad 14, bitOffset: 0, bitWidth: 22, access: read-only}
+      SAR_TOUCH_PAD14_DEBOUNCE: {description: touch current debounce of touch pad 14, bitOffset: 29, bitWidth: 3, access: read-only}
+  SAR_TOUCH_STATUS15:
+    description: touch channel status of sleep pad
+    addressOffset: 0xdc
+    access: read-only
+    fields:
+      SAR_TOUCH_SLP_DATA: {description: touch data debounce of sleep pad, bitOffset: 0, bitWidth: 22, access: read-only}
+      SAR_TOUCH_SLP_DEBOUNCE: {description: touch current debounce of sleep pad, bitOffset: 29, bitWidth: 3, access: read-only}
+  SAR_TOUCH_STATUS16:
+    description: touch channel status of approach mode
+    addressOffset: 0xe0
+    access: read-only
+    fields:
+      SAR_TOUCH_APPROACH_PAD2_CNT: {description: touch current approach count of approach pad2, bitOffset: 0, bitWidth: 8, access: read-only}
+      SAR_TOUCH_APPROACH_PAD1_CNT: {description: touch current approach count of approach pad1, bitOffset: 8, bitWidth: 8, access: read-only}
+      SAR_TOUCH_APPROACH_PAD0_CNT: {description: touch current approach count of approach pad0, bitOffset: 16, bitWidth: 8, access: read-only}
+      SAR_TOUCH_SLP_APPROACH_CNT: {description: touch current approach count of slp pad, bitOffset: 24, bitWidth: 8, access: read-only}
+  SAR_COCPU_STATE:
+    description: get cocpu status
+    addressOffset: 0xe4
+    fields:
+      SAR_COCPU_DBG_TRIGGER: {description: trigger cocpu debug registers, bitOffset: 25, bitWidth: 1, access: write-only}
+      SAR_COCPU_CLK_EN_ST: {description: check cocpu whether clk on, bitOffset: 26, bitWidth: 1, access: read-only}
+      SAR_COCPU_RESET_N: {description: check cocpu whether in reset state, bitOffset: 27, bitWidth: 1, access: read-only}
+      SAR_COCPU_EOI: {description: check cocpu whether in interrupt state, bitOffset: 28, bitWidth: 1, access: read-only}
+      SAR_COCPU_TRAP: {description: check cocpu whether in trap state, bitOffset: 29, bitWidth: 1, access: read-only}
+      SAR_COCPU_EBREAK: {description: check cocpu whether in ebreak, bitOffset: 30, bitWidth: 1, access: read-only}
+  SAR_COCPU_INT_RAW:
+    description: the interrupt raw of ulp
+    addressOffset: 0xe8
+    access: read-only
+    fields:
+      SAR_COCPU_TOUCH_DONE_INT_RAW: {description: int from touch done, bitOffset: 0, bitWidth: 1, access: read-only}
+      SAR_COCPU_TOUCH_INACTIVE_INT_RAW: {description: int from touch inactive, bitOffset: 1, bitWidth: 1, access: read-only}
+      SAR_COCPU_TOUCH_ACTIVE_INT_RAW: {description: int from touch active, bitOffset: 2, bitWidth: 1, access: read-only}
+      SAR_COCPU_SARADC1_INT_RAW: {description: int from saradc1, bitOffset: 3, bitWidth: 1, access: read-only}
+      SAR_COCPU_SARADC2_INT_RAW: {description: int from saradc2, bitOffset: 4, bitWidth: 1, access: read-only}
+      SAR_COCPU_TSENS_INT_RAW: {description: int from tsens, bitOffset: 5, bitWidth: 1, access: read-only}
+      SAR_COCPU_START_INT_RAW: {description: int from start, bitOffset: 6, bitWidth: 1, access: read-only}
+      SAR_COCPU_SW_INT_RAW: {description: int from software, bitOffset: 7, bitWidth: 1, access: read-only}
+      SAR_COCPU_SWD_INT_RAW: {description: int from super watch dog, bitOffset: 8, bitWidth: 1, access: read-only}
+      SAR_COCPU_TOUCH_TIMEOUT_INT_RAW: {description: int from timeout done, bitOffset: 9, bitWidth: 1, access: read-only}
+      SAR_COCPU_TOUCH_APPROACH_LOOP_DONE_INT_RAW: {description: int from approach loop done, bitOffset: 10, bitWidth: 1, access: read-only}
+      SAR_COCPU_TOUCH_SCAN_DONE_INT_RAW: {description: int from touch scan done, bitOffset: 11, bitWidth: 1, access: read-only}
+  SAR_COCPU_INT_ENA:
+    description: the interrupt enable of ulp
+    addressOffset: 0xec
+    fields:
+      SAR_COCPU_TOUCH_DONE_INT_ENA: {description: int enable of touch done, bitOffset: 0, bitWidth: 1, access: read-write}
+      SAR_COCPU_TOUCH_INACTIVE_INT_ENA: {description: int enable of from touch inactive, bitOffset: 1, bitWidth: 1, access: read-write}
+      SAR_COCPU_TOUCH_ACTIVE_INT_ENA: {description: int enable of touch active, bitOffset: 2, bitWidth: 1, access: read-write}
+      SAR_COCPU_SARADC1_INT_ENA: {description: int enable of from saradc1, bitOffset: 3, bitWidth: 1, access: read-write}
+      SAR_COCPU_SARADC2_INT_ENA: {description: int enable of from saradc2, bitOffset: 4, bitWidth: 1, access: read-write}
+      SAR_COCPU_TSENS_INT_ENA: {description: int enable of tsens, bitOffset: 5, bitWidth: 1, access: read-write}
+      SAR_COCPU_START_INT_ENA: {description: int enable of start, bitOffset: 6, bitWidth: 1, access: read-write}
+      SAR_COCPU_SW_INT_ENA: {description: int enable of software, bitOffset: 7, bitWidth: 1, access: read-write}
+      SAR_COCPU_SWD_INT_ENA: {description: int enable of super watch dog, bitOffset: 8, bitWidth: 1, access: read-write}
+      SAR_COCPU_TOUCH_TIMEOUT_INT_ENA: {description: int enable of timeout done, bitOffset: 9, bitWidth: 1, access: read-write}
+      SAR_COCPU_TOUCH_APPROACH_LOOP_DONE_INT_ENA: {description: int enable of approach loop done, bitOffset: 10, bitWidth: 1, access: read-write}
+      SAR_COCPU_TOUCH_SCAN_DONE_INT_ENA: {description: int enable of touch scan done, bitOffset: 11, bitWidth: 1, access: read-write}
+  SAR_COCPU_INT_ST:
+    description: the interrupt state of ulp
+    addressOffset: 0xf0
+    access: read-only
+    fields:
+      SAR_COCPU_TOUCH_DONE_INT_ST: {description: int state of touch done, bitOffset: 0, bitWidth: 1, access: read-only}
+      SAR_COCPU_TOUCH_INACTIVE_INT_ST: {description: int state of from touch inactive, bitOffset: 1, bitWidth: 1, access: read-only}
+      SAR_COCPU_TOUCH_ACTIVE_INT_ST: {description: int state of touch active, bitOffset: 2, bitWidth: 1, access: read-only}
+      SAR_COCPU_SARADC1_INT_ST: {description: int state of from saradc1, bitOffset: 3, bitWidth: 1, access: read-only}
+      SAR_COCPU_SARADC2_INT_ST: {description: int state of from saradc2, bitOffset: 4, bitWidth: 1, access: read-only}
+      SAR_COCPU_TSENS_INT_ST: {description: int state of tsens, bitOffset: 5, bitWidth: 1, access: read-only}
+      SAR_COCPU_START_INT_ST: {description: int state of start, bitOffset: 6, bitWidth: 1, access: read-only}
+      SAR_COCPU_SW_INT_ST: {description: int state of software, bitOffset: 7, bitWidth: 1, access: read-only}
+      SAR_COCPU_SWD_INT_ST: {description: int state of super watch dog, bitOffset: 8, bitWidth: 1, access: read-only}
+      SAR_COCPU_TOUCH_TIMEOUT_INT_ST: {description: int state of timeout done, bitOffset: 9, bitWidth: 1, access: read-only}
+      SAR_COCPU_TOUCH_APPROACH_LOOP_DONE_INT_ST: {description: int state of approach loop done, bitOffset: 10, bitWidth: 1, access: read-only}
+      SAR_COCPU_TOUCH_SCAN_DONE_INT_ST: {description: int state of touch scan done, bitOffset: 11, bitWidth: 1, access: read-only}
+  SAR_COCPU_INT_CLR:
+    description: the interrupt clear of ulp
+    addressOffset: 0xf4
+    access: write-only
+    fields:
+      SAR_COCPU_TOUCH_DONE_INT_CLR: {description: int clear of touch done, bitOffset: 0, bitWidth: 1, access: write-only}
+      SAR_COCPU_TOUCH_INACTIVE_INT_CLR: {description: int clear of from touch inactive, bitOffset: 1, bitWidth: 1, access: write-only}
+      SAR_COCPU_TOUCH_ACTIVE_INT_CLR: {description: int clear of touch active, bitOffset: 2, bitWidth: 1, access: write-only}
+      SAR_COCPU_SARADC1_INT_CLR: {description: int clear of from saradc1, bitOffset: 3, bitWidth: 1, access: write-only}
+      SAR_COCPU_SARADC2_INT_CLR: {description: int clear of from saradc2, bitOffset: 4, bitWidth: 1, access: write-only}
+      SAR_COCPU_TSENS_INT_CLR: {description: int clear of tsens, bitOffset: 5, bitWidth: 1, access: write-only}
+      SAR_COCPU_START_INT_CLR: {description: int clear of start, bitOffset: 6, bitWidth: 1, access: write-only}
+      SAR_COCPU_SW_INT_CLR: {description: int clear of software, bitOffset: 7, bitWidth: 1, access: write-only}
+      SAR_COCPU_SWD_INT_CLR: {description: int clear of super watch dog, bitOffset: 8, bitWidth: 1, access: write-only}
+      SAR_COCPU_TOUCH_TIMEOUT_INT_CLR: {description: int clear of timeout done, bitOffset: 9, bitWidth: 1, access: write-only}
+      SAR_COCPU_TOUCH_APPROACH_LOOP_DONE_INT_CLR: {description: int clear of approach loop done, bitOffset: 10, bitWidth: 1, access: write-only}
+      SAR_COCPU_TOUCH_SCAN_DONE_INT_CLR: {description: int clear of touch scan done, bitOffset: 11, bitWidth: 1, access: write-only}
+  SAR_COCPU_DEBUG:
+    description: Ulp-riscv debug signal
+    addressOffset: 0xf8
+    access: read-only
+    fields:
+      SAR_COCPU_PC: {description: cocpu Program counter, bitOffset: 0, bitWidth: 13, access: read-only}
+      SAR_COCPU_MEM_VLD: {description: cocpu mem valid output, bitOffset: 13, bitWidth: 1, access: read-only}
+      SAR_COCPU_MEM_RDY: {description: cocpu mem ready input, bitOffset: 14, bitWidth: 1, access: read-only}
+      SAR_COCPU_MEM_WEN: {description: cocpu mem write enable output, bitOffset: 15, bitWidth: 4, access: read-only}
+      SAR_COCPU_MEM_ADDR: {description: cocpu mem address output, bitOffset: 19, bitWidth: 13, access: read-only}
+  SAR_HALL_CTRL:
+    description: no public
+    addressOffset: 0xfc
+    resetValue: 0xa0000000
+    fields:
+      XPD_HALL: {description: Power on hall sensor and connect to VP and VN, bitOffset: 28, bitWidth: 1, access: read-write}
+      XPD_HALL_FORCE: {description: "1: XPD HALL is controlled by SW. 0: XPD HALL is controlled by FSM in ULP-coprocessor", bitOffset: 29, bitWidth: 1, access: read-write}
+      HALL_PHASE: {description: Reverse phase of hall sensor, bitOffset: 30, bitWidth: 1, access: read-write}
+      HALL_PHASE_FORCE: {description: "1: HALL PHASE is controlled by SW 0: HALL PHASE is controlled by FSM in ULP-coprocessor", bitOffset: 31, bitWidth: 1, access: read-write}
+  SAR_NOUSE:
+    description: no public
+    addressOffset: 0x100
+    fields:
+      SAR_NOUSE: {description: no public, bitOffset: 0, bitWidth: 32, access: read-write}
+  SAR_PERI_CLK_GATE_CONF:
+    description: the peri clock gate of rtc peri
+    addressOffset: 0x104
+    fields:
+      RTC_I2C_CLK_EN: {description: enable rtc i2c clock, bitOffset: 27, bitWidth: 1, access: read-write}
+      TSENS_CLK_EN: {description: enable tsens clock, bitOffset: 29, bitWidth: 1, access: read-write}
+      SARADC_CLK_EN: {description: enbale saradc clock, bitOffset: 30, bitWidth: 1, access: read-write}
+      IOMUX_CLK_EN: {description: enable io_mux clock, bitOffset: 31, bitWidth: 1, access: read-write}
+  SAR_PERI_RESET_CONF:
+    description: the peri reset of rtc peri
+    addressOffset: 0x108
+    fields:
+      SAR_COCPU_RESET: {description: enable ulp-riscv reset, bitOffset: 25, bitWidth: 1, access: read-write}
+      SAR_RTC_I2C_RESET: {description: Reserved., bitOffset: 27, bitWidth: 1, access: read-write}
+      SAR_TSENS_RESET: {description: enbale saradc reset, bitOffset: 29, bitWidth: 1, access: read-write}
+      SAR_SARADC_RESET: {description: enable io_mux reset, bitOffset: 30, bitWidth: 1, access: read-write}
+  SAR_COCPU_INT_ENA_W1TS:
+    description: the interrupt enable of ulp
+    addressOffset: 0x10c
+    access: write-only
+    fields:
+      SAR_COCPU_TOUCH_DONE_INT_ENA_W1TS: {description: int enable of touch done, bitOffset: 0, bitWidth: 1, access: write-only}
+      SAR_COCPU_TOUCH_INACTIVE_INT_ENA_W1TS: {description: int enable of from touch inactive, bitOffset: 1, bitWidth: 1, access: write-only}
+      SAR_COCPU_TOUCH_ACTIVE_INT_ENA_W1TS: {description: int enable of touch active, bitOffset: 2, bitWidth: 1, access: write-only}
+      SAR_COCPU_SARADC1_INT_ENA_W1TS: {description: int enable of from saradc1, bitOffset: 3, bitWidth: 1, access: write-only}
+      SAR_COCPU_SARADC2_INT_ENA_W1TS: {description: int enable of from saradc2, bitOffset: 4, bitWidth: 1, access: write-only}
+      SAR_COCPU_TSENS_INT_ENA_W1TS: {description: int enable of tsens, bitOffset: 5, bitWidth: 1, access: write-only}
+      SAR_COCPU_START_INT_ENA_W1TS: {description: int enable of start, bitOffset: 6, bitWidth: 1, access: write-only}
+      SAR_COCPU_SW_INT_ENA_W1TS: {description: int enable of software, bitOffset: 7, bitWidth: 1, access: write-only}
+      SAR_COCPU_SWD_INT_ENA_W1TS: {description: int enable of super watch dog, bitOffset: 8, bitWidth: 1, access: write-only}
+      SAR_COCPU_TOUCH_TIMEOUT_INT_ENA_W1TS: {description: int enable of timeout done, bitOffset: 9, bitWidth: 1, access: write-only}
+      SAR_COCPU_TOUCH_APPROACH_LOOP_DONE_INT_ENA_W1TS: {description: int enable of approach loop done, bitOffset: 10, bitWidth: 1, access: write-only}
+      SAR_COCPU_TOUCH_SCAN_DONE_INT_ENA_W1TS: {description: int enable of touch scan done, bitOffset: 11, bitWidth: 1, access: write-only}
+  SAR_COCPU_INT_ENA_W1TC:
+    description: the interrupt enable clear of ulp
+    addressOffset: 0x110
+    access: write-only
+    fields:
+      SAR_COCPU_TOUCH_DONE_INT_ENA_W1TC: {description: Clear int enable of touch done, bitOffset: 0, bitWidth: 1, access: write-only}
+      SAR_COCPU_TOUCH_INACTIVE_INT_ENA_W1TC: {description: Clear int enable of from touch inactive, bitOffset: 1, bitWidth: 1, access: write-only}
+      SAR_COCPU_TOUCH_ACTIVE_INT_ENA_W1TC: {description: Clear int enable of touch active, bitOffset: 2, bitWidth: 1, access: write-only}
+      SAR_COCPU_SARADC1_INT_ENA_W1TC: {description: Clear int enable of from saradc1, bitOffset: 3, bitWidth: 1, access: write-only}
+      SAR_COCPU_SARADC2_INT_ENA_W1TC: {description: Clear int enable of from saradc2, bitOffset: 4, bitWidth: 1, access: write-only}
+      SAR_COCPU_TSENS_INT_ENA_W1TC: {description: Clear int enable of tsens, bitOffset: 5, bitWidth: 1, access: write-only}
+      SAR_COCPU_START_INT_ENA_W1TC: {description: Clear int enable of start, bitOffset: 6, bitWidth: 1, access: write-only}
+      SAR_COCPU_SW_INT_ENA_W1TC: {description: Clear int enable of software, bitOffset: 7, bitWidth: 1, access: write-only}
+      SAR_COCPU_SWD_INT_ENA_W1TC: {description: Clear int enable of super watch dog, bitOffset: 8, bitWidth: 1, access: write-only}
+      SAR_COCPU_TOUCH_TIMEOUT_INT_ENA_W1TC: {description: Clear int enable of timeout done, bitOffset: 9, bitWidth: 1, access: write-only}
+      SAR_COCPU_TOUCH_APPROACH_LOOP_DONE_INT_ENA_W1TC: {description: Clear int enable of approach loop done, bitOffset: 10, bitWidth: 1, access: write-only}
+      SAR_COCPU_TOUCH_SCAN_DONE_INT_ENA_W1TC: {description: Clear int enable of touch scan done, bitOffset: 11, bitWidth: 1, access: write-only}
+  SAR_DEBUG_CONF:
+    description: rtc peri debug configure
+    addressOffset: 0x114
+    fields:
+      SAR_DEBUG_BIT_SEL: {description: no public, bitOffset: 0, bitWidth: 5, access: read-write}
+  SAR_SARDATE:
+    description: version
+    addressOffset: 0x1fc
+    resetValue: 0x2101180
+    fields:
+      SAR_DATE: {description: version, bitOffset: 0, bitWidth: 28, access: read-write}

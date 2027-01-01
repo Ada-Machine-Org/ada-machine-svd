@@ -1,0 +1,50 @@
+# SPDX-License-Identifier: Apache-2.0
+# source: ESP-IDF v5.5.2 (30aaf645): soc/frc_timer_reg.h. There are two timers, the first one with 23 bits and without
+#   an alarm. The SVD had only the first, with 8 bits for everything.
+# status: unverified
+# owner: Ada-Machine-Org
+# devices: esp32
+_modify:
+  FRC_TIMER:
+    addressBlock: {offset: 0x0, size: 0x34, usage: registers}
+FRC_TIMER:
+  _delete: [TIMER_ALARM]
+  TIMER_LOAD:
+    _modify:
+      VALUE: {bitWidth: 23}
+  TIMER_COUNT:
+    _modify:
+      TIMER_COUNT: {bitWidth: 23}
+  TIMER_CTRL:
+    _delete: [TIMER_PRESCALER]
+    _add: &fields
+      LEVEL_INT: {description: "1: level, 0: edge", bitOffset: 0, bitWidth: 1}
+      PRESCALER: {description: "0: 1, 2: 16, 4: 256", bitOffset: 1, bitWidth: 3}
+      AUTOLOAD: {description: Automatic reload, bitOffset: 6, bitWidth: 1}
+      ENABLE: {description: Timer enable, bitOffset: 7, bitWidth: 1}
+      INT_STATUS: {description: Interrupt status, bitOffset: 8, bitWidth: 1, access: read-only}
+  _add:
+    TIMER1_LOAD:
+      description: Load value of the second timer
+      addressOffset: 0x20
+      fields:
+        VALUE: {description: Load value, bitOffset: 0, bitWidth: 32}
+    TIMER1_COUNT:
+      description: Counter of the second timer
+      addressOffset: 0x24
+      fields:
+        TIMER_COUNT: {description: Counter, bitOffset: 0, bitWidth: 32}
+    TIMER1_CTRL:
+      description: Control of the second timer
+      addressOffset: 0x28
+      fields: *fields
+    TIMER1_INT:
+      description: Interrupt of the second timer
+      addressOffset: 0x2C
+      fields:
+        CLR: {description: Writing 1 clears the interrupt, bitOffset: 0, bitWidth: 1, modifiedWriteValues: oneToClear}
+    TIMER1_ALARM:
+      description: Alarm value of the second timer
+      addressOffset: 0x30
+      fields:
+        TIMER_ALARM: {description: Alarm value, bitOffset: 0, bitWidth: 32}

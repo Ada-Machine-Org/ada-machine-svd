@@ -1,0 +1,86 @@
+# SPDX-License-Identifier: Apache-2.0
+# Made by tools/import_svd.py. Do not edit: corrections go into patches/.
+_add:
+  SYSCLK_CONF:
+    addressOffset: 0x0
+    resetValue: 0x2000
+    fields:
+      PRE_DIV_CNT: {bitOffset: 0, bitWidth: 10, access: read-write}
+      CLK_320M_EN: {bitOffset: 10, bitWidth: 1, access: read-write}
+      CLK_EN: {bitOffset: 11, bitWidth: 1, access: read-write}
+      RST_TICK_CNT: {bitOffset: 12, bitWidth: 1, access: read-write}
+      QUICK_CLK_CHNG: {bitOffset: 13, bitWidth: 1, access: read-write}
+  XTAL_TICK_CONF:
+    addressOffset: 0x4
+    resetValue: 0x27
+    fields:
+      XTAL_TICK_NUM: {bitOffset: 0, bitWidth: 8, access: read-write}
+  PLL_TICK_CONF:
+    addressOffset: 0x8
+    resetValue: 0x4f
+    fields:
+      PLL_TICK_NUM: {bitOffset: 0, bitWidth: 8, access: read-write}
+  CK8M_TICK_CONF:
+    addressOffset: 0xc
+    resetValue: 0xb
+    fields:
+      CK8M_TICK_NUM: {bitOffset: 0, bitWidth: 8, access: read-write}
+  APB_SARADC_CTRL:
+    addressOffset: 0x10
+    resetValue: 0x7f8240
+    fields:
+      SARADC_START_FORCE: {bitOffset: 0, bitWidth: 1, access: read-write}
+      SARADC_START: {bitOffset: 1, bitWidth: 1, access: read-write}
+      SARADC_SAR2_MUX: {description: "1: SAR ADC2 is controlled by DIG ADC2 CTRL 0: SAR ADC2 is controlled by PWDET CTRL", bitOffset: 2, bitWidth: 1, access: read-write}
+      SARADC_WORK_MODE: {description: "0: single mode 1: double mode 2: alternate mode", bitOffset: 3, bitWidth: 2, access: read-write}
+      SARADC_SAR_SEL: {description: "0: SAR1 1: SAR2 only work for single SAR mode", bitOffset: 5, bitWidth: 1, access: read-write}
+      SARADC_SAR_CLK_GATED: {bitOffset: 6, bitWidth: 1, access: read-write}
+      SARADC_SAR_CLK_DIV: {description: SAR clock divider, bitOffset: 7, bitWidth: 8, access: read-write}
+      SARADC_SAR1_PATT_LEN: {description: "0 ~ 15 means length 1 ~ 16", bitOffset: 15, bitWidth: 4, access: read-write}
+      SARADC_SAR2_PATT_LEN: {description: "0 ~ 15 means length 1 ~ 16", bitOffset: 19, bitWidth: 4, access: read-write}
+      SARADC_SAR1_PATT_P_CLEAR: {description: clear the pointer of pattern table for DIG ADC1 CTRL, bitOffset: 23, bitWidth: 1, access: read-write}
+      SARADC_SAR2_PATT_P_CLEAR: {description: clear the pointer of pattern table for DIG ADC2 CTRL, bitOffset: 24, bitWidth: 1, access: read-write}
+      SARADC_DATA_SAR_SEL: {description: "1: sar_sel will be coded by the MSB of the 16-bit output data in this case the resolution should not be larger than 11 bits.", bitOffset: 25, bitWidth: 1, access: read-write}
+      SARADC_DATA_TO_I2S: {description: "1: I2S input data is from SAR ADC (for DMA) 0: I2S input data is from GPIO matrix", bitOffset: 26, bitWidth: 1, access: read-write}
+  APB_SARADC_CTRL2:
+    addressOffset: 0x14
+    resetValue: 0x1fe
+    fields:
+      SARADC_MEAS_NUM_LIMIT: {bitOffset: 0, bitWidth: 1, access: read-write}
+      SARADC_MAX_MEAS_NUM: {description: max conversion number, bitOffset: 1, bitWidth: 8, access: read-write}
+      SARADC_SAR1_INV: {description: "1: data to DIG ADC1 CTRL is inverted otherwise not", bitOffset: 9, bitWidth: 1, access: read-write}
+      SARADC_SAR2_INV: {description: "1: data to DIG ADC2 CTRL is inverted otherwise not", bitOffset: 10, bitWidth: 1, access: read-write}
+  APB_SARADC_FSM:
+    addressOffset: 0x18
+    resetValue: 0x208ff08
+    fields:
+      SARADC_RSTB_WAIT: {bitOffset: 0, bitWidth: 8, access: read-write}
+      SARADC_STANDBY_WAIT: {bitOffset: 8, bitWidth: 8, access: read-write}
+      SARADC_START_WAIT: {bitOffset: 16, bitWidth: 8, access: read-write}
+      SARADC_SAMPLE_CYCLE: {description: sample cycles, bitOffset: 24, bitWidth: 8, access: read-write}
+  APB_SARADC_SAR1_PATT_TAB%s:
+    dim: 4
+    dimIncrement: 0x4
+    dimIndex: "1-4"
+    addressOffset: 0x1c
+    resetValue: 0xf0f0f0f
+    fields:
+      SARADC_SAR1_PATT_TAB1: {description: "item 0 ~ 3 for pattern table 1 (each item one byte)", bitOffset: 0, bitWidth: 32, access: read-write}
+  APB_SARADC_SAR2_PATT_TAB%s:
+    dim: 4
+    dimIncrement: 0x4
+    dimIndex: "1-4"
+    addressOffset: 0x2c
+    resetValue: 0xf0f0f0f
+    fields:
+      SARADC_SAR2_PATT_TAB1: {description: "item 0 ~ 3 for pattern table 2 (each item one byte)", bitOffset: 0, bitWidth: 32, access: read-write}
+  APLL_TICK_CONF:
+    addressOffset: 0x3c
+    resetValue: 0x63
+    fields:
+      APLL_TICK_NUM: {bitOffset: 0, bitWidth: 8, access: read-write}
+  DATE:
+    addressOffset: 0x7c
+    resetValue: 0x16042000
+    fields:
+      DATE: {bitOffset: 0, bitWidth: 32, access: read-write}

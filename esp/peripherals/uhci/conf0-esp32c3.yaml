@@ -1,0 +1,259 @@
+# SPDX-License-Identifier: Apache-2.0
+# Made by tools/import_svd.py. Do not edit: corrections go into patches/.
+_add:
+  CONF0:
+    description: a
+    addressOffset: 0x0
+    resetValue: 0x6e0
+    fields:
+      TX_RST: {description: "Write 1, then write 0 to this bit to reset decode state machine.", bitOffset: 0, bitWidth: 1, access: read-write}
+      RX_RST: {description: "Write 1, then write 0 to this bit to reset encode state machine.", bitOffset: 1, bitWidth: 1, access: read-write}
+      UART0_CE: {description: Set this bit to link up HCI and UART0., bitOffset: 2, bitWidth: 1, access: read-write}
+      UART1_CE: {description: Set this bit to link up HCI and UART1., bitOffset: 3, bitWidth: 1, access: read-write}
+      SEPER_EN: {description: Set this bit to separate the data frame using a special char., bitOffset: 5, bitWidth: 1, access: read-write}
+      HEAD_EN: {description: Set this bit to encode the data packet with a formatting header., bitOffset: 6, bitWidth: 1, access: read-write}
+      CRC_REC_EN: {description: Set this bit to enable UHCI to receive the 16 bit CRC., bitOffset: 7, bitWidth: 1, access: read-write}
+      UART_IDLE_EOF_EN: {description: "If this bit is set to 1, UHCI will end the payload receiving process when UART has been in idle state.", bitOffset: 8, bitWidth: 1, access: read-write}
+      LEN_EOF_EN: {description: "If this bit is set to 1, UHCI decoder receiving payload data is end when the receiving byte count has reached the specified value. The value is payload length indicated by UHCI packet header when UHCI_HEAD_EN is 1 or the value is configuration value when UHCI_HEAD_EN is 0. If this bit is set to 0, UHCI decoder receiving payload data is end when 0xc0 is received.", bitOffset: 9, bitWidth: 1, access: read-write}
+      ENCODE_CRC_EN: {description: Set this bit to enable data integrity checking by appending a 16 bit CCITT-CRC to end of the payload., bitOffset: 10, bitWidth: 1, access: read-write}
+      CLK_EN: {description: "1'b1: Force clock on for register. 1'b0: Support clock only when application writes registers.", bitOffset: 11, bitWidth: 1, access: read-write}
+      UART_RX_BRK_EOF_EN: {description: "If this bit is set to 1, UHCI will end payload receive process when NULL frame is received by UART.", bitOffset: 12, bitWidth: 1, access: read-write}
+  INT_RAW:
+    description: a
+    addressOffset: 0x4
+    fields:
+      RX_START_INT_RAW: {description: a, bitOffset: 0, bitWidth: 1, access: read-write}
+      TX_START_INT_RAW: {description: a, bitOffset: 1, bitWidth: 1, access: read-write}
+      RX_HUNG_INT_RAW: {description: a, bitOffset: 2, bitWidth: 1, access: read-write}
+      TX_HUNG_INT_RAW: {description: a, bitOffset: 3, bitWidth: 1, access: read-write}
+      SEND_S_REG_Q_INT_RAW: {description: a, bitOffset: 4, bitWidth: 1, access: read-write}
+      SEND_A_REG_Q_INT_RAW: {description: a, bitOffset: 5, bitWidth: 1, access: read-write}
+      OUT_EOF_INT_RAW: {description: This is the interrupt raw bit. Triggered when there are some errors in EOF in the, bitOffset: 6, bitWidth: 1, access: read-write}
+      APP_CTRL0_INT_RAW: {description: Soft control int raw bit., bitOffset: 7, bitWidth: 1, access: read-write}
+      APP_CTRL1_INT_RAW: {description: Soft control int raw bit., bitOffset: 8, bitWidth: 1, access: read-write}
+  INT_ST:
+    description: a
+    addressOffset: 0x8
+    access: read-only
+    fields:
+      RX_START_INT_ST: {description: a, bitOffset: 0, bitWidth: 1, access: read-only}
+      TX_START_INT_ST: {description: a, bitOffset: 1, bitWidth: 1, access: read-only}
+      RX_HUNG_INT_ST: {description: a, bitOffset: 2, bitWidth: 1, access: read-only}
+      TX_HUNG_INT_ST: {description: a, bitOffset: 3, bitWidth: 1, access: read-only}
+      SEND_S_REG_Q_INT_ST: {description: a, bitOffset: 4, bitWidth: 1, access: read-only}
+      SEND_A_REG_Q_INT_ST: {description: a, bitOffset: 5, bitWidth: 1, access: read-only}
+      OUTLINK_EOF_ERR_INT_ST: {description: a, bitOffset: 6, bitWidth: 1, access: read-only}
+      APP_CTRL0_INT_ST: {description: a, bitOffset: 7, bitWidth: 1, access: read-only}
+      APP_CTRL1_INT_ST: {description: a, bitOffset: 8, bitWidth: 1, access: read-only}
+  INT_ENA:
+    description: a
+    addressOffset: 0xc
+    fields:
+      RX_START_INT_ENA: {description: a, bitOffset: 0, bitWidth: 1, access: read-write}
+      TX_START_INT_ENA: {description: a, bitOffset: 1, bitWidth: 1, access: read-write}
+      RX_HUNG_INT_ENA: {description: a, bitOffset: 2, bitWidth: 1, access: read-write}
+      TX_HUNG_INT_ENA: {description: a, bitOffset: 3, bitWidth: 1, access: read-write}
+      SEND_S_REG_Q_INT_ENA: {description: a, bitOffset: 4, bitWidth: 1, access: read-write}
+      SEND_A_REG_Q_INT_ENA: {description: a, bitOffset: 5, bitWidth: 1, access: read-write}
+      OUTLINK_EOF_ERR_INT_ENA: {description: a, bitOffset: 6, bitWidth: 1, access: read-write}
+      APP_CTRL0_INT_ENA: {description: a, bitOffset: 7, bitWidth: 1, access: read-write}
+      APP_CTRL1_INT_ENA: {description: a, bitOffset: 8, bitWidth: 1, access: read-write}
+  INT_CLR:
+    description: a
+    addressOffset: 0x10
+    access: write-only
+    fields:
+      RX_START_INT_CLR: {description: a, bitOffset: 0, bitWidth: 1, access: write-only}
+      TX_START_INT_CLR: {description: a, bitOffset: 1, bitWidth: 1, access: write-only}
+      RX_HUNG_INT_CLR: {description: a, bitOffset: 2, bitWidth: 1, access: write-only}
+      TX_HUNG_INT_CLR: {description: a, bitOffset: 3, bitWidth: 1, access: write-only}
+      SEND_S_REG_Q_INT_CLR: {description: a, bitOffset: 4, bitWidth: 1, access: write-only}
+      SEND_A_REG_Q_INT_CLR: {description: a, bitOffset: 5, bitWidth: 1, access: write-only}
+      OUTLINK_EOF_ERR_INT_CLR: {description: a, bitOffset: 6, bitWidth: 1, access: write-only}
+      APP_CTRL0_INT_CLR: {description: a, bitOffset: 7, bitWidth: 1, access: write-only}
+      APP_CTRL1_INT_CLR: {description: a, bitOffset: 8, bitWidth: 1, access: write-only}
+  CONF1:
+    description: a
+    addressOffset: 0x14
+    resetValue: 0x33
+    fields:
+      CHECK_SUM_EN: {description: a, bitOffset: 0, bitWidth: 1, access: read-write}
+      CHECK_SEQ_EN: {description: a, bitOffset: 1, bitWidth: 1, access: read-write}
+      CRC_DISABLE: {description: a, bitOffset: 2, bitWidth: 1, access: read-write}
+      SAVE_HEAD: {description: a, bitOffset: 3, bitWidth: 1, access: read-write}
+      TX_CHECK_SUM_RE: {description: a, bitOffset: 4, bitWidth: 1, access: read-write}
+      TX_ACK_NUM_RE: {description: a, bitOffset: 5, bitWidth: 1, access: read-write}
+      WAIT_SW_START: {description: a, bitOffset: 7, bitWidth: 1, access: read-write}
+      SW_START: {description: a, bitOffset: 8, bitWidth: 1, access: read-write}
+  STATE0:
+    description: a
+    addressOffset: 0x18
+    access: read-only
+    fields:
+      RX_ERR_CAUSE: {description: a, bitOffset: 0, bitWidth: 3, access: read-only}
+      DECODE_STATE: {description: a, bitOffset: 3, bitWidth: 3, access: read-only}
+  STATE1:
+    description: a
+    addressOffset: 0x1c
+    access: read-only
+    fields:
+      ENCODE_STATE: {description: a, bitOffset: 0, bitWidth: 3, access: read-only}
+  ESCAPE_CONF:
+    description: a
+    addressOffset: 0x20
+    resetValue: 0x33
+    fields:
+      TX_C0_ESC_EN: {description: a, bitOffset: 0, bitWidth: 1, access: read-write}
+      TX_DB_ESC_EN: {description: a, bitOffset: 1, bitWidth: 1, access: read-write}
+      TX_11_ESC_EN: {description: a, bitOffset: 2, bitWidth: 1, access: read-write}
+      TX_13_ESC_EN: {description: a, bitOffset: 3, bitWidth: 1, access: read-write}
+      RX_C0_ESC_EN: {description: a, bitOffset: 4, bitWidth: 1, access: read-write}
+      RX_DB_ESC_EN: {description: a, bitOffset: 5, bitWidth: 1, access: read-write}
+      RX_11_ESC_EN: {description: a, bitOffset: 6, bitWidth: 1, access: read-write}
+      RX_13_ESC_EN: {description: a, bitOffset: 7, bitWidth: 1, access: read-write}
+  HUNG_CONF:
+    description: a
+    addressOffset: 0x24
+    resetValue: 0x810810
+    fields:
+      TXFIFO_TIMEOUT: {description: a, bitOffset: 0, bitWidth: 8, access: read-write}
+      TXFIFO_TIMEOUT_SHIFT: {description: a, bitOffset: 8, bitWidth: 3, access: read-write}
+      TXFIFO_TIMEOUT_ENA: {description: a, bitOffset: 11, bitWidth: 1, access: read-write}
+      RXFIFO_TIMEOUT: {description: a, bitOffset: 12, bitWidth: 8, access: read-write}
+      RXFIFO_TIMEOUT_SHIFT: {description: a, bitOffset: 20, bitWidth: 3, access: read-write}
+      RXFIFO_TIMEOUT_ENA: {description: a, bitOffset: 23, bitWidth: 1, access: read-write}
+  ACK_NUM:
+    description: a
+    addressOffset: 0x28
+    resetValue: 0x8
+    fields:
+      ACK_NUM: {description: a, bitOffset: 0, bitWidth: 3, access: read-write}
+      LOAD: {description: a, bitOffset: 3, bitWidth: 1, access: write-only}
+  RX_HEAD:
+    description: a
+    addressOffset: 0x2c
+    access: read-only
+    fields:
+      RX_HEAD: {description: a, bitOffset: 0, bitWidth: 32, access: read-only}
+  QUICK_SENT:
+    description: a
+    addressOffset: 0x30
+    fields:
+      SINGLE_SEND_NUM: {description: a, bitOffset: 0, bitWidth: 3, access: read-write}
+      SINGLE_SEND_EN: {description: a, bitOffset: 3, bitWidth: 1, access: read-write}
+      ALWAYS_SEND_NUM: {description: a, bitOffset: 4, bitWidth: 3, access: read-write}
+      ALWAYS_SEND_EN: {description: a, bitOffset: 7, bitWidth: 1, access: read-write}
+  REG_Q0_WORD0:
+    description: a
+    addressOffset: 0x34
+    fields:
+      SEND_Q0_WORD0: {description: a, bitOffset: 0, bitWidth: 32, access: read-write}
+  REG_Q0_WORD1:
+    description: a
+    addressOffset: 0x38
+    fields:
+      SEND_Q0_WORD1: {description: a, bitOffset: 0, bitWidth: 32, access: read-write}
+  REG_Q1_WORD0:
+    description: a
+    addressOffset: 0x3c
+    fields:
+      SEND_Q1_WORD0: {description: a, bitOffset: 0, bitWidth: 32, access: read-write}
+  REG_Q1_WORD1:
+    description: a
+    addressOffset: 0x40
+    fields:
+      SEND_Q1_WORD1: {description: a, bitOffset: 0, bitWidth: 32, access: read-write}
+  REG_Q2_WORD0:
+    description: a
+    addressOffset: 0x44
+    fields:
+      SEND_Q2_WORD0: {description: a, bitOffset: 0, bitWidth: 32, access: read-write}
+  REG_Q2_WORD1:
+    description: a
+    addressOffset: 0x48
+    fields:
+      SEND_Q2_WORD1: {description: a, bitOffset: 0, bitWidth: 32, access: read-write}
+  REG_Q3_WORD0:
+    description: a
+    addressOffset: 0x4c
+    fields:
+      SEND_Q3_WORD0: {description: a, bitOffset: 0, bitWidth: 32, access: read-write}
+  REG_Q3_WORD1:
+    description: a
+    addressOffset: 0x50
+    fields:
+      SEND_Q3_WORD1: {description: a, bitOffset: 0, bitWidth: 32, access: read-write}
+  REG_Q4_WORD0:
+    description: a
+    addressOffset: 0x54
+    fields:
+      SEND_Q4_WORD0: {description: a, bitOffset: 0, bitWidth: 32, access: read-write}
+  REG_Q4_WORD1:
+    description: a
+    addressOffset: 0x58
+    fields:
+      SEND_Q4_WORD1: {description: a, bitOffset: 0, bitWidth: 32, access: read-write}
+  REG_Q5_WORD0:
+    description: a
+    addressOffset: 0x5c
+    fields:
+      SEND_Q5_WORD0: {description: a, bitOffset: 0, bitWidth: 32, access: read-write}
+  REG_Q5_WORD1:
+    description: a
+    addressOffset: 0x60
+    fields:
+      SEND_Q5_WORD1: {description: a, bitOffset: 0, bitWidth: 32, access: read-write}
+  REG_Q6_WORD0:
+    description: a
+    addressOffset: 0x64
+    fields:
+      SEND_Q6_WORD0: {description: a, bitOffset: 0, bitWidth: 32, access: read-write}
+  REG_Q6_WORD1:
+    description: a
+    addressOffset: 0x68
+    fields:
+      SEND_Q6_WORD1: {description: a, bitOffset: 0, bitWidth: 32, access: read-write}
+  ESC_CONF0:
+    description: a
+    addressOffset: 0x6c
+    resetValue: 0xdcdbc0
+    fields:
+      SEPER_CHAR: {description: a, bitOffset: 0, bitWidth: 8, access: read-write}
+      SEPER_ESC_CHAR0: {description: a, bitOffset: 8, bitWidth: 8, access: read-write}
+      SEPER_ESC_CHAR1: {description: a, bitOffset: 16, bitWidth: 8, access: read-write}
+  ESC_CONF1:
+    description: a
+    addressOffset: 0x70
+    resetValue: 0xdddbdb
+    fields:
+      ESC_SEQ0: {description: a, bitOffset: 0, bitWidth: 8, access: read-write}
+      ESC_SEQ0_CHAR0: {description: a, bitOffset: 8, bitWidth: 8, access: read-write}
+      ESC_SEQ0_CHAR1: {description: a, bitOffset: 16, bitWidth: 8, access: read-write}
+  ESC_CONF2:
+    description: a
+    addressOffset: 0x74
+    resetValue: 0xdedb11
+    fields:
+      ESC_SEQ1: {description: a, bitOffset: 0, bitWidth: 8, access: read-write}
+      ESC_SEQ1_CHAR0: {description: a, bitOffset: 8, bitWidth: 8, access: read-write}
+      ESC_SEQ1_CHAR1: {description: a, bitOffset: 16, bitWidth: 8, access: read-write}
+  ESC_CONF3:
+    description: a
+    addressOffset: 0x78
+    resetValue: 0xdfdb13
+    fields:
+      ESC_SEQ2: {description: a, bitOffset: 0, bitWidth: 8, access: read-write}
+      ESC_SEQ2_CHAR0: {description: a, bitOffset: 8, bitWidth: 8, access: read-write}
+      ESC_SEQ2_CHAR1: {description: a, bitOffset: 16, bitWidth: 8, access: read-write}
+  PKT_THRES:
+    description: a
+    addressOffset: 0x7c
+    resetValue: 0x80
+    fields:
+      PKT_THRS: {description: a, bitOffset: 0, bitWidth: 13, access: read-write}
+  DATE:
+    description: a
+    addressOffset: 0x80
+    resetValue: 0x2007170
+    fields:
+      DATE: {description: a, bitOffset: 0, bitWidth: 32, access: read-write}

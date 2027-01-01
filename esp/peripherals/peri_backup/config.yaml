@@ -1,0 +1,80 @@
+# SPDX-License-Identifier: Apache-2.0
+# Made by tools/import_svd.py. Do not edit: corrections go into patches/.
+_add:
+  CONFIG:
+    description: x
+    addressOffset: 0x0
+    resetValue: 0x6480
+    fields:
+      FLOW_ERR: {description: x, bitOffset: 0, bitWidth: 3, access: read-only}
+      ADDR_MAP_MODE: {description: x, bitOffset: 3, bitWidth: 1, access: read-write}
+      BURST_LIMIT: {description: x, bitOffset: 4, bitWidth: 5, access: read-write}
+      TOUT_THRES: {description: x, bitOffset: 9, bitWidth: 10, access: read-write}
+      SIZE: {description: x, bitOffset: 19, bitWidth: 10, access: read-write}
+      START: {description: x, bitOffset: 29, bitWidth: 1, access: write-only}
+      TO_MEM: {description: x, bitOffset: 30, bitWidth: 1, access: read-write}
+      ENA: {description: x, bitOffset: 31, bitWidth: 1, access: read-write}
+  APB_ADDR:
+    description: x
+    addressOffset: 0x4
+    fields:
+      APB_START_ADDR: {description: x, bitOffset: 0, bitWidth: 32, access: read-write}
+  MEM_ADDR:
+    description: x
+    addressOffset: 0x8
+    fields:
+      MEM_START_ADDR: {description: x, bitOffset: 0, bitWidth: 32, access: read-write}
+  REG_MAP0:
+    description: x
+    addressOffset: 0xc
+    fields:
+      MAP0: {description: x, bitOffset: 0, bitWidth: 32, access: read-write}
+  REG_MAP1:
+    description: x
+    addressOffset: 0x10
+    fields:
+      MAP1: {description: x, bitOffset: 0, bitWidth: 32, access: read-write}
+  REG_MAP2:
+    description: x
+    addressOffset: 0x14
+    fields:
+      MAP2: {description: x, bitOffset: 0, bitWidth: 32, access: read-write}
+  REG_MAP3:
+    description: x
+    addressOffset: 0x18
+    fields:
+      MAP3: {description: x, bitOffset: 0, bitWidth: 32, access: read-write}
+  INT_RAW:
+    description: x
+    addressOffset: 0x1c
+    access: read-only
+    fields:
+      DONE_INT_RAW: {description: x, bitOffset: 0, bitWidth: 1, access: read-only}
+      ERR_INT_RAW: {description: x, bitOffset: 1, bitWidth: 1, access: read-only}
+  INT_ST:
+    description: x
+    addressOffset: 0x20
+    access: read-only
+    fields:
+      DONE_INT_ST: {description: x, bitOffset: 0, bitWidth: 1, access: read-only}
+      ERR_INT_ST: {description: x, bitOffset: 1, bitWidth: 1, access: read-only}
+  INT_ENA:
+    description: x
+    addressOffset: 0x24
+    fields:
+      DONE_INT_ENA: {description: x, bitOffset: 0, bitWidth: 1, access: read-write}
+      ERR_INT_ENA: {description: x, bitOffset: 1, bitWidth: 1, access: read-write}
+  INT_CLR:
+    description: x
+    addressOffset: 0x28
+    access: write-only
+    fields:
+      DONE_INT_CLR: {description: x, bitOffset: 0, bitWidth: 1, access: write-only}
+      ERR_INT_CLR: {description: x, bitOffset: 1, bitWidth: 1, access: write-only}
+  DATE:
+    description: x
+    addressOffset: 0xfc
+    resetValue: 0x2012300
+    fields:
+      DATE: {description: x, bitOffset: 0, bitWidth: 28, access: read-write}
+      CLK_EN: {description: register file clk gating, bitOffset: 31, bitWidth: 1, access: read-write}

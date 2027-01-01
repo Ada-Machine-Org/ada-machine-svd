@@ -1,0 +1,206 @@
+# SPDX-License-Identifier: Apache-2.0
+# Made by tools/import_svd.py. Do not edit: corrections go into patches/.
+_add:
+  LCD_CLOCK:
+    description: LCD clock configuration register
+    addressOffset: 0x0
+    fields:
+      LCD_CLKCNT_N: {description: "f<SUB>LCD_PCLK</SUB> = f<SUB>LCD_CLK</SUB>/(LCD_CAM_LCD_CLKCNT_N + 1) when LCD_CAM_LCD_CLK_EQU_SYSCLK is 0. Note: this field must not be configured to 0.", bitOffset: 0, bitWidth: 6, access: read-write}
+      LCD_CLK_EQU_SYSCLK: {description: "1: f<SUB>LCD_PCLK</SUB> = f<SUB>LCD_CLK</SUB>. 0: f<SUB>LCD_PCLK</SUB> = f<SUB>LCD_CLK</SUB>/(LCD_CAM_LCD_CLKCNT_N + 1).", bitOffset: 6, bitWidth: 1, access: read-write}
+      LCD_CK_IDLE_EDGE: {description: "1: LCD_PCLK line is high in idle. 0: LCD_PCLK line is low in idle.", bitOffset: 7, bitWidth: 1, access: read-write}
+      LCD_CK_OUT_EDGE: {description: "1: LCD_PCLK is high in the first half clock cycle. 0: LCD_PCLK is low in the first half clock cycle.", bitOffset: 8, bitWidth: 1, access: read-write}
+      LCD_CLKM_DIV_NUM: {description: Integral LCD clock divider value., bitOffset: 9, bitWidth: 8, access: read-write}
+      LCD_CLKM_DIV_B: {description: Fractional clock divider numerator value., bitOffset: 17, bitWidth: 6, access: read-write}
+      LCD_CLKM_DIV_A: {description: Fractional clock divider denominator value., bitOffset: 23, bitWidth: 6, access: read-write}
+      LCD_CLK_SEL: {description: "Select LCD module source clock. 0: clock source is disabled. 1: XTAL_CLK. 2: PLL_D2_CLK. 3: PLL_F160M_CLK.", bitOffset: 29, bitWidth: 2, access: read-write}
+      CLK_EN: {description: Set this bit to force enable the clock for all configuration registers. Clock gate is not used., bitOffset: 31, bitWidth: 1, access: read-write}
+  CAM_CTRL:
+    description: Camera clock configuration register
+    addressOffset: 0x4
+    fields:
+      CAM_STOP_EN: {description: "Camera stop enable signal, 1: camera stops when GDMA Rx FIFO is full. 0: Do not stop.", bitOffset: 0, bitWidth: 1, access: read-write}
+      CAM_VSYNC_FILTER_THRES: {description: Filter threshold value for CAM_VSYNC signal., bitOffset: 1, bitWidth: 3, access: read-write}
+      CAM_UPDATE: {description: "1: Update camera registers. This bit is cleared by hardware. 0: Do not care.", bitOffset: 4, bitWidth: 1, access: read-write}
+      CAM_BYTE_ORDER: {description: "1: Invert data byte order, only valid in 16-bit mode. 0: Do not change.", bitOffset: 5, bitWidth: 1, access: read-write}
+      CAM_BIT_ORDER: {description: "1: Change data bit order, change CAM_DATA_in[7:0] to CAM_DATA_in[0:7] in 8-bit mode, and bits[15:0] to bits[0:15] in 16-bit mode. 0: Do not change.", bitOffset: 6, bitWidth: 1, access: read-write}
+      CAM_LINE_INT_EN: {description: "1: Enable to generate LCD_CAM_CAM_HS_INT. 0: Disable.", bitOffset: 7, bitWidth: 1, access: read-write}
+      CAM_VS_EOF_EN: {description: "1: Enable CAM_VSYNC to generate in_suc_eof. 0: in_suc_eof is controlled by LCD_CAM_CAM_REC_DATA_BYTELEN.", bitOffset: 8, bitWidth: 1, access: read-write}
+      CAM_CLKM_DIV_NUM: {description: Integral camera clock divider value., bitOffset: 9, bitWidth: 8, access: read-write}
+      CAM_CLKM_DIV_B: {description: Fractional clock divider numerator value., bitOffset: 17, bitWidth: 6, access: read-write}
+      CAM_CLKM_DIV_A: {description: Fractional clock divider denominator value., bitOffset: 23, bitWidth: 6, access: read-write}
+      CAM_CLK_SEL: {description: "Select camera module source clock. 0: Clock source is disabled. 1: XTAL_CLK. 2: PLL_D2_CLK. 3: PLL_F160M_CLK.", bitOffset: 29, bitWidth: 2, access: read-write}
+  CAM_CTRL1:
+    description: Camera control register
+    addressOffset: 0x8
+    fields:
+      CAM_REC_DATA_BYTELEN: {description: "Configure camera received data byte length. When the length of received data reaches this value + 1, GDMA in_suc_eof_int is triggered.", bitOffset: 0, bitWidth: 16, access: read-write}
+      CAM_LINE_INT_NUM: {description: "Configure line number. When the number of received lines reaches this value + 1, LCD_CAM_CAM_HS_INT is triggered.", bitOffset: 16, bitWidth: 6, access: read-write}
+      CAM_CLK_INV: {description: "1: Invert the input signal CAM_PCLK. 0: Do not invert.", bitOffset: 22, bitWidth: 1, access: read-write}
+      CAM_VSYNC_FILTER_EN: {description: "1: Enable CAM_VSYNC filter function. 0: Bypass.", bitOffset: 23, bitWidth: 1, access: read-write}
+      CAM_2BYTE_EN: {description: "1: The width of input data is 16 bits. 0: The width of input data is 8 bits.", bitOffset: 24, bitWidth: 1, access: read-write}
+      CAM_DE_INV: {description: "CAM_DE invert enable signal, valid in high level.", bitOffset: 25, bitWidth: 1, access: read-write}
+      CAM_HSYNC_INV: {description: "CAM_HSYNC invert enable signal, valid in high level.", bitOffset: 26, bitWidth: 1, access: read-write}
+      CAM_VSYNC_INV: {description: "CAM_VSYNC invert enable signal, valid in high level.", bitOffset: 27, bitWidth: 1, access: read-write}
+      CAM_VH_DE_MODE_EN: {description: "1: Input control signals are CAM_DE and CAM_HSYNC. CAM_VSYNC is 1. 0: Input control signals are CAM_DE and CAM_VSYNC. CAM_HSYNC and CAM_DE are all 1 at the the same time.", bitOffset: 28, bitWidth: 1, access: read-write}
+      CAM_START: {description: Camera module start signal., bitOffset: 29, bitWidth: 1, access: read-write}
+      CAM_RESET: {description: Camera module reset signal., bitOffset: 30, bitWidth: 1, access: write-only}
+      CAM_AFIFO_RESET: {description: Camera Async Rx FIFO reset signal., bitOffset: 31, bitWidth: 1, access: write-only}
+  CAM_RGB_YUV:
+    description: Camera data format conversion register
+    addressOffset: 0xc
+    fields:
+      CAM_CONV_8BITS_DATA_INV: {description: "Swap every two 8-bit input data. 1: Enabled. 0: Disabled.", bitOffset: 21, bitWidth: 1, access: read-write}
+      CAM_CONV_YUV2YUV_MODE: {description: "In YUV-to-YUV mode, 0: data is converted to YUV422 format. 1: data is converted to YUV420 format. 2: data is converted to YUV411 format. 3: disabled. To enable YUV-to-YUV mode, LCD_CAM_CAM_CONV_TRANS_MODE must be set to 1.", bitOffset: 22, bitWidth: 2, access: read-write}
+      CAM_CONV_YUV_MODE: {description: "In YUV-to-YUV mode and YUV-to-RGB mode, LCD_CAM_CAM_CONV_YUV_MODE decides the YUV mode of input data. 0: input data is in YUV422 format. 1: input data is in YUV420 format. 2: input data is in YUV411 format. In RGB-to-YUV mode, 0: data is converted to YUV422 format. 1: data is converted to YUV420 format. 2: data is converted to YUV411 format.", bitOffset: 24, bitWidth: 2, access: read-write}
+      CAM_CONV_PROTOCOL_MODE: {description: "0: BT601. 1: BT709.", bitOffset: 26, bitWidth: 1, access: read-write}
+      CAM_CONV_DATA_OUT_MODE: {description: "Configure color range for output data. 0: limited color range. 1: full color range.", bitOffset: 27, bitWidth: 1, access: read-write}
+      CAM_CONV_DATA_IN_MODE: {description: "Configure color range for input data. 0: limited color range. 1: full color range.", bitOffset: 28, bitWidth: 1, access: read-write}
+      CAM_CONV_MODE_8BITS_ON: {description: "0: 16-bit mode. 1: 8-bit mode.", bitOffset: 29, bitWidth: 1, access: read-write}
+      CAM_CONV_TRANS_MODE: {description: "0: converted to RGB format. 1: converted to YUV format.", bitOffset: 30, bitWidth: 1, access: read-write}
+      CAM_CONV_BYPASS: {description: "0: Bypass converter. 1: Enable converter.", bitOffset: 31, bitWidth: 1, access: read-write}
+  LCD_RGB_YUV:
+    description: LCD data format conversion register
+    addressOffset: 0x10
+    fields:
+      LCD_CONV_8BITS_DATA_INV: {description: "Swap every two 8-bit input data. 1: Enabled. 0: Disabled.", bitOffset: 20, bitWidth: 1, access: read-write}
+      LCD_CONV_YUV2YUV_MODE: {description: "In YUV-to-YUV mode, 0: data is converted to YUV422 format. 1: data is converted to YUV420 format. 2: data is converted to YUV411 format. 3: disabled. To enable YUV-to-YUV mode, LCD_CAM_LCD_CONV_TRANS_MODE must be set to 1.", bitOffset: 22, bitWidth: 2, access: read-write}
+      LCD_CONV_YUV_MODE: {description: "In YUV-to-YUV mode and YUV-to-RGB mode, LCD_CAM_LCD_CONV_YUV_MODE decides the YUV mode of input data. 0: input data is in YUV422 format. 1: input data is in YUV420 format. 2: input data is in YUV411 format. In RGB-to-YUV mode, 0: data is converted to YUV422 format. 1: data is converted to YUV420 format. 2: data is converted to YUV411 format.", bitOffset: 24, bitWidth: 2, access: read-write}
+      LCD_CONV_PROTOCOL_MODE: {description: "0: BT601. 1: BT709.", bitOffset: 26, bitWidth: 1, access: read-write}
+      LCD_CONV_DATA_OUT_MODE: {description: "Configure color range for output data. 0: limited color range. 1: full color range.", bitOffset: 27, bitWidth: 1, access: read-write}
+      LCD_CONV_DATA_IN_MODE: {description: "Configure color range for input data. 0: limited color range. 1: full color range.", bitOffset: 28, bitWidth: 1, access: read-write}
+      LCD_CONV_MODE_8BITS_ON: {description: "0: 16-bit mode. 1: 8-bit mode.", bitOffset: 29, bitWidth: 1, access: read-write}
+      LCD_CONV_TRANS_MODE: {description: "0: converted to RGB format. 1: converted to YUV format.", bitOffset: 30, bitWidth: 1, access: read-write}
+      LCD_CONV_BYPASS: {description: "0: Bypass converter. 1: Enable converter.", bitOffset: 31, bitWidth: 1, access: read-write}
+  LCD_USER:
+    description: LCD user configuration register
+    addressOffset: 0x14
+    fields:
+      LCD_DOUT_CYCLELEN: {description: "Configure the cycles for DOUT phase of LCD module. The cycles = this value + 1.", bitOffset: 0, bitWidth: 13, access: read-write}
+      LCD_ALWAYS_OUT_EN: {description: "LCD continues outputting data when LCD is in DOUT phase, till LCD_CAM_LCD_START is cleared or LCD_CAM_LCD_RESET is set.", bitOffset: 13, bitWidth: 1, access: read-write}
+      LCD_8BITS_ORDER: {description: "1: Swap every two data bytes, valid in 8-bit mode. 0: Do not swap.", bitOffset: 19, bitWidth: 1, access: read-write}
+      LCD_UPDATE: {description: "1: Update LCD registers. This bit is cleared by hardware. 0: Do not care.", bitOffset: 20, bitWidth: 1, access: read-write}
+      LCD_BIT_ORDER: {description: "1: Change data bit order. Change LCD_DATA_out[7:0] to LCD_DATA_out[0:7] in 8-bit mode, and bits[15:0] to bits[0:15] in 16-bit mode. 0: Do not change.", bitOffset: 21, bitWidth: 1, access: read-write}
+      LCD_BYTE_ORDER: {description: "1: Invert data byte order, only valid in 16-bit mode. 0: Do not invert.", bitOffset: 22, bitWidth: 1, access: read-write}
+      LCD_2BYTE_EN: {description: "1: The width of output LCD data is 16 bits. 0: The width of output LCD data is 8 bits.", bitOffset: 23, bitWidth: 1, access: read-write}
+      LCD_DOUT: {description: "1: Be able to send data out in LCD sequence when LCD starts. 0: Disable.", bitOffset: 24, bitWidth: 1, access: read-write}
+      LCD_DUMMY: {description: "1: Enable DUMMY phase in LCD sequence when LCD starts. 0: Disable.", bitOffset: 25, bitWidth: 1, access: read-write}
+      LCD_CMD: {description: "1: Be able to send command in LCD sequence when LCD starts. 0: Disable.", bitOffset: 26, bitWidth: 1, access: read-write}
+      LCD_START: {description: "LCD starts sending data enable signal, valid in high level.", bitOffset: 27, bitWidth: 1, access: read-write}
+      LCD_RESET: {description: Reset LCD module., bitOffset: 28, bitWidth: 1, access: write-only}
+      LCD_DUMMY_CYCLELEN: {description: "Configure DUMMY cycles. DUMMY cycles = this value + 1.", bitOffset: 29, bitWidth: 2, access: read-write}
+      LCD_CMD_2_CYCLE_EN: {description: "The cycle length of command phase. 1: 2 cycles. 0: 1 cycle.", bitOffset: 31, bitWidth: 1, access: read-write}
+  LCD_MISC:
+    description: LCD MISC configuration register
+    addressOffset: 0x18
+    resetValue: 0x22
+    fields:
+      LCD_AFIFO_THRESHOLD_NUM: {description: Set the threshold for Async Tx FIFO full event., bitOffset: 1, bitWidth: 5, access: read-write}
+      LCD_VFK_CYCLELEN: {description: "Configure the setup cycles in LCD non-RGB mode. Setup cycles expected = this value + 1.", bitOffset: 6, bitWidth: 6, access: read-write}
+      LCD_VBK_CYCLELEN: {description: "Configure the hold time cycles in LCD non-RGB mode. Hold cycles expected = this value + 1. %Configure the cycles for vertical back blank region in LCD RGB mode, the cycles = this value + 1. Or configure the hold time cycles in LCD non-RGB mode, the cycles = this value + 1.", bitOffset: 12, bitWidth: 13, access: read-write}
+      LCD_NEXT_FRAME_EN: {description: "1: Send the next frame data when the current frame is sent out. 0: LCD stops when the current frame is sent out.", bitOffset: 25, bitWidth: 1, access: read-write}
+      LCD_BK_EN: {description: "1: Enable blank region when LCD sends data out. 0: No blank region.", bitOffset: 26, bitWidth: 1, access: read-write}
+      LCD_AFIFO_RESET: {description: Async Tx FIFO reset signal., bitOffset: 27, bitWidth: 1, access: write-only}
+      LCD_CD_DATA_SET: {description: "1: LCD_CD = !LCD_CAM_LCD_CD_IDLE_EDGE when LCD is in DOUT phase. 0: LCD_CD = LCD_CAM_LCD_CD_IDLE_EDGE.", bitOffset: 28, bitWidth: 1, access: read-write}
+      LCD_CD_DUMMY_SET: {description: "1: LCD_CD = !LCD_CAM_LCD_CD_IDLE_EDGE when LCD is in DUMMY phase. 0: LCD_CD = LCD_CAM_LCD_CD_IDLE_EDGE.", bitOffset: 29, bitWidth: 1, access: read-write}
+      LCD_CD_CMD_SET: {description: "1: LCD_CD = !LCD_CAM_LCD_CD_IDLE_EDGE when LCD is in CMD phase. 0: LCD_CD = LCD_CAM_LCD_CD_IDLE_EDGE.", bitOffset: 30, bitWidth: 1, access: read-write}
+      LCD_CD_IDLE_EDGE: {description: The default value of LCD_CD., bitOffset: 31, bitWidth: 1, access: read-write}
+  LCD_CTRL:
+    description: LCD signal configuration register
+    addressOffset: 0x1c
+    fields:
+      LCD_HB_FRONT: {description: It is the horizontal blank front porch of a frame., bitOffset: 0, bitWidth: 11, access: read-write}
+      LCD_VA_HEIGHT: {description: It is the vertical active height of a frame., bitOffset: 11, bitWidth: 10, access: read-write}
+      LCD_VT_HEIGHT: {description: It is the vertical total height of a frame., bitOffset: 21, bitWidth: 10, access: read-write}
+      LCD_RGB_MODE_EN: {description: "1: Enable RGB mode, and input VSYNC, HSYNC, and DE signals. 0: Disable.", bitOffset: 31, bitWidth: 1, access: read-write}
+  LCD_CTRL1:
+    description: LCD signal configuration register 1
+    addressOffset: 0x20
+    fields:
+      LCD_VB_FRONT: {description: It is the vertical blank front porch of a frame., bitOffset: 0, bitWidth: 8, access: read-write}
+      LCD_HA_WIDTH: {description: It is the horizontal active width of a frame., bitOffset: 8, bitWidth: 12, access: read-write}
+      LCD_HT_WIDTH: {description: It is the horizontal total width of a frame., bitOffset: 20, bitWidth: 12, access: read-write}
+  LCD_CTRL2:
+    description: LCD signal configuration register 2
+    addressOffset: 0x24
+    fields:
+      LCD_VSYNC_WIDTH: {description: It is the width of LCD_VSYNC active pulse in a line., bitOffset: 0, bitWidth: 7, access: read-write}
+      LCD_VSYNC_IDLE_POL: {description: It is the idle value of LCD_VSYNC., bitOffset: 7, bitWidth: 1, access: read-write}
+      LCD_DE_IDLE_POL: {description: It is the idle value of LCD_DE., bitOffset: 8, bitWidth: 1, access: read-write}
+      LCD_HS_BLANK_EN: {description: "1: The pulse of LCD_HSYNC is out in vertical blanking lines in RGB mode. 0: LCD_HSYNC pulse is valid only in active region lines in RGB mode.", bitOffset: 9, bitWidth: 1, access: read-write}
+      LCD_HSYNC_WIDTH: {description: It is the width of LCD_HSYNC active pulse in a line., bitOffset: 16, bitWidth: 7, access: read-write}
+      LCD_HSYNC_IDLE_POL: {description: It is the idle value of LCD_HSYNC., bitOffset: 23, bitWidth: 1, access: read-write}
+      LCD_HSYNC_POSITION: {description: It is the position of LCD_HSYNC active pulse in a line., bitOffset: 24, bitWidth: 8, access: read-write}
+  LCD_CMD_VAL:
+    description: LCD command value configuration register
+    addressOffset: 0x28
+    fields:
+      LCD_CMD_VALUE: {description: The LCD write command value., bitOffset: 0, bitWidth: 32, access: read-write}
+  LCD_DLY_MODE:
+    description: LCD signal delay configuration register
+    addressOffset: 0x30
+    fields:
+      LCD_CD_MODE: {description: "The output LCD_CD is delayed by module clock LCD_CLK. 0: output without delay. 1: delayed by the rising edge of LCD_CLK. 2: delayed by the falling edge of LCD_CLK.", bitOffset: 0, bitWidth: 2, access: read-write}
+      LCD_DE_MODE: {description: "The output LCD_DE is delayed by module clock LCD_CLK. 0: output without delay. 1: delayed by the rising edge of LCD_CLK. 2: delayed by the falling edge of LCD_CLK.", bitOffset: 2, bitWidth: 2, access: read-write}
+      LCD_HSYNC_MODE: {description: "The output LCD_HSYNC is delayed by module clock LCD_CLK. 0: output without delay. 1: delayed by the rising edge of LCD_CLK. 2: delayed by the falling edge of LCD_CLK.", bitOffset: 4, bitWidth: 2, access: read-write}
+      LCD_VSYNC_MODE: {description: "The output LCD_VSYNC is delayed by module clock LCD_CLK. 0: output without delay. 1: delayed by the rising edge of LCD_CLK. 2: delay by the falling edge of LCD_CLK.", bitOffset: 6, bitWidth: 2, access: read-write}
+  LCD_DATA_DOUT_MODE:
+    description: LCD data delay configuration register
+    addressOffset: 0x38
+    fields:
+      DOUT0_MODE: {description: "The output data bit 0 is delayed by module clock LCD_CLK. 0: output without delay. 1: delayed by the rising edge of LCD_CLK. 2: delayed by the falling edge of LCD_CLK.", bitOffset: 0, bitWidth: 2, access: read-write}
+      DOUT1_MODE: {description: "The output data bit 1 is delayed by module clock LCD_CLK. 0: output without delay. 1: delayed by the rising edge of LCD_CLK. 2: delayed by the falling edge of LCD_CLK.", bitOffset: 2, bitWidth: 2, access: read-write}
+      DOUT2_MODE: {description: "The output data bit 2 is delayed by module clock LCD_CLK. 0: output without delay. 1: delayed by the rising edge of LCD_CLK. 2: delayed by the falling edge of LCD_CLK.", bitOffset: 4, bitWidth: 2, access: read-write}
+      DOUT3_MODE: {description: "The output data bit 3 is delayed by module clock LCD_CLK. 0: output without delay. 1: delayed by the rising edge of LCD_CLK. 2: delayed by the falling edge of LCD_CLK.", bitOffset: 6, bitWidth: 2, access: read-write}
+      DOUT4_MODE: {description: "The output data bit 4 is delayed by module clock LCD_CLK. 0: output without delay. 1: delayed by the rising edge of LCD_CLK. 2: delayed by the falling edge of LCD_CLK.", bitOffset: 8, bitWidth: 2, access: read-write}
+      DOUT5_MODE: {description: "The output data bit 5 is delayed by module clock LCD_CLK. 0: output without delay. 1: delayed by the rising edge of LCD_CLK. 2: delayed by the falling edge of LCD_CLK.", bitOffset: 10, bitWidth: 2, access: read-write}
+      DOUT6_MODE: {description: "The output data bit 6 is delayed by module clock LCD_CLK. 0: output without delay. 1: delayed by the rising edge of LCD_CLK. 2: delayed by the falling edge of LCD_CLK.", bitOffset: 12, bitWidth: 2, access: read-write}
+      DOUT7_MODE: {description: "The output data bit 7 is delayed by module clock LCD_CLK. 0: output without delay. 1: delayed by the rising edge of LCD_CLK. 2: delayed by the falling edge of LCD_CLK.", bitOffset: 14, bitWidth: 2, access: read-write}
+      DOUT8_MODE: {description: "The output data bit 8 is delayed by module clock LCD_CLK. 0: output without delay. 1: delayed by the rising edge of LCD_CLK. 2: delayed by the falling edge of LCD_CLK.", bitOffset: 16, bitWidth: 2, access: read-write}
+      DOUT9_MODE: {description: "The output data bit 9 is delayed by module clock LCD_CLK. 0: output without delay. 1: delayed by the rising edge of LCD_CLK. 2: delayed by the falling edge of LCD_CLK.", bitOffset: 18, bitWidth: 2, access: read-write}
+      DOUT10_MODE: {description: "The output data bit 10 is delayed by module clock LCD_CLK. 0: output without delay. 1: delayed by the rising edge of LCD_CLK. 2: delayed by the falling edge of LCD_CLK.", bitOffset: 20, bitWidth: 2, access: read-write}
+      DOUT11_MODE: {description: "The output data bit 11 is delayed by module clock LCD_CLK. 0: output without delay. 1: delayed by the rising edge of LCD_CLK. 2: delayed by the falling edge of LCD_CLK.", bitOffset: 22, bitWidth: 2, access: read-write}
+      DOUT12_MODE: {description: "The output data bit 12 is delayed by module clock LCD_CLK. 0: output without delay. 1: delayed by the rising edge of LCD_CLK. 2: delayed by the falling edge of LCD_CLK.", bitOffset: 24, bitWidth: 2, access: read-write}
+      DOUT13_MODE: {description: "The output data bit 13 is delayed by module clock LCD_CLK. 0: output without delay. 1: delayed by the rising edge of LCD_CLK. 2: delayed by the falling edge of LCD_CLK.", bitOffset: 26, bitWidth: 2, access: read-write}
+      DOUT14_MODE: {description: "The output data bit 14 is delayed by module clock LCD_CLK. 0: output without delay. 1: delayed by the rising edge of LCD_CLK. 2: delayed by the falling edge of LCD_CLK.", bitOffset: 28, bitWidth: 2, access: read-write}
+      DOUT15_MODE: {description: "The output data bit 15 is delayed by module clock LCD_CLK. 0: output without delay. 1: delayed by the rising edge of LCD_CLK. 2: delayed by the falling edge of LCD_CLK.", bitOffset: 30, bitWidth: 2, access: read-write}
+  LC_DMA_INT_ENA:
+    description: LCD_CAM GDMA interrupt enable register
+    addressOffset: 0x64
+    fields:
+      LCD_VSYNC_INT_ENA: {description: The enable bit for LCD_CAM_LCD_VSYNC_INT interrupt., bitOffset: 0, bitWidth: 1, access: read-write}
+      LCD_TRANS_DONE_INT_ENA: {description: The enable bit for LCD_CAM_LCD_TRANS_DONE_INT interrupt., bitOffset: 1, bitWidth: 1, access: read-write}
+      CAM_VSYNC_INT_ENA: {description: The enable bit for LCD_CAM_CAM_VSYNC_INT interrupt., bitOffset: 2, bitWidth: 1, access: read-write}
+      CAM_HS_INT_ENA: {description: The enable bit for LCD_CAM_CAM_HS_INT interrupt., bitOffset: 3, bitWidth: 1, access: read-write}
+  LC_DMA_INT_RAW:
+    description: LCD_CAM GDMA raw interrupt status register
+    addressOffset: 0x68
+    access: read-only
+    fields:
+      LCD_VSYNC_INT_RAW: {description: The raw bit for LCD_CAM_LCD_VSYNC_INT interrupt., bitOffset: 0, bitWidth: 1, access: read-only}
+      LCD_TRANS_DONE_INT_RAW: {description: The raw bit for LCD_CAM_LCD_TRANS_DONE_INT interrupt., bitOffset: 1, bitWidth: 1, access: read-only}
+      CAM_VSYNC_INT_RAW: {description: The raw bit for LCD_CAM_CAM_VSYNC_INT interrupt., bitOffset: 2, bitWidth: 1, access: read-only}
+      CAM_HS_INT_RAW: {description: The raw bit for LCD_CAM_CAM_HS_INT interrupt., bitOffset: 3, bitWidth: 1, access: read-only}
+  LC_DMA_INT_ST:
+    description: LCD_CAM GDMA masked interrupt status register
+    addressOffset: 0x6c
+    access: read-only
+    fields:
+      LCD_VSYNC_INT_ST: {description: The status bit for LCD_CAM_LCD_VSYNC_INT interrupt., bitOffset: 0, bitWidth: 1, access: read-only}
+      LCD_TRANS_DONE_INT_ST: {description: The status bit for LCD_CAM_LCD_TRANS_DONE_INT interrupt., bitOffset: 1, bitWidth: 1, access: read-only}
+      CAM_VSYNC_INT_ST: {description: The status bit for LCD_CAM_CAM_VSYNC_INT interrupt., bitOffset: 2, bitWidth: 1, access: read-only}
+      CAM_HS_INT_ST: {description: The status bit for LCD_CAM_CAM_HS_INT interrupt., bitOffset: 3, bitWidth: 1, access: read-only}
+  LC_DMA_INT_CLR:
+    description: LCD_CAM GDMA interrupt clear register
+    addressOffset: 0x70
+    access: write-only
+    fields:
+      LCD_VSYNC_INT_CLR: {description: The clear bit for LCD_CAM_LCD_VSYNC_INT interrupt., bitOffset: 0, bitWidth: 1, access: write-only}
+      LCD_TRANS_DONE_INT_CLR: {description: The clear bit for LCD_CAM_LCD_TRANS_DONE_INT interrupt., bitOffset: 1, bitWidth: 1, access: write-only}
+      CAM_VSYNC_INT_CLR: {description: The clear bit for LCD_CAM_CAM_VSYNC_INT interrupt., bitOffset: 2, bitWidth: 1, access: write-only}
+      CAM_HS_INT_CLR: {description: The clear bit for LCD_CAM_CAM_HS_INT interrupt., bitOffset: 3, bitWidth: 1, access: write-only}
+  LC_REG_DATE:
+    description: Version control register
+    addressOffset: 0xfc
+    resetValue: 0x2003020
+    fields:
+      LC_DATE: {description: Version control register, bitOffset: 0, bitWidth: 28, access: read-write}

@@ -32,6 +32,14 @@ jobs:
           git init -q avr-libc && git -C avr-libc fetch -q --depth 1 "$url" "$commit"
           git -C avr-libc checkout -q FETCH_HEAD
           python3 tools/check_avr_libc.py avr-libc build/svd
+      - name: Compare with ESP-IDF
+        run: |
+          url=$(jq -r '."esp-idf".url' esp/sources.json)
+          commit=$(jq -r '."esp-idf".commit' esp/sources.json)
+          git init -q esp-idf && cd esp-idf
+          git sparse-checkout set components/soc/esp32 components/soc/esp32s3 components/soc/esp32c3
+          git fetch -q --depth 1 --filter=blob:none "$url" "$commit" && git checkout -q FETCH_HEAD
+          cd .. && python3 tools/check_esp_idf.py esp-idf build/svd
       - name: Compare with the pico-sdk
         run: |
           url=$(jq -r '."pico-sdk".url' rp/sources.json)
@@ -90,4 +98,4 @@ jobs:
           key: packs-${{ hashFiles('*/sources.json') }}
       - uses: ./.github/actions/tools
       - run: python3 tools/import_avr.py --check
-      - run: python3 tools/import_svd.py --check cortexm nrf52 nxp rp samd stm32
+      - run: python3 tools/import_svd.py --check cortexm esp nrf52 nxp rp samd stm32

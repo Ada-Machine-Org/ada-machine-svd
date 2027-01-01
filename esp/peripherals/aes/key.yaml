@@ -1,0 +1,84 @@
+# SPDX-License-Identifier: Apache-2.0
+# Made by tools/import_svd.py. Do not edit: corrections go into patches/.
+_add:
+  KEY[%s]:
+    dim: 8
+    dimIncrement: 0x4
+    description: "AES key register %s"
+    addressOffset: 0x0
+    fields:
+      KEY: {description: Stores AES keys., bitOffset: 0, bitWidth: 32, access: read-write}
+  TEXT_IN[%s]:
+    dim: 4
+    dimIncrement: 0x4
+    description: "Source data register %s"
+    addressOffset: 0x20
+    fields:
+      TEXT_IN: {description: Stores the source data when the AES accelerator operates in the Typical AES working mode., bitOffset: 0, bitWidth: 32, access: read-write}
+  TEXT_OUT[%s]:
+    dim: 4
+    dimIncrement: 0x4
+    description: "Result data register %s"
+    addressOffset: 0x30
+    fields:
+      TEXT_OUT: {description: Stores the result data when the AES accelerator operates in the Typical AES working mode., bitOffset: 0, bitWidth: 32, access: read-write}
+  MODE:
+    description: AES Mode register
+    addressOffset: 0x40
+    fields:
+      MODE: {description: Defines the key length and the encryption/decryption of the AES accelerator., bitOffset: 0, bitWidth: 3, access: read-write}
+  TRIGGER:
+    description: AES trigger register
+    addressOffset: 0x48
+    access: write-only
+    fields:
+      TRIGGER: {description: Set this bit to 1 to start AES calculation., bitOffset: 0, bitWidth: 1, access: write-only}
+  STATE:
+    description: AES state register
+    addressOffset: 0x4c
+    access: read-only
+    fields:
+      STATE: {description: "Stores the working status of the AES accelerator. For typical AES, 0: idle, 1: busy. For DMA-AES, 0: idle, 1: busy, 2: calculation_done.", bitOffset: 0, bitWidth: 2, access: read-only}
+  DMA_ENABLE:
+    description: AES accelerator working mode register
+    addressOffset: 0x90
+    fields:
+      DMA_ENABLE: {description: "Defines the working mode of the AES accelerator. 1'b0: typical AES working mode, 1'b1: DMA-AES working mode.", bitOffset: 0, bitWidth: 1, access: read-write}
+  BLOCK_MODE:
+    description: AES cipher block mode register
+    addressOffset: 0x94
+    fields:
+      BLOCK_MODE: {description: "Defines the block cipher mode of the AES accelerator operating under the DMA-AES working mode. 0x0: ECB, 0x1: CBC, 0x2: OFB, 0x3: CTR, 0x4: CFB-8, 0x5: CFB-128, 0x6: reserved, 0x7: reserved.", bitOffset: 0, bitWidth: 3, access: read-write}
+  BLOCK_NUM:
+    description: AES block number register
+    addressOffset: 0x98
+    fields:
+      BLOCK_NUM: {description: Stores the Block Number of plaintext or ciphertext when the AES accelerator operates under the DMA-AES working mode., bitOffset: 0, bitWidth: 32, access: read-write}
+  INC_SEL:
+    description: Standard incrementing function configure register
+    addressOffset: 0x9c
+    fields:
+      INC_SEL: {description: Defines the Standard Incrementing Function for CTR block operation. Set this bit to 0 or 1 to choose INC32 or INC128., bitOffset: 0, bitWidth: 1, access: read-write}
+  CONTINUE:
+    description: AES continue register
+    addressOffset: 0xa8
+    access: write-only
+    fields:
+      CONTINUE: {description: Set this bit to 1 to continue GCM operation., bitOffset: 0, bitWidth: 1, access: write-only}
+  INT_CLR:
+    description: AES Interrupt clear register
+    addressOffset: 0xac
+    access: write-only
+    fields:
+      INT_CLEAR: {description: Set this bit to 1 to clear AES interrupt., bitOffset: 0, bitWidth: 1, access: write-only}
+  INT_ENA:
+    description: DMA-AES Interrupt enable register
+    addressOffset: 0xb0
+    fields:
+      INT_ENA: {description: Set this bit to 1 to enable AES interrupt and 0 to disable interrupt. This field is only effective for DMA-AES operation., bitOffset: 0, bitWidth: 1, access: read-write}
+  DMA_EXIT:
+    description: AES-DMA exit config
+    addressOffset: 0xb8
+    access: write-only
+    fields:
+      DMA_EXIT: {description: Set this bit to 1 to exit AES operation. This field is only effective for DMA-AES operation., bitOffset: 0, bitWidth: 1, access: write-only}

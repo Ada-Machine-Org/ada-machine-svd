@@ -1,0 +1,23 @@
+# SPDX-License-Identifier: Apache-2.0
+# Made by tools/import_svd.py. Do not edit: corrections go into patches/.
+_add:
+  IV_MEM[%s]: {dim: 4, dimIncrement: 0x4, description: The memory that stores initialization vector, addressOffset: 0x50}
+  H_MEM[%s]: {dim: 4, dimIncrement: 0x4, description: The memory that stores GCM hash subkey, addressOffset: 0x60}
+  J0_MEM[%s]: {dim: 4, dimIncrement: 0x4, description: The memory that stores J0, addressOffset: 0x70}
+  T0_MEM[%s]: {dim: 4, dimIncrement: 0x4, description: The memory that stores T0, addressOffset: 0x80}
+  AAD_BLOCK_NUM:
+    description: Additional Authential Data block number register
+    addressOffset: 0xa0
+    fields:
+      AAD_BLOCK_NUM: {description: Those bits stores the number of AAD block., bitOffset: 0, bitWidth: 32, access: read-write}
+  REMAINDER_BIT_NUM:
+    description: AES remainder bit number register
+    addressOffset: 0xa4
+    fields:
+      REMAINDER_BIT_NUM: {description: Those bits stores the number of remainder bit., bitOffset: 0, bitWidth: 7, access: read-write}
+  DATE:
+    description: AES version control register
+    addressOffset: 0xb4
+    resetValue: 0x20191210
+    fields:
+      DATE: {description: This bits stores the version information of AES., bitOffset: 0, bitWidth: 30, access: read-write}

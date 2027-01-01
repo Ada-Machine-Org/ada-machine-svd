@@ -1,0 +1,25 @@
+# SPDX-License-Identifier: Apache-2.0
+# source: ESP-IDF v5.5.2 (30aaf645): hal/uart_ll.h, hal/i2c_ll.h and hal/twai_ll.h. They read the FIFOs of the UART
+#   and of I2C through these fields, and say "Reading the ALC register rearms the Arbitration Lost Interrupt" and the
+#   same of the ECC register. twai_ll_get_and_clear_intrs only reads the interrupt register.
+# status: unverified
+# owner: Ada-Machine-Org
+# devices: esp32 esp32s3 esp32c3
+"UART?":
+  FIFO:
+    _modify:
+      RXFIFO_RD_BYTE: {readAction: modify}
+I2C0:
+  DATA:
+    _modify:
+      FIFO_RDATA: {readAction: modify}
+TWAI0:
+  INT_RAW:
+    _modify:
+      "*": {readAction: clear}
+  ARB_LOST_CAP:
+    _modify:
+      "*": {readAction: modifyExternal}
+  ERR_CODE_CAP:
+    _modify:
+      "*": {readAction: modifyExternal}

@@ -1,0 +1,135 @@
+# SPDX-License-Identifier: Apache-2.0
+# Made by tools/import_svd.py. Do not edit: corrections go into patches/.
+_add:
+  U%s_CONF0:
+    dim: 8
+    dimIncrement: 0xc
+    dimIndex: "0-7"
+    addressOffset: 0x0
+    resetValue: 0x3c10
+    fields:
+      FILTER_THRES: {description: This register is used to filter pluse whose width is smaller than this value for unit0., bitOffset: 0, bitWidth: 10, access: read-write}
+      FILTER_EN: {description: This is the enable bit for filtering input signals for unit0., bitOffset: 10, bitWidth: 1, access: read-write}
+      THR_ZERO_EN: {description: "This is the enable bit for comparing unit0's count with 0 value.", bitOffset: 11, bitWidth: 1, access: read-write}
+      THR_H_LIM_EN: {description: "This is the enable bit for comparing unit0's count with thr_h_lim value.", bitOffset: 12, bitWidth: 1, access: read-write}
+      THR_L_LIM_EN: {description: "This is the enable bit for comparing unit0's count with thr_l_lim value.", bitOffset: 13, bitWidth: 1, access: read-write}
+      THR_THRES0_EN: {description: "This is the enable bit for comparing unit0's count with thres0 value.", bitOffset: 14, bitWidth: 1, access: read-write}
+      THR_THRES1_EN: {description: "This is the enable bit for comparing unit0's count with thres1 value .", bitOffset: 15, bitWidth: 1, access: read-write}
+      CH0_NEG_MODE: {description: "This register is used to control the mode of channel0's input negedge signal for unit0. 2'd1: increase at the negedge of input signal 2'd2:decrease at the negedge of input signal others:forbidden", bitOffset: 16, bitWidth: 2, access: read-write}
+      CH0_POS_MODE: {description: "This register is used to control the mode of channel0's input posedge signal for unit0. 2'd1: increase at the posedge of input signal 2'd2:decrease at the posedge of input signal others:forbidden", bitOffset: 18, bitWidth: 2, access: read-write}
+      CH0_HCTRL_MODE: {description: "This register is used to control the mode of channel0's high control signal for unit0. 2'd0:increase when control signal is low 2'd1: decrease when control signal is high others:forbidden", bitOffset: 20, bitWidth: 2, access: read-write}
+      CH0_LCTRL_MODE: {description: "This register is used to control the mode of channel0's low control signal for unit0. 2'd0:increase when control signal is low 2'd1: decrease when control signal is high others:forbidden", bitOffset: 22, bitWidth: 2, access: read-write}
+      CH1_NEG_MODE: {description: "This register is used to control the mode of channel1's input negedge signal for unit0. 2'd1: increase at the negedge of input signal 2'd2:decrease at the negedge of input signal others:forbidden", bitOffset: 24, bitWidth: 2, access: read-write}
+      CH1_POS_MODE: {description: "This register is used to control the mode of channel1's input posedge signal for unit0. 2'd1: increase at the posedge of input signal 2'd2:decrease at the posedge of input signal others:forbidden", bitOffset: 26, bitWidth: 2, access: read-write}
+      CH1_HCTRL_MODE: {description: "This register is used to control the mode of channel1's high control signal for unit0. 2'd0:increase when control signal is low 2'd1: decrease when control signal is high others:forbidden", bitOffset: 28, bitWidth: 2, access: read-write}
+      CH1_LCTRL_MODE: {description: "This register is used to control the mode of channel1's low control signal for unit0. 2'd0:increase when control signal is low 2'd1: decrease when control signal is high others:forbidden", bitOffset: 30, bitWidth: 2, access: read-write}
+  U%s_CONF1:
+    dim: 8
+    dimIncrement: 0xc
+    dimIndex: "0-7"
+    addressOffset: 0x4
+    fields:
+      CNT_THRES0: {description: This register is used to configure thres0 value for unit0., bitOffset: 0, bitWidth: 16, access: read-write}
+      CNT_THRES1: {description: This register is used to configure thres1 value for unit0., bitOffset: 16, bitWidth: 16, access: read-write}
+  U%s_CONF2:
+    dim: 8
+    dimIncrement: 0xc
+    dimIndex: "0-7"
+    addressOffset: 0x8
+    fields:
+      CNT_H_LIM: {description: This register is used to configure thr_h_lim value for unit0., bitOffset: 0, bitWidth: 16, access: read-write}
+      CNT_L_LIM: {description: This register is used to confiugre thr_l_lim value for unit0., bitOffset: 16, bitWidth: 16, access: read-write}
+  U%s_CNT:
+    dim: 8
+    dimIncrement: 0x4
+    dimIndex: "0-7"
+    addressOffset: 0x60
+    access: read-only
+    fields:
+      CNT: {description: This register stores the current pulse count value for unit0., bitOffset: 0, bitWidth: 16, access: read-only}
+  INT_RAW:
+    addressOffset: 0x80
+    access: read-only
+    fields:
+      CNT_THR_EVENT_U0: {description: This is the interrupt raw bit for channel0 event., bitOffset: 0, bitWidth: 1, access: read-only}
+      CNT_THR_EVENT_U1: {description: This is the interrupt raw bit for channel1 event., bitOffset: 1, bitWidth: 1, access: read-only}
+      CNT_THR_EVENT_U2: {description: This is the interrupt raw bit for channel2 event., bitOffset: 2, bitWidth: 1, access: read-only}
+      CNT_THR_EVENT_U3: {description: This is the interrupt raw bit for channel3 event., bitOffset: 3, bitWidth: 1, access: read-only}
+      CNT_THR_EVENT_U4: {description: This is the interrupt raw bit for channel4 event., bitOffset: 4, bitWidth: 1, access: read-only}
+      CNT_THR_EVENT_U5: {description: This is the interrupt raw bit for channel5 event., bitOffset: 5, bitWidth: 1, access: read-only}
+      CNT_THR_EVENT_U6: {description: This is the interrupt raw bit for channel6 event., bitOffset: 6, bitWidth: 1, access: read-only}
+      CNT_THR_EVENT_U7: {description: This is the interrupt raw bit for channel7 event., bitOffset: 7, bitWidth: 1, access: read-only}
+  INT_ST:
+    addressOffset: 0x84
+    access: read-only
+    fields:
+      CNT_THR_EVENT_U0: {description: This is the interrupt status bit for channel0 event., bitOffset: 0, bitWidth: 1, access: read-only}
+      CNT_THR_EVENT_U1: {description: This is the interrupt status bit for channel1 event., bitOffset: 1, bitWidth: 1, access: read-only}
+      CNT_THR_EVENT_U2: {description: This is the interrupt status bit for channel2 event., bitOffset: 2, bitWidth: 1, access: read-only}
+      CNT_THR_EVENT_U3: {description: This is the interrupt status bit for channel3 event., bitOffset: 3, bitWidth: 1, access: read-only}
+      CNT_THR_EVENT_U4: {description: This is the interrupt status bit for channel4 event., bitOffset: 4, bitWidth: 1, access: read-only}
+      CNT_THR_EVENT_U5: {description: This is the interrupt status bit for channel5 event., bitOffset: 5, bitWidth: 1, access: read-only}
+      CNT_THR_EVENT_U6: {description: This is the interrupt status bit for channel6 event., bitOffset: 6, bitWidth: 1, access: read-only}
+      CNT_THR_EVENT_U7: {description: This is the interrupt status bit for channel7 event., bitOffset: 7, bitWidth: 1, access: read-only}
+  INT_ENA:
+    addressOffset: 0x88
+    fields:
+      CNT_THR_EVENT_U0: {description: This is the interrupt enable bit for channel0 event., bitOffset: 0, bitWidth: 1, access: read-write}
+      CNT_THR_EVENT_U1: {description: This is the interrupt enable bit for channel1 event., bitOffset: 1, bitWidth: 1, access: read-write}
+      CNT_THR_EVENT_U2: {description: This is the interrupt enable bit for channel2 event., bitOffset: 2, bitWidth: 1, access: read-write}
+      CNT_THR_EVENT_U3: {description: This is the interrupt enable bit for channel3 event., bitOffset: 3, bitWidth: 1, access: read-write}
+      CNT_THR_EVENT_U4: {description: This is the interrupt enable bit for channel4 event., bitOffset: 4, bitWidth: 1, access: read-write}
+      CNT_THR_EVENT_U5: {description: This is the interrupt enable bit for channel5 event., bitOffset: 5, bitWidth: 1, access: read-write}
+      CNT_THR_EVENT_U6: {description: This is the interrupt enable bit for channel6 event., bitOffset: 6, bitWidth: 1, access: read-write}
+      CNT_THR_EVENT_U7: {description: This is the interrupt enable bit for channel7 event., bitOffset: 7, bitWidth: 1, access: read-write}
+  INT_CLR:
+    addressOffset: 0x8c
+    access: write-only
+    fields:
+      CNT_THR_EVENT_U0: {description: Set this bit to clear channel0 event interrupt., bitOffset: 0, bitWidth: 1, access: write-only}
+      CNT_THR_EVENT_U1: {description: Set this bit to clear channel1 event interrupt., bitOffset: 1, bitWidth: 1, access: write-only}
+      CNT_THR_EVENT_U2: {description: Set this bit to clear channel2 event interrupt., bitOffset: 2, bitWidth: 1, access: write-only}
+      CNT_THR_EVENT_U3: {description: Set this bit to clear channel3 event interrupt., bitOffset: 3, bitWidth: 1, access: write-only}
+      CNT_THR_EVENT_U4: {description: Set this bit to clear channel4 event interrupt., bitOffset: 4, bitWidth: 1, access: write-only}
+      CNT_THR_EVENT_U5: {description: Set this bit to clear channel5 event interrupt., bitOffset: 5, bitWidth: 1, access: write-only}
+      CNT_THR_EVENT_U6: {description: Set this bit to clear channel6 event interrupt., bitOffset: 6, bitWidth: 1, access: write-only}
+      CNT_THR_EVENT_U7: {description: Set this bit to clear channel7 event interrupt., bitOffset: 7, bitWidth: 1, access: write-only}
+  U%s_STATUS:
+    dim: 8
+    dimIncrement: 0x4
+    dimIndex: "0-7"
+    addressOffset: 0x90
+    fields:
+      CORE_STATUS_U0: {bitOffset: 0, bitWidth: 32, access: read-only}
+      ZERO_MODE: {bitOffset: 0, bitWidth: 2, access: read-write}
+      THRES1: {bitOffset: 2, bitWidth: 1, access: read-write}
+      THRES0: {bitOffset: 3, bitWidth: 1, access: read-write}
+      L_LIM: {bitOffset: 4, bitWidth: 1, access: read-write}
+      H_LIM: {bitOffset: 5, bitWidth: 1, access: read-write}
+      ZERO: {bitOffset: 6, bitWidth: 1, access: read-write}
+  CTRL:
+    addressOffset: 0xb0
+    resetValue: 0x5555
+    fields:
+      CNT_RST_U0: {description: "Set this bit to clear unit0's counter.", bitOffset: 0, bitWidth: 1, access: read-write}
+      CNT_PAUSE_U0: {description: "Set this bit to pause unit0's counter.", bitOffset: 1, bitWidth: 1, access: read-write}
+      CNT_RST_U1: {description: "Set this bit to clear unit1's counter.", bitOffset: 2, bitWidth: 1, access: read-write}
+      CNT_PAUSE_U1: {description: "Set this bit to pause unit1's counter.", bitOffset: 3, bitWidth: 1, access: read-write}
+      CNT_RST_U2: {description: "Set this bit to clear unit2's counter.", bitOffset: 4, bitWidth: 1, access: read-write}
+      CNT_PAUSE_U2: {description: "Set this bit to pause unit2's counter.", bitOffset: 5, bitWidth: 1, access: read-write}
+      CNT_RST_U3: {description: "Set this bit to clear unit3's counter.", bitOffset: 6, bitWidth: 1, access: read-write}
+      CNT_PAUSE_U3: {description: "Set this bit to pause unit3's counter.", bitOffset: 7, bitWidth: 1, access: read-write}
+      CNT_RST_U4: {description: "Set this bit to clear unit4's counter.", bitOffset: 8, bitWidth: 1, access: read-write}
+      CNT_PAUSE_U4: {description: "Set this bit to pause unit4's counter.", bitOffset: 9, bitWidth: 1, access: read-write}
+      CNT_RST_U5: {description: "Set this bit to clear unit5's counter.", bitOffset: 10, bitWidth: 1, access: read-write}
+      CNT_PAUSE_U5: {description: "Set this bit to pause unit5's counter.", bitOffset: 11, bitWidth: 1, access: read-write}
+      CNT_RST_U6: {description: "Set this bit to clear unit6's counter.", bitOffset: 12, bitWidth: 1, access: read-write}
+      CNT_PAUSE_U6: {description: "Set this bit to pause unit6's counter.", bitOffset: 13, bitWidth: 1, access: read-write}
+      CNT_RST_U7: {description: "Set this bit to clear unit7's counter.", bitOffset: 14, bitWidth: 1, access: read-write}
+      CNT_PAUSE_U7: {description: "Set this bit to pause unit7's counter.", bitOffset: 15, bitWidth: 1, access: read-write}
+      CLK_EN: {bitOffset: 16, bitWidth: 1, access: read-write}
+  DATE:
+    addressOffset: 0xfc
+    resetValue: 0x14122600
+    fields:
+      DATE: {bitOffset: 0, bitWidth: 32, access: read-write}

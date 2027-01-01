@@ -1,0 +1,40 @@
+# SPDX-License-Identifier: Apache-2.0
+# Made by tools/import_svd.py. Do not edit: corrections go into patches/.
+_add:
+  RX_CONF:
+    description: I2S RX configure register
+    addressOffset: 0x20
+    resetValue: 0x9600
+    fields:
+      RX_RESET: {description: Set this bit to reset receiver, bitOffset: 0, bitWidth: 1, access: write-only}
+      RX_FIFO_RESET: {description: Set this bit to reset Rx AFIFO, bitOffset: 1, bitWidth: 1, access: write-only}
+      RX_START: {description: Set this bit to start receiving data, bitOffset: 2, bitWidth: 1, access: read-write}
+      RX_SLAVE_MOD: {description: Set this bit to enable slave receiver mode, bitOffset: 3, bitWidth: 1, access: read-write}
+      RX_MONO: {description: Set this bit to enable receiver in mono mode, bitOffset: 5, bitWidth: 1, access: read-write}
+      RX_BIG_ENDIAN: {description: "I2S Rx byte endian, 1: low addr value to high addr. 0: low addr with low addr value.", bitOffset: 7, bitWidth: 1, access: read-write}
+      RX_UPDATE: {description: Set 1 to update I2S RX registers from APB clock domain to I2S RX clock domain. This bit will be cleared by hardware after update register done., bitOffset: 8, bitWidth: 1, access: read-write}
+      RX_MONO_FST_VLD: {description: "1: The first channel data value is valid in I2S RX mono mode. 0: The second channel data value is valid in I2S RX mono mode.", bitOffset: 9, bitWidth: 1, access: read-write}
+      RX_PCM_CONF: {description: "I2S RX compress/decompress configuration bit. & 0 (atol): A-Law decompress, 1 (ltoa) : A-Law compress, 2 (utol) : u-Law decompress, 3 (ltou) : u-Law compress. &", bitOffset: 10, bitWidth: 2, access: read-write}
+      RX_PCM_BYPASS: {description: Set this bit to bypass Compress/Decompress module for received data., bitOffset: 12, bitWidth: 1, access: read-write}
+      RX_STOP_MODE: {description: "0 : I2S Rx only stop when reg_rx_start is cleared. 1: Stop when reg_rx_start is 0 or in_suc_eof is 1. 2: Stop I2S RX when reg_rx_start is 0 or RX FIFO is full.", bitOffset: 13, bitWidth: 2, access: read-write}
+      RX_LEFT_ALIGN: {description: "1: I2S RX left alignment mode. 0: I2S RX right alignment mode.", bitOffset: 15, bitWidth: 1, access: read-write}
+      RX_24_FILL_EN: {description: "1: store 24 channel bits to 32 bits. 0:store 24 channel bits to 24 bits.", bitOffset: 16, bitWidth: 1, access: read-write}
+      RX_WS_IDLE_POL: {description: "0: WS should be 0 when receiving left channel data, and WS is 1in right channel. 1: WS should be 1 when receiving left channel data, and WS is 0in right channel.", bitOffset: 17, bitWidth: 1, access: read-write}
+      RX_BIT_ORDER: {description: "I2S Rx bit endian. 1:small endian, the LSB is received first. 0:big endian, the MSB is received first.", bitOffset: 18, bitWidth: 1, access: read-write}
+      RX_TDM_EN: {description: "1: Enable I2S TDM Rx mode . 0: Disable.", bitOffset: 19, bitWidth: 1, access: read-write}
+      RX_PDM_EN: {description: "1: Enable I2S PDM Rx mode . 0: Disable.", bitOffset: 20, bitWidth: 1, access: read-write}
+  RX_TIMING:
+    description: I2S RX timing control register
+    addressOffset: 0x58
+    fields:
+      RX_SD_IN_DM: {description: "The delay mode of I2S Rx SD input signal. 0: bypass. 1: delay by pos edge. 2: delay by neg edge. 3: not used.", bitOffset: 0, bitWidth: 2, access: read-write}
+      RX_WS_OUT_DM: {description: "The delay mode of I2S Rx WS output signal. 0: bypass. 1: delay by pos edge. 2: delay by neg edge. 3: not used.", bitOffset: 16, bitWidth: 2, access: read-write}
+      RX_BCK_OUT_DM: {description: "The delay mode of I2S Rx BCK output signal. 0: bypass. 1: delay by pos edge. 2: delay by neg edge. 3: not used.", bitOffset: 20, bitWidth: 2, access: read-write}
+      RX_WS_IN_DM: {description: "The delay mode of I2S Rx WS input signal. 0: bypass. 1: delay by pos edge. 2: delay by neg edge. 3: not used.", bitOffset: 24, bitWidth: 2, access: read-write}
+      RX_BCK_IN_DM: {description: "The delay mode of I2S Rx BCK input signal. 0: bypass. 1: delay by pos edge. 2: delay by neg edge. 3: not used.", bitOffset: 28, bitWidth: 2, access: read-write}
+  DATE:
+    description: Version control register
+    addressOffset: 0x80
+    resetValue: 0x2007220
+    fields:
+      DATE: {description: I2S version control register, bitOffset: 0, bitWidth: 28, access: read-write}

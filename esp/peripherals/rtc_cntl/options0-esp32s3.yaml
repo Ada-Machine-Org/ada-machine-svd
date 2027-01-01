@@ -1,0 +1,986 @@
+# SPDX-License-Identifier: Apache-2.0
+# Made by tools/import_svd.py. Do not edit: corrections go into patches/.
+_add:
+  OPTIONS0:
+    description: RTC common configure register
+    addressOffset: 0x0
+    resetValue: 0x1c00a000
+    fields:
+      SW_STALL_APPCPU_C0: {description: "{reg_sw_stall_appcpu_c1[5:0], reg_sw_stall_appcpu_c0[1:0]} == 0x86 will stall APP CPU", bitOffset: 0, bitWidth: 2, access: read-write}
+      SW_STALL_PROCPU_C0: {description: "{reg_sw_stall_procpu_c1[5:0], reg_sw_stall_procpu_c0[1:0]} == 0x86 will stall PRO CPU", bitOffset: 2, bitWidth: 2, access: read-write}
+      SW_APPCPU_RST: {description: APP CPU SW reset, bitOffset: 4, bitWidth: 1, access: write-only}
+      SW_PROCPU_RST: {description: PRO CPU SW reset, bitOffset: 5, bitWidth: 1, access: write-only}
+      BB_I2C_FORCE_PD: {description: BB_I2C force power down, bitOffset: 6, bitWidth: 1, access: read-write}
+      BB_I2C_FORCE_PU: {description: BB_I2C force power up, bitOffset: 7, bitWidth: 1, access: read-write}
+      BBPLL_I2C_FORCE_PD: {description: BB_PLL _I2C force power down, bitOffset: 8, bitWidth: 1, access: read-write}
+      BBPLL_I2C_FORCE_PU: {description: BB_PLL_I2C force power up, bitOffset: 9, bitWidth: 1, access: read-write}
+      BBPLL_FORCE_PD: {description: BB_PLL force power down, bitOffset: 10, bitWidth: 1, access: read-write}
+      BBPLL_FORCE_PU: {description: BB_PLL force power up, bitOffset: 11, bitWidth: 1, access: read-write}
+      XTL_FORCE_PD: {description: crystall force power down, bitOffset: 12, bitWidth: 1, access: read-write}
+      XTL_FORCE_PU: {description: crystall force power up, bitOffset: 13, bitWidth: 1, access: read-write}
+      XTL_EN_WAIT: {description: wait bias_sleep and current source wakeup, bitOffset: 14, bitWidth: 4, access: read-write}
+      XTL_FORCE_ISO: {description: No public, bitOffset: 23, bitWidth: 1, access: read-write}
+      PLL_FORCE_ISO: {description: No public, bitOffset: 24, bitWidth: 1, access: read-write}
+      ANALOG_FORCE_ISO: {description: No public, bitOffset: 25, bitWidth: 1, access: read-write}
+      XTL_FORCE_NOISO: {description: No public, bitOffset: 26, bitWidth: 1, access: read-write}
+      PLL_FORCE_NOISO: {description: No public, bitOffset: 27, bitWidth: 1, access: read-write}
+      ANALOG_FORCE_NOISO: {description: No public, bitOffset: 28, bitWidth: 1, access: read-write}
+      DG_WRAP_FORCE_RST: {description: digital wrap force reset in deep sleep, bitOffset: 29, bitWidth: 1, access: read-write}
+      DG_WRAP_FORCE_NORST: {description: digital core force no reset in deep sleep, bitOffset: 30, bitWidth: 1, access: read-write}
+      SW_SYS_RST: {description: SW system reset, bitOffset: 31, bitWidth: 1, access: write-only}
+  SLP_TIMER0:
+    description: configure min sleep time
+    addressOffset: 0x4
+    fields:
+      SLP_VAL_LO: {description: RTC sleep timer low 32 bits, bitOffset: 0, bitWidth: 32, access: read-write}
+  SLP_TIMER1:
+    description: configure sleep time hi
+    addressOffset: 0x8
+    fields:
+      SLP_VAL_HI: {description: RTC sleep timer high 16 bits, bitOffset: 0, bitWidth: 16, access: read-write}
+      MAIN_TIMER_ALARM_EN: {description: timer alarm enable bit, bitOffset: 16, bitWidth: 1, access: write-only}
+  TIME_UPDATE:
+    description: update rtc main timer
+    addressOffset: 0xc
+    fields:
+      TIMER_SYS_STALL: {description: Enable to record system stall time, bitOffset: 27, bitWidth: 1, access: read-write}
+      TIMER_XTL_OFF: {description: Enable to record 40M XTAL OFF time, bitOffset: 28, bitWidth: 1, access: read-write}
+      TIMER_SYS_RST: {description: enable to record system reset time, bitOffset: 29, bitWidth: 1, access: read-write}
+      TIME_UPDATE: {description: "Set 1: to update register with RTC timer", bitOffset: 31, bitWidth: 1, access: write-only}
+  TIME_LOW0:
+    description: read rtc_main timer low bits
+    addressOffset: 0x10
+    access: read-only
+    fields:
+      TIMER_VALUE0_LOW: {description: RTC timer low 32 bits, bitOffset: 0, bitWidth: 32, access: read-only}
+  TIME_HIGH0:
+    description: read rtc_main timer high bits
+    addressOffset: 0x14
+    access: read-only
+    fields:
+      TIMER_VALUE0_HIGH: {description: RTC timer high 16 bits, bitOffset: 0, bitWidth: 16, access: read-only}
+  STATE0:
+    description: configure chip sleep
+    addressOffset: 0x18
+    fields:
+      SW_CPU_INT: {description: rtc software interrupt to main cpu, bitOffset: 0, bitWidth: 1, access: write-only}
+      SLP_REJECT_CAUSE_CLR: {description: clear rtc sleep reject cause, bitOffset: 1, bitWidth: 1, access: write-only}
+      APB2RTC_BRIDGE_SEL: {description: "1: APB to RTC using bridge, 0: APB to RTC using sync", bitOffset: 22, bitWidth: 1, access: read-write}
+      SDIO_ACTIVE_IND: {description: SDIO active indication, bitOffset: 28, bitWidth: 1, access: read-only}
+      SLP_WAKEUP: {description: leep wakeup bit, bitOffset: 29, bitWidth: 1, access: read-write}
+      SLP_REJECT: {description: leep reject bit, bitOffset: 30, bitWidth: 1, access: read-write}
+      SLEEP_EN: {description: sleep enable bit, bitOffset: 31, bitWidth: 1, access: read-write}
+  TIMER1:
+    description: rtc state wait time
+    addressOffset: 0x1c
+    resetValue: 0x28140403
+    fields:
+      CPU_STALL_EN: {description: CPU stall enable bit, bitOffset: 0, bitWidth: 1, access: read-write}
+      CPU_STALL_WAIT: {description: CPU stall wait cycles in fast_clk_rtc, bitOffset: 1, bitWidth: 5, access: read-write}
+      CK8M_WAIT: {description: CK8M wait cycles in slow_clk_rtc, bitOffset: 6, bitWidth: 8, access: read-write}
+      XTL_BUF_WAIT: {description: XTAL wait cycles in slow_clk_rtc, bitOffset: 14, bitWidth: 10, access: read-write}
+      PLL_BUF_WAIT: {description: PLL wait cycles in slow_clk_rtc, bitOffset: 24, bitWidth: 8, access: read-write}
+  TIMER2:
+    description: rtc monitor state delay time
+    addressOffset: 0x20
+    resetValue: 0x1080000
+    fields:
+      ULPCP_TOUCH_START_WAIT: {description: "wait cycles in slow_clk_rtc before ULP-coprocessor / touch controller start to work", bitOffset: 15, bitWidth: 9, access: read-write}
+      MIN_TIME_CK8M_OFF: {description: minimal cycles in slow_clk_rtc for CK8M in power down state, bitOffset: 24, bitWidth: 8, access: read-write}
+  TIMER3:
+    description: No public
+    addressOffset: 0x24
+    resetValue: 0x14160a08
+    fields:
+      WIFI_WAIT_TIMER: {description: No public, bitOffset: 0, bitWidth: 9, access: read-write}
+      WIFI_POWERUP_TIMER: {description: No public, bitOffset: 9, bitWidth: 7, access: read-write}
+      BT_WAIT_TIMER: {description: No public, bitOffset: 16, bitWidth: 9, access: read-write}
+      BT_POWERUP_TIMER: {description: No public, bitOffset: 25, bitWidth: 7, access: read-write}
+  TIMER4:
+    description: No public
+    addressOffset: 0x28
+    resetValue: 0x10200a08
+    fields:
+      WAIT_TIMER: {description: No public, bitOffset: 0, bitWidth: 9, access: read-write}
+      POWERUP_TIMER: {description: No public, bitOffset: 9, bitWidth: 7, access: read-write}
+      DG_WRAP_WAIT_TIMER: {description: No public, bitOffset: 16, bitWidth: 9, access: read-write}
+      DG_WRAP_POWERUP_TIMER: {description: No public, bitOffset: 25, bitWidth: 7, access: read-write}
+  TIMER5:
+    description: configure min sleep time
+    addressOffset: 0x2c
+    resetValue: 0x8000
+    fields:
+      MIN_SLP_VAL: {description: minimal sleep cycles in slow_clk_rtc, bitOffset: 8, bitWidth: 8, access: read-write}
+  TIMER6:
+    description: No public
+    addressOffset: 0x30
+    resetValue: 0x10200a08
+    fields:
+      CPU_TOP_WAIT_TIMER: {description: No public, bitOffset: 0, bitWidth: 9, access: read-write}
+      CPU_TOP_POWERUP_TIMER: {description: No public, bitOffset: 9, bitWidth: 7, access: read-write}
+      DG_PERI_WAIT_TIMER: {description: No public, bitOffset: 16, bitWidth: 9, access: read-write}
+      DG_PERI_POWERUP_TIMER: {description: No public, bitOffset: 25, bitWidth: 7, access: read-write}
+  ANA_CONF:
+    description: analog configure register
+    addressOffset: 0x34
+    resetValue: 0x440000
+    fields:
+      I2C_RESET_POR_FORCE_PD: {description: force down I2C_RESET_POR, bitOffset: 18, bitWidth: 1, access: read-write}
+      I2C_RESET_POR_FORCE_PU: {description: force on I2C_RESET_POR, bitOffset: 19, bitWidth: 1, access: read-write}
+      GLITCH_RST_EN: {description: enable clk glitch, bitOffset: 20, bitWidth: 1, access: read-write}
+      SAR_I2C_PU: {description: PLLA force power up, bitOffset: 22, bitWidth: 1, access: read-write}
+      ANALOG_TOP_ISO_SLEEP: {description: PLLA force power down, bitOffset: 23, bitWidth: 1, access: read-write}
+      ANALOG_TOP_ISO_MONITOR: {description: PLLA force power up, bitOffset: 24, bitWidth: 1, access: read-write}
+      BBPLL_CAL_SLP_START: {description: start BBPLL calibration during sleep, bitOffset: 25, bitWidth: 1, access: read-write}
+      PVTMON_PU: {description: "1: PVTMON power up, otherwise power down", bitOffset: 26, bitWidth: 1, access: read-write}
+      TXRF_I2C_PU: {description: "1: TXRF_I2C power up, otherwise power down", bitOffset: 27, bitWidth: 1, access: read-write}
+      RFRX_PBUS_PU: {description: "1: RFRX_PBUS power up, otherwise power down", bitOffset: 28, bitWidth: 1, access: read-write}
+      CKGEN_I2C_PU: {description: "1: CKGEN_I2C power up, otherwise power down", bitOffset: 30, bitWidth: 1, access: read-write}
+      PLL_I2C_PU: {description: power on pll i2c, bitOffset: 31, bitWidth: 1, access: read-write}
+  RESET_STATE:
+    description: get reset state
+    addressOffset: 0x38
+    resetValue: 0x3000
+    fields:
+      RESET_CAUSE_PROCPU: {description: reset cause of PRO CPU, bitOffset: 0, bitWidth: 6, access: read-only}
+      RESET_CAUSE_APPCPU: {description: reset cause of APP CPU, bitOffset: 6, bitWidth: 6, access: read-only}
+      APPCPU_STAT_VECTOR_SEL: {description: APP CPU state vector sel, bitOffset: 12, bitWidth: 1, access: read-write}
+      PROCPU_STAT_VECTOR_SEL: {description: PRO CPU state vector sel, bitOffset: 13, bitWidth: 1, access: read-write}
+      RESET_FLAG_PROCPU: {description: PRO CPU reset_flag, bitOffset: 14, bitWidth: 1, access: read-only}
+      RESET_FLAG_APPCPU: {description: APP CPU reset flag, bitOffset: 15, bitWidth: 1, access: read-only}
+      RESET_FLAG_PROCPU_CLR: {description: clear PRO CPU reset_flag, bitOffset: 16, bitWidth: 1, access: write-only}
+      RESET_FLAG_APPCPU_CLR: {description: clear APP CPU reset flag, bitOffset: 17, bitWidth: 1, access: write-only}
+      APPCPU_OCD_HALT_ON_RESET: {description: APPCPU OcdHaltOnReset, bitOffset: 18, bitWidth: 1, access: read-write}
+      PROCPU_OCD_HALT_ON_RESET: {description: PROCPU OcdHaltOnReset, bitOffset: 19, bitWidth: 1, access: read-write}
+      RESET_FLAG_JTAG_PROCPU: {description: jtag reset flag, bitOffset: 20, bitWidth: 1, access: read-only}
+      RESET_FLAG_JTAG_APPCPU: {description: jtag reset flag, bitOffset: 21, bitWidth: 1, access: read-only}
+      RESET_FLAG_JTAG_PROCPU_CLR: {description: clear jtag reset flag, bitOffset: 22, bitWidth: 1, access: write-only}
+      RESET_FLAG_JTAG_APPCPU_CLR: {description: clear jtag reset flag, bitOffset: 23, bitWidth: 1, access: write-only}
+      APP_DRESET_MASK: {description: bypass cpu1 dreset, bitOffset: 24, bitWidth: 1, access: read-write}
+      PRO_DRESET_MASK: {description: bypass cpu0 dreset, bitOffset: 25, bitWidth: 1, access: read-write}
+  WAKEUP_STATE:
+    description: configure wakeup state
+    addressOffset: 0x3c
+    resetValue: 0x60000
+    fields:
+      WAKEUP_ENA: {description: wakeup enable bitmap, bitOffset: 15, bitWidth: 17, access: read-write}
+  INT_ENA_RTC:
+    description: configure rtc interrupt register
+    addressOffset: 0x40
+    fields:
+      SLP_WAKEUP_INT_ENA: {description: enable sleep wakeup interrupt, bitOffset: 0, bitWidth: 1, access: read-write}
+      SLP_REJECT_INT_ENA: {description: enable sleep reject interrupt, bitOffset: 1, bitWidth: 1, access: read-write}
+      SDIO_IDLE_INT_ENA: {description: enable SDIO idle interrupt, bitOffset: 2, bitWidth: 1, access: read-write}
+      WDT_INT_ENA: {description: enable RTC WDT interrupt, bitOffset: 3, bitWidth: 1, access: read-write}
+      TOUCH_SCAN_DONE_INT_ENA: {description: enable touch scan done interrupt, bitOffset: 4, bitWidth: 1, access: read-write}
+      ULP_CP_INT_ENA: {description: enable ULP-coprocessor interrupt, bitOffset: 5, bitWidth: 1, access: read-write}
+      TOUCH_DONE_INT_ENA: {description: enable touch done interrupt, bitOffset: 6, bitWidth: 1, access: read-write}
+      TOUCH_ACTIVE_INT_ENA: {description: enable touch active interrupt, bitOffset: 7, bitWidth: 1, access: read-write}
+      TOUCH_INACTIVE_INT_ENA: {description: enable touch inactive interrupt, bitOffset: 8, bitWidth: 1, access: read-write}
+      BROWN_OUT_INT_ENA: {description: enable brown out interrupt, bitOffset: 9, bitWidth: 1, access: read-write}
+      MAIN_TIMER_INT_ENA: {description: enable RTC main timer interrupt, bitOffset: 10, bitWidth: 1, access: read-write}
+      SARADC1_INT_ENA: {description: enable saradc1 interrupt, bitOffset: 11, bitWidth: 1, access: read-write}
+      TSENS_INT_ENA: {description: enable tsens interrupt, bitOffset: 12, bitWidth: 1, access: read-write}
+      COCPU_INT_ENA: {description: enable riscV cocpu interrupt, bitOffset: 13, bitWidth: 1, access: read-write}
+      SARADC2_INT_ENA: {description: enable saradc2 interrupt, bitOffset: 14, bitWidth: 1, access: read-write}
+      SWD_INT_ENA: {description: enable super watch dog interrupt, bitOffset: 15, bitWidth: 1, access: read-write}
+      XTAL32K_DEAD_INT_ENA: {description: enable xtal32k_dead interrupt, bitOffset: 16, bitWidth: 1, access: read-write}
+      COCPU_TRAP_INT_ENA: {description: enable cocpu trap interrupt, bitOffset: 17, bitWidth: 1, access: read-write}
+      TOUCH_TIMEOUT_INT_ENA: {description: enable touch timeout interrupt, bitOffset: 18, bitWidth: 1, access: read-write}
+      GLITCH_DET_INT_ENA: {description: enbale gitch det interrupt, bitOffset: 19, bitWidth: 1, access: read-write}
+      TOUCH_APPROACH_LOOP_DONE_INT_ENA: {description: touch approach mode loop interrupt, bitOffset: 20, bitWidth: 1, access: read-write}
+  INT_RAW_RTC:
+    description: rtc interrupt register
+    addressOffset: 0x44
+    fields:
+      SLP_WAKEUP_INT_RAW: {description: sleep wakeup interrupt raw, bitOffset: 0, bitWidth: 1, access: read-only}
+      SLP_REJECT_INT_RAW: {description: sleep reject interrupt raw, bitOffset: 1, bitWidth: 1, access: read-only}
+      SDIO_IDLE_INT_RAW: {description: SDIO idle interrupt raw, bitOffset: 2, bitWidth: 1, access: read-only}
+      WDT_INT_RAW: {description: RTC WDT interrupt raw, bitOffset: 3, bitWidth: 1, access: read-only}
+      TOUCH_SCAN_DONE_INT_RAW: {description: enable touch scan done interrupt raw, bitOffset: 4, bitWidth: 1, access: read-only}
+      ULP_CP_INT_RAW: {description: ULP-coprocessor interrupt raw, bitOffset: 5, bitWidth: 1, access: read-only}
+      TOUCH_DONE_INT_RAW: {description: touch interrupt raw, bitOffset: 6, bitWidth: 1, access: read-only}
+      TOUCH_ACTIVE_INT_RAW: {description: touch active interrupt raw, bitOffset: 7, bitWidth: 1, access: read-only}
+      TOUCH_INACTIVE_INT_RAW: {description: touch inactive interrupt raw, bitOffset: 8, bitWidth: 1, access: read-only}
+      BROWN_OUT_INT_RAW: {description: brown out interrupt raw, bitOffset: 9, bitWidth: 1, access: read-only}
+      MAIN_TIMER_INT_RAW: {description: RTC main timer interrupt raw, bitOffset: 10, bitWidth: 1, access: read-only}
+      SARADC1_INT_RAW: {description: saradc1 interrupt raw, bitOffset: 11, bitWidth: 1, access: read-only}
+      TSENS_INT_RAW: {description: tsens interrupt raw, bitOffset: 12, bitWidth: 1, access: read-only}
+      COCPU_INT_RAW: {description: riscV cocpu interrupt raw, bitOffset: 13, bitWidth: 1, access: read-only}
+      SARADC2_INT_RAW: {description: saradc2 interrupt raw, bitOffset: 14, bitWidth: 1, access: read-only}
+      SWD_INT_RAW: {description: super watch dog interrupt raw, bitOffset: 15, bitWidth: 1, access: read-only}
+      XTAL32K_DEAD_INT_RAW: {description: xtal32k dead detection interrupt raw, bitOffset: 16, bitWidth: 1, access: read-only}
+      COCPU_TRAP_INT_RAW: {description: cocpu trap interrupt raw, bitOffset: 17, bitWidth: 1, access: read-only}
+      TOUCH_TIMEOUT_INT_RAW: {description: touch timeout interrupt raw, bitOffset: 18, bitWidth: 1, access: read-only}
+      GLITCH_DET_INT_RAW: {description: glitch_det_interrupt_raw, bitOffset: 19, bitWidth: 1, access: read-only}
+      TOUCH_APPROACH_LOOP_DONE_INT_RAW: {description: touch approach mode loop interrupt raw, bitOffset: 20, bitWidth: 1, access: read-write}
+  INT_ST_RTC:
+    description: rtc interrupt register
+    addressOffset: 0x48
+    access: read-only
+    fields:
+      SLP_WAKEUP_INT_ST: {description: sleep wakeup interrupt state, bitOffset: 0, bitWidth: 1, access: read-only}
+      SLP_REJECT_INT_ST: {description: sleep reject interrupt state, bitOffset: 1, bitWidth: 1, access: read-only}
+      SDIO_IDLE_INT_ST: {description: SDIO idle interrupt state, bitOffset: 2, bitWidth: 1, access: read-only}
+      WDT_INT_ST: {description: RTC WDT interrupt state, bitOffset: 3, bitWidth: 1, access: read-only}
+      TOUCH_SCAN_DONE_INT_ST: {description: enable touch scan done interrupt raw, bitOffset: 4, bitWidth: 1, access: read-only}
+      ULP_CP_INT_ST: {description: ULP-coprocessor interrupt state, bitOffset: 5, bitWidth: 1, access: read-only}
+      TOUCH_DONE_INT_ST: {description: touch done interrupt state, bitOffset: 6, bitWidth: 1, access: read-only}
+      TOUCH_ACTIVE_INT_ST: {description: touch active interrupt state, bitOffset: 7, bitWidth: 1, access: read-only}
+      TOUCH_INACTIVE_INT_ST: {description: touch inactive interrupt state, bitOffset: 8, bitWidth: 1, access: read-only}
+      BROWN_OUT_INT_ST: {description: brown out interrupt state, bitOffset: 9, bitWidth: 1, access: read-only}
+      MAIN_TIMER_INT_ST: {description: RTC main timer interrupt state, bitOffset: 10, bitWidth: 1, access: read-only}
+      SARADC1_INT_ST: {description: saradc1 interrupt state, bitOffset: 11, bitWidth: 1, access: read-only}
+      TSENS_INT_ST: {description: tsens interrupt state, bitOffset: 12, bitWidth: 1, access: read-only}
+      COCPU_INT_ST: {description: riscV cocpu interrupt state, bitOffset: 13, bitWidth: 1, access: read-only}
+      SARADC2_INT_ST: {description: saradc2 interrupt state, bitOffset: 14, bitWidth: 1, access: read-only}
+      SWD_INT_ST: {description: super watch dog interrupt state, bitOffset: 15, bitWidth: 1, access: read-only}
+      XTAL32K_DEAD_INT_ST: {description: xtal32k dead detection interrupt state, bitOffset: 16, bitWidth: 1, access: read-only}
+      COCPU_TRAP_INT_ST: {description: cocpu trap interrupt state, bitOffset: 17, bitWidth: 1, access: read-only}
+      TOUCH_TIMEOUT_INT_ST: {description: Touch timeout interrupt state, bitOffset: 18, bitWidth: 1, access: read-only}
+      GLITCH_DET_INT_ST: {description: glitch_det_interrupt state, bitOffset: 19, bitWidth: 1, access: read-only}
+      TOUCH_APPROACH_LOOP_DONE_INT_ST: {description: touch approach mode loop interrupt state, bitOffset: 20, bitWidth: 1, access: read-only}
+  INT_CLR_RTC:
+    description: rtc interrupt register
+    addressOffset: 0x4c
+    access: write-only
+    fields:
+      SLP_WAKEUP_INT_CLR: {description: Clear sleep wakeup interrupt state, bitOffset: 0, bitWidth: 1, access: write-only}
+      SLP_REJECT_INT_CLR: {description: Clear sleep reject interrupt state, bitOffset: 1, bitWidth: 1, access: write-only}
+      SDIO_IDLE_INT_CLR: {description: Clear SDIO idle interrupt state, bitOffset: 2, bitWidth: 1, access: write-only}
+      WDT_INT_CLR: {description: Clear RTC WDT interrupt state, bitOffset: 3, bitWidth: 1, access: write-only}
+      TOUCH_SCAN_DONE_INT_CLR: {description: clear touch scan done interrupt raw, bitOffset: 4, bitWidth: 1, access: write-only}
+      ULP_CP_INT_CLR: {description: Clear ULP-coprocessor interrupt state, bitOffset: 5, bitWidth: 1, access: write-only}
+      TOUCH_DONE_INT_CLR: {description: Clear touch done interrupt state, bitOffset: 6, bitWidth: 1, access: write-only}
+      TOUCH_ACTIVE_INT_CLR: {description: Clear touch active interrupt state, bitOffset: 7, bitWidth: 1, access: write-only}
+      TOUCH_INACTIVE_INT_CLR: {description: Clear touch inactive interrupt state, bitOffset: 8, bitWidth: 1, access: write-only}
+      BROWN_OUT_INT_CLR: {description: Clear brown out interrupt state, bitOffset: 9, bitWidth: 1, access: write-only}
+      MAIN_TIMER_INT_CLR: {description: Clear RTC main timer interrupt state, bitOffset: 10, bitWidth: 1, access: write-only}
+      SARADC1_INT_CLR: {description: Clear saradc1 interrupt state, bitOffset: 11, bitWidth: 1, access: write-only}
+      TSENS_INT_CLR: {description: Clear tsens interrupt state, bitOffset: 12, bitWidth: 1, access: write-only}
+      COCPU_INT_CLR: {description: Clear riscV cocpu interrupt state, bitOffset: 13, bitWidth: 1, access: write-only}
+      SARADC2_INT_CLR: {description: Clear saradc2 interrupt state, bitOffset: 14, bitWidth: 1, access: write-only}
+      SWD_INT_CLR: {description: Clear super watch dog interrupt state, bitOffset: 15, bitWidth: 1, access: write-only}
+      XTAL32K_DEAD_INT_CLR: {description: Clear RTC WDT interrupt state, bitOffset: 16, bitWidth: 1, access: write-only}
+      COCPU_TRAP_INT_CLR: {description: Clear cocpu trap interrupt state, bitOffset: 17, bitWidth: 1, access: write-only}
+      TOUCH_TIMEOUT_INT_CLR: {description: Clear touch timeout interrupt state, bitOffset: 18, bitWidth: 1, access: write-only}
+      GLITCH_DET_INT_CLR: {description: Clear glitch det interrupt state, bitOffset: 19, bitWidth: 1, access: write-only}
+      TOUCH_APPROACH_LOOP_DONE_INT_CLR: {description: cleartouch approach mode loop interrupt state, bitOffset: 20, bitWidth: 1, access: write-only}
+  STORE0:
+    description: Reserved register
+    addressOffset: 0x50
+    fields:
+      SCRATCH0: {description: Reserved register, bitOffset: 0, bitWidth: 32, access: read-write}
+  STORE1:
+    description: Reserved register
+    addressOffset: 0x54
+    fields:
+      SCRATCH1: {description: Reserved register, bitOffset: 0, bitWidth: 32, access: read-write}
+  STORE2:
+    description: Reserved register
+    addressOffset: 0x58
+    fields:
+      SCRATCH2: {description: Reserved register, bitOffset: 0, bitWidth: 32, access: read-write}
+  STORE3:
+    description: Reserved register
+    addressOffset: 0x5c
+    fields:
+      SCRATCH3: {description: Reserved register, bitOffset: 0, bitWidth: 32, access: read-write}
+  EXT_XTL_CONF:
+    description: Reserved register
+    addressOffset: 0x60
+    resetValue: 0x66c80
+    fields:
+      XTAL32K_WDT_EN: {description: xtal 32k watch dog enable, bitOffset: 0, bitWidth: 1, access: read-write}
+      XTAL32K_WDT_CLK_FO: {description: xtal 32k watch dog clock force on, bitOffset: 1, bitWidth: 1, access: read-write}
+      XTAL32K_WDT_RESET: {description: xtal 32k watch dog sw reset, bitOffset: 2, bitWidth: 1, access: read-write}
+      XTAL32K_EXT_CLK_FO: {description: xtal 32k external xtal clock force on, bitOffset: 3, bitWidth: 1, access: read-write}
+      XTAL32K_AUTO_BACKUP: {description: xtal 32k switch to back up clock when xtal is dead, bitOffset: 4, bitWidth: 1, access: read-write}
+      XTAL32K_AUTO_RESTART: {description: xtal 32k restart xtal when xtal is dead, bitOffset: 5, bitWidth: 1, access: read-write}
+      XTAL32K_AUTO_RETURN: {description: xtal 32k switch back xtal when xtal is restarted, bitOffset: 6, bitWidth: 1, access: read-write}
+      XTAL32K_XPD_FORCE: {description: Xtal 32k xpd control by sw or fsm, bitOffset: 7, bitWidth: 1, access: read-write}
+      ENCKINIT_XTAL_32K: {description: apply an internal clock to help xtal 32k to start, bitOffset: 8, bitWidth: 1, access: read-write}
+      DBUF_XTAL_32K: {description: "0: single-end buffer 1: differential buffer", bitOffset: 9, bitWidth: 1, access: read-write}
+      DGM_XTAL_32K: {description: xtal_32k gm control, bitOffset: 10, bitWidth: 3, access: read-write}
+      DRES_XTAL_32K: {description: DRES_XTAL_32K, bitOffset: 13, bitWidth: 3, access: read-write}
+      XPD_XTAL_32K: {description: XPD_XTAL_32K, bitOffset: 16, bitWidth: 1, access: read-write}
+      DAC_XTAL_32K: {description: DAC_XTAL_32K, bitOffset: 17, bitWidth: 3, access: read-write}
+      WDT_STATE: {description: state of 32k_wdt, bitOffset: 20, bitWidth: 3, access: read-only}
+      XTAL32K_GPIO_SEL: {description: "XTAL_32K sel. 0: external XTAL_32K, 1: CLK from RTC pad X32P_C", bitOffset: 23, bitWidth: 1, access: read-write}
+      XTL_EXT_CTR_LV: {description: "0: power down XTAL at high level, 1: power down XTAL at low level", bitOffset: 30, bitWidth: 1, access: read-write}
+      XTL_EXT_CTR_EN: {description: Reserved register, bitOffset: 31, bitWidth: 1, access: read-write}
+  EXT_WAKEUP_CONF:
+    description: ext wakeup configure
+    addressOffset: 0x64
+    fields:
+      GPIO_WAKEUP_FILTER: {description: enable filter for gpio wakeup event, bitOffset: 29, bitWidth: 1, access: read-write}
+      EXT_WAKEUP0_LV: {description: "0: external wakeup at low level, 1: external wakeup at high level", bitOffset: 30, bitWidth: 1, access: read-write}
+      EXT_WAKEUP1_LV: {description: "0: external wakeup at low level, 1: external wakeup at high level", bitOffset: 31, bitWidth: 1, access: read-write}
+  SLP_REJECT_CONF:
+    description: reject sleep register
+    addressOffset: 0x68
+    fields:
+      SLEEP_REJECT_ENA: {description: sleep reject enable, bitOffset: 12, bitWidth: 18, access: read-write}
+      LIGHT_SLP_REJECT_EN: {description: enable reject for light sleep, bitOffset: 30, bitWidth: 1, access: read-write}
+      DEEP_SLP_REJECT_EN: {description: enable reject for deep sleep, bitOffset: 31, bitWidth: 1, access: read-write}
+  CPU_PERIOD_CONF:
+    description: conigure cpu freq
+    addressOffset: 0x6c
+    fields:
+      CPUSEL_CONF: {description: CPU sel option, bitOffset: 29, bitWidth: 1, access: read-write}
+      CPUPERIOD_SEL: {description: conigure cpu freq, bitOffset: 30, bitWidth: 2, access: read-write}
+  SDIO_ACT_CONF:
+    description: No public
+    addressOffset: 0x70
+    fields:
+      SDIO_ACT_DNUM: {description: No public, bitOffset: 22, bitWidth: 10, access: read-write}
+  CLK_CONF:
+    description: configure clock register
+    addressOffset: 0x74
+    resetValue: 0x1158321c
+    fields:
+      EFUSE_CLK_FORCE_GATING: {description: force efuse clk gating, bitOffset: 1, bitWidth: 1, access: read-write}
+      EFUSE_CLK_FORCE_NOGATING: {description: force efuse clk nogating, bitOffset: 2, bitWidth: 1, access: read-write}
+      CK8M_DIV_SEL_VLD: {description: "used to sync reg_ck8m_div_sel bus. Clear vld before set reg_ck8m_div_sel, then set vld to actually switch the clk", bitOffset: 3, bitWidth: 1, access: read-write}
+      CK8M_DIV: {description: "CK8M_D256_OUT divider. 00: div128, 01: div256, 10: div512, 11: div1024.", bitOffset: 4, bitWidth: 2, access: read-write}
+      ENB_CK8M: {description: disable CK8M and CK8M_D256_OUT, bitOffset: 6, bitWidth: 1, access: read-write}
+      ENB_CK8M_DIV: {description: "1: CK8M_D256_OUT is actually CK8M, 0: CK8M_D256_OUT is CK8M divided by 256", bitOffset: 7, bitWidth: 1, access: read-write}
+      DIG_XTAL32K_EN: {description: enable CK_XTAL_32K for digital core (no relationship with RTC core), bitOffset: 8, bitWidth: 1, access: read-write}
+      DIG_CLK8M_D256_EN: {description: enable CK8M_D256_OUT for digital core (no relationship with RTC core), bitOffset: 9, bitWidth: 1, access: read-write}
+      DIG_CLK8M_EN: {description: enable CK8M for digital core (no relationship with RTC core), bitOffset: 10, bitWidth: 1, access: read-write}
+      CK8M_DIV_SEL: {description: "divider = reg_ck8m_div_sel + 1", bitOffset: 12, bitWidth: 3, access: read-write}
+      XTAL_FORCE_NOGATING: {description: XTAL force no gating during sleep, bitOffset: 15, bitWidth: 1, access: read-write}
+      CK8M_FORCE_NOGATING: {description: CK8M force no gating during sleep, bitOffset: 16, bitWidth: 1, access: read-write}
+      CK8M_DFREQ: {description: CK8M_DFREQ, bitOffset: 17, bitWidth: 8, access: read-write}
+      CK8M_FORCE_PD: {description: CK8M force power down, bitOffset: 25, bitWidth: 1, access: read-write}
+      CK8M_FORCE_PU: {description: CK8M force power up, bitOffset: 26, bitWidth: 1, access: read-write}
+      XTAL_GLOBAL_FORCE_GATING: {description: force global xtal gating, bitOffset: 27, bitWidth: 1, access: read-write}
+      XTAL_GLOBAL_FORCE_NOGATING: {description: force global xtal no gating, bitOffset: 28, bitWidth: 1, access: read-write}
+      FAST_CLK_RTC_SEL: {description: "fast_clk_rtc sel. 0: XTAL div 4, 1: CK8M", bitOffset: 29, bitWidth: 1, access: read-write}
+      ANA_CLK_RTC_SEL: {description: select slow clock, bitOffset: 30, bitWidth: 2, access: read-write}
+  SLOW_CLK_CONF:
+    description: configure slow clk
+    addressOffset: 0x78
+    resetValue: 0x400000
+    fields:
+      ANA_CLK_DIV_VLD: {description: "used to sync div bus. clear vld before set reg_rtc_ana_clk_div, then set vld to actually switch the clk", bitOffset: 22, bitWidth: 1, access: read-write}
+      ANA_CLK_DIV: {description: rtc clk div, bitOffset: 23, bitWidth: 8, access: read-write}
+      SLOW_CLK_NEXT_EDGE: {description: No public, bitOffset: 31, bitWidth: 1, access: read-write}
+  SDIO_CONF:
+    description: configure flash power
+    addressOffset: 0x7c
+    resetValue: 0xab0be0a
+    fields:
+      SDIO_TIMER_TARGET: {description: timer count to apply reg_sdio_dcap after sdio power on, bitOffset: 0, bitWidth: 8, access: read-write}
+      SDIO_DTHDRV: {description: "Tieh = 1 mode drive ability. Initially set to 0 to limit charge current, set to 3 after several us.", bitOffset: 9, bitWidth: 2, access: read-write}
+      SDIO_DCAP: {description: ability to prevent LDO from overshoot, bitOffset: 11, bitWidth: 2, access: read-write}
+      SDIO_INITI: {description: "add resistor from ldo output to ground. 0: no res, 1: 6k,2:4k,3:2k", bitOffset: 13, bitWidth: 2, access: read-write}
+      SDIO_EN_INITI: {description: "0 to set init[1:0]=0", bitOffset: 15, bitWidth: 1, access: read-write}
+      SDIO_DCURLIM: {description: "tune current limit threshold when tieh = 0. About 800mA/(8+d)", bitOffset: 16, bitWidth: 3, access: read-write}
+      SDIO_MODECURLIM: {description: select current limit mode, bitOffset: 19, bitWidth: 1, access: read-write}
+      SDIO_ENCURLIM: {description: enable current limit, bitOffset: 20, bitWidth: 1, access: read-write}
+      SDIO_REG_PD_EN: {description: "power down SDIO_REG in sleep. Only active when reg_sdio_force = 0", bitOffset: 21, bitWidth: 1, access: read-write}
+      SDIO_FORCE: {description: "1: use SW option to control SDIO_REG, 0: use state machine", bitOffset: 22, bitWidth: 1, access: read-write}
+      SDIO_TIEH: {description: "SW option for SDIO_TIEH. Only active when reg_sdio_force = 1", bitOffset: 23, bitWidth: 1, access: read-write}
+      REG1P8_READY: {description: read only register for REG1P8_READY, bitOffset: 24, bitWidth: 1, access: read-only}
+      DREFL_SDIO: {description: "SW option for DREFL_SDIO. Only active when reg_sdio_force = 1", bitOffset: 25, bitWidth: 2, access: read-write}
+      DREFM_SDIO: {description: "SW option for DREFM_SDIO. Only active when reg_sdio_force = 1", bitOffset: 27, bitWidth: 2, access: read-write}
+      DREFH_SDIO: {description: "SW option for DREFH_SDIO. Only active when reg_sdio_force = 1", bitOffset: 29, bitWidth: 2, access: read-write}
+      XPD_SDIO: {description: power on flash regulator, bitOffset: 31, bitWidth: 1, access: read-write}
+  BIAS_CONF:
+    description: No public
+    addressOffset: 0x80
+    resetValue: 0x10800
+    fields:
+      BIAS_BUF_IDLE: {description: No public, bitOffset: 10, bitWidth: 1, access: read-write}
+      BIAS_BUF_WAKE: {description: No public, bitOffset: 11, bitWidth: 1, access: read-write}
+      BIAS_BUF_DEEP_SLP: {description: No public, bitOffset: 12, bitWidth: 1, access: read-write}
+      BIAS_BUF_MONITOR: {description: No public, bitOffset: 13, bitWidth: 1, access: read-write}
+      PD_CUR_DEEP_SLP: {description: xpd cur when rtc in sleep_state, bitOffset: 14, bitWidth: 1, access: read-write}
+      PD_CUR_MONITOR: {description: xpd cur when rtc in monitor state, bitOffset: 15, bitWidth: 1, access: read-write}
+      BIAS_SLEEP_DEEP_SLP: {description: bias_sleep when rtc in sleep_state, bitOffset: 16, bitWidth: 1, access: read-write}
+      BIAS_SLEEP_MONITOR: {description: bias_sleep when rtc in monitor state, bitOffset: 17, bitWidth: 1, access: read-write}
+      DBG_ATTEN_DEEP_SLP: {description: DBG_ATTEN when rtc in sleep state, bitOffset: 18, bitWidth: 4, access: read-write}
+      DBG_ATTEN_MONITOR: {description: DBG_ATTEN when rtc in monitor state, bitOffset: 22, bitWidth: 4, access: read-write}
+      DBG_ATTEN_WAKEUP: {description: No public, bitOffset: 26, bitWidth: 4, access: read-write}
+  RTC:
+    description: configure rtc regulator
+    addressOffset: 0x84
+    resetValue: 0xa0000000
+    fields:
+      DIG_REG_CAL_EN: {description: enable dig regulator cali, bitOffset: 7, bitWidth: 1, access: read-write}
+      SCK_DCAP: {description: SCK_DCAP, bitOffset: 14, bitWidth: 8, access: read-write}
+      DBOOST_FORCE_PD: {description: RTC_DBOOST force power down, bitOffset: 28, bitWidth: 1, access: read-write}
+      DBOOST_FORCE_PU: {description: RTC_DBOOST force power up, bitOffset: 29, bitWidth: 1, access: read-write}
+      REGULATOR_FORCE_PD: {description: "RTC_REG force power down (for RTC_REG power down means decrease the voltage to 0.8v or lower )", bitOffset: 30, bitWidth: 1, access: read-write}
+      REGULATOR_FORCE_PU: {description: "RTC_REG force power on (for RTC_REG power down means decrease the voltage to 0.8v or lower )", bitOffset: 31, bitWidth: 1, access: read-write}
+  PWC:
+    description: configure rtc power
+    addressOffset: 0x88
+    resetValue: 0x925
+    fields:
+      FASTMEM_FORCE_NOISO: {description: Fast RTC memory force no ISO, bitOffset: 0, bitWidth: 1, access: read-write}
+      FASTMEM_FORCE_ISO: {description: Fast RTC memory force ISO, bitOffset: 1, bitWidth: 1, access: read-write}
+      SLOWMEM_FORCE_NOISO: {description: RTC memory force no ISO, bitOffset: 2, bitWidth: 1, access: read-write}
+      SLOWMEM_FORCE_ISO: {description: RTC memory force ISO, bitOffset: 3, bitWidth: 1, access: read-write}
+      FORCE_ISO: {description: rtc_peri force ISO, bitOffset: 4, bitWidth: 1, access: read-write}
+      FORCE_NOISO: {description: rtc_peri force no ISO, bitOffset: 5, bitWidth: 1, access: read-write}
+      FASTMEM_FOLW_CPU: {description: "1: Fast RTC memory PD following CPU, 0: fast RTC memory PD following RTC state machine", bitOffset: 6, bitWidth: 1, access: read-write}
+      FASTMEM_FORCE_LPD: {description: Fast RTC memory force PD, bitOffset: 7, bitWidth: 1, access: read-write}
+      FASTMEM_FORCE_LPU: {description: Fast RTC memory force no PD, bitOffset: 8, bitWidth: 1, access: read-write}
+      SLOWMEM_FOLW_CPU: {description: "1: RTC memory PD following CPU, 0: RTC memory PD following RTC state machine", bitOffset: 9, bitWidth: 1, access: read-write}
+      SLOWMEM_FORCE_LPD: {description: RTC memory force PD, bitOffset: 10, bitWidth: 1, access: read-write}
+      SLOWMEM_FORCE_LPU: {description: RTC memory force no PD, bitOffset: 11, bitWidth: 1, access: read-write}
+      FORCE_PD: {description: rtc_peri force power down, bitOffset: 18, bitWidth: 1, access: read-write}
+      FORCE_PU: {description: rtc_peri force power up, bitOffset: 19, bitWidth: 1, access: read-write}
+      PD_EN: {description: enable power down rtc_peri in sleep, bitOffset: 20, bitWidth: 1, access: read-write}
+      PAD_FORCE_HOLD: {description: rtc pad force hold, bitOffset: 21, bitWidth: 1, access: read-write}
+  REGULATOR_DRV_CTRL:
+    description: No public
+    addressOffset: 0x8c
+    fields:
+      REGULATOR_DRV_B_MONITOR: {description: No public, bitOffset: 0, bitWidth: 6, access: read-write}
+      REGULATOR_DRV_B_SLP: {description: No public, bitOffset: 6, bitWidth: 6, access: read-write}
+      DG_VDD_DRV_B_SLP: {description: No public, bitOffset: 12, bitWidth: 8, access: read-write}
+      DG_VDD_DRV_B_MONITOR: {description: No public, bitOffset: 20, bitWidth: 8, access: read-write}
+  DIG_PWC:
+    description: configure digital power
+    addressOffset: 0x90
+    resetValue: 0x545010
+    fields:
+      LSLP_MEM_FORCE_PD: {description: memories in digital core force PD in sleep, bitOffset: 3, bitWidth: 1, access: read-write}
+      LSLP_MEM_FORCE_PU: {description: memories in digital core force no PD in sleep, bitOffset: 4, bitWidth: 1, access: read-write}
+      BT_FORCE_PD: {description: internal SRAM 2 force power down, bitOffset: 11, bitWidth: 1, access: read-write}
+      BT_FORCE_PU: {description: internal SRAM 2 force power up, bitOffset: 12, bitWidth: 1, access: read-write}
+      DG_PERI_FORCE_PD: {description: internal SRAM 3 force power down, bitOffset: 13, bitWidth: 1, access: read-write}
+      DG_PERI_FORCE_PU: {description: internal SRAM 3 force power up, bitOffset: 14, bitWidth: 1, access: read-write}
+      WIFI_FORCE_PD: {description: wifi force power down, bitOffset: 17, bitWidth: 1, access: read-write}
+      WIFI_FORCE_PU: {description: wifi force power up, bitOffset: 18, bitWidth: 1, access: read-write}
+      DG_WRAP_FORCE_PD: {description: digital core force power down, bitOffset: 19, bitWidth: 1, access: read-write}
+      DG_WRAP_FORCE_PU: {description: digital core force power up, bitOffset: 20, bitWidth: 1, access: read-write}
+      CPU_TOP_FORCE_PD: {description: digital dcdc force power down, bitOffset: 21, bitWidth: 1, access: read-write}
+      CPU_TOP_FORCE_PU: {description: digital dcdc force power up, bitOffset: 22, bitWidth: 1, access: read-write}
+      BT_PD_EN: {description: enable power down internal SRAM 2 in sleep, bitOffset: 27, bitWidth: 1, access: read-write}
+      DG_PERI_PD_EN: {description: enable power down internal SRAM 3 in sleep, bitOffset: 28, bitWidth: 1, access: read-write}
+      CPU_TOP_PD_EN: {description: enable power down internal SRAM 4 in sleep, bitOffset: 29, bitWidth: 1, access: read-write}
+      WIFI_PD_EN: {description: enable power down wifi in sleep, bitOffset: 30, bitWidth: 1, access: read-write}
+      DG_WRAP_PD_EN: {description: enable power down all digital logic, bitOffset: 31, bitWidth: 1, access: read-write}
+  DIG_ISO:
+    description: congigure digital power isolation
+    addressOffset: 0x94
+    resetValue: 0xaa805080
+    fields:
+      FORCE_OFF: {description: No public, bitOffset: 7, bitWidth: 1, access: read-write}
+      FORCE_ON: {description: No public, bitOffset: 8, bitWidth: 1, access: read-write}
+      DG_PAD_AUTOHOLD: {description: read only register to indicate digital pad auto-hold status, bitOffset: 9, bitWidth: 1, access: read-only}
+      CLR_DG_PAD_AUTOHOLD: {description: wtite only register to clear digital pad auto-hold, bitOffset: 10, bitWidth: 1, access: write-only}
+      DG_PAD_AUTOHOLD_EN: {description: digital pad enable auto-hold, bitOffset: 11, bitWidth: 1, access: read-write}
+      DG_PAD_FORCE_NOISO: {description: digital pad force no ISO, bitOffset: 12, bitWidth: 1, access: read-write}
+      DG_PAD_FORCE_ISO: {description: digital pad force ISO, bitOffset: 13, bitWidth: 1, access: read-write}
+      DG_PAD_FORCE_UNHOLD: {description: digital pad force un-hold, bitOffset: 14, bitWidth: 1, access: read-write}
+      DG_PAD_FORCE_HOLD: {description: digital pad force hold, bitOffset: 15, bitWidth: 1, access: read-write}
+      BT_FORCE_ISO: {description: internal SRAM 2 force ISO, bitOffset: 22, bitWidth: 1, access: read-write}
+      BT_FORCE_NOISO: {description: internal SRAM 2 force no ISO, bitOffset: 23, bitWidth: 1, access: read-write}
+      DG_PERI_FORCE_ISO: {description: internal SRAM 3 force ISO, bitOffset: 24, bitWidth: 1, access: read-write}
+      DG_PERI_FORCE_NOISO: {description: internal SRAM 3 force no ISO, bitOffset: 25, bitWidth: 1, access: read-write}
+      CPU_TOP_FORCE_ISO: {description: internal SRAM 4 force ISO, bitOffset: 26, bitWidth: 1, access: read-write}
+      CPU_TOP_FORCE_NOISO: {description: internal SRAM 4 force no ISO, bitOffset: 27, bitWidth: 1, access: read-write}
+      WIFI_FORCE_ISO: {description: wifi force ISO, bitOffset: 28, bitWidth: 1, access: read-write}
+      WIFI_FORCE_NOISO: {description: wifi force no ISO, bitOffset: 29, bitWidth: 1, access: read-write}
+      DG_WRAP_FORCE_ISO: {description: digital core force ISO, bitOffset: 30, bitWidth: 1, access: read-write}
+      DG_WRAP_FORCE_NOISO: {description: digita core force no ISO, bitOffset: 31, bitWidth: 1, access: read-write}
+  WDTCONFIG0:
+    description: configure rtc watch dog
+    addressOffset: 0x98
+    resetValue: 0x13214
+    fields:
+      WDT_CHIP_RESET_WIDTH: {description: chip reset siginal pulse width, bitOffset: 0, bitWidth: 8, access: read-write}
+      WDT_CHIP_RESET_EN: {description: wdt reset whole chip enable, bitOffset: 8, bitWidth: 1, access: read-write}
+      WDT_PAUSE_IN_SLP: {description: pause WDT in sleep, bitOffset: 9, bitWidth: 1, access: read-write}
+      WDT_APPCPU_RESET_EN: {description: enable WDT reset APP CPU, bitOffset: 10, bitWidth: 1, access: read-write}
+      WDT_PROCPU_RESET_EN: {description: enable WDT reset PRO CPU, bitOffset: 11, bitWidth: 1, access: read-write}
+      WDT_FLASHBOOT_MOD_EN: {description: enable WDT in flash boot, bitOffset: 12, bitWidth: 1, access: read-write}
+      WDT_SYS_RESET_LENGTH: {description: system reset counter length, bitOffset: 13, bitWidth: 3, access: read-write}
+      WDT_CPU_RESET_LENGTH: {description: CPU reset counter length, bitOffset: 16, bitWidth: 3, access: read-write}
+      WDT_STG3: {description: "1: interrupt stage en 2: CPU reset stage en 3: system reset stage en 4: RTC reset stage en", bitOffset: 19, bitWidth: 3, access: read-write}
+      WDT_STG2: {description: "1: interrupt stage en 2: CPU reset stage en 3: system reset stage en 4: RTC reset stage en", bitOffset: 22, bitWidth: 3, access: read-write}
+      WDT_STG1: {description: "1: interrupt stage en 2: CPU reset stage en 3: system reset stage en 4: RTC reset stage en", bitOffset: 25, bitWidth: 3, access: read-write}
+      WDT_STG0: {description: "1: interrupt stage en 2: CPU reset stage en 3: system reset stage en 4: RTC reset stage en", bitOffset: 28, bitWidth: 3, access: read-write}
+      WDT_EN: {description: enable rtc watch dog, bitOffset: 31, bitWidth: 1, access: read-write}
+  WDTCONFIG1:
+    description: stage0 hold time
+    addressOffset: 0x9c
+    resetValue: 0x30d40
+    fields:
+      WDT_STG0_HOLD: {description: stage0 hold time, bitOffset: 0, bitWidth: 32, access: read-write}
+  WDTCONFIG2:
+    description: stage1 hold time
+    addressOffset: 0xa0
+    resetValue: 0x13880
+    fields:
+      WDT_STG1_HOLD: {description: stage1 hold time, bitOffset: 0, bitWidth: 32, access: read-write}
+  WDTCONFIG3:
+    description: stage2 hold time
+    addressOffset: 0xa4
+    resetValue: 0xfff
+    fields:
+      WDT_STG2_HOLD: {description: stage2 hold time, bitOffset: 0, bitWidth: 32, access: read-write}
+  WDTCONFIG4:
+    description: stage3 hold time
+    addressOffset: 0xa8
+    resetValue: 0xfff
+    fields:
+      WDT_STG3_HOLD: {description: stage3 hold time, bitOffset: 0, bitWidth: 32, access: read-write}
+  WDTFEED:
+    description: rtc wdt feed
+    addressOffset: 0xac
+    access: write-only
+    fields:
+      WDT_FEED: {description: rtc wdt feed, bitOffset: 31, bitWidth: 1, access: write-only}
+  WDTWPROTECT:
+    description: configure rtc watch dog
+    addressOffset: 0xb0
+    resetValue: 0x50d83aa1
+    fields:
+      WDT_WKEY: {description: rtc watch dog key, bitOffset: 0, bitWidth: 32, access: read-write}
+  SWD_CONF:
+    description: congfigure super watch dog
+    addressOffset: 0xb4
+    resetValue: 0x4b00000
+    fields:
+      SWD_RESET_FLAG: {description: swd reset flag, bitOffset: 0, bitWidth: 1, access: read-only}
+      SWD_FEED_INT: {description: swd interrupt for feeding, bitOffset: 1, bitWidth: 1, access: read-only}
+      SWD_BYPASS_RST: {description: bypass super watch dog reset, bitOffset: 17, bitWidth: 1, access: read-write}
+      SWD_SIGNAL_WIDTH: {description: adjust signal width send to swd, bitOffset: 18, bitWidth: 10, access: read-write}
+      SWD_RST_FLAG_CLR: {description: reset swd reset flag, bitOffset: 28, bitWidth: 1, access: write-only}
+      SWD_FEED: {description: Sw feed swd, bitOffset: 29, bitWidth: 1, access: write-only}
+      SWD_DISABLE: {description: disabel SWD, bitOffset: 30, bitWidth: 1, access: read-write}
+      SWD_AUTO_FEED_EN: {description: automatically feed swd when int comes, bitOffset: 31, bitWidth: 1, access: read-write}
+  SWD_WPROTECT:
+    description: super watch dog key
+    addressOffset: 0xb8
+    resetValue: 0x8f1d312a
+    fields:
+      SWD_WKEY: {description: super watch dog key, bitOffset: 0, bitWidth: 32, access: read-write}
+  SW_CPU_STALL:
+    description: configure cpu stall by sw
+    addressOffset: 0xbc
+    fields:
+      SW_STALL_APPCPU_C1: {description: "{reg_sw_stall_appcpu_c1[5:0], reg_sw_stall_appcpu_c0[1:0]} == 0x86 will stall APP CPU", bitOffset: 20, bitWidth: 6, access: read-write}
+      SW_STALL_PROCPU_C1: {description: "{reg_sw_stall_appcpu_c1[5:0], reg_sw_stall_appcpu_c0[1:0]} == 0x86 will stall APP CPU", bitOffset: 26, bitWidth: 6, access: read-write}
+  STORE4:
+    description: reserved register
+    addressOffset: 0xc0
+    fields:
+      SCRATCH4: {description: reserved register, bitOffset: 0, bitWidth: 32, access: read-write}
+  STORE5:
+    description: reserved register
+    addressOffset: 0xc4
+    fields:
+      SCRATCH5: {description: reserved register, bitOffset: 0, bitWidth: 32, access: read-write}
+  STORE6:
+    description: reserved register
+    addressOffset: 0xc8
+    fields:
+      SCRATCH6: {description: reserved register, bitOffset: 0, bitWidth: 32, access: read-write}
+  STORE7:
+    description: reserved register
+    addressOffset: 0xcc
+    fields:
+      SCRATCH7: {description: reserved register, bitOffset: 0, bitWidth: 32, access: read-write}
+  LOW_POWER_ST:
+    description: reserved register
+    addressOffset: 0xd0
+    access: read-only
+    fields:
+      XPD_ROM0: {description: rom0 power down, bitOffset: 0, bitWidth: 1, access: read-only}
+      XPD_DIG_DCDC: {description: External DCDC power down, bitOffset: 2, bitWidth: 1, access: read-only}
+      PERI_ISO: {description: rtc peripheral iso, bitOffset: 3, bitWidth: 1, access: read-only}
+      XPD_RTC_PERI: {description: rtc peripheral power down, bitOffset: 4, bitWidth: 1, access: read-only}
+      WIFI_ISO: {description: wifi iso, bitOffset: 5, bitWidth: 1, access: read-only}
+      XPD_WIFI: {description: wifi wrap power down, bitOffset: 6, bitWidth: 1, access: read-only}
+      DIG_ISO: {description: digital wrap iso, bitOffset: 7, bitWidth: 1, access: read-only}
+      XPD_DIG: {description: digital wrap power down, bitOffset: 8, bitWidth: 1, access: read-only}
+      TOUCH_STATE_START: {description: touch should start to work, bitOffset: 9, bitWidth: 1, access: read-only}
+      TOUCH_STATE_SWITCH: {description: touch is about to working. Switch rtc main state, bitOffset: 10, bitWidth: 1, access: read-only}
+      TOUCH_STATE_SLP: {description: touch is in sleep state, bitOffset: 11, bitWidth: 1, access: read-only}
+      TOUCH_STATE_DONE: {description: touch is done, bitOffset: 12, bitWidth: 1, access: read-only}
+      COCPU_STATE_START: {description: ulp/cocpu should start to work, bitOffset: 13, bitWidth: 1, access: read-only}
+      COCPU_STATE_SWITCH: {description: ulp/cocpu is about to working. Switch rtc main state, bitOffset: 14, bitWidth: 1, access: read-only}
+      COCPU_STATE_SLP: {description: ulp/cocpu is in sleep state, bitOffset: 15, bitWidth: 1, access: read-only}
+      COCPU_STATE_DONE: {description: ulp/cocpu is done, bitOffset: 16, bitWidth: 1, access: read-only}
+      MAIN_STATE_XTAL_ISO: {description: no use any more, bitOffset: 17, bitWidth: 1, access: read-only}
+      MAIN_STATE_PLL_ON: {description: rtc main state machine is in states that pll should be running, bitOffset: 18, bitWidth: 1, access: read-only}
+      RDY_FOR_WAKEUP: {description: rtc is ready to receive wake up trigger from wake up source, bitOffset: 19, bitWidth: 1, access: read-only}
+      MAIN_STATE_WAIT_END: {description: rtc main state machine has been waited for some cycles, bitOffset: 20, bitWidth: 1, access: read-only}
+      IN_WAKEUP_STATE: {description: rtc main state machine is in the states of wakeup process, bitOffset: 21, bitWidth: 1, access: read-only}
+      IN_LOW_POWER_STATE: {description: rtc main state machine is in the states of low power, bitOffset: 22, bitWidth: 1, access: read-only}
+      MAIN_STATE_IN_WAIT_8M: {description: rtc main state machine is in wait 8m state, bitOffset: 23, bitWidth: 1, access: read-only}
+      MAIN_STATE_IN_WAIT_PLL: {description: rtc main state machine is in wait pll state, bitOffset: 24, bitWidth: 1, access: read-only}
+      MAIN_STATE_IN_WAIT_XTL: {description: rtc main state machine is in wait xtal state, bitOffset: 25, bitWidth: 1, access: read-only}
+      MAIN_STATE_IN_SLP: {description: rtc main state machine is in sleep state, bitOffset: 26, bitWidth: 1, access: read-only}
+      MAIN_STATE_IN_IDLE: {description: rtc main state machine is in idle state, bitOffset: 27, bitWidth: 1, access: read-only}
+      MAIN_STATE: {description: rtc main state machine status, bitOffset: 28, bitWidth: 4, access: read-only}
+  DIAG0:
+    description: No public
+    addressOffset: 0xd4
+    access: read-only
+    fields:
+      LOW_POWER_DIAG1: {description: No public, bitOffset: 0, bitWidth: 32, access: read-only}
+  PAD_HOLD:
+    description: rtc pad hold configure
+    addressOffset: 0xd8
+    fields:
+      TOUCH_PAD0_HOLD: {description: hold rtc pad0, bitOffset: 0, bitWidth: 1, access: read-write}
+      TOUCH_PAD1_HOLD: {description: hold rtc pad-1, bitOffset: 1, bitWidth: 1, access: read-write}
+      TOUCH_PAD2_HOLD: {description: hold rtc pad-2, bitOffset: 2, bitWidth: 1, access: read-write}
+      TOUCH_PAD3_HOLD: {description: hold rtc pad-3, bitOffset: 3, bitWidth: 1, access: read-write}
+      TOUCH_PAD4_HOLD: {description: hold rtc pad-4, bitOffset: 4, bitWidth: 1, access: read-write}
+      TOUCH_PAD5_HOLD: {description: hold rtc pad-5, bitOffset: 5, bitWidth: 1, access: read-write}
+      TOUCH_PAD6_HOLD: {description: hold rtc pad-6, bitOffset: 6, bitWidth: 1, access: read-write}
+      TOUCH_PAD7_HOLD: {description: hold rtc pad-7, bitOffset: 7, bitWidth: 1, access: read-write}
+      TOUCH_PAD8_HOLD: {description: hold rtc pad-8, bitOffset: 8, bitWidth: 1, access: read-write}
+      TOUCH_PAD9_HOLD: {description: hold rtc pad-9, bitOffset: 9, bitWidth: 1, access: read-write}
+      TOUCH_PAD10_HOLD: {description: hold rtc pad-10, bitOffset: 10, bitWidth: 1, access: read-write}
+      TOUCH_PAD11_HOLD: {description: hold rtc pad-11, bitOffset: 11, bitWidth: 1, access: read-write}
+      TOUCH_PAD12_HOLD: {description: hold rtc pad-12, bitOffset: 12, bitWidth: 1, access: read-write}
+      TOUCH_PAD13_HOLD: {description: hold rtc pad-13, bitOffset: 13, bitWidth: 1, access: read-write}
+      TOUCH_PAD14_HOLD: {description: hold rtc pad-14, bitOffset: 14, bitWidth: 1, access: read-write}
+      X32P_HOLD: {description: hold rtc pad-15, bitOffset: 15, bitWidth: 1, access: read-write}
+      X32N_HOLD: {description: hold rtc pad-16, bitOffset: 16, bitWidth: 1, access: read-write}
+      PDAC1_HOLD: {description: hold rtc pad-17, bitOffset: 17, bitWidth: 1, access: read-write}
+      PDAC2_HOLD: {description: hold rtc pad-18, bitOffset: 18, bitWidth: 1, access: read-write}
+      PAD19_HOLD: {description: hold rtc pad-19, bitOffset: 19, bitWidth: 1, access: read-write}
+      PAD20_HOLD: {description: hold rtc pad-20, bitOffset: 20, bitWidth: 1, access: read-write}
+      PAD21_HOLD: {description: hold rtc pad-21, bitOffset: 21, bitWidth: 1, access: read-write}
+  DIG_PAD_HOLD:
+    description: configure digtal pad hold
+    addressOffset: 0xdc
+    fields:
+      DIG_PAD_HOLD: {description: configure digtal pad hold, bitOffset: 0, bitWidth: 32, access: read-write}
+  EXT_WAKEUP1:
+    description: configure ext1 wakeup
+    addressOffset: 0xe0
+    fields:
+      EXT_WAKEUP1_SEL: {description: Bitmap to select RTC pads for ext wakeup1, bitOffset: 0, bitWidth: 22, access: read-write}
+      EXT_WAKEUP1_STATUS_CLR: {description: clear ext wakeup1 status, bitOffset: 22, bitWidth: 1, access: write-only}
+  EXT_WAKEUP1_STATUS:
+    description: check ext wakeup1 status
+    addressOffset: 0xe4
+    access: read-only
+    fields:
+      EXT_WAKEUP1_STATUS: {description: ext wakeup1 status, bitOffset: 0, bitWidth: 22, access: read-only}
+  BROWN_OUT:
+    description: congfigure brownout
+    addressOffset: 0xe8
+    resetValue: 0x43ff0010
+    fields:
+      BROWN_OUT_INT_WAIT: {description: brown out interrupt wait cycles, bitOffset: 4, bitWidth: 10, access: read-write}
+      BROWN_OUT_CLOSE_FLASH_ENA: {description: enable close flash when brown out happens, bitOffset: 14, bitWidth: 1, access: read-write}
+      BROWN_OUT_PD_RF_ENA: {description: enable power down RF when brown out happens, bitOffset: 15, bitWidth: 1, access: read-write}
+      BROWN_OUT_RST_WAIT: {description: brown out reset wait cycles, bitOffset: 16, bitWidth: 10, access: read-write}
+      BROWN_OUT_RST_ENA: {description: enable brown out reset, bitOffset: 26, bitWidth: 1, access: read-write}
+      BROWN_OUT_RST_SEL: {description: "1: 4-pos reset, 0: sys_reset", bitOffset: 27, bitWidth: 1, access: read-write}
+      BROWN_OUT_ANA_RST_EN: {description: enable brown out reset en, bitOffset: 28, bitWidth: 1, access: read-write}
+      BROWN_OUT_CNT_CLR: {description: clear brown out counter, bitOffset: 29, bitWidth: 1, access: write-only}
+      BROWN_OUT_ENA: {description: enable brown out, bitOffset: 30, bitWidth: 1, access: read-write}
+      DET: {description: get brown out detect, bitOffset: 31, bitWidth: 1, access: read-only}
+  TIME_LOW1:
+    description: RTC timer low 32 bits
+    addressOffset: 0xec
+    access: read-only
+    fields:
+      TIMER_VALUE1_LOW: {description: RTC timer low 32 bits, bitOffset: 0, bitWidth: 32, access: read-only}
+  TIME_HIGH1:
+    description: RTC timer high 16 bits
+    addressOffset: 0xf0
+    access: read-only
+    fields:
+      TIMER_VALUE1_HIGH: {description: RTC timer high 16 bits, bitOffset: 0, bitWidth: 16, access: read-only}
+  XTAL32K_CLK_FACTOR:
+    description: xtal 32k watch dog backup clock factor
+    addressOffset: 0xf4
+    fields:
+      XTAL32K_CLK_FACTOR: {description: xtal 32k watch dog backup clock factor, bitOffset: 0, bitWidth: 32, access: read-write}
+  XTAL32K_CONF:
+    description: configure xtal32k
+    addressOffset: 0xf8
+    resetValue: 0xff00000
+    fields:
+      XTAL32K_RETURN_WAIT: {description: cycles to wait to return noral xtal 32k, bitOffset: 0, bitWidth: 4, access: read-write}
+      XTAL32K_RESTART_WAIT: {description: cycles to wait to repower on xtal 32k, bitOffset: 4, bitWidth: 16, access: read-write}
+      XTAL32K_WDT_TIMEOUT: {description: If no clock detected for this amount of time 32k is regarded as dead, bitOffset: 20, bitWidth: 8, access: read-write}
+      XTAL32K_STABLE_THRES: {description: "if restarted xtal32k period is smaller than this, it is regarded as stable", bitOffset: 28, bitWidth: 4, access: read-write}
+  ULP_CP_TIMER:
+    description: configure ulp
+    addressOffset: 0xfc
+    fields:
+      ULP_CP_PC_INIT: {description: ULP-coprocessor PC initial address, bitOffset: 0, bitWidth: 11, access: read-write}
+      ULP_CP_GPIO_WAKEUP_ENA: {description: ULP-coprocessor wakeup by GPIO enable, bitOffset: 29, bitWidth: 1, access: read-write}
+      ULP_CP_GPIO_WAKEUP_CLR: {description: ULP-coprocessor wakeup by GPIO state clear, bitOffset: 30, bitWidth: 1, access: write-only}
+      ULP_CP_SLP_TIMER_EN: {description: ULP-coprocessor timer enable bit, bitOffset: 31, bitWidth: 1, access: read-write}
+  ULP_CP_CTRL:
+    description: configure ulp
+    addressOffset: 0x100
+    resetValue: 0x100200
+    fields:
+      ULP_CP_MEM_ADDR_INIT: {description: No public, bitOffset: 0, bitWidth: 11, access: read-write}
+      ULP_CP_MEM_ADDR_SIZE: {description: No public, bitOffset: 11, bitWidth: 11, access: read-write}
+      ULP_CP_MEM_OFFST_CLR: {description: No public, bitOffset: 22, bitWidth: 1, access: write-only}
+      ULP_CP_CLK_FO: {description: ulp coprocessor clk force on, bitOffset: 28, bitWidth: 1, access: read-write}
+      ULP_CP_RESET: {description: ulp coprocessor clk software reset, bitOffset: 29, bitWidth: 1, access: read-write}
+      ULP_CP_FORCE_START_TOP: {description: "1: ULP-coprocessor is started by SW", bitOffset: 30, bitWidth: 1, access: read-write}
+      ULP_CP_START_TOP: {description: Write 1 to start ULP-coprocessor, bitOffset: 31, bitWidth: 1, access: read-write}
+  COCPU_CTRL:
+    description: configure ulp-riscv
+    addressOffset: 0x104
+    resetValue: 0x8a0810
+    fields:
+      COCPU_CLK_FO: {description: cocpu clk force on, bitOffset: 0, bitWidth: 1, access: read-write}
+      COCPU_START_2_RESET_DIS: {description: time from start cocpu to pull down reset, bitOffset: 1, bitWidth: 6, access: read-write}
+      COCPU_START_2_INTR_EN: {description: time from start cocpu to give start interrupt, bitOffset: 7, bitWidth: 6, access: read-write}
+      COCPU_SHUT: {description: to shut cocpu, bitOffset: 13, bitWidth: 1, access: read-write}
+      COCPU_SHUT_2_CLK_DIS: {description: time from shut cocpu to disable clk, bitOffset: 14, bitWidth: 8, access: read-write}
+      COCPU_SHUT_RESET_EN: {description: to reset cocpu, bitOffset: 22, bitWidth: 1, access: read-write}
+      COCPU_SEL: {description: "1: old ULP 0: new riscV", bitOffset: 23, bitWidth: 1, access: read-write}
+      COCPU_DONE_FORCE: {description: "1: select riscv done 0: select ulp done", bitOffset: 24, bitWidth: 1, access: read-write}
+      COCPU_DONE: {description: done signal used by riscv to control timer., bitOffset: 25, bitWidth: 1, access: read-write}
+      COCPU_SW_INT_TRIGGER: {description: trigger cocpu register interrupt, bitOffset: 26, bitWidth: 1, access: write-only}
+      COCPU_CLKGATE_EN: {description: open ulp-riscv clk gate, bitOffset: 27, bitWidth: 1, access: read-write}
+  TOUCH_CTRL1:
+    description: configure touch controller
+    addressOffset: 0x108
+    resetValue: 0x10000100
+    fields:
+      TOUCH_SLEEP_CYCLES: {description: sleep cycles for timer, bitOffset: 0, bitWidth: 16, access: read-write}
+      TOUCH_MEAS_NUM: {description: the meas length (in 8MHz), bitOffset: 16, bitWidth: 16, access: read-write}
+  TOUCH_CTRL2:
+    description: configure touch controller
+    addressOffset: 0x10c
+    resetValue: 0x840cc
+    fields:
+      TOUCH_DRANGE: {description: TOUCH_DRANGE, bitOffset: 2, bitWidth: 2, access: read-write}
+      TOUCH_DREFL: {description: TOUCH_DREFL, bitOffset: 4, bitWidth: 2, access: read-write}
+      TOUCH_DREFH: {description: TOUCH_DREFH, bitOffset: 6, bitWidth: 2, access: read-write}
+      TOUCH_XPD_BIAS: {description: TOUCH_XPD_BIAS, bitOffset: 8, bitWidth: 1, access: read-write}
+      TOUCH_REFC: {description: TOUCH pad0 reference cap, bitOffset: 9, bitWidth: 3, access: read-write}
+      TOUCH_DBIAS: {description: "1:use self bias 0:use bandgap bias", bitOffset: 12, bitWidth: 1, access: read-write}
+      TOUCH_SLP_TIMER_EN: {description: touch timer enable bit, bitOffset: 13, bitWidth: 1, access: read-write}
+      TOUCH_START_FSM_EN: {description: "1: TOUCH_START & TOUCH_XPD is controlled by touch fsm", bitOffset: 14, bitWidth: 1, access: read-write}
+      TOUCH_START_EN: {description: "1: start touch fsm", bitOffset: 15, bitWidth: 1, access: read-write}
+      TOUCH_START_FORCE: {description: "1: to start touch fsm by SW", bitOffset: 16, bitWidth: 1, access: read-write}
+      TOUCH_XPD_WAIT: {description: the waiting cycles (in 8MHz) between TOUCH_START and TOUCH_XPD, bitOffset: 17, bitWidth: 8, access: read-write}
+      TOUCH_SLP_CYC_DIV: {description: when a touch pad is active sleep cycle could be divided by this number, bitOffset: 25, bitWidth: 2, access: read-write}
+      TOUCH_TIMER_FORCE_DONE: {description: force touch timer done, bitOffset: 27, bitWidth: 2, access: read-write}
+      TOUCH_RESET: {description: reset upgrade touch, bitOffset: 29, bitWidth: 1, access: read-write}
+      TOUCH_CLK_FO: {description: touch clock force on, bitOffset: 30, bitWidth: 1, access: read-write}
+      TOUCH_CLKGATE_EN: {description: touch clock enable, bitOffset: 31, bitWidth: 1, access: read-write}
+  TOUCH_SCAN_CTRL:
+    description: configure touch controller
+    addressOffset: 0x110
+    resetValue: 0xf0000102
+    fields:
+      TOUCH_DENOISE_RES: {description: "De-noise resolution: 12/10/8/4 bit", bitOffset: 0, bitWidth: 2, access: read-write}
+      TOUCH_DENOISE_EN: {description: touch pad0 will be used to de-noise, bitOffset: 2, bitWidth: 1, access: read-write}
+      TOUCH_INACTIVE_CONNECTION: {description: "inactive touch pads connect to 1: gnd 0: HighZ", bitOffset: 8, bitWidth: 1, access: read-write}
+      TOUCH_SHIELD_PAD_EN: {description: touch pad14 will be used as shield, bitOffset: 9, bitWidth: 1, access: read-write}
+      TOUCH_SCAN_PAD_MAP: {description: touch scan mode pad enable map, bitOffset: 10, bitWidth: 15, access: read-write}
+      TOUCH_BUFDRV: {description: touch7 buffer driver strength, bitOffset: 25, bitWidth: 3, access: read-write}
+      TOUCH_OUT_RING: {description: select out ring pad, bitOffset: 28, bitWidth: 4, access: read-write}
+  TOUCH_SLP_THRES:
+    description: configure touch controller
+    addressOffset: 0x114
+    resetValue: 0x78000000
+    fields:
+      TOUCH_SLP_TH: {description: the threshold for sleep touch pad, bitOffset: 0, bitWidth: 22, access: read-write}
+      TOUCH_SLP_APPROACH_EN: {description: sleep pad approach function enable, bitOffset: 26, bitWidth: 1, access: read-write}
+      TOUCH_SLP_PAD: {description: configure which pad as slp pad, bitOffset: 27, bitWidth: 5, access: read-write}
+  TOUCH_APPROACH:
+    description: configure touch controller
+    addressOffset: 0x118
+    resetValue: 0x50000000
+    fields:
+      TOUCH_SLP_CHANNEL_CLR: {description: clear touch slp channel, bitOffset: 23, bitWidth: 1, access: write-only}
+      TOUCH_APPROACH_MEAS_TIME: {description: approach pads total meas times, bitOffset: 24, bitWidth: 8, access: read-write}
+  TOUCH_FILTER_CTRL:
+    description: configure touch controller
+    addressOffset: 0x11c
+    resetValue: 0x96aa8800
+    fields:
+      TOUCH_BYPASS_NEG_NOISE_THRES: {description: bypass neg noise thres, bitOffset: 7, bitWidth: 1, access: read-write}
+      TOUCH_BYPASS_NOISE_THRES: {description: bypaas noise thres, bitOffset: 8, bitWidth: 1, access: read-write}
+      TOUCH_SMOOTH_LVL: {description: smooth filter factor, bitOffset: 9, bitWidth: 2, access: read-write}
+      TOUCH_JITTER_STEP: {description: touch jitter step, bitOffset: 11, bitWidth: 4, access: read-write}
+      TOUCH_NEG_NOISE_LIMIT: {description: negative threshold counter limit, bitOffset: 15, bitWidth: 4, access: read-write}
+      TOUCH_NEG_NOISE_THRES: {description: neg noise thres, bitOffset: 19, bitWidth: 2, access: read-write}
+      TOUCH_NOISE_THRES: {description: noise thres, bitOffset: 21, bitWidth: 2, access: read-write}
+      TOUCH_HYSTERESIS: {description: hysteresis, bitOffset: 23, bitWidth: 2, access: read-write}
+      TOUCH_DEBOUNCE: {description: debounce counter, bitOffset: 25, bitWidth: 3, access: read-write}
+      TOUCH_FILTER_MODE: {description: "0: IIR ? 1: IIR ? 2: IIR 1/8 3: Jitter", bitOffset: 28, bitWidth: 3, access: read-write}
+      TOUCH_FILTER_EN: {description: touch filter enable, bitOffset: 31, bitWidth: 1, access: read-write}
+  USB_CONF:
+    description: usb configure
+    addressOffset: 0x120
+    fields:
+      USB_VREFH: {description: reg_usb_vrefh, bitOffset: 0, bitWidth: 2, access: read-write}
+      USB_VREFL: {description: reg_usb_vrefl, bitOffset: 2, bitWidth: 2, access: read-write}
+      USB_VREF_OVERRIDE: {description: reg_usb_vref_override, bitOffset: 4, bitWidth: 1, access: read-write}
+      USB_PAD_PULL_OVERRIDE: {description: reg_usb_pad_pull_override, bitOffset: 5, bitWidth: 1, access: read-write}
+      USB_DP_PULLUP: {description: reg_usb_dp_pullup, bitOffset: 6, bitWidth: 1, access: read-write}
+      USB_DP_PULLDOWN: {description: reg_usb_dp_pulldown, bitOffset: 7, bitWidth: 1, access: read-write}
+      USB_DM_PULLUP: {description: reg_usb_dm_pullup, bitOffset: 8, bitWidth: 1, access: read-write}
+      USB_DM_PULLDOWN: {description: reg_usb_dm_pulldown, bitOffset: 9, bitWidth: 1, access: read-write}
+      USB_PULLUP_VALUE: {description: reg_usb_pullup_value, bitOffset: 10, bitWidth: 1, access: read-write}
+      USB_PAD_ENABLE_OVERRIDE: {description: reg_usb_pad_enable_override, bitOffset: 11, bitWidth: 1, access: read-write}
+      USB_PAD_ENABLE: {description: reg_usb_pad_enable, bitOffset: 12, bitWidth: 1, access: read-write}
+      USB_TXM: {description: reg_usb_txm, bitOffset: 13, bitWidth: 1, access: read-write}
+      USB_TXP: {description: reg_usb_txp, bitOffset: 14, bitWidth: 1, access: read-write}
+      USB_TX_EN: {description: reg_usb_tx_en, bitOffset: 15, bitWidth: 1, access: read-write}
+      USB_TX_EN_OVERRIDE: {description: reg_usb_tx_en_override, bitOffset: 16, bitWidth: 1, access: read-write}
+      USB_RESET_DISABLE: {description: reg_usb_reset_disable, bitOffset: 17, bitWidth: 1, access: read-write}
+      IO_MUX_RESET_DISABLE: {description: reg_io_mux_reset_disable, bitOffset: 18, bitWidth: 1, access: read-write}
+      SW_USB_PHY_SEL: {description: reg_sw_usb_phy_sel, bitOffset: 19, bitWidth: 1, access: read-write}
+      SW_HW_USB_PHY_SEL: {description: reg_sw_hw_usb_phy_sel, bitOffset: 20, bitWidth: 1, access: read-write}
+  TOUCH_TIMEOUT_CTRL:
+    description: configure touch controller
+    addressOffset: 0x124
+    resetValue: 0x7fffff
+    fields:
+      TOUCH_TIMEOUT_NUM: {description: configure touch timerout time, bitOffset: 0, bitWidth: 22, access: read-write}
+      TOUCH_TIMEOUT_EN: {description: enable touch timerout, bitOffset: 22, bitWidth: 1, access: read-write}
+  SLP_REJECT_CAUSE:
+    description: get reject casue
+    addressOffset: 0x128
+    access: read-only
+    fields:
+      REJECT_CAUSE: {description: sleep reject cause, bitOffset: 0, bitWidth: 18, access: read-only}
+  OPTION1:
+    description: rtc common configure
+    addressOffset: 0x12c
+    fields:
+      FORCE_DOWNLOAD_BOOT: {description: force chip entry download boot by sw, bitOffset: 0, bitWidth: 1, access: read-write}
+  SLP_WAKEUP_CAUSE:
+    description: get wakeup cause
+    addressOffset: 0x130
+    access: read-only
+    fields:
+      WAKEUP_CAUSE: {description: sleep wakeup cause, bitOffset: 0, bitWidth: 17, access: read-only}
+  ULP_CP_TIMER_1:
+    description: configure ulp sleep time
+    addressOffset: 0x134
+    resetValue: 0xc800
+    fields:
+      ULP_CP_TIMER_SLP_CYCLE: {description: sleep cycles for ULP-coprocessor timer, bitOffset: 8, bitWidth: 24, access: read-write}
+  INT_ENA_RTC_W1TS:
+    description: oneset rtc interrupt
+    addressOffset: 0x138
+    access: write-only
+    fields:
+      SLP_WAKEUP_INT_ENA_W1TS: {description: enable sleep wakeup interrupt, bitOffset: 0, bitWidth: 1, access: write-only}
+      SLP_REJECT_INT_ENA_W1TS: {description: enable sleep reject interrupt, bitOffset: 1, bitWidth: 1, access: write-only}
+      SDIO_IDLE_INT_ENA_W1TS: {description: enable SDIO idle interrupt, bitOffset: 2, bitWidth: 1, access: write-only}
+      WDT_INT_ENA_W1TS: {description: enable RTC WDT interrupt, bitOffset: 3, bitWidth: 1, access: write-only}
+      TOUCH_SCAN_DONE_INT_ENA_W1TS: {description: enable touch scan done interrupt, bitOffset: 4, bitWidth: 1, access: write-only}
+      ULP_CP_INT_ENA_W1TS: {description: enable ULP-coprocessor interrupt, bitOffset: 5, bitWidth: 1, access: write-only}
+      TOUCH_DONE_INT_ENA_W1TS: {description: enable touch done interrupt, bitOffset: 6, bitWidth: 1, access: write-only}
+      TOUCH_ACTIVE_INT_ENA_W1TS: {description: enable touch active interrupt, bitOffset: 7, bitWidth: 1, access: write-only}
+      TOUCH_INACTIVE_INT_ENA_W1TS: {description: enable touch inactive interrupt, bitOffset: 8, bitWidth: 1, access: write-only}
+      BROWN_OUT_INT_ENA_W1TS: {description: enable brown out interrupt, bitOffset: 9, bitWidth: 1, access: write-only}
+      MAIN_TIMER_INT_ENA_W1TS: {description: enable RTC main timer interrupt, bitOffset: 10, bitWidth: 1, access: write-only}
+      SARADC1_INT_ENA_W1TS: {description: enable saradc1 interrupt, bitOffset: 11, bitWidth: 1, access: write-only}
+      TSENS_INT_ENA_W1TS: {description: enable tsens interrupt, bitOffset: 12, bitWidth: 1, access: write-only}
+      COCPU_INT_ENA_W1TS: {description: enable riscV cocpu interrupt, bitOffset: 13, bitWidth: 1, access: write-only}
+      SARADC2_INT_ENA_W1TS: {description: enable saradc2 interrupt, bitOffset: 14, bitWidth: 1, access: write-only}
+      SWD_INT_ENA_W1TS: {description: enable super watch dog interrupt, bitOffset: 15, bitWidth: 1, access: write-only}
+      XTAL32K_DEAD_INT_ENA_W1TS: {description: enable xtal32k_dead interrupt, bitOffset: 16, bitWidth: 1, access: write-only}
+      COCPU_TRAP_INT_ENA_W1TS: {description: enable cocpu trap interrupt, bitOffset: 17, bitWidth: 1, access: write-only}
+      TOUCH_TIMEOUT_INT_ENA_W1TS: {description: enable touch timeout interrupt, bitOffset: 18, bitWidth: 1, access: write-only}
+      GLITCH_DET_INT_ENA_W1TS: {description: enbale gitch det interrupt, bitOffset: 19, bitWidth: 1, access: write-only}
+      TOUCH_APPROACH_LOOP_DONE_INT_ENA_W1TS: {description: enbale touch approach_loop done interrupt, bitOffset: 20, bitWidth: 1, access: write-only}
+  INT_ENA_RTC_W1TC:
+    description: oneset clr rtc interrupt enable
+    addressOffset: 0x13c
+    access: write-only
+    fields:
+      SLP_WAKEUP_INT_ENA_W1TC: {description: enable sleep wakeup interrupt, bitOffset: 0, bitWidth: 1, access: write-only}
+      SLP_REJECT_INT_ENA_W1TC: {description: enable sleep reject interrupt, bitOffset: 1, bitWidth: 1, access: write-only}
+      SDIO_IDLE_INT_ENA_W1TC: {description: enable SDIO idle interrupt, bitOffset: 2, bitWidth: 1, access: write-only}
+      WDT_INT_ENA_W1TC: {description: enable RTC WDT interrupt, bitOffset: 3, bitWidth: 1, access: write-only}
+      TOUCH_SCAN_DONE_INT_ENA_W1TC: {description: enable touch scan done interrupt, bitOffset: 4, bitWidth: 1, access: write-only}
+      ULP_CP_INT_ENA_W1TC: {description: enable ULP-coprocessor interrupt, bitOffset: 5, bitWidth: 1, access: write-only}
+      TOUCH_DONE_INT_ENA_W1TC: {description: enable touch done interrupt, bitOffset: 6, bitWidth: 1, access: write-only}
+      TOUCH_ACTIVE_INT_ENA_W1TC: {description: enable touch active interrupt, bitOffset: 7, bitWidth: 1, access: write-only}
+      TOUCH_INACTIVE_INT_ENA_W1TC: {description: enable touch inactive interrupt, bitOffset: 8, bitWidth: 1, access: write-only}
+      BROWN_OUT_INT_ENA_W1TC: {description: enable brown out interrupt, bitOffset: 9, bitWidth: 1, access: write-only}
+      MAIN_TIMER_INT_ENA_W1TC: {description: enable RTC main timer interrupt, bitOffset: 10, bitWidth: 1, access: write-only}
+      SARADC1_INT_ENA_W1TC: {description: enable saradc1 interrupt, bitOffset: 11, bitWidth: 1, access: write-only}
+      TSENS_INT_ENA_W1TC: {description: enable tsens interrupt, bitOffset: 12, bitWidth: 1, access: write-only}
+      COCPU_INT_ENA_W1TC: {description: enable riscV cocpu interrupt, bitOffset: 13, bitWidth: 1, access: write-only}
+      SARADC2_INT_ENA_W1TC: {description: enable saradc2 interrupt, bitOffset: 14, bitWidth: 1, access: write-only}
+      SWD_INT_ENA_W1TC: {description: enable super watch dog interrupt, bitOffset: 15, bitWidth: 1, access: write-only}
+      XTAL32K_DEAD_INT_ENA_W1TC: {description: enable xtal32k_dead interrupt, bitOffset: 16, bitWidth: 1, access: write-only}
+      COCPU_TRAP_INT_ENA_W1TC: {description: enable cocpu trap interrupt, bitOffset: 17, bitWidth: 1, access: write-only}
+      TOUCH_TIMEOUT_INT_ENA_W1TC: {description: enable touch timeout interrupt, bitOffset: 18, bitWidth: 1, access: write-only}
+      GLITCH_DET_INT_ENA_W1TC: {description: enbale gitch det interrupt, bitOffset: 19, bitWidth: 1, access: write-only}
+      TOUCH_APPROACH_LOOP_DONE_INT_ENA_W1TC: {description: enbale touch approach_loop done interrupt, bitOffset: 20, bitWidth: 1, access: write-only}
+  RETENTION_CTRL:
+    description: configure retention
+    addressOffset: 0x140
+    resetValue: 0x28340000
+    fields:
+      RETENTION_TAG_MODE: {description: No public, bitOffset: 10, bitWidth: 4, access: read-write}
+      RETENTION_TARGET: {description: congfigure retention target cpu and/or tag, bitOffset: 14, bitWidth: 2, access: read-write}
+      RETENTION_CLK_SEL: {description: No public, bitOffset: 16, bitWidth: 1, access: read-write}
+      RETENTION_DONE_WAIT: {description: wait retention done cycle, bitOffset: 17, bitWidth: 3, access: read-write}
+      RETENTION_CLKOFF_WAIT: {description: wait clk off cycle, bitOffset: 20, bitWidth: 4, access: read-write}
+      RETENTION_EN: {description: enable retention, bitOffset: 24, bitWidth: 1, access: read-write}
+      RETENTION_WAIT: {description: wait cycles for rention operation, bitOffset: 25, bitWidth: 7, access: read-write}
+  PG_CTRL:
+    description: configure power glitch
+    addressOffset: 0x144
+    fields:
+      POWER_GLITCH_DSENSE: {description: GLITCH_DSENSE, bitOffset: 26, bitWidth: 2, access: read-write}
+      POWER_GLITCH_FORCE_PD: {description: force power glitch disable, bitOffset: 28, bitWidth: 1, access: read-write}
+      POWER_GLITCH_FORCE_PU: {description: force power glitch enable, bitOffset: 29, bitWidth: 1, access: read-write}
+      POWER_GLITCH_EFUSE_SEL: {description: select use analog fib signal, bitOffset: 30, bitWidth: 1, access: read-write}
+      POWER_GLITCH_EN: {description: enable power glitch, bitOffset: 31, bitWidth: 1, access: read-write}
+  FIB_SEL:
+    description: No public
+    addressOffset: 0x148
+    resetValue: 0x7
+    fields:
+      FIB_SEL: {description: No public, bitOffset: 0, bitWidth: 3, access: read-write}
+  TOUCH_DAC:
+    description: configure touch dac
+    addressOffset: 0x14c
+    fields:
+      TOUCH_PAD9_DAC: {description: configure touch pad dac9, bitOffset: 2, bitWidth: 3, access: read-write}
+      TOUCH_PAD8_DAC: {description: configure touch pad dac8, bitOffset: 5, bitWidth: 3, access: read-write}
+      TOUCH_PAD7_DAC: {description: configure touch pad dac7, bitOffset: 8, bitWidth: 3, access: read-write}
+      TOUCH_PAD6_DAC: {description: configure touch pad dac6, bitOffset: 11, bitWidth: 3, access: read-write}
+      TOUCH_PAD5_DAC: {description: configure touch pad dac5, bitOffset: 14, bitWidth: 3, access: read-write}
+      TOUCH_PAD4_DAC: {description: configure touch pad dac4, bitOffset: 17, bitWidth: 3, access: read-write}
+      TOUCH_PAD3_DAC: {description: configure touch pad dac3, bitOffset: 20, bitWidth: 3, access: read-write}
+      TOUCH_PAD2_DAC: {description: configure touch pad dac2, bitOffset: 23, bitWidth: 3, access: read-write}
+      TOUCH_PAD1_DAC: {description: configure touch pad dac1, bitOffset: 26, bitWidth: 3, access: read-write}
+      TOUCH_PAD0_DAC: {description: configure touch pad dac0, bitOffset: 29, bitWidth: 3, access: read-write}
+  TOUCH_DAC1:
+    description: configure touch dac
+    addressOffset: 0x150
+    fields:
+      TOUCH_PAD14_DAC: {description: configure touch pad dac14, bitOffset: 17, bitWidth: 3, access: read-write}
+      TOUCH_PAD13_DAC: {description: configure touch pad dac13, bitOffset: 20, bitWidth: 3, access: read-write}
+      TOUCH_PAD12_DAC: {description: configure touch pad dac12, bitOffset: 23, bitWidth: 3, access: read-write}
+      TOUCH_PAD11_DAC: {description: configure touch pad dac11, bitOffset: 26, bitWidth: 3, access: read-write}
+      TOUCH_PAD10_DAC: {description: configure touch pad dac10, bitOffset: 29, bitWidth: 3, access: read-write}
+  COCPU_DISABLE:
+    description: configure ulp diable
+    addressOffset: 0x154
+    fields:
+      DISABLE_RTC_CPU: {description: configure ulp diable, bitOffset: 31, bitWidth: 1, access: read-write}
+  DATE:
+    description: version register
+    addressOffset: 0x1fc
+    resetValue: 0x2101271
+    fields:
+      DATE: {description: version register, bitOffset: 0, bitWidth: 28, access: read-write}

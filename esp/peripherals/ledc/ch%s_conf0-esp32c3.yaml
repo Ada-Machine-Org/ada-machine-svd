@@ -1,0 +1,172 @@
+# SPDX-License-Identifier: Apache-2.0
+# Made by tools/import_svd.py. Do not edit: corrections go into patches/.
+_add:
+  CH%s_CONF0:
+    dim: 6
+    dimIncrement: 0x14
+    dimIndex: "0-5"
+    description: "LEDC_LSCH%s_CONF%s."
+    addressOffset: 0x0
+    fields:
+      TIMER_SEL: {description: reg_timer_sel_lsch0., bitOffset: 0, bitWidth: 2, access: read-write}
+      SIG_OUT_EN: {description: reg_sig_out_en_lsch0., bitOffset: 2, bitWidth: 1, access: read-write}
+      IDLE_LV: {description: reg_idle_lv_lsch0., bitOffset: 3, bitWidth: 1, access: read-write}
+      PARA_UP: {description: reg_para_up_lsch0., bitOffset: 4, bitWidth: 1, access: write-only}
+      OVF_NUM: {description: reg_ovf_num_lsch0., bitOffset: 5, bitWidth: 10, access: read-write}
+      OVF_CNT_EN: {description: reg_ovf_cnt_en_lsch0., bitOffset: 15, bitWidth: 1, access: read-write}
+      OVF_CNT_RESET: {description: reg_ovf_cnt_reset_lsch0., bitOffset: 16, bitWidth: 1, access: write-only}
+  CH%s_HPOINT:
+    dim: 6
+    dimIncrement: 0x14
+    dimIndex: "0-5"
+    description: "LEDC_LSCH%s_HPOINT."
+    addressOffset: 0x4
+    fields:
+      HPOINT: {description: reg_hpoint_lsch0., bitOffset: 0, bitWidth: 14, access: read-write}
+  CH%s_DUTY:
+    dim: 6
+    dimIncrement: 0x14
+    dimIndex: "0-5"
+    description: "LEDC_LSCH%s_DUTY."
+    addressOffset: 0x8
+    fields:
+      DUTY: {description: reg_duty_lsch0., bitOffset: 0, bitWidth: 19, access: read-write}
+  CH%s_CONF1:
+    dim: 6
+    dimIncrement: 0x14
+    dimIndex: "0-5"
+    description: "LEDC_LSCH%s_CONF1."
+    addressOffset: 0xc
+    resetValue: 0x40000000
+    fields:
+      DUTY_SCALE: {description: reg_duty_scale_lsch0., bitOffset: 0, bitWidth: 10, access: read-write}
+      DUTY_CYCLE: {description: reg_duty_cycle_lsch0., bitOffset: 10, bitWidth: 10, access: read-write}
+      DUTY_NUM: {description: reg_duty_num_lsch0., bitOffset: 20, bitWidth: 10, access: read-write}
+      DUTY_INC: {description: reg_duty_inc_lsch0., bitOffset: 30, bitWidth: 1, access: read-write}
+      DUTY_START: {description: reg_duty_start_lsch0., bitOffset: 31, bitWidth: 1, access: read-write}
+  CH%s_DUTY_R:
+    dim: 6
+    dimIncrement: 0x14
+    dimIndex: "0-5"
+    description: "LEDC_LSCH%s_DUTY_R."
+    addressOffset: 0x10
+    access: read-only
+    fields:
+      DUTY_R: {description: reg_duty_lsch0_r., bitOffset: 0, bitWidth: 19, access: read-only}
+  TIMER%s_CONF:
+    dim: 4
+    dimIncrement: 0x8
+    dimIndex: "0-3"
+    description: "LEDC_LSTIMER%s_CONF."
+    addressOffset: 0xa0
+    resetValue: 0x800000
+    fields:
+      DUTY_RES: {description: reg_lstimer0_duty_res., bitOffset: 0, bitWidth: 4, access: read-write}
+      CLK_DIV: {description: reg_clk_div_lstimer0., bitOffset: 4, bitWidth: 18, access: read-write}
+      PAUSE: {description: reg_lstimer0_pause., bitOffset: 22, bitWidth: 1, access: read-write}
+      RST: {description: reg_lstimer0_rst., bitOffset: 23, bitWidth: 1, access: read-write}
+      TICK_SEL: {description: reg_tick_sel_lstimer0., bitOffset: 24, bitWidth: 1, access: read-write}
+      PARA_UP: {description: reg_lstimer0_para_up., bitOffset: 25, bitWidth: 1, access: write-only}
+  TIMER%s_VALUE:
+    dim: 4
+    dimIncrement: 0x8
+    dimIndex: "0-3"
+    description: "LEDC_LSTIMER%s_VALUE."
+    addressOffset: 0xa4
+    access: read-only
+    fields:
+      CNT: {description: reg_lstimer0_cnt., bitOffset: 0, bitWidth: 14, access: read-only}
+  INT_RAW:
+    description: LEDC_INT_RAW.
+    addressOffset: 0xc0
+    fields:
+      LSTIMER0_OVF_INT_RAW: {description: reg_lstimer0_ovf_int_raw., bitOffset: 0, bitWidth: 1, access: read-write}
+      LSTIMER1_OVF_INT_RAW: {description: reg_lstimer1_ovf_int_raw., bitOffset: 1, bitWidth: 1, access: read-write}
+      LSTIMER2_OVF_INT_RAW: {description: reg_lstimer2_ovf_int_raw., bitOffset: 2, bitWidth: 1, access: read-write}
+      LSTIMER3_OVF_INT_RAW: {description: reg_lstimer3_ovf_int_raw., bitOffset: 3, bitWidth: 1, access: read-write}
+      DUTY_CHNG_END_LSCH0_INT_RAW: {description: reg_duty_chng_end_lsch0_int_raw., bitOffset: 4, bitWidth: 1, access: read-write}
+      DUTY_CHNG_END_LSCH1_INT_RAW: {description: reg_duty_chng_end_lsch1_int_raw., bitOffset: 5, bitWidth: 1, access: read-write}
+      DUTY_CHNG_END_LSCH2_INT_RAW: {description: reg_duty_chng_end_lsch2_int_raw., bitOffset: 6, bitWidth: 1, access: read-write}
+      DUTY_CHNG_END_LSCH3_INT_RAW: {description: reg_duty_chng_end_lsch3_int_raw., bitOffset: 7, bitWidth: 1, access: read-write}
+      DUTY_CHNG_END_LSCH4_INT_RAW: {description: reg_duty_chng_end_lsch4_int_raw., bitOffset: 8, bitWidth: 1, access: read-write}
+      DUTY_CHNG_END_LSCH5_INT_RAW: {description: reg_duty_chng_end_lsch5_int_raw., bitOffset: 9, bitWidth: 1, access: read-write}
+      OVF_CNT_LSCH0_INT_RAW: {description: reg_ovf_cnt_lsch0_int_raw., bitOffset: 10, bitWidth: 1, access: read-write}
+      OVF_CNT_LSCH1_INT_RAW: {description: reg_ovf_cnt_lsch1_int_raw., bitOffset: 11, bitWidth: 1, access: read-write}
+      OVF_CNT_LSCH2_INT_RAW: {description: reg_ovf_cnt_lsch2_int_raw., bitOffset: 12, bitWidth: 1, access: read-write}
+      OVF_CNT_LSCH3_INT_RAW: {description: reg_ovf_cnt_lsch3_int_raw., bitOffset: 13, bitWidth: 1, access: read-write}
+      OVF_CNT_LSCH4_INT_RAW: {description: reg_ovf_cnt_lsch4_int_raw., bitOffset: 14, bitWidth: 1, access: read-write}
+      OVF_CNT_LSCH5_INT_RAW: {description: reg_ovf_cnt_lsch5_int_raw., bitOffset: 15, bitWidth: 1, access: read-write}
+  INT_ST:
+    description: LEDC_INT_ST.
+    addressOffset: 0xc4
+    access: read-only
+    fields:
+      LSTIMER0_OVF_INT_ST: {description: reg_lstimer0_ovf_int_st., bitOffset: 0, bitWidth: 1, access: read-only}
+      LSTIMER1_OVF_INT_ST: {description: reg_lstimer1_ovf_int_st., bitOffset: 1, bitWidth: 1, access: read-only}
+      LSTIMER2_OVF_INT_ST: {description: reg_lstimer2_ovf_int_st., bitOffset: 2, bitWidth: 1, access: read-only}
+      LSTIMER3_OVF_INT_ST: {description: reg_lstimer3_ovf_int_st., bitOffset: 3, bitWidth: 1, access: read-only}
+      DUTY_CHNG_END_LSCH0_INT_ST: {description: reg_duty_chng_end_lsch0_int_st., bitOffset: 4, bitWidth: 1, access: read-only}
+      DUTY_CHNG_END_LSCH1_INT_ST: {description: reg_duty_chng_end_lsch1_int_st., bitOffset: 5, bitWidth: 1, access: read-only}
+      DUTY_CHNG_END_LSCH2_INT_ST: {description: reg_duty_chng_end_lsch2_int_st., bitOffset: 6, bitWidth: 1, access: read-only}
+      DUTY_CHNG_END_LSCH3_INT_ST: {description: reg_duty_chng_end_lsch3_int_st., bitOffset: 7, bitWidth: 1, access: read-only}
+      DUTY_CHNG_END_LSCH4_INT_ST: {description: reg_duty_chng_end_lsch4_int_st., bitOffset: 8, bitWidth: 1, access: read-only}
+      DUTY_CHNG_END_LSCH5_INT_ST: {description: reg_duty_chng_end_lsch5_int_st., bitOffset: 9, bitWidth: 1, access: read-only}
+      OVF_CNT_LSCH0_INT_ST: {description: reg_ovf_cnt_lsch0_int_st., bitOffset: 10, bitWidth: 1, access: read-only}
+      OVF_CNT_LSCH1_INT_ST: {description: reg_ovf_cnt_lsch1_int_st., bitOffset: 11, bitWidth: 1, access: read-only}
+      OVF_CNT_LSCH2_INT_ST: {description: reg_ovf_cnt_lsch2_int_st., bitOffset: 12, bitWidth: 1, access: read-only}
+      OVF_CNT_LSCH3_INT_ST: {description: reg_ovf_cnt_lsch3_int_st., bitOffset: 13, bitWidth: 1, access: read-only}
+      OVF_CNT_LSCH4_INT_ST: {description: reg_ovf_cnt_lsch4_int_st., bitOffset: 14, bitWidth: 1, access: read-only}
+      OVF_CNT_LSCH5_INT_ST: {description: reg_ovf_cnt_lsch5_int_st., bitOffset: 15, bitWidth: 1, access: read-only}
+  INT_ENA:
+    description: LEDC_INT_ENA.
+    addressOffset: 0xc8
+    fields:
+      LSTIMER0_OVF_INT_ENA: {description: reg_lstimer0_ovf_int_ena., bitOffset: 0, bitWidth: 1, access: read-write}
+      LSTIMER1_OVF_INT_ENA: {description: reg_lstimer1_ovf_int_ena., bitOffset: 1, bitWidth: 1, access: read-write}
+      LSTIMER2_OVF_INT_ENA: {description: reg_lstimer2_ovf_int_ena., bitOffset: 2, bitWidth: 1, access: read-write}
+      LSTIMER3_OVF_INT_ENA: {description: reg_lstimer3_ovf_int_ena., bitOffset: 3, bitWidth: 1, access: read-write}
+      DUTY_CHNG_END_LSCH0_INT_ENA: {description: reg_duty_chng_end_lsch0_int_ena., bitOffset: 4, bitWidth: 1, access: read-write}
+      DUTY_CHNG_END_LSCH1_INT_ENA: {description: reg_duty_chng_end_lsch1_int_ena., bitOffset: 5, bitWidth: 1, access: read-write}
+      DUTY_CHNG_END_LSCH2_INT_ENA: {description: reg_duty_chng_end_lsch2_int_ena., bitOffset: 6, bitWidth: 1, access: read-write}
+      DUTY_CHNG_END_LSCH3_INT_ENA: {description: reg_duty_chng_end_lsch3_int_ena., bitOffset: 7, bitWidth: 1, access: read-write}
+      DUTY_CHNG_END_LSCH4_INT_ENA: {description: reg_duty_chng_end_lsch4_int_ena., bitOffset: 8, bitWidth: 1, access: read-write}
+      DUTY_CHNG_END_LSCH5_INT_ENA: {description: reg_duty_chng_end_lsch5_int_ena., bitOffset: 9, bitWidth: 1, access: read-write}
+      OVF_CNT_LSCH0_INT_ENA: {description: reg_ovf_cnt_lsch0_int_ena., bitOffset: 10, bitWidth: 1, access: read-write}
+      OVF_CNT_LSCH1_INT_ENA: {description: reg_ovf_cnt_lsch1_int_ena., bitOffset: 11, bitWidth: 1, access: read-write}
+      OVF_CNT_LSCH2_INT_ENA: {description: reg_ovf_cnt_lsch2_int_ena., bitOffset: 12, bitWidth: 1, access: read-write}
+      OVF_CNT_LSCH3_INT_ENA: {description: reg_ovf_cnt_lsch3_int_ena., bitOffset: 13, bitWidth: 1, access: read-write}
+      OVF_CNT_LSCH4_INT_ENA: {description: reg_ovf_cnt_lsch4_int_ena., bitOffset: 14, bitWidth: 1, access: read-write}
+      OVF_CNT_LSCH5_INT_ENA: {description: reg_ovf_cnt_lsch5_int_ena., bitOffset: 15, bitWidth: 1, access: read-write}
+  INT_CLR:
+    description: LEDC_INT_CLR.
+    addressOffset: 0xcc
+    access: write-only
+    fields:
+      LSTIMER0_OVF_INT_CLR: {description: reg_lstimer0_ovf_int_clr., bitOffset: 0, bitWidth: 1, access: write-only}
+      LSTIMER1_OVF_INT_CLR: {description: reg_lstimer1_ovf_int_clr., bitOffset: 1, bitWidth: 1, access: write-only}
+      LSTIMER2_OVF_INT_CLR: {description: reg_lstimer2_ovf_int_clr., bitOffset: 2, bitWidth: 1, access: write-only}
+      LSTIMER3_OVF_INT_CLR: {description: reg_lstimer3_ovf_int_clr., bitOffset: 3, bitWidth: 1, access: write-only}
+      DUTY_CHNG_END_LSCH0_INT_CLR: {description: reg_duty_chng_end_lsch0_int_clr., bitOffset: 4, bitWidth: 1, access: write-only}
+      DUTY_CHNG_END_LSCH1_INT_CLR: {description: reg_duty_chng_end_lsch1_int_clr., bitOffset: 5, bitWidth: 1, access: write-only}
+      DUTY_CHNG_END_LSCH2_INT_CLR: {description: reg_duty_chng_end_lsch2_int_clr., bitOffset: 6, bitWidth: 1, access: write-only}
+      DUTY_CHNG_END_LSCH3_INT_CLR: {description: reg_duty_chng_end_lsch3_int_clr., bitOffset: 7, bitWidth: 1, access: write-only}
+      DUTY_CHNG_END_LSCH4_INT_CLR: {description: reg_duty_chng_end_lsch4_int_clr., bitOffset: 8, bitWidth: 1, access: write-only}
+      DUTY_CHNG_END_LSCH5_INT_CLR: {description: reg_duty_chng_end_lsch5_int_clr., bitOffset: 9, bitWidth: 1, access: write-only}
+      OVF_CNT_LSCH0_INT_CLR: {description: reg_ovf_cnt_lsch0_int_clr., bitOffset: 10, bitWidth: 1, access: write-only}
+      OVF_CNT_LSCH1_INT_CLR: {description: reg_ovf_cnt_lsch1_int_clr., bitOffset: 11, bitWidth: 1, access: write-only}
+      OVF_CNT_LSCH2_INT_CLR: {description: reg_ovf_cnt_lsch2_int_clr., bitOffset: 12, bitWidth: 1, access: write-only}
+      OVF_CNT_LSCH3_INT_CLR: {description: reg_ovf_cnt_lsch3_int_clr., bitOffset: 13, bitWidth: 1, access: write-only}
+      OVF_CNT_LSCH4_INT_CLR: {description: reg_ovf_cnt_lsch4_int_clr., bitOffset: 14, bitWidth: 1, access: write-only}
+      OVF_CNT_LSCH5_INT_CLR: {description: reg_ovf_cnt_lsch5_int_clr., bitOffset: 15, bitWidth: 1, access: write-only}
+  CONF:
+    description: LEDC_CONF.
+    addressOffset: 0xd0
+    fields:
+      APB_CLK_SEL: {description: reg_apb_clk_sel., bitOffset: 0, bitWidth: 2, access: read-write}
+      CLK_EN: {description: reg_clk_en., bitOffset: 31, bitWidth: 1, access: read-write}
+  DATE:
+    description: LEDC_DATE.
+    addressOffset: 0xfc
+    resetValue: 0x19061700
+    fields:
+      LEDC_DATE: {description: reg_ledc_date., bitOffset: 0, bitWidth: 32, access: read-write}

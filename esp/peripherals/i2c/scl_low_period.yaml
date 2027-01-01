@@ -1,0 +1,191 @@
+# SPDX-License-Identifier: Apache-2.0
+# Made by tools/import_svd.py. Do not edit: corrections go into patches/.
+_add:
+  SCL_LOW_PERIOD:
+    addressOffset: 0x0
+    fields:
+      SCL_LOW_PERIOD: {description: This register is used to configure the low level width of SCL clock., bitOffset: 0, bitWidth: 14, access: read-write}
+  CTR:
+    addressOffset: 0x4
+    resetValue: 0x3
+    fields:
+      SDA_FORCE_OUT: {description: "1: normally ouput sda data 0: exchange the function of sda_o and sda_oe (sda_o is the original internal output sda signal sda_oe is the enable bit for the internal output sda signal)", bitOffset: 0, bitWidth: 1, access: read-write}
+      SCL_FORCE_OUT: {description: "1: normally ouput scl clock 0: exchange the function of scl_o and scl_oe (scl_o is the original internal output scl signal scl_oe is the enable bit for the internal output scl signal)", bitOffset: 1, bitWidth: 1, access: read-write}
+      SAMPLE_SCL_LEVEL: {description: Set this bit to sample data in SCL low level. clear this bit to sample data in SCL high level., bitOffset: 2, bitWidth: 1, access: read-write}
+      MS_MODE: {description: Set this bit to configure the module as i2c master clear this bit to configure the module as i2c slave., bitOffset: 4, bitWidth: 1, access: read-write}
+      TRANS_START: {description: Set this bit to start sending data in txfifo., bitOffset: 5, bitWidth: 1, access: read-write}
+      TX_LSB_FIRST: {description: "This bit is used to control the sending mode for data need to be send. 1: receive data from most significant bit 0: receive data from least significant bit", bitOffset: 6, bitWidth: 1, access: read-write}
+      RX_LSB_FIRST: {description: "This bit is used to control the storage mode for received datas. 1: receive data from most significant bit 0: receive data from least significant bit", bitOffset: 7, bitWidth: 1, access: read-write}
+      CLK_EN: {description: This is the clock gating control bit for reading or writing registers., bitOffset: 8, bitWidth: 1, access: read-write}
+  SR:
+    addressOffset: 0x8
+    access: read-only
+    fields:
+      ACK_REC: {description: This register stores the value of ACK bit., bitOffset: 0, bitWidth: 1, access: read-only}
+      SLAVE_RW: {description: "when in slave mode 1: master read slave 0: master write slave.", bitOffset: 1, bitWidth: 1, access: read-only}
+      TIME_OUT: {description: when I2C takes more than time_out_reg clocks to receive a data then this register changes to high level., bitOffset: 2, bitWidth: 1, access: read-only}
+      ARB_LOST: {description: when I2C lost control of SDA line this register changes to high level., bitOffset: 3, bitWidth: 1, access: read-only}
+      BUS_BUSY: {description: "1:I2C bus is busy transferring data. 0:I2C bus is in idle state.", bitOffset: 4, bitWidth: 1, access: read-only}
+      SLAVE_ADDRESSED: {description: "when configured as i2c slave and the address send by master is equal to slave's address then this bit will be high level.", bitOffset: 5, bitWidth: 1, access: read-only}
+      BYTE_TRANS: {description: This register changes to high level when one byte is transferred., bitOffset: 6, bitWidth: 1, access: read-only}
+      RXFIFO_CNT: {description: This register represent the amount of data need to send., bitOffset: 8, bitWidth: 6, access: read-only}
+      TXFIFO_CNT: {description: This register stores the amount of received data in ram., bitOffset: 18, bitWidth: 6, access: read-only}
+      SCL_MAIN_STATE_LAST: {description: "This register stores the value of state machine for i2c module. 3'h0: SCL_MAIN_IDLE 3'h1: SCL_ADDRESS_SHIFT 3'h2: SCL_ACK_ADDRESS 3'h3: SCL_RX_DATA 3'h4 SCL_TX_DATA 3'h5:SCL_SEND_ACK 3'h6:SCL_WAIT_ACK", bitOffset: 24, bitWidth: 3, access: read-only}
+      SCL_STATE_LAST: {description: "This register stores the value of state machine to produce SCL. 3'h0: SCL_IDLE 3'h1:SCL_START 3'h2:SCL_LOW_EDGE 3'h3: SCL_LOW 3'h4:SCL_HIGH_EDGE 3'h5:SCL_HIGH 3'h6:SCL_STOP", bitOffset: 28, bitWidth: 3, access: read-only}
+  TO:
+    addressOffset: 0xc
+    fields:
+      TIME_OUT: {description: This register is used to configure the max clock number of receiving a data., bitOffset: 0, bitWidth: 20, access: read-write}
+  SLAVE_ADDR:
+    addressOffset: 0x10
+    fields:
+      SLAVE_ADDR: {description: "when configured as i2c slave this register is used to configure slave's address.", bitOffset: 0, bitWidth: 15, access: read-write}
+      ADDR_10BIT_EN: {description: This register is used to enable slave 10bit address mode., bitOffset: 31, bitWidth: 1, access: read-write}
+  RXFIFO_ST:
+    addressOffset: 0x14
+    access: read-only
+    fields:
+      RXFIFO_START_ADDR: {description: This is the offset address of the last receiving data as described in nonfifo_rx_thres_register., bitOffset: 0, bitWidth: 5, access: read-only}
+      RXFIFO_END_ADDR: {description: This is the offset address of the first receiving data as described in nonfifo_rx_thres_register., bitOffset: 5, bitWidth: 5, access: read-only}
+      TXFIFO_START_ADDR: {description: This is the offset address of the first sending data as described in nonfifo_tx_thres register., bitOffset: 10, bitWidth: 5, access: read-only}
+      TXFIFO_END_ADDR: {description: This is the offset address of the last sending data as described in nonfifo_tx_thres register., bitOffset: 15, bitWidth: 5, access: read-only}
+  FIFO_CONF:
+    addressOffset: 0x18
+    resetValue: 0x155408b
+    fields:
+      RXFIFO_FULL_THRHD: {bitOffset: 0, bitWidth: 5, access: read-write}
+      TXFIFO_EMPTY_THRHD: {description: Config txfifo empty threhd value when using apb fifo access, bitOffset: 5, bitWidth: 5, access: read-write}
+      NONFIFO_EN: {description: Set this bit to enble apb nonfifo access., bitOffset: 10, bitWidth: 1, access: read-write}
+      FIFO_ADDR_CFG_EN: {description: "When this bit is set to 1 then the byte after address represent the offset address of I2C Slave's ram.", bitOffset: 11, bitWidth: 1, access: read-write}
+      RX_FIFO_RST: {description: Set this bit to reset rx fifo when using apb fifo access., bitOffset: 12, bitWidth: 1, access: read-write}
+      TX_FIFO_RST: {description: Set this bit to reset tx fifo when using apb fifo access., bitOffset: 13, bitWidth: 1, access: read-write}
+      NONFIFO_RX_THRES: {description: when I2C receives more than nonfifo_rx_thres data it will produce rx_send_full_int_raw interrupt and update the current offset address of the receiving data., bitOffset: 14, bitWidth: 6, access: read-write}
+      NONFIFO_TX_THRES: {description: when I2C sends more than nonfifo_tx_thres data it will produce tx_send_empty_int_raw interrupt and update the current offset address of the sending data., bitOffset: 20, bitWidth: 6, access: read-write}
+  DATA:
+    addressOffset: 0x1c
+    access: read-only
+    fields:
+      FIFO_RDATA: {description: The register represent the byte data read from rxfifo when use apb fifo access, bitOffset: 0, bitWidth: 8, access: read-only}
+  INT_RAW:
+    addressOffset: 0x20
+    access: read-only
+    fields:
+      RXFIFO_FULL_INT_RAW: {description: The raw interrupt status bit for rxfifo full when use apb fifo access., bitOffset: 0, bitWidth: 1, access: read-only}
+      TXFIFO_EMPTY_INT_RAW: {description: The raw interrupt status bit for txfifo empty when use apb fifo access., bitOffset: 1, bitWidth: 1, access: read-only}
+      RXFIFO_OVF_INT_RAW: {description: The raw interrupt status bit for receiving data overflow when use apb fifo access., bitOffset: 2, bitWidth: 1, access: read-only}
+      END_DETECT_INT_RAW: {description: The raw interrupt status bit for end_detect_int interrupt. when I2C deals with the END command it will produce end_detect_int interrupt., bitOffset: 3, bitWidth: 1, access: read-only}
+      SLAVE_TRAN_COMP_INT_RAW: {description: The raw interrupt status bit for slave_tran_comp_int interrupt. when I2C Slave detectsthe STOP bit it will produce slave_tran_comp_int interrupt., bitOffset: 4, bitWidth: 1, access: read-only}
+      ARBITRATION_LOST_INT_RAW: {description: The raw interrupt status bit for arbitration_lost_int interrupt.when I2C lost the usage right of I2C BUS it will produce arbitration_lost_int interrupt., bitOffset: 5, bitWidth: 1, access: read-only}
+      MASTER_TRAN_COMP_INT_RAW: {description: The raw interrupt status bit for master_tra_comp_int interrupt. when I2C Master sends or receives a byte it will produce master_tran_comp_int interrupt., bitOffset: 6, bitWidth: 1, access: read-only}
+      TRANS_COMPLETE_INT_RAW: {description: The raw interrupt status bit for trans_complete_int interrupt. when I2C Master finished STOP command it will produce trans_complete_int interrupt., bitOffset: 7, bitWidth: 1, access: read-only}
+      TIME_OUT_INT_RAW: {description: The raw interrupt status bit for time_out_int interrupt. when I2C takes a lot of time to receive a data it will produce time_out_int interrupt., bitOffset: 8, bitWidth: 1, access: read-only}
+      TRANS_START_INT_RAW: {description: The raw interrupt status bit for trans_start_int interrupt. when I2C sends the START bit it will produce trans_start_int interrupt., bitOffset: 9, bitWidth: 1, access: read-only}
+      ACK_ERR_INT_RAW: {description: The raw interrupt status bit for ack_err_int interrupt. when I2C receives a wrong ACK bit it will produce ack_err_int interrupt.., bitOffset: 10, bitWidth: 1, access: read-only}
+      RX_REC_FULL_INT_RAW: {description: The raw interrupt status bit for rx_rec_full_int interrupt. when I2C receives more data than nonfifo_rx_thres it will produce rx_rec_full_int interrupt., bitOffset: 11, bitWidth: 1, access: read-only}
+      TX_SEND_EMPTY_INT_RAW: {description: The raw interrupt status bit for tx_send_empty_int interrupt.when I2C sends more data than nonfifo_tx_thres it will produce tx_send_empty_int interrupt.., bitOffset: 12, bitWidth: 1, access: read-only}
+  INT_CLR:
+    addressOffset: 0x24
+    access: write-only
+    fields:
+      RXFIFO_FULL_INT_CLR: {description: Set this bit to clear the rxfifo_full_int interrupt., bitOffset: 0, bitWidth: 1, access: write-only}
+      TXFIFO_EMPTY_INT_CLR: {description: Set this bit to clear the txfifo_empty_int interrupt., bitOffset: 1, bitWidth: 1, access: write-only}
+      RXFIFO_OVF_INT_CLR: {description: Set this bit to clear the rxfifo_ovf_int interrupt., bitOffset: 2, bitWidth: 1, access: write-only}
+      END_DETECT_INT_CLR: {description: Set this bit to clear the end_detect_int interrupt., bitOffset: 3, bitWidth: 1, access: write-only}
+      SLAVE_TRAN_COMP_INT_CLR: {description: Set this bit to clear the slave_tran_comp_int interrupt., bitOffset: 4, bitWidth: 1, access: write-only}
+      ARBITRATION_LOST_INT_CLR: {description: Set this bit to clear the arbitration_lost_int interrupt., bitOffset: 5, bitWidth: 1, access: write-only}
+      MASTER_TRAN_COMP_INT_CLR: {description: Set this bit to clear the master_tran_comp interrupt., bitOffset: 6, bitWidth: 1, access: write-only}
+      TRANS_COMPLETE_INT_CLR: {description: Set this bit to clear the trans_complete_int interrupt., bitOffset: 7, bitWidth: 1, access: write-only}
+      TIME_OUT_INT_CLR: {description: Set this bit to clear the time_out_int interrupt., bitOffset: 8, bitWidth: 1, access: write-only}
+      TRANS_START_INT_CLR: {description: Set this bit to clear the trans_start_int interrupt., bitOffset: 9, bitWidth: 1, access: write-only}
+      ACK_ERR_INT_CLR: {description: Set this bit to clear the ack_err_int interrupt., bitOffset: 10, bitWidth: 1, access: write-only}
+      RX_REC_FULL_INT_CLR: {description: Set this bit to clear the rx_rec_full_int interrupt., bitOffset: 11, bitWidth: 1, access: write-only}
+      TX_SEND_EMPTY_INT_CLR: {description: Set this bit to clear the tx_send_empty_int interrupt., bitOffset: 12, bitWidth: 1, access: write-only}
+  INT_ENA:
+    addressOffset: 0x28
+    fields:
+      RXFIFO_FULL_INT_ENA: {description: The enable bit for rxfifo_full_int interrupt., bitOffset: 0, bitWidth: 1, access: read-write}
+      TXFIFO_EMPTY_INT_ENA: {description: The enable bit for txfifo_empty_int interrupt., bitOffset: 1, bitWidth: 1, access: read-write}
+      RXFIFO_OVF_INT_ENA: {description: The enable bit for rxfifo_ovf_int interrupt., bitOffset: 2, bitWidth: 1, access: read-write}
+      END_DETECT_INT_ENA: {description: The enable bit for end_detect_int interrupt., bitOffset: 3, bitWidth: 1, access: read-write}
+      SLAVE_TRAN_COMP_INT_ENA: {description: The enable bit for slave_tran_comp_int interrupt., bitOffset: 4, bitWidth: 1, access: read-write}
+      ARBITRATION_LOST_INT_ENA: {description: The enable bit for arbitration_lost_int interrupt., bitOffset: 5, bitWidth: 1, access: read-write}
+      MASTER_TRAN_COMP_INT_ENA: {description: The enable bit for master_tran_comp_int interrupt., bitOffset: 6, bitWidth: 1, access: read-write}
+      TRANS_COMPLETE_INT_ENA: {description: The enable bit for trans_complete_int interrupt., bitOffset: 7, bitWidth: 1, access: read-write}
+      TIME_OUT_INT_ENA: {description: The enable bit for time_out_int interrupt., bitOffset: 8, bitWidth: 1, access: read-write}
+      TRANS_START_INT_ENA: {description: The enable bit for trans_start_int interrupt., bitOffset: 9, bitWidth: 1, access: read-write}
+      ACK_ERR_INT_ENA: {description: The enable bit for ack_err_int interrupt., bitOffset: 10, bitWidth: 1, access: read-write}
+      RX_REC_FULL_INT_ENA: {description: The enable bit for rx_rec_full_int interrupt., bitOffset: 11, bitWidth: 1, access: read-write}
+      TX_SEND_EMPTY_INT_ENA: {description: The enable bit for tx_send_empty_int interrupt., bitOffset: 12, bitWidth: 1, access: read-write}
+  INT_STATUS:
+    addressOffset: 0x2c
+    access: read-only
+    fields:
+      RXFIFO_FULL_INT_ST: {description: The masked interrupt status for rxfifo_full_int interrupt., bitOffset: 0, bitWidth: 1, access: read-only}
+      TXFIFO_EMPTY_INT_ST: {description: The masked interrupt status for txfifo_empty_int interrupt., bitOffset: 1, bitWidth: 1, access: read-only}
+      RXFIFO_OVF_INT_ST: {description: The masked interrupt status for rxfifo_ovf_int interrupt., bitOffset: 2, bitWidth: 1, access: read-only}
+      END_DETECT_INT_ST: {description: The masked interrupt status for end_detect_int interrupt., bitOffset: 3, bitWidth: 1, access: read-only}
+      SLAVE_TRAN_COMP_INT_ST: {description: The masked interrupt status for slave_tran_comp_int interrupt., bitOffset: 4, bitWidth: 1, access: read-only}
+      ARBITRATION_LOST_INT_ST: {description: The masked interrupt status for arbitration_lost_int interrupt., bitOffset: 5, bitWidth: 1, access: read-only}
+      MASTER_TRAN_COMP_INT_ST: {description: The masked interrupt status for master_tran_comp_int interrupt., bitOffset: 6, bitWidth: 1, access: read-only}
+      TRANS_COMPLETE_INT_ST: {description: The masked interrupt status for trans_complete_int interrupt., bitOffset: 7, bitWidth: 1, access: read-only}
+      TIME_OUT_INT_ST: {description: The masked interrupt status for time_out_int interrupt., bitOffset: 8, bitWidth: 1, access: read-only}
+      TRANS_START_INT_ST: {description: The masked interrupt status for trans_start_int interrupt., bitOffset: 9, bitWidth: 1, access: read-only}
+      ACK_ERR_INT_ST: {description: The masked interrupt status for ack_err_int interrupt., bitOffset: 10, bitWidth: 1, access: read-only}
+      RX_REC_FULL_INT_ST: {description: The masked interrupt status for rx_rec_full_int interrupt., bitOffset: 11, bitWidth: 1, access: read-only}
+      TX_SEND_EMPTY_INT_ST: {description: The masked interrupt status for tx_send_empty_int interrupt., bitOffset: 12, bitWidth: 1, access: read-only}
+  SDA_HOLD:
+    addressOffset: 0x30
+    fields:
+      TIME: {description: This register is used to configure the clock num I2C used to hold the data after the negedge of SCL., bitOffset: 0, bitWidth: 10, access: read-write}
+  SDA_SAMPLE:
+    addressOffset: 0x34
+    fields:
+      TIME: {description: This register is used to configure the clock num I2C used to sample data on SDA after the posedge of SCL, bitOffset: 0, bitWidth: 10, access: read-write}
+  SCL_HIGH_PERIOD:
+    addressOffset: 0x38
+    fields:
+      SCL_HIGH_PERIOD: {description: This register is used to configure the clock num during SCL is low level., bitOffset: 0, bitWidth: 14, access: read-write}
+  SCL_START_HOLD:
+    addressOffset: 0x40
+    resetValue: 0x8
+    fields:
+      TIME: {description: This register is used to configure the clock num between the negedge of SDA and negedge of SCL for start mark., bitOffset: 0, bitWidth: 10, access: read-write}
+  SCL_RSTART_SETUP:
+    addressOffset: 0x44
+    resetValue: 0x8
+    fields:
+      TIME: {description: This register is used to configure the clock num between the posedge of SCL and the negedge of SDA for restart mark., bitOffset: 0, bitWidth: 10, access: read-write}
+  SCL_STOP_HOLD:
+    addressOffset: 0x48
+    fields:
+      TIME: {description: "This register is used to configure the clock num after the STOP bit's posedge.", bitOffset: 0, bitWidth: 14, access: read-write}
+  SCL_STOP_SETUP:
+    addressOffset: 0x4c
+    fields:
+      TIME: {description: This register is used to configure the clock num between the posedge of SCL and the posedge of SDA., bitOffset: 0, bitWidth: 10, access: read-write}
+  SCL_FILTER_CFG:
+    addressOffset: 0x50
+    resetValue: 0x8
+    fields:
+      SCL_FILTER_THRES: {description: "When input SCL's pulse width is smaller than this register value I2C ignores this pulse.", bitOffset: 0, bitWidth: 3, access: read-write}
+      SCL_FILTER_EN: {description: This is the filter enable bit for SCL., bitOffset: 3, bitWidth: 1, access: read-write}
+  SDA_FILTER_CFG:
+    addressOffset: 0x54
+    resetValue: 0x8
+    fields:
+      SDA_FILTER_THRES: {description: "When input SCL's pulse width is smaller than this register value I2C ignores this pulse.", bitOffset: 0, bitWidth: 3, access: read-write}
+      SDA_FILTER_EN: {description: This is the filter enable bit for SDA., bitOffset: 3, bitWidth: 1, access: read-write}
+  COMD%s:
+    dim: 16
+    dimIncrement: 0x4
+    dimIndex: "0-15"
+    addressOffset: 0x58
+    fields:
+      COMMAND: {description: "This is the content of command0. It consists of three part. op_code is the command 0: RSTART 1: WRITE 2: READ 3: STOP . 4:END. Byte_num represent the number of data need to be send or data need to be received. ack_check_en ack_exp and ack value are used to control the ack bit.", bitOffset: 0, bitWidth: 14, access: read-write}
+      COMMAND_DONE: {description: When command0 is done in I2C Master mode this bit changes to high level., bitOffset: 31, bitWidth: 1, access: read-write}
+  DATE:
+    addressOffset: 0xf8
+    resetValue: 0x16042000
+    fields:
+      DATE: {bitOffset: 0, bitWidth: 32, access: read-write}
+  FIFO_START_ADDR: {addressOffset: 0x100}

@@ -1,0 +1,25 @@
+# SPDX-License-Identifier: Apache-2.0
+# Made by tools/import_svd.py. Do not edit: corrections go into patches/.
+_add:
+  BUFFER_%s:
+    dim: 8
+    dimIncrement: 0x4
+    addressOffset: 0x0
+    access: write-only
+    fields:
+      BUFFER: {description: Data buffers for encryption., bitOffset: 0, bitWidth: 8, access: write-only}
+  START:
+    addressOffset: 0x20
+    access: write-only
+    fields:
+      FLASH_START: {description: Set this bit to start encryption operation on data buffer., bitOffset: 0, bitWidth: 8, access: write-only}
+  ADDRESS:
+    addressOffset: 0x24
+    access: write-only
+    fields:
+      ADDRESS: {description: The physical address on the off-chip flash must be 8-word boundary aligned., bitOffset: 0, bitWidth: 8, access: write-only}
+  DONE:
+    addressOffset: 0x28
+    access: read-only
+    fields:
+      FLASH_DONE: {description: Set this bit when encryption operation is complete., bitOffset: 0, bitWidth: 1, access: read-only}

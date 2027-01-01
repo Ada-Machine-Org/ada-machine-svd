@@ -1,0 +1,365 @@
+# SPDX-License-Identifier: Apache-2.0
+# Made by tools/import_svd.py. Do not edit: corrections go into patches/.
+_add:
+  CONF0:
+    addressOffset: 0x0
+    resetValue: 0x370100
+    fields:
+      IN_RST: {description: Set this bit to reset in link operations., bitOffset: 0, bitWidth: 1, access: read-write}
+      OUT_RST: {description: Set this bit to reset out link operations., bitOffset: 1, bitWidth: 1, access: read-write}
+      AHBM_FIFO_RST: {description: Set this bit to reset dma ahb fifo., bitOffset: 2, bitWidth: 1, access: read-write}
+      AHBM_RST: {description: Set this bit to reset dma ahb interface., bitOffset: 3, bitWidth: 1, access: read-write}
+      IN_LOOP_TEST: {description: Set this bit to enable loop test for in links., bitOffset: 4, bitWidth: 1, access: read-write}
+      OUT_LOOP_TEST: {description: Set this bit to enable loop test for out links., bitOffset: 5, bitWidth: 1, access: read-write}
+      OUT_AUTO_WRBACK: {description: "when in link's length is 0 go on to use the next in link automatically.", bitOffset: 6, bitWidth: 1, access: read-write}
+      OUT_NO_RESTART_CLR: {description: "don't use", bitOffset: 7, bitWidth: 1, access: read-write}
+      OUT_EOF_MODE: {description: Set this bit to produce eof after DMA pops all data clear this bit to produce eof after DMA pushes all data, bitOffset: 8, bitWidth: 1, access: read-write}
+      UART0_CE: {description: Set this bit to use UART to transmit or receive data., bitOffset: 9, bitWidth: 1, access: read-write}
+      UART1_CE: {description: Set this bit to use UART1 to transmit or receive data., bitOffset: 10, bitWidth: 1, access: read-write}
+      UART2_CE: {description: Set this bit to use UART2 to transmit or receive data., bitOffset: 11, bitWidth: 1, access: read-write}
+      OUTDSCR_BURST_EN: {description: Set this bit to enable DMA in links to use burst mode., bitOffset: 12, bitWidth: 1, access: read-write}
+      INDSCR_BURST_EN: {description: Set this bit to enable DMA out links to use burst mode., bitOffset: 13, bitWidth: 1, access: read-write}
+      OUT_DATA_BURST_EN: {description: Set this bit to enable DMA burst MODE, bitOffset: 14, bitWidth: 1, access: read-write}
+      MEM_TRANS_EN: {bitOffset: 15, bitWidth: 1, access: read-write}
+      SEPER_EN: {description: Set this bit to use special char to separate the data frame., bitOffset: 16, bitWidth: 1, access: read-write}
+      HEAD_EN: {description: Set this bit to enable to use head packet before the data frame., bitOffset: 17, bitWidth: 1, access: read-write}
+      CRC_REC_EN: {description: "Set this bit to enable receiver''s ability of crc calculation when crc_en bit in head packet is 1 then there will be crc bytes after data_frame", bitOffset: 18, bitWidth: 1, access: read-write}
+      UART_IDLE_EOF_EN: {description: Set this bit to enable to use idle time when the idle time after data frame is satisfied this means the end of a data frame., bitOffset: 19, bitWidth: 1, access: read-write}
+      LEN_EOF_EN: {description: Set this bit to enable to use packet_len in packet head when the received data is equal to packet_len this means the end of a data frame., bitOffset: 20, bitWidth: 1, access: read-write}
+      ENCODE_CRC_EN: {description: Set this bit to enable crc calculation for data frame when bit6 in the head packet is 1., bitOffset: 21, bitWidth: 1, access: read-write}
+      CLK_EN: {description: Set this bit to enable clock-gating for read or write registers., bitOffset: 22, bitWidth: 1, access: read-write}
+      UART_RX_BRK_EOF_EN: {description: Set this bit to enable to use brk char as the end of a data frame., bitOffset: 23, bitWidth: 1, access: read-write}
+  INT_RAW:
+    addressOffset: 0x4
+    access: read-only
+    fields:
+      RX_START_INT_RAW: {description: when a separator char has been send it will produce uhci_rx_start_int interrupt., bitOffset: 0, bitWidth: 1, access: read-only}
+      TX_START_INT_RAW: {description: when DMA detects a separator char it will produce uhci_tx_start_int interrupt., bitOffset: 1, bitWidth: 1, access: read-only}
+      RX_HUNG_INT_RAW: {description: when DMA takes a lot of time to receive a data it will produce uhci_rx_hung_int interrupt., bitOffset: 2, bitWidth: 1, access: read-only}
+      TX_HUNG_INT_RAW: {description: when DMA takes a lot of time to read a data from RAM it will produce uhci_tx_hung_int interrupt., bitOffset: 3, bitWidth: 1, access: read-only}
+      IN_DONE_INT_RAW: {description: when a in link descriptor has been completed it will produce uhci_in_done_int interrupt., bitOffset: 4, bitWidth: 1, access: read-only}
+      IN_SUC_EOF_INT_RAW: {description: when a data packet has been received it will produce uhci_in_suc_eof_int interrupt., bitOffset: 5, bitWidth: 1, access: read-only}
+      IN_ERR_EOF_INT_RAW: {description: when there are some errors about eof in in link descriptor it will produce uhci_in_err_eof_int interrupt., bitOffset: 6, bitWidth: 1, access: read-only}
+      OUT_DONE_INT_RAW: {description: when a out link descriptor is completed it will produce uhci_out_done_int interrupt., bitOffset: 7, bitWidth: 1, access: read-only}
+      OUT_EOF_INT_RAW: {description: "when the current descriptor's eof bit is 1 it will produce uhci_out_eof_int interrupt.", bitOffset: 8, bitWidth: 1, access: read-only}
+      IN_DSCR_ERR_INT_RAW: {description: when there are some errors about the out link descriptor it will produce uhci_in_dscr_err_int interrupt., bitOffset: 9, bitWidth: 1, access: read-only}
+      OUT_DSCR_ERR_INT_RAW: {description: when there are some errors about the in link descriptor it will produce uhci_out_dscr_err_int interrupt., bitOffset: 10, bitWidth: 1, access: read-only}
+      IN_DSCR_EMPTY_INT_RAW: {description: when there are not enough in links for DMA it will produce uhci_in_dscr_err_int interrupt., bitOffset: 11, bitWidth: 1, access: read-only}
+      OUTLINK_EOF_ERR_INT_RAW: {description: when there are some errors about eof in outlink descriptor it will produce uhci_outlink_eof_err_int interrupt., bitOffset: 12, bitWidth: 1, access: read-only}
+      OUT_TOTAL_EOF_INT_RAW: {description: When all data have been send it will produce uhci_out_total_eof_int interrupt., bitOffset: 13, bitWidth: 1, access: read-only}
+      SEND_S_Q_INT_RAW: {description: When use single send registers to send a short packets it will produce this interrupt when dma has send the short packet., bitOffset: 14, bitWidth: 1, access: read-only}
+      SEND_A_Q_INT_RAW: {description: When use always_send registers to send a series of short packets it will produce this interrupt when dma has send the short packet., bitOffset: 15, bitWidth: 1, access: read-only}
+      DMA_INFIFO_FULL_WM_INT_RAW: {bitOffset: 16, bitWidth: 1, access: read-only}
+  INT_ST:
+    addressOffset: 0x8
+    access: read-only
+    fields:
+      RX_START_INT_ST: {bitOffset: 0, bitWidth: 1, access: read-only}
+      TX_START_INT_ST: {bitOffset: 1, bitWidth: 1, access: read-only}
+      RX_HUNG_INT_ST: {bitOffset: 2, bitWidth: 1, access: read-only}
+      TX_HUNG_INT_ST: {bitOffset: 3, bitWidth: 1, access: read-only}
+      IN_DONE_INT_ST: {bitOffset: 4, bitWidth: 1, access: read-only}
+      IN_SUC_EOF_INT_ST: {bitOffset: 5, bitWidth: 1, access: read-only}
+      IN_ERR_EOF_INT_ST: {bitOffset: 6, bitWidth: 1, access: read-only}
+      OUT_DONE_INT_ST: {bitOffset: 7, bitWidth: 1, access: read-only}
+      OUT_EOF_INT_ST: {bitOffset: 8, bitWidth: 1, access: read-only}
+      IN_DSCR_ERR_INT_ST: {bitOffset: 9, bitWidth: 1, access: read-only}
+      OUT_DSCR_ERR_INT_ST: {bitOffset: 10, bitWidth: 1, access: read-only}
+      IN_DSCR_EMPTY_INT_ST: {bitOffset: 11, bitWidth: 1, access: read-only}
+      OUTLINK_EOF_ERR_INT_ST: {bitOffset: 12, bitWidth: 1, access: read-only}
+      OUT_TOTAL_EOF_INT_ST: {bitOffset: 13, bitWidth: 1, access: read-only}
+      SEND_S_Q_INT_ST: {bitOffset: 14, bitWidth: 1, access: read-only}
+      SEND_A_Q_INT_ST: {bitOffset: 15, bitWidth: 1, access: read-only}
+      DMA_INFIFO_FULL_WM_INT_ST: {bitOffset: 16, bitWidth: 1, access: read-only}
+  INT_ENA:
+    addressOffset: 0xc
+    fields:
+      RX_START_INT_ENA: {bitOffset: 0, bitWidth: 1, access: read-write}
+      TX_START_INT_ENA: {bitOffset: 1, bitWidth: 1, access: read-write}
+      RX_HUNG_INT_ENA: {bitOffset: 2, bitWidth: 1, access: read-write}
+      TX_HUNG_INT_ENA: {bitOffset: 3, bitWidth: 1, access: read-write}
+      IN_DONE_INT_ENA: {bitOffset: 4, bitWidth: 1, access: read-write}
+      IN_SUC_EOF_INT_ENA: {bitOffset: 5, bitWidth: 1, access: read-write}
+      IN_ERR_EOF_INT_ENA: {bitOffset: 6, bitWidth: 1, access: read-write}
+      OUT_DONE_INT_ENA: {bitOffset: 7, bitWidth: 1, access: read-write}
+      OUT_EOF_INT_ENA: {bitOffset: 8, bitWidth: 1, access: read-write}
+      IN_DSCR_ERR_INT_ENA: {bitOffset: 9, bitWidth: 1, access: read-write}
+      OUT_DSCR_ERR_INT_ENA: {bitOffset: 10, bitWidth: 1, access: read-write}
+      IN_DSCR_EMPTY_INT_ENA: {bitOffset: 11, bitWidth: 1, access: read-write}
+      OUTLINK_EOF_ERR_INT_ENA: {bitOffset: 12, bitWidth: 1, access: read-write}
+      OUT_TOTAL_EOF_INT_ENA: {bitOffset: 13, bitWidth: 1, access: read-write}
+      SEND_S_Q_INT_ENA: {bitOffset: 14, bitWidth: 1, access: read-write}
+      SEND_A_Q_INT_ENA: {bitOffset: 15, bitWidth: 1, access: read-write}
+      DMA_INFIFO_FULL_WM_INT_ENA: {bitOffset: 16, bitWidth: 1, access: read-write}
+  INT_CLR:
+    addressOffset: 0x10
+    access: write-only
+    fields:
+      RX_START_INT_CLR: {bitOffset: 0, bitWidth: 1, access: write-only}
+      TX_START_INT_CLR: {bitOffset: 1, bitWidth: 1, access: write-only}
+      RX_HUNG_INT_CLR: {bitOffset: 2, bitWidth: 1, access: write-only}
+      TX_HUNG_INT_CLR: {bitOffset: 3, bitWidth: 1, access: write-only}
+      IN_DONE_INT_CLR: {bitOffset: 4, bitWidth: 1, access: write-only}
+      IN_SUC_EOF_INT_CLR: {bitOffset: 5, bitWidth: 1, access: write-only}
+      IN_ERR_EOF_INT_CLR: {bitOffset: 6, bitWidth: 1, access: write-only}
+      OUT_DONE_INT_CLR: {bitOffset: 7, bitWidth: 1, access: write-only}
+      OUT_EOF_INT_CLR: {bitOffset: 8, bitWidth: 1, access: write-only}
+      IN_DSCR_ERR_INT_CLR: {bitOffset: 9, bitWidth: 1, access: write-only}
+      OUT_DSCR_ERR_INT_CLR: {bitOffset: 10, bitWidth: 1, access: write-only}
+      IN_DSCR_EMPTY_INT_CLR: {bitOffset: 11, bitWidth: 1, access: write-only}
+      OUTLINK_EOF_ERR_INT_CLR: {bitOffset: 12, bitWidth: 1, access: write-only}
+      OUT_TOTAL_EOF_INT_CLR: {bitOffset: 13, bitWidth: 1, access: write-only}
+      SEND_S_Q_INT_CLR: {bitOffset: 14, bitWidth: 1, access: write-only}
+      SEND_A_Q_INT_CLR: {bitOffset: 15, bitWidth: 1, access: write-only}
+      DMA_INFIFO_FULL_WM_INT_CLR: {bitOffset: 16, bitWidth: 1, access: write-only}
+  DMA_OUT_STATUS:
+    addressOffset: 0x14
+    access: read-only
+    resetValue: 0x2
+    fields:
+      OUT_FULL: {description: "1:DMA out link descriptor's fifo is full.", bitOffset: 0, bitWidth: 1, access: read-only}
+      OUT_EMPTY: {description: "1:DMA in link descriptor's fifo is empty.", bitOffset: 1, bitWidth: 1, access: read-only}
+  DMA_OUT_PUSH:
+    addressOffset: 0x18
+    fields:
+      OUTFIFO_WDATA: {description: "This is the data need to be pushed into out link descriptor's fifo.", bitOffset: 0, bitWidth: 9, access: read-write}
+      OUTFIFO_PUSH: {description: "Set this bit to push data in out link descriptor's fifo.", bitOffset: 16, bitWidth: 1, access: read-write}
+  DMA_IN_STATUS:
+    addressOffset: 0x1c
+    access: read-only
+    resetValue: 0x2
+    fields:
+      IN_FULL: {bitOffset: 0, bitWidth: 1, access: read-only}
+      IN_EMPTY: {bitOffset: 1, bitWidth: 1, access: read-only}
+      RX_ERR_CAUSE: {description: "This register stores the errors caused in out link descriptor's data packet.", bitOffset: 4, bitWidth: 3, access: read-only}
+  DMA_IN_POP:
+    addressOffset: 0x20
+    fields:
+      INFIFO_RDATA: {description: "This register stores the data pop from in link descriptor's fifo.", bitOffset: 0, bitWidth: 12, access: read-only}
+      INFIFO_POP: {description: "Set this bit to pop data in in link descriptor's fifo.", bitOffset: 16, bitWidth: 1, access: read-write}
+  DMA_OUT_LINK:
+    addressOffset: 0x24
+    fields:
+      OUTLINK_ADDR: {description: "This register stores the least 20 bits of the first out link descriptor's address.", bitOffset: 0, bitWidth: 20, access: read-write}
+      OUTLINK_STOP: {description: Set this bit to stop dealing with the out link descriptors., bitOffset: 28, bitWidth: 1, access: read-write}
+      OUTLINK_START: {description: Set this bit to start dealing with the out link descriptors., bitOffset: 29, bitWidth: 1, access: read-write}
+      OUTLINK_RESTART: {description: Set this bit to mount on new out link descriptors, bitOffset: 30, bitWidth: 1, access: read-write}
+      OUTLINK_PARK: {description: "1£º the out link descriptor's fsm is in idle state. 0:the out link descriptor's fsm is working.", bitOffset: 31, bitWidth: 1, access: read-only}
+  DMA_IN_LINK:
+    addressOffset: 0x28
+    resetValue: 0x100000
+    fields:
+      INLINK_ADDR: {description: "This register stores the least 20 bits of the first in link descriptor's address.", bitOffset: 0, bitWidth: 20, access: read-write}
+      INLINK_AUTO_RET: {description: "1:when a packet is wrong in link descriptor returns to the descriptor which is lately used.", bitOffset: 20, bitWidth: 1, access: read-write}
+      INLINK_STOP: {description: Set this bit to stop dealing with the in link descriptors., bitOffset: 28, bitWidth: 1, access: read-write}
+      INLINK_START: {description: Set this bit to start dealing with the in link descriptors., bitOffset: 29, bitWidth: 1, access: read-write}
+      INLINK_RESTART: {description: Set this bit to mount on new in link descriptors, bitOffset: 30, bitWidth: 1, access: read-write}
+      INLINK_PARK: {description: "1:the in link descriptor's fsm is in idle state. 0:the in link descriptor's fsm is working", bitOffset: 31, bitWidth: 1, access: read-only}
+  CONF1:
+    addressOffset: 0x2c
+    resetValue: 0x33
+    fields:
+      CHECK_SUM_EN: {description: Set this bit to enable decoder to check check_sum in packet header., bitOffset: 0, bitWidth: 1, access: read-write}
+      CHECK_SEQ_EN: {description: Set this bit to enable decoder to check seq num in packet header., bitOffset: 1, bitWidth: 1, access: read-write}
+      CRC_DISABLE: {description: Set this bit to disable crc calculation., bitOffset: 2, bitWidth: 1, access: read-write}
+      SAVE_HEAD: {description: "Set this bit to save packet header .", bitOffset: 3, bitWidth: 1, access: read-write}
+      TX_CHECK_SUM_RE: {description: Set this bit to enable hardware replace check_sum in packet header automatically., bitOffset: 4, bitWidth: 1, access: read-write}
+      TX_ACK_NUM_RE: {description: Set this bit to enable hardware replace ack num in packet header automatically., bitOffset: 5, bitWidth: 1, access: read-write}
+      CHECK_OWNER: {description: Set this bit to check the owner bit in link descriptor., bitOffset: 6, bitWidth: 1, access: read-write}
+      WAIT_SW_START: {description: Set this bit to enable software way to add packet header., bitOffset: 7, bitWidth: 1, access: read-write}
+      SW_START: {description: Set this bit to start inserting the packet header., bitOffset: 8, bitWidth: 1, access: read-write}
+      DMA_INFIFO_FULL_THRS: {description: "when data amount in link descriptor's fifo is more than this register value it will produce uhci_dma_infifo_full_wm_int interrupt.", bitOffset: 9, bitWidth: 12, access: read-write}
+  STATE0:
+    addressOffset: 0x30
+    access: read-only
+    fields:
+      STATE0: {bitOffset: 0, bitWidth: 32, access: read-only}
+  STATE1:
+    addressOffset: 0x34
+    access: read-only
+    fields:
+      STATE1: {bitOffset: 0, bitWidth: 32, access: read-only}
+  DMA_OUT_EOF_DES_ADDR:
+    addressOffset: 0x38
+    access: read-only
+    fields:
+      OUT_EOF_DES_ADDR: {description: This register stores the address of out link descriptoir when eof bit in this descriptor is 1., bitOffset: 0, bitWidth: 32, access: read-only}
+  DMA_IN_SUC_EOF_DES_ADDR:
+    addressOffset: 0x3c
+    access: read-only
+    fields:
+      IN_SUC_EOF_DES_ADDR: {description: This register stores the address of in link descriptor when eof bit in this descriptor is 1., bitOffset: 0, bitWidth: 32, access: read-only}
+  DMA_IN_ERR_EOF_DES_ADDR:
+    addressOffset: 0x40
+    access: read-only
+    fields:
+      IN_ERR_EOF_DES_ADDR: {description: This register stores the address of in link descriptor when there are some errors in this descriptor., bitOffset: 0, bitWidth: 32, access: read-only}
+  DMA_OUT_EOF_BFR_DES_ADDR:
+    addressOffset: 0x44
+    access: read-only
+    fields:
+      OUT_EOF_BFR_DES_ADDR: {description: This register stores the address of out link descriptor when there are some errors in this descriptor., bitOffset: 0, bitWidth: 32, access: read-only}
+  AHB_TEST:
+    addressOffset: 0x48
+    fields:
+      AHB_TESTMODE: {description: "bit2 is ahb bus test enable ,bit1 is used to choose wrtie(1) or read(0) mode. bit0 is used to choose test only once(1) or continue(0)", bitOffset: 0, bitWidth: 3, access: read-write}
+      AHB_TESTADDR: {description: "The two bits represent ahb bus address bit[20:19]", bitOffset: 4, bitWidth: 2, access: read-write}
+  DMA_IN_DSCR:
+    addressOffset: 0x4c
+    access: read-only
+    fields:
+      INLINK_DSCR: {description: "The content of current in link descriptor's third dword", bitOffset: 0, bitWidth: 32, access: read-only}
+  DMA_IN_DSCR_BF0:
+    addressOffset: 0x50
+    access: read-only
+    fields:
+      INLINK_DSCR_BF0: {description: "The content of current in link descriptor's first dword", bitOffset: 0, bitWidth: 32, access: read-only}
+  DMA_IN_DSCR_BF1:
+    addressOffset: 0x54
+    access: read-only
+    fields:
+      INLINK_DSCR_BF1: {description: "The content of current in link descriptor's second dword", bitOffset: 0, bitWidth: 32, access: read-only}
+  DMA_OUT_DSCR:
+    addressOffset: 0x58
+    access: read-only
+    fields:
+      OUTLINK_DSCR: {description: "The content of current out link descriptor's third dword", bitOffset: 0, bitWidth: 32, access: read-only}
+  DMA_OUT_DSCR_BF0:
+    addressOffset: 0x5c
+    access: read-only
+    fields:
+      OUTLINK_DSCR_BF0: {description: "The content of current out link descriptor's first dword", bitOffset: 0, bitWidth: 32, access: read-only}
+  DMA_OUT_DSCR_BF1:
+    addressOffset: 0x60
+    access: read-only
+    fields:
+      OUTLINK_DSCR_BF1: {description: "The content of current out link descriptor's second dword", bitOffset: 0, bitWidth: 32, access: read-only}
+  ESCAPE_CONF:
+    addressOffset: 0x64
+    resetValue: 0x33
+    fields:
+      TX_C0_ESC_EN: {description: Set this bit to enable 0xc0 char decode when DMA receives data., bitOffset: 0, bitWidth: 1, access: read-write}
+      TX_DB_ESC_EN: {description: Set this bit to enable 0xdb char decode when DMA receives data., bitOffset: 1, bitWidth: 1, access: read-write}
+      TX_11_ESC_EN: {description: Set this bit to enable flow control char 0x11 decode when DMA receives data., bitOffset: 2, bitWidth: 1, access: read-write}
+      TX_13_ESC_EN: {description: Set this bit to enable flow control char 0x13 decode when DMA receives data., bitOffset: 3, bitWidth: 1, access: read-write}
+      RX_C0_ESC_EN: {description: Set this bit to enable 0xc0 char replace when DMA sends data., bitOffset: 4, bitWidth: 1, access: read-write}
+      RX_DB_ESC_EN: {description: Set this bit to enable 0xdb char replace when DMA sends data., bitOffset: 5, bitWidth: 1, access: read-write}
+      RX_11_ESC_EN: {description: Set this bit to enable flow control char 0x11 replace when DMA sends data., bitOffset: 6, bitWidth: 1, access: read-write}
+      RX_13_ESC_EN: {description: Set this bit to enable flow control char 0x13 replace when DMA sends data., bitOffset: 7, bitWidth: 1, access: read-write}
+  HUNG_CONF:
+    addressOffset: 0x68
+    resetValue: 0x810810
+    fields:
+      TXFIFO_TIMEOUT: {description: This register stores the timeout value.when DMA takes more time than this register value to receive a data it will produce uhci_tx_hung_int interrupt., bitOffset: 0, bitWidth: 8, access: read-write}
+      TXFIFO_TIMEOUT_SHIFT: {description: "The tick count is cleared when its value >=(17'd8000>>reg_txfifo_timeout_shift)", bitOffset: 8, bitWidth: 3, access: read-write}
+      TXFIFO_TIMEOUT_ENA: {description: The enable bit for txfifo receive data timeout, bitOffset: 11, bitWidth: 1, access: read-write}
+      RXFIFO_TIMEOUT: {description: This register stores the timeout value.when DMA takes more time than this register value to read a data from RAM it will produce uhci_rx_hung_int interrupt., bitOffset: 12, bitWidth: 8, access: read-write}
+      RXFIFO_TIMEOUT_SHIFT: {description: "The tick count is cleared when its value >=(17'd8000>>reg_rxfifo_timeout_shift)", bitOffset: 20, bitWidth: 3, access: read-write}
+      RXFIFO_TIMEOUT_ENA: {description: This is the enable bit for DMA send data timeout, bitOffset: 23, bitWidth: 1, access: read-write}
+  ACK_NUM: {addressOffset: 0x6c}
+  RX_HEAD:
+    addressOffset: 0x70
+    access: read-only
+    fields:
+      RX_HEAD: {description: This register stores the packet header received by DMA, bitOffset: 0, bitWidth: 32, access: read-only}
+  QUICK_SENT:
+    addressOffset: 0x74
+    fields:
+      SINGLE_SEND_NUM: {description: The bits are used to choose which short packet, bitOffset: 0, bitWidth: 3, access: read-write}
+      SINGLE_SEND_EN: {description: Set this bit to enable send a short packet, bitOffset: 3, bitWidth: 1, access: read-write}
+      ALWAYS_SEND_NUM: {description: The bits are used to choose which short packet, bitOffset: 4, bitWidth: 3, access: read-write}
+      ALWAYS_SEND_EN: {description: Set this bit to enable continuously send the same short packet, bitOffset: 7, bitWidth: 1, access: read-write}
+  Q0_WORD0:
+    addressOffset: 0x78
+    fields:
+      SEND_Q0_WORD0: {description: "This register stores the content of short packet's first dword", bitOffset: 0, bitWidth: 32, access: read-write}
+  Q0_WORD1:
+    addressOffset: 0x7c
+    fields:
+      SEND_Q0_WORD1: {description: "This register stores the content of short packet's second dword", bitOffset: 0, bitWidth: 32, access: read-write}
+  Q1_WORD0:
+    addressOffset: 0x80
+    fields:
+      SEND_Q1_WORD0: {description: "This register stores the content of short packet's first dword", bitOffset: 0, bitWidth: 32, access: read-write}
+  Q1_WORD1:
+    addressOffset: 0x84
+    fields:
+      SEND_Q1_WORD1: {description: "This register stores the content of short packet's second dword", bitOffset: 0, bitWidth: 32, access: read-write}
+  Q2_WORD0:
+    addressOffset: 0x88
+    fields:
+      SEND_Q2_WORD0: {description: "This register stores the content of short packet's first dword", bitOffset: 0, bitWidth: 32, access: read-write}
+  Q2_WORD1:
+    addressOffset: 0x8c
+    fields:
+      SEND_Q2_WORD1: {description: "This register stores the content of short packet's second dword", bitOffset: 0, bitWidth: 32, access: read-write}
+  Q3_WORD0:
+    addressOffset: 0x90
+    fields:
+      SEND_Q3_WORD0: {description: "This register stores the content of short packet's first dword", bitOffset: 0, bitWidth: 32, access: read-write}
+  Q3_WORD1:
+    addressOffset: 0x94
+    fields:
+      SEND_Q3_WORD1: {description: "This register stores the content of short packet's second dword", bitOffset: 0, bitWidth: 32, access: read-write}
+  Q4_WORD0:
+    addressOffset: 0x98
+    fields:
+      SEND_Q4_WORD0: {description: "This register stores the content of short packet's first dword", bitOffset: 0, bitWidth: 32, access: read-write}
+  Q4_WORD1:
+    addressOffset: 0x9c
+    fields:
+      SEND_Q4_WORD1: {description: "This register stores the content of short packet's second dword", bitOffset: 0, bitWidth: 32, access: read-write}
+  Q5_WORD0:
+    addressOffset: 0xa0
+    fields:
+      SEND_Q5_WORD0: {description: "This register stores the content of short packet's first dword", bitOffset: 0, bitWidth: 32, access: read-write}
+  Q5_WORD1:
+    addressOffset: 0xa4
+    fields:
+      SEND_Q5_WORD1: {description: "This register stores the content of short packet's second dword", bitOffset: 0, bitWidth: 32, access: read-write}
+  Q6_WORD0:
+    addressOffset: 0xa8
+    fields:
+      SEND_Q6_WORD0: {description: "This register stores the content of short packet's first dword", bitOffset: 0, bitWidth: 32, access: read-write}
+  Q6_WORD1:
+    addressOffset: 0xac
+    fields:
+      SEND_Q6_WORD1: {description: "This register stores the content of short packet's second dword", bitOffset: 0, bitWidth: 32, access: read-write}
+  ESC_CONF0:
+    addressOffset: 0xb0
+    resetValue: 0xdcdbc0
+    fields:
+      SEPER_CHAR: {description: This register stores the seperator char seperator char is used to seperate the data frame., bitOffset: 0, bitWidth: 8, access: read-write}
+      SEPER_ESC_CHAR0: {description: This register stores thee first char used to replace seperator char in data., bitOffset: 8, bitWidth: 8, access: read-write}
+      SEPER_ESC_CHAR1: {description: "This register stores the second char used to replace seperator char in data . 0xdc 0xdb replace 0xc0 by default.", bitOffset: 16, bitWidth: 8, access: read-write}
+  ESC_CONF1:
+    addressOffset: 0xb4
+    resetValue: 0xdddbdb
+    fields:
+      ESC_SEQ0: {description: This register stores the first substitute char used to replace the seperator char., bitOffset: 0, bitWidth: 8, access: read-write}
+      ESC_SEQ0_CHAR0: {description: This register stores the first char used to replace reg_esc_seq0 in data., bitOffset: 8, bitWidth: 8, access: read-write}
+      ESC_SEQ0_CHAR1: {description: This register stores the second char used to replace the reg_esc_seq0 in data, bitOffset: 16, bitWidth: 8, access: read-write}
+  ESC_CONF2:
+    addressOffset: 0xb8
+    resetValue: 0xdedb11
+    fields:
+      ESC_SEQ1: {description: This register stores the flow control char to turn on the flow_control, bitOffset: 0, bitWidth: 8, access: read-write}
+      ESC_SEQ1_CHAR0: {description: This register stores the first char used to replace the reg_esc_seq1 in data., bitOffset: 8, bitWidth: 8, access: read-write}
+      ESC_SEQ1_CHAR1: {description: This register stores the second char used to replace the reg_esc_seq1 in data., bitOffset: 16, bitWidth: 8, access: read-write}
+  ESC_CONF3:
+    addressOffset: 0xbc
+    resetValue: 0xdfdb13
+    fields:
+      ESC_SEQ2: {description: This register stores the flow_control char to turn off the flow_control, bitOffset: 0, bitWidth: 8, access: read-write}
+      ESC_SEQ2_CHAR0: {description: This register stores the first char used to replace the reg_esc_seq2 in data., bitOffset: 8, bitWidth: 8, access: read-write}
+      ESC_SEQ2_CHAR1: {description: This register stores the second char used to replace the reg_esc_seq2 in data., bitOffset: 16, bitWidth: 8, access: read-write}
+  PKT_THRES:
+    addressOffset: 0xc0
+    resetValue: 0x80
+    fields:
+      PKT_THRS: {description: when the amount of packet payload is greater than this value the process of receiving data is done., bitOffset: 0, bitWidth: 13, access: read-write}
+  DATE:
+    addressOffset: 0xfc
+    resetValue: 0x16041001
+    fields:
+      DATE: {description: version information, bitOffset: 0, bitWidth: 32, access: read-write}

@@ -1,0 +1,264 @@
+# SPDX-License-Identifier: Apache-2.0
+# Made by tools/import_svd.py. Do not edit: corrections go into patches/.
+_add:
+  CMD:
+    description: SPI1 memory command register
+    addressOffset: 0x0
+    fields:
+      FLASH_PE: {description: "In user mode, it is set to indicate that program/erase operation will be triggered. The bit is combined with SPI_MEM_USR bit. The bit will be cleared once the operation done.1: enable 0: disable.", bitOffset: 17, bitWidth: 1, access: read-write}
+      USR: {description: "User define command enable. An operation will be triggered when the bit is set. The bit will be cleared once the operation done.1: enable 0: disable.", bitOffset: 18, bitWidth: 1, access: read-write}
+      FLASH_HPM: {description: "Drive Flash into high performance mode. The bit will be cleared once the operation done.1: enable 0: disable.", bitOffset: 19, bitWidth: 1, access: read-write}
+      FLASH_RES: {description: "This bit combined with SPI_MEM_RESANDRES bit releases Flash from the power-down state or high performance mode and obtains the devices ID. The bit will be cleared once the operation done.1: enable 0: disable.", bitOffset: 20, bitWidth: 1, access: read-write}
+      FLASH_DP: {description: "Drive Flash into power down. An operation will be triggered when the bit is set. The bit will be cleared once the operation done.1: enable 0: disable.", bitOffset: 21, bitWidth: 1, access: read-write}
+      FLASH_CE: {description: "Chip erase enable. Chip erase operation will be triggered when the bit is set. The bit will be cleared once the operation done.1: enable 0: disable.", bitOffset: 22, bitWidth: 1, access: read-write}
+      FLASH_BE: {description: "Block erase enable(32KB) . Block erase operation will be triggered when the bit is set. The bit will be cleared once the operation done.1: enable 0: disable.", bitOffset: 23, bitWidth: 1, access: read-write}
+      FLASH_SE: {description: "Sector erase enable(4KB). Sector erase operation will be triggered when the bit is set. The bit will be cleared once the operation done.1: enable 0: disable.", bitOffset: 24, bitWidth: 1, access: read-write}
+      FLASH_PP: {description: "Page program enable(1 byte ~64 bytes data to be programmed). Page program operation will be triggered when the bit is set. The bit will be cleared once the operation done .1: enable 0: disable.", bitOffset: 25, bitWidth: 1, access: read-write}
+      FLASH_WRSR: {description: "Write status register enable. Write status operation will be triggered when the bit is set. The bit will be cleared once the operation done.1: enable 0: disable.", bitOffset: 26, bitWidth: 1, access: read-write}
+      FLASH_RDSR: {description: "Read status register-1. Read status operation will be triggered when the bit is set. The bit will be cleared once the operation done.1: enable 0: disable.", bitOffset: 27, bitWidth: 1, access: read-write}
+      FLASH_RDID: {description: "Read JEDEC ID . Read ID command will be sent when the bit is set. The bit will be cleared once the operation done. 1: enable 0: disable.", bitOffset: 28, bitWidth: 1, access: read-write}
+      FLASH_WRDI: {description: "Write flash disable. Write disable command will be sent when the bit is set. The bit will be cleared once the operation done. 1: enable 0: disable.", bitOffset: 29, bitWidth: 1, access: read-write}
+      FLASH_WREN: {description: "Write flash enable. Write enable command will be sent when the bit is set. The bit will be cleared once the operation done. 1: enable 0: disable.", bitOffset: 30, bitWidth: 1, access: read-write}
+      FLASH_READ: {description: "Read flash enable. Read flash operation will be triggered when the bit is set. The bit will be cleared once the operation done. 1: enable 0: disable.", bitOffset: 31, bitWidth: 1, access: read-write}
+  CTRL:
+    description: SPI1 control register
+    addressOffset: 0x8
+    resetValue: 0x2ca000
+    fields:
+      FDUMMY_OUT: {description: In the DUMMY phase the signal level of SPI bus is output by the SPI0 controller., bitOffset: 3, bitWidth: 1, access: read-write}
+      FDOUT_OCT: {description: Set this bit to enable 8-bit-mode(8-bm) in DOUT phase., bitOffset: 4, bitWidth: 1, access: read-write}
+      FDIN_OCT: {description: Set this bit to enable 8-bit-mode(8-bm) in DIN phase., bitOffset: 5, bitWidth: 1, access: read-write}
+      FADDR_OCT: {description: Set this bit to enable 8-bit-mode(8-bm) in ADDR phase., bitOffset: 6, bitWidth: 1, access: read-write}
+      FCMD_DUAL: {description: Set this bit to enable 2-bit-mode(2-bm) in CMD phase., bitOffset: 7, bitWidth: 1, access: read-write}
+      FCMD_QUAD: {description: Set this bit to enable 4-bit-mode(4-bm) in CMD phase., bitOffset: 8, bitWidth: 1, access: read-write}
+      FCMD_OCT: {description: Set this bit to enable 8-bit-mode(8-bm) in CMD phase., bitOffset: 9, bitWidth: 1, access: read-write}
+      FCS_CRC_EN: {description: "For SPI1, initialize crc32 module before writing encrypted data to flash. Active low.", bitOffset: 10, bitWidth: 1, access: read-write}
+      TX_CRC_EN: {description: "For SPI1, enable crc32 when writing encrypted data to flash. 1: enable 0:disable", bitOffset: 11, bitWidth: 1, access: read-write}
+      FASTRD_MODE: {description: "This bit should be set when SPI_MEM_FREAD_QIO, SPI_MEM_FREAD_DIO, SPI_MEM_FREAD_QUAD or SPI_MEM_FREAD_DUAL is set.", bitOffset: 13, bitWidth: 1, access: read-write}
+      FREAD_DUAL: {description: "In hardware 0x3B read operation, DIN phase apply 2 signals. 1: enable 0: disable.", bitOffset: 14, bitWidth: 1, access: read-write}
+      RESANDRES: {description: "The Device ID is read out to SPI_MEM_RD_STATUS register, this bit combine with spi_mem_flash_res bit. 1: enable 0: disable.", bitOffset: 15, bitWidth: 1, access: read-write}
+      Q_POL: {description: "The bit is used to set MISO line polarity, 1: high 0, low", bitOffset: 18, bitWidth: 1, access: read-write}
+      D_POL: {description: "The bit is used to set MOSI line polarity, 1: high 0, low", bitOffset: 19, bitWidth: 1, access: read-write}
+      FREAD_QUAD: {description: "In hardware 0x6B read operation, DIN phase apply 4 signals(4-bit-mode). 1: enable 0: disable.", bitOffset: 20, bitWidth: 1, access: read-write}
+      WP: {description: "Write protect signal output when SPI is idle. 1: output high, 0: output low.", bitOffset: 21, bitWidth: 1, access: read-write}
+      WRSR_2B: {description: "Two bytes data will be written to status register when it is set. 1: enable 0: disable.", bitOffset: 22, bitWidth: 1, access: read-write}
+      FREAD_DIO: {description: "In hardware 0xBB read operation, ADDR phase and DIN phase apply 2 signals(2-bit-mode). 1: enable 0: disable.", bitOffset: 23, bitWidth: 1, access: read-write}
+      FREAD_QIO: {description: "In hardware 0xEB read operation, ADDR phase and DIN phase apply 4 signals(4-bit-mode). 1: enable 0: disable.", bitOffset: 24, bitWidth: 1, access: read-write}
+  CTRL1:
+    description: SPI1 control1 register
+    addressOffset: 0xc
+    resetValue: 0xffc
+    fields:
+      CLK_MODE: {description: "SPI Bus clock (SPI_CLK) mode bits. 0: SPI Bus clock (SPI_CLK) is off when CS inactive 1: SPI_CLK is delayed one cycle after SPI_CS inactive 2: SPI_CLK is delayed two cycles after SPI_CS inactive 3: SPI_CLK is always on.", bitOffset: 0, bitWidth: 2, access: read-write}
+      CS_HOLD_DLY_RES: {description: "After RES/DP/HPM/PES/PER command is sent, SPI1 may waits (SPI_MEM_CS_HOLD_DELAY_RES[9:0] * 4 or * 256) SPI_CLK cycles.", bitOffset: 2, bitWidth: 10, access: read-write}
+  CTRL2:
+    description: SPI1 control2 register
+    addressOffset: 0x10
+    fields:
+      SYNC_RESET: {description: The FSM will be reset., bitOffset: 31, bitWidth: 1, access: read-write}
+  CLOCK:
+    description: SPI_CLK clock division register when SPI1 accesses to flash or Ext_RAM.
+    addressOffset: 0x14
+    resetValue: 0x30103
+    fields:
+      CLKCNT_L: {description: It must equal to the value of SPI_MEM_CLKCNT_N., bitOffset: 0, bitWidth: 8, access: read-write}
+      CLKCNT_H: {description: "It must be a floor value of ((SPI_MEM_CLKCNT_N+1)/2-1).", bitOffset: 8, bitWidth: 8, access: read-write}
+      CLKCNT_N: {description: "When SPI1 accesses to flash or Ext_RAM, f_SPI_CLK = f_MSPI_CORE_CLK/(SPI_MEM_CLKCNT_N+1)", bitOffset: 16, bitWidth: 8, access: read-write}
+      CLK_EQU_SYSCLK: {description: "When SPI1 access to flash or Ext_RAM, set this bit in 1-division mode, f_SPI_CLK = f_MSPI_CORE_CLK.", bitOffset: 31, bitWidth: 1, access: read-write}
+  USER:
+    description: SPI1 user register.
+    addressOffset: 0x18
+    resetValue: 0x80000000
+    fields:
+      CK_OUT_EDGE: {description: "This bit, combined with SPI_MEM_CK_IDLE_EDGE bit, is used to change the clock mode 0~3 of SPI_CLK.", bitOffset: 9, bitWidth: 1, access: read-write}
+      FWRITE_DUAL: {description: Set this bit to enable 2-bm in DOUT phase in SPI1 write operation., bitOffset: 12, bitWidth: 1, access: read-write}
+      FWRITE_QUAD: {description: Set this bit to enable 4-bm in DOUT phase in SPI1 write operation., bitOffset: 13, bitWidth: 1, access: read-write}
+      FWRITE_DIO: {description: Set this bit to enable 2-bm in ADDR and DOUT phase in SPI1 write operation., bitOffset: 14, bitWidth: 1, access: read-write}
+      FWRITE_QIO: {description: Set this bit to enable 4-bit-mode(4-bm) in ADDR and DOUT phase in SPI1 write operation., bitOffset: 15, bitWidth: 1, access: read-write}
+      USR_MISO_HIGHPART: {description: "DIN phase only access to high-part of the buffer SPI_MEM_W8_REG~SPI_MEM_W15_REG. 1: enable 0: disable.", bitOffset: 24, bitWidth: 1, access: read-write}
+      USR_MOSI_HIGHPART: {description: "DOUT phase only access to high-part of the buffer SPI_MEM_W8_REG~SPI_MEM_W15_REG. 1: enable 0: disable.", bitOffset: 25, bitWidth: 1, access: read-write}
+      USR_DUMMY_IDLE: {description: SPI_CLK is disabled(No clock edges) in DUMMY phase when the bit is enable., bitOffset: 26, bitWidth: 1, access: read-write}
+      USR_MOSI: {description: Set this bit to enable the DOUT phase of an write-data operation., bitOffset: 27, bitWidth: 1, access: read-write}
+      USR_MISO: {description: Set this bit to enable enable the DIN phase of a read-data operation., bitOffset: 28, bitWidth: 1, access: read-write}
+      USR_DUMMY: {description: Set this bit to enable enable the DUMMY phase of an operation., bitOffset: 29, bitWidth: 1, access: read-write}
+      USR_ADDR: {description: Set this bit to enable enable the ADDR phase of an operation., bitOffset: 30, bitWidth: 1, access: read-write}
+      USR_COMMAND: {description: Set this bit to enable enable the CMD phase of an operation., bitOffset: 31, bitWidth: 1, access: read-write}
+  USER1:
+    description: SPI1 user1 register.
+    addressOffset: 0x1c
+    resetValue: 0x5c000007
+    fields:
+      USR_DUMMY_CYCLELEN: {description: The SPI_CLK cycle length minus 1 of DUMMY phase., bitOffset: 0, bitWidth: 6, access: read-write}
+      USR_ADDR_BITLEN: {description: The length in bits of ADDR phase. The register value shall be (bit_num-1)., bitOffset: 26, bitWidth: 6, access: read-write}
+  USER2:
+    description: SPI1 user2 register.
+    addressOffset: 0x20
+    resetValue: 0x70000000
+    fields:
+      USR_COMMAND_VALUE: {description: The value of user defined(USR) command., bitOffset: 0, bitWidth: 16, access: read-write}
+      USR_COMMAND_BITLEN: {description: The length in bits of CMD phase. The register value shall be (bit_num-1), bitOffset: 28, bitWidth: 4, access: read-write}
+  MOSI_DLEN:
+    description: SPI1 write-data bit length register.
+    addressOffset: 0x24
+    fields:
+      USR_MOSI_DBITLEN: {description: The length in bits of DOUT phase. The register value shall be (bit_num-1)., bitOffset: 0, bitWidth: 10, access: read-write}
+  MISO_DLEN:
+    description: SPI1 read-data bit length register.
+    addressOffset: 0x28
+    fields:
+      USR_MISO_DBITLEN: {description: The length in bits of DIN phase. The register value shall be (bit_num-1)., bitOffset: 0, bitWidth: 10, access: read-write}
+  RD_STATUS:
+    description: SPI1 read control register.
+    addressOffset: 0x2c
+    fields:
+      STATUS: {description: The value is stored when set SPI_MEM_FLASH_RDSR bit and SPI_MEM_FLASH_RES bit., bitOffset: 0, bitWidth: 16, access: read-write}
+      WB_MODE: {description: Mode bits in the flash fast read mode it is combined with SPI_MEM_FASTRD_MODE bit., bitOffset: 16, bitWidth: 8, access: read-write}
+  EXT_ADDR:
+    description: SPI1 extended address register.
+    addressOffset: 0x30
+    fields:
+      EXT_ADDR: {description: The register are the higher 32bits in the 64 bits address mode., bitOffset: 0, bitWidth: 32, access: read-write}
+  MISC:
+    description: SPI1 misc register.
+    addressOffset: 0x34
+    resetValue: 0x2
+    fields:
+      CS0_DIS: {description: "Set this bit to raise high SPI_CS pin, which means that the SPI device(flash) connected to SPI_CS is in low level when SPI1 transfer starts.", bitOffset: 0, bitWidth: 1, access: read-write}
+      CS1_DIS: {description: "Set this bit to raise high SPI_CS1 pin, which means that the SPI device(Ext_RAM) connected to SPI_CS1 is in low level when SPI1 transfer starts.", bitOffset: 1, bitWidth: 1, access: read-write}
+      CK_IDLE_EDGE: {description: "1: SPI_CLK line is high when MSPI is idle. 0: SPI_CLK line is low when MSPI is idle.", bitOffset: 9, bitWidth: 1, access: read-write}
+      CS_KEEP_ACTIVE: {description: SPI_CS line keep low when the bit is set., bitOffset: 10, bitWidth: 1, access: read-write}
+      AUTO_PER: {description: Set this bit to enable auto PER function. Hardware will sent out PER command if PES command is sent., bitOffset: 11, bitWidth: 1, access: read-write}
+  TX_CRC:
+    description: SPI1 CRC data register.
+    addressOffset: 0x38
+    access: read-only
+    resetValue: 0xffffffff
+    fields:
+      DATA: {description: "For SPI1, the value of crc32.", bitOffset: 0, bitWidth: 32, access: read-only}
+  CACHE_FCTRL:
+    description: SPI1 bit mode control register.
+    addressOffset: 0x3c
+    fields:
+      CACHE_USR_CMD_4BYTE: {description: Set this bit to enable SPI1 transfer with 32 bits address. The value of SPI_MEM_USR_ADDR_BITLEN should be 31., bitOffset: 1, bitWidth: 1, access: read-write}
+      FDIN_DUAL: {description: "When SPI1 accesses to flash or Ext_RAM, set this bit to enable 2-bm in DIN phase.", bitOffset: 3, bitWidth: 1, access: read-write}
+      FDOUT_DUAL: {description: "When SPI1 accesses to flash or Ext_RAM, set this bit to enable 2-bm in DOUT phase.", bitOffset: 4, bitWidth: 1, access: read-write}
+      FADDR_DUAL: {description: "When SPI1 accesses to flash or Ext_RAM, set this bit to enable 2-bm in ADDR phase.", bitOffset: 5, bitWidth: 1, access: read-write}
+      FDIN_QUAD: {description: "When SPI1 accesses to flash or Ext_RAM, set this bit to enable 4-bm in DIN phase.", bitOffset: 6, bitWidth: 1, access: read-write}
+      FDOUT_QUAD: {description: "When SPI1 accesses to flash or Ext_RAM, set this bit to enable 4-bm in DOUT phase.", bitOffset: 7, bitWidth: 1, access: read-write}
+      FADDR_QUAD: {description: "When SPI1 accesses to flash or Ext_RAM, set this bit to enable 4-bm in ADDR phase.", bitOffset: 8, bitWidth: 1, access: read-write}
+  FSM:
+    description: SPI1 state machine(FSM) status register.
+    addressOffset: 0x54
+    access: read-only
+    fields:
+      ST: {description: "The status of SPI1 state machine. 0: idle state(IDLE), 1: preparation state(PREP), 2: send command state(CMD), 3: send address state(ADDR), 4: red data state(DIN), 5:write data state(DOUT), 6: wait state(DUMMY), 7: done state(DONE).", bitOffset: 0, bitWidth: 3, access: read-only}
+  FLASH_WAITI_CTRL:
+    description: SPI1 wait idle control register
+    addressOffset: 0x98
+    resetValue: 0x14
+    fields:
+      WAITI_EN: {description: Set this bit to enable auto-waiting flash idle operation when PP/SE/BE/CE/WRSR/PES command is sent., bitOffset: 0, bitWidth: 1, access: read-write}
+      WAITI_DUMMY: {description: Set this bit to enable DUMMY phase in auto wait flash idle transfer(RDSR)., bitOffset: 1, bitWidth: 1, access: read-write}
+      WAITI_CMD: {description: The command value of auto wait flash idle transfer(RDSR)., bitOffset: 2, bitWidth: 8, access: read-write}
+      WAITI_DUMMY_CYCLELEN: {description: The dummy cycle length when wait flash idle(RDSR)., bitOffset: 10, bitWidth: 6, access: read-write}
+  FLASH_SUS_CMD:
+    description: SPI1 flash suspend control register
+    addressOffset: 0x9c
+    fields:
+      FLASH_PER: {description: "program erase resume bit, program erase suspend operation will be triggered when the bit is set. The bit will be cleared once the operation done.1: enable 0: disable.", bitOffset: 0, bitWidth: 1, access: read-write}
+      FLASH_PES: {description: "program erase suspend bit, program erase suspend operation will be triggered when the bit is set. The bit will be cleared once the operation done.1: enable 0: disable.", bitOffset: 1, bitWidth: 1, access: read-write}
+      FLASH_PER_WAIT_EN: {description: Set this bit to add delay time after program erase resume(PER) is sent., bitOffset: 2, bitWidth: 1, access: read-write}
+      FLASH_PES_WAIT_EN: {description: Set this bit to add delay time after program erase suspend(PES) command is sent., bitOffset: 3, bitWidth: 1, access: read-write}
+      PES_PER_EN: {description: Set this bit to enable PES transfer trigger PES transfer option., bitOffset: 4, bitWidth: 1, access: read-write}
+      PESR_IDLE_EN: {description: "1: Separate PER flash wait idle and PES flash wait idle. 0: Not separate.", bitOffset: 5, bitWidth: 1, access: read-write}
+  FLASH_SUS_CTRL:
+    description: SPI1 flash suspend command register
+    addressOffset: 0xa0
+    resetValue: 0xeaf4
+    fields:
+      FLASH_PES_EN: {description: Set this bit to enable auto-suspend function., bitOffset: 0, bitWidth: 1, access: read-write}
+      FLASH_PER_COMMAND: {description: Program/Erase resume command value., bitOffset: 1, bitWidth: 8, access: read-write}
+      FLASH_PES_COMMAND: {description: Program/Erase suspend command value., bitOffset: 9, bitWidth: 8, access: read-write}
+  SUS_STATUS:
+    description: SPI1 flash suspend status register
+    addressOffset: 0xa4
+    fields:
+      FLASH_SUS: {description: "The status of flash suspend. This bit is set when PES command is sent, and cleared when PER is sent. Only used in SPI1.", bitOffset: 0, bitWidth: 1, access: read-write}
+      FLASH_HPM_DLY_256: {description: "1: SPI1 waits (SPI_MEM_CS_HOLD_DELAY_RES[9:0] * 256) SPI_CLK cycles after HPM command is sent. 0: SPI1 waits (SPI_MEM_CS_HOLD_DELAY_RES[9:0] * 4) SPI_CLK cycles after HPM command is sent.", bitOffset: 2, bitWidth: 1, access: read-write}
+      FLASH_RES_DLY_256: {description: "1: SPI1 waits (SPI_MEM_CS_HOLD_DELAY_RES[9:0] * 256) SPI_CLK cycles after RES command is sent. 0: SPI1 waits (SPI_MEM_CS_HOLD_DELAY_RES[9:0] * 4) SPI_CLK cycles after RES command is sent.", bitOffset: 3, bitWidth: 1, access: read-write}
+      FLASH_DP_DLY_256: {description: "1: SPI1 waits (SPI_MEM_CS_HOLD_DELAY_RES[9:0] * 256) SPI_CLK cycles after DP command is sent. 0: SPI1 waits (SPI_MEM_CS_HOLD_DELAY_RES[9:0] * 4) SPI_CLK cycles after DP command is sent.", bitOffset: 4, bitWidth: 1, access: read-write}
+      FLASH_PER_DLY_256: {description: "Valid when SPI_MEM_FLASH_PER_WAIT_EN is 1. 1: SPI1 waits (SPI_MEM_CS_HOLD_DELAY_RES[9:0] * 256) SPI_CLK cycles after PER command is sent. 0: SPI1 waits (SPI_MEM_CS_HOLD_DELAY_RES[9:0] * 4) SPI_CLK cycles after PER command is sent.", bitOffset: 5, bitWidth: 1, access: read-write}
+      FLASH_PES_DLY_256: {description: "Valid when SPI_MEM_FLASH_PES_WAIT_EN is 1. 1: SPI1 waits (SPI_MEM_CS_HOLD_DELAY_RES[9:0] * 256) SPI_CLK cycles after PES command is sent. 0: SPI1 waits (SPI_MEM_CS_HOLD_DELAY_RES[9:0] * 4) SPI_CLK cycles after PES command is sent.", bitOffset: 6, bitWidth: 1, access: read-write}
+  TIMING_CALI:
+    description: SPI1 timing compensation register when accesses to flash or Ext_RAM.
+    addressOffset: 0xa8
+    fields:
+      TIMING_CALI: {description: Set this bit to add extra SPI_CLK cycles in DUMMY phase for all reading operations., bitOffset: 1, bitWidth: 1, access: read-write}
+      EXTRA_DUMMY_CYCLELEN: {description: Extra SPI_CLK cycles added in DUMMY phase for timing compensation. Active when SPI_MEM_TIMING_CALI bit is set., bitOffset: 2, bitWidth: 3, access: read-write}
+  DDR:
+    description: SPI1 DDR control register
+    addressOffset: 0xe0
+    resetValue: 0x20
+    fields:
+      SPI_FMEM_DDR_EN: {description: "1: in DDR mode, 0: in SDR mode.", bitOffset: 0, bitWidth: 1, access: read-write}
+      SPI_FMEM_VAR_DUMMY: {description: Set the bit to enable variable dummy cycle in DDRmode., bitOffset: 1, bitWidth: 1, access: read-write}
+      SPI_FMEM_DDR_RDAT_SWP: {description: Set the bit to reorder RX data of the word in DDR mode., bitOffset: 2, bitWidth: 1, access: read-write}
+      SPI_FMEM_DDR_WDAT_SWP: {description: Set the bit to reorder TX data of the word in DDR mode., bitOffset: 3, bitWidth: 1, access: read-write}
+      SPI_FMEM_DDR_CMD_DIS: {description: the bit is used to disable dual edge in command phase when DDR mode., bitOffset: 4, bitWidth: 1, access: read-write}
+      SPI_FMEM_OUTMINBYTELEN: {description: It is the minimum output data length in the panda device., bitOffset: 5, bitWidth: 7, access: read-write}
+      SPI_FMEM_USR_DDR_DQS_THD: {description: The delay number of data strobe which from memory based on SPI_CLK., bitOffset: 14, bitWidth: 7, access: read-write}
+      SPI_FMEM_DDR_DQS_LOOP: {description: "1: Use internal signal as data strobe, the strobe can not be delayed by input timing module. 0: Use input SPI_DQS signal from PAD as data strobe, the strobe can be delayed by input timing module", bitOffset: 21, bitWidth: 1, access: read-write}
+      SPI_FMEM_DDR_DQS_LOOP_MODE: {description: "When SPI_FMEM_DDR_DQS_LOOP and SPI_FMEM_DDR_EN are set, 1: Use internal SPI_CLK as data strobe. 0: Use internal ~SPI_CLK as data strobe. Otherwise this bit is not active.", bitOffset: 22, bitWidth: 1, access: read-write}
+      SPI_FMEM_CLK_DIFF_EN: {description: "Set this bit to enable the differential SPI_CLK#.", bitOffset: 24, bitWidth: 1, access: read-write}
+      SPI_FMEM_HYPERBUS_MODE: {description: Set this bit to enable the SPI HyperBus mode., bitOffset: 25, bitWidth: 1, access: read-write}
+      SPI_FMEM_DQS_CA_IN: {description: Set this bit to enable the input of SPI_DQS signal in SPI phases of CMD and ADDR., bitOffset: 26, bitWidth: 1, access: read-write}
+      SPI_FMEM_HYPERBUS_DUMMY_2X: {description: "Set this bit to enable the vary dummy function in SPI HyperBus mode, when SPI0 accesses flash or SPI1 accesses flash or sram.", bitOffset: 27, bitWidth: 1, access: read-write}
+      SPI_FMEM_CLK_DIFF_INV: {description: "Set this bit to invert SPI_DIFF when accesses to flash. .", bitOffset: 28, bitWidth: 1, access: read-write}
+      SPI_FMEM_OCTA_RAM_ADDR: {description: "Set this bit to enable octa_ram address out when accesses to flash, which means ADDR_OUT[31:0] = {spi_usr_addr_value[25:4], 6'd0, spi_usr_addr_value[3:1], 1'b0}.", bitOffset: 29, bitWidth: 1, access: read-write}
+      SPI_FMEM_HYPERBUS_CA: {description: "Set this bit to enable HyperRAM address out when accesses to flash, which means ADDR_OUT[31:0] = {spi_usr_addr_value[19:4], 13'd0, spi_usr_addr_value[3:1]}.", bitOffset: 30, bitWidth: 1, access: read-write}
+  CLOCK_GATE:
+    description: SPI1 clk_gate register
+    addressOffset: 0xe8
+    resetValue: 0x1
+    fields:
+      CLK_EN: {description: "Register clock gate enable signal. 1: Enable. 0: Disable.", bitOffset: 0, bitWidth: 1, access: read-write}
+  INT_ENA:
+    description: SPI1 interrupt enable register
+    addressOffset: 0xf0
+    fields:
+      PER_END_INT_ENA: {description: The enable bit for SPI_MEM_PER_END_INT interrupt., bitOffset: 0, bitWidth: 1, access: read-write}
+      PES_END_INT_ENA: {description: The enable bit for SPI_MEM_PES_END_INT interrupt., bitOffset: 1, bitWidth: 1, access: read-write}
+      TOTAL_TRANS_END_INT_ENA: {description: The enable bit for SPI_MEM_TOTAL_TRANS_END_INT interrupt., bitOffset: 2, bitWidth: 1, access: read-write}
+      BROWN_OUT_INT_ENA: {description: The enable bit for SPI_MEM_BROWN_OUT_INT interrupt., bitOffset: 3, bitWidth: 1, access: read-write}
+  INT_CLR:
+    description: SPI1 interrupt clear register
+    addressOffset: 0xf4
+    access: write-only
+    fields:
+      PER_END_INT_CLR: {description: The clear bit for SPI_MEM_PER_END_INT interrupt., bitOffset: 0, bitWidth: 1, access: write-only}
+      PES_END_INT_CLR: {description: The clear bit for SPI_MEM_PES_END_INT interrupt., bitOffset: 1, bitWidth: 1, access: write-only}
+      TOTAL_TRANS_END_INT_CLR: {description: The clear bit for SPI_MEM_TOTAL_TRANS_END_INT interrupt., bitOffset: 2, bitWidth: 1, access: write-only}
+      BROWN_OUT_INT_CLR: {description: The status bit for SPI_MEM_BROWN_OUT_INT interrupt., bitOffset: 3, bitWidth: 1, access: write-only}
+  INT_RAW:
+    description: SPI1 interrupt raw register
+    addressOffset: 0xf8
+    fields:
+      PER_END_INT_RAW: {description: "The raw bit for SPI_MEM_PER_END_INT interrupt. 1: Triggered when Auto Resume command (0x7A) is sent and flash is resumed successfully. 0: Others.", bitOffset: 0, bitWidth: 1, access: read-write}
+      PES_END_INT_RAW: {description: "The raw bit for SPI_MEM_PES_END_INT interrupt.1: Triggered when Auto Suspend command (0x75) is sent and flash is suspended successfully. 0: Others.", bitOffset: 1, bitWidth: 1, access: read-write}
+      TOTAL_TRANS_END_INT_RAW: {description: "The raw bit for SPI_MEM_TOTAL_TRANS_END_INT interrupt. 1: Triggered when SPI1 transfer is done and flash is already idle. When WRSR/PP/SE/BE/CE is sent and PES/PER command is sent, this bit is set when WRSR/PP/SE/BE/CE is success. 0: Others.", bitOffset: 2, bitWidth: 1, access: read-write}
+      BROWN_OUT_INT_RAW: {description: "The raw bit for SPI_MEM_BROWN_OUT_INT interrupt. 1: Triggered condition is that chip is loosing power and RTC module sends out brown out close flash request to SPI1. After SPI1 sends out suspend command to flash, this interrupt is triggered and MSPI returns to idle state. 0: Others.", bitOffset: 3, bitWidth: 1, access: read-write}
+  INT_ST:
+    description: SPI1 interrupt status register
+    addressOffset: 0xfc
+    access: read-only
+    fields:
+      PER_END_INT_ST: {description: The status bit for SPI_MEM_PER_END_INT interrupt., bitOffset: 0, bitWidth: 1, access: read-only}
+      PES_END_INT_ST: {description: The status bit for SPI_MEM_PES_END_INT interrupt., bitOffset: 1, bitWidth: 1, access: read-only}
+      TOTAL_TRANS_END_INT_ST: {description: The status bit for SPI_MEM_TOTAL_TRANS_END_INT interrupt., bitOffset: 2, bitWidth: 1, access: read-only}
+      BROWN_OUT_INT_ST: {description: The status bit for SPI_MEM_BROWN_OUT_INT interrupt., bitOffset: 3, bitWidth: 1, access: read-only}
+  DATE:
+    description: SPI0 version control register
+    addressOffset: 0x3fc
+    resetValue: 0x2101040
+    fields:
+      DATE: {description: SPI register version., bitOffset: 0, bitWidth: 28, access: read-write}

@@ -1,0 +1,16 @@
+# SPDX-License-Identifier: Apache-2.0
+# source: ESP-IDF v5.5.2 (30aaf645): soc/twai_struct.h of the ESP32. BRP_DIV: hal/twai_ll.h uses it from revision 2 of
+#   the chip on.
+# status: unverified
+# owner: Ada-Machine-Org
+# devices: esp32
+TWAI0:
+  CLOCK_DIVIDER:
+    _delete: [CLOCK_OFF, CD]
+    _add:
+      CD: {description: Divider of CLKOUT, bitOffset: 0, bitWidth: 3}
+      CLOCK_OFF: {description: "1: no CLKOUT", bitOffset: 3, bitWidth: 1}
+      EXT_MODE: {description: "1: PeliCAN mode, to which the registers here belong", bitOffset: 7, bitWidth: 1}
+  INT_ENA:
+    _add:
+      BRP_DIV: {description: "1: BAUD_PRESC counts twice, from revision 2 of the chip on", bitOffset: 4, bitWidth: 1}

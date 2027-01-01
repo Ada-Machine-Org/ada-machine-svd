@@ -1,0 +1,20 @@
+# SPDX-License-Identifier: Apache-2.0
+# source: ESP-IDF v5.5.2 (30aaf645): soc/regi2c_defs.h, and hal/regi2c_ctrl_ll.h for what the bits do.
+#   ANA_CONFIG_M has the bits 8 to 17, and bit 17 is that of the PLL. So ANA_CONFIG here ends at bit 16.
+#   Bit 14 is that of the audio PLL. The SVD has nothing there.
+# status: unverified
+# owner: Ada-Machine-Org
+# devices: esp32
+_add:
+  I2C_ANA_MST:
+    description: Bus to the analogue parts
+    groupName: I2C_ANA_MST
+    baseAddress: 0x6000E000
+    addressBlock: {offset: 0x0, size: 0x48, usage: registers}
+    registers:
+      ANA_CONFIG:
+        description: Which analogue parts the bus does not reach
+        addressOffset: 0x44
+        fields:
+          ANA_CONFIG: {description: "1: the bus does not reach the part. Bit 6 is for the audio PLL", bitOffset: 8, bitWidth: 9}
+          BBPLL_PD: {description: "1: the bus does not reach the registers of the PLL", bitOffset: 17, bitWidth: 1}

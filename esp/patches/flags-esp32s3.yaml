@@ -1,0 +1,112 @@
+# SPDX-License-Identifier: Apache-2.0
+# source: ESP-IDF v5.5.2 (30aaf645): the headers soc/*_reg.h of each chip. Writing 1 clears a flag in the registers
+#   named INT_CLR and in the fields with W1C, and clears or sets a bit in W1TC and W1TS. Fields with WT or SC change
+#   by themselves after writing.
+# status: unverified
+# owner: Ada-Machine-Org
+# devices: esp32s3
+"AES,PERI_BACKUP":
+  INT_CLR:
+    _modify:
+      "*": {modifiedWriteValues: oneToClear}
+DMA:
+  "EXTMEM_REJECT_INT_CLR,IN_INT_CLR_CH%s,OUT_INT_CLR_CH%s":
+    _modify:
+      "*": {modifiedWriteValues: oneToClear}
+  "IN_POP_CH%s":
+    _modify:
+      INFIFO_POP: {modifiedWriteValues: modify}
+  "OUT_PUSH_CH%s":
+    _modify:
+      OUTFIFO_PUSH: {modifiedWriteValues: modify}
+EXTMEM:
+  CACHE_PRELOAD_INT_CTRL:
+    _modify:
+      DCACHE_PRELOAD_INT_CLR: {modifiedWriteValues: oneToClear}
+  CACHE_SYNC_INT_CTRL:
+    _modify:
+      DCACHE_SYNC_INT_CLR: {modifiedWriteValues: oneToClear}
+  CORE1_ACS_CACHE_INT_CLR:
+    _modify:
+      "*": {modifiedWriteValues: oneToClear}
+I2S0:
+  RX_CONF:
+    _modify:
+      RX_UPDATE: {modifiedWriteValues: modify}
+  TX_CONF:
+    _modify:
+      TX_UPDATE: {modifiedWriteValues: modify}
+I2S1:
+  INT_CLR:
+    _modify:
+      "*": {modifiedWriteValues: oneToClear}
+  RX_CONF:
+    _modify:
+      RX_UPDATE: {modifiedWriteValues: modify}
+  TX_CONF:
+    _modify:
+      TX_UPDATE: {modifiedWriteValues: modify}
+LCD_CAM:
+  LC_DMA_INT_CLR:
+    _modify:
+      "*": {modifiedWriteValues: oneToClear}
+MCPWM0:
+  "CMPR?_CFG":
+    _modify:
+      "CMPR?_A_SHDW_FULL,CMPR?_B_SHDW_FULL": {modifiedWriteValues: modify}
+RSA:
+  CLEAR_INTERRUPT:
+    _modify:
+      "*": {modifiedWriteValues: oneToClear}
+RTC_IO:
+  "RTC_GPIO_ENABLE_W1TS,RTC_GPIO_OUT_W1TS,RTC_GPIO_STATUS_W1TS":
+    _modify:
+      "*": {modifiedWriteValues: oneToSet}
+  "RTC_GPIO_OUT_W1TC,RTC_GPIO_STATUS_W1TC":
+    _modify:
+      "*": {modifiedWriteValues: oneToClear}
+SENS:
+  "SAR_COCPU_INT_CLR,SAR_COCPU_INT_ENA_W1TC":
+    _modify:
+      "*": {modifiedWriteValues: oneToClear}
+  SAR_COCPU_INT_ENA_W1TS:
+    _modify:
+      "*": {modifiedWriteValues: oneToSet}
+SPI0:
+  CTRL2:
+    _modify:
+      SYNC_RESET: {modifiedWriteValues: modify}
+  INT_CLR:
+    _modify:
+      "*": {modifiedWriteValues: oneToClear}
+SPI1:
+  "CMD,CTRL2":
+    _modify:
+      "*": {modifiedWriteValues: modify}
+  FLASH_SUS_CMD:
+    _modify:
+      "FLASH_PER,FLASH_PES": {modifiedWriteValues: modify}
+TIMG0:
+  "T%sCONFIG":
+    _modify:
+      ALARM_EN: {modifiedWriteValues: modify}
+  "T%sUPDATE":
+    _modify:
+      "*": {modifiedWriteValues: modify}
+USB0:
+  "DOEPINT?,GOTGINT,HCINT?":
+    _modify:
+      "*": {modifiedWriteValues: oneToClear}
+  GINTSTS:
+    _modify:
+      "CONIDSTSCHNG,DISCONNINT,ENUMDONE,EOPF,EPMIS,ERLYSUSP,FETSUSP,INCOMPIP": {modifiedWriteValues: oneToClear}
+      "INCOMPISOIN,ISOOUTDROP,MODEMIS,RESETDET,SESSREQINT,SOF,USBRST,USBSUSP": {modifiedWriteValues: oneToClear}
+      WKUPINT: {modifiedWriteValues: oneToClear}
+  GRSTCTL:
+    _modify:
+      "FRMCNTRRST,RXFFLSH,TXFFLSH": {modifiedWriteValues: oneToSet}
+  "DIEPINT?":
+    _modify:
+      "D_AHBERR?,D_BBLEERR?,D_BNAINTR?,D_EPDISBLD?,D_INEPNAKEFF?,D_INTKNEPMIS?": {modifiedWriteValues: oneToClear}
+      "D_INTKNTXFEMP?,D_NAKINTRPT?,D_NYETINTRPT?,D_PKTDRPSTS?,D_TIMEOUT?": {modifiedWriteValues: oneToClear}
+      "D_TXFIFOUNDRN?,D_XFERCOMPL?": {modifiedWriteValues: oneToClear}

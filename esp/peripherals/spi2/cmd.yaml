@@ -1,0 +1,158 @@
+# SPDX-License-Identifier: Apache-2.0
+# Made by tools/import_svd.py. Do not edit: corrections go into patches/.
+_add:
+  CMD:
+    description: Command control register
+    addressOffset: 0x0
+    fields:
+      CONF_BITLEN: {description: Define the APB cycles of SPI_CONF state. Can be configured in CONF state., bitOffset: 0, bitWidth: 18, access: read-write}
+      UPDATE: {description: "Set this bit to synchronize SPI registers from APB clock domain into SPI module clock domain, which is only used in SPI master mode.", bitOffset: 23, bitWidth: 1, access: read-write}
+      USR: {description: "User define command enable. An operation will be triggered when the bit is set. The bit will be cleared once the operation done.1: enable 0: disable. Can not be changed by CONF_buf.", bitOffset: 24, bitWidth: 1, access: read-write}
+  ADDR:
+    description: Address value register
+    addressOffset: 0x4
+    fields:
+      USR_ADDR_VALUE: {description: Address to slave. Can be configured in CONF state., bitOffset: 0, bitWidth: 32, access: read-write}
+  CLOCK:
+    description: SPI clock control register
+    addressOffset: 0xc
+    resetValue: 0x80003043
+    fields:
+      CLKCNT_L: {description: In the master mode it must be equal to spi_clkcnt_N. In the slave mode it must be 0. Can be configured in CONF state., bitOffset: 0, bitWidth: 6, access: read-write}
+      CLKCNT_H: {description: "In the master mode it must be floor((spi_clkcnt_N+1)/2-1). In the slave mode it must be 0. Can be configured in CONF state.", bitOffset: 6, bitWidth: 6, access: read-write}
+      CLKCNT_N: {description: "In the master mode it is the divider of spi_clk. So spi_clk frequency is system/(spi_clkdiv_pre+1)/(spi_clkcnt_N+1). Can be configured in CONF state.", bitOffset: 12, bitWidth: 6, access: read-write}
+      CLKDIV_PRE: {description: In the master mode it is pre-divider of spi_clk. Can be configured in CONF state., bitOffset: 18, bitWidth: 4, access: read-write}
+      CLK_EQU_SYSCLK: {description: "In the master mode 1: spi_clk is eqaul to system 0: spi_clk is divided from system clock. Can be configured in CONF state.", bitOffset: 31, bitWidth: 1, access: read-write}
+  USER1:
+    description: SPI USER control register 1
+    addressOffset: 0x14
+    resetValue: 0xb8410007
+    fields:
+      USR_DUMMY_CYCLELEN: {description: The length in spi_clk cycles of dummy phase. The register value shall be (cycle_num-1). Can be configured in CONF state., bitOffset: 0, bitWidth: 8, access: read-write}
+      MST_WFULL_ERR_END_EN: {description: "1: SPI transfer is ended when SPI RX AFIFO wfull error is valid in GP-SPI master FD/HD-mode. 0: SPI transfer is not ended when SPI RX AFIFO wfull error is valid in GP-SPI master FD/HD-mode.", bitOffset: 16, bitWidth: 1, access: read-write}
+      CS_SETUP_TIME: {description: "(cycles+1) of prepare phase by spi clock this bits are combined with spi_cs_setup bit. Can be configured in CONF state.", bitOffset: 17, bitWidth: 5, access: read-write}
+      CS_HOLD_TIME: {description: delay cycles of cs pin by spi clock this bits are combined with spi_cs_hold bit. Can be configured in CONF state., bitOffset: 22, bitWidth: 5, access: read-write}
+      USR_ADDR_BITLEN: {description: The length in bits of address phase. The register value shall be (bit_num-1). Can be configured in CONF state., bitOffset: 27, bitWidth: 5, access: read-write}
+  USER2:
+    description: SPI USER control register 2
+    addressOffset: 0x18
+    resetValue: 0x78000000
+    fields:
+      USR_COMMAND_VALUE: {description: The value of command. Can be configured in CONF state., bitOffset: 0, bitWidth: 16, access: read-write}
+      MST_REMPTY_ERR_END_EN: {description: "1: SPI transfer is ended when SPI TX AFIFO read empty error is valid in GP-SPI master FD/HD-mode. 0: SPI transfer is not ended when SPI TX AFIFO read empty error is valid in GP-SPI master FD/HD-mode.", bitOffset: 27, bitWidth: 1, access: read-write}
+      USR_COMMAND_BITLEN: {description: The length in bits of command phase. The register value shall be (bit_num-1). Can be configured in CONF state., bitOffset: 28, bitWidth: 4, access: read-write}
+  MS_DLEN:
+    description: SPI data bit length control register
+    addressOffset: 0x1c
+    fields:
+      MS_DATA_BITLEN: {description: The value of these bits is the configured SPI transmission data bit length in master mode DMA controlled transfer or CPU controlled transfer. The value is also the configured bit length in slave mode DMA RX controlled transfer. The register value shall be (bit_num-1). Can be configured in CONF state., bitOffset: 0, bitWidth: 18, access: read-write}
+  W0:
+    description: SPI CPU-controlled buffer0
+    addressOffset: 0x98
+    fields:
+      BUF0: {description: data buffer, bitOffset: 0, bitWidth: 32, access: read-write}
+  W1:
+    description: SPI CPU-controlled buffer1
+    addressOffset: 0x9c
+    fields:
+      BUF1: {description: data buffer, bitOffset: 0, bitWidth: 32, access: read-write}
+  W2:
+    description: SPI CPU-controlled buffer2
+    addressOffset: 0xa0
+    fields:
+      BUF2: {description: data buffer, bitOffset: 0, bitWidth: 32, access: read-write}
+  W3:
+    description: SPI CPU-controlled buffer3
+    addressOffset: 0xa4
+    fields:
+      BUF3: {description: data buffer, bitOffset: 0, bitWidth: 32, access: read-write}
+  W4:
+    description: SPI CPU-controlled buffer4
+    addressOffset: 0xa8
+    fields:
+      BUF4: {description: data buffer, bitOffset: 0, bitWidth: 32, access: read-write}
+  W5:
+    description: SPI CPU-controlled buffer5
+    addressOffset: 0xac
+    fields:
+      BUF5: {description: data buffer, bitOffset: 0, bitWidth: 32, access: read-write}
+  W6:
+    description: SPI CPU-controlled buffer6
+    addressOffset: 0xb0
+    fields:
+      BUF6: {description: data buffer, bitOffset: 0, bitWidth: 32, access: read-write}
+  W7:
+    description: SPI CPU-controlled buffer7
+    addressOffset: 0xb4
+    fields:
+      BUF7: {description: data buffer, bitOffset: 0, bitWidth: 32, access: read-write}
+  W8:
+    description: SPI CPU-controlled buffer8
+    addressOffset: 0xb8
+    fields:
+      BUF8: {description: data buffer, bitOffset: 0, bitWidth: 32, access: read-write}
+  W9:
+    description: SPI CPU-controlled buffer9
+    addressOffset: 0xbc
+    fields:
+      BUF9: {description: data buffer, bitOffset: 0, bitWidth: 32, access: read-write}
+  W10:
+    description: SPI CPU-controlled buffer10
+    addressOffset: 0xc0
+    fields:
+      BUF10: {description: data buffer, bitOffset: 0, bitWidth: 32, access: read-write}
+  W11:
+    description: SPI CPU-controlled buffer11
+    addressOffset: 0xc4
+    fields:
+      BUF11: {description: data buffer, bitOffset: 0, bitWidth: 32, access: read-write}
+  W12:
+    description: SPI CPU-controlled buffer12
+    addressOffset: 0xc8
+    fields:
+      BUF12: {description: data buffer, bitOffset: 0, bitWidth: 32, access: read-write}
+  W13:
+    description: SPI CPU-controlled buffer13
+    addressOffset: 0xcc
+    fields:
+      BUF13: {description: data buffer, bitOffset: 0, bitWidth: 32, access: read-write}
+  W14:
+    description: SPI CPU-controlled buffer14
+    addressOffset: 0xd0
+    fields:
+      BUF14: {description: data buffer, bitOffset: 0, bitWidth: 32, access: read-write}
+  W15:
+    description: SPI CPU-controlled buffer15
+    addressOffset: 0xd4
+    fields:
+      BUF15: {description: data buffer, bitOffset: 0, bitWidth: 32, access: read-write}
+  SLAVE:
+    description: SPI slave control register
+    addressOffset: 0xe0
+    resetValue: 0x2800000
+    fields:
+      CLK_MODE: {description: "SPI clock mode bits. 0: SPI clock is off when CS inactive 1: SPI clock is delayed one cycle after CS inactive 2: SPI clock is delayed two cycles after CS inactive 3: SPI clock is alwasy on. Can be configured in CONF state.", bitOffset: 0, bitWidth: 2, access: read-write}
+      CLK_MODE_13: {description: "{CPOL, CPHA},1: support spi clk mode 1 and 3, first edge output data B[0]/B[7]. 0: support spi clk mode 0 and 2, first edge output data B[1]/B[6].", bitOffset: 2, bitWidth: 1, access: read-write}
+      RSCK_DATA_OUT: {description: "It saves half a cycle when tsck is the same as rsck. 1: output data at rsck posedge 0: output data at tsck posedge", bitOffset: 3, bitWidth: 1, access: read-write}
+      SLV_RDDMA_BITLEN_EN: {description: "1: SPI_SLV_DATA_BITLEN stores data bit length of master-read-slave data length in DMA controlled mode(Rd_DMA). 0: others", bitOffset: 8, bitWidth: 1, access: read-write}
+      SLV_WRDMA_BITLEN_EN: {description: "1: SPI_SLV_DATA_BITLEN stores data bit length of master-write-to-slave data length in DMA controlled mode(Wr_DMA). 0: others", bitOffset: 9, bitWidth: 1, access: read-write}
+      SLV_RDBUF_BITLEN_EN: {description: "1: SPI_SLV_DATA_BITLEN stores data bit length of master-read-slave data length in CPU controlled mode(Rd_BUF). 0: others", bitOffset: 10, bitWidth: 1, access: read-write}
+      SLV_WRBUF_BITLEN_EN: {description: "1: SPI_SLV_DATA_BITLEN stores data bit length of master-write-to-slave data length in CPU controlled mode(Wr_BUF). 0: others", bitOffset: 11, bitWidth: 1, access: read-write}
+      DMA_SEG_MAGIC_VALUE: {description: The magic value of BM table in master DMA seg-trans., bitOffset: 22, bitWidth: 4, access: read-write}
+      MODE: {description: "Set SPI work mode. 1: slave mode 0: master mode.", bitOffset: 26, bitWidth: 1, access: read-write}
+      SOFT_RESET: {description: "Software reset enable, reset the spi clock line cs line and data lines. Can be configured in CONF state.", bitOffset: 27, bitWidth: 1, access: write-only}
+      USR_CONF: {description: "1: Enable the DMA CONF phase of current seg-trans operation, which means seg-trans will start. 0: This is not seg-trans mode.", bitOffset: 28, bitWidth: 1, access: read-write}
+  SLAVE1:
+    description: SPI slave control register 1
+    addressOffset: 0xe4
+    fields:
+      SLV_DATA_BITLEN: {description: The transferred data bit length in SPI slave FD and HD mode., bitOffset: 0, bitWidth: 18, access: read-write}
+      SLV_LAST_COMMAND: {description: In the slave mode it is the value of command., bitOffset: 18, bitWidth: 8, access: read-write}
+      SLV_LAST_ADDR: {description: In the slave mode it is the value of address., bitOffset: 26, bitWidth: 6, access: read-write}
+  CLK_GATE:
+    description: SPI module clock and register clock control
+    addressOffset: 0xe8
+    fields:
+      CLK_EN: {description: Set this bit to enable clk gate, bitOffset: 0, bitWidth: 1, access: read-write}
+      MST_CLK_ACTIVE: {description: Set this bit to power on the SPI module clock., bitOffset: 1, bitWidth: 1, access: read-write}
+      MST_CLK_SEL: {description: "This bit is used to select SPI module clock source in master mode. 1: PLL_CLK_80M. 0: XTAL CLK.", bitOffset: 2, bitWidth: 1, access: read-write}

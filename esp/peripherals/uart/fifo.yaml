@@ -1,0 +1,294 @@
+# SPDX-License-Identifier: Apache-2.0
+# Made by tools/import_svd.py. Do not edit: corrections go into patches/.
+_add:
+  FIFO:
+    addressOffset: 0x0
+    fields:
+      RXFIFO_RD_BYTE: {description: This register stores one byte data read by rx fifo., bitOffset: 0, bitWidth: 8, access: read-write}
+  INT_RAW:
+    addressOffset: 0x4
+    access: read-only
+    fields:
+      RXFIFO_FULL_INT_RAW: {description: This interrupt raw bit turns to high level when receiver receives more data than (rx_flow_thrhd_h3 rx_flow_thrhd)., bitOffset: 0, bitWidth: 1, access: read-only}
+      TXFIFO_EMPTY_INT_RAW: {description: "This interrupt raw bit turns to high level when the amount of data in transmitter's fifo is less than ((tx_mem_cnttxfifo_cnt) .", bitOffset: 1, bitWidth: 1, access: read-only}
+      PARITY_ERR_INT_RAW: {description: This interrupt raw bit turns to high level when receiver detects the parity error of data., bitOffset: 2, bitWidth: 1, access: read-only}
+      FRM_ERR_INT_RAW: {description: "This interrupt raw bit turns to high level when receiver detects data's frame error .", bitOffset: 3, bitWidth: 1, access: read-only}
+      RXFIFO_OVF_INT_RAW: {description: This interrupt raw bit turns to high level when receiver receives more data than the fifo can store., bitOffset: 4, bitWidth: 1, access: read-only}
+      DSR_CHG_INT_RAW: {description: This interrupt raw bit turns to high level when receiver detects the edge change of dsrn signal., bitOffset: 5, bitWidth: 1, access: read-only}
+      CTS_CHG_INT_RAW: {description: This interrupt raw bit turns to high level when receiver detects the edge change of ctsn signal., bitOffset: 6, bitWidth: 1, access: read-only}
+      BRK_DET_INT_RAW: {description: This interrupt raw bit turns to high level when receiver detects the 0 after the stop bit., bitOffset: 7, bitWidth: 1, access: read-only}
+      RXFIFO_TOUT_INT_RAW: {description: This interrupt raw bit turns to high level when receiver takes more time than rx_tout_thrhd to receive a byte., bitOffset: 8, bitWidth: 1, access: read-only}
+      SW_XON_INT_RAW: {description: This interrupt raw bit turns to high level when receiver receives xoff char with uart_sw_flow_con_en is set to 1., bitOffset: 9, bitWidth: 1, access: read-only}
+      SW_XOFF_INT_RAW: {description: This interrupt raw bit turns to high level when receiver receives xon char with uart_sw_flow_con_en is set to 1., bitOffset: 10, bitWidth: 1, access: read-only}
+      GLITCH_DET_INT_RAW: {description: This interrupt raw bit turns to high level when receiver detects the start bit., bitOffset: 11, bitWidth: 1, access: read-only}
+      TX_BRK_DONE_INT_RAW: {description: "This interrupt raw bit turns to high level when transmitter completes sendding 0 after all the datas in transmitter's fifo are send.", bitOffset: 12, bitWidth: 1, access: read-only}
+      TX_BRK_IDLE_DONE_INT_RAW: {description: This interrupt raw bit turns to high level when transmitter has kept the shortest duration after the last data has been send., bitOffset: 13, bitWidth: 1, access: read-only}
+      TX_DONE_INT_RAW: {description: This interrupt raw bit turns to high level when transmitter has send all the data in fifo., bitOffset: 14, bitWidth: 1, access: read-only}
+      RS485_PARITY_ERR_INT_RAW: {description: This interrupt raw bit turns to high level when rs485 detects the parity error., bitOffset: 15, bitWidth: 1, access: read-only}
+      RS485_FRM_ERR_INT_RAW: {description: This interrupt raw bit turns to high level when rs485 detects the data frame error., bitOffset: 16, bitWidth: 1, access: read-only}
+      RS485_CLASH_INT_RAW: {description: This interrupt raw bit turns to high level when rs485 detects the clash between transmitter and receiver., bitOffset: 17, bitWidth: 1, access: read-only}
+      AT_CMD_CHAR_DET_INT_RAW: {description: This interrupt raw bit turns to high level when receiver detects the configured at_cmd chars., bitOffset: 18, bitWidth: 1, access: read-only}
+  INT_ST:
+    addressOffset: 0x8
+    access: read-only
+    fields:
+      RXFIFO_FULL_INT_ST: {description: This is the status bit for rxfifo_full_int_raw when rxfifo_full_int_ena is set to 1., bitOffset: 0, bitWidth: 1, access: read-only}
+      TXFIFO_EMPTY_INT_ST: {description: This is the status bit for txfifo_empty_int_raw when txfifo_empty_int_ena is set to 1., bitOffset: 1, bitWidth: 1, access: read-only}
+      PARITY_ERR_INT_ST: {description: This is the status bit for parity_err_int_raw when parity_err_int_ena is set to 1., bitOffset: 2, bitWidth: 1, access: read-only}
+      FRM_ERR_INT_ST: {description: This is the status bit for frm_err_int_raw when fm_err_int_ena is set to 1., bitOffset: 3, bitWidth: 1, access: read-only}
+      RXFIFO_OVF_INT_ST: {description: This is the status bit for rxfifo_ovf_int_raw when rxfifo_ovf_int_ena is set to 1., bitOffset: 4, bitWidth: 1, access: read-only}
+      DSR_CHG_INT_ST: {description: This is the status bit for dsr_chg_int_raw when dsr_chg_int_ena is set to 1., bitOffset: 5, bitWidth: 1, access: read-only}
+      CTS_CHG_INT_ST: {description: This is the status bit for cts_chg_int_raw when cts_chg_int_ena is set to 1., bitOffset: 6, bitWidth: 1, access: read-only}
+      BRK_DET_INT_ST: {description: This is the status bit for brk_det_int_raw when brk_det_int_ena is set to 1., bitOffset: 7, bitWidth: 1, access: read-only}
+      RXFIFO_TOUT_INT_ST: {description: This is the status bit for rxfifo_tout_int_raw when rxfifo_tout_int_ena is set to 1., bitOffset: 8, bitWidth: 1, access: read-only}
+      SW_XON_INT_ST: {description: This is the status bit for sw_xon_int_raw when sw_xon_int_ena is set to 1., bitOffset: 9, bitWidth: 1, access: read-only}
+      SW_XOFF_INT_ST: {description: This is the status bit for sw_xoff_int_raw when sw_xoff_int_ena is set to 1., bitOffset: 10, bitWidth: 1, access: read-only}
+      GLITCH_DET_INT_ST: {description: This is the status bit for glitch_det_int_raw when glitch_det_int_ena is set to 1., bitOffset: 11, bitWidth: 1, access: read-only}
+      TX_BRK_DONE_INT_ST: {description: This is the status bit for tx_brk_done_int_raw when tx_brk_done_int_ena is set to 1., bitOffset: 12, bitWidth: 1, access: read-only}
+      TX_BRK_IDLE_DONE_INT_ST: {description: This is the stauts bit for tx_brk_idle_done_int_raw when tx_brk_idle_done_int_ena is set to 1., bitOffset: 13, bitWidth: 1, access: read-only}
+      TX_DONE_INT_ST: {description: This is the status bit for tx_done_int_raw when tx_done_int_ena is set to 1., bitOffset: 14, bitWidth: 1, access: read-only}
+      RS485_PARITY_ERR_INT_ST: {description: This is the status bit for rs485_parity_err_int_raw when rs485_parity_int_ena is set to 1., bitOffset: 15, bitWidth: 1, access: read-only}
+      RS485_FRM_ERR_INT_ST: {description: This is the status bit for rs485_fm_err_int_raw when rs485_fm_err_int_ena is set to 1., bitOffset: 16, bitWidth: 1, access: read-only}
+      RS485_CLASH_INT_ST: {description: This is the status bit for rs485_clash_int_raw when rs485_clash_int_ena is set to 1., bitOffset: 17, bitWidth: 1, access: read-only}
+      AT_CMD_CHAR_DET_INT_ST: {description: This is the status bit for at_cmd_det_int_raw when at_cmd_char_det_int_ena is set to 1., bitOffset: 18, bitWidth: 1, access: read-only}
+  INT_ENA:
+    addressOffset: 0xc
+    fields:
+      RXFIFO_FULL_INT_ENA: {description: This is the enable bit for rxfifo_full_int_st register., bitOffset: 0, bitWidth: 1, access: read-write}
+      TXFIFO_EMPTY_INT_ENA: {description: This is the enable bit for rxfifo_full_int_st register., bitOffset: 1, bitWidth: 1, access: read-write}
+      PARITY_ERR_INT_ENA: {description: This is the enable bit for parity_err_int_st register., bitOffset: 2, bitWidth: 1, access: read-write}
+      FRM_ERR_INT_ENA: {description: This is the enable bit for frm_err_int_st register., bitOffset: 3, bitWidth: 1, access: read-write}
+      RXFIFO_OVF_INT_ENA: {description: This is the enable bit for rxfifo_ovf_int_st register., bitOffset: 4, bitWidth: 1, access: read-write}
+      DSR_CHG_INT_ENA: {description: This is the enable bit for dsr_chg_int_st register., bitOffset: 5, bitWidth: 1, access: read-write}
+      CTS_CHG_INT_ENA: {description: This is the enable bit for cts_chg_int_st register., bitOffset: 6, bitWidth: 1, access: read-write}
+      BRK_DET_INT_ENA: {description: This is the enable bit for brk_det_int_st register., bitOffset: 7, bitWidth: 1, access: read-write}
+      RXFIFO_TOUT_INT_ENA: {description: This is the enable bit for rxfifo_tout_int_st register., bitOffset: 8, bitWidth: 1, access: read-write}
+      SW_XON_INT_ENA: {description: This is the enable bit for sw_xon_int_st register., bitOffset: 9, bitWidth: 1, access: read-write}
+      SW_XOFF_INT_ENA: {description: This is the enable bit for sw_xoff_int_st register., bitOffset: 10, bitWidth: 1, access: read-write}
+      GLITCH_DET_INT_ENA: {description: This is the enable bit for glitch_det_int_st register., bitOffset: 11, bitWidth: 1, access: read-write}
+      TX_BRK_DONE_INT_ENA: {description: This is the enable bit for tx_brk_done_int_st register., bitOffset: 12, bitWidth: 1, access: read-write}
+      TX_BRK_IDLE_DONE_INT_ENA: {description: This is the enable bit for tx_brk_idle_done_int_st register., bitOffset: 13, bitWidth: 1, access: read-write}
+      TX_DONE_INT_ENA: {description: This is the enable bit for tx_done_int_st register., bitOffset: 14, bitWidth: 1, access: read-write}
+      RS485_PARITY_ERR_INT_ENA: {description: This is the enable bit for rs485_parity_err_int_st register., bitOffset: 15, bitWidth: 1, access: read-write}
+      RS485_FRM_ERR_INT_ENA: {description: This is the enable bit for rs485_parity_err_int_st register., bitOffset: 16, bitWidth: 1, access: read-write}
+      RS485_CLASH_INT_ENA: {description: This is the enable bit for rs485_clash_int_st register., bitOffset: 17, bitWidth: 1, access: read-write}
+      AT_CMD_CHAR_DET_INT_ENA: {description: This is the enable bit for at_cmd_char_det_int_st register., bitOffset: 18, bitWidth: 1, access: read-write}
+  INT_CLR:
+    addressOffset: 0x10
+    access: write-only
+    fields:
+      RXFIFO_FULL_INT_CLR: {description: Set this bit to clear the rxfifo_full_int_raw interrupt., bitOffset: 0, bitWidth: 1, access: write-only}
+      TXFIFO_EMPTY_INT_CLR: {description: Set this bit to clear txfifo_empty_int_raw interrupt., bitOffset: 1, bitWidth: 1, access: write-only}
+      PARITY_ERR_INT_CLR: {description: Set this bit to clear parity_err_int_raw interrupt., bitOffset: 2, bitWidth: 1, access: write-only}
+      FRM_ERR_INT_CLR: {description: Set this bit to clear frm_err_int_raw interrupt., bitOffset: 3, bitWidth: 1, access: write-only}
+      RXFIFO_OVF_INT_CLR: {description: Set this bit to clear rxfifo_ovf_int_raw interrupt., bitOffset: 4, bitWidth: 1, access: write-only}
+      DSR_CHG_INT_CLR: {description: Set this bit to clear the dsr_chg_int_raw interrupt., bitOffset: 5, bitWidth: 1, access: write-only}
+      CTS_CHG_INT_CLR: {description: Set this bit to clear the cts_chg_int_raw interrupt., bitOffset: 6, bitWidth: 1, access: write-only}
+      BRK_DET_INT_CLR: {description: Set this bit to clear the brk_det_int_raw interrupt., bitOffset: 7, bitWidth: 1, access: write-only}
+      RXFIFO_TOUT_INT_CLR: {description: Set this bit to clear the rxfifo_tout_int_raw interrupt., bitOffset: 8, bitWidth: 1, access: write-only}
+      SW_XON_INT_CLR: {description: Set this bit to clear the sw_xon_int_raw interrupt., bitOffset: 9, bitWidth: 1, access: write-only}
+      SW_XOFF_INT_CLR: {description: Set this bit to clear the sw_xon_int_raw interrupt., bitOffset: 10, bitWidth: 1, access: write-only}
+      GLITCH_DET_INT_CLR: {description: Set this bit to clear the glitch_det_int_raw interrupt., bitOffset: 11, bitWidth: 1, access: write-only}
+      TX_BRK_DONE_INT_CLR: {description: Set this bit to clear the tx_brk_done_int_raw interrupt.., bitOffset: 12, bitWidth: 1, access: write-only}
+      TX_BRK_IDLE_DONE_INT_CLR: {description: Set this bit to clear the tx_brk_idle_done_int_raw interrupt., bitOffset: 13, bitWidth: 1, access: write-only}
+      TX_DONE_INT_CLR: {description: Set this bit to clear the tx_done_int_raw interrupt., bitOffset: 14, bitWidth: 1, access: write-only}
+      RS485_PARITY_ERR_INT_CLR: {description: Set this bit to clear the rs485_parity_err_int_raw interrupt., bitOffset: 15, bitWidth: 1, access: write-only}
+      RS485_FRM_ERR_INT_CLR: {description: Set this bit to clear the rs485_frm_err_int_raw interrupt., bitOffset: 16, bitWidth: 1, access: write-only}
+      RS485_CLASH_INT_CLR: {description: Set this bit to clear the rs485_clash_int_raw interrupt., bitOffset: 17, bitWidth: 1, access: write-only}
+      AT_CMD_CHAR_DET_INT_CLR: {description: Set this bit to clear the at_cmd_char_det_int_raw interrupt., bitOffset: 18, bitWidth: 1, access: write-only}
+  CLKDIV:
+    addressOffset: 0x14
+    resetValue: 0x2b6
+    fields:
+      CLKDIV: {description: "The register value is the integer part of the frequency divider's factor.", bitOffset: 0, bitWidth: 20, access: read-write}
+      FRAG: {description: "The register value is the decimal part of the frequency divider's factor.", bitOffset: 20, bitWidth: 4, access: read-write}
+  AUTOBAUD:
+    addressOffset: 0x18
+    resetValue: 0x1000
+    fields:
+      EN: {description: This is the enable bit for detecting baudrate., bitOffset: 0, bitWidth: 1, access: read-write}
+      GLITCH_FILT: {description: when input pulse width is lower then this value igore this pulse.this register is used in autobaud detect process., bitOffset: 8, bitWidth: 8, access: read-write}
+  STATUS:
+    addressOffset: 0x1c
+    access: read-only
+    fields:
+      RXFIFO_CNT: {description: "(rx_mem_cnt rxfifo_cnt) stores the byte num of valid datas in receiver's fifo. rx_mem_cnt register stores the 3 most significant bits rxfifo_cnt stores the 8 least significant bits.", bitOffset: 0, bitWidth: 8, access: read-only}
+      ST_URX_OUT: {description: "This register stores the value of receiver's finite state machine. 0:RX_IDLE 1:RX_STRT 2:RX_DAT0 3:RX_DAT1 4:RX_DAT2 5:RX_DAT3 6:RX_DAT4 7:RX_DAT5 8:RX_DAT6 9:RX_DAT7 10:RX_PRTY 11:RX_STP1 12:RX_STP2 13:RX_DL1", bitOffset: 8, bitWidth: 4, access: read-only}
+      DSRN: {description: This register stores the level value of the internal uart dsr signal., bitOffset: 13, bitWidth: 1, access: read-only}
+      CTSN: {description: This register stores the level value of the internal uart cts signal., bitOffset: 14, bitWidth: 1, access: read-only}
+      RXD: {description: This register stores the level value of the internal uart rxd signal., bitOffset: 15, bitWidth: 1, access: read-only}
+      TXFIFO_CNT: {description: "(tx_mem_cnt txfifo_cnt) stores the byte num of valid datas in transmitter's fifo.tx_mem_cnt stores the 3 most significant bits txfifo_cnt stores the 8 least significant bits.", bitOffset: 16, bitWidth: 8, access: read-only}
+      ST_UTX_OUT: {description: "This register stores the value of transmitter's finite state machine. 0:TX_IDLE 1:TX_STRT 2:TX_DAT0 3:TX_DAT1 4:TX_DAT2 5:TX_DAT3 6:TX_DAT4 7:TX_DAT5 8:TX_DAT6 9:TX_DAT7 10:TX_PRTY 11:TX_STP1 12:TX_STP2 13:TX_DL0 14:TX_DL1", bitOffset: 24, bitWidth: 4, access: read-only}
+      DTRN: {description: The register represent the level value of the internal uart dsr signal., bitOffset: 29, bitWidth: 1, access: read-only}
+      RTSN: {description: This register represent the level value of the internal uart cts signal., bitOffset: 30, bitWidth: 1, access: read-only}
+      TXD: {description: This register represent the level value of the internal uart rxd signal., bitOffset: 31, bitWidth: 1, access: read-only}
+  CONF0:
+    addressOffset: 0x20
+    resetValue: 0x800001c
+    fields:
+      PARITY: {description: "This register is used to configure the parity check mode. 0:even 1:odd", bitOffset: 0, bitWidth: 1, access: read-write}
+      PARITY_EN: {description: Set this bit to enable uart parity check., bitOffset: 1, bitWidth: 1, access: read-write}
+      BIT_NUM: {description: "This registe is used to set the length of data: 0:5bits 1:6bits 2:7bits 3:8bits", bitOffset: 2, bitWidth: 2, access: read-write}
+      STOP_BIT_NUM: {description: "This register is used to set the length of stop bit. 1:1bit 2:1.5bits 3:2bits", bitOffset: 4, bitWidth: 2, access: read-write}
+      SW_RTS: {description: This register is used to configure the software rts signal which is used in software flow control., bitOffset: 6, bitWidth: 1, access: read-write}
+      SW_DTR: {description: This register is used to configure the software dtr signal which is used in software flow control.., bitOffset: 7, bitWidth: 1, access: read-write}
+      TXD_BRK: {description: Set this bit to enbale transmitter to send 0 when the process of sending data is done., bitOffset: 8, bitWidth: 1, access: read-write}
+      IRDA_DPLX: {description: Set this bit to enable irda loopback mode., bitOffset: 9, bitWidth: 1, access: read-write}
+      IRDA_TX_EN: {description: This is the start enable bit for irda transmitter., bitOffset: 10, bitWidth: 1, access: read-write}
+      IRDA_WCTL: {description: "1.the irda transmitter's 11th bit is the same to the 10th bit. 0.set irda transmitter's 11th bit to 0.", bitOffset: 11, bitWidth: 1, access: read-write}
+      IRDA_TX_INV: {description: "Set this bit to inverse the level value of irda transmitter's level.", bitOffset: 12, bitWidth: 1, access: read-write}
+      IRDA_RX_INV: {description: "Set this bit to inverse the level value of irda receiver's level.", bitOffset: 13, bitWidth: 1, access: read-write}
+      LOOPBACK: {description: Set this bit to enable uart loopback test mode., bitOffset: 14, bitWidth: 1, access: read-write}
+      TX_FLOW_EN: {description: "Set this bit to enable transmitter's flow control function.", bitOffset: 15, bitWidth: 1, access: read-write}
+      IRDA_EN: {description: Set this bit to enable irda protocol., bitOffset: 16, bitWidth: 1, access: read-write}
+      RXFIFO_RST: {description: "Set this bit to reset uart receiver's fifo.", bitOffset: 17, bitWidth: 1, access: read-write}
+      TXFIFO_RST: {description: "Set this bit to reset uart transmitter's fifo.", bitOffset: 18, bitWidth: 1, access: read-write}
+      RXD_INV: {description: Set this bit to inverse the level value of uart rxd signal., bitOffset: 19, bitWidth: 1, access: read-write}
+      CTS_INV: {description: Set this bit to inverse the level value of uart cts signal., bitOffset: 20, bitWidth: 1, access: read-write}
+      DSR_INV: {description: Set this bit to inverse the level value of uart dsr signal., bitOffset: 21, bitWidth: 1, access: read-write}
+      TXD_INV: {description: Set this bit to inverse the level value of uart txd signal., bitOffset: 22, bitWidth: 1, access: read-write}
+      RTS_INV: {description: Set this bit to inverse the level value of uart rts signal., bitOffset: 23, bitWidth: 1, access: read-write}
+      DTR_INV: {description: Set this bit to inverse the level value of uart dtr signal., bitOffset: 24, bitWidth: 1, access: read-write}
+      CLK_EN: {description: "1.force clock on for registers.support clock only when write registers", bitOffset: 25, bitWidth: 1, access: read-write}
+      ERR_WR_MASK: {description: "1.receiver stops storing data int fifo when data is wrong. 0.receiver stores the data even if the received data is wrong.", bitOffset: 26, bitWidth: 1, access: read-write}
+      TICK_REF_ALWAYS_ON: {description: "This register is used to select the clock.1.apb clock 0:ref_tick", bitOffset: 27, bitWidth: 1, access: read-write}
+  CONF1:
+    addressOffset: 0x24
+    resetValue: 0x6060
+    fields:
+      RXFIFO_FULL_THRHD: {description: When receiver receives more data than its threshold value.receiver will produce rxfifo_full_int_raw interrupt.the threshold value is (rx_flow_thrhd_h3 rxfifo_full_thrhd)., bitOffset: 0, bitWidth: 7, access: read-write}
+      TXFIFO_EMPTY_THRHD: {description: when the data amount in transmitter fifo is less than its threshold value. it will produce txfifo_empty_int_raw interrupt. the threshold value is (tx_mem_empty_thrhd txfifo_empty_thrhd), bitOffset: 8, bitWidth: 7, access: read-write}
+      RX_FLOW_THRHD: {description: when receiver receives more data than its threshold value. receiver produce signal to tell the transmitter stop transferring data. the threshold value is (rx_flow_thrhd_h3 rx_flow_thrhd)., bitOffset: 16, bitWidth: 7, access: read-write}
+      RX_FLOW_EN: {description: "This is the flow enable bit for uart receiver. 1:choose software flow control with configuring sw_rts signal", bitOffset: 23, bitWidth: 1, access: read-write}
+      RX_TOUT_THRHD: {description: This register is used to configure the timeout value for uart receiver receiving a byte., bitOffset: 24, bitWidth: 7, access: read-write}
+      RX_TOUT_EN: {description: "This is the enble bit for uart receiver's timeout function.", bitOffset: 31, bitWidth: 1, access: read-write}
+  LOWPULSE:
+    addressOffset: 0x28
+    access: read-only
+    resetValue: 0xfffff
+    fields:
+      MIN_CNT: {description: This register stores the value of the minimum duration time for the low level pulse. it is used in baudrate-detect process., bitOffset: 0, bitWidth: 20, access: read-only}
+  HIGHPULSE:
+    addressOffset: 0x2c
+    access: read-only
+    resetValue: 0xfffff
+    fields:
+      MIN_CNT: {description: This register stores the value of the maxinum duration time for the high level pulse. it is used in baudrate-detect process., bitOffset: 0, bitWidth: 20, access: read-only}
+  RXD_CNT:
+    addressOffset: 0x30
+    access: read-only
+    fields:
+      RXD_EDGE_CNT: {description: This register stores the count of rxd edge change. it is used in baudrate-detect process., bitOffset: 0, bitWidth: 10, access: read-only}
+  FLOW_CONF:
+    addressOffset: 0x34
+    fields:
+      SW_FLOW_CON_EN: {description: "Set this bit to enable software flow control. it is used with register sw_xon or sw_xoff .", bitOffset: 0, bitWidth: 1, access: read-write}
+      XONOFF_DEL: {description: Set this bit to remove flow control char from the received data., bitOffset: 1, bitWidth: 1, access: read-write}
+      FORCE_XON: {description: Set this bit to clear ctsn to stop the transmitter from sending data., bitOffset: 2, bitWidth: 1, access: read-write}
+      FORCE_XOFF: {description: Set this bit to set ctsn to enable the transmitter to go on sending data., bitOffset: 3, bitWidth: 1, access: read-write}
+      SEND_XON: {description: Set this bit to send xon char. it is cleared by hardware automatically., bitOffset: 4, bitWidth: 1, access: read-write}
+      SEND_XOFF: {description: Set this bit to send xoff char. it is cleared by hardware automatically., bitOffset: 5, bitWidth: 1, access: read-write}
+  SLEEP_CONF:
+    addressOffset: 0x38
+    resetValue: 0xf0
+    fields:
+      ACTIVE_THRESHOLD: {description: When the input rxd edge changes more than this register value. the uart is active from light sleeping mode., bitOffset: 0, bitWidth: 10, access: read-write}
+  SWFC_CONF:
+    addressOffset: 0x3c
+    resetValue: 0x1311e000
+    fields:
+      XON_THRESHOLD: {description: "when the data amount in receiver's fifo is more than this register value. it will send a xoff char with uart_sw_flow_con_en set to 1.", bitOffset: 0, bitWidth: 8, access: read-write}
+      XOFF_THRESHOLD: {description: "When the data amount in receiver's fifo is less than this register value. it will send a xon char with uart_sw_flow_con_en set to 1.", bitOffset: 8, bitWidth: 8, access: read-write}
+      XON_CHAR: {description: This register stores the xon flow control char., bitOffset: 16, bitWidth: 8, access: read-write}
+      XOFF_CHAR: {description: This register stores the xoff flow control char., bitOffset: 24, bitWidth: 8, access: read-write}
+  IDLE_CONF:
+    addressOffset: 0x40
+    resetValue: 0xa40100
+    fields:
+      RX_IDLE_THRHD: {description: when receiver takes more time than this register value to receive a byte data. it will produce frame end signal for uhci to stop receiving data., bitOffset: 0, bitWidth: 10, access: read-write}
+      TX_IDLE_NUM: {description: This register is used to configure the duration time between transfers., bitOffset: 10, bitWidth: 10, access: read-write}
+      TX_BRK_NUM: {description: This register is used to configure the num of 0 send after the process of sending data is done. it is active when txd_brk is set to 1., bitOffset: 20, bitWidth: 8, access: read-write}
+  RS485_CONF:
+    addressOffset: 0x44
+    fields:
+      RS485_EN: {description: Set this bit to choose rs485 mode., bitOffset: 0, bitWidth: 1, access: read-write}
+      DL0_EN: {description: Set this bit to delay the stop bit by 1 bit., bitOffset: 1, bitWidth: 1, access: read-write}
+      DL1_EN: {description: Set this bit to delay the stop bit by 1 bit., bitOffset: 2, bitWidth: 1, access: read-write}
+      RS485TX_RX_EN: {description: "Set this bit to enable loopback transmitter's output data signal to receiver's input data signal.", bitOffset: 3, bitWidth: 1, access: read-write}
+      RS485RXBY_TX_EN: {description: "1: enable rs485's transmitter to send data when rs485's receiver is busy. 0:rs485's transmitter should not send data when its receiver is busy.", bitOffset: 4, bitWidth: 1, access: read-write}
+      RS485_RX_DLY_NUM: {description: "This register is used to delay the receiver's internal data signal.", bitOffset: 5, bitWidth: 1, access: read-write}
+      RS485_TX_DLY_NUM: {description: "This register is used to delay the transmitter's internal data signal.", bitOffset: 6, bitWidth: 4, access: read-write}
+  AT_CMD_PRECNT:
+    addressOffset: 0x48
+    resetValue: 0x186a00
+    fields:
+      PRE_IDLE_NUM: {description: This register is used to configure the idle duration time before the first at_cmd is received by receiver. when the the duration is less than this register value it will not take the next data received as at_cmd char., bitOffset: 0, bitWidth: 24, access: read-write}
+  AT_CMD_POSTCNT:
+    addressOffset: 0x4c
+    resetValue: 0x186a00
+    fields:
+      POST_IDLE_NUM: {description: This register is used to configure the duration time between the last at_cmd and the next data. when the duration is less than this register value it will not take the previous data as at_cmd char., bitOffset: 0, bitWidth: 24, access: read-write}
+  AT_CMD_GAPTOUT:
+    addressOffset: 0x50
+    resetValue: 0x1e00
+    fields:
+      RX_GAP_TOUT: {description: This register is used to configure the duration time between the at_cmd chars. when the duration time is less than this register value it will not take the datas as continous at_cmd chars., bitOffset: 0, bitWidth: 24, access: read-write}
+  AT_CMD_CHAR:
+    addressOffset: 0x54
+    resetValue: 0x32b
+    fields:
+      AT_CMD_CHAR: {description: This register is used to configure the content of at_cmd char., bitOffset: 0, bitWidth: 8, access: read-write}
+      CHAR_NUM: {description: This register is used to configure the num of continous at_cmd chars received by receiver., bitOffset: 8, bitWidth: 8, access: read-write}
+  MEM_CONF:
+    addressOffset: 0x58
+    resetValue: 0x88
+    fields:
+      MEM_PD: {description: Set this bit to power down mem.when reg_mem_pd registers in the 3 uarts are all set to 1 mem will enter low power mode., bitOffset: 0, bitWidth: 1, access: read-write}
+      RX_SIZE: {description: "This register is used to configure the amount of mem allocated to receiver's fifo. the default byte num is 128.", bitOffset: 3, bitWidth: 4, access: read-write}
+      TX_SIZE: {description: "This register is used to configure the amount of mem allocated to transmitter's fifo.the default byte num is 128.", bitOffset: 7, bitWidth: 4, access: read-write}
+      RX_FLOW_THRHD_H3: {description: "Refer to the rx_flow_thrhd's description.", bitOffset: 15, bitWidth: 3, access: read-write}
+      RX_TOUT_THRHD_H3: {description: "Refer to the rx_tout_thrhd's description.", bitOffset: 18, bitWidth: 3, access: read-write}
+      XON_THRESHOLD_H2: {description: "Refer to the uart_xon_threshold's description.", bitOffset: 21, bitWidth: 2, access: read-write}
+      XOFF_THRESHOLD_H2: {description: "Refer to the uart_xoff_threshold's description.", bitOffset: 23, bitWidth: 2, access: read-write}
+      RX_MEM_FULL_THRHD: {description: "Refer to the rxfifo_full_thrhd's description.", bitOffset: 25, bitWidth: 3, access: read-write}
+      TX_MEM_EMPTY_THRHD: {description: "Refer to txfifo_empty_thrhd's description.", bitOffset: 28, bitWidth: 3, access: read-write}
+  MEM_TX_STATUS:
+    addressOffset: 0x5c
+    access: read-only
+    fields:
+      MEM_TX_STATUS: {bitOffset: 0, bitWidth: 24, access: read-only}
+  MEM_RX_STATUS:
+    addressOffset: 0x60
+    access: read-only
+    fields:
+      MEM_RX_STATUS: {description: This register stores the current uart rx mem read address and rx mem write address, bitOffset: 0, bitWidth: 24, access: read-only}
+      MEM_RX_RD_ADDR: {description: This register stores the rx mem read address, bitOffset: 2, bitWidth: 11, access: read-only}
+      MEM_RX_WR_ADDR: {description: This register stores the rx mem write address, bitOffset: 13, bitWidth: 11, access: read-only}
+  MEM_CNT_STATUS:
+    addressOffset: 0x64
+    access: read-only
+    fields:
+      RX_MEM_CNT: {description: "Refer to the rxfifo_cnt's description.", bitOffset: 0, bitWidth: 3, access: read-only}
+      TX_MEM_CNT: {description: "Refer to the txfifo_cnt's description.", bitOffset: 3, bitWidth: 3, access: read-only}
+  POSPULSE:
+    addressOffset: 0x68
+    access: read-only
+    resetValue: 0xfffff
+    fields:
+      POSEDGE_MIN_CNT: {description: This register stores the count of rxd posedge edge. it is used in boudrate-detect process., bitOffset: 0, bitWidth: 20, access: read-only}
+  NEGPULSE:
+    addressOffset: 0x6c
+    access: read-only
+    resetValue: 0xfffff
+    fields:
+      NEGEDGE_MIN_CNT: {description: This register stores the count of rxd negedge edge. it is used in boudrate-detect process., bitOffset: 0, bitWidth: 20, access: read-only}
+  DATE:
+    addressOffset: 0x78
+    resetValue: 0x15122500
+    fields:
+      DATE: {bitOffset: 0, bitWidth: 32, access: read-write}
+  ID:
+    addressOffset: 0x7c
+    resetValue: 0x500
+    fields:
+      ID: {bitOffset: 0, bitWidth: 32, access: read-write}

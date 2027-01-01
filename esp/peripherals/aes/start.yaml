@@ -1,0 +1,33 @@
+# SPDX-License-Identifier: Apache-2.0
+# Made by tools/import_svd.py. Do not edit: corrections go into patches/.
+_add:
+  START:
+    addressOffset: 0x0
+    access: write-only
+    fields:
+      START: {description: Write 1 to start the AES operation., bitOffset: 0, bitWidth: 1, access: write-only}
+  IDLE:
+    addressOffset: 0x4
+    access: read-only
+    fields:
+      IDLE: {description: "AES Idle register. Reads ’zero’ while the AES Accelerator is busy processing; reads ’one’ otherwise.", bitOffset: 0, bitWidth: 1, access: read-only}
+  MODE:
+    addressOffset: 0x8
+    fields:
+      MODE: {description: Selects the AES accelerator mode of operation. See Table 22-1 for details., bitOffset: 0, bitWidth: 8, access: read-write}
+  KEY[%s]:
+    dim: 8
+    dimIncrement: 0x4
+    addressOffset: 0x10
+    fields:
+      KEY: {description: AES key material register., bitOffset: 0, bitWidth: 8, access: read-write}
+  TEXT[%s]:
+    dim: 4
+    dimIncrement: 0x4
+    addressOffset: 0x30
+    fields:
+      TEXT: {description: Plaintext and ciphertext register., bitOffset: 0, bitWidth: 8, access: read-write}
+  ENDIAN:
+    addressOffset: 0x40
+    fields:
+      ENDIAN: {description: Endianness selection register. See Table 22-2 for details., bitOffset: 0, bitWidth: 2, access: read-write}

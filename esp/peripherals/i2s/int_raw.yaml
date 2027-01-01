@@ -1,0 +1,229 @@
+# SPDX-License-Identifier: Apache-2.0
+# Made by tools/import_svd.py. Do not edit: corrections go into patches/.
+_add:
+  INT_RAW:
+    description: "I2S interrupt raw register, valid in level."
+    addressOffset: 0xc
+    access: read-only
+    fields:
+      RX_DONE_INT_RAW: {description: The raw interrupt status bit for the i2s_rx_done_int interrupt, bitOffset: 0, bitWidth: 1, access: read-only}
+      TX_DONE_INT_RAW: {description: The raw interrupt status bit for the i2s_tx_done_int interrupt, bitOffset: 1, bitWidth: 1, access: read-only}
+      RX_HUNG_INT_RAW: {description: The raw interrupt status bit for the i2s_rx_hung_int interrupt, bitOffset: 2, bitWidth: 1, access: read-only}
+      TX_HUNG_INT_RAW: {description: The raw interrupt status bit for the i2s_tx_hung_int interrupt, bitOffset: 3, bitWidth: 1, access: read-only}
+  INT_ST:
+    description: I2S interrupt status register.
+    addressOffset: 0x10
+    access: read-only
+    fields:
+      RX_DONE_INT_ST: {description: The masked interrupt status bit for the i2s_rx_done_int interrupt, bitOffset: 0, bitWidth: 1, access: read-only}
+      TX_DONE_INT_ST: {description: The masked interrupt status bit for the i2s_tx_done_int interrupt, bitOffset: 1, bitWidth: 1, access: read-only}
+      RX_HUNG_INT_ST: {description: The masked interrupt status bit for the i2s_rx_hung_int interrupt, bitOffset: 2, bitWidth: 1, access: read-only}
+      TX_HUNG_INT_ST: {description: The masked interrupt status bit for the i2s_tx_hung_int interrupt, bitOffset: 3, bitWidth: 1, access: read-only}
+  INT_ENA:
+    description: I2S interrupt enable register.
+    addressOffset: 0x14
+    fields:
+      RX_DONE_INT_ENA: {description: The interrupt enable bit for the i2s_rx_done_int interrupt, bitOffset: 0, bitWidth: 1, access: read-write}
+      TX_DONE_INT_ENA: {description: The interrupt enable bit for the i2s_tx_done_int interrupt, bitOffset: 1, bitWidth: 1, access: read-write}
+      RX_HUNG_INT_ENA: {description: The interrupt enable bit for the i2s_rx_hung_int interrupt, bitOffset: 2, bitWidth: 1, access: read-write}
+      TX_HUNG_INT_ENA: {description: The interrupt enable bit for the i2s_tx_hung_int interrupt, bitOffset: 3, bitWidth: 1, access: read-write}
+  INT_CLR:
+    description: I2S interrupt clear register.
+    addressOffset: 0x18
+    access: write-only
+    fields:
+      RX_DONE_INT_CLR: {description: Set this bit to clear the i2s_rx_done_int interrupt, bitOffset: 0, bitWidth: 1, access: write-only}
+      TX_DONE_INT_CLR: {description: Set this bit to clear the i2s_tx_done_int interrupt, bitOffset: 1, bitWidth: 1, access: write-only}
+      RX_HUNG_INT_CLR: {description: Set this bit to clear the i2s_rx_hung_int interrupt, bitOffset: 2, bitWidth: 1, access: write-only}
+      TX_HUNG_INT_CLR: {description: Set this bit to clear the i2s_tx_hung_int interrupt, bitOffset: 3, bitWidth: 1, access: write-only}
+  TX_CONF:
+    description: I2S TX configure register
+    addressOffset: 0x24
+    resetValue: 0xb200
+    fields:
+      TX_RESET: {description: Set this bit to reset transmitter, bitOffset: 0, bitWidth: 1, access: write-only}
+      TX_FIFO_RESET: {description: Set this bit to reset Tx AFIFO, bitOffset: 1, bitWidth: 1, access: write-only}
+      TX_START: {description: Set this bit to start transmitting data, bitOffset: 2, bitWidth: 1, access: read-write}
+      TX_SLAVE_MOD: {description: Set this bit to enable slave transmitter mode, bitOffset: 3, bitWidth: 1, access: read-write}
+      TX_MONO: {description: Set this bit to enable transmitter in mono mode, bitOffset: 5, bitWidth: 1, access: read-write}
+      TX_CHAN_EQUAL: {description: "1: The value of Left channel data is equal to the value of right channel data in I2S TX mono mode or TDM channel select mode. 0: The invalid channel data is reg_i2s_single_data in I2S TX mono mode or TDM channel select mode.", bitOffset: 6, bitWidth: 1, access: read-write}
+      TX_BIG_ENDIAN: {description: "I2S Tx byte endian, 1: low addr value to high addr. 0: low addr with low addr value.", bitOffset: 7, bitWidth: 1, access: read-write}
+      TX_UPDATE: {description: Set 1 to update I2S TX registers from APB clock domain to I2S TX clock domain. This bit will be cleared by hardware after update register done., bitOffset: 8, bitWidth: 1, access: read-write}
+      TX_MONO_FST_VLD: {description: "1: The first channel data value is valid in I2S TX mono mode. 0: The second channel data value is valid in I2S TX mono mode.", bitOffset: 9, bitWidth: 1, access: read-write}
+      TX_PCM_CONF: {description: "I2S TX compress/decompress configuration bit. & 0 (atol): A-Law decompress, 1 (ltoa) : A-Law compress, 2 (utol) : u-Law decompress, 3 (ltou) : u-Law compress. &", bitOffset: 10, bitWidth: 2, access: read-write}
+      TX_PCM_BYPASS: {description: Set this bit to bypass Compress/Decompress module for transmitted data., bitOffset: 12, bitWidth: 1, access: read-write}
+      TX_STOP_EN: {description: Set this bit to stop disable output BCK signal and WS signal when tx FIFO is emtpy, bitOffset: 13, bitWidth: 1, access: read-write}
+      TX_LEFT_ALIGN: {description: "1: I2S TX left alignment mode. 0: I2S TX right alignment mode.", bitOffset: 15, bitWidth: 1, access: read-write}
+      TX_24_FILL_EN: {description: "1: Sent 32 bits in 24 channel bits mode. 0: Sent 24 bits in 24 channel bits mode", bitOffset: 16, bitWidth: 1, access: read-write}
+      TX_WS_IDLE_POL: {description: "0: WS should be 0 when sending left channel data, and WS is 1in right channel. 1: WS should be 1 when sending left channel data, and WS is 0in right channel.", bitOffset: 17, bitWidth: 1, access: read-write}
+      TX_BIT_ORDER: {description: "I2S Tx bit endian. 1:small endian, the LSB is sent first. 0:big endian, the MSB is sent first.", bitOffset: 18, bitWidth: 1, access: read-write}
+      TX_TDM_EN: {description: "1: Enable I2S TDM Tx mode . 0: Disable.", bitOffset: 19, bitWidth: 1, access: read-write}
+      TX_PDM_EN: {description: "1: Enable I2S PDM Tx mode . 0: Disable.", bitOffset: 20, bitWidth: 1, access: read-write}
+      TX_CHAN_MOD: {description: I2S transmitter channel mode configuration bits., bitOffset: 24, bitWidth: 3, access: read-write}
+      SIG_LOOPBACK: {description: Enable signal loop back mode with transmitter module and receiver module sharing the same WS and BCK signals., bitOffset: 27, bitWidth: 1, access: read-write}
+  RX_CONF1:
+    description: I2S RX configure register 1
+    addressOffset: 0x28
+    resetValue: 0x2f3de300
+    fields:
+      RX_TDM_WS_WIDTH: {description: "The width of rx_ws_out in TDM mode is (I2S_RX_TDM_WS_WIDTH[6:0] +1) * T_bck", bitOffset: 0, bitWidth: 7, access: read-write}
+      RX_BCK_DIV_NUM: {description: Bit clock configuration bits in receiver mode., bitOffset: 7, bitWidth: 6, access: read-write}
+      RX_BITS_MOD: {description: "Set the bits to configure the valid data bit length of I2S receiver channel. 7: all the valid channel data is in 8-bit-mode. 15: all the valid channel data is in 16-bit-mode. 23: all the valid channel data is in 24-bit-mode. 31:all the valid channel data is in 32-bit-mode.", bitOffset: 13, bitWidth: 5, access: read-write}
+      RX_HALF_SAMPLE_BITS: {description: "I2S Rx half sample bits -1.", bitOffset: 18, bitWidth: 6, access: read-write}
+      RX_TDM_CHAN_BITS: {description: The Rx bit number for each channel minus 1in TDM mode., bitOffset: 24, bitWidth: 5, access: read-write}
+      RX_MSB_SHIFT: {description: Set this bit to enable receiver in Phillips standard mode, bitOffset: 29, bitWidth: 1, access: read-write}
+  TX_CONF1:
+    description: I2S TX configure register 1
+    addressOffset: 0x2c
+    resetValue: 0x6f3de300
+    fields:
+      TX_TDM_WS_WIDTH: {description: "The width of tx_ws_out in TDM mode is (I2S_TX_TDM_WS_WIDTH[6:0] +1) * T_bck", bitOffset: 0, bitWidth: 7, access: read-write}
+      TX_BCK_DIV_NUM: {description: Bit clock configuration bits in transmitter mode., bitOffset: 7, bitWidth: 6, access: read-write}
+      TX_BITS_MOD: {description: "Set the bits to configure the valid data bit length of I2S transmitter channel. 7: all the valid channel data is in 8-bit-mode. 15: all the valid channel data is in 16-bit-mode. 23: all the valid channel data is in 24-bit-mode. 31:all the valid channel data is in 32-bit-mode.", bitOffset: 13, bitWidth: 5, access: read-write}
+      TX_HALF_SAMPLE_BITS: {description: "I2S Tx half sample bits -1.", bitOffset: 18, bitWidth: 6, access: read-write}
+      TX_TDM_CHAN_BITS: {description: The Tx bit number for each channel minus 1in TDM mode., bitOffset: 24, bitWidth: 5, access: read-write}
+      TX_MSB_SHIFT: {description: Set this bit to enable transmitter in Phillips standard mode, bitOffset: 29, bitWidth: 1, access: read-write}
+      TX_BCK_NO_DLY: {description: "1: BCK is not delayed to generate pos/neg edge in master mode. 0: BCK is delayed to generate pos/neg edge in master mode.", bitOffset: 30, bitWidth: 1, access: read-write}
+  RX_CLKM_CONF:
+    description: I2S RX clock configure register
+    addressOffset: 0x30
+    resetValue: 0x2
+    fields:
+      RX_CLKM_DIV_NUM: {description: Integral I2S clock divider value, bitOffset: 0, bitWidth: 8, access: read-write}
+      RX_CLK_ACTIVE: {description: I2S Rx module clock enable signal., bitOffset: 26, bitWidth: 1, access: read-write}
+      RX_CLK_SEL: {description: "Select I2S Rx module source clock. 0: no clock. 1: APLL. 2: CLK160. 3: I2S_MCLK_in.", bitOffset: 27, bitWidth: 2, access: read-write}
+      MCLK_SEL: {description: "0: UseI2S Tx module clock as I2S_MCLK_OUT. 1: UseI2S Rx module clock as I2S_MCLK_OUT.", bitOffset: 29, bitWidth: 1, access: read-write}
+  TX_CLKM_CONF:
+    description: I2S TX clock configure register
+    addressOffset: 0x34
+    resetValue: 0x2
+    fields:
+      TX_CLKM_DIV_NUM: {description: "Integral I2S TX clock divider value. f_I2S_CLK = f_I2S_CLK_S/(N+b/a). There will be (a-b) * n-div and b * (n+1)-div. So the average combination will be: for b <= a/2, z * [x * n-div + (n+1)-div] + y * n-div. For b > a/2, z * [n-div + x * (n+1)-div] + y * (n+1)-div.", bitOffset: 0, bitWidth: 8, access: read-write}
+      TX_CLK_ACTIVE: {description: I2S Tx module clock enable signal., bitOffset: 26, bitWidth: 1, access: read-write}
+      TX_CLK_SEL: {description: "Select I2S Tx module source clock. 0: XTAL clock. 1: APLL. 2: CLK160. 3: I2S_MCLK_in.", bitOffset: 27, bitWidth: 2, access: read-write}
+      CLK_EN: {description: Set this bit to enable clk gate, bitOffset: 29, bitWidth: 1, access: read-write}
+  RX_CLKM_DIV_CONF:
+    description: I2S RX module clock divider configure register
+    addressOffset: 0x38
+    resetValue: 0x200
+    fields:
+      RX_CLKM_DIV_Z: {description: "For b <= a/2, the value of I2S_RX_CLKM_DIV_Z is b. For b > a/2, the value of I2S_RX_CLKM_DIV_Z is (a-b).", bitOffset: 0, bitWidth: 9, access: read-write}
+      RX_CLKM_DIV_Y: {description: "For b <= a/2, the value of I2S_RX_CLKM_DIV_Y is (a%b) . For b > a/2, the value of I2S_RX_CLKM_DIV_Y is (a%(a-b)).", bitOffset: 9, bitWidth: 9, access: read-write}
+      RX_CLKM_DIV_X: {description: "For b <= a/2, the value of I2S_RX_CLKM_DIV_X is (a/b) - 1. For b > a/2, the value of I2S_RX_CLKM_DIV_X is (a/(a-b)) - 1.", bitOffset: 18, bitWidth: 9, access: read-write}
+      RX_CLKM_DIV_YN1: {description: "For b <= a/2, the value of I2S_RX_CLKM_DIV_YN1 is 0 . For b > a/2, the value of I2S_RX_CLKM_DIV_YN1 is 1.", bitOffset: 27, bitWidth: 1, access: read-write}
+  TX_CLKM_DIV_CONF:
+    description: I2S TX module clock divider configure register
+    addressOffset: 0x3c
+    resetValue: 0x200
+    fields:
+      TX_CLKM_DIV_Z: {description: "For b <= a/2, the value of I2S_TX_CLKM_DIV_Z is b. For b > a/2, the value of I2S_TX_CLKM_DIV_Z is (a-b).", bitOffset: 0, bitWidth: 9, access: read-write}
+      TX_CLKM_DIV_Y: {description: "For b <= a/2, the value of I2S_TX_CLKM_DIV_Y is (a%b) . For b > a/2, the value of I2S_TX_CLKM_DIV_Y is (a%(a-b)).", bitOffset: 9, bitWidth: 9, access: read-write}
+      TX_CLKM_DIV_X: {description: "For b <= a/2, the value of I2S_TX_CLKM_DIV_X is (a/b) - 1. For b > a/2, the value of I2S_TX_CLKM_DIV_X is (a/(a-b)) - 1.", bitOffset: 18, bitWidth: 9, access: read-write}
+      TX_CLKM_DIV_YN1: {description: "For b <= a/2, the value of I2S_TX_CLKM_DIV_YN1 is 0 . For b > a/2, the value of I2S_TX_CLKM_DIV_YN1 is 1.", bitOffset: 27, bitWidth: 1, access: read-write}
+  TX_PCM2PDM_CONF:
+    description: I2S TX PCM2PDM configuration register
+    addressOffset: 0x40
+    resetValue: 0x4aa004
+    fields:
+      TX_PDM_HP_BYPASS: {description: I2S TX PDM bypass hp filter or not. The option has been removed., bitOffset: 0, bitWidth: 1, access: read-write}
+      TX_PDM_SINC_OSR2: {description: I2S TX PDM OSR2 value, bitOffset: 1, bitWidth: 4, access: read-write}
+      TX_PDM_PRESCALE: {description: I2S TX PDM prescale for sigmadelta, bitOffset: 5, bitWidth: 8, access: read-write}
+      TX_PDM_HP_IN_SHIFT: {description: "I2S TX PDM sigmadelta scale shift number: 0:/2 , 1:x1 , 2:x2 , 3: x4", bitOffset: 13, bitWidth: 2, access: read-write}
+      TX_PDM_LP_IN_SHIFT: {description: "I2S TX PDM sigmadelta scale shift number: 0:/2 , 1:x1 , 2:x2 , 3: x4", bitOffset: 15, bitWidth: 2, access: read-write}
+      TX_PDM_SINC_IN_SHIFT: {description: "I2S TX PDM sigmadelta scale shift number: 0:/2 , 1:x1 , 2:x2 , 3: x4", bitOffset: 17, bitWidth: 2, access: read-write}
+      TX_PDM_SIGMADELTA_IN_SHIFT: {description: "I2S TX PDM sigmadelta scale shift number: 0:/2 , 1:x1 , 2:x2 , 3: x4", bitOffset: 19, bitWidth: 2, access: read-write}
+      TX_PDM_SIGMADELTA_DITHER2: {description: I2S TX PDM sigmadelta dither2 value, bitOffset: 21, bitWidth: 1, access: read-write}
+      TX_PDM_SIGMADELTA_DITHER: {description: I2S TX PDM sigmadelta dither value, bitOffset: 22, bitWidth: 1, access: read-write}
+      TX_PDM_DAC_2OUT_EN: {description: I2S TX PDM dac mode enable, bitOffset: 23, bitWidth: 1, access: read-write}
+      TX_PDM_DAC_MODE_EN: {description: I2S TX PDM dac 2channel enable, bitOffset: 24, bitWidth: 1, access: read-write}
+      PCM2PDM_CONV_EN: {description: I2S TX PDM Converter enable, bitOffset: 25, bitWidth: 1, access: read-write}
+  TX_PCM2PDM_CONF1:
+    description: I2S TX PCM2PDM configuration register
+    addressOffset: 0x44
+    resetValue: 0x3f783c0
+    fields:
+      TX_PDM_FP: {description: I2S TX PDM Fp, bitOffset: 0, bitWidth: 10, access: read-write}
+      TX_PDM_FS: {description: I2S TX PDM Fs, bitOffset: 10, bitWidth: 10, access: read-write}
+      TX_IIR_HP_MULT12_5: {description: "The fourth parameter of PDM TX IIR_HP filter stage 2 is (504 + I2S_TX_IIR_HP_MULT12_5[2:0])", bitOffset: 20, bitWidth: 3, access: read-write}
+      TX_IIR_HP_MULT12_0: {description: "The fourth parameter of PDM TX IIR_HP filter stage 1 is (504 + I2S_TX_IIR_HP_MULT12_0[2:0])", bitOffset: 23, bitWidth: 3, access: read-write}
+  RX_TDM_CTRL:
+    description: I2S TX TDM mode control register
+    addressOffset: 0x50
+    resetValue: 0xffff
+    fields:
+      RX_TDM_PDM_CHAN0_EN: {description: "1: Enable the valid data input of I2S RX TDM or PDM channel 0. 0: Disable, just input 0 in this channel.", bitOffset: 0, bitWidth: 1, access: read-write}
+      RX_TDM_PDM_CHAN1_EN: {description: "1: Enable the valid data input of I2S RX TDM or PDM channel 1. 0: Disable, just input 0 in this channel.", bitOffset: 1, bitWidth: 1, access: read-write}
+      RX_TDM_PDM_CHAN2_EN: {description: "1: Enable the valid data input of I2S RX TDM or PDM channel 2. 0: Disable, just input 0 in this channel.", bitOffset: 2, bitWidth: 1, access: read-write}
+      RX_TDM_PDM_CHAN3_EN: {description: "1: Enable the valid data input of I2S RX TDM or PDM channel 3. 0: Disable, just input 0 in this channel.", bitOffset: 3, bitWidth: 1, access: read-write}
+      RX_TDM_PDM_CHAN4_EN: {description: "1: Enable the valid data input of I2S RX TDM or PDM channel 4. 0: Disable, just input 0 in this channel.", bitOffset: 4, bitWidth: 1, access: read-write}
+      RX_TDM_PDM_CHAN5_EN: {description: "1: Enable the valid data input of I2S RX TDM or PDM channel 5. 0: Disable, just input 0 in this channel.", bitOffset: 5, bitWidth: 1, access: read-write}
+      RX_TDM_PDM_CHAN6_EN: {description: "1: Enable the valid data input of I2S RX TDM or PDM channel 6. 0: Disable, just input 0 in this channel.", bitOffset: 6, bitWidth: 1, access: read-write}
+      RX_TDM_PDM_CHAN7_EN: {description: "1: Enable the valid data input of I2S RX TDM or PDM channel 7. 0: Disable, just input 0 in this channel.", bitOffset: 7, bitWidth: 1, access: read-write}
+      RX_TDM_CHAN8_EN: {description: "1: Enable the valid data input of I2S RX TDM channel 8. 0: Disable, just input 0 in this channel.", bitOffset: 8, bitWidth: 1, access: read-write}
+      RX_TDM_CHAN9_EN: {description: "1: Enable the valid data input of I2S RX TDM channel 9. 0: Disable, just input 0 in this channel.", bitOffset: 9, bitWidth: 1, access: read-write}
+      RX_TDM_CHAN10_EN: {description: "1: Enable the valid data input of I2S RX TDM channel 10. 0: Disable, just input 0 in this channel.", bitOffset: 10, bitWidth: 1, access: read-write}
+      RX_TDM_CHAN11_EN: {description: "1: Enable the valid data input of I2S RX TDM channel 11. 0: Disable, just input 0 in this channel.", bitOffset: 11, bitWidth: 1, access: read-write}
+      RX_TDM_CHAN12_EN: {description: "1: Enable the valid data input of I2S RX TDM channel 12. 0: Disable, just input 0 in this channel.", bitOffset: 12, bitWidth: 1, access: read-write}
+      RX_TDM_CHAN13_EN: {description: "1: Enable the valid data input of I2S RX TDM channel 13. 0: Disable, just input 0 in this channel.", bitOffset: 13, bitWidth: 1, access: read-write}
+      RX_TDM_CHAN14_EN: {description: "1: Enable the valid data input of I2S RX TDM channel 14. 0: Disable, just input 0 in this channel.", bitOffset: 14, bitWidth: 1, access: read-write}
+      RX_TDM_CHAN15_EN: {description: "1: Enable the valid data input of I2S RX TDM channel 15. 0: Disable, just input 0 in this channel.", bitOffset: 15, bitWidth: 1, access: read-write}
+      RX_TDM_TOT_CHAN_NUM: {description: The total channel number of I2S TX TDM mode., bitOffset: 16, bitWidth: 4, access: read-write}
+  TX_TDM_CTRL:
+    description: I2S TX TDM mode control register
+    addressOffset: 0x54
+    resetValue: 0xffff
+    fields:
+      TX_TDM_CHAN0_EN: {description: "1: Enable the valid data output of I2S TX TDM channel 0. 0: Disable, just output 0 in this channel.", bitOffset: 0, bitWidth: 1, access: read-write}
+      TX_TDM_CHAN1_EN: {description: "1: Enable the valid data output of I2S TX TDM channel 1. 0: Disable, just output 0 in this channel.", bitOffset: 1, bitWidth: 1, access: read-write}
+      TX_TDM_CHAN2_EN: {description: "1: Enable the valid data output of I2S TX TDM channel 2. 0: Disable, just output 0 in this channel.", bitOffset: 2, bitWidth: 1, access: read-write}
+      TX_TDM_CHAN3_EN: {description: "1: Enable the valid data output of I2S TX TDM channel 3. 0: Disable, just output 0 in this channel.", bitOffset: 3, bitWidth: 1, access: read-write}
+      TX_TDM_CHAN4_EN: {description: "1: Enable the valid data output of I2S TX TDM channel 4. 0: Disable, just output 0 in this channel.", bitOffset: 4, bitWidth: 1, access: read-write}
+      TX_TDM_CHAN5_EN: {description: "1: Enable the valid data output of I2S TX TDM channel 5. 0: Disable, just output 0 in this channel.", bitOffset: 5, bitWidth: 1, access: read-write}
+      TX_TDM_CHAN6_EN: {description: "1: Enable the valid data output of I2S TX TDM channel 6. 0: Disable, just output 0 in this channel.", bitOffset: 6, bitWidth: 1, access: read-write}
+      TX_TDM_CHAN7_EN: {description: "1: Enable the valid data output of I2S TX TDM channel 7. 0: Disable, just output 0 in this channel.", bitOffset: 7, bitWidth: 1, access: read-write}
+      TX_TDM_CHAN8_EN: {description: "1: Enable the valid data output of I2S TX TDM channel 8. 0: Disable, just output 0 in this channel.", bitOffset: 8, bitWidth: 1, access: read-write}
+      TX_TDM_CHAN9_EN: {description: "1: Enable the valid data output of I2S TX TDM channel 9. 0: Disable, just output 0 in this channel.", bitOffset: 9, bitWidth: 1, access: read-write}
+      TX_TDM_CHAN10_EN: {description: "1: Enable the valid data output of I2S TX TDM channel 10. 0: Disable, just output 0 in this channel.", bitOffset: 10, bitWidth: 1, access: read-write}
+      TX_TDM_CHAN11_EN: {description: "1: Enable the valid data output of I2S TX TDM channel 11. 0: Disable, just output 0 in this channel.", bitOffset: 11, bitWidth: 1, access: read-write}
+      TX_TDM_CHAN12_EN: {description: "1: Enable the valid data output of I2S TX TDM channel 12. 0: Disable, just output 0 in this channel.", bitOffset: 12, bitWidth: 1, access: read-write}
+      TX_TDM_CHAN13_EN: {description: "1: Enable the valid data output of I2S TX TDM channel 13. 0: Disable, just output 0 in this channel.", bitOffset: 13, bitWidth: 1, access: read-write}
+      TX_TDM_CHAN14_EN: {description: "1: Enable the valid data output of I2S TX TDM channel 14. 0: Disable, just output 0 in this channel.", bitOffset: 14, bitWidth: 1, access: read-write}
+      TX_TDM_CHAN15_EN: {description: "1: Enable the valid data output of I2S TX TDM channel 15. 0: Disable, just output 0 in this channel.", bitOffset: 15, bitWidth: 1, access: read-write}
+      TX_TDM_TOT_CHAN_NUM: {description: The total channel number of I2S TX TDM mode., bitOffset: 16, bitWidth: 4, access: read-write}
+      TX_TDM_SKIP_MSK_EN: {description: "When DMA TX buffer stores the data of (REG_TX_TDM_TOT_CHAN_NUM + 1) channels, and only the data of the enabled channels is sent, then this bit should be set. Clear it when all the data stored in DMA TX buffer is for enabled channels.", bitOffset: 20, bitWidth: 1, access: read-write}
+  TX_TIMING:
+    description: I2S TX timing control register
+    addressOffset: 0x5c
+    fields:
+      TX_SD_OUT_DM: {description: "The delay mode of I2S TX SD output signal. 0: bypass. 1: delay by pos edge. 2: delay by neg edge. 3: not used.", bitOffset: 0, bitWidth: 2, access: read-write}
+      TX_SD1_OUT_DM: {description: "The delay mode of I2S TX SD1 output signal. 0: bypass. 1: delay by pos edge. 2: delay by neg edge. 3: not used.", bitOffset: 4, bitWidth: 2, access: read-write}
+      TX_WS_OUT_DM: {description: "The delay mode of I2S TX WS output signal. 0: bypass. 1: delay by pos edge. 2: delay by neg edge. 3: not used.", bitOffset: 16, bitWidth: 2, access: read-write}
+      TX_BCK_OUT_DM: {description: "The delay mode of I2S TX BCK output signal. 0: bypass. 1: delay by pos edge. 2: delay by neg edge. 3: not used.", bitOffset: 20, bitWidth: 2, access: read-write}
+      TX_WS_IN_DM: {description: "The delay mode of I2S TX WS input signal. 0: bypass. 1: delay by pos edge. 2: delay by neg edge. 3: not used.", bitOffset: 24, bitWidth: 2, access: read-write}
+      TX_BCK_IN_DM: {description: "The delay mode of I2S TX BCK input signal. 0: bypass. 1: delay by pos edge. 2: delay by neg edge. 3: not used.", bitOffset: 28, bitWidth: 2, access: read-write}
+  LC_HUNG_CONF:
+    description: I2S HUNG configure register.
+    addressOffset: 0x60
+    resetValue: 0x810
+    fields:
+      LC_FIFO_TIMEOUT: {description: the i2s_tx_hung_int interrupt or the i2s_rx_hung_int interrupt will be triggered when fifo hung counter is equal to this value, bitOffset: 0, bitWidth: 8, access: read-write}
+      LC_FIFO_TIMEOUT_SHIFT: {description: "The bits are used to scale tick counter threshold. The tick counter is reset when counter value >= 88000/2^i2s_lc_fifo_timeout_shift", bitOffset: 8, bitWidth: 3, access: read-write}
+      LC_FIFO_TIMEOUT_ENA: {description: The enable bit for FIFO timeout, bitOffset: 11, bitWidth: 1, access: read-write}
+  RXEOF_NUM:
+    description: I2S RX data number control register.
+    addressOffset: 0x64
+    resetValue: 0x40
+    fields:
+      RX_EOF_NUM: {description: "The receive data bit length is (I2S_RX_BITS_MOD[4:0] + 1) * (REG_RX_EOF_NUM[11:0] + 1) . It will trigger in_suc_eof interrupt in the configured DMA RX channel.", bitOffset: 0, bitWidth: 12, access: read-write}
+  CONF_SIGLE_DATA:
+    description: I2S signal data register
+    addressOffset: 0x68
+    fields:
+      SINGLE_DATA: {description: The configured constant channel data to be sent out., bitOffset: 0, bitWidth: 32, access: read-write}
+  STATE:
+    description: I2S TX status register
+    addressOffset: 0x6c
+    access: read-only
+    resetValue: 0x1
+    fields:
+      TX_IDLE: {description: "1: i2s_tx is idle state. 0: i2s_tx is working.", bitOffset: 0, bitWidth: 1, access: read-only}

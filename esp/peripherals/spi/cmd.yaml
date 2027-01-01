@@ -1,0 +1,482 @@
+# SPDX-License-Identifier: Apache-2.0
+# Made by tools/import_svd.py. Do not edit: corrections go into patches/.
+_add:
+  CMD:
+    addressOffset: 0x0
+    fields:
+      FLASH_PER: {description: "program erase resume bit program erase suspend operation will be triggered when the bit is set. The bit will be cleared once the operation done.1: enable 0: disable.", bitOffset: 16, bitWidth: 1, access: read-write}
+      FLASH_PES: {description: "program erase suspend bit program erase suspend operation will be triggered when the bit is set. The bit will be cleared once the operation done.1: enable 0: disable.", bitOffset: 17, bitWidth: 1, access: read-write}
+      USR: {description: "User define command enable. An operation will be triggered when the bit is set. The bit will be cleared once the operation done.1: enable 0: disable.", bitOffset: 18, bitWidth: 1, access: read-write}
+      FLASH_HPM: {description: "Drive Flash into high performance mode. The bit will be cleared once the operation done.1: enable 0: disable.", bitOffset: 19, bitWidth: 1, access: read-write}
+      FLASH_RES: {description: "This bit combined with reg_resandres bit releases Flash from the power-down state or high performance mode and obtains the devices ID. The bit will be cleared once the operation done.1: enable 0: disable.", bitOffset: 20, bitWidth: 1, access: read-write}
+      FLASH_DP: {description: "Drive Flash into power down. An operation will be triggered when the bit is set. The bit will be cleared once the operation done.1: enable 0: disable.", bitOffset: 21, bitWidth: 1, access: read-write}
+      FLASH_CE: {description: "Chip erase enable. Chip erase operation will be triggered when the bit is set. The bit will be cleared once the operation done.1: enable 0: disable.", bitOffset: 22, bitWidth: 1, access: read-write}
+      FLASH_BE: {description: "Block erase enable. A 64KB block is erased via SPI command D8H. Block erase operation will be triggered when the bit is set. The bit will be cleared once the operation done.1: enable 0: disable.", bitOffset: 23, bitWidth: 1, access: read-write}
+      FLASH_SE: {description: "Sector erase enable. A 4KB sector is erased via SPI command 20H. Sector erase operation will be triggered when the bit is set. The bit will be cleared once the operation done.1: enable 0: disable.", bitOffset: 24, bitWidth: 1, access: read-write}
+      FLASH_PP: {description: "Page program enable(1 byte ~256 bytes data to be programmed). Page program operation will be triggered when the bit is set. The bit will be cleared once the operation done .1: enable 0: disable.", bitOffset: 25, bitWidth: 1, access: read-write}
+      FLASH_WRSR: {description: "Write status register enable. Write status operation will be triggered when the bit is set. The bit will be cleared once the operation done.1: enable 0: disable.", bitOffset: 26, bitWidth: 1, access: read-write}
+      FLASH_RDSR: {description: "Read status register-1. Read status operation will be triggered when the bit is set. The bit will be cleared once the operation done.1: enable 0: disable.", bitOffset: 27, bitWidth: 1, access: read-write}
+      FLASH_RDID: {description: "Read JEDEC ID . Read ID command will be sent when the bit is set. The bit will be cleared once the operation done. 1: enable 0: disable.", bitOffset: 28, bitWidth: 1, access: read-write}
+      FLASH_WRDI: {description: "Write flash disable. Write disable command will be sent when the bit is set. The bit will be cleared once the operation done. 1: enable 0: disable.", bitOffset: 29, bitWidth: 1, access: read-write}
+      FLASH_WREN: {description: "Write flash enable. Write enable command will be sent when the bit is set. The bit will be cleared once the operation done. 1: enable 0: disable.", bitOffset: 30, bitWidth: 1, access: read-write}
+      FLASH_READ: {description: "Read flash enable. Read flash operation will be triggered when the bit is set. The bit will be cleared once the operation done. 1: enable 0: disable.", bitOffset: 31, bitWidth: 1, access: read-write}
+  ADDR: {addressOffset: 0x4}
+  CTRL:
+    addressOffset: 0x8
+    resetValue: 0x20a400
+    fields:
+      FCS_CRC_EN: {description: For SPI1 initialize crc32 module before writing encrypted data to flash. Active low., bitOffset: 10, bitWidth: 1, access: read-write}
+      TX_CRC_EN: {description: "For SPI1 enable crc32 when writing encrypted data to flash. 1: enable 0:disable", bitOffset: 11, bitWidth: 1, access: read-write}
+      WAIT_FLASH_IDLE_EN: {description: "wait flash idle when program flash or erase flash. 1: enable 0: disable.", bitOffset: 12, bitWidth: 1, access: read-write}
+      FASTRD_MODE: {description: "This bit enable the bits: spi_fread_qio spi_fread_dio spi_fread_qout and spi_fread_dout. 1: enable 0: disable.", bitOffset: 13, bitWidth: 1, access: read-write}
+      FREAD_DUAL: {description: "In the read operations read-data phase apply 2 signals. 1: enable 0: disable.", bitOffset: 14, bitWidth: 1, access: read-write}
+      RESANDRES: {description: "The Device ID is read out to SPI_RD_STATUS register, this bit combine with spi_flash_res bit. 1: enable 0: disable.", bitOffset: 15, bitWidth: 1, access: read-write}
+      FREAD_QUAD: {description: "In the read operations read-data phase apply 4 signals. 1: enable 0: disable.", bitOffset: 20, bitWidth: 1, access: read-write}
+      WP: {description: "Write protect signal output when SPI is idle. 1: output high 0: output low.", bitOffset: 21, bitWidth: 1, access: read-write}
+      WRSR_2B: {description: "two bytes data will be written to status register when it is set. 1: enable 0: disable.", bitOffset: 22, bitWidth: 1, access: read-write}
+      FREAD_DIO: {description: "In the read operations address phase and read-data phase apply 2 signals. 1: enable 0: disable.", bitOffset: 23, bitWidth: 1, access: read-write}
+      FREAD_QIO: {description: "In the read operations address phase and read-data phase apply 4 signals. 1: enable 0: disable.", bitOffset: 24, bitWidth: 1, access: read-write}
+      RD_BIT_ORDER: {description: "In read-data (MISO) phase 1: LSB first 0: MSB first", bitOffset: 25, bitWidth: 1, access: read-write}
+      WR_BIT_ORDER: {description: "In command address write-data (MOSI) phases 1: LSB firs 0: MSB first", bitOffset: 26, bitWidth: 1, access: read-write}
+  CTRL1:
+    addressOffset: 0xc
+    resetValue: 0x5fff0000
+    fields:
+      CS_HOLD_DELAY_RES: {description: Delay cycles of resume Flash when resume Flash is enable by spi clock., bitOffset: 16, bitWidth: 12, access: read-write}
+      CS_HOLD_DELAY: {description: SPI cs signal is delayed by spi clock cycles, bitOffset: 28, bitWidth: 4, access: read-write}
+  RD_STATUS:
+    addressOffset: 0x10
+    fields:
+      STATUS: {description: "In the slave mode, it is the status for master to read out.", bitOffset: 0, bitWidth: 16, access: read-write}
+      WB_MODE: {description: "Mode bits in the flash fast read mode, it is combined with spi_fastrd_mode bit.", bitOffset: 16, bitWidth: 8, access: read-write}
+      STATUS_EXT: {description: "In the slave mode,it is the status for master to read out.", bitOffset: 24, bitWidth: 8, access: read-write}
+  CTRL2:
+    addressOffset: 0x14
+    resetValue: 0x11
+    fields:
+      SETUP_TIME: {description: "(cycles-1) of ¡°prepare¡± phase by spi clock, this bits combined with spi_cs_setup bit.", bitOffset: 0, bitWidth: 4, access: read-write}
+      HOLD_TIME: {description: "delay cycles of cs pin by spi clock, this bits combined with spi_cs_hold bit.", bitOffset: 4, bitWidth: 4, access: read-write}
+      CK_OUT_LOW_MODE: {description: "modify spi clock duty ratio when the value is lager than 8, the bits are combined with spi_clkcnt_N bits and spi_clkcnt_L bits.", bitOffset: 8, bitWidth: 4, access: read-write}
+      CK_OUT_HIGH_MODE: {description: "modify spi clock duty ratio when the value is lager than 8, the bits are combined with spi_clkcnt_N bits and spi_clkcnt_H bits.", bitOffset: 12, bitWidth: 4, access: read-write}
+      MISO_DELAY_MODE: {description: "MISO signals are delayed by spi_clk. 0: zero 1: if spi_ck_out_edge or spi_ck_i_edge is set 1 delayed by half cycle else delayed by one cycle 2: if spi_ck_out_edge or spi_ck_i_edge is set 1 delayed by one cycle else delayed by half cycle 3: delayed one cycle", bitOffset: 16, bitWidth: 2, access: read-write}
+      MISO_DELAY_NUM: {description: MISO signals are delayed by system clock cycles, bitOffset: 18, bitWidth: 3, access: read-write}
+      MOSI_DELAY_MODE: {description: "MOSI signals are delayed by spi_clk. 0: zero 1: if spi_ck_out_edge or spi_ck_i_edge is set 1 delayed by half cycle else delayed by one cycle 2: if spi_ck_out_edge or spi_ck_i_edge is set 1 delayed by one cycle else delayed by half cycle 3: delayed one cycle", bitOffset: 21, bitWidth: 2, access: read-write}
+      MOSI_DELAY_NUM: {description: MOSI signals are delayed by system clock cycles, bitOffset: 23, bitWidth: 3, access: read-write}
+      CS_DELAY_MODE: {description: "spi_cs signal is delayed by spi_clk . 0: zero 1: if spi_ck_out_edge or spi_ck_i_edge is set 1 delayed by half cycle else delayed by one cycle 2: if spi_ck_out_edge or spi_ck_i_edge is set 1 delayed by one cycle else delayed by half cycle 3: delayed one cycle", bitOffset: 26, bitWidth: 2, access: read-write}
+      CS_DELAY_NUM: {description: spi_cs signal is delayed by system clock cycles, bitOffset: 28, bitWidth: 4, access: read-write}
+  CLOCK:
+    addressOffset: 0x18
+    resetValue: 0x80003043
+    fields:
+      CLKCNT_L: {description: In the master mode it must be equal to spi_clkcnt_N. In the slave mode it must be 0., bitOffset: 0, bitWidth: 6, access: read-write}
+      CLKCNT_H: {description: "In the master mode it must be floor((spi_clkcnt_N+1)/2-1). In the slave mode it must be 0.", bitOffset: 6, bitWidth: 6, access: read-write}
+      CLKCNT_N: {description: "In the master mode it is the divider of spi_clk. So spi_clk frequency is system/(spi_clkdiv_pre+1)/(spi_clkcnt_N+1)", bitOffset: 12, bitWidth: 6, access: read-write}
+      CLKDIV_PRE: {description: In the master mode it is pre-divider of spi_clk., bitOffset: 18, bitWidth: 13, access: read-write}
+      CLK_EQU_SYSCLK: {description: "In the master mode 1: spi_clk is eqaul to system 0: spi_clk is divided from system clock.", bitOffset: 31, bitWidth: 1, access: read-write}
+  USER:
+    addressOffset: 0x1c
+    resetValue: 0x80000040
+    fields:
+      DOUTDIN: {description: "Set the bit to enable full duplex communication. 1: enable 0: disable.", bitOffset: 0, bitWidth: 1, access: read-write}
+      CS_HOLD: {description: "spi cs keep low when spi is in ¡°done¡± phase. 1: enable 0: disable.", bitOffset: 4, bitWidth: 1, access: read-write}
+      CS_SETUP: {description: "spi cs is enable when spi is in ¡°prepare¡± phase. 1: enable 0: disable.", bitOffset: 5, bitWidth: 1, access: read-write}
+      CK_I_EDGE: {description: In the slave mode the bit is same as spi_ck_out_edge in master mode. It is combined with spi_miso_delay_mode bits., bitOffset: 6, bitWidth: 1, access: read-write}
+      CK_OUT_EDGE: {description: the bit combined with spi_mosi_delay_mode bits to set mosi signal delay mode., bitOffset: 7, bitWidth: 1, access: read-write}
+      RD_BYTE_ORDER: {description: "In read-data (MISO) phase 1: big-endian 0: little_endian", bitOffset: 10, bitWidth: 1, access: read-write}
+      WR_BYTE_ORDER: {description: "In command address write-data (MOSI) phases 1: big-endian 0: litte_endian", bitOffset: 11, bitWidth: 1, access: read-write}
+      FWRITE_DUAL: {description: In the write operations read-data phase apply 2 signals, bitOffset: 12, bitWidth: 1, access: read-write}
+      FWRITE_QUAD: {description: In the write operations read-data phase apply 4 signals, bitOffset: 13, bitWidth: 1, access: read-write}
+      FWRITE_DIO: {description: In the write operations address phase and read-data phase apply 2 signals., bitOffset: 14, bitWidth: 1, access: read-write}
+      FWRITE_QIO: {description: In the write operations address phase and read-data phase apply 4 signals., bitOffset: 15, bitWidth: 1, access: read-write}
+      SIO: {description: "Set the bit to enable 3-line half duplex communication mosi and miso signals share the same pin. 1: enable 0: disable.", bitOffset: 16, bitWidth: 1, access: read-write}
+      USR_HOLD_POL: {description: "It is combined with hold bits to set the polarity of spi hold line 1: spi will be held when spi hold line is high 0: spi will be held when spi hold line is low", bitOffset: 17, bitWidth: 1, access: read-write}
+      USR_DOUT_HOLD: {description: spi is hold at data out state the bit combined with spi_usr_hold_pol bit., bitOffset: 18, bitWidth: 1, access: read-write}
+      USR_DIN_HOLD: {description: spi is hold at data in state the bit combined with spi_usr_hold_pol bit., bitOffset: 19, bitWidth: 1, access: read-write}
+      USR_DUMMY_HOLD: {description: spi is hold at dummy state the bit combined with spi_usr_hold_pol bit., bitOffset: 20, bitWidth: 1, access: read-write}
+      USR_ADDR_HOLD: {description: spi is hold at address state the bit combined with spi_usr_hold_pol bit., bitOffset: 21, bitWidth: 1, access: read-write}
+      USR_CMD_HOLD: {description: spi is hold at command state the bit combined with spi_usr_hold_pol bit., bitOffset: 22, bitWidth: 1, access: read-write}
+      USR_PREP_HOLD: {description: spi is hold at prepare state the bit combined with spi_usr_hold_pol bit., bitOffset: 23, bitWidth: 1, access: read-write}
+      USR_MISO_HIGHPART: {description: "read-data phase only access to high-part of the buffer spi_w8~spi_w15. 1: enable 0: disable.", bitOffset: 24, bitWidth: 1, access: read-write}
+      USR_MOSI_HIGHPART: {description: "write-data phase only access to high-part of the buffer spi_w8~spi_w15. 1: enable 0: disable.", bitOffset: 25, bitWidth: 1, access: read-write}
+      USR_DUMMY_IDLE: {description: spi clock is disable in dummy phase when the bit is enable., bitOffset: 26, bitWidth: 1, access: read-write}
+      USR_MOSI: {description: This bit enable the write-data phase of an operation., bitOffset: 27, bitWidth: 1, access: read-write}
+      USR_MISO: {description: This bit enable the read-data phase of an operation., bitOffset: 28, bitWidth: 1, access: read-write}
+      USR_DUMMY: {description: This bit enable the dummy phase of an operation., bitOffset: 29, bitWidth: 1, access: read-write}
+      USR_ADDR: {description: This bit enable the address phase of an operation., bitOffset: 30, bitWidth: 1, access: read-write}
+      USR_COMMAND: {description: This bit enable the command phase of an operation., bitOffset: 31, bitWidth: 1, access: read-write}
+  USER1:
+    addressOffset: 0x20
+    resetValue: 0x5c000007
+    fields:
+      USR_DUMMY_CYCLELEN: {description: The length in spi_clk cycles of dummy phase. The register value shall be (cycle_num-1)., bitOffset: 0, bitWidth: 8, access: read-write}
+      USR_ADDR_BITLEN: {description: The length in bits of address phase. The register value shall be (bit_num-1)., bitOffset: 26, bitWidth: 6, access: read-only}
+  USER2:
+    addressOffset: 0x24
+    resetValue: 0x70000000
+    fields:
+      USR_COMMAND_VALUE: {description: The value of command., bitOffset: 0, bitWidth: 16, access: read-write}
+      USR_COMMAND_BITLEN: {description: The length in bits of command phase. The register value shall be (bit_num-1), bitOffset: 28, bitWidth: 4, access: read-write}
+  MOSI_DLEN:
+    addressOffset: 0x28
+    fields:
+      USR_MOSI_DBITLEN: {description: The length in bits of write-data. The register value shall be (bit_num-1)., bitOffset: 0, bitWidth: 24, access: read-write}
+  MISO_DLEN:
+    addressOffset: 0x2c
+    fields:
+      USR_MISO_DBITLEN: {description: The length in bits of read-data. The register value shall be (bit_num-1)., bitOffset: 0, bitWidth: 24, access: read-write}
+  SLV_WR_STATUS:
+    addressOffset: 0x30
+    fields:
+      SLV_WR_ST: {description: In the slave mode this register are the status register for the master to write into. In the master mode this register are the higher 32bits in the 64 bits address condition., bitOffset: 0, bitWidth: 32, access: read-write}
+  PIN:
+    addressOffset: 0x34
+    resetValue: 0x6
+    fields:
+      CS0_DIS: {description: "SPI CS0 pin enable, 1: disable CS0, 0: spi_cs0 signal is from/to CS0 pin", bitOffset: 0, bitWidth: 1, access: read-write}
+      CS1_DIS: {description: "SPI CS1 pin enable, 1: disable CS1, 0: spi_cs1 signal is from/to CS1 pin", bitOffset: 1, bitWidth: 1, access: read-write}
+      CS2_DIS: {description: "SPI CS2 pin enable, 1: disable CS2, 0: spi_cs2 signal is from/to CS2 pin", bitOffset: 2, bitWidth: 1, access: read-write}
+      CK_DIS: {description: "1: spi clk out disable 0: spi clk out enable", bitOffset: 5, bitWidth: 1, access: read-write}
+      MASTER_CS_POL: {description: "In the master mode the bits are the polarity of spi cs line the value is equivalent to spi_cs ^ spi_master_cs_pol.", bitOffset: 6, bitWidth: 3, access: read-write}
+      MASTER_CK_SEL: {description: In the master mode spi cs line is enable as spi clk it is combined with spi_cs0_dis spi_cs1_dis spi_cs2_dis., bitOffset: 11, bitWidth: 3, access: read-write}
+      CK_IDLE_EDGE: {description: "1: spi clk line is high when idle 0: spi clk line is low when idle", bitOffset: 29, bitWidth: 1, access: read-write}
+      CS_KEEP_ACTIVE: {description: spi cs line keep low when the bit is set., bitOffset: 30, bitWidth: 1, access: read-write}
+  SLAVE:
+    addressOffset: 0x38
+    resetValue: 0x20
+    fields:
+      SLV_RD_BUF_DONE: {description: The interrupt raw bit for the completion of read-buffer operation in the slave mode., bitOffset: 0, bitWidth: 1, access: read-write}
+      SLV_WR_BUF_DONE: {description: The interrupt raw bit for the completion of write-buffer operation in the slave mode., bitOffset: 1, bitWidth: 1, access: read-write}
+      SLV_RD_STA_DONE: {description: The interrupt raw bit for the completion of read-status operation in the slave mode., bitOffset: 2, bitWidth: 1, access: read-write}
+      SLV_WR_STA_DONE: {description: The interrupt raw bit for the completion of write-status operation in the slave mode., bitOffset: 3, bitWidth: 1, access: read-write}
+      TRANS_DONE: {description: The interrupt raw bit for the completion of any operation in both the master mode and the slave mode., bitOffset: 4, bitWidth: 1, access: read-write}
+      INT_EN: {description: Interrupt enable bits for the below 5 sources, bitOffset: 5, bitWidth: 5, access: read-write}
+      CS_I_MODE: {description: In the slave mode this bits used to synchronize the input spi cs signal and eliminate spi cs jitter., bitOffset: 10, bitWidth: 2, access: read-write}
+      SLV_LAST_COMMAND: {description: In the slave mode it is the value of command., bitOffset: 17, bitWidth: 3, access: read-only}
+      SLV_LAST_STATE: {description: In the slave mode it is the state of spi state machine., bitOffset: 20, bitWidth: 3, access: read-only}
+      TRANS_CNT: {description: "The operations counter in both the master mode and the slave mode. 4: read-status", bitOffset: 23, bitWidth: 4, access: read-only}
+      SLV_CMD_DEFINE: {description: "1: slave mode commands are defined in SPI_SLAVE3. 0: slave mode commands are fixed as: 1: write-status 2: write-buffer and 3: read-buffer.", bitOffset: 27, bitWidth: 1, access: read-write}
+      SLV_WR_RD_STA_EN: {description: write and read status enable in the slave mode, bitOffset: 28, bitWidth: 1, access: read-write}
+      SLV_WR_RD_BUF_EN: {description: write and read buffer enable in the slave mode, bitOffset: 29, bitWidth: 1, access: read-write}
+      MODE: {description: "1: slave mode 0: master mode.", bitOffset: 30, bitWidth: 1, access: read-write}
+      SYNC_RESET: {description: "Software reset enable, reset the spi clock line cs line and data lines.", bitOffset: 31, bitWidth: 1, access: read-write}
+  SLAVE1:
+    addressOffset: 0x3c
+    resetValue: 0x2000000
+    fields:
+      SLV_RDBUF_DUMMY_EN: {description: In the slave mode it is the enable bit of dummy phase for read-buffer operations., bitOffset: 0, bitWidth: 1, access: read-write}
+      SLV_WRBUF_DUMMY_EN: {description: In the slave mode it is the enable bit of dummy phase for write-buffer operations., bitOffset: 1, bitWidth: 1, access: read-write}
+      SLV_RDSTA_DUMMY_EN: {description: In the slave mode it is the enable bit of dummy phase for read-status operations., bitOffset: 2, bitWidth: 1, access: read-write}
+      SLV_WRSTA_DUMMY_EN: {description: In the slave mode it is the enable bit of dummy phase for write-status operations., bitOffset: 3, bitWidth: 1, access: read-write}
+      SLV_WR_ADDR_BITLEN: {description: In the slave mode it is the address length in bits for write-buffer operation. The register value shall be (bit_num-1)., bitOffset: 4, bitWidth: 6, access: read-write}
+      SLV_RD_ADDR_BITLEN: {description: In the slave mode it is the address length in bits for read-buffer operation. The register value shall be (bit_num-1)., bitOffset: 10, bitWidth: 6, access: read-write}
+      SLV_STATUS_READBACK: {description: "In the slave mode 1:read register of SPI_SLV_WR_STATUS 0: read register of SPI_RD_STATUS.", bitOffset: 25, bitWidth: 1, access: read-write}
+      SLV_STATUS_FAST_EN: {description: In the slave mode enable fast read status., bitOffset: 26, bitWidth: 1, access: read-write}
+      SLV_STATUS_BITLEN: {description: In the slave mode it is the length of status bit., bitOffset: 27, bitWidth: 5, access: read-write}
+  SLAVE2:
+    addressOffset: 0x40
+    fields:
+      SLV_RDSTA_DUMMY_CYCLELEN: {description: In the slave mode it is the length in spi_clk cycles of dummy phase for read-status operations. The register value shall be (cycle_num-1)., bitOffset: 0, bitWidth: 8, access: read-write}
+      SLV_WRSTA_DUMMY_CYCLELEN: {description: In the slave mode it is the length in spi_clk cycles of dummy phase for write-status operations. The register value shall be (cycle_num-1)., bitOffset: 8, bitWidth: 8, access: read-write}
+      SLV_RDBUF_DUMMY_CYCLELEN: {description: In the slave mode it is the length in spi_clk cycles of dummy phase for read-buffer operations. The register value shall be (cycle_num-1)., bitOffset: 16, bitWidth: 8, access: read-write}
+      SLV_WRBUF_DUMMY_CYCLELEN: {description: In the slave mode it is the length in spi_clk cycles of dummy phase for write-buffer operations. The register value shall be (cycle_num-1)., bitOffset: 24, bitWidth: 8, access: read-write}
+  SLAVE3:
+    addressOffset: 0x44
+    fields:
+      SLV_RDBUF_CMD_VALUE: {description: In the slave mode it is the value of read-buffer command., bitOffset: 0, bitWidth: 8, access: read-write}
+      SLV_WRBUF_CMD_VALUE: {description: In the slave mode it is the value of write-buffer command., bitOffset: 8, bitWidth: 8, access: read-write}
+      SLV_RDSTA_CMD_VALUE: {description: In the slave mode it is the value of read-status command., bitOffset: 16, bitWidth: 8, access: read-write}
+      SLV_WRSTA_CMD_VALUE: {description: In the slave mode it is the value of write-status command., bitOffset: 24, bitWidth: 8, access: read-write}
+  SLV_WRBUF_DLEN:
+    addressOffset: 0x48
+    fields:
+      SLV_WRBUF_DBITLEN: {description: In the slave mode it is the length in bits for write-buffer operations. The register value shall be (bit_num-1)., bitOffset: 0, bitWidth: 24, access: read-write}
+  SLV_RDBUF_DLEN:
+    addressOffset: 0x4c
+    fields:
+      SLV_RDBUF_DBITLEN: {description: In the slave mode it is the length in bits for read-buffer operations. The register value shall be (bit_num-1)., bitOffset: 0, bitWidth: 24, access: read-write}
+  CACHE_FCTRL:
+    addressOffset: 0x50
+    fields:
+      CACHE_REQ_EN: {description: "For SPI0 Cache access enable 1: enable 0:disable.", bitOffset: 0, bitWidth: 1, access: read-write}
+      CACHE_USR_CMD_4BYTE: {description: "For SPI0 cache read flash with 4 bytes command 1: enable 0:disable.", bitOffset: 1, bitWidth: 1, access: read-write}
+      CACHE_FLASH_USR_CMD: {description: "For SPI0 cache read flash for user define command 1: enable 0:disable.", bitOffset: 2, bitWidth: 1, access: read-write}
+      CACHE_FLASH_PES_EN: {description: "For SPI0 spi1 send suspend command before cache read flash 1: enable 0:disable.", bitOffset: 3, bitWidth: 1, access: read-write}
+  CACHE_SCTRL:
+    addressOffset: 0x54
+    resetValue: 0x15c04830
+    fields:
+      USR_SRAM_DIO: {description: "For SPI0 In the spi sram mode spi dual I/O mode enable 1: enable 0:disable", bitOffset: 1, bitWidth: 1, access: read-write}
+      USR_SRAM_QIO: {description: "For SPI0 In the spi sram mode spi quad I/O mode enable 1: enable 0:disable", bitOffset: 2, bitWidth: 1, access: read-write}
+      USR_WR_SRAM_DUMMY: {description: For SPI0 In the spi sram mode it is the enable bit of dummy phase for write operations., bitOffset: 3, bitWidth: 1, access: read-write}
+      USR_RD_SRAM_DUMMY: {description: For SPI0 In the spi sram mode it is the enable bit of dummy phase for read operations., bitOffset: 4, bitWidth: 1, access: read-write}
+      CACHE_SRAM_USR_RCMD: {description: For SPI0 In the spi sram mode cache read sram for user define command., bitOffset: 5, bitWidth: 1, access: read-write}
+      SRAM_BYTES_LEN: {description: For SPI0 In the sram mode it is the byte length of spi read sram data., bitOffset: 6, bitWidth: 8, access: read-write}
+      SRAM_DUMMY_CYCLELEN: {description: For SPI0 In the sram mode it is the length in bits of address phase. The register value shall be (bit_num-1)., bitOffset: 14, bitWidth: 8, access: read-write}
+      SRAM_ADDR_BITLEN: {description: For SPI0 In the sram mode it is the length in bits of address phase. The register value shall be (bit_num-1)., bitOffset: 22, bitWidth: 6, access: read-write}
+      CACHE_SRAM_USR_WCMD: {description: For SPI0 In the spi sram mode cache write sram for user define command, bitOffset: 28, bitWidth: 1, access: read-write}
+  SRAM_CMD:
+    addressOffset: 0x58
+    fields:
+      SRAM_DIO: {description: "For SPI0 SRAM DIO mode enable . SRAM DIO enable command will be send when the bit is set. The bit will be cleared once the operation done.", bitOffset: 0, bitWidth: 1, access: read-write}
+      SRAM_QIO: {description: "For SPI0 SRAM QIO mode enable . SRAM QIO enable command will be send when the bit is set. The bit will be cleared once the operation done.", bitOffset: 1, bitWidth: 1, access: read-write}
+      SRAM_RSTIO: {description: For SPI0 SRAM IO mode reset enable. SRAM IO mode reset operation will be triggered when the bit is set. The bit will be cleared once the operation done, bitOffset: 4, bitWidth: 1, access: read-write}
+  SRAM_DRD_CMD:
+    addressOffset: 0x5c
+    fields:
+      CACHE_SRAM_USR_RD_CMD_VALUE: {description: For SPI0 When cache mode is enable it is the read command value of command phase for SRAM., bitOffset: 0, bitWidth: 16, access: read-write}
+      CACHE_SRAM_USR_RD_CMD_BITLEN: {description: For SPI0 When cache mode is enable it is the length in bits of command phase for SRAM. The register value shall be (bit_num-1)., bitOffset: 28, bitWidth: 4, access: read-write}
+  SRAM_DWR_CMD:
+    addressOffset: 0x60
+    fields:
+      CACHE_SRAM_USR_WR_CMD_VALUE: {description: For SPI0 When cache mode is enable it is the write command value of command phase for SRAM., bitOffset: 0, bitWidth: 16, access: read-write}
+      CACHE_SRAM_USR_WR_CMD_BITLEN: {description: For SPI0 When cache mode is enable it is the in bits of command phase for SRAM. The register value shall be (bit_num-1)., bitOffset: 28, bitWidth: 4, access: read-write}
+  SLV_RD_BIT:
+    addressOffset: 0x64
+    fields:
+      SLV_RDATA_BIT: {description: "In the slave mode it is the bit length of read data. The value is the length - 1.", bitOffset: 0, bitWidth: 24, access: read-write}
+  W0:
+    addressOffset: 0x80
+    fields:
+      BUF0: {description: data buffer, bitOffset: 0, bitWidth: 32, access: read-write}
+  W1:
+    addressOffset: 0x84
+    fields:
+      BUF1: {description: data buffer, bitOffset: 0, bitWidth: 32, access: read-write}
+  W2:
+    addressOffset: 0x88
+    fields:
+      BUF2: {description: data buffer, bitOffset: 0, bitWidth: 32, access: read-write}
+  W3:
+    addressOffset: 0x8c
+    fields:
+      BUF3: {description: data buffer, bitOffset: 0, bitWidth: 32, access: read-write}
+  W4:
+    addressOffset: 0x90
+    fields:
+      BUF4: {description: data buffer, bitOffset: 0, bitWidth: 32, access: read-write}
+  W5:
+    addressOffset: 0x94
+    fields:
+      BUF5: {description: data buffer, bitOffset: 0, bitWidth: 32, access: read-write}
+  W6:
+    addressOffset: 0x98
+    fields:
+      BUF6: {description: data buffer, bitOffset: 0, bitWidth: 32, access: read-write}
+  W7:
+    addressOffset: 0x9c
+    fields:
+      BUF7: {description: data buffer, bitOffset: 0, bitWidth: 32, access: read-write}
+  W8:
+    addressOffset: 0xa0
+    fields:
+      BUF8: {description: data buffer, bitOffset: 0, bitWidth: 32, access: read-write}
+  W9:
+    addressOffset: 0xa4
+    fields:
+      BUF9: {description: data buffer, bitOffset: 0, bitWidth: 32, access: read-write}
+  W10:
+    addressOffset: 0xa8
+    fields:
+      BUF10: {description: data buffer, bitOffset: 0, bitWidth: 32, access: read-write}
+  W11:
+    addressOffset: 0xac
+    fields:
+      BUF11: {description: data buffer, bitOffset: 0, bitWidth: 32, access: read-write}
+  W12:
+    addressOffset: 0xb0
+    fields:
+      BUF12: {description: data buffer, bitOffset: 0, bitWidth: 32, access: read-write}
+  W13:
+    addressOffset: 0xb4
+    fields:
+      BUF13: {description: data buffer, bitOffset: 0, bitWidth: 32, access: read-write}
+  W14:
+    addressOffset: 0xb8
+    fields:
+      BUF14: {description: data buffer, bitOffset: 0, bitWidth: 32, access: read-write}
+  W15:
+    addressOffset: 0xbc
+    fields:
+      BUF15: {description: data buffer, bitOffset: 0, bitWidth: 32, access: read-write}
+  TX_CRC:
+    addressOffset: 0xc0
+    fields:
+      DATA: {description: For SPI1 the value of crc32 for 256 bits data., bitOffset: 0, bitWidth: 32, access: read-write}
+  EXT0:
+    addressOffset: 0xf0
+    resetValue: 0x800a0050
+    fields:
+      T_PP_TIME: {description: page program delay time by system clock., bitOffset: 0, bitWidth: 12, access: read-write}
+      T_PP_SHIFT: {description: "page program delay time shift .", bitOffset: 16, bitWidth: 4, access: read-write}
+      T_PP_ENA: {description: page program delay enable., bitOffset: 31, bitWidth: 1, access: read-write}
+  EXT1:
+    addressOffset: 0xf4
+    resetValue: 0x800f0000
+    fields:
+      T_ERASE_TIME: {description: erase flash delay time by system clock., bitOffset: 0, bitWidth: 12, access: read-write}
+      T_ERASE_SHIFT: {description: erase flash delay time shift., bitOffset: 16, bitWidth: 4, access: read-write}
+      T_ERASE_ENA: {description: erase flash delay enable., bitOffset: 31, bitWidth: 1, access: read-write}
+  EXT2:
+    addressOffset: 0xf8
+    access: read-only
+    fields:
+      ST: {description: "The status of spi state machine .", bitOffset: 0, bitWidth: 3, access: read-only}
+  EXT3:
+    addressOffset: 0xfc
+    fields:
+      INT_HOLD_ENA: {description: "This register is for two SPI masters to share the same cs clock and data signals. The bits of one SPI are set if the other SPI is busy the SPI will be hold. 1(3): hold at ¡°idle¡± phase 2: hold at ¡°prepare¡± phase.", bitOffset: 0, bitWidth: 2, access: read-write}
+  DMA_CONF:
+    addressOffset: 0x100
+    resetValue: 0x200
+    fields:
+      IN_RST: {description: The bit is used to reset in dma fsm and in data fifo pointer., bitOffset: 2, bitWidth: 1, access: read-write}
+      OUT_RST: {description: The bit is used to reset out dma fsm and out data fifo pointer., bitOffset: 3, bitWidth: 1, access: read-write}
+      AHBM_FIFO_RST: {description: reset spi dma ahb master fifo pointer., bitOffset: 4, bitWidth: 1, access: read-write}
+      AHBM_RST: {description: reset spi dma ahb master., bitOffset: 5, bitWidth: 1, access: read-write}
+      IN_LOOP_TEST: {description: Set bit to test in link., bitOffset: 6, bitWidth: 1, access: read-write}
+      OUT_LOOP_TEST: {description: Set bit to test out link., bitOffset: 7, bitWidth: 1, access: read-write}
+      OUT_AUTO_WRBACK: {description: when the link is empty jump to next automatically., bitOffset: 8, bitWidth: 1, access: read-write}
+      OUT_EOF_MODE: {description: "out eof flag generation mode . 1: when dma pop all data from fifo 0:when ahb push all data to fifo.", bitOffset: 9, bitWidth: 1, access: read-write}
+      OUTDSCR_BURST_EN: {description: read descriptor use burst mode when read data for memory., bitOffset: 10, bitWidth: 1, access: read-write}
+      INDSCR_BURST_EN: {description: read descriptor use burst mode when write data to memory., bitOffset: 11, bitWidth: 1, access: read-write}
+      OUT_DATA_BURST_EN: {description: spi dma read data from memory in burst mode., bitOffset: 12, bitWidth: 1, access: read-write}
+      DMA_RX_STOP: {description: spi dma read data stop when in continue tx/rx mode., bitOffset: 14, bitWidth: 1, access: read-write}
+      DMA_TX_STOP: {description: spi dma write data stop when in continue tx/rx mode., bitOffset: 15, bitWidth: 1, access: read-write}
+      DMA_CONTINUE: {description: spi dma continue tx/rx data., bitOffset: 16, bitWidth: 1, access: read-write}
+  DMA_OUT_LINK:
+    addressOffset: 0x104
+    fields:
+      OUTLINK_ADDR: {description: The address of the first outlink descriptor., bitOffset: 0, bitWidth: 20, access: read-write}
+      OUTLINK_STOP: {description: Set the bit to stop to use outlink descriptor., bitOffset: 28, bitWidth: 1, access: read-write}
+      OUTLINK_START: {description: Set the bit to start to use outlink descriptor., bitOffset: 29, bitWidth: 1, access: read-write}
+      OUTLINK_RESTART: {description: Set the bit to mount on new outlink descriptors., bitOffset: 30, bitWidth: 1, access: read-write}
+  DMA_IN_LINK:
+    addressOffset: 0x108
+    fields:
+      INLINK_ADDR: {description: The address of the first inlink descriptor., bitOffset: 0, bitWidth: 20, access: read-write}
+      INLINK_AUTO_RET: {description: when the bit is set inlink descriptor returns to the next descriptor while a packet is wrong, bitOffset: 20, bitWidth: 1, access: read-write}
+      INLINK_STOP: {description: Set the bit to stop to use inlink descriptor., bitOffset: 28, bitWidth: 1, access: read-write}
+      INLINK_START: {description: Set the bit to start to use inlink descriptor., bitOffset: 29, bitWidth: 1, access: read-write}
+      INLINK_RESTART: {description: Set the bit to mount on new inlink descriptors., bitOffset: 30, bitWidth: 1, access: read-write}
+  DMA_STATUS:
+    addressOffset: 0x10c
+    access: read-only
+    fields:
+      DMA_RX_EN: {description: spi dma read data status bit., bitOffset: 0, bitWidth: 1, access: read-only}
+      DMA_TX_EN: {description: spi dma write data status bit., bitOffset: 1, bitWidth: 1, access: read-only}
+  DMA_INT_ENA:
+    addressOffset: 0x110
+    fields:
+      INLINK_DSCR_EMPTY_INT_ENA: {description: The enable bit for lack of enough inlink descriptors., bitOffset: 0, bitWidth: 1, access: read-write}
+      OUTLINK_DSCR_ERROR_INT_ENA: {description: The enable bit for outlink descriptor error., bitOffset: 1, bitWidth: 1, access: read-write}
+      INLINK_DSCR_ERROR_INT_ENA: {description: The enable bit for inlink descriptor error., bitOffset: 2, bitWidth: 1, access: read-write}
+      IN_DONE_INT_ENA: {description: The enable bit for completing usage of a inlink descriptor., bitOffset: 3, bitWidth: 1, access: read-write}
+      IN_ERR_EOF_INT_ENA: {description: The enable bit for receiving error., bitOffset: 4, bitWidth: 1, access: read-write}
+      IN_SUC_EOF_INT_ENA: {description: The enable bit for completing receiving all the packets from host., bitOffset: 5, bitWidth: 1, access: read-write}
+      OUT_DONE_INT_ENA: {description: "The enable bit for completing usage of a outlink descriptor .", bitOffset: 6, bitWidth: 1, access: read-write}
+      OUT_EOF_INT_ENA: {description: The enable bit for sending a packet to host done., bitOffset: 7, bitWidth: 1, access: read-write}
+      OUT_TOTAL_EOF_INT_ENA: {description: The enable bit for sending all the packets to host done., bitOffset: 8, bitWidth: 1, access: read-write}
+  DMA_INT_RAW:
+    addressOffset: 0x114
+    access: read-only
+    fields:
+      INLINK_DSCR_EMPTY_INT_RAW: {description: The raw bit for lack of enough inlink descriptors., bitOffset: 0, bitWidth: 1, access: read-only}
+      OUTLINK_DSCR_ERROR_INT_RAW: {description: The raw bit for outlink descriptor error., bitOffset: 1, bitWidth: 1, access: read-only}
+      INLINK_DSCR_ERROR_INT_RAW: {description: The raw bit for inlink descriptor error., bitOffset: 2, bitWidth: 1, access: read-only}
+      IN_DONE_INT_RAW: {description: The raw bit for completing usage of a inlink descriptor., bitOffset: 3, bitWidth: 1, access: read-only}
+      IN_ERR_EOF_INT_RAW: {description: The raw bit for receiving error., bitOffset: 4, bitWidth: 1, access: read-only}
+      IN_SUC_EOF_INT_RAW: {description: The raw bit for completing receiving all the packets from host., bitOffset: 5, bitWidth: 1, access: read-only}
+      OUT_DONE_INT_RAW: {description: The raw bit for completing usage of a outlink descriptor., bitOffset: 6, bitWidth: 1, access: read-only}
+      OUT_EOF_INT_RAW: {description: The raw bit for sending a packet to host done., bitOffset: 7, bitWidth: 1, access: read-only}
+      OUT_TOTAL_EOF_INT_RAW: {description: The raw bit for sending all the packets to host done., bitOffset: 8, bitWidth: 1, access: read-only}
+  DMA_INT_ST:
+    addressOffset: 0x118
+    access: read-only
+    fields:
+      INLINK_DSCR_EMPTY_INT_ST: {description: The status bit for lack of enough inlink descriptors., bitOffset: 0, bitWidth: 1, access: read-only}
+      OUTLINK_DSCR_ERROR_INT_ST: {description: The status bit for outlink descriptor error., bitOffset: 1, bitWidth: 1, access: read-only}
+      INLINK_DSCR_ERROR_INT_ST: {description: The status bit for inlink descriptor error., bitOffset: 2, bitWidth: 1, access: read-only}
+      IN_DONE_INT_ST: {description: The status bit for completing usage of a inlink descriptor., bitOffset: 3, bitWidth: 1, access: read-only}
+      IN_ERR_EOF_INT_ST: {description: The status bit for receiving error., bitOffset: 4, bitWidth: 1, access: read-only}
+      IN_SUC_EOF_INT_ST: {description: The status bit for completing receiving all the packets from host., bitOffset: 5, bitWidth: 1, access: read-only}
+      OUT_DONE_INT_ST: {description: The status bit for completing usage of a outlink descriptor., bitOffset: 6, bitWidth: 1, access: read-only}
+      OUT_EOF_INT_ST: {description: The status bit for sending a packet to host done., bitOffset: 7, bitWidth: 1, access: read-only}
+      OUT_TOTAL_EOF_INT_ST: {description: The status bit for sending all the packets to host done., bitOffset: 8, bitWidth: 1, access: read-only}
+  DMA_INT_CLR:
+    addressOffset: 0x11c
+    fields:
+      INLINK_DSCR_EMPTY_INT_CLR: {description: The clear bit for lack of enough inlink descriptors., bitOffset: 0, bitWidth: 1, access: read-write}
+      OUTLINK_DSCR_ERROR_INT_CLR: {description: The clear bit for outlink descriptor error., bitOffset: 1, bitWidth: 1, access: read-write}
+      INLINK_DSCR_ERROR_INT_CLR: {description: The clear bit for inlink descriptor error., bitOffset: 2, bitWidth: 1, access: read-write}
+      IN_DONE_INT_CLR: {description: The clear bit for completing usage of a inlink descriptor., bitOffset: 3, bitWidth: 1, access: read-write}
+      IN_ERR_EOF_INT_CLR: {description: The clear bit for receiving error., bitOffset: 4, bitWidth: 1, access: read-write}
+      IN_SUC_EOF_INT_CLR: {description: The clear bit for completing receiving all the packets from host., bitOffset: 5, bitWidth: 1, access: read-write}
+      OUT_DONE_INT_CLR: {description: The clear bit for completing usage of a outlink descriptor., bitOffset: 6, bitWidth: 1, access: read-write}
+      OUT_EOF_INT_CLR: {description: The clear bit for sending a packet to host done., bitOffset: 7, bitWidth: 1, access: read-write}
+      OUT_TOTAL_EOF_INT_CLR: {description: The clear bit for sending all the packets to host done., bitOffset: 8, bitWidth: 1, access: read-write}
+  IN_ERR_EOF_DES_ADDR:
+    addressOffset: 0x120
+    access: read-only
+    fields:
+      DMA_IN_ERR_EOF_DES_ADDR: {description: The inlink descriptor address when spi dma produce receiving error., bitOffset: 0, bitWidth: 32, access: read-only}
+  IN_SUC_EOF_DES_ADDR:
+    addressOffset: 0x124
+    access: read-only
+    fields:
+      DMA_IN_SUC_EOF_DES_ADDR: {description: The last inlink descriptor address when spi dma produce from_suc_eof., bitOffset: 0, bitWidth: 32, access: read-only}
+  INLINK_DSCR:
+    addressOffset: 0x128
+    access: read-only
+    fields:
+      DMA_INLINK_DSCR: {description: The content of current in descriptor pointer., bitOffset: 0, bitWidth: 32, access: read-only}
+  INLINK_DSCR_BF0:
+    addressOffset: 0x12c
+    access: read-only
+    fields:
+      DMA_INLINK_DSCR_BF0: {description: The content of next in descriptor pointer., bitOffset: 0, bitWidth: 32, access: read-only}
+  INLINK_DSCR_BF1:
+    addressOffset: 0x130
+    access: read-only
+    fields:
+      DMA_INLINK_DSCR_BF1: {description: The content of current in descriptor data buffer pointer., bitOffset: 0, bitWidth: 32, access: read-only}
+  OUT_EOF_BFR_DES_ADDR:
+    addressOffset: 0x134
+    access: read-only
+    fields:
+      DMA_OUT_EOF_BFR_DES_ADDR: {description: The address of buffer relative to the outlink descriptor that produce eof., bitOffset: 0, bitWidth: 32, access: read-only}
+  OUT_EOF_DES_ADDR:
+    addressOffset: 0x138
+    access: read-only
+    fields:
+      DMA_OUT_EOF_DES_ADDR: {description: The last outlink descriptor address when spi dma produce to_eof., bitOffset: 0, bitWidth: 32, access: read-only}
+  OUTLINK_DSCR:
+    addressOffset: 0x13c
+    access: read-only
+    fields:
+      DMA_OUTLINK_DSCR: {description: The content of current out descriptor pointer., bitOffset: 0, bitWidth: 32, access: read-only}
+  OUTLINK_DSCR_BF0:
+    addressOffset: 0x140
+    access: read-only
+    fields:
+      DMA_OUTLINK_DSCR_BF0: {description: The content of next out descriptor pointer., bitOffset: 0, bitWidth: 32, access: read-only}
+  OUTLINK_DSCR_BF1:
+    addressOffset: 0x144
+    access: read-only
+    fields:
+      DMA_OUTLINK_DSCR_BF1: {description: The content of current out descriptor data buffer pointer., bitOffset: 0, bitWidth: 32, access: read-only}
+  DMA_RSTATUS:
+    addressOffset: 0x148
+    access: read-only
+    fields:
+      DMA_OUT_STATUS: {description: spi dma read data from memory status., bitOffset: 0, bitWidth: 32, access: read-only}
+  DMA_TSTATUS:
+    addressOffset: 0x14c
+    access: read-only
+    fields:
+      DMA_IN_STATUS: {description: spi dma write data to memory status., bitOffset: 0, bitWidth: 32, access: read-only}
+  DATE:
+    addressOffset: 0x3fc
+    access: read-only
+    resetValue: 0x1604270
+    fields:
+      DATE: {description: SPI register version., bitOffset: 0, bitWidth: 28, access: read-only}

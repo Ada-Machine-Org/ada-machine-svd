@@ -1,0 +1,301 @@
+# SPDX-License-Identifier: Apache-2.0
+# Made by tools/import_svd.py. Do not edit: corrections go into patches/.
+_svd: ../device.svd
+_modify:
+  name: ESP32
+  series: ESP32 Series
+  version: "16"
+  description: "32-bit MCU & 2.4 GHz Wi-Fi & Bluetooth/Bluetooth LE"
+_add:
+  AES: {description: AES (Advanced Encryption Standard) Accelerator, groupName: AES, baseAddress: 0x3ff01000, addressBlock: {offset: 0x0, size: 0x44, usage: registers}}
+  APB_CTRL: {description: APB (Advanced Peripheral Bus) Controller, groupName: APB_CTRL, baseAddress: 0x3ff66000, addressBlock: {offset: 0x0, size: 0x80, usage: registers}}
+  BB: {description: BB Peripheral, groupName: BB, baseAddress: 0x3ff5d000, addressBlock: {offset: 0x0, size: 0x58, usage: registers}}
+  DPORT: {description: DPORT Peripheral, groupName: DPORT, baseAddress: 0x3ff00000, addressBlock: {offset: 0x0, size: 0x1000, usage: registers}}
+  EFUSE:
+    description: eFuse Controller
+    groupName: EFUSE
+    baseAddress: 0x3ff5a000
+    addressBlock: {offset: 0x0, size: 0x200, usage: registers}
+    interrupts:
+      EFUSE: {value: 44}
+  EMAC_DMA: {description: Ethernet DMA configuration and control registers, groupName: EMAC_DMA, baseAddress: 0x3ff69000, addressBlock: {offset: 0x0, size: 0x58, usage: registers}}
+  EMAC_EXT: {description: "Ethernet Clock, PHY type, and SRAM configuration registers", groupName: EMAC_EXT, baseAddress: 0x3ff69800, addressBlock: {offset: 0x0, size: 0x100, usage: registers}}
+  EMAC_MAC: {description: Ethernet MAC configuration and control registers, groupName: EMAC_MAC, baseAddress: 0x3ff6a000, addressBlock: {offset: 0x0, size: 0xe0, usage: registers}}
+  FLASH_ENCRYPTION: {description: FLASH_ENCRYPTION Peripheral, groupName: FLASH_ENCRYPTION, baseAddress: 0x3ff46000, addressBlock: {offset: 0x0, size: 0x2c, usage: registers}}
+  FRC_TIMER: {description: FRC_TIMER Peripheral, groupName: FRC, baseAddress: 0x3ff47000, addressBlock: {offset: 0x0, size: 0x14, usage: registers}}
+  GPIO: {description: General Purpose Input/Output, groupName: GPIO, baseAddress: 0x3ff44000, addressBlock: {offset: 0x0, size: 0x5d0, usage: registers}}
+  GPIO_SD: {description: Sigma-Delta Modulation, groupName: GPIO_SIGMADELTA, baseAddress: 0x3ff44f00, addressBlock: {offset: 0x0, size: 0x2c, usage: registers}}
+  HINF: {description: HINF Peripheral, groupName: HINF, baseAddress: 0x3ff4b000, addressBlock: {offset: 0x0, size: 0x100, usage: registers}}
+  I2C0:
+    description: I2C (Inter-Integrated Circuit) Controller 0
+    groupName: I2C
+    baseAddress: 0x3ff53000
+    addressBlock: {offset: 0x0, size: 0x104, usage: registers}
+    interrupts:
+      I2C_EXT0: {value: 49}
+  I2C1:
+    description: I2C (Inter-Integrated Circuit) Controller 1
+    groupName: I2C
+    derivedFrom: I2C0
+    baseAddress: 0x3ff67000
+    interrupts:
+      I2C_EXT1: {value: 50}
+  I2S0:
+    description: I2S (Inter-IC Sound) Controller 0
+    groupName: I2S
+    baseAddress: 0x3ff4f000
+    addressBlock: {offset: 0x0, size: 0x100, usage: registers}
+    interrupts:
+      I2S0: {value: 32}
+  I2S1:
+    description: I2S (Inter-IC Sound) Controller 1
+    groupName: I2S
+    derivedFrom: I2S0
+    baseAddress: 0x3ff6d000
+    interrupts:
+      I2S1: {value: 33}
+  IO_MUX: {description: Input/Output Multiplexer, groupName: IO_MUX, baseAddress: 0x3ff49000, addressBlock: {offset: 0x0, size: 0x94, usage: registers}}
+  LEDC: {description: LED Control PWM (Pulse Width Modulation), groupName: LEDC, baseAddress: 0x3ff59000, addressBlock: {offset: 0x0, size: 0x200, usage: registers}}
+  MCPWM0: {description: Motor Control Pulse-Width Modulation 0, groupName: MCPWM, baseAddress: 0x3ff5e000, addressBlock: {offset: 0x0, size: 0x128, usage: registers}}
+  MCPWM1: {description: Motor Control Pulse-Width Modulation 1, groupName: MCPWM, derivedFrom: MCPWM0, baseAddress: 0x3ff6c000}
+  NRX: {description: NRX Peripheral, groupName: NRX, baseAddress: 0x3ff5cc00, addressBlock: {offset: 0x0, size: 0xd8, usage: registers}}
+  PCNT:
+    description: Pulse Count Controller
+    groupName: PCNT
+    baseAddress: 0x3ff57000
+    addressBlock: {offset: 0x0, size: 0x100, usage: registers}
+    interrupts:
+      PCNT: {value: 48}
+  RMT:
+    description: Remote Control
+    groupName: RMT
+    baseAddress: 0x3ff56000
+    addressBlock: {offset: 0x0, size: 0x100, usage: registers}
+    interrupts:
+      RMT: {value: 47}
+  RNG: {description: Hardware Random Number Generator, groupName: RNG, baseAddress: 0x60035000, addressBlock: {offset: 0x0, size: 0x148, usage: registers}}
+  RSA:
+    description: RSA (Rivest Shamir Adleman) Accelerator
+    groupName: RSA
+    baseAddress: 0x3ff02000
+    addressBlock: {offset: 0x0, size: 0x81c, usage: registers}
+    interrupts:
+      RSA: {value: 51}
+  RTC_CNTL:
+    description: Real-Time Clock Control
+    groupName: RTC_CNTL
+    baseAddress: 0x3ff48000
+    addressBlock: {offset: 0x0, size: 0x140, usage: registers}
+    interrupts:
+      RTC_CORE: {value: 46}
+  RTC_IO: {description: Low-power Input/Output, groupName: RTC_GPIO, baseAddress: 0x3ff48400, addressBlock: {offset: 0x0, size: 0xcc, usage: registers}}
+  RTC_I2C: {description: Low-power I2C (Inter-Integrated Circuit) Controller, groupName: RTC_I2C, baseAddress: 0x3ff48c00, addressBlock: {offset: 0x0, size: 0x4c, usage: registers}}
+  SDHOST: {description: SD/MMC Host Controller, groupName: SDHOST, baseAddress: 0x3ff68000, addressBlock: {offset: 0x0, size: 0x804, usage: registers}}
+  SENS: {description: SENS Peripheral, groupName: SENS, baseAddress: 0x3ff48800, addressBlock: {offset: 0x0, size: 0x100, usage: registers}}
+  SHA: {description: SHA (Secure Hash Algorithm) Accelerator, groupName: SHA, baseAddress: 0x3ff03000, addressBlock: {offset: 0x0, size: 0xc0, usage: registers}}
+  SLC: {description: SLC Peripheral, groupName: SLC, baseAddress: 0x3ff58000, addressBlock: {offset: 0x0, size: 0x200, usage: registers}}
+  SLCHOST: {description: SLCHOST Peripheral, groupName: SLCHOST, baseAddress: 0x3ff55000, addressBlock: {offset: 0x0, size: 0x1f8, usage: registers}}
+  SPI0:
+    description: SPI (Serial Peripheral Interface) Controller 0
+    groupName: SPI
+    baseAddress: 0x3ff43000
+    addressBlock: {offset: 0x0, size: 0x400, usage: registers}
+    interrupts:
+      SPI0: {value: 28}
+  SPI1:
+    description: SPI (Serial Peripheral Interface) Controller 1
+    groupName: SPI
+    derivedFrom: SPI0
+    baseAddress: 0x3ff42000
+    interrupts:
+      SPI1: {value: 29}
+      SPI1_DMA: {value: 52}
+  SPI2:
+    description: SPI (Serial Peripheral Interface) Controller 2
+    groupName: SPI
+    derivedFrom: SPI0
+    baseAddress: 0x3ff64000
+    interrupts:
+      SPI2: {value: 30}
+      SPI2_DMA: {value: 53}
+  SPI3:
+    description: SPI (Serial Peripheral Interface) Controller 3
+    groupName: SPI
+    derivedFrom: SPI0
+    baseAddress: 0x3ff65000
+    interrupts:
+      SPI3: {value: 31}
+      SPI3_DMA: {value: 54}
+  TIMG0: {description: Timer Group 0, groupName: TIMG, baseAddress: 0x3ff5f000, addressBlock: {offset: 0x0, size: 0x100, usage: registers}}
+  TIMG1:
+    description: Timer Group 1
+    groupName: TIMG
+    derivedFrom: TIMG0
+    baseAddress: 0x3ff60000
+    interrupts:
+      TG1_T0_LEVEL: {value: 18}
+      TG1_T1_LEVEL: {value: 19}
+      TG1_WDT_LEVEL: {value: 20}
+      TG1_LACT_LEVEL: {value: 21}
+      TG1_T0_EDGE: {value: 62}
+      TG1_T1_EDGE: {value: 63}
+      TG1_WDT_EDGE: {value: 64}
+      TG1_LACT_EDGE: {value: 65}
+  TWAI0:
+    description: Two-Wire Automotive Interface
+    groupName: TWAI
+    baseAddress: 0x3ff6b000
+    addressBlock: {offset: 0x0, size: 0x80, usage: registers}
+    interrupts:
+      TWAI0: {value: 45}
+  UART0:
+    description: UART (Universal Asynchronous Receiver-Transmitter) Controller 0
+    groupName: UART
+    baseAddress: 0x3ff40000
+    addressBlock: {offset: 0x0, size: 0x80, usage: registers}
+    interrupts:
+      UART0: {value: 34}
+  UART1:
+    description: UART (Universal Asynchronous Receiver-Transmitter) Controller 1
+    groupName: UART
+    derivedFrom: UART0
+    baseAddress: 0x3ff50000
+    interrupts:
+      UART1: {value: 35}
+  UART2:
+    description: UART (Universal Asynchronous Receiver-Transmitter) Controller 2
+    groupName: UART
+    derivedFrom: UART0
+    baseAddress: 0x3ff6e000
+    interrupts:
+      UART2: {value: 36}
+  UHCI0:
+    description: Universal Host Controller Interface 0
+    groupName: UHCI
+    baseAddress: 0x3ff54000
+    addressBlock: {offset: 0x0, size: 0x100, usage: registers}
+    interrupts:
+      UHCI0: {value: 12}
+  UHCI1:
+    description: Universal Host Controller Interface 1
+    groupName: UHCI
+    derivedFrom: UHCI0
+    baseAddress: 0x3ff4c000
+    interrupts:
+      UHCI1: {value: 13}
+AES:
+  _include:
+    - ../peripherals/aes/start.yaml
+APB_CTRL:
+  _include:
+    - ../peripherals/apb_ctrl/sysclk_conf.yaml
+BB:
+  _include:
+    - ../peripherals/bb/bbpd_ctrl.yaml
+DPORT:
+  _include:
+    - ../peripherals/dport/pro_boot_remap_ctrl.yaml
+    - ../peripherals/dport/interrupts.yaml
+EFUSE:
+  _include:
+    - ../peripherals/efuse/blk0_rdata0.yaml
+EMAC_DMA:
+  _include:
+    - ../peripherals/emac_dma/dmabusmode.yaml
+EMAC_EXT:
+  _include:
+    - ../peripherals/emac_ext/ex_clkout_conf.yaml
+EMAC_MAC:
+  _include:
+    - ../peripherals/emac_mac/emacconfig.yaml
+FLASH_ENCRYPTION:
+  _include:
+    - ../peripherals/flash_encryption/buffer_%s.yaml
+FRC_TIMER:
+  _include:
+    - ../peripherals/frc/timer_load.yaml
+GPIO:
+  _include:
+    - ../peripherals/gpio/bt_select.yaml
+    - ../peripherals/gpio/interrupts.yaml
+GPIO_SD:
+  _include:
+    - ../peripherals/gpio_sigmadelta/sigmadelta%s.yaml
+HINF:
+  _include:
+    - ../peripherals/hinf/cfg_data0.yaml
+I2C0:
+  _include:
+    - ../peripherals/i2c/scl_low_period.yaml
+I2S0:
+  _include:
+    - ../peripherals/i2s/conf.yaml
+IO_MUX:
+  _include:
+    - ../peripherals/io_mux/pin_ctrl.yaml
+LEDC:
+  _include:
+    - ../peripherals/ledc/hsch%s_conf0.yaml
+    - ../peripherals/ledc/interrupts.yaml
+MCPWM0:
+  _include:
+    - ../peripherals/mcpwm/clk_cfg.yaml
+    - ../peripherals/mcpwm/interrupts.yaml
+NRX:
+  _include:
+    - ../peripherals/nrx/nrxpd_ctrl.yaml
+PCNT:
+  _include:
+    - ../peripherals/pcnt/u%s_conf0.yaml
+RMT:
+  _include:
+    - ../peripherals/rmt/ch%sdata.yaml
+RNG:
+  _include:
+    - ../peripherals/rng/data.yaml
+RSA:
+  _include:
+    - ../peripherals/rsa/m_prime.yaml
+RTC_CNTL:
+  _include:
+    - ../peripherals/rtc_cntl/options0.yaml
+RTC_IO:
+  _include:
+    - ../peripherals/rtc_gpio/out.yaml
+RTC_I2C:
+  _include:
+    - ../peripherals/rtc_i2c/scl_low_period.yaml
+SDHOST:
+  _include:
+    - ../peripherals/sdhost/ctrl.yaml
+    - ../peripherals/sdhost/cmd.yaml
+SENS:
+  _include:
+    - ../peripherals/sens/sar_read_ctrl.yaml
+SHA:
+  _include:
+    - ../peripherals/sha/text%s.yaml
+SLC:
+  _include:
+    - ../peripherals/slc/conf0.yaml
+SLCHOST:
+  _include:
+    - ../peripherals/slchost/host_slchost_func2_0.yaml
+SPI0:
+  _include:
+    - ../peripherals/spi/cmd.yaml
+TIMG0:
+  _include:
+    - ../peripherals/timg/t0config.yaml
+    - ../peripherals/timg/interrupts.yaml
+TWAI0:
+  _include:
+    - ../peripherals/twai/mode.yaml
+    - ../peripherals/twai/bus_timing_0.yaml
+    - ../peripherals/twai/data_0.yaml
+UART0:
+  _include:
+    - ../peripherals/uart/fifo.yaml
+UHCI0:
+  _include:
+    - ../peripherals/uhci/conf0.yaml

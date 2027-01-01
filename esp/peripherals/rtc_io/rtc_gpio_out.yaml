@@ -1,0 +1,468 @@
+# SPDX-License-Identifier: Apache-2.0
+# Made by tools/import_svd.py. Do not edit: corrections go into patches/.
+_add:
+  RTC_GPIO_OUT:
+    description: "RTC GPIO 0 ~ 21 output data register"
+    addressOffset: 0x0
+    fields:
+      DATA: {description: "RTC GPIO 0 ~ 21 output data", bitOffset: 10, bitWidth: 22, access: read-write}
+  RTC_GPIO_OUT_W1TS:
+    description: one set RTC GPIO output data
+    addressOffset: 0x4
+    access: write-only
+    fields:
+      RTC_GPIO_OUT_DATA_W1TS: {description: "RTC GPIO 0 ~ 21 output data write 1 to set", bitOffset: 10, bitWidth: 22, access: write-only}
+  RTC_GPIO_OUT_W1TC:
+    description: one clear RTC GPIO output data
+    addressOffset: 0x8
+    access: write-only
+    fields:
+      RTC_GPIO_OUT_DATA_W1TC: {description: "RTC GPIO 0 ~ 21 output data write 1 to clear", bitOffset: 10, bitWidth: 22, access: write-only}
+  RTC_GPIO_ENABLE:
+    description: Configure RTC GPIO output enable
+    addressOffset: 0xc
+    fields:
+      RTC_GPIO_ENABLE: {description: "RTC GPIO 0 ~ 21 enable", bitOffset: 10, bitWidth: 22, access: read-write}
+  RTC_GPIO_ENABLE_W1TS:
+    description: one set RTC GPIO output enable
+    addressOffset: 0x10
+    access: write-only
+    fields:
+      RTC_GPIO_ENABLE_W1TS: {description: "RTC GPIO 0 ~ 21 enable write 1 to set", bitOffset: 10, bitWidth: 22, access: write-only}
+  ENABLE_W1TC:
+    description: one clear RTC GPIO output enable
+    addressOffset: 0x14
+    access: write-only
+    fields:
+      ENABLE_W1TC: {description: "RTC GPIO 0 ~ 21 enable write 1 to clear", bitOffset: 10, bitWidth: 22, access: write-only}
+  RTC_GPIO_STATUS:
+    description: "RTC GPIO 0 ~ 21 interrupt status"
+    addressOffset: 0x18
+    fields:
+      INT: {description: "RTC GPIO 0 ~ 21 interrupt status", bitOffset: 10, bitWidth: 22, access: read-write}
+  RTC_GPIO_STATUS_W1TS:
+    description: "One set RTC GPIO 0 ~ 21 interrupt status"
+    addressOffset: 0x1c
+    access: write-only
+    fields:
+      RTC_GPIO_STATUS_INT_W1TS: {description: "RTC GPIO 0 ~ 21 interrupt status write 1 to set", bitOffset: 10, bitWidth: 22, access: write-only}
+  RTC_GPIO_STATUS_W1TC:
+    description: "One clear RTC GPIO 0 ~ 21 interrupt status"
+    addressOffset: 0x20
+    access: write-only
+    fields:
+      RTC_GPIO_STATUS_INT_W1TC: {description: "RTC GPIO 0 ~ 21 interrupt status write 1 to clear", bitOffset: 10, bitWidth: 22, access: write-only}
+  RTC_GPIO_IN:
+    description: RTC GPIO input data
+    addressOffset: 0x24
+    access: read-only
+    fields:
+      NEXT: {description: RTC GPIO input data, bitOffset: 10, bitWidth: 22, access: read-only}
+  PIN%s:
+    dim: 22
+    dimIncrement: 0x4
+    dimIndex: "0-21"
+    description: "configure RTC GPIO%s"
+    addressOffset: 0x28
+    fields:
+      PAD_DRIVER: {description: "if set to 0: normal output, if set to 1: open drain", bitOffset: 2, bitWidth: 1, access: read-write}
+      INT_TYPE: {description: "if set to 0: GPIO interrupt disable, if set to 1: rising edge trigger, if set to 2: falling edge trigger, if set to 3: any edge trigger, if set to 4: low level trigger, if set to 5: high level trigger", bitOffset: 7, bitWidth: 3, access: read-write}
+      WAKEUP_ENABLE: {description: RTC GPIO wakeup enable bit, bitOffset: 10, bitWidth: 1, access: read-write}
+  RTC_DEBUG_SEL:
+    description: configure rtc debug
+    addressOffset: 0x80
+    fields:
+      RTC_DEBUG_SEL0: {description: configure rtc debug, bitOffset: 0, bitWidth: 5, access: read-write}
+      RTC_DEBUG_SEL1: {description: configure rtc debug, bitOffset: 5, bitWidth: 5, access: read-write}
+      RTC_DEBUG_SEL2: {description: configure rtc debug, bitOffset: 10, bitWidth: 5, access: read-write}
+      RTC_DEBUG_SEL3: {description: configure rtc debug, bitOffset: 15, bitWidth: 5, access: read-write}
+      RTC_DEBUG_SEL4: {description: configure rtc debug, bitOffset: 20, bitWidth: 5, access: read-write}
+      RTC_DEBUG_12M_NO_GATING: {description: configure rtc debug, bitOffset: 25, bitWidth: 1, access: read-write}
+  TOUCH_PAD0:
+    description: configure RTC PAD0
+    addressOffset: 0x84
+    resetValue: 0x50000000
+    fields:
+      FUN_IE: {description: input enable in work mode, bitOffset: 13, bitWidth: 1, access: read-write}
+      SLP_OE: {description: output enable in sleep mode, bitOffset: 14, bitWidth: 1, access: read-write}
+      SLP_IE: {description: input enable in sleep mode, bitOffset: 15, bitWidth: 1, access: read-write}
+      SLP_SEL: {description: "1: enable sleep mode during sleep,0: no sleep mode", bitOffset: 16, bitWidth: 1, access: read-write}
+      FUN_SEL: {description: function sel, bitOffset: 17, bitWidth: 2, access: read-write}
+      MUX_SEL: {description: "1: use RTC GPIO,0: use digital GPIO", bitOffset: 19, bitWidth: 1, access: read-write}
+      XPD: {description: TOUCH_XPD, bitOffset: 20, bitWidth: 1, access: read-write}
+      TIE_OPT: {description: TOUCH_TIE_OPT, bitOffset: 21, bitWidth: 1, access: read-write}
+      START: {description: TOUCH_START, bitOffset: 22, bitWidth: 1, access: read-write}
+      RUE: {description: RUE, bitOffset: 27, bitWidth: 1, access: read-write}
+      RDE: {description: RDE, bitOffset: 28, bitWidth: 1, access: read-write}
+      DRV: {description: DRV, bitOffset: 29, bitWidth: 2, access: read-write}
+  TOUCH_PAD1:
+    description: configure RTC PAD1
+    addressOffset: 0x88
+    resetValue: 0x48000000
+    fields:
+      FUN_IE: {description: input enable in work mode, bitOffset: 13, bitWidth: 1, access: read-write}
+      SLP_OE: {description: output enable in sleep mode, bitOffset: 14, bitWidth: 1, access: read-write}
+      SLP_IE: {description: input enable in sleep mode, bitOffset: 15, bitWidth: 1, access: read-write}
+      SLP_SEL: {description: "1: enable sleep mode during sleep,0: no sleep mode", bitOffset: 16, bitWidth: 1, access: read-write}
+      FUN_SEL: {description: function sel, bitOffset: 17, bitWidth: 2, access: read-write}
+      MUX_SEL: {description: "1: use RTC GPIO,0: use digital GPIO", bitOffset: 19, bitWidth: 1, access: read-write}
+      XPD: {description: TOUCH_XPD, bitOffset: 20, bitWidth: 1, access: read-write}
+      TIE_OPT: {description: TOUCH_TIE_OPT, bitOffset: 21, bitWidth: 1, access: read-write}
+      START: {description: TOUCH_START, bitOffset: 22, bitWidth: 1, access: read-write}
+      RUE: {description: RUE, bitOffset: 27, bitWidth: 1, access: read-write}
+      RDE: {description: RDE, bitOffset: 28, bitWidth: 1, access: read-write}
+      DRV: {description: DRV, bitOffset: 29, bitWidth: 2, access: read-write}
+  TOUCH_PAD2:
+    description: configure RTC PAD2
+    addressOffset: 0x8c
+    resetValue: 0x50000000
+    fields:
+      FUN_IE: {description: input enable in work mode, bitOffset: 13, bitWidth: 1, access: read-write}
+      SLP_OE: {description: output enable in sleep mode, bitOffset: 14, bitWidth: 1, access: read-write}
+      SLP_IE: {description: input enable in sleep mode, bitOffset: 15, bitWidth: 1, access: read-write}
+      SLP_SEL: {description: "1: enable sleep mode during sleep,0: no sleep mode", bitOffset: 16, bitWidth: 1, access: read-write}
+      FUN_SEL: {description: function sel, bitOffset: 17, bitWidth: 2, access: read-write}
+      MUX_SEL: {description: "1: use RTC GPIO,0: use digital GPIO", bitOffset: 19, bitWidth: 1, access: read-write}
+      XPD: {description: TOUCH_XPD, bitOffset: 20, bitWidth: 1, access: read-write}
+      TIE_OPT: {description: TOUCH_TIE_OPT, bitOffset: 21, bitWidth: 1, access: read-write}
+      START: {description: TOUCH_START, bitOffset: 22, bitWidth: 1, access: read-write}
+      RUE: {description: RUE, bitOffset: 27, bitWidth: 1, access: read-write}
+      RDE: {description: RDE, bitOffset: 28, bitWidth: 1, access: read-write}
+      DRV: {description: DRV, bitOffset: 29, bitWidth: 2, access: read-write}
+  TOUCH_PAD3:
+    description: configure RTC PAD3
+    addressOffset: 0x90
+    resetValue: 0x48000000
+    fields:
+      FUN_IE: {description: input enable in work mode, bitOffset: 13, bitWidth: 1, access: read-write}
+      SLP_OE: {description: output enable in sleep mode, bitOffset: 14, bitWidth: 1, access: read-write}
+      SLP_IE: {description: input enable in sleep mode, bitOffset: 15, bitWidth: 1, access: read-write}
+      SLP_SEL: {description: "1: enable sleep mode during sleep,0: no sleep mode", bitOffset: 16, bitWidth: 1, access: read-write}
+      FUN_SEL: {description: function sel, bitOffset: 17, bitWidth: 2, access: read-write}
+      MUX_SEL: {description: "1: use RTC GPIO,0: use digital GPIO", bitOffset: 19, bitWidth: 1, access: read-write}
+      XPD: {description: TOUCH_XPD, bitOffset: 20, bitWidth: 1, access: read-write}
+      TIE_OPT: {description: TOUCH_TIE_OPT, bitOffset: 21, bitWidth: 1, access: read-write}
+      START: {description: TOUCH_START, bitOffset: 22, bitWidth: 1, access: read-write}
+      RUE: {description: RUE, bitOffset: 27, bitWidth: 1, access: read-write}
+      RDE: {description: RDE, bitOffset: 28, bitWidth: 1, access: read-write}
+      DRV: {description: DRV, bitOffset: 29, bitWidth: 2, access: read-write}
+  TOUCH_PAD4:
+    description: configure RTC PAD4
+    addressOffset: 0x94
+    resetValue: 0x50000000
+    fields:
+      FUN_IE: {description: input enable in work mode, bitOffset: 13, bitWidth: 1, access: read-write}
+      SLP_OE: {description: output enable in sleep mode, bitOffset: 14, bitWidth: 1, access: read-write}
+      SLP_IE: {description: input enable in sleep mode, bitOffset: 15, bitWidth: 1, access: read-write}
+      SLP_SEL: {description: "1: enable sleep mode during sleep,0: no sleep mode", bitOffset: 16, bitWidth: 1, access: read-write}
+      FUN_SEL: {description: function sel, bitOffset: 17, bitWidth: 2, access: read-write}
+      MUX_SEL: {description: "1: use RTC GPIO,0: use digital GPIO", bitOffset: 19, bitWidth: 1, access: read-write}
+      XPD: {description: TOUCH_XPD, bitOffset: 20, bitWidth: 1, access: read-write}
+      TIE_OPT: {description: TOUCH_TIE_OPT, bitOffset: 21, bitWidth: 1, access: read-write}
+      START: {description: TOUCH_START, bitOffset: 22, bitWidth: 1, access: read-write}
+      RUE: {description: RUE, bitOffset: 27, bitWidth: 1, access: read-write}
+      RDE: {description: RDE, bitOffset: 28, bitWidth: 1, access: read-write}
+      DRV: {description: DRV, bitOffset: 29, bitWidth: 2, access: read-write}
+  TOUCH_PAD5:
+    description: configure RTC PAD5
+    addressOffset: 0x98
+    resetValue: 0x50000000
+    fields:
+      FUN_IE: {description: input enable in work mode, bitOffset: 13, bitWidth: 1, access: read-write}
+      SLP_OE: {description: output enable in sleep mode, bitOffset: 14, bitWidth: 1, access: read-write}
+      SLP_IE: {description: input enable in sleep mode, bitOffset: 15, bitWidth: 1, access: read-write}
+      SLP_SEL: {description: "1: enable sleep mode during sleep,0: no sleep mode", bitOffset: 16, bitWidth: 1, access: read-write}
+      FUN_SEL: {description: function sel, bitOffset: 17, bitWidth: 2, access: read-write}
+      MUX_SEL: {description: "1: use RTC GPIO,0: use digital GPIO", bitOffset: 19, bitWidth: 1, access: read-write}
+      XPD: {description: TOUCH_XPD, bitOffset: 20, bitWidth: 1, access: read-write}
+      TIE_OPT: {description: TOUCH_TIE_OPT, bitOffset: 21, bitWidth: 1, access: read-write}
+      START: {description: TOUCH_START, bitOffset: 22, bitWidth: 1, access: read-write}
+      RUE: {description: RUE, bitOffset: 27, bitWidth: 1, access: read-write}
+      RDE: {description: RDE, bitOffset: 28, bitWidth: 1, access: read-write}
+      DRV: {description: DRV, bitOffset: 29, bitWidth: 2, access: read-write}
+  TOUCH_PAD6:
+    description: configure RTC PAD6
+    addressOffset: 0x9c
+    resetValue: 0x48000000
+    fields:
+      FUN_IE: {description: input enable in work mode, bitOffset: 13, bitWidth: 1, access: read-write}
+      SLP_OE: {description: output enable in sleep mode, bitOffset: 14, bitWidth: 1, access: read-write}
+      SLP_IE: {description: input enable in sleep mode, bitOffset: 15, bitWidth: 1, access: read-write}
+      SLP_SEL: {description: "1: enable sleep mode during sleep,0: no sleep mode", bitOffset: 16, bitWidth: 1, access: read-write}
+      FUN_SEL: {description: function sel, bitOffset: 17, bitWidth: 2, access: read-write}
+      MUX_SEL: {description: "1: use RTC GPIO,0: use digital GPIO", bitOffset: 19, bitWidth: 1, access: read-write}
+      XPD: {description: TOUCH_XPD, bitOffset: 20, bitWidth: 1, access: read-write}
+      TIE_OPT: {description: TOUCH_TIE_OPT, bitOffset: 21, bitWidth: 1, access: read-write}
+      START: {description: TOUCH_START, bitOffset: 22, bitWidth: 1, access: read-write}
+      RUE: {description: RUE, bitOffset: 27, bitWidth: 1, access: read-write}
+      RDE: {description: RDE, bitOffset: 28, bitWidth: 1, access: read-write}
+      DRV: {description: DRV, bitOffset: 29, bitWidth: 2, access: read-write}
+  TOUCH_PAD7:
+    description: configure RTC PAD7
+    addressOffset: 0xa0
+    resetValue: 0x40000000
+    fields:
+      FUN_IE: {description: input enable in work mode, bitOffset: 13, bitWidth: 1, access: read-write}
+      SLP_OE: {description: output enable in sleep mode, bitOffset: 14, bitWidth: 1, access: read-write}
+      SLP_IE: {description: input enable in sleep mode, bitOffset: 15, bitWidth: 1, access: read-write}
+      SLP_SEL: {description: "1: enable sleep mode during sleep,0: no sleep mode", bitOffset: 16, bitWidth: 1, access: read-write}
+      FUN_SEL: {description: function sel, bitOffset: 17, bitWidth: 2, access: read-write}
+      MUX_SEL: {description: "1: use RTC GPIO,0: use digital GPIO", bitOffset: 19, bitWidth: 1, access: read-write}
+      XPD: {description: TOUCH_XPD, bitOffset: 20, bitWidth: 1, access: read-write}
+      TIE_OPT: {description: TOUCH_TIE_OPT, bitOffset: 21, bitWidth: 1, access: read-write}
+      START: {description: TOUCH_START, bitOffset: 22, bitWidth: 1, access: read-write}
+      RUE: {description: RUE, bitOffset: 27, bitWidth: 1, access: read-write}
+      RDE: {description: RDE, bitOffset: 28, bitWidth: 1, access: read-write}
+      DRV: {description: DRV, bitOffset: 29, bitWidth: 2, access: read-write}
+  TOUCH_PAD8:
+    description: configure RTC PAD8
+    addressOffset: 0xa4
+    resetValue: 0x40000000
+    fields:
+      FUN_IE: {description: input enable in work mode, bitOffset: 13, bitWidth: 1, access: read-write}
+      SLP_OE: {description: output enable in sleep mode, bitOffset: 14, bitWidth: 1, access: read-write}
+      SLP_IE: {description: input enable in sleep mode, bitOffset: 15, bitWidth: 1, access: read-write}
+      SLP_SEL: {description: "1: enable sleep mode during sleep,0: no sleep mode", bitOffset: 16, bitWidth: 1, access: read-write}
+      FUN_SEL: {description: function sel, bitOffset: 17, bitWidth: 2, access: read-write}
+      MUX_SEL: {description: "1: use RTC GPIO,0: use digital GPIO", bitOffset: 19, bitWidth: 1, access: read-write}
+      XPD: {description: TOUCH_XPD, bitOffset: 20, bitWidth: 1, access: read-write}
+      TIE_OPT: {description: TOUCH_TIE_OPT, bitOffset: 21, bitWidth: 1, access: read-write}
+      START: {description: TOUCH_START, bitOffset: 22, bitWidth: 1, access: read-write}
+      RUE: {description: RUE, bitOffset: 27, bitWidth: 1, access: read-write}
+      RDE: {description: RDE, bitOffset: 28, bitWidth: 1, access: read-write}
+      DRV: {description: DRV, bitOffset: 29, bitWidth: 2, access: read-write}
+  TOUCH_PAD9:
+    description: configure RTC PAD9
+    addressOffset: 0xa8
+    resetValue: 0x40000000
+    fields:
+      FUN_IE: {description: input enable in work mode, bitOffset: 13, bitWidth: 1, access: read-write}
+      SLP_OE: {description: output enable in sleep mode, bitOffset: 14, bitWidth: 1, access: read-write}
+      SLP_IE: {description: input enable in sleep mode, bitOffset: 15, bitWidth: 1, access: read-write}
+      SLP_SEL: {description: "1: enable sleep mode during sleep,0: no sleep mode", bitOffset: 16, bitWidth: 1, access: read-write}
+      FUN_SEL: {description: function sel, bitOffset: 17, bitWidth: 2, access: read-write}
+      MUX_SEL: {description: "1: use RTC GPIO,0: use digital GPIO", bitOffset: 19, bitWidth: 1, access: read-write}
+      XPD: {description: TOUCH_XPD, bitOffset: 20, bitWidth: 1, access: read-write}
+      TIE_OPT: {description: TOUCH_TIE_OPT, bitOffset: 21, bitWidth: 1, access: read-write}
+      START: {description: TOUCH_START, bitOffset: 22, bitWidth: 1, access: read-write}
+      RUE: {description: RUE, bitOffset: 27, bitWidth: 1, access: read-write}
+      RDE: {description: RDE, bitOffset: 28, bitWidth: 1, access: read-write}
+      DRV: {description: DRV, bitOffset: 29, bitWidth: 2, access: read-write}
+  TOUCH_PAD10:
+    description: configure RTC PAD10
+    addressOffset: 0xac
+    resetValue: 0x40000000
+    fields:
+      FUN_IE: {description: input enable in work mode, bitOffset: 13, bitWidth: 1, access: read-write}
+      SLP_OE: {description: output enable in sleep mode, bitOffset: 14, bitWidth: 1, access: read-write}
+      SLP_IE: {description: input enable in sleep mode, bitOffset: 15, bitWidth: 1, access: read-write}
+      SLP_SEL: {description: "1: enable sleep mode during sleep,0: no sleep mode", bitOffset: 16, bitWidth: 1, access: read-write}
+      FUN_SEL: {description: function sel, bitOffset: 17, bitWidth: 2, access: read-write}
+      MUX_SEL: {description: "1: use RTC GPIO,0: use digital GPIO", bitOffset: 19, bitWidth: 1, access: read-write}
+      XPD: {description: TOUCH_XPD, bitOffset: 20, bitWidth: 1, access: read-write}
+      TIE_OPT: {description: TOUCH_TIE_OPT, bitOffset: 21, bitWidth: 1, access: read-write}
+      START: {description: TOUCH_START, bitOffset: 22, bitWidth: 1, access: read-write}
+      RUE: {description: RUE, bitOffset: 27, bitWidth: 1, access: read-write}
+      RDE: {description: RDE, bitOffset: 28, bitWidth: 1, access: read-write}
+      DRV: {description: DRV, bitOffset: 29, bitWidth: 2, access: read-write}
+  TOUCH_PAD11:
+    description: configure RTC PAD11
+    addressOffset: 0xb0
+    resetValue: 0x40000000
+    fields:
+      FUN_IE: {description: input enable in work mode, bitOffset: 13, bitWidth: 1, access: read-write}
+      SLP_OE: {description: output enable in sleep mode, bitOffset: 14, bitWidth: 1, access: read-write}
+      SLP_IE: {description: input enable in sleep mode, bitOffset: 15, bitWidth: 1, access: read-write}
+      SLP_SEL: {description: "1: enable sleep mode during sleep,0: no sleep mode", bitOffset: 16, bitWidth: 1, access: read-write}
+      FUN_SEL: {description: function sel, bitOffset: 17, bitWidth: 2, access: read-write}
+      MUX_SEL: {description: "1: use RTC GPIO,0: use digital GPIO", bitOffset: 19, bitWidth: 1, access: read-write}
+      XPD: {description: TOUCH_XPD, bitOffset: 20, bitWidth: 1, access: read-write}
+      TIE_OPT: {description: TOUCH_TIE_OPT, bitOffset: 21, bitWidth: 1, access: read-write}
+      START: {description: TOUCH_START, bitOffset: 22, bitWidth: 1, access: read-write}
+      RUE: {description: RUE, bitOffset: 27, bitWidth: 1, access: read-write}
+      RDE: {description: RDE, bitOffset: 28, bitWidth: 1, access: read-write}
+      DRV: {description: DRV, bitOffset: 29, bitWidth: 2, access: read-write}
+  TOUCH_PAD12:
+    description: configure RTC PAD12
+    addressOffset: 0xb4
+    resetValue: 0x40000000
+    fields:
+      FUN_IE: {description: input enable in work mode, bitOffset: 13, bitWidth: 1, access: read-write}
+      SLP_OE: {description: output enable in sleep mode, bitOffset: 14, bitWidth: 1, access: read-write}
+      SLP_IE: {description: input enable in sleep mode, bitOffset: 15, bitWidth: 1, access: read-write}
+      SLP_SEL: {description: "1: enable sleep mode during sleep,0: no sleep mode", bitOffset: 16, bitWidth: 1, access: read-write}
+      FUN_SEL: {description: function sel, bitOffset: 17, bitWidth: 2, access: read-write}
+      MUX_SEL: {description: "1: use RTC GPIO,0: use digital GPIO", bitOffset: 19, bitWidth: 1, access: read-write}
+      XPD: {description: TOUCH_XPD, bitOffset: 20, bitWidth: 1, access: read-write}
+      TIE_OPT: {description: TOUCH_TIE_OPT, bitOffset: 21, bitWidth: 1, access: read-write}
+      START: {description: TOUCH_START, bitOffset: 22, bitWidth: 1, access: read-write}
+      RUE: {description: RUE, bitOffset: 27, bitWidth: 1, access: read-write}
+      RDE: {description: RDE, bitOffset: 28, bitWidth: 1, access: read-write}
+      DRV: {description: DRV, bitOffset: 29, bitWidth: 2, access: read-write}
+  TOUCH_PAD13:
+    description: configure RTC PAD13
+    addressOffset: 0xb8
+    resetValue: 0x40000000
+    fields:
+      FUN_IE: {description: input enable in work mode, bitOffset: 13, bitWidth: 1, access: read-write}
+      SLP_OE: {description: output enable in sleep mode, bitOffset: 14, bitWidth: 1, access: read-write}
+      SLP_IE: {description: input enable in sleep mode, bitOffset: 15, bitWidth: 1, access: read-write}
+      SLP_SEL: {description: "1: enable sleep mode during sleep,0: no sleep mode", bitOffset: 16, bitWidth: 1, access: read-write}
+      FUN_SEL: {description: function sel, bitOffset: 17, bitWidth: 2, access: read-write}
+      MUX_SEL: {description: "1: use RTC GPIO,0: use digital GPIO", bitOffset: 19, bitWidth: 1, access: read-write}
+      XPD: {description: TOUCH_XPD, bitOffset: 20, bitWidth: 1, access: read-write}
+      TIE_OPT: {description: TOUCH_TIE_OPT, bitOffset: 21, bitWidth: 1, access: read-write}
+      START: {description: TOUCH_START, bitOffset: 22, bitWidth: 1, access: read-write}
+      RUE: {description: RUE, bitOffset: 27, bitWidth: 1, access: read-write}
+      RDE: {description: RDE, bitOffset: 28, bitWidth: 1, access: read-write}
+      DRV: {description: DRV, bitOffset: 29, bitWidth: 2, access: read-write}
+  TOUCH_PAD14:
+    description: configure RTC PAD14
+    addressOffset: 0xbc
+    resetValue: 0x40000000
+    fields:
+      FUN_IE: {description: input enable in work mode, bitOffset: 13, bitWidth: 1, access: read-write}
+      SLP_OE: {description: output enable in sleep mode, bitOffset: 14, bitWidth: 1, access: read-write}
+      SLP_IE: {description: input enable in sleep mode, bitOffset: 15, bitWidth: 1, access: read-write}
+      SLP_SEL: {description: "1: enable sleep mode during sleep,0: no sleep mode", bitOffset: 16, bitWidth: 1, access: read-write}
+      FUN_SEL: {description: function sel, bitOffset: 17, bitWidth: 2, access: read-write}
+      MUX_SEL: {description: "1: use RTC GPIO,0: use digital GPIO", bitOffset: 19, bitWidth: 1, access: read-write}
+      XPD: {description: TOUCH_XPD, bitOffset: 20, bitWidth: 1, access: read-write}
+      TIE_OPT: {description: TOUCH_TIE_OPT, bitOffset: 21, bitWidth: 1, access: read-write}
+      START: {description: TOUCH_START, bitOffset: 22, bitWidth: 1, access: read-write}
+      RUE: {description: RUE, bitOffset: 27, bitWidth: 1, access: read-write}
+      RDE: {description: RDE, bitOffset: 28, bitWidth: 1, access: read-write}
+      DRV: {description: DRV, bitOffset: 29, bitWidth: 2, access: read-write}
+  XTAL_32P_PAD:
+    description: configure RTC PAD15
+    addressOffset: 0xc0
+    resetValue: 0x40000000
+    fields:
+      X32P_FUN_IE: {description: input enable in work mode, bitOffset: 13, bitWidth: 1, access: read-write}
+      X32P_SLP_OE: {description: output enable in sleep mode, bitOffset: 14, bitWidth: 1, access: read-write}
+      X32P_SLP_IE: {description: input enable in sleep mode, bitOffset: 15, bitWidth: 1, access: read-write}
+      X32P_SLP_SEL: {description: "1: enable sleep mode during sleep,0: no sleep mode", bitOffset: 16, bitWidth: 1, access: read-write}
+      X32P_FUN_SEL: {description: function sel, bitOffset: 17, bitWidth: 2, access: read-write}
+      X32P_MUX_SEL: {description: "1: use RTC GPIO,0: use digital GPIO", bitOffset: 19, bitWidth: 1, access: read-write}
+      X32P_RUE: {description: RUE, bitOffset: 27, bitWidth: 1, access: read-write}
+      X32P_RDE: {description: RDE, bitOffset: 28, bitWidth: 1, access: read-write}
+      X32P_DRV: {description: DRV, bitOffset: 29, bitWidth: 2, access: read-write}
+  XTAL_32N_PAD:
+    description: configure RTC PAD16
+    addressOffset: 0xc4
+    resetValue: 0x40000000
+    fields:
+      X32N_FUN_IE: {description: input enable in work mode, bitOffset: 13, bitWidth: 1, access: read-write}
+      X32N_SLP_OE: {description: output enable in sleep mode, bitOffset: 14, bitWidth: 1, access: read-write}
+      X32N_SLP_IE: {description: input enable in sleep mode, bitOffset: 15, bitWidth: 1, access: read-write}
+      X32N_SLP_SEL: {description: "1: enable sleep mode during sleep,0: no sleep mode", bitOffset: 16, bitWidth: 1, access: read-write}
+      X32N_FUN_SEL: {description: function sel, bitOffset: 17, bitWidth: 2, access: read-write}
+      X32N_MUX_SEL: {description: "1: use RTC GPIO,0: use digital GPIO", bitOffset: 19, bitWidth: 1, access: read-write}
+      X32N_RUE: {description: RUE, bitOffset: 27, bitWidth: 1, access: read-write}
+      X32N_RDE: {description: RDE, bitOffset: 28, bitWidth: 1, access: read-write}
+      X32N_DRV: {description: DRV, bitOffset: 29, bitWidth: 2, access: read-write}
+  PAD_DAC1:
+    description: configure RTC PAD17
+    addressOffset: 0xc8
+    resetValue: 0x40000000
+    fields:
+      PDAC1_DAC: {description: PDAC1_DAC, bitOffset: 3, bitWidth: 8, access: read-write}
+      PDAC1_XPD_DAC: {description: PDAC1_XPD_DAC, bitOffset: 11, bitWidth: 1, access: read-write}
+      PDAC1_DAC_XPD_FORCE: {description: "1: use reg_pdac1_xpd_dac to control PDAC1_XPD_DAC,0: use SAR ADC FSM to control PDAC1_XPD_DAC", bitOffset: 12, bitWidth: 1, access: read-write}
+      PDAC1_FUN_IE: {description: input enable in work mode, bitOffset: 13, bitWidth: 1, access: read-write}
+      PDAC1_SLP_OE: {description: output enable in sleep mode, bitOffset: 14, bitWidth: 1, access: read-write}
+      PDAC1_SLP_IE: {description: input enable in sleep mode, bitOffset: 15, bitWidth: 1, access: read-write}
+      PDAC1_SLP_SEL: {description: "1: enable sleep mode during sleep,0: no sleep mode", bitOffset: 16, bitWidth: 1, access: read-write}
+      PDAC1_FUN_SEL: {description: PDAC1 function sel, bitOffset: 17, bitWidth: 2, access: read-write}
+      PDAC1_MUX_SEL: {description: "1: use RTC GPIO,0: use digital GPIO", bitOffset: 19, bitWidth: 1, access: read-write}
+      PDAC1_RUE: {description: PDAC1_RUE, bitOffset: 27, bitWidth: 1, access: read-write}
+      PDAC1_RDE: {description: PDAC1_RDE, bitOffset: 28, bitWidth: 1, access: read-write}
+      PDAC1_DRV: {description: PDAC1_DRV, bitOffset: 29, bitWidth: 2, access: read-write}
+  PAD_DAC2:
+    description: configure RTC PAD18
+    addressOffset: 0xcc
+    resetValue: 0x40000000
+    fields:
+      PDAC2_DAC: {description: PDAC2_DAC, bitOffset: 3, bitWidth: 8, access: read-write}
+      PDAC2_XPD_DAC: {description: PDAC2_XPD_DAC, bitOffset: 11, bitWidth: 1, access: read-write}
+      PDAC2_DAC_XPD_FORCE: {description: "1: use reg_pdac2_xpd_dac to control PDAC2_XPD_DAC,0: use SAR ADC FSM to control PDAC2_XPD_DAC", bitOffset: 12, bitWidth: 1, access: read-write}
+      PDAC2_FUN_IE: {description: input enable in work mode, bitOffset: 13, bitWidth: 1, access: read-write}
+      PDAC2_SLP_OE: {description: output enable in sleep mode, bitOffset: 14, bitWidth: 1, access: read-write}
+      PDAC2_SLP_IE: {description: input enable in sleep mode, bitOffset: 15, bitWidth: 1, access: read-write}
+      PDAC2_SLP_SEL: {description: "1: enable sleep mode during sleep,0: no sleep mode", bitOffset: 16, bitWidth: 1, access: read-write}
+      PDAC2_FUN_SEL: {description: PDAC1 function sel, bitOffset: 17, bitWidth: 2, access: read-write}
+      PDAC2_MUX_SEL: {description: "1: use RTC GPIO,0: use digital GPIO", bitOffset: 19, bitWidth: 1, access: read-write}
+      PDAC2_RUE: {description: PDAC2_RUE, bitOffset: 27, bitWidth: 1, access: read-write}
+      PDAC2_RDE: {description: PDAC2_RDE, bitOffset: 28, bitWidth: 1, access: read-write}
+      PDAC2_DRV: {description: PDAC2_DRV, bitOffset: 29, bitWidth: 2, access: read-write}
+  RTC_PAD19:
+    description: configure RTC PAD19
+    addressOffset: 0xd0
+    resetValue: 0x50000000
+    fields:
+      FUN_IE: {description: input enable in work mode, bitOffset: 13, bitWidth: 1, access: read-write}
+      SLP_OE: {description: output enable in sleep mode, bitOffset: 14, bitWidth: 1, access: read-write}
+      SLP_IE: {description: input enable in sleep mode, bitOffset: 15, bitWidth: 1, access: read-write}
+      SLP_SEL: {description: "1: enable sleep mode during sleep,0: no sleep mode", bitOffset: 16, bitWidth: 1, access: read-write}
+      FUN_SEL: {description: function sel, bitOffset: 17, bitWidth: 2, access: read-write}
+      MUX_SEL: {description: "1: use RTC GPIO,0: use digital GPIO", bitOffset: 19, bitWidth: 1, access: read-write}
+      RUE: {description: RUE, bitOffset: 27, bitWidth: 1, access: read-write}
+      RDE: {description: RDE, bitOffset: 28, bitWidth: 1, access: read-write}
+      DRV: {description: DRV, bitOffset: 29, bitWidth: 2, access: read-write}
+  RTC_PAD20:
+    description: configure RTC PAD20
+    addressOffset: 0xd4
+    resetValue: 0x50000000
+    fields:
+      FUN_IE: {description: input enable in work mode, bitOffset: 13, bitWidth: 1, access: read-write}
+      SLP_OE: {description: output enable in sleep mode, bitOffset: 14, bitWidth: 1, access: read-write}
+      SLP_IE: {description: input enable in sleep mode, bitOffset: 15, bitWidth: 1, access: read-write}
+      SLP_SEL: {description: "1: enable sleep mode during sleep,0: no sleep mode", bitOffset: 16, bitWidth: 1, access: read-write}
+      FUN_SEL: {description: function sel, bitOffset: 17, bitWidth: 2, access: read-write}
+      MUX_SEL: {description: "1: use RTC GPIO,0: use digital GPIO", bitOffset: 19, bitWidth: 1, access: read-write}
+      RUE: {description: RUE, bitOffset: 27, bitWidth: 1, access: read-write}
+      RDE: {description: RDE, bitOffset: 28, bitWidth: 1, access: read-write}
+      DRV: {description: DRV, bitOffset: 29, bitWidth: 2, access: read-write}
+  RTC_PAD21:
+    description: configure RTC PAD21
+    addressOffset: 0xd8
+    resetValue: 0x50000000
+    fields:
+      FUN_IE: {description: input enable in work mode, bitOffset: 13, bitWidth: 1, access: read-write}
+      SLP_OE: {description: output enable in sleep mode, bitOffset: 14, bitWidth: 1, access: read-write}
+      SLP_IE: {description: input enable in sleep mode, bitOffset: 15, bitWidth: 1, access: read-write}
+      SLP_SEL: {description: "1: enable sleep mode during sleep,0: no sleep mode", bitOffset: 16, bitWidth: 1, access: read-write}
+      FUN_SEL: {description: function sel, bitOffset: 17, bitWidth: 2, access: read-write}
+      MUX_SEL: {description: "1: use RTC GPIO,0: use digital GPIO", bitOffset: 19, bitWidth: 1, access: read-write}
+      RUE: {description: RUE, bitOffset: 27, bitWidth: 1, access: read-write}
+      RDE: {description: RDE, bitOffset: 28, bitWidth: 1, access: read-write}
+      DRV: {description: DRV, bitOffset: 29, bitWidth: 2, access: read-write}
+  EXT_WAKEUP0:
+    description: configure EXT0 wakeup
+    addressOffset: 0xdc
+    fields:
+      SEL: {description: "******* Description configure***", bitOffset: 27, bitWidth: 5, access: read-write}
+  XTL_EXT_CTR:
+    description: configure gpio pd XTAL
+    addressOffset: 0xe0
+    fields:
+      SEL: {description: "select RTC GPIO 0 ~ 17 to control XTAL", bitOffset: 27, bitWidth: 5, access: read-write}
+  SAR_I2C_IO:
+    description: configure rtc i2c mux
+    addressOffset: 0xe4
+    fields:
+      SAR_DEBUG_BIT_SEL: {description: "******* Description configure***", bitOffset: 23, bitWidth: 5, access: read-write}
+      SAR_I2C_SCL_SEL: {description: "******* Description configure***", bitOffset: 28, bitWidth: 2, access: read-write}
+      SAR_I2C_SDA_SEL: {description: "******* Description configure***", bitOffset: 30, bitWidth: 2, access: read-write}
+  TOUCH_CTRL:
+    description: configure touch pad bufmode
+    addressOffset: 0xe8
+    fields:
+      IO_TOUCH_BUFSEL: {description: BUF_SEL when touch work without fsm, bitOffset: 0, bitWidth: 4, access: read-write}
+      IO_TOUCH_BUFMODE: {description: BUF_MODE when touch work without fsm, bitOffset: 4, bitWidth: 1, access: read-write}
+  DATE:
+    description: version
+    addressOffset: 0x1fc
+    resetValue: 0x2101180
+    fields:
+      DATE: {description: version, bitOffset: 0, bitWidth: 28, access: read-write}

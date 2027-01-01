@@ -1,0 +1,71 @@
+# SPDX-License-Identifier: Apache-2.0
+# source: ESP-IDF v5.5.2 (30aaf645): the headers soc/*_reg.h of each chip. Writing 1 clears a flag in the registers
+#   named INT_CLR and in the fields with W1C, and clears or sets a bit in W1TC and W1TS. Fields with WT or SC change
+#   by themselves after writing.
+# status: unverified
+# owner: Ada-Machine-Org
+# devices: esp32s3 esp32c3
+"APB_SARADC,SYSTIMER,USB_DEVICE":
+  INT_CLR:
+    _modify:
+      "*": {modifiedWriteValues: oneToClear}
+DMA:
+  "IN_LINK_CH%s":
+    _modify:
+      "INLINK_RESTART,INLINK_START,INLINK_STOP": {modifiedWriteValues: modify}
+  "OUT_LINK_CH%s":
+    _modify:
+      "OUTLINK_RESTART,OUTLINK_START,OUTLINK_STOP": {modifiedWriteValues: modify}
+EXTMEM:
+  "CACHE_ILG_INT_CLR,CORE0_ACS_CACHE_INT_CLR":
+    _modify:
+      "*": {modifiedWriteValues: oneToClear}
+  CACHE_PRELOAD_INT_CTRL:
+    _modify:
+      ICACHE_PRELOAD_INT_CLR: {modifiedWriteValues: oneToClear}
+  CACHE_SYNC_INT_CTRL:
+    _modify:
+      ICACHE_SYNC_INT_CLR: {modifiedWriteValues: oneToClear}
+I2C0:
+  SCL_SP_CONF:
+    _modify:
+      SCL_RST_SLV_EN: {modifiedWriteValues: modify}
+RMT:
+  "CH%s_RX_CONF1":
+    _modify:
+      MEM_OWNER: {modifiedWriteValues: modify}
+  "CH%s_TX_CONF0":
+    _modify:
+      TX_STOP: {modifiedWriteValues: modify}
+RTC_CNTL:
+  "INT_CLR_RTC,INT_ENA_RTC_W1TC":
+    _modify:
+      "*": {modifiedWriteValues: oneToClear}
+  INT_ENA_RTC_W1TS:
+    _modify:
+      "*": {modifiedWriteValues: oneToSet}
+SHA:
+  CLEAR_IRQ:
+    _modify:
+      "*": {modifiedWriteValues: oneToClear}
+SPI1:
+  INT_CLR:
+    _modify:
+      "*": {modifiedWriteValues: oneToClear}
+  SUS_STATUS:
+    _modify:
+      FLASH_SUS: {modifiedWriteValues: modify}
+SPI2:
+  CMD:
+    _modify:
+      "UPDATE,USR": {modifiedWriteValues: modify}
+  DMA_INT_CLR:
+    _modify:
+      "*": {modifiedWriteValues: oneToClear}
+  USER:
+    _modify:
+      QPI_MODE: {modifiedWriteValues: modify}
+UART0:
+  FLOW_CONF:
+    _modify:
+      "SEND_XOFF,SEND_XON": {modifiedWriteValues: modify}

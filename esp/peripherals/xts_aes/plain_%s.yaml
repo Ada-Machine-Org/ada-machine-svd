@@ -1,0 +1,55 @@
+# SPDX-License-Identifier: Apache-2.0
+# Made by tools/import_svd.py. Do not edit: corrections go into patches/.
+_add:
+  PLAIN_%s:
+    dim: 16
+    dimIncrement: 0x4
+    description: "Plaintext register %s"
+    addressOffset: 0x0
+    fields:
+      PLAIN: {description: Stores the nth 32-bit piece of plaintext., bitOffset: 0, bitWidth: 32, access: read-write}
+  LINESIZE:
+    description: XTS-AES line-size register
+    addressOffset: 0x40
+    fields:
+      LINESIZE: {description: Configures the data size of one encryption., bitOffset: 0, bitWidth: 1, access: read-write}
+  DESTINATION:
+    description: XTS-AES destination register
+    addressOffset: 0x44
+    fields:
+      DESTINATION: {description: "Configures the type of the external memory. Currently, it must be set to 0, as the Manual Encryption block only supports flash encryption. Errors may occurs if users write 1. 0:flash. 1: external RAM.", bitOffset: 0, bitWidth: 1, access: read-write}
+  PHYSICAL_ADDRESS:
+    description: physical address
+    addressOffset: 0x48
+    fields:
+      PHYSICAL_ADDRESS: {description: "Those bits stores the physical address. If linesize is 16-byte, the physical address should be aligned of 16 bytes. If linesize is 32-byte, the physical address should be aligned of 32 bytes. If linesize is 64-byte, the physical address should be aligned of 64 bytes.", bitOffset: 0, bitWidth: 30, access: read-write}
+  TRIGGER:
+    description: XTS-AES trigger register
+    addressOffset: 0x4c
+    access: write-only
+    fields:
+      TRIGGER: {description: Write 1 to activate manual encryption., bitOffset: 0, bitWidth: 1, access: write-only}
+  RELEASE:
+    description: XTS-AES release control register
+    addressOffset: 0x50
+    access: write-only
+    fields:
+      RELEASE: {description: Write 1 to grant SPI1 access to encrypted result., bitOffset: 0, bitWidth: 1, access: write-only}
+  DESTROY:
+    description: XTS-AES destroy control register
+    addressOffset: 0x54
+    access: write-only
+    fields:
+      DESTROY: {description: Write 1 to destroy encrypted result., bitOffset: 0, bitWidth: 1, access: write-only}
+  STATE:
+    description: XTS-AES status register
+    addressOffset: 0x58
+    access: read-only
+    fields:
+      STATE: {description: "Those bits indicates the status of the Manual Encryption block. 0X0 (XTS_AES_IDLE): idle. 0X1 (XTS_AES_BUSY): busy with encryption. 0X2 (XTS_AES_DONE): encryption is completed, but the encrypted result is not accessible to SPI. 0X3 (XTS_AES_AVAILABLE) encrypted result is accessible and available to SPI.", bitOffset: 0, bitWidth: 2, access: read-only}
+  DATE:
+    description: XTS-AES version control register
+    addressOffset: 0x5c
+    resetValue: 0x20200111
+    fields:
+      DATE: {description: Manual Encryption block version information., bitOffset: 0, bitWidth: 30, access: read-write}

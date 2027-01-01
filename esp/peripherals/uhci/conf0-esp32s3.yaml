@@ -1,0 +1,267 @@
+# SPDX-License-Identifier: Apache-2.0
+# Made by tools/import_svd.py. Do not edit: corrections go into patches/.
+_add:
+  CONF0:
+    description: UHCI configuration register
+    addressOffset: 0x0
+    resetValue: 0x6e0
+    fields:
+      TX_RST: {description: "Write 1, then write 0 to this bit to reset decode state machine.", bitOffset: 0, bitWidth: 1, access: read-write}
+      RX_RST: {description: "Write 1, then write 0 to this bit to reset encode state machine.", bitOffset: 1, bitWidth: 1, access: read-write}
+      UART0_CE: {description: Set this bit to link up HCI and UART0., bitOffset: 2, bitWidth: 1, access: read-write}
+      UART1_CE: {description: Set this bit to link up HCI and UART1., bitOffset: 3, bitWidth: 1, access: read-write}
+      UART2_CE: {description: Set this bit to link up HCI and UART2., bitOffset: 4, bitWidth: 1, access: read-write}
+      SEPER_EN: {description: Set this bit to separate the data frame using a special char., bitOffset: 5, bitWidth: 1, access: read-write}
+      HEAD_EN: {description: Set this bit to encode the data packet with a formatting header., bitOffset: 6, bitWidth: 1, access: read-write}
+      CRC_REC_EN: {description: Set this bit to enable UHCI to receive the 16 bit CRC., bitOffset: 7, bitWidth: 1, access: read-write}
+      UART_IDLE_EOF_EN: {description: "If this bit is set to 1, UHCI will end the payload receiving process when UART has been in idle state.", bitOffset: 8, bitWidth: 1, access: read-write}
+      LEN_EOF_EN: {description: "If this bit is set to 1, UHCI decoder receiving payload data is end when the receiving byte count has reached the specified value. The value is payload length indicated by UHCI packet header when UHCI_HEAD_EN is 1 or the value is configuration value when UHCI_HEAD_EN is 0. If this bit is set to 0, UHCI decoder receiving payload data is end when 0xc0 is received.", bitOffset: 9, bitWidth: 1, access: read-write}
+      ENCODE_CRC_EN: {description: Set this bit to enable data integrity checking by appending a 16 bit CCITT-CRC to end of the payload., bitOffset: 10, bitWidth: 1, access: read-write}
+      CLK_EN: {description: "1'b1: Force clock on for register. 1'b0: Support clock only when application writes registers.", bitOffset: 11, bitWidth: 1, access: read-write}
+      UART_RX_BRK_EOF_EN: {description: "If this bit is set to 1, UHCI will end payload receive process when NULL frame is received by UART.", bitOffset: 12, bitWidth: 1, access: read-write}
+  INT_RAW:
+    description: Raw interrupt status
+    addressOffset: 0x4
+    fields:
+      RX_START_INT_RAW: {description: This is the interrupt raw bit. Triggered when a separator char has been sent., bitOffset: 0, bitWidth: 1, access: read-write}
+      TX_START_INT_RAW: {description: This is the interrupt raw bit. Triggered when UHCI detects a separator char., bitOffset: 1, bitWidth: 1, access: read-write}
+      RX_HUNG_INT_RAW: {description: This is the interrupt raw bit. Triggered when UHCI takes more time to receive data than configure value., bitOffset: 2, bitWidth: 1, access: read-write}
+      TX_HUNG_INT_RAW: {description: This is the interrupt raw bit. Triggered when UHCI takes more time to read data from RAM than the configured value., bitOffset: 3, bitWidth: 1, access: read-write}
+      SEND_S_REG_Q_INT_RAW: {description: This is the interrupt raw bit. Triggered when UHCI has sent out a short packet using single_send registers., bitOffset: 4, bitWidth: 1, access: read-write}
+      SEND_A_REG_Q_INT_RAW: {description: This is the interrupt raw bit. Triggered when UHCI has sent out a short packet using always_send registers., bitOffset: 5, bitWidth: 1, access: read-write}
+      OUT_EOF_INT_RAW: {description: This is the interrupt raw bit. Triggered when there are some errors in EOF in the transmit data., bitOffset: 6, bitWidth: 1, access: read-write}
+      APP_CTRL0_INT_RAW: {description: This is the interrupt raw bit. Triggered when set UHCI_APP_CTRL0_IN_SET., bitOffset: 7, bitWidth: 1, access: read-write}
+      APP_CTRL1_INT_RAW: {description: This is the interrupt raw bit. Triggered when set UHCI_APP_CTRL1_IN_SET., bitOffset: 8, bitWidth: 1, access: read-write}
+  INT_ST:
+    description: Masked interrupt status
+    addressOffset: 0x8
+    access: read-only
+    fields:
+      RX_START_INT_ST: {description: This is the masked interrupt bit for UHCI_RX_START_INT interrupt when UHCI_RX_START_INT_ENA is set to 1., bitOffset: 0, bitWidth: 1, access: read-only}
+      TX_START_INT_ST: {description: This is the masked interrupt bit for UHCI_TX_START_INT interrupt when UHCI_TX_START_INT_ENA is set to 1., bitOffset: 1, bitWidth: 1, access: read-only}
+      RX_HUNG_INT_ST: {description: This is the masked interrupt bit for UHCI_RX_HUNG_INT interrupt when UHCI_RX_HUNG_INT_ENA is set to 1., bitOffset: 2, bitWidth: 1, access: read-only}
+      TX_HUNG_INT_ST: {description: This is the masked interrupt bit for UHCI_TX_HUNG_INT interrupt when UHCI_TX_HUNG_INT_ENA is set to 1., bitOffset: 3, bitWidth: 1, access: read-only}
+      SEND_S_REG_Q_INT_ST: {description: This is the masked interrupt bit for UHCI_SEND_S_REQ_Q_INT interrupt when UHCI_SEND_S_REQ_Q_INT_ENA is set to 1., bitOffset: 4, bitWidth: 1, access: read-only}
+      SEND_A_REG_Q_INT_ST: {description: This is the masked interrupt bit for UHCI_SEND_A_REQ_Q_INT interrupt when UHCI_SEND_A_REQ_Q_INT_ENA is set to 1., bitOffset: 5, bitWidth: 1, access: read-only}
+      OUTLINK_EOF_ERR_INT_ST: {description: This is the masked interrupt bit for UHCI_OUTLINK_EOF_ERR_INT interrupt when UHCI_OUTLINK_EOF_ERR_INT_ENA is set to 1., bitOffset: 6, bitWidth: 1, access: read-only}
+      APP_CTRL0_INT_ST: {description: This is the masked interrupt bit for UHCI_APP_CTRL0_INT interrupt when UHCI_APP_CTRL0_INT_ENA is set to 1., bitOffset: 7, bitWidth: 1, access: read-only}
+      APP_CTRL1_INT_ST: {description: This is the masked interrupt bit for UHCI_APP_CTRL1_INT interrupt when UHCI_APP_CTRL1_INT_ENA is set to 1., bitOffset: 8, bitWidth: 1, access: read-only}
+  INT_ENA:
+    description: Interrupt enable bits
+    addressOffset: 0xc
+    fields:
+      RX_START_INT_ENA: {description: This is the interrupt enable bit for UHCI_RX_START_INT interrupt., bitOffset: 0, bitWidth: 1, access: read-write}
+      TX_START_INT_ENA: {description: This is the interrupt enable bit for UHCI_TX_START_INT interrupt., bitOffset: 1, bitWidth: 1, access: read-write}
+      RX_HUNG_INT_ENA: {description: This is the interrupt enable bit for UHCI_RX_HUNG_INT interrupt., bitOffset: 2, bitWidth: 1, access: read-write}
+      TX_HUNG_INT_ENA: {description: This is the interrupt enable bit for UHCI_TX_HUNG_INT interrupt., bitOffset: 3, bitWidth: 1, access: read-write}
+      SEND_S_REG_Q_INT_ENA: {description: This is the interrupt enable bit for UHCI_SEND_S_REQ_Q_INT interrupt., bitOffset: 4, bitWidth: 1, access: read-write}
+      SEND_A_REG_Q_INT_ENA: {description: This is the interrupt enable bit for UHCI_SEND_A_REQ_Q_INT interrupt., bitOffset: 5, bitWidth: 1, access: read-write}
+      OUTLINK_EOF_ERR_INT_ENA: {description: This is the interrupt enable bit for UHCI_OUTLINK_EOF_ERR_INT interrupt., bitOffset: 6, bitWidth: 1, access: read-write}
+      APP_CTRL0_INT_ENA: {description: This is the interrupt enable bit for UHCI_APP_CTRL0_INT interrupt., bitOffset: 7, bitWidth: 1, access: read-write}
+      APP_CTRL1_INT_ENA: {description: This is the interrupt enable bit for UHCI_APP_CTRL1_INT interrupt., bitOffset: 8, bitWidth: 1, access: read-write}
+  INT_CLR:
+    description: Interrupt clear bits
+    addressOffset: 0x10
+    access: write-only
+    fields:
+      RX_START_INT_CLR: {description: Set this bit to clear UHCI_RX_START_INT interrupt., bitOffset: 0, bitWidth: 1, access: write-only}
+      TX_START_INT_CLR: {description: Set this bit to clear UHCI_TX_START_INT interrupt., bitOffset: 1, bitWidth: 1, access: write-only}
+      RX_HUNG_INT_CLR: {description: Set this bit to clear UHCI_RX_HUNG_INT interrupt., bitOffset: 2, bitWidth: 1, access: write-only}
+      TX_HUNG_INT_CLR: {description: Set this bit to clear UHCI_TX_HUNG_INT interrupt., bitOffset: 3, bitWidth: 1, access: write-only}
+      SEND_S_REG_Q_INT_CLR: {description: Set this bit to clear UHCI_SEND_S_REQ_Q_INT interrupt., bitOffset: 4, bitWidth: 1, access: write-only}
+      SEND_A_REG_Q_INT_CLR: {description: Set this bit to clear UHCI_SEND_A_REQ_Q_INT interrupt., bitOffset: 5, bitWidth: 1, access: write-only}
+      OUTLINK_EOF_ERR_INT_CLR: {description: Set this bit to clear UHCI_OUTLINK_EOF_ERR_INT interrupt., bitOffset: 6, bitWidth: 1, access: write-only}
+      APP_CTRL0_INT_CLR: {description: Set this bit to clear UHCI_APP_CTRL0_INT interrupt., bitOffset: 7, bitWidth: 1, access: write-only}
+      APP_CTRL1_INT_CLR: {description: Set this bit to clear UHCI_APP_CTRL1_INT interrupt., bitOffset: 8, bitWidth: 1, access: write-only}
+  APP_INT_SET:
+    description: Software interrupt trigger source
+    addressOffset: 0x14
+    access: write-only
+    fields:
+      APP_CTRL0_INT_SET: {description: This bit is software interrupt trigger source of UHCI_APP_CTRL0_INT., bitOffset: 0, bitWidth: 1, access: write-only}
+      APP_CTRL1_INT_SET: {description: This bit is software interrupt trigger source of UHCI_APP_CTRL1_INT., bitOffset: 1, bitWidth: 1, access: write-only}
+  CONF1:
+    description: UHCI configuration register
+    addressOffset: 0x18
+    resetValue: 0x33
+    fields:
+      CHECK_SUM_EN: {description: This is the enable bit to check header checksum when UHCI receives a data packet., bitOffset: 0, bitWidth: 1, access: read-write}
+      CHECK_SEQ_EN: {description: This is the enable bit to check sequence number when UHCI receives a data packet., bitOffset: 1, bitWidth: 1, access: read-write}
+      CRC_DISABLE: {description: Set this bit to support CRC calculation. Data Integrity Check Present bit in UHCI packet frame should be 1., bitOffset: 2, bitWidth: 1, access: read-write}
+      SAVE_HEAD: {description: Set this bit to save the packet header when HCI receives a data packet., bitOffset: 3, bitWidth: 1, access: read-write}
+      TX_CHECK_SUM_RE: {description: Set this bit to encode the data packet with a checksum., bitOffset: 4, bitWidth: 1, access: read-write}
+      TX_ACK_NUM_RE: {description: Set this bit to encode the data packet with an acknowledgment when a reliable packet is to be transmit., bitOffset: 5, bitWidth: 1, access: read-write}
+      WAIT_SW_START: {description: The uhci-encoder will jump to ST_SW_WAIT status if this register is set to 1., bitOffset: 7, bitWidth: 1, access: read-write}
+      SW_START: {description: "If current UHCI_ENCODE_STATE is ST_SW_WAIT, the UHCI will start to send data packet out when this bit is set to 1.", bitOffset: 8, bitWidth: 1, access: read-write}
+  STATE0:
+    description: UHCI receive status
+    addressOffset: 0x1c
+    access: read-only
+    fields:
+      RX_ERR_CAUSE: {description: "This register indicates the error type when DMA has received a packet with error. 3'b001: Checksum error in HCI packet. 3'b010: Sequence number error in HCI packet. 3'b011: CRC bit error in HCI packet. 3'b100: 0xc0 is found but received HCI packet is not end. 3'b101: 0xc0 is not found when receiving HCI packet is end. 3'b110: CRC check error.", bitOffset: 0, bitWidth: 3, access: read-only}
+      DECODE_STATE: {description: UHCI decoder status., bitOffset: 3, bitWidth: 3, access: read-only}
+  STATE1:
+    description: UHCI transmit status
+    addressOffset: 0x20
+    access: read-only
+    fields:
+      ENCODE_STATE: {description: UHCI encoder status., bitOffset: 0, bitWidth: 3, access: read-only}
+  ESCAPE_CONF:
+    description: Escape character configuration
+    addressOffset: 0x24
+    resetValue: 0x33
+    fields:
+      TX_C0_ESC_EN: {description: Set this bit to enable decoding char 0xc0 when DMA receives data., bitOffset: 0, bitWidth: 1, access: read-write}
+      TX_DB_ESC_EN: {description: Set this bit to enable decoding char 0xdb when DMA receives data., bitOffset: 1, bitWidth: 1, access: read-write}
+      TX_11_ESC_EN: {description: Set this bit to enable decoding flow control char 0x11 when DMA receives data., bitOffset: 2, bitWidth: 1, access: read-write}
+      TX_13_ESC_EN: {description: Set this bit to enable decoding flow control char 0x13 when DMA receives data., bitOffset: 3, bitWidth: 1, access: read-write}
+      RX_C0_ESC_EN: {description: Set this bit to enable replacing 0xc0 by special char when DMA sends data., bitOffset: 4, bitWidth: 1, access: read-write}
+      RX_DB_ESC_EN: {description: Set this bit to enable replacing 0xdb by special char when DMA sends data., bitOffset: 5, bitWidth: 1, access: read-write}
+      RX_11_ESC_EN: {description: Set this bit to enable replacing flow control char 0x11 by special char when DMA sends data., bitOffset: 6, bitWidth: 1, access: read-write}
+      RX_13_ESC_EN: {description: Set this bit to enable replacing flow control char 0x13 by special char when DMA sends data., bitOffset: 7, bitWidth: 1, access: read-write}
+  HUNG_CONF:
+    description: Timeout configuration
+    addressOffset: 0x28
+    resetValue: 0x810810
+    fields:
+      TXFIFO_TIMEOUT: {description: This register stores the timeout value. It will produce the UHCI_TX_HUNG_INT interrupt when DMA takes more time to receive data., bitOffset: 0, bitWidth: 8, access: read-write}
+      TXFIFO_TIMEOUT_SHIFT: {description: This register is used to configure the tick count maximum value., bitOffset: 8, bitWidth: 3, access: read-write}
+      TXFIFO_TIMEOUT_ENA: {description: This is the enable bit for Tx-FIFO receive-data timeout., bitOffset: 11, bitWidth: 1, access: read-write}
+      RXFIFO_TIMEOUT: {description: This register stores the timeout value. It will produce the UHCI_RX_HUNG_INT interrupt when DMA takes more time to read data from RAM., bitOffset: 12, bitWidth: 8, access: read-write}
+      RXFIFO_TIMEOUT_SHIFT: {description: This register is used to configure the tick count maximum value., bitOffset: 20, bitWidth: 3, access: read-write}
+      RXFIFO_TIMEOUT_ENA: {description: This is the enable bit for DMA send-data timeout., bitOffset: 23, bitWidth: 1, access: read-write}
+  ACK_NUM:
+    description: UHCI ACK number configuration
+    addressOffset: 0x2c
+    resetValue: 0x8
+    fields:
+      ACK_NUM: {description: This ACK number used in software flow control., bitOffset: 0, bitWidth: 3, access: read-write}
+      LOAD: {description: "Set this bit to 1, the value configured by UHCI_ACK_NUM would be loaded.", bitOffset: 3, bitWidth: 1, access: write-only}
+  RX_HEAD:
+    description: UHCI packet header register
+    addressOffset: 0x30
+    access: read-only
+    fields:
+      RX_HEAD: {description: This register stores the header of the current received packet., bitOffset: 0, bitWidth: 32, access: read-only}
+  QUICK_SENT:
+    description: UHCI quick send configuration register
+    addressOffset: 0x34
+    fields:
+      SINGLE_SEND_NUM: {description: This register is used to specify the single_send register., bitOffset: 0, bitWidth: 3, access: read-write}
+      SINGLE_SEND_EN: {description: Set this bit to enable single_send mode to send short packet., bitOffset: 3, bitWidth: 1, access: read-write}
+      ALWAYS_SEND_NUM: {description: This register is used to specify the always_send register., bitOffset: 4, bitWidth: 3, access: read-write}
+      ALWAYS_SEND_EN: {description: Set this bit to enable always_send mode to send short packet., bitOffset: 7, bitWidth: 1, access: read-write}
+  REG_Q0_WORD0:
+    description: Q0_WORD0 quick_sent register
+    addressOffset: 0x38
+    fields:
+      SEND_Q0_WORD0: {description: This register is used as a quick_sent register when specified by UHCI_ALWAYS_SEND_NUM or UHCI_SINGLE_SEND_NUM., bitOffset: 0, bitWidth: 32, access: read-write}
+  REG_Q0_WORD1:
+    description: Q0_WORD1 quick_sent register
+    addressOffset: 0x3c
+    fields:
+      SEND_Q0_WORD1: {description: This register is used as a quick_sent register when specified by UHCI_ALWAYS_SEND_NUM or UHCI_SINGLE_SEND_NUM., bitOffset: 0, bitWidth: 32, access: read-write}
+  REG_Q1_WORD0:
+    description: Q1_WORD0 quick_sent register
+    addressOffset: 0x40
+    fields:
+      SEND_Q1_WORD0: {description: This register is used as a quick_sent register when specified by UHCI_ALWAYS_SEND_NUM or UHCI_SINGLE_SEND_NUM., bitOffset: 0, bitWidth: 32, access: read-write}
+  REG_Q1_WORD1:
+    description: Q1_WORD1 quick_sent register
+    addressOffset: 0x44
+    fields:
+      SEND_Q1_WORD1: {description: This register is used as a quick_sent register when specified by UHCI_ALWAYS_SEND_NUM or UHCI_SINGLE_SEND_NUM., bitOffset: 0, bitWidth: 32, access: read-write}
+  REG_Q2_WORD0:
+    description: Q2_WORD0 quick_sent register
+    addressOffset: 0x48
+    fields:
+      SEND_Q2_WORD0: {description: This register is used as a quick_sent register when specified by UHCI_ALWAYS_SEND_NUM or UHCI_SINGLE_SEND_NUM., bitOffset: 0, bitWidth: 32, access: read-write}
+  REG_Q2_WORD1:
+    description: Q2_WORD1 quick_sent register
+    addressOffset: 0x4c
+    fields:
+      SEND_Q2_WORD1: {description: This register is used as a quick_sent register when specified by UHCI_ALWAYS_SEND_NUM or UHCI_SINGLE_SEND_NUM., bitOffset: 0, bitWidth: 32, access: read-write}
+  REG_Q3_WORD0:
+    description: Q3_WORD0 quick_sent register
+    addressOffset: 0x50
+    fields:
+      SEND_Q3_WORD0: {description: This register is used as a quick_sent register when specified by UHCI_ALWAYS_SEND_NUM or UHCI_SINGLE_SEND_NUM., bitOffset: 0, bitWidth: 32, access: read-write}
+  REG_Q3_WORD1:
+    description: Q3_WORD1 quick_sent register
+    addressOffset: 0x54
+    fields:
+      SEND_Q3_WORD1: {description: This register is used as a quick_sent register when specified by UHCI_ALWAYS_SEND_NUM or UHCI_SINGLE_SEND_NUM., bitOffset: 0, bitWidth: 32, access: read-write}
+  REG_Q4_WORD0:
+    description: Q4_WORD0 quick_sent register
+    addressOffset: 0x58
+    fields:
+      SEND_Q4_WORD0: {description: This register is used as a quick_sent register when specified by UHCI_ALWAYS_SEND_NUM or UHCI_SINGLE_SEND_NUM., bitOffset: 0, bitWidth: 32, access: read-write}
+  REG_Q4_WORD1:
+    description: Q4_WORD1 quick_sent register
+    addressOffset: 0x5c
+    fields:
+      SEND_Q4_WORD1: {description: This register is used as a quick_sent register when specified by UHCI_ALWAYS_SEND_NUM or UHCI_SINGLE_SEND_NUM., bitOffset: 0, bitWidth: 32, access: read-write}
+  REG_Q5_WORD0:
+    description: Q5_WORD0 quick_sent register
+    addressOffset: 0x60
+    fields:
+      SEND_Q5_WORD0: {description: This register is used as a quick_sent register when specified by UHCI_ALWAYS_SEND_NUM or UHCI_SINGLE_SEND_NUM., bitOffset: 0, bitWidth: 32, access: read-write}
+  REG_Q5_WORD1:
+    description: Q5_WORD1 quick_sent register
+    addressOffset: 0x64
+    fields:
+      SEND_Q5_WORD1: {description: This register is used as a quick_sent register when specified by UHCI_ALWAYS_SEND_NUM or UHCI_SINGLE_SEND_NUM., bitOffset: 0, bitWidth: 32, access: read-write}
+  REG_Q6_WORD0:
+    description: Q6_WORD0 quick_sent register
+    addressOffset: 0x68
+    fields:
+      SEND_Q6_WORD0: {description: This register is used as a quick_sent register when specified by UHCI_ALWAYS_SEND_NUM or UHCI_SINGLE_SEND_NUM., bitOffset: 0, bitWidth: 32, access: read-write}
+  REG_Q6_WORD1:
+    description: Q6_WORD1 quick_sent register
+    addressOffset: 0x6c
+    fields:
+      SEND_Q6_WORD1: {description: This register is used as a quick_sent register when specified by UHCI_ALWAYS_SEND_NUM or UHCI_SINGLE_SEND_NUM., bitOffset: 0, bitWidth: 32, access: read-write}
+  ESC_CONF0:
+    description: Escape sequence configuration register 0
+    addressOffset: 0x70
+    resetValue: 0xdcdbc0
+    fields:
+      SEPER_CHAR: {description: "This register is used to define the separate char that need to be encoded, default is 0xc0.", bitOffset: 0, bitWidth: 8, access: read-write}
+      SEPER_ESC_CHAR0: {description: "This register is used to define the first char of slip escape sequence when encoding the separate char, default is 0xdb.", bitOffset: 8, bitWidth: 8, access: read-write}
+      SEPER_ESC_CHAR1: {description: "This register is used to define the second char of slip escape sequence when encoding the separate char, default is 0xdc.", bitOffset: 16, bitWidth: 8, access: read-write}
+  ESC_CONF1:
+    description: Escape sequence configuration register 1
+    addressOffset: 0x74
+    resetValue: 0xdddbdb
+    fields:
+      ESC_SEQ0: {description: "This register is used to define a char that need to be encoded, default is 0xdb that used as the first char of slip escape sequence.", bitOffset: 0, bitWidth: 8, access: read-write}
+      ESC_SEQ0_CHAR0: {description: "This register is used to define the first char of slip escape sequence when encoding the UHCI_ESC_SEQ0, default is 0xdb.", bitOffset: 8, bitWidth: 8, access: read-write}
+      ESC_SEQ0_CHAR1: {description: "This register is used to define the second char of slip escape sequence when encoding the UHCI_ESC_SEQ0, default is 0xdd.", bitOffset: 16, bitWidth: 8, access: read-write}
+  ESC_CONF2:
+    description: Escape sequence configuration register 2
+    addressOffset: 0x78
+    resetValue: 0xdedb11
+    fields:
+      ESC_SEQ1: {description: "This register is used to define a char that need to be encoded, default is 0x11 that used as flow control char.", bitOffset: 0, bitWidth: 8, access: read-write}
+      ESC_SEQ1_CHAR0: {description: "This register is used to define the first char of slip escape sequence when encoding the UHCI_ESC_SEQ1, default is 0xdb.", bitOffset: 8, bitWidth: 8, access: read-write}
+      ESC_SEQ1_CHAR1: {description: "This register is used to define the second char of slip escape sequence when encoding the UHCI_ESC_SEQ1, default is 0xde.", bitOffset: 16, bitWidth: 8, access: read-write}
+  ESC_CONF3:
+    description: Escape sequence configuration register 3
+    addressOffset: 0x7c
+    resetValue: 0xdfdb13
+    fields:
+      ESC_SEQ2: {description: "This register is used to define a char that need to be decoded, default is 0x13 that used as flow control char.", bitOffset: 0, bitWidth: 8, access: read-write}
+      ESC_SEQ2_CHAR0: {description: "This register is used to define the first char of slip escape sequence when encoding the UHCI_ESC_SEQ2, default is 0xdb.", bitOffset: 8, bitWidth: 8, access: read-write}
+      ESC_SEQ2_CHAR1: {description: "This register is used to define the second char of slip escape sequence when encoding the UHCI_ESC_SEQ2, default is 0xdf.", bitOffset: 16, bitWidth: 8, access: read-write}
+  PKT_THRES:
+    description: Configure register for packet length
+    addressOffset: 0x80
+    resetValue: 0x80
+    fields:
+      PKT_THRS: {description: This register is used to configure the maximum value of the packet length when UHCI_HEAD_EN is 0., bitOffset: 0, bitWidth: 13, access: read-write}
+  DATE:
+    description: UHCI version control register
+    addressOffset: 0x84
+    resetValue: 0x2010090
+    fields:
+      DATE: {description: This is the version control register., bitOffset: 0, bitWidth: 32, access: read-write}

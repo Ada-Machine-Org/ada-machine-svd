@@ -1,0 +1,33 @@
+# SPDX-License-Identifier: Apache-2.0
+# source: ESP-IDF v5.5.2 (30aaf645): soc/regi2c_defs.h, and hal/regi2c_ctrl_ll.h for what the bits do.
+#   ANA_CONFIG_M has the bits 8 to 17, and bit 17 is that of the PLL. So ANA_CONFIG here ends at bit 16.
+#   The SVD has nothing there.
+# status: unverified
+# owner: Ada-Machine-Org
+# devices: esp32s3
+_add:
+  I2C_ANA_MST:
+    description: Bus to the analogue parts
+    groupName: I2C_ANA_MST
+    baseAddress: 0x6000E000
+    addressBlock: {offset: 0x0, size: 0x4C, usage: registers}
+    registers:
+      ANA_CONF0:
+        description: Calibration of the PLL
+        addressOffset: 0x40
+        fields:
+          BBPLL_STOP_FORCE_HIGH: {description: "1: the calibration is stopped. STOP_FORCE_LOW is then 0", bitOffset: 2, bitWidth: 1}
+          BBPLL_STOP_FORCE_LOW: {description: "1: the calibration runs. STOP_FORCE_HIGH is then 0", bitOffset: 3, bitWidth: 1}
+          BBPLL_CAL_DONE: {description: The calibration has ended, bitOffset: 24, bitWidth: 1}
+      ANA_CONFIG:
+        description: Which analogue parts the bus does not reach
+        addressOffset: 0x44
+        fields:
+          ANA_CONFIG: {description: "1: the bus does not reach the part", bitOffset: 8, bitWidth: 9}
+          BBPLL_PD: {description: "1: the bus does not reach the registers of the PLL", bitOffset: 17, bitWidth: 1}
+          SAR_PD: {description: "1: the bus does not reach the registers of the SAR", bitOffset: 18, bitWidth: 1}
+      ANA_CONFIG2:
+        description: Which analogue parts the bus reaches
+        addressOffset: 0x48
+        fields:
+          SAR_CFG2: {description: "1: the bus reaches the registers of the SAR", bitOffset: 16, bitWidth: 1}

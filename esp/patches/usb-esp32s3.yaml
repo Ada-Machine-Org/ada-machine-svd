@@ -1,0 +1,14 @@
+# SPDX-License-Identifier: Apache-2.0
+# source: ESP-IDF v5.5.2 (30aaf645): soc/usb_reg.h calls GRXSTSP "Receive Status Read/Pop Register": a read takes the
+#   entry out of the FIFO. HPRT: USB_DWC_LL_HPRT_W1C_MSK in hal/usb_dwc_ll.h has the bits that writing 1 clears. One
+#   of them is PRTENA, so writing back what was read switches the port off.
+# status: unverified
+# owner: Ada-Machine-Org
+# devices: esp32s3
+USB0:
+  GRXSTSP:
+    _modify:
+      "*": {readAction: modify}
+  HPRT:
+    _modify:
+      "PRTCONNDET,PRTENA,PRTENCHNG,PRTOVRCURRCHNG": {modifiedWriteValues: oneToClear}

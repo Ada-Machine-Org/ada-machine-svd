@@ -1,0 +1,17 @@
+# SPDX-License-Identifier: Apache-2.0
+# source: ESP-IDF v5.5.2 (30aaf645): hal/sdmmc_ll.h: sdmmc_ll_clear_interrupt and sdmmc_ll_clear_idsts_interrupt write
+#   1 to clear a flag. Each read of BUFFIFO takes a word out of the FIFO.
+# status: unverified
+# owner: Ada-Machine-Org
+# devices: esp32 esp32s3
+SDHOST:
+  RINTSTS:
+    _modify:
+      "*": {modifiedWriteValues: oneToClear}
+  IDSTS:
+    _modify:
+      "TI,RI,FBE,DU,CES,NIS,AIS": {modifiedWriteValues: oneToClear}
+      "FBE_CODE,FSM": {access: read-only}
+  BUFFIFO:
+    _modify:
+      BUFFIFO: {readAction: modify}

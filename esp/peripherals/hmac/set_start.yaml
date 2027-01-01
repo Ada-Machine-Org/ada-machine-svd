@@ -1,0 +1,101 @@
+# SPDX-License-Identifier: Apache-2.0
+# Made by tools/import_svd.py. Do not edit: corrections go into patches/.
+_add:
+  SET_START:
+    description: Process control register 0.
+    addressOffset: 0x40
+    access: write-only
+    fields:
+      SET_START: {description: Start hmac operation., bitOffset: 0, bitWidth: 1, access: write-only}
+  SET_PARA_PURPOSE:
+    description: Configure purpose.
+    addressOffset: 0x44
+    access: write-only
+    fields:
+      PURPOSE_SET: {description: Set hmac parameter purpose., bitOffset: 0, bitWidth: 4, access: write-only}
+  SET_PARA_KEY:
+    description: Configure key.
+    addressOffset: 0x48
+    access: write-only
+    fields:
+      KEY_SET: {description: Set hmac parameter key., bitOffset: 0, bitWidth: 3, access: write-only}
+  SET_PARA_FINISH:
+    description: Finish initial configuration.
+    addressOffset: 0x4c
+    access: write-only
+    fields:
+      SET_PARA_END: {description: Finish hmac configuration., bitOffset: 0, bitWidth: 1, access: write-only}
+  SET_MESSAGE_ONE:
+    description: Process control register 1.
+    addressOffset: 0x50
+    access: write-only
+    fields:
+      SET_TEXT_ONE: {description: Call SHA to calculate one message block., bitOffset: 0, bitWidth: 1, access: write-only}
+  SET_MESSAGE_ING:
+    description: Process control register 2.
+    addressOffset: 0x54
+    access: write-only
+    fields:
+      SET_TEXT_ING: {description: Continue typical hmac., bitOffset: 0, bitWidth: 1, access: write-only}
+  SET_MESSAGE_END:
+    description: Process control register 3.
+    addressOffset: 0x58
+    access: write-only
+    fields:
+      SET_TEXT_END: {description: Start hardware padding., bitOffset: 0, bitWidth: 1, access: write-only}
+  SET_RESULT_FINISH:
+    description: Process control register 4.
+    addressOffset: 0x5c
+    access: write-only
+    fields:
+      SET_RESULT_END: {description: "After read result from upstream, then let hmac back to idle.", bitOffset: 0, bitWidth: 1, access: write-only}
+  SET_INVALIDATE_JTAG:
+    description: Invalidate register 0.
+    addressOffset: 0x60
+    access: write-only
+    fields:
+      SET_INVALIDATE_JTAG: {description: Clear result from hmac downstream JTAG., bitOffset: 0, bitWidth: 1, access: write-only}
+  SET_INVALIDATE_DS:
+    description: Invalidate register 1.
+    addressOffset: 0x64
+    access: write-only
+    fields:
+      SET_INVALIDATE_DS: {description: Clear result from hmac downstream DS., bitOffset: 0, bitWidth: 1, access: write-only}
+  QUERY_ERROR:
+    description: Error register.
+    addressOffset: 0x68
+    access: read-only
+    fields:
+      QUERY_CHECK: {description: "Hmac configuration state. 0: key are agree with purpose. 1: error", bitOffset: 0, bitWidth: 1, access: read-only}
+  QUERY_BUSY:
+    description: Busy register.
+    addressOffset: 0x6c
+    access: read-only
+    fields:
+      BUSY_STATE: {description: "Hmac state. 1'b0: idle. 1'b1: busy", bitOffset: 0, bitWidth: 1, access: read-only}
+  WR_MESSAGE_MEM[%s]: {dim: 16, dimIncrement: 0x4, description: Message block memory., addressOffset: 0x80}
+  RD_RESULT_MEM[%s]: {dim: 8, dimIncrement: 0x4, description: Result from upstream., addressOffset: 0xc0}
+  SET_MESSAGE_PAD:
+    description: Process control register 5.
+    addressOffset: 0xf0
+    access: write-only
+    fields:
+      SET_TEXT_PAD: {description: Start software padding., bitOffset: 0, bitWidth: 1, access: write-only}
+  ONE_BLOCK:
+    description: Process control register 6.
+    addressOffset: 0xf4
+    access: write-only
+    fields:
+      SET_ONE_BLOCK: {description: "Don't have to do padding.", bitOffset: 0, bitWidth: 1, access: write-only}
+  SOFT_JTAG_CTRL:
+    description: Jtag register 0.
+    addressOffset: 0xf8
+    access: write-only
+    fields:
+      SOFT_JTAG_CTRL: {description: Turn on JTAG verification., bitOffset: 0, bitWidth: 1, access: write-only}
+  WR_JTAG:
+    description: Jtag register 1.
+    addressOffset: 0xfc
+    access: write-only
+    fields:
+      WR_JTAG: {description: "32-bit of key to be compared.", bitOffset: 0, bitWidth: 32, access: write-only}

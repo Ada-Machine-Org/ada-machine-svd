@@ -1,0 +1,311 @@
+# SPDX-License-Identifier: Apache-2.0
+# Made by tools/import_svd.py. Do not edit: corrections go into patches/.
+_add:
+  SAR_READ_CTRL:
+    addressOffset: 0x0
+    resetValue: 0x70902
+    fields:
+      SAR1_CLK_DIV: {description: clock divider, bitOffset: 0, bitWidth: 8, access: read-write}
+      SAR1_SAMPLE_CYCLE: {description: sample cycles for SAR ADC1, bitOffset: 8, bitWidth: 8, access: read-write}
+      SAR1_SAMPLE_BIT: {description: "00: for 9-bit width 01: for 10-bit width 10: for 11-bit width 11: for 12-bit width", bitOffset: 16, bitWidth: 2, access: read-write}
+      SAR1_CLK_GATED: {bitOffset: 18, bitWidth: 1, access: read-write}
+      SAR1_SAMPLE_NUM: {bitOffset: 19, bitWidth: 8, access: read-write}
+      SAR1_DIG_FORCE: {description: "1: SAR ADC1 controlled by DIG ADC1 CTRL 0: SAR ADC1 controlled by RTC ADC1 CTRL", bitOffset: 27, bitWidth: 1, access: read-write}
+      SAR1_DATA_INV: {description: Invert SAR ADC1 data, bitOffset: 28, bitWidth: 1, access: read-write}
+  SAR_READ_STATUS1:
+    addressOffset: 0x4
+    access: read-only
+    fields:
+      SAR1_READER_STATUS: {bitOffset: 0, bitWidth: 32, access: read-only}
+  SAR_MEAS_WAIT1:
+    addressOffset: 0x8
+    resetValue: 0xa000a
+    fields:
+      SAR_AMP_WAIT1: {bitOffset: 0, bitWidth: 16, access: read-write}
+      SAR_AMP_WAIT2: {bitOffset: 16, bitWidth: 16, access: read-write}
+  SAR_MEAS_WAIT2:
+    addressOffset: 0xc
+    resetValue: 0x20000a
+    fields:
+      FORCE_XPD_SAR_SW: {bitOffset: 0, bitWidth: 1, access: read-write}
+      SAR_AMP_WAIT3: {bitOffset: 0, bitWidth: 16, access: read-write}
+      FORCE_XPD_AMP: {bitOffset: 16, bitWidth: 2, access: read-write}
+      FORCE_XPD_SAR: {bitOffset: 18, bitWidth: 2, access: read-write}
+      SAR2_RSTB_WAIT: {bitOffset: 20, bitWidth: 8, access: read-write}
+  SAR_MEAS_CTRL:
+    addressOffset: 0x10
+    resetValue: 0x707338f
+    fields:
+      XPD_SAR_AMP_FSM: {bitOffset: 0, bitWidth: 4, access: read-write}
+      AMP_RST_FB_FSM: {bitOffset: 4, bitWidth: 4, access: read-write}
+      AMP_SHORT_REF_FSM: {bitOffset: 8, bitWidth: 4, access: read-write}
+      AMP_SHORT_REF_GND_FSM: {bitOffset: 12, bitWidth: 4, access: read-write}
+      XPD_SAR_FSM: {bitOffset: 16, bitWidth: 4, access: read-write}
+      SAR_RSTB_FSM: {bitOffset: 20, bitWidth: 4, access: read-write}
+      SAR2_XPD_WAIT: {bitOffset: 24, bitWidth: 8, access: read-write}
+  SAR_READ_STATUS2:
+    addressOffset: 0x14
+    access: read-only
+    fields:
+      SAR2_READER_STATUS: {bitOffset: 0, bitWidth: 32, access: read-only}
+  ULP_CP_SLEEP_CYC0:
+    addressOffset: 0x18
+    resetValue: 0xc8
+    fields:
+      SLEEP_CYCLES_S0: {description: sleep cycles for ULP-coprocessor timer, bitOffset: 0, bitWidth: 32, access: read-write}
+  ULP_CP_SLEEP_CYC1:
+    addressOffset: 0x1c
+    resetValue: 0x64
+    fields:
+      SLEEP_CYCLES_S1: {bitOffset: 0, bitWidth: 32, access: read-write}
+  ULP_CP_SLEEP_CYC2:
+    addressOffset: 0x20
+    resetValue: 0x32
+    fields:
+      SLEEP_CYCLES_S2: {bitOffset: 0, bitWidth: 32, access: read-write}
+  ULP_CP_SLEEP_CYC3:
+    addressOffset: 0x24
+    resetValue: 0x28
+    fields:
+      SLEEP_CYCLES_S3: {bitOffset: 0, bitWidth: 32, access: read-write}
+  ULP_CP_SLEEP_CYC4:
+    addressOffset: 0x28
+    resetValue: 0x14
+    fields:
+      SLEEP_CYCLES_S4: {bitOffset: 0, bitWidth: 32, access: read-write}
+  SAR_START_FORCE:
+    addressOffset: 0x2c
+    resetValue: 0xf
+    fields:
+      SAR1_BIT_WIDTH: {description: "00: 9 bit 01: 10 bits 10: 11bits 11: 12bits", bitOffset: 0, bitWidth: 2, access: read-write}
+      SAR2_BIT_WIDTH: {description: "00: 9 bit 01: 10 bits 10: 11bits 11: 12bits", bitOffset: 2, bitWidth: 2, access: read-write}
+      SAR2_EN_TEST: {description: "SAR2_EN_TEST only active when reg_sar2_dig_force = 0", bitOffset: 4, bitWidth: 1, access: read-write}
+      SAR2_PWDET_CCT: {description: SAR2_PWDET_CCT PA power detector capacitance tuning., bitOffset: 5, bitWidth: 3, access: read-write}
+      ULP_CP_FORCE_START_TOP: {description: "1: ULP-coprocessor is started by SW 0: ULP-coprocessor is started by timer", bitOffset: 8, bitWidth: 1, access: read-write}
+      ULP_CP_START_TOP: {description: "Write 1 to start ULP-coprocessor only active when reg_ulp_cp_force_start_top = 1", bitOffset: 9, bitWidth: 1, access: read-write}
+      SARCLK_EN: {bitOffset: 10, bitWidth: 1, access: read-write}
+      PC_INIT: {description: initialized PC for ULP-coprocessor, bitOffset: 11, bitWidth: 11, access: read-write}
+      SAR2_STOP: {description: stop SAR ADC2 conversion, bitOffset: 22, bitWidth: 1, access: read-write}
+      SAR1_STOP: {description: stop SAR ADC1 conversion, bitOffset: 23, bitWidth: 1, access: read-write}
+      SAR2_PWDET_EN: {description: N/A, bitOffset: 24, bitWidth: 1, access: read-write}
+  SAR_MEM_WR_CTRL:
+    addressOffset: 0x30
+    resetValue: 0x100200
+    fields:
+      MEM_WR_ADDR_INIT: {bitOffset: 0, bitWidth: 11, access: read-write}
+      MEM_WR_ADDR_SIZE: {bitOffset: 11, bitWidth: 11, access: read-write}
+      RTC_MEM_WR_OFFST_CLR: {bitOffset: 22, bitWidth: 1, access: write-only}
+  SAR_ATTEN1:
+    addressOffset: 0x34
+    resetValue: 0xffffffff
+    fields:
+      SAR1_ATTEN: {description: "2-bit attenuation for each pad 11:1dB 10:6dB 01:3dB 00:0dB", bitOffset: 0, bitWidth: 32, access: read-write}
+  SAR_ATTEN2:
+    addressOffset: 0x38
+    resetValue: 0xffffffff
+    fields:
+      SAR2_ATTEN: {description: "2-bit attenuation for each pad 11:1dB 10:6dB 01:3dB 00:0dB", bitOffset: 0, bitWidth: 32, access: read-write}
+  SAR_SLAVE_ADDR1:
+    addressOffset: 0x3c
+    fields:
+      I2C_SLAVE_ADDR1: {bitOffset: 0, bitWidth: 11, access: read-write}
+      I2C_SLAVE_ADDR0: {bitOffset: 11, bitWidth: 11, access: read-write}
+      MEAS_STATUS: {bitOffset: 22, bitWidth: 8, access: read-only}
+  SAR_SLAVE_ADDR2:
+    addressOffset: 0x40
+    fields:
+      I2C_SLAVE_ADDR3: {bitOffset: 0, bitWidth: 11, access: read-write}
+      I2C_SLAVE_ADDR2: {bitOffset: 11, bitWidth: 11, access: read-write}
+  SAR_SLAVE_ADDR3:
+    addressOffset: 0x44
+    fields:
+      I2C_SLAVE_ADDR5: {bitOffset: 0, bitWidth: 11, access: read-write}
+      I2C_SLAVE_ADDR4: {bitOffset: 11, bitWidth: 11, access: read-write}
+      TSENS_OUT: {description: temperature sensor data out, bitOffset: 22, bitWidth: 8, access: read-only}
+      TSENS_RDY_OUT: {description: indicate temperature sensor out ready, bitOffset: 30, bitWidth: 1, access: read-only}
+  SAR_SLAVE_ADDR4:
+    addressOffset: 0x48
+    fields:
+      I2C_SLAVE_ADDR7: {bitOffset: 0, bitWidth: 11, access: read-write}
+      I2C_SLAVE_ADDR6: {bitOffset: 11, bitWidth: 11, access: read-write}
+      I2C_RDATA: {description: I2C read data, bitOffset: 22, bitWidth: 8, access: read-only}
+      I2C_DONE: {description: indicate I2C done, bitOffset: 30, bitWidth: 1, access: read-only}
+  SAR_TSENS_CTRL:
+    addressOffset: 0x4c
+    resetValue: 0x66002
+    fields:
+      TSENS_XPD_WAIT: {bitOffset: 0, bitWidth: 12, access: read-write}
+      TSENS_XPD_FORCE: {bitOffset: 12, bitWidth: 1, access: read-write}
+      TSENS_CLK_INV: {bitOffset: 13, bitWidth: 1, access: read-write}
+      TSENS_CLK_GATED: {bitOffset: 14, bitWidth: 1, access: read-write}
+      TSENS_IN_INV: {description: invert temperature sensor data, bitOffset: 15, bitWidth: 1, access: read-write}
+      TSENS_CLK_DIV: {description: temperature sensor clock divider, bitOffset: 16, bitWidth: 8, access: read-write}
+      TSENS_POWER_UP: {description: temperature sensor power up, bitOffset: 24, bitWidth: 1, access: read-write}
+      TSENS_POWER_UP_FORCE: {description: "1: dump out & power up controlled by SW 0: by FSM", bitOffset: 25, bitWidth: 1, access: read-write}
+      TSENS_DUMP_OUT: {description: "temperature sensor dump out only active when reg_tsens_power_up_force = 1", bitOffset: 26, bitWidth: 1, access: read-write}
+  SAR_I2C_CTRL:
+    addressOffset: 0x50
+    fields:
+      SAR_I2C_CTRL: {description: "I2C control data only active when reg_sar_i2c_start_force = 1", bitOffset: 0, bitWidth: 28, access: read-write}
+      SAR_I2C_START: {description: "start I2C only active when reg_sar_i2c_start_force = 1", bitOffset: 28, bitWidth: 1, access: read-write}
+      SAR_I2C_START_FORCE: {description: "1: I2C started by SW 0: I2C started by FSM", bitOffset: 29, bitWidth: 1, access: read-write}
+  SAR_MEAS_START1:
+    addressOffset: 0x54
+    fields:
+      MEAS1_DATA_SAR: {description: SAR ADC1 data, bitOffset: 0, bitWidth: 16, access: read-only}
+      MEAS1_DONE_SAR: {description: SAR ADC1 conversion done indication, bitOffset: 16, bitWidth: 1, access: read-only}
+      MEAS1_START_SAR: {description: "SAR ADC1 controller (in RTC) starts conversion only active when reg_meas1_start_force = 1", bitOffset: 17, bitWidth: 1, access: read-write}
+      MEAS1_START_FORCE: {description: "1: SAR ADC1 controller (in RTC) is started by SW 0: SAR ADC1 controller is started by ULP-coprocessor", bitOffset: 18, bitWidth: 1, access: read-write}
+      SAR1_EN_PAD: {description: "SAR ADC1 pad enable bitmap only active when reg_sar1_en_pad_force = 1", bitOffset: 19, bitWidth: 12, access: read-write}
+      SAR1_EN_PAD_FORCE: {description: "1: SAR ADC1 pad enable bitmap is controlled by SW 0: SAR ADC1 pad enable bitmap is controlled by ULP-coprocessor", bitOffset: 31, bitWidth: 1, access: read-write}
+  SAR_TOUCH_CTRL1:
+    addressOffset: 0x58
+    resetValue: 0x2041000
+    fields:
+      TOUCH_MEAS_DELAY: {description: the meas length (in 8MHz), bitOffset: 0, bitWidth: 16, access: read-write}
+      TOUCH_XPD_WAIT: {description: the waiting cycles (in 8MHz) between TOUCH_START and TOUCH_XPD, bitOffset: 16, bitWidth: 8, access: read-write}
+      TOUCH_OUT_SEL: {description: "1: when the counter is greater then the threshold the touch pad is considered as \"touched\" 0: when the counter is less than the threshold the touch pad is considered as \"touched\"", bitOffset: 24, bitWidth: 1, access: read-write}
+      TOUCH_OUT_1EN: {description: "1: wakeup interrupt is generated if SET1 is \"touched\" 0: wakeup interrupt is generated only if SET1 & SET2 is both \"touched\"", bitOffset: 25, bitWidth: 1, access: read-write}
+      XPD_HALL_FORCE: {description: "1: XPD HALL is controlled by SW. 0: XPD HALL is controlled by FSM in ULP-coprocessor", bitOffset: 26, bitWidth: 1, access: read-write}
+      HALL_PHASE_FORCE: {description: "1: HALL PHASE is controlled by SW 0: HALL PHASE is controlled by FSM in ULP-coprocessor", bitOffset: 27, bitWidth: 1, access: read-write}
+  SAR_TOUCH_THRES1:
+    addressOffset: 0x5c
+    fields:
+      TOUCH_OUT_TH1: {description: the threshold for touch pad 1, bitOffset: 0, bitWidth: 16, access: read-write}
+      TOUCH_OUT_TH0: {description: the threshold for touch pad 0, bitOffset: 16, bitWidth: 16, access: read-write}
+  SAR_TOUCH_THRES2:
+    addressOffset: 0x60
+    fields:
+      TOUCH_OUT_TH3: {description: the threshold for touch pad 3, bitOffset: 0, bitWidth: 16, access: read-write}
+      TOUCH_OUT_TH2: {description: the threshold for touch pad 2, bitOffset: 16, bitWidth: 16, access: read-write}
+  SAR_TOUCH_THRES3:
+    addressOffset: 0x64
+    fields:
+      TOUCH_OUT_TH5: {description: the threshold for touch pad 5, bitOffset: 0, bitWidth: 16, access: read-write}
+      TOUCH_OUT_TH4: {description: the threshold for touch pad 4, bitOffset: 16, bitWidth: 16, access: read-write}
+  SAR_TOUCH_THRES4:
+    addressOffset: 0x68
+    fields:
+      TOUCH_OUT_TH7: {description: the threshold for touch pad 7, bitOffset: 0, bitWidth: 16, access: read-write}
+      TOUCH_OUT_TH6: {description: the threshold for touch pad 6, bitOffset: 16, bitWidth: 16, access: read-write}
+  SAR_TOUCH_THRES5:
+    addressOffset: 0x6c
+    fields:
+      TOUCH_OUT_TH9: {description: the threshold for touch pad 9, bitOffset: 0, bitWidth: 16, access: read-write}
+      TOUCH_OUT_TH8: {description: the threshold for touch pad 8, bitOffset: 16, bitWidth: 16, access: read-write}
+  SAR_TOUCH_OUT1:
+    addressOffset: 0x70
+    access: read-only
+    fields:
+      TOUCH_MEAS_OUT1: {description: the counter for touch pad 1, bitOffset: 0, bitWidth: 16, access: read-only}
+      TOUCH_MEAS_OUT0: {description: the counter for touch pad 0, bitOffset: 16, bitWidth: 16, access: read-only}
+  SAR_TOUCH_OUT2:
+    addressOffset: 0x74
+    access: read-only
+    fields:
+      TOUCH_MEAS_OUT3: {description: the counter for touch pad 3, bitOffset: 0, bitWidth: 16, access: read-only}
+      TOUCH_MEAS_OUT2: {description: the counter for touch pad 2, bitOffset: 16, bitWidth: 16, access: read-only}
+  SAR_TOUCH_OUT3:
+    addressOffset: 0x78
+    access: read-only
+    fields:
+      TOUCH_MEAS_OUT5: {description: the counter for touch pad 5, bitOffset: 0, bitWidth: 16, access: read-only}
+      TOUCH_MEAS_OUT4: {description: the counter for touch pad 4, bitOffset: 16, bitWidth: 16, access: read-only}
+  SAR_TOUCH_OUT4:
+    addressOffset: 0x7c
+    access: read-only
+    fields:
+      TOUCH_MEAS_OUT7: {description: the counter for touch pad 7, bitOffset: 0, bitWidth: 16, access: read-only}
+      TOUCH_MEAS_OUT6: {description: the counter for touch pad 6, bitOffset: 16, bitWidth: 16, access: read-only}
+  SAR_TOUCH_OUT5:
+    addressOffset: 0x80
+    access: read-only
+    fields:
+      TOUCH_MEAS_OUT9: {description: the counter for touch pad 9, bitOffset: 0, bitWidth: 16, access: read-only}
+      TOUCH_MEAS_OUT8: {description: the counter for touch pad 8, bitOffset: 16, bitWidth: 16, access: read-only}
+  SAR_TOUCH_CTRL2:
+    addressOffset: 0x84
+    resetValue: 0x400800
+    fields:
+      TOUCH_MEAS_EN: {description: "10-bit register to indicate which pads are \"touched\"", bitOffset: 0, bitWidth: 10, access: read-only}
+      TOUCH_MEAS_DONE: {description: fsm set 1 to indicate touch touch meas is done, bitOffset: 10, bitWidth: 1, access: read-only}
+      TOUCH_START_FSM_EN: {description: "1: TOUCH_START & TOUCH_XPD is controlled by touch fsm 0: TOUCH_START & TOUCH_XPD is controlled by registers", bitOffset: 11, bitWidth: 1, access: read-write}
+      TOUCH_START_EN: {description: "1: start touch fsm valid when reg_touch_start_force is set", bitOffset: 12, bitWidth: 1, access: read-write}
+      TOUCH_START_FORCE: {description: "1: to start touch fsm by SW 0: to start touch fsm by timer", bitOffset: 13, bitWidth: 1, access: read-write}
+      TOUCH_SLEEP_CYCLES: {description: sleep cycles for timer, bitOffset: 14, bitWidth: 16, access: read-write}
+      TOUCH_MEAS_EN_CLR: {description: to clear reg_touch_meas_en, bitOffset: 30, bitWidth: 1, access: write-only}
+  SAR_TOUCH_ENABLE:
+    addressOffset: 0x8c
+    resetValue: 0x3fffffff
+    fields:
+      TOUCH_PAD_WORKEN: {description: Bitmap defining the working set during the measurement., bitOffset: 0, bitWidth: 10, access: read-write}
+      TOUCH_PAD_OUTEN2: {description: "Bitmap defining SET2 for generating wakeup interrupt. SET2 is \"touched\" only if at least one of touch pad in SET2 is \"touched\".", bitOffset: 10, bitWidth: 10, access: read-write}
+      TOUCH_PAD_OUTEN1: {description: "Bitmap defining SET1 for generating wakeup interrupt. SET1 is \"touched\" only if at least one of touch pad in SET1 is \"touched\".", bitOffset: 20, bitWidth: 10, access: read-write}
+  SAR_READ_CTRL2:
+    addressOffset: 0x90
+    resetValue: 0x70902
+    fields:
+      SAR2_CLK_DIV: {description: clock divider, bitOffset: 0, bitWidth: 8, access: read-write}
+      SAR2_SAMPLE_CYCLE: {description: sample cycles for SAR ADC2, bitOffset: 8, bitWidth: 8, access: read-write}
+      SAR2_SAMPLE_BIT: {description: "00: for 9-bit width 01: for 10-bit width 10: for 11-bit width 11: for 12-bit width", bitOffset: 16, bitWidth: 2, access: read-write}
+      SAR2_CLK_GATED: {bitOffset: 18, bitWidth: 1, access: read-write}
+      SAR2_SAMPLE_NUM: {bitOffset: 19, bitWidth: 8, access: read-write}
+      SAR2_PWDET_FORCE: {bitOffset: 27, bitWidth: 1, access: read-write}
+      SAR2_DIG_FORCE: {description: "1: SAR ADC2 controlled by DIG ADC2 CTRL or PWDET CTRL 0: SAR ADC2 controlled by RTC ADC2 CTRL", bitOffset: 28, bitWidth: 1, access: read-write}
+      SAR2_DATA_INV: {description: Invert SAR ADC2 data, bitOffset: 29, bitWidth: 1, access: read-write}
+  SAR_MEAS_START2:
+    addressOffset: 0x94
+    fields:
+      MEAS2_DATA_SAR: {description: SAR ADC2 data, bitOffset: 0, bitWidth: 16, access: read-only}
+      MEAS2_DONE_SAR: {description: SAR ADC2 conversion done indication, bitOffset: 16, bitWidth: 1, access: read-only}
+      MEAS2_START_SAR: {description: "SAR ADC2 controller (in RTC) starts conversion only active when reg_meas2_start_force = 1", bitOffset: 17, bitWidth: 1, access: read-write}
+      MEAS2_START_FORCE: {description: "1: SAR ADC2 controller (in RTC) is started by SW 0: SAR ADC2 controller is started by ULP-coprocessor", bitOffset: 18, bitWidth: 1, access: read-write}
+      SAR2_EN_PAD: {description: "SAR ADC2 pad enable bitmap only active when reg_sar2_en_pad_force = 1", bitOffset: 19, bitWidth: 12, access: read-write}
+      SAR2_EN_PAD_FORCE: {description: "1: SAR ADC2 pad enable bitmap is controlled by SW 0: SAR ADC2 pad enable bitmap is controlled by ULP-coprocessor", bitOffset: 31, bitWidth: 1, access: read-write}
+  SAR_DAC_CTRL1:
+    addressOffset: 0x98
+    fields:
+      SW_FSTEP: {description: frequency step for CW generator can be used to adjust the frequency, bitOffset: 0, bitWidth: 16, access: read-write}
+      SW_TONE_EN: {description: "1: enable CW generator 0: disable CW generator", bitOffset: 16, bitWidth: 1, access: read-write}
+      DEBUG_BIT_SEL: {bitOffset: 17, bitWidth: 5, access: read-write}
+      DAC_DIG_FORCE: {description: "1: DAC1 & DAC2 use DMA 0: DAC1 & DAC2 do not use DMA", bitOffset: 22, bitWidth: 1, access: read-write}
+      DAC_CLK_FORCE_LOW: {description: "1: force PDAC_CLK to low", bitOffset: 23, bitWidth: 1, access: read-write}
+      DAC_CLK_FORCE_HIGH: {description: "1: force PDAC_CLK to high", bitOffset: 24, bitWidth: 1, access: read-write}
+      DAC_CLK_INV: {description: "1: invert PDAC_CLK", bitOffset: 25, bitWidth: 1, access: read-write}
+  SAR_DAC_CTRL2:
+    addressOffset: 0x9c
+    resetValue: 0x3000000
+    fields:
+      DAC_DC1: {description: DC offset for DAC1 CW generator, bitOffset: 0, bitWidth: 8, access: read-write}
+      DAC_DC2: {description: DC offset for DAC2 CW generator, bitOffset: 8, bitWidth: 8, access: read-write}
+      DAC_SCALE1: {description: "00: no scale 01: scale to 1/2 10: scale to 1/4 scale to 1/8", bitOffset: 16, bitWidth: 2, access: read-write}
+      DAC_SCALE2: {description: "00: no scale 01: scale to 1/2 10: scale to 1/4 scale to 1/8", bitOffset: 18, bitWidth: 2, access: read-write}
+      DAC_INV1: {description: "00: do not invert any bits 01: invert all bits 10: invert MSB 11: invert all bits except MSB", bitOffset: 20, bitWidth: 2, access: read-write}
+      DAC_INV2: {description: "00: do not invert any bits 01: invert all bits 10: invert MSB 11: invert all bits except MSB", bitOffset: 22, bitWidth: 2, access: read-write}
+      DAC_CW_EN1: {description: "1: to select CW generator as source to PDAC1_DAC[7:0] 0: to select register reg_pdac1_dac[7:0] as source to PDAC1_DAC[7:0]", bitOffset: 24, bitWidth: 1, access: read-write}
+      DAC_CW_EN2: {description: "1: to select CW generator as source to PDAC2_DAC[7:0] 0: to select register reg_pdac2_dac[7:0] as source to PDAC2_DAC[7:0]", bitOffset: 25, bitWidth: 1, access: read-write}
+  SAR_MEAS_CTRL2:
+    addressOffset: 0xa0
+    resetValue: 0x3
+    fields:
+      SAR1_DAC_XPD_FSM: {bitOffset: 0, bitWidth: 4, access: read-write}
+      SAR1_DAC_XPD_FSM_IDLE: {bitOffset: 4, bitWidth: 1, access: read-write}
+      XPD_SAR_AMP_FSM_IDLE: {bitOffset: 5, bitWidth: 1, access: read-write}
+      AMP_RST_FB_FSM_IDLE: {bitOffset: 6, bitWidth: 1, access: read-write}
+      AMP_SHORT_REF_FSM_IDLE: {bitOffset: 7, bitWidth: 1, access: read-write}
+      AMP_SHORT_REF_GND_FSM_IDLE: {bitOffset: 8, bitWidth: 1, access: read-write}
+      XPD_SAR_FSM_IDLE: {bitOffset: 9, bitWidth: 1, access: read-write}
+      SAR_RSTB_FSM_IDLE: {bitOffset: 10, bitWidth: 1, access: read-write}
+      SAR2_RSTB_FORCE: {bitOffset: 11, bitWidth: 2, access: read-write}
+      AMP_RST_FB_FORCE: {bitOffset: 13, bitWidth: 2, access: read-write}
+      AMP_SHORT_REF_FORCE: {bitOffset: 15, bitWidth: 2, access: read-write}
+      AMP_SHORT_REF_GND_FORCE: {bitOffset: 17, bitWidth: 2, access: read-write}
+  SAR_NOUSE:
+    addressOffset: 0xf8
+    fields:
+      SAR_NOUSE: {bitOffset: 0, bitWidth: 32, access: read-write}
+  SARDATE:
+    addressOffset: 0xfc
+    resetValue: 0x1605180
+    fields:
+      SAR_DATE: {bitOffset: 0, bitWidth: 28, access: read-write}

@@ -1,0 +1,293 @@
+# SPDX-License-Identifier: Apache-2.0
+# Made by tools/import_svd.py. Do not edit: corrections go into patches/.
+_add:
+  T0CONFIG:
+    addressOffset: 0x0
+    resetValue: 0x60002000
+    fields:
+      ALARM_EN: {description: When set alarm is enabled, bitOffset: 10, bitWidth: 1, access: read-write}
+      LEVEL_INT_EN: {description: When set level type interrupt will be generated during alarm, bitOffset: 11, bitWidth: 1, access: read-write}
+      EDGE_INT_EN: {description: When set edge type interrupt will be generated during alarm, bitOffset: 12, bitWidth: 1, access: read-write}
+      DIVIDER: {description: Timer 0 clock (T0_clk) prescale value., bitOffset: 13, bitWidth: 16, access: read-write}
+      AUTORELOAD: {description: When set timer 0 auto-reload at alarming is enabled, bitOffset: 29, bitWidth: 1, access: read-write}
+      INCREASE: {description: When set timer 0 time-base counter increment. When cleared timer 0 time-base counter decrement., bitOffset: 30, bitWidth: 1, access: read-write}
+      EN: {description: When set timer 0 time-base counter is enabled, bitOffset: 31, bitWidth: 1, access: read-write}
+  T0LO:
+    addressOffset: 0x4
+    access: read-only
+    fields:
+      LO: {description: Register to store timer 0 time-base counter current value lower 32 bits., bitOffset: 0, bitWidth: 32, access: read-only}
+  T0HI:
+    addressOffset: 0x8
+    access: read-only
+    fields:
+      HI: {description: Register to store timer 0 time-base counter current value higher 32 bits., bitOffset: 0, bitWidth: 32, access: read-only}
+  T0UPDATE:
+    addressOffset: 0xc
+    access: write-only
+    fields:
+      UPDATE: {description: Write any value will trigger a timer 0 time-base counter value update (timer 0 current value will be stored in registers above), bitOffset: 0, bitWidth: 32, access: write-only}
+  T0ALARMLO:
+    addressOffset: 0x10
+    fields:
+      ALARM_LO: {description: Timer 0 time-base counter value lower 32 bits that will trigger the alarm, bitOffset: 0, bitWidth: 32, access: read-write}
+  T0ALARMHI:
+    addressOffset: 0x14
+    fields:
+      ALARM_HI: {description: Timer 0 time-base counter value higher 32 bits that will trigger the alarm, bitOffset: 0, bitWidth: 32, access: read-write}
+  T0LOADLO:
+    addressOffset: 0x18
+    fields:
+      LOAD_LO: {description: Lower 32 bits of the value that will load into timer 0 time-base counter, bitOffset: 0, bitWidth: 32, access: read-write}
+  T0LOADHI:
+    addressOffset: 0x1c
+    fields:
+      LOAD_HI: {description: higher 32 bits of the value that will load into timer 0 time-base counter, bitOffset: 0, bitWidth: 32, access: read-write}
+  T0LOAD:
+    addressOffset: 0x20
+    access: write-only
+    fields:
+      LOAD: {description: Write any value will trigger timer 0 time-base counter reload, bitOffset: 0, bitWidth: 32, access: write-only}
+  T1CONFIG:
+    addressOffset: 0x24
+    resetValue: 0x60002000
+    fields:
+      ALARM_EN: {description: When set alarm is enabled, bitOffset: 10, bitWidth: 1, access: read-write}
+      LEVEL_INT_EN: {description: When set level type interrupt will be generated during alarm, bitOffset: 11, bitWidth: 1, access: read-write}
+      EDGE_INT_EN: {description: When set edge type interrupt will be generated during alarm, bitOffset: 12, bitWidth: 1, access: read-write}
+      DIVIDER: {description: Timer 1 clock (T1_clk) prescale value., bitOffset: 13, bitWidth: 16, access: read-write}
+      AUTORELOAD: {description: When set timer 1 auto-reload at alarming is enabled, bitOffset: 29, bitWidth: 1, access: read-write}
+      INCREASE: {description: When set timer 1 time-base counter increment. When cleared timer 1 time-base counter decrement., bitOffset: 30, bitWidth: 1, access: read-write}
+      EN: {description: When set timer 1 time-base counter is enabled, bitOffset: 31, bitWidth: 1, access: read-write}
+  T1LO:
+    addressOffset: 0x28
+    access: read-only
+    fields:
+      LO: {description: Register to store timer 1 time-base counter current value lower 32 bits., bitOffset: 0, bitWidth: 32, access: read-only}
+  T1HI:
+    addressOffset: 0x2c
+    access: read-only
+    fields:
+      HI: {description: Register to store timer 1 time-base counter current value higher 32 bits., bitOffset: 0, bitWidth: 32, access: read-only}
+  T1UPDATE:
+    addressOffset: 0x30
+    access: write-only
+    fields:
+      UPDATE: {description: Write any value will trigger a timer 1 time-base counter value update (timer 1 current value will be stored in registers above), bitOffset: 0, bitWidth: 32, access: write-only}
+  T1ALARMLO:
+    addressOffset: 0x34
+    fields:
+      ALARM_LO: {description: Timer 1 time-base counter value lower 32 bits that will trigger the alarm, bitOffset: 0, bitWidth: 32, access: read-write}
+  T1ALARMHI:
+    addressOffset: 0x38
+    fields:
+      ALARM_HI: {description: Timer 1 time-base counter value higher 32 bits that will trigger the alarm, bitOffset: 0, bitWidth: 32, access: read-write}
+  T1LOADLO:
+    addressOffset: 0x3c
+    fields:
+      LOAD_LO: {description: Lower 32 bits of the value that will load into timer 1 time-base counter, bitOffset: 0, bitWidth: 32, access: read-write}
+  T1LOADHI:
+    addressOffset: 0x40
+    fields:
+      LOAD_HI: {description: higher 32 bits of the value that will load into timer 1 time-base counter, bitOffset: 0, bitWidth: 32, access: read-write}
+  T1LOAD:
+    addressOffset: 0x44
+    access: write-only
+    fields:
+      LOAD: {description: Write any value will trigger timer 1 time-base counter reload, bitOffset: 0, bitWidth: 32, access: write-only}
+  WDTCONFIG0:
+    addressOffset: 0x48
+    resetValue: 0x4c000
+    fields:
+      WDT_FLASHBOOT_MOD_EN: {description: When set flash boot protection is enabled, bitOffset: 14, bitWidth: 1, access: read-write}
+      WDT_SYS_RESET_LENGTH: {description: "length of system reset selection. 0: 100ns 1: 200ns 2: 300ns 3: 400ns 4: 500ns 5: 800ns 6: 1.6us 7: 3.2us", bitOffset: 15, bitWidth: 3, access: read-write}
+      WDT_CPU_RESET_LENGTH: {description: "length of CPU reset selection. 0: 100ns 1: 200ns 2: 300ns 3: 400ns 4: 500ns 5: 800ns 6: 1.6us 7: 3.2us", bitOffset: 18, bitWidth: 3, access: read-write}
+      WDT_LEVEL_INT_EN: {description: When set level type interrupt generation is enabled, bitOffset: 21, bitWidth: 1, access: read-write}
+      WDT_EDGE_INT_EN: {description: When set edge type interrupt generation is enabled, bitOffset: 22, bitWidth: 1, access: read-write}
+      WDT_STG3: {description: "Stage 3 configuration. 0: off 1: interrupt 2: reset CPU 3: reset system", bitOffset: 23, bitWidth: 2, access: read-write}
+      WDT_STG2: {description: "Stage 2 configuration. 0: off 1: interrupt 2: reset CPU 3: reset system", bitOffset: 25, bitWidth: 2, access: read-write}
+      WDT_STG1: {description: "Stage 1 configuration. 0: off 1: interrupt 2: reset CPU 3: reset system", bitOffset: 27, bitWidth: 2, access: read-write}
+      WDT_STG0: {description: "Stage 0 configuration. 0: off 1: interrupt 2: reset CPU 3: reset system", bitOffset: 29, bitWidth: 2, access: read-write}
+      WDT_EN: {description: When set SWDT is enabled, bitOffset: 31, bitWidth: 1, access: read-write}
+  WDTCONFIG1:
+    addressOffset: 0x4c
+    resetValue: 0x10000
+    fields:
+      WDT_CLK_PRESCALE: {description: "SWDT clock prescale value. Period = 12.5ns * value stored in this register", bitOffset: 16, bitWidth: 16, access: read-write}
+  WDTCONFIG2:
+    addressOffset: 0x50
+    resetValue: 0x18cba80
+    fields:
+      WDT_STG0_HOLD: {description: Stage 0 timeout value in SWDT clock cycles, bitOffset: 0, bitWidth: 32, access: read-write}
+  WDTCONFIG3:
+    addressOffset: 0x54
+    resetValue: 0x7ffffff
+    fields:
+      WDT_STG1_HOLD: {description: Stage 1 timeout value in SWDT clock cycles, bitOffset: 0, bitWidth: 32, access: read-write}
+  WDTCONFIG4:
+    addressOffset: 0x58
+    resetValue: 0xfffff
+    fields:
+      WDT_STG2_HOLD: {description: Stage 2 timeout value in SWDT clock cycles, bitOffset: 0, bitWidth: 32, access: read-write}
+  WDTCONFIG5:
+    addressOffset: 0x5c
+    resetValue: 0xfffff
+    fields:
+      WDT_STG3_HOLD: {description: Stage 3 timeout value in SWDT clock cycles, bitOffset: 0, bitWidth: 32, access: read-write}
+  WDTFEED:
+    addressOffset: 0x60
+    access: write-only
+    fields:
+      WDT_FEED: {description: Write any value will feed SWDT, bitOffset: 0, bitWidth: 32, access: write-only}
+  WDTWPROTECT:
+    addressOffset: 0x64
+    resetValue: 0x50d83aa1
+    fields:
+      WDT_WKEY: {description: If change its value from default then write protection is on., bitOffset: 0, bitWidth: 32, access: read-write}
+  RTCCALICFG:
+    addressOffset: 0x68
+    resetValue: 0x13000
+    fields:
+      RTC_CALI_START_CYCLING: {bitOffset: 12, bitWidth: 1, access: read-write}
+      RTC_CALI_CLK_SEL: {bitOffset: 13, bitWidth: 2, access: read-write}
+      RTC_CALI_RDY: {bitOffset: 15, bitWidth: 1, access: read-only}
+      RTC_CALI_MAX: {bitOffset: 16, bitWidth: 15, access: read-write}
+      RTC_CALI_START: {bitOffset: 31, bitWidth: 1, access: read-write}
+  RTCCALICFG1:
+    addressOffset: 0x6c
+    access: read-only
+    fields:
+      RTC_CALI_VALUE: {bitOffset: 7, bitWidth: 25, access: read-only}
+  LACTCONFIG:
+    addressOffset: 0x70
+    resetValue: 0x60002300
+    fields:
+      LACT_RTC_ONLY: {bitOffset: 7, bitWidth: 1, access: read-write}
+      LACT_CPST_EN: {bitOffset: 8, bitWidth: 1, access: read-write}
+      LACT_LAC_EN: {bitOffset: 9, bitWidth: 1, access: read-write}
+      LACT_ALARM_EN: {bitOffset: 10, bitWidth: 1, access: read-write}
+      LACT_LEVEL_INT_EN: {bitOffset: 11, bitWidth: 1, access: read-write}
+      LACT_EDGE_INT_EN: {bitOffset: 12, bitWidth: 1, access: read-write}
+      LACT_DIVIDER: {bitOffset: 13, bitWidth: 16, access: read-write}
+      LACT_AUTORELOAD: {bitOffset: 29, bitWidth: 1, access: read-write}
+      LACT_INCREASE: {bitOffset: 30, bitWidth: 1, access: read-write}
+      LACT_EN: {bitOffset: 31, bitWidth: 1, access: read-write}
+  LACTRTC:
+    addressOffset: 0x74
+    fields:
+      LACT_RTC_STEP_LEN: {bitOffset: 6, bitWidth: 26, access: read-write}
+  LACTLO:
+    addressOffset: 0x78
+    access: read-only
+    fields:
+      LACT_LO: {bitOffset: 0, bitWidth: 32, access: read-only}
+  LACTHI:
+    addressOffset: 0x7c
+    access: read-only
+    fields:
+      LACT_HI: {bitOffset: 0, bitWidth: 32, access: read-only}
+  LACTUPDATE:
+    addressOffset: 0x80
+    access: write-only
+    fields:
+      LACT_UPDATE: {bitOffset: 0, bitWidth: 32, access: write-only}
+  LACTALARMLO:
+    addressOffset: 0x84
+    fields:
+      LACT_ALARM_LO: {bitOffset: 0, bitWidth: 32, access: read-write}
+  LACTALARMHI:
+    addressOffset: 0x88
+    fields:
+      LACT_ALARM_HI: {bitOffset: 0, bitWidth: 32, access: read-write}
+  LACTLOADLO:
+    addressOffset: 0x8c
+    fields:
+      LACT_LOAD_LO: {bitOffset: 0, bitWidth: 32, access: read-write}
+  LACTLOADHI:
+    addressOffset: 0x90
+    fields:
+      LACT_LOAD_HI: {bitOffset: 0, bitWidth: 32, access: read-write}
+  LACTLOAD:
+    addressOffset: 0x94
+    access: write-only
+    fields:
+      LACT_LOAD: {bitOffset: 0, bitWidth: 32, access: write-only}
+  INT_ENA_TIMERS:
+    addressOffset: 0x98
+    fields:
+      T0_INT_ENA: {description: interrupt when timer0 alarm, bitOffset: 0, bitWidth: 1, access: read-write}
+      T1_INT_ENA: {description: interrupt when timer1 alarm, bitOffset: 1, bitWidth: 1, access: read-write}
+      WDT_INT_ENA: {description: Interrupt when an interrupt stage timeout, bitOffset: 2, bitWidth: 1, access: read-write}
+      LACT_INT_ENA: {bitOffset: 3, bitWidth: 1, access: read-write}
+  INT_RAW_TIMERS:
+    addressOffset: 0x9c
+    access: read-only
+    fields:
+      T0_INT_RAW: {description: interrupt when timer0 alarm, bitOffset: 0, bitWidth: 1, access: read-only}
+      T1_INT_RAW: {description: interrupt when timer1 alarm, bitOffset: 1, bitWidth: 1, access: read-only}
+      WDT_INT_RAW: {description: Interrupt when an interrupt stage timeout, bitOffset: 2, bitWidth: 1, access: read-only}
+      LACT_INT_RAW: {bitOffset: 3, bitWidth: 1, access: read-only}
+  INT_ST_TIMERS:
+    addressOffset: 0xa0
+    access: read-only
+    fields:
+      T0_INT_ST: {description: interrupt when timer0 alarm, bitOffset: 0, bitWidth: 1, access: read-only}
+      T1_INT_ST: {description: interrupt when timer1 alarm, bitOffset: 1, bitWidth: 1, access: read-only}
+      WDT_INT_ST: {description: Interrupt when an interrupt stage timeout, bitOffset: 2, bitWidth: 1, access: read-only}
+      LACT_INT_ST: {bitOffset: 3, bitWidth: 1, access: read-only}
+  INT_CLR_TIMERS:
+    addressOffset: 0xa4
+    access: write-only
+    fields:
+      T0_INT_CLR: {description: interrupt when timer0 alarm, bitOffset: 0, bitWidth: 1, access: write-only}
+      T1_INT_CLR: {description: interrupt when timer1 alarm, bitOffset: 1, bitWidth: 1, access: write-only}
+      WDT_INT_CLR: {description: Interrupt when an interrupt stage timeout, bitOffset: 2, bitWidth: 1, access: write-only}
+      LACT_INT_CLR: {bitOffset: 3, bitWidth: 1, access: write-only}
+  NTIMERS_DATE:
+    addressOffset: 0xf8
+    resetValue: 0x1604290
+    fields:
+      NTIMERS_DATE: {description: Version of this regfile, bitOffset: 0, bitWidth: 28, access: read-write}
+  TIMGCLK:
+    addressOffset: 0xfc
+    fields:
+      CLK_EN: {description: Force clock enable for this regfile, bitOffset: 31, bitWidth: 1, access: read-write}
+WDTCONFIG0:
+  WDT_SYS_RESET_LENGTH:
+    NS100: [0, "100ns"]
+    NS200: [1, "200ns"]
+    NS300: [2, "300ns"]
+    NS400: [3, "400ns"]
+    NS500: [4, "500ns"]
+    NS800: [5, "800ns"]
+    NS1600: [6, "1.6us"]
+    NS3200: [7, "3.2us"]
+  WDT_CPU_RESET_LENGTH:
+    NS100: [0, "100ns"]
+    NS200: [1, "200ns"]
+    NS300: [2, "300ns"]
+    NS400: [3, "400ns"]
+    NS500: [4, "500ns"]
+    NS800: [5, "800ns"]
+    NS1600: [6, "1.6us"]
+    NS3200: [7, "3.2us"]
+  WDT_STG3:
+    "OFF": [0, "Off"]
+    INTERRUPT: [1, Interrupt]
+    RESET: [2, Reset CPU]
+    RESET_SYS: [3, Reset system]
+  WDT_STG2:
+    "OFF": [0, "Off"]
+    INTERRUPT: [1, Interrupt]
+    RESET: [2, Reset CPU]
+    RESET_SYS: [3, Reset system]
+  WDT_STG1:
+    "OFF": [0, "Off"]
+    INTERRUPT: [1, Interrupt]
+    RESET: [2, Reset CPU]
+    RESET_SYS: [3, Reset system]
+  WDT_STG0:
+    "OFF": [0, "Off"]
+    INTERRUPT: [1, Interrupt]
+    RESET: [2, Reset CPU]
+    RESET_SYS: [3, Reset system]

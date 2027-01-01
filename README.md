@@ -11,6 +11,7 @@ for those whose vendor publishes no SVD. Register packages in Ada are generated 
 | `cortexm` | the processors Cortex-M0+, M4, M7 and M33 | by hand, after the C headers of Arm |
 | `nrf52` | nRF52832, nRF52833 and nRF52840 | the SVDs in nrfx of Nordic |
 | `nxp` | MKL26Z4, MK20D7, MK64F12, MK66F18 and MIMXRT1062: the chips of the Teensy LC, 3.1/3.2, 3.5, 3.6 and 4.0/4.1 | the SVDs of NXP |
+| `esp` | ESP8266, ESP32, ESP32-S3 and ESP32-C3 | the [SVDs of Espressif](https://github.com/espressif/svd), the ESP8266 by hand |
 | `rp` | RP2040 and RP2350 | the SVDs in the SDK of Raspberry Pi |
 | `stm32` | STM32F401, F407, F411 and F446 | the SVDs of ST with the corrections of [stm32-rs](https://github.com/stm32-rs/stm32-rs) |
 | `samd` | 46: SAMD21 (A, B and D), SAMD51, SAME51, SAME53 and SAME54 | the SVDs in the packs of Microchip |
@@ -115,6 +116,16 @@ compares the registers, vectors, memories and signatures with the headers of
 register in both directions. For those with UPDI it only compares the masks that both know by the same
 name. `avr/differences.txt` has the differences that are known, and who is right. A new difference
 fails, and so does one that no longer exists.
+
+For the ESP32, ESP32-S3 and ESP32-C3, CI compares the registers, the bits and names of their fields, access, reset
+values and interrupts in both directions with the headers of [ESP-IDF](https://github.com/espressif/esp-idf). Both come
+from Espressif, but not from the same state of the design. `esp/differences.txt` has what remains, and why, as far as
+the two tell. For the accelerators the headers have only addresses, and for TWAI and Ethernet neither access nor
+reset values. `esp/patches` has, from the same headers, what the SVDs lack: the tables of the flash cache, the bus to
+the PLL, flags that are cleared by writing 1, and the peripheral of each interrupt. The radio is not described.
+Nothing compares the ESP8266. Espressif has no SVD for it, and part of its headers may be used only for
+the chips of Espressif, so `esp/additions/esp8266.yaml` has only names and numbers from there, and says where the
+rest is from. The radio, DMA, I2S, SDIO, RTC and fuses are left out.
 
 For the RPs, CI does the same with the SVDs of the vendor, and compares every register, field, value,
 access, reset value and interrupt with the C headers of the
@@ -232,6 +243,9 @@ Apache-2.0, see `LICENSE`, except where the table says something else. Sources o
 | `cortexm` | CMSIS_6 of Arm, and a few fields from packs of Microchip, versions and SHA-256 in `cortexm/sources.json`. Names and positions of the bits of ACTLR in the Cortex-M33 after the SVD of the RP2350 (BSD-3-Clause) | Apache-2.0 |
 | `nrf52` | nrfx of Nordic, commit and SHA-256 in `nrf52/sources.json` | BSD-3-Clause, see `nrf52/LICENSE` |
 | `nxp` | SVDs of NXP from [mcux-soc-svd](https://github.com/nxp-mcuxpresso/mcux-soc-svd) (MIMXRT1062) and the mirror [cmsis-svd-data](https://github.com/cmsis-svd/cmsis-svd-data) (the others), commits and SHA-256 in `nxp/sources.json` | BSD-3-Clause, see `nxp/LICENSE` and below |
+| `esp/peripherals`, `esp/devices` | SVDs of Espressif, commit and SHA-256 in `esp/sources.json` | Apache-2.0 |
+| `esp/additions` | written by hand; names, addresses and bits after ESP8266_RTOS_SDK, esp-rs and teatime-os, commits in `esp/sources.json` | Apache-2.0 |
+| `esp/patches` | headers of ESP-IDF, commit in `esp/sources.json` | Apache-2.0 |
 | `rp` | pico-sdk of Raspberry Pi, commit and SHA-256 in `rp/sources.json` | BSD-3-Clause, see `rp/LICENSE` |
 | `stm32` | SVDs of ST, corrected by stm32-rs (MIT or Apache-2.0), commit in `stm32/sources.json` | Apache-2.0 |
 | `samd` | SAMD21_DFP, SAMD51_DFP, SAME51_DFP, SAME53_DFP and SAME54_DFP of Microchip, versions and SHA-256 in `samd/sources.json`; patches after what the header of each file names | Apache-2.0 |

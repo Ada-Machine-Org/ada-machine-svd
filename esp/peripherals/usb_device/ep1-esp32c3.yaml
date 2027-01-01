@@ -1,0 +1,207 @@
+# SPDX-License-Identifier: Apache-2.0
+# Made by tools/import_svd.py. Do not edit: corrections go into patches/.
+_add:
+  EP1:
+    description: USB_DEVICE_EP1_REG.
+    addressOffset: 0x0
+    fields:
+      RDWR_BYTE: {description: "Write and read byte data to/from UART Tx/Rx FIFO through this field. When USB_DEVICE_SERIAL_IN_EMPTY_INT is set, then user can write data (up to 64 bytes) into UART Tx FIFO. When USB_DEVICE_SERIAL_OUT_RECV_PKT_INT is set, user can check USB_DEVICE_OUT_EP1_WR_ADDR USB_DEVICE_OUT_EP0_RD_ADDR to know how many data is received, then read data from UART Rx FIFO.", bitOffset: 0, bitWidth: 8, access: read-write}
+  EP1_CONF:
+    description: USB_DEVICE_EP1_CONF_REG.
+    addressOffset: 0x4
+    resetValue: 0x2
+    fields:
+      WR_DONE: {description: Set this bit to indicate writing byte data to UART Tx FIFO is done., bitOffset: 0, bitWidth: 1, access: write-only}
+      SERIAL_IN_EP_DATA_FREE: {description: "1'b1: Indicate UART Tx FIFO is not full and can write data into in. After writing USB_DEVICE_WR_DONE, this bit would be 0 until data in UART Tx FIFO is read by USB Host.", bitOffset: 1, bitWidth: 1, access: read-only}
+      SERIAL_OUT_EP_DATA_AVAIL: {description: "1'b1: Indicate there is data in UART Rx FIFO.", bitOffset: 2, bitWidth: 1, access: read-only}
+  INT_RAW:
+    description: USB_DEVICE_INT_RAW_REG.
+    addressOffset: 0x8
+    resetValue: 0x8
+    fields:
+      JTAG_IN_FLUSH_INT_RAW: {description: The raw interrupt bit turns to high level when flush cmd is received for IN endpoint 2 of JTAG., bitOffset: 0, bitWidth: 1, access: read-write}
+      SOF_INT_RAW: {description: The raw interrupt bit turns to high level when SOF frame is received., bitOffset: 1, bitWidth: 1, access: read-write}
+      SERIAL_OUT_RECV_PKT_INT_RAW: {description: The raw interrupt bit turns to high level when Serial Port OUT Endpoint received one packet., bitOffset: 2, bitWidth: 1, access: read-write}
+      SERIAL_IN_EMPTY_INT_RAW: {description: The raw interrupt bit turns to high level when Serial Port IN Endpoint is empty., bitOffset: 3, bitWidth: 1, access: read-write}
+      PID_ERR_INT_RAW: {description: The raw interrupt bit turns to high level when pid error is detected., bitOffset: 4, bitWidth: 1, access: read-write}
+      CRC5_ERR_INT_RAW: {description: The raw interrupt bit turns to high level when CRC5 error is detected., bitOffset: 5, bitWidth: 1, access: read-write}
+      CRC16_ERR_INT_RAW: {description: The raw interrupt bit turns to high level when CRC16 error is detected., bitOffset: 6, bitWidth: 1, access: read-write}
+      STUFF_ERR_INT_RAW: {description: The raw interrupt bit turns to high level when stuff error is detected., bitOffset: 7, bitWidth: 1, access: read-write}
+      IN_TOKEN_REC_IN_EP1_INT_RAW: {description: The raw interrupt bit turns to high level when IN token for IN endpoint 1 is received., bitOffset: 8, bitWidth: 1, access: read-write}
+      USB_BUS_RESET_INT_RAW: {description: The raw interrupt bit turns to high level when usb bus reset is detected., bitOffset: 9, bitWidth: 1, access: read-write}
+      OUT_EP1_ZERO_PAYLOAD_INT_RAW: {description: The raw interrupt bit turns to high level when OUT endpoint 1 received packet with zero palyload., bitOffset: 10, bitWidth: 1, access: read-write}
+      OUT_EP2_ZERO_PAYLOAD_INT_RAW: {description: The raw interrupt bit turns to high level when OUT endpoint 2 received packet with zero palyload., bitOffset: 11, bitWidth: 1, access: read-write}
+  INT_ST:
+    description: USB_DEVICE_INT_ST_REG.
+    addressOffset: 0xc
+    access: read-only
+    fields:
+      JTAG_IN_FLUSH_INT_ST: {description: The raw interrupt status bit for the USB_DEVICE_JTAG_IN_FLUSH_INT interrupt., bitOffset: 0, bitWidth: 1, access: read-only}
+      SOF_INT_ST: {description: The raw interrupt status bit for the USB_DEVICE_SOF_INT interrupt., bitOffset: 1, bitWidth: 1, access: read-only}
+      SERIAL_OUT_RECV_PKT_INT_ST: {description: The raw interrupt status bit for the USB_DEVICE_SERIAL_OUT_RECV_PKT_INT interrupt., bitOffset: 2, bitWidth: 1, access: read-only}
+      SERIAL_IN_EMPTY_INT_ST: {description: The raw interrupt status bit for the USB_DEVICE_SERIAL_IN_EMPTY_INT interrupt., bitOffset: 3, bitWidth: 1, access: read-only}
+      PID_ERR_INT_ST: {description: The raw interrupt status bit for the USB_DEVICE_PID_ERR_INT interrupt., bitOffset: 4, bitWidth: 1, access: read-only}
+      CRC5_ERR_INT_ST: {description: The raw interrupt status bit for the USB_DEVICE_CRC5_ERR_INT interrupt., bitOffset: 5, bitWidth: 1, access: read-only}
+      CRC16_ERR_INT_ST: {description: The raw interrupt status bit for the USB_DEVICE_CRC16_ERR_INT interrupt., bitOffset: 6, bitWidth: 1, access: read-only}
+      STUFF_ERR_INT_ST: {description: The raw interrupt status bit for the USB_DEVICE_STUFF_ERR_INT interrupt., bitOffset: 7, bitWidth: 1, access: read-only}
+      IN_TOKEN_REC_IN_EP1_INT_ST: {description: The raw interrupt status bit for the USB_DEVICE_IN_TOKEN_REC_IN_EP1_INT interrupt., bitOffset: 8, bitWidth: 1, access: read-only}
+      USB_BUS_RESET_INT_ST: {description: The raw interrupt status bit for the USB_DEVICE_USB_BUS_RESET_INT interrupt., bitOffset: 9, bitWidth: 1, access: read-only}
+      OUT_EP1_ZERO_PAYLOAD_INT_ST: {description: The raw interrupt status bit for the USB_DEVICE_OUT_EP1_ZERO_PAYLOAD_INT interrupt., bitOffset: 10, bitWidth: 1, access: read-only}
+      OUT_EP2_ZERO_PAYLOAD_INT_ST: {description: The raw interrupt status bit for the USB_DEVICE_OUT_EP2_ZERO_PAYLOAD_INT interrupt., bitOffset: 11, bitWidth: 1, access: read-only}
+  INT_ENA:
+    description: USB_DEVICE_INT_ENA_REG.
+    addressOffset: 0x10
+    fields:
+      JTAG_IN_FLUSH_INT_ENA: {description: The interrupt enable bit for the USB_DEVICE_JTAG_IN_FLUSH_INT interrupt., bitOffset: 0, bitWidth: 1, access: read-write}
+      SOF_INT_ENA: {description: The interrupt enable bit for the USB_DEVICE_SOF_INT interrupt., bitOffset: 1, bitWidth: 1, access: read-write}
+      SERIAL_OUT_RECV_PKT_INT_ENA: {description: The interrupt enable bit for the USB_DEVICE_SERIAL_OUT_RECV_PKT_INT interrupt., bitOffset: 2, bitWidth: 1, access: read-write}
+      SERIAL_IN_EMPTY_INT_ENA: {description: The interrupt enable bit for the USB_DEVICE_SERIAL_IN_EMPTY_INT interrupt., bitOffset: 3, bitWidth: 1, access: read-write}
+      PID_ERR_INT_ENA: {description: The interrupt enable bit for the USB_DEVICE_PID_ERR_INT interrupt., bitOffset: 4, bitWidth: 1, access: read-write}
+      CRC5_ERR_INT_ENA: {description: The interrupt enable bit for the USB_DEVICE_CRC5_ERR_INT interrupt., bitOffset: 5, bitWidth: 1, access: read-write}
+      CRC16_ERR_INT_ENA: {description: The interrupt enable bit for the USB_DEVICE_CRC16_ERR_INT interrupt., bitOffset: 6, bitWidth: 1, access: read-write}
+      STUFF_ERR_INT_ENA: {description: The interrupt enable bit for the USB_DEVICE_STUFF_ERR_INT interrupt., bitOffset: 7, bitWidth: 1, access: read-write}
+      IN_TOKEN_REC_IN_EP1_INT_ENA: {description: The interrupt enable bit for the USB_DEVICE_IN_TOKEN_REC_IN_EP1_INT interrupt., bitOffset: 8, bitWidth: 1, access: read-write}
+      USB_BUS_RESET_INT_ENA: {description: The interrupt enable bit for the USB_DEVICE_USB_BUS_RESET_INT interrupt., bitOffset: 9, bitWidth: 1, access: read-write}
+      OUT_EP1_ZERO_PAYLOAD_INT_ENA: {description: The interrupt enable bit for the USB_DEVICE_OUT_EP1_ZERO_PAYLOAD_INT interrupt., bitOffset: 10, bitWidth: 1, access: read-write}
+      OUT_EP2_ZERO_PAYLOAD_INT_ENA: {description: The interrupt enable bit for the USB_DEVICE_OUT_EP2_ZERO_PAYLOAD_INT interrupt., bitOffset: 11, bitWidth: 1, access: read-write}
+  INT_CLR:
+    description: USB_DEVICE_INT_CLR_REG.
+    addressOffset: 0x14
+    access: write-only
+    fields:
+      JTAG_IN_FLUSH_INT_CLR: {description: Set this bit to clear the USB_DEVICE_JTAG_IN_FLUSH_INT interrupt., bitOffset: 0, bitWidth: 1, access: write-only}
+      SOF_INT_CLR: {description: Set this bit to clear the USB_DEVICE_JTAG_SOF_INT interrupt., bitOffset: 1, bitWidth: 1, access: write-only}
+      SERIAL_OUT_RECV_PKT_INT_CLR: {description: Set this bit to clear the USB_DEVICE_SERIAL_OUT_RECV_PKT_INT interrupt., bitOffset: 2, bitWidth: 1, access: write-only}
+      SERIAL_IN_EMPTY_INT_CLR: {description: Set this bit to clear the USB_DEVICE_SERIAL_IN_EMPTY_INT interrupt., bitOffset: 3, bitWidth: 1, access: write-only}
+      PID_ERR_INT_CLR: {description: Set this bit to clear the USB_DEVICE_PID_ERR_INT interrupt., bitOffset: 4, bitWidth: 1, access: write-only}
+      CRC5_ERR_INT_CLR: {description: Set this bit to clear the USB_DEVICE_CRC5_ERR_INT interrupt., bitOffset: 5, bitWidth: 1, access: write-only}
+      CRC16_ERR_INT_CLR: {description: Set this bit to clear the USB_DEVICE_CRC16_ERR_INT interrupt., bitOffset: 6, bitWidth: 1, access: write-only}
+      STUFF_ERR_INT_CLR: {description: Set this bit to clear the USB_DEVICE_STUFF_ERR_INT interrupt., bitOffset: 7, bitWidth: 1, access: write-only}
+      IN_TOKEN_REC_IN_EP1_INT_CLR: {description: Set this bit to clear the USB_DEVICE_IN_TOKEN_IN_EP1_INT interrupt., bitOffset: 8, bitWidth: 1, access: write-only}
+      USB_BUS_RESET_INT_CLR: {description: Set this bit to clear the USB_DEVICE_USB_BUS_RESET_INT interrupt., bitOffset: 9, bitWidth: 1, access: write-only}
+      OUT_EP1_ZERO_PAYLOAD_INT_CLR: {description: Set this bit to clear the USB_DEVICE_OUT_EP1_ZERO_PAYLOAD_INT interrupt., bitOffset: 10, bitWidth: 1, access: write-only}
+      OUT_EP2_ZERO_PAYLOAD_INT_CLR: {description: Set this bit to clear the USB_DEVICE_OUT_EP2_ZERO_PAYLOAD_INT interrupt., bitOffset: 11, bitWidth: 1, access: write-only}
+  CONF0:
+    description: USB_DEVICE_CONF0_REG.
+    addressOffset: 0x18
+    resetValue: 0x4200
+    fields:
+      PHY_SEL: {description: Select internal/external PHY, bitOffset: 0, bitWidth: 1, access: read-write}
+      EXCHG_PINS_OVERRIDE: {description: "Enable software control USB D+ D- exchange", bitOffset: 1, bitWidth: 1, access: read-write}
+      EXCHG_PINS: {description: "USB D+ D- exchange", bitOffset: 2, bitWidth: 1, access: read-write}
+      VREFH: {description: "Control single-end input high threshold,1.76V to 2V, step 80mV", bitOffset: 3, bitWidth: 2, access: read-write}
+      VREFL: {description: "Control single-end input low threshold,0.8V to 1.04V, step 80mV", bitOffset: 5, bitWidth: 2, access: read-write}
+      VREF_OVERRIDE: {description: Enable software control input threshold, bitOffset: 7, bitWidth: 1, access: read-write}
+      PAD_PULL_OVERRIDE: {description: "Enable software control USB D+ D- pullup pulldown", bitOffset: 8, bitWidth: 1, access: read-write}
+      DP_PULLUP: {description: "Control USB D+ pull up.", bitOffset: 9, bitWidth: 1, access: read-write}
+      DP_PULLDOWN: {description: "Control USB D+ pull down.", bitOffset: 10, bitWidth: 1, access: read-write}
+      DM_PULLUP: {description: Control USB D- pull up., bitOffset: 11, bitWidth: 1, access: read-write}
+      DM_PULLDOWN: {description: Control USB D- pull down., bitOffset: 12, bitWidth: 1, access: read-write}
+      PULLUP_VALUE: {description: Control pull up value., bitOffset: 13, bitWidth: 1, access: read-write}
+      USB_PAD_ENABLE: {description: Enable USB pad function., bitOffset: 14, bitWidth: 1, access: read-write}
+  TEST:
+    description: USB_DEVICE_TEST_REG.
+    addressOffset: 0x1c
+    fields:
+      ENABLE: {description: Enable test of the USB pad, bitOffset: 0, bitWidth: 1, access: read-write}
+      USB_OE: {description: USB pad oen in test, bitOffset: 1, bitWidth: 1, access: read-write}
+      TX_DP: {description: "USB D+ tx value in test", bitOffset: 2, bitWidth: 1, access: read-write}
+      TX_DM: {description: USB D- tx value in test, bitOffset: 3, bitWidth: 1, access: read-write}
+  JFIFO_ST:
+    description: USB_DEVICE_JFIFO_ST_REG.
+    addressOffset: 0x20
+    resetValue: 0x44
+    fields:
+      IN_FIFO_CNT: {description: JTAT in fifo counter., bitOffset: 0, bitWidth: 2, access: read-only}
+      IN_FIFO_EMPTY: {description: "1: JTAG in fifo is empty.", bitOffset: 2, bitWidth: 1, access: read-only}
+      IN_FIFO_FULL: {description: "1: JTAG in fifo is full.", bitOffset: 3, bitWidth: 1, access: read-only}
+      OUT_FIFO_CNT: {description: JTAT out fifo counter., bitOffset: 4, bitWidth: 2, access: read-only}
+      OUT_FIFO_EMPTY: {description: "1: JTAG out fifo is empty.", bitOffset: 6, bitWidth: 1, access: read-only}
+      OUT_FIFO_FULL: {description: "1: JTAG out fifo is full.", bitOffset: 7, bitWidth: 1, access: read-only}
+      IN_FIFO_RESET: {description: Write 1 to reset JTAG in fifo., bitOffset: 8, bitWidth: 1, access: read-write}
+      OUT_FIFO_RESET: {description: Write 1 to reset JTAG out fifo., bitOffset: 9, bitWidth: 1, access: read-write}
+  FRAM_NUM:
+    description: USB_DEVICE_FRAM_NUM_REG.
+    addressOffset: 0x24
+    access: read-only
+    fields:
+      SOF_FRAME_INDEX: {description: Frame index of received SOF frame., bitOffset: 0, bitWidth: 11, access: read-only}
+  IN_EP0_ST:
+    description: USB_DEVICE_IN_EP0_ST_REG.
+    addressOffset: 0x28
+    access: read-only
+    resetValue: 0x1
+    fields:
+      IN_EP0_STATE: {description: State of IN Endpoint 0., bitOffset: 0, bitWidth: 2, access: read-only}
+      IN_EP0_WR_ADDR: {description: Write data address of IN endpoint 0., bitOffset: 2, bitWidth: 7, access: read-only}
+      IN_EP0_RD_ADDR: {description: Read data address of IN endpoint 0., bitOffset: 9, bitWidth: 7, access: read-only}
+  IN_EP1_ST:
+    description: USB_DEVICE_IN_EP1_ST_REG.
+    addressOffset: 0x2c
+    access: read-only
+    resetValue: 0x1
+    fields:
+      IN_EP1_STATE: {description: State of IN Endpoint 1., bitOffset: 0, bitWidth: 2, access: read-only}
+      IN_EP1_WR_ADDR: {description: Write data address of IN endpoint 1., bitOffset: 2, bitWidth: 7, access: read-only}
+      IN_EP1_RD_ADDR: {description: Read data address of IN endpoint 1., bitOffset: 9, bitWidth: 7, access: read-only}
+  IN_EP2_ST:
+    description: USB_DEVICE_IN_EP2_ST_REG.
+    addressOffset: 0x30
+    access: read-only
+    resetValue: 0x1
+    fields:
+      IN_EP2_STATE: {description: State of IN Endpoint 2., bitOffset: 0, bitWidth: 2, access: read-only}
+      IN_EP2_WR_ADDR: {description: Write data address of IN endpoint 2., bitOffset: 2, bitWidth: 7, access: read-only}
+      IN_EP2_RD_ADDR: {description: Read data address of IN endpoint 2., bitOffset: 9, bitWidth: 7, access: read-only}
+  IN_EP3_ST:
+    description: USB_DEVICE_IN_EP3_ST_REG.
+    addressOffset: 0x34
+    access: read-only
+    resetValue: 0x1
+    fields:
+      IN_EP3_STATE: {description: State of IN Endpoint 3., bitOffset: 0, bitWidth: 2, access: read-only}
+      IN_EP3_WR_ADDR: {description: Write data address of IN endpoint 3., bitOffset: 2, bitWidth: 7, access: read-only}
+      IN_EP3_RD_ADDR: {description: Read data address of IN endpoint 3., bitOffset: 9, bitWidth: 7, access: read-only}
+  OUT_EP0_ST:
+    description: USB_DEVICE_OUT_EP0_ST_REG.
+    addressOffset: 0x38
+    access: read-only
+    fields:
+      OUT_EP0_STATE: {description: State of OUT Endpoint 0., bitOffset: 0, bitWidth: 2, access: read-only}
+      OUT_EP0_WR_ADDR: {description: "Write data address of OUT endpoint 0. When USB_DEVICE_SERIAL_OUT_RECV_PKT_INT is detected, there are USB_DEVICE_OUT_EP0_WR_ADDR-2 bytes data in OUT EP0.", bitOffset: 2, bitWidth: 7, access: read-only}
+      OUT_EP0_RD_ADDR: {description: Read data address of OUT endpoint 0., bitOffset: 9, bitWidth: 7, access: read-only}
+  OUT_EP1_ST:
+    description: USB_DEVICE_OUT_EP1_ST_REG.
+    addressOffset: 0x3c
+    access: read-only
+    fields:
+      OUT_EP1_STATE: {description: State of OUT Endpoint 1., bitOffset: 0, bitWidth: 2, access: read-only}
+      OUT_EP1_WR_ADDR: {description: "Write data address of OUT endpoint 1. When USB_DEVICE_SERIAL_OUT_RECV_PKT_INT is detected, there are USB_DEVICE_OUT_EP1_WR_ADDR-2 bytes data in OUT EP1.", bitOffset: 2, bitWidth: 7, access: read-only}
+      OUT_EP1_RD_ADDR: {description: Read data address of OUT endpoint 1., bitOffset: 9, bitWidth: 7, access: read-only}
+      OUT_EP1_REC_DATA_CNT: {description: Data count in OUT endpoint 1 when one packet is received., bitOffset: 16, bitWidth: 7, access: read-only}
+  OUT_EP2_ST:
+    description: USB_DEVICE_OUT_EP2_ST_REG.
+    addressOffset: 0x40
+    access: read-only
+    fields:
+      OUT_EP2_STATE: {description: State of OUT Endpoint 2., bitOffset: 0, bitWidth: 2, access: read-only}
+      OUT_EP2_WR_ADDR: {description: "Write data address of OUT endpoint 2. When USB_DEVICE_SERIAL_OUT_RECV_PKT_INT is detected, there are USB_DEVICE_OUT_EP2_WR_ADDR-2 bytes data in OUT EP2.", bitOffset: 2, bitWidth: 7, access: read-only}
+      OUT_EP2_RD_ADDR: {description: Read data address of OUT endpoint 2., bitOffset: 9, bitWidth: 7, access: read-only}
+  MISC_CONF:
+    description: USB_DEVICE_MISC_CONF_REG.
+    addressOffset: 0x44
+    fields:
+      CLK_EN: {description: "1'h1: Force clock on for register. 1'h0: Support clock only when application writes registers.", bitOffset: 0, bitWidth: 1, access: read-write}
+  MEM_CONF:
+    description: USB_DEVICE_MEM_CONF_REG.
+    addressOffset: 0x48
+    resetValue: 0x2
+    fields:
+      USB_MEM_PD: {description: "1: power down usb memory.", bitOffset: 0, bitWidth: 1, access: read-write}
+      USB_MEM_CLK_EN: {description: "1: Force clock on for usb memory.", bitOffset: 1, bitWidth: 1, access: read-write}
+  DATE:
+    description: USB_DEVICE_DATE_REG.
+    addressOffset: 0x80
+    resetValue: 0x2007300
+    fields:
+      DATE: {description: register version., bitOffset: 0, bitWidth: 32, access: read-write}

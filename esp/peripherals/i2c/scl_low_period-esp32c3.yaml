@@ -1,0 +1,291 @@
+# SPDX-License-Identifier: Apache-2.0
+# Made by tools/import_svd.py. Do not edit: corrections go into patches/.
+_add:
+  SCL_LOW_PERIOD:
+    description: I2C_SCL_LOW_PERIOD_REG
+    addressOffset: 0x0
+    fields:
+      SCL_LOW_PERIOD: {description: reg_scl_low_period, bitOffset: 0, bitWidth: 9, access: read-write}
+  CTR:
+    description: I2C_CTR_REG
+    addressOffset: 0x4
+    resetValue: 0x20b
+    fields:
+      SDA_FORCE_OUT: {description: reg_sda_force_out, bitOffset: 0, bitWidth: 1, access: read-write}
+      SCL_FORCE_OUT: {description: reg_scl_force_out, bitOffset: 1, bitWidth: 1, access: read-write}
+      SAMPLE_SCL_LEVEL: {description: reg_sample_scl_level, bitOffset: 2, bitWidth: 1, access: read-write}
+      RX_FULL_ACK_LEVEL: {description: reg_rx_full_ack_level, bitOffset: 3, bitWidth: 1, access: read-write}
+      MS_MODE: {description: reg_ms_mode, bitOffset: 4, bitWidth: 1, access: read-write}
+      TRANS_START: {description: reg_trans_start, bitOffset: 5, bitWidth: 1, access: write-only}
+      TX_LSB_FIRST: {description: reg_tx_lsb_first, bitOffset: 6, bitWidth: 1, access: read-write}
+      RX_LSB_FIRST: {description: reg_rx_lsb_first, bitOffset: 7, bitWidth: 1, access: read-write}
+      CLK_EN: {description: reg_clk_en, bitOffset: 8, bitWidth: 1, access: read-write}
+      ARBITRATION_EN: {description: reg_arbitration_en, bitOffset: 9, bitWidth: 1, access: read-write}
+      FSM_RST: {description: reg_fsm_rst, bitOffset: 10, bitWidth: 1, access: write-only}
+      CONF_UPGATE: {description: reg_conf_upgate, bitOffset: 11, bitWidth: 1, access: write-only}
+      SLV_TX_AUTO_START_EN: {description: reg_slv_tx_auto_start_en, bitOffset: 12, bitWidth: 1, access: read-write}
+      ADDR_10BIT_RW_CHECK_EN: {description: reg_addr_10bit_rw_check_en, bitOffset: 13, bitWidth: 1, access: read-write}
+      ADDR_BROADCASTING_EN: {description: reg_addr_broadcasting_en, bitOffset: 14, bitWidth: 1, access: read-write}
+  SR:
+    description: I2C_SR_REG
+    addressOffset: 0x8
+    access: read-only
+    resetValue: 0xc000
+    fields:
+      RESP_REC: {description: reg_resp_rec, bitOffset: 0, bitWidth: 1, access: read-only}
+      SLAVE_RW: {description: reg_slave_rw, bitOffset: 1, bitWidth: 1, access: read-only}
+      ARB_LOST: {description: reg_arb_lost, bitOffset: 3, bitWidth: 1, access: read-only}
+      BUS_BUSY: {description: reg_bus_busy, bitOffset: 4, bitWidth: 1, access: read-only}
+      SLAVE_ADDRESSED: {description: reg_slave_addressed, bitOffset: 5, bitWidth: 1, access: read-only}
+      RXFIFO_CNT: {description: reg_rxfifo_cnt, bitOffset: 8, bitWidth: 6, access: read-only}
+      STRETCH_CAUSE: {description: reg_stretch_cause, bitOffset: 14, bitWidth: 2, access: read-only}
+      TXFIFO_CNT: {description: reg_txfifo_cnt, bitOffset: 18, bitWidth: 6, access: read-only}
+      SCL_MAIN_STATE_LAST: {description: reg_scl_main_state_last, bitOffset: 24, bitWidth: 3, access: read-only}
+      SCL_STATE_LAST: {description: reg_scl_state_last, bitOffset: 28, bitWidth: 3, access: read-only}
+  TO:
+    description: I2C_TO_REG
+    addressOffset: 0xc
+    resetValue: 0x10
+    fields:
+      TIME_OUT_VALUE: {description: reg_time_out_value, bitOffset: 0, bitWidth: 5, access: read-write}
+      TIME_OUT_EN: {description: reg_time_out_en, bitOffset: 5, bitWidth: 1, access: read-write}
+  SLAVE_ADDR:
+    description: I2C_SLAVE_ADDR_REG
+    addressOffset: 0x10
+    fields:
+      SLAVE_ADDR: {description: reg_slave_addr, bitOffset: 0, bitWidth: 15, access: read-write}
+      ADDR_10BIT_EN: {description: reg_addr_10bit_en, bitOffset: 31, bitWidth: 1, access: read-write}
+  FIFO_ST:
+    description: I2C_FIFO_ST_REG
+    addressOffset: 0x14
+    access: read-only
+    fields:
+      RXFIFO_RADDR: {description: reg_rxfifo_raddr, bitOffset: 0, bitWidth: 5, access: read-only}
+      RXFIFO_WADDR: {description: reg_rxfifo_waddr, bitOffset: 5, bitWidth: 5, access: read-only}
+      TXFIFO_RADDR: {description: reg_txfifo_raddr, bitOffset: 10, bitWidth: 5, access: read-only}
+      TXFIFO_WADDR: {description: reg_txfifo_waddr, bitOffset: 15, bitWidth: 5, access: read-only}
+      SLAVE_RW_POINT: {description: reg_slave_rw_point, bitOffset: 22, bitWidth: 8, access: read-only}
+  FIFO_CONF:
+    description: I2C_FIFO_CONF_REG
+    addressOffset: 0x18
+    resetValue: 0x408b
+    fields:
+      RXFIFO_WM_THRHD: {description: reg_rxfifo_wm_thrhd, bitOffset: 0, bitWidth: 5, access: read-write}
+      TXFIFO_WM_THRHD: {description: reg_txfifo_wm_thrhd, bitOffset: 5, bitWidth: 5, access: read-write}
+      NONFIFO_EN: {description: reg_nonfifo_en, bitOffset: 10, bitWidth: 1, access: read-write}
+      FIFO_ADDR_CFG_EN: {description: reg_fifo_addr_cfg_en, bitOffset: 11, bitWidth: 1, access: read-write}
+      RX_FIFO_RST: {description: reg_rx_fifo_rst, bitOffset: 12, bitWidth: 1, access: read-write}
+      TX_FIFO_RST: {description: reg_tx_fifo_rst, bitOffset: 13, bitWidth: 1, access: read-write}
+      FIFO_PRT_EN: {description: reg_fifo_prt_en, bitOffset: 14, bitWidth: 1, access: read-write}
+  DATA:
+    description: I2C_FIFO_DATA_REG
+    addressOffset: 0x1c
+    fields:
+      FIFO_RDATA: {description: reg_fifo_rdata, bitOffset: 0, bitWidth: 8, access: read-write}
+  INT_RAW:
+    description: I2C_INT_RAW_REG
+    addressOffset: 0x20
+    access: read-only
+    resetValue: 0x2
+    fields:
+      RXFIFO_WM_INT_RAW: {description: reg_rxfifo_wm_int_raw, bitOffset: 0, bitWidth: 1, access: read-only}
+      TXFIFO_WM_INT_RAW: {description: reg_txfifo_wm_int_raw, bitOffset: 1, bitWidth: 1, access: read-only}
+      RXFIFO_OVF_INT_RAW: {description: reg_rxfifo_ovf_int_raw, bitOffset: 2, bitWidth: 1, access: read-only}
+      END_DETECT_INT_RAW: {description: reg_end_detect_int_raw, bitOffset: 3, bitWidth: 1, access: read-only}
+      BYTE_TRANS_DONE_INT_RAW: {description: reg_byte_trans_done_int_raw, bitOffset: 4, bitWidth: 1, access: read-only}
+      ARBITRATION_LOST_INT_RAW: {description: reg_arbitration_lost_int_raw, bitOffset: 5, bitWidth: 1, access: read-only}
+      MST_TXFIFO_UDF_INT_RAW: {description: reg_mst_txfifo_udf_int_raw, bitOffset: 6, bitWidth: 1, access: read-only}
+      TRANS_COMPLETE_INT_RAW: {description: reg_trans_complete_int_raw, bitOffset: 7, bitWidth: 1, access: read-only}
+      TIME_OUT_INT_RAW: {description: reg_time_out_int_raw, bitOffset: 8, bitWidth: 1, access: read-only}
+      TRANS_START_INT_RAW: {description: reg_trans_start_int_raw, bitOffset: 9, bitWidth: 1, access: read-only}
+      NACK_INT_RAW: {description: reg_nack_int_raw, bitOffset: 10, bitWidth: 1, access: read-only}
+      TXFIFO_OVF_INT_RAW: {description: reg_txfifo_ovf_int_raw, bitOffset: 11, bitWidth: 1, access: read-only}
+      RXFIFO_UDF_INT_RAW: {description: reg_rxfifo_udf_int_raw, bitOffset: 12, bitWidth: 1, access: read-only}
+      SCL_ST_TO_INT_RAW: {description: reg_scl_st_to_int_raw, bitOffset: 13, bitWidth: 1, access: read-only}
+      SCL_MAIN_ST_TO_INT_RAW: {description: reg_scl_main_st_to_int_raw, bitOffset: 14, bitWidth: 1, access: read-only}
+      DET_START_INT_RAW: {description: reg_det_start_int_raw, bitOffset: 15, bitWidth: 1, access: read-only}
+      SLAVE_STRETCH_INT_RAW: {description: reg_slave_stretch_int_raw, bitOffset: 16, bitWidth: 1, access: read-only}
+      GENERAL_CALL_INT_RAW: {description: reg_general_call_int_raw, bitOffset: 17, bitWidth: 1, access: read-only}
+  INT_CLR:
+    description: I2C_INT_CLR_REG
+    addressOffset: 0x24
+    access: write-only
+    fields:
+      RXFIFO_WM_INT_CLR: {description: reg_rxfifo_wm_int_clr, bitOffset: 0, bitWidth: 1, access: write-only}
+      TXFIFO_WM_INT_CLR: {description: reg_txfifo_wm_int_clr, bitOffset: 1, bitWidth: 1, access: write-only}
+      RXFIFO_OVF_INT_CLR: {description: reg_rxfifo_ovf_int_clr, bitOffset: 2, bitWidth: 1, access: write-only}
+      END_DETECT_INT_CLR: {description: reg_end_detect_int_clr, bitOffset: 3, bitWidth: 1, access: write-only}
+      BYTE_TRANS_DONE_INT_CLR: {description: reg_byte_trans_done_int_clr, bitOffset: 4, bitWidth: 1, access: write-only}
+      ARBITRATION_LOST_INT_CLR: {description: reg_arbitration_lost_int_clr, bitOffset: 5, bitWidth: 1, access: write-only}
+      MST_TXFIFO_UDF_INT_CLR: {description: reg_mst_txfifo_udf_int_clr, bitOffset: 6, bitWidth: 1, access: write-only}
+      TRANS_COMPLETE_INT_CLR: {description: reg_trans_complete_int_clr, bitOffset: 7, bitWidth: 1, access: write-only}
+      TIME_OUT_INT_CLR: {description: reg_time_out_int_clr, bitOffset: 8, bitWidth: 1, access: write-only}
+      TRANS_START_INT_CLR: {description: reg_trans_start_int_clr, bitOffset: 9, bitWidth: 1, access: write-only}
+      NACK_INT_CLR: {description: reg_nack_int_clr, bitOffset: 10, bitWidth: 1, access: write-only}
+      TXFIFO_OVF_INT_CLR: {description: reg_txfifo_ovf_int_clr, bitOffset: 11, bitWidth: 1, access: write-only}
+      RXFIFO_UDF_INT_CLR: {description: reg_rxfifo_udf_int_clr, bitOffset: 12, bitWidth: 1, access: write-only}
+      SCL_ST_TO_INT_CLR: {description: reg_scl_st_to_int_clr, bitOffset: 13, bitWidth: 1, access: write-only}
+      SCL_MAIN_ST_TO_INT_CLR: {description: reg_scl_main_st_to_int_clr, bitOffset: 14, bitWidth: 1, access: write-only}
+      DET_START_INT_CLR: {description: reg_det_start_int_clr, bitOffset: 15, bitWidth: 1, access: write-only}
+      SLAVE_STRETCH_INT_CLR: {description: reg_slave_stretch_int_clr, bitOffset: 16, bitWidth: 1, access: write-only}
+      GENERAL_CALL_INT_CLR: {description: reg_general_call_int_clr, bitOffset: 17, bitWidth: 1, access: write-only}
+  INT_ENA:
+    description: I2C_INT_ENA_REG
+    addressOffset: 0x28
+    fields:
+      RXFIFO_WM_INT_ENA: {description: reg_rxfifo_wm_int_ena, bitOffset: 0, bitWidth: 1, access: read-write}
+      TXFIFO_WM_INT_ENA: {description: reg_txfifo_wm_int_ena, bitOffset: 1, bitWidth: 1, access: read-write}
+      RXFIFO_OVF_INT_ENA: {description: reg_rxfifo_ovf_int_ena, bitOffset: 2, bitWidth: 1, access: read-write}
+      END_DETECT_INT_ENA: {description: reg_end_detect_int_ena, bitOffset: 3, bitWidth: 1, access: read-write}
+      BYTE_TRANS_DONE_INT_ENA: {description: reg_byte_trans_done_int_ena, bitOffset: 4, bitWidth: 1, access: read-write}
+      ARBITRATION_LOST_INT_ENA: {description: reg_arbitration_lost_int_ena, bitOffset: 5, bitWidth: 1, access: read-write}
+      MST_TXFIFO_UDF_INT_ENA: {description: reg_mst_txfifo_udf_int_ena, bitOffset: 6, bitWidth: 1, access: read-write}
+      TRANS_COMPLETE_INT_ENA: {description: reg_trans_complete_int_ena, bitOffset: 7, bitWidth: 1, access: read-write}
+      TIME_OUT_INT_ENA: {description: reg_time_out_int_ena, bitOffset: 8, bitWidth: 1, access: read-write}
+      TRANS_START_INT_ENA: {description: reg_trans_start_int_ena, bitOffset: 9, bitWidth: 1, access: read-write}
+      NACK_INT_ENA: {description: reg_nack_int_ena, bitOffset: 10, bitWidth: 1, access: read-write}
+      TXFIFO_OVF_INT_ENA: {description: reg_txfifo_ovf_int_ena, bitOffset: 11, bitWidth: 1, access: read-write}
+      RXFIFO_UDF_INT_ENA: {description: reg_rxfifo_udf_int_ena, bitOffset: 12, bitWidth: 1, access: read-write}
+      SCL_ST_TO_INT_ENA: {description: reg_scl_st_to_int_ena, bitOffset: 13, bitWidth: 1, access: read-write}
+      SCL_MAIN_ST_TO_INT_ENA: {description: reg_scl_main_st_to_int_ena, bitOffset: 14, bitWidth: 1, access: read-write}
+      DET_START_INT_ENA: {description: reg_det_start_int_ena, bitOffset: 15, bitWidth: 1, access: read-write}
+      SLAVE_STRETCH_INT_ENA: {description: reg_slave_stretch_int_ena, bitOffset: 16, bitWidth: 1, access: read-write}
+      GENERAL_CALL_INT_ENA: {description: reg_general_call_int_ena, bitOffset: 17, bitWidth: 1, access: read-write}
+  INT_STATUS:
+    description: I2C_INT_STATUS_REG
+    addressOffset: 0x2c
+    access: read-only
+    fields:
+      RXFIFO_WM_INT_ST: {description: reg_rxfifo_wm_int_st, bitOffset: 0, bitWidth: 1, access: read-only}
+      TXFIFO_WM_INT_ST: {description: reg_txfifo_wm_int_st, bitOffset: 1, bitWidth: 1, access: read-only}
+      RXFIFO_OVF_INT_ST: {description: reg_rxfifo_ovf_int_st, bitOffset: 2, bitWidth: 1, access: read-only}
+      END_DETECT_INT_ST: {description: reg_end_detect_int_st, bitOffset: 3, bitWidth: 1, access: read-only}
+      BYTE_TRANS_DONE_INT_ST: {description: reg_byte_trans_done_int_st, bitOffset: 4, bitWidth: 1, access: read-only}
+      ARBITRATION_LOST_INT_ST: {description: reg_arbitration_lost_int_st, bitOffset: 5, bitWidth: 1, access: read-only}
+      MST_TXFIFO_UDF_INT_ST: {description: reg_mst_txfifo_udf_int_st, bitOffset: 6, bitWidth: 1, access: read-only}
+      TRANS_COMPLETE_INT_ST: {description: reg_trans_complete_int_st, bitOffset: 7, bitWidth: 1, access: read-only}
+      TIME_OUT_INT_ST: {description: reg_time_out_int_st, bitOffset: 8, bitWidth: 1, access: read-only}
+      TRANS_START_INT_ST: {description: reg_trans_start_int_st, bitOffset: 9, bitWidth: 1, access: read-only}
+      NACK_INT_ST: {description: reg_nack_int_st, bitOffset: 10, bitWidth: 1, access: read-only}
+      TXFIFO_OVF_INT_ST: {description: reg_txfifo_ovf_int_st, bitOffset: 11, bitWidth: 1, access: read-only}
+      RXFIFO_UDF_INT_ST: {description: reg_rxfifo_udf_int_st, bitOffset: 12, bitWidth: 1, access: read-only}
+      SCL_ST_TO_INT_ST: {description: reg_scl_st_to_int_st, bitOffset: 13, bitWidth: 1, access: read-only}
+      SCL_MAIN_ST_TO_INT_ST: {description: reg_scl_main_st_to_int_st, bitOffset: 14, bitWidth: 1, access: read-only}
+      DET_START_INT_ST: {description: reg_det_start_int_st, bitOffset: 15, bitWidth: 1, access: read-only}
+      SLAVE_STRETCH_INT_ST: {description: reg_slave_stretch_int_st, bitOffset: 16, bitWidth: 1, access: read-only}
+      GENERAL_CALL_INT_ST: {description: reg_general_call_int_st, bitOffset: 17, bitWidth: 1, access: read-only}
+  SDA_HOLD:
+    description: I2C_SDA_HOLD_REG
+    addressOffset: 0x30
+    fields:
+      TIME: {description: reg_sda_hold_time, bitOffset: 0, bitWidth: 9, access: read-write}
+  SDA_SAMPLE:
+    description: I2C_SDA_SAMPLE_REG
+    addressOffset: 0x34
+    fields:
+      TIME: {description: reg_sda_sample_time, bitOffset: 0, bitWidth: 9, access: read-write}
+  SCL_HIGH_PERIOD:
+    description: I2C_SCL_HIGH_PERIOD_REG
+    addressOffset: 0x38
+    fields:
+      SCL_HIGH_PERIOD: {description: reg_scl_high_period, bitOffset: 0, bitWidth: 9, access: read-write}
+      SCL_WAIT_HIGH_PERIOD: {description: reg_scl_wait_high_period, bitOffset: 9, bitWidth: 7, access: read-write}
+  SCL_START_HOLD:
+    description: I2C_SCL_START_HOLD_REG
+    addressOffset: 0x40
+    resetValue: 0x8
+    fields:
+      TIME: {description: reg_scl_start_hold_time, bitOffset: 0, bitWidth: 9, access: read-write}
+  SCL_RSTART_SETUP:
+    description: I2C_SCL_RSTART_SETUP_REG
+    addressOffset: 0x44
+    resetValue: 0x8
+    fields:
+      TIME: {description: reg_scl_rstart_setup_time, bitOffset: 0, bitWidth: 9, access: read-write}
+  SCL_STOP_HOLD:
+    description: I2C_SCL_STOP_HOLD_REG
+    addressOffset: 0x48
+    resetValue: 0x8
+    fields:
+      TIME: {description: reg_scl_stop_hold_time, bitOffset: 0, bitWidth: 9, access: read-write}
+  SCL_STOP_SETUP:
+    description: I2C_SCL_STOP_SETUP_REG
+    addressOffset: 0x4c
+    resetValue: 0x8
+    fields:
+      TIME: {description: reg_scl_stop_setup_time, bitOffset: 0, bitWidth: 9, access: read-write}
+  FILTER_CFG:
+    description: I2C_FILTER_CFG_REG
+    addressOffset: 0x50
+    resetValue: 0x300
+    fields:
+      SCL_FILTER_THRES: {description: reg_scl_filter_thres, bitOffset: 0, bitWidth: 4, access: read-write}
+      SDA_FILTER_THRES: {description: reg_sda_filter_thres, bitOffset: 4, bitWidth: 4, access: read-write}
+      SCL_FILTER_EN: {description: reg_scl_filter_en, bitOffset: 8, bitWidth: 1, access: read-write}
+      SDA_FILTER_EN: {description: reg_sda_filter_en, bitOffset: 9, bitWidth: 1, access: read-write}
+  CLK_CONF:
+    description: I2C_CLK_CONF_REG
+    addressOffset: 0x54
+    resetValue: 0x200000
+    fields:
+      SCLK_DIV_NUM: {description: reg_sclk_div_num, bitOffset: 0, bitWidth: 8, access: read-write}
+      SCLK_DIV_A: {description: reg_sclk_div_a, bitOffset: 8, bitWidth: 6, access: read-write}
+      SCLK_DIV_B: {description: reg_sclk_div_b, bitOffset: 14, bitWidth: 6, access: read-write}
+      SCLK_SEL: {description: reg_sclk_sel, bitOffset: 20, bitWidth: 1, access: read-write}
+      SCLK_ACTIVE: {description: reg_sclk_active, bitOffset: 21, bitWidth: 1, access: read-write}
+  COMD%s:
+    dim: 8
+    dimIncrement: 0x4
+    dimIndex: "0-7"
+    description: "I2C_COMD%s_REG"
+    addressOffset: 0x58
+    fields:
+      COMMAND: {description: reg_command, bitOffset: 0, bitWidth: 14, access: read-write}
+      COMMAND_DONE: {description: reg_command_done, bitOffset: 31, bitWidth: 1, access: read-write}
+  SCL_ST_TIME_OUT:
+    description: I2C_SCL_ST_TIME_OUT_REG
+    addressOffset: 0x78
+    resetValue: 0x10
+    fields:
+      SCL_ST_TO_I2C: {description: reg_scl_st_to_regno more than 23, bitOffset: 0, bitWidth: 5, access: read-write}
+  SCL_MAIN_ST_TIME_OUT:
+    description: I2C_SCL_MAIN_ST_TIME_OUT_REG
+    addressOffset: 0x7c
+    resetValue: 0x10
+    fields:
+      SCL_MAIN_ST_TO_I2C: {description: reg_scl_main_st_to_regno more than 23, bitOffset: 0, bitWidth: 5, access: read-write}
+  SCL_SP_CONF:
+    description: I2C_SCL_SP_CONF_REG
+    addressOffset: 0x80
+    fields:
+      SCL_RST_SLV_EN: {description: reg_scl_rst_slv_en, bitOffset: 0, bitWidth: 1, access: read-write}
+      SCL_RST_SLV_NUM: {description: reg_scl_rst_slv_num, bitOffset: 1, bitWidth: 5, access: read-write}
+      SCL_PD_EN: {description: reg_scl_pd_en, bitOffset: 6, bitWidth: 1, access: read-write}
+      SDA_PD_EN: {description: reg_sda_pd_en, bitOffset: 7, bitWidth: 1, access: read-write}
+  SCL_STRETCH_CONF:
+    description: I2C_SCL_STRETCH_CONF_REG
+    addressOffset: 0x84
+    fields:
+      STRETCH_PROTECT_NUM: {description: reg_stretch_protect_num, bitOffset: 0, bitWidth: 10, access: read-write}
+      SLAVE_SCL_STRETCH_EN: {description: reg_slave_scl_stretch_en, bitOffset: 10, bitWidth: 1, access: read-write}
+      SLAVE_SCL_STRETCH_CLR: {description: reg_slave_scl_stretch_clr, bitOffset: 11, bitWidth: 1, access: write-only}
+      SLAVE_BYTE_ACK_CTL_EN: {description: reg_slave_byte_ack_ctl_en, bitOffset: 12, bitWidth: 1, access: read-write}
+      SLAVE_BYTE_ACK_LVL: {description: reg_slave_byte_ack_lvl, bitOffset: 13, bitWidth: 1, access: read-write}
+  DATE:
+    description: I2C_DATE_REG
+    addressOffset: 0xf8
+    resetValue: 0x20070201
+    fields:
+      DATE: {description: reg_date, bitOffset: 0, bitWidth: 32, access: read-write}
+  TXFIFO_START_ADDR:
+    description: I2C_TXFIFO_START_ADDR_REG
+    addressOffset: 0x100
+    access: read-only
+    fields:
+      TXFIFO_START_ADDR: {description: reg_txfifo_start_addr., bitOffset: 0, bitWidth: 32, access: read-only}
+  RXFIFO_START_ADDR:
+    description: I2C_RXFIFO_START_ADDR_REG
+    addressOffset: 0x180
+    access: read-only
+    fields:
+      RXFIFO_START_ADDR: {description: reg_rxfifo_start_addr., bitOffset: 0, bitWidth: 32, access: read-only}

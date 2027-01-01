@@ -1,0 +1,779 @@
+# SPDX-License-Identifier: Apache-2.0
+# Made by tools/import_svd.py. Do not edit: corrections go into patches/.
+_add:
+  CLK_CFG:
+    description: PWM clock prescaler register.
+    addressOffset: 0x0
+    fields:
+      CLK_PRESCALE: {description: "Period of PWM_clk = 6.25ns * (PWM_CLK_PRESCALE + 1)", bitOffset: 0, bitWidth: 8, access: read-write}
+  TIMER0_CFG0:
+    description: PWM timer0 period and update method configuration register.
+    addressOffset: 0x4
+    resetValue: 0xff00
+    fields:
+      TIMER0_PRESCALE: {description: "period of PT0_clk = Period of PWM_clk * (PWM_TIMER0_PRESCALE + 1)", bitOffset: 0, bitWidth: 8, access: read-write}
+      TIMER0_PERIOD: {description: period shadow register of PWM timer0, bitOffset: 8, bitWidth: 16, access: read-write}
+      TIMER0_PERIOD_UPMETHOD: {description: "Update method for active register of PWM timer0 period, 0: immediate, 1: TEZ, 2: sync, 3: TEZ | sync. TEZ here and below means timer equal zero event", bitOffset: 24, bitWidth: 2, access: read-write}
+  TIMER0_CFG1:
+    description: PWM timer0 working mode and start/stop control configuration register.
+    addressOffset: 0x8
+    fields:
+      TIMER0_START: {description: "PWM timer0 start and stop control. 0: if PWM timer0 starts, then stops at TEZ, 1: if timer0 starts, then stops at TEP, 2: PWM timer0 starts and runs on, 3: timer0 starts and stops at the next TEZ, 4: timer0 starts and stops at the next TEP. TEP here and below means the event that happens when the timer equals to period", bitOffset: 0, bitWidth: 3, access: read-write}
+      TIMER0_MOD: {description: "PWM timer0 working mode, 0: freeze, 1: increase mode, 2: decrease mode, 3: up-down mode", bitOffset: 3, bitWidth: 2, access: read-write}
+  TIMER0_SYNC:
+    description: PWM timer0 sync function configuration register.
+    addressOffset: 0xc
+    fields:
+      TIMER0_SYNCI_EN: {description: "When set, timer reloading with phase on sync input event is enabled.", bitOffset: 0, bitWidth: 1, access: read-write}
+      SW: {description: Toggling this bit will trigger a software sync., bitOffset: 1, bitWidth: 1, access: read-write}
+      TIMER0_SYNCO_SEL: {description: "PWM timer0 sync_out selection, 0: synci, 1: TEZ, 2: TEP, otherwise:sync out is software sync", bitOffset: 2, bitWidth: 2, access: read-write}
+      TIMER0_PHASE: {description: phase for timer reload on sync event, bitOffset: 4, bitWidth: 16, access: read-write}
+      TIMER0_PHASE_DIRECTION: {description: "Configure the PWM timer0's direction when timer0 mode is up-down mode. 0: increase; 1: decrease.", bitOffset: 20, bitWidth: 1, access: read-write}
+  TIMER0_STATUS:
+    description: PWM timer0 status register.
+    addressOffset: 0x10
+    access: read-only
+    fields:
+      TIMER0_VALUE: {description: current PWM timer0 counter value, bitOffset: 0, bitWidth: 16, access: read-only}
+      TIMER0_DIRECTION: {description: "current PWM timer0 counter direction, 0: increment 1: decrement", bitOffset: 16, bitWidth: 1, access: read-only}
+  TIMER1_CFG0:
+    description: PWM timer1 period and update method configuration register.
+    addressOffset: 0x14
+    resetValue: 0xff00
+    fields:
+      TIMER1_PRESCALE: {description: "period of PT0_clk = Period of PWM_clk * (PWM_timer1_PRESCALE + 1)", bitOffset: 0, bitWidth: 8, access: read-write}
+      TIMER1_PERIOD: {description: period shadow register of PWM timer1, bitOffset: 8, bitWidth: 16, access: read-write}
+      TIMER1_PERIOD_UPMETHOD: {description: "Update method for active register of PWM timer1 period, 0: immediate, 1: TEZ, 2: sync, 3: TEZ | sync. TEZ here and below means timer equal zero event", bitOffset: 24, bitWidth: 2, access: read-write}
+  TIMER1_CFG1:
+    description: PWM timer1 working mode and start/stop control configuration register.
+    addressOffset: 0x18
+    fields:
+      TIMER1_START: {description: "PWM timer1 start and stop control. 0: if PWM timer1 starts, then stops at TEZ, 1: if timer1 starts, then stops at TEP, 2: PWM timer1 starts and runs on, 3: timer1 starts and stops at the next TEZ, 4: timer1 starts and stops at the next TEP. TEP here and below means the event that happens when the timer equals to period", bitOffset: 0, bitWidth: 3, access: read-write}
+      TIMER1_MOD: {description: "PWM timer1 working mode, 0: freeze, 1: increase mode, 2: decrease mode, 3: up-down mode", bitOffset: 3, bitWidth: 2, access: read-write}
+  TIMER1_SYNC:
+    description: PWM timer1 sync function configuration register.
+    addressOffset: 0x1c
+    fields:
+      TIMER1_SYNCI_EN: {description: "When set, timer reloading with phase on sync input event is enabled.", bitOffset: 0, bitWidth: 1, access: read-write}
+      SW: {description: Toggling this bit will trigger a software sync., bitOffset: 1, bitWidth: 1, access: read-write}
+      TIMER1_SYNCO_SEL: {description: "PWM timer1 sync_out selection, 0: synci, 1: TEZ, 2: TEP, otherwise:sync out is software sync", bitOffset: 2, bitWidth: 2, access: read-write}
+      TIMER1_PHASE: {description: phase for timer reload on sync event, bitOffset: 4, bitWidth: 16, access: read-write}
+      TIMER1_PHASE_DIRECTION: {description: "Configure the PWM timer1's direction when timer1 mode is up-down mode. 0: increase; 1: decrease.", bitOffset: 20, bitWidth: 1, access: read-write}
+  TIMER1_STATUS:
+    description: PWM timer1 status register.
+    addressOffset: 0x20
+    access: read-only
+    fields:
+      TIMER1_VALUE: {description: current PWM timer1 counter value, bitOffset: 0, bitWidth: 16, access: read-only}
+      TIMER1_DIRECTION: {description: "current PWM timer1 counter direction, 0: increment 1: decrement", bitOffset: 16, bitWidth: 1, access: read-only}
+  TIMER2_CFG0:
+    description: PWM timer2 period and update method configuration register.
+    addressOffset: 0x24
+    resetValue: 0xff00
+    fields:
+      TIMER2_PRESCALE: {description: "period of PT0_clk = Period of PWM_clk * (PWM_timer2_PRESCALE + 1)", bitOffset: 0, bitWidth: 8, access: read-write}
+      TIMER2_PERIOD: {description: period shadow register of PWM timer2, bitOffset: 8, bitWidth: 16, access: read-write}
+      TIMER2_PERIOD_UPMETHOD: {description: "Update method for active register of PWM timer2 period, 0: immediate, 1: TEZ, 2: sync, 3: TEZ | sync. TEZ here and below means timer equal zero event", bitOffset: 24, bitWidth: 2, access: read-write}
+  TIMER2_CFG1:
+    description: PWM timer2 working mode and start/stop control configuration register.
+    addressOffset: 0x28
+    fields:
+      TIMER2_START: {description: "PWM timer2 start and stop control. 0: if PWM timer2 starts, then stops at TEZ, 1: if timer2 starts, then stops at TEP, 2: PWM timer2 starts and runs on, 3: timer2 starts and stops at the next TEZ, 4: timer2 starts and stops at the next TEP. TEP here and below means the event that happens when the timer equals to period", bitOffset: 0, bitWidth: 3, access: read-write}
+      TIMER2_MOD: {description: "PWM timer2 working mode, 0: freeze, 1: increase mode, 2: decrease mode, 3: up-down mode", bitOffset: 3, bitWidth: 2, access: read-write}
+  TIMER2_SYNC:
+    description: PWM timer2 sync function configuration register.
+    addressOffset: 0x2c
+    fields:
+      TIMER2_SYNCI_EN: {description: "When set, timer reloading with phase on sync input event is enabled.", bitOffset: 0, bitWidth: 1, access: read-write}
+      SW: {description: Toggling this bit will trigger a software sync., bitOffset: 1, bitWidth: 1, access: read-write}
+      TIMER2_SYNCO_SEL: {description: "PWM timer2 sync_out selection, 0: synci, 1: TEZ, 2: TEP, otherwise:sync out is software sync", bitOffset: 2, bitWidth: 2, access: read-write}
+      TIMER2_PHASE: {description: phase for timer reload on sync event, bitOffset: 4, bitWidth: 16, access: read-write}
+      TIMER2_PHASE_DIRECTION: {description: "Configure the PWM timer2's direction when timer2 mode is up-down mode. 0: increase; 1: decrease.", bitOffset: 20, bitWidth: 1, access: read-write}
+  TIMER2_STATUS:
+    description: PWM timer2 status register.
+    addressOffset: 0x30
+    access: read-only
+    fields:
+      TIMER2_VALUE: {description: current PWM timer2 counter value, bitOffset: 0, bitWidth: 16, access: read-only}
+      TIMER2_DIRECTION: {description: "current PWM timer2 counter direction, 0: increment 1: decrement", bitOffset: 16, bitWidth: 1, access: read-only}
+  TIMER_SYNCI_CFG:
+    description: Synchronization input selection for three PWM timers.
+    addressOffset: 0x34
+    fields:
+      TIMER0_SYNCISEL: {description: "select sync input for PWM timer0, 1: PWM timer0 sync_out, 2: PWM timer1 sync_out, 3: PWM timer2 sync_out, 4: SYNC0 from GPIO matrix, 5: SYNC1 from GPIO matrix, 6: SYNC2 from GPIO matrix, other values: no sync input selected", bitOffset: 0, bitWidth: 3, access: read-write}
+      TIMER1_SYNCISEL: {description: "select sync input for PWM timer1, 1: PWM timer0 sync_out, 2: PWM timer1 sync_out, 3: PWM timer2 sync_out, 4: SYNC0 from GPIO matrix, 5: SYNC1 from GPIO matrix, 6: SYNC2 from GPIO matrix, other values: no sync input selected", bitOffset: 3, bitWidth: 3, access: read-write}
+      TIMER2_SYNCISEL: {description: "select sync input for PWM timer2, 1: PWM timer0 sync_out, 2: PWM timer1 sync_out, 3: PWM timer2 sync_out, 4: SYNC0 from GPIO matrix, 5: SYNC1 from GPIO matrix, 6: SYNC2 from GPIO matrix, other values: no sync input selected", bitOffset: 6, bitWidth: 3, access: read-write}
+      EXTERNAL_SYNCI0_INVERT: {description: invert SYNC0 from GPIO matrix, bitOffset: 9, bitWidth: 1, access: read-write}
+      EXTERNAL_SYNCI1_INVERT: {description: invert SYNC1 from GPIO matrix, bitOffset: 10, bitWidth: 1, access: read-write}
+      EXTERNAL_SYNCI2_INVERT: {description: invert SYNC2 from GPIO matrix, bitOffset: 11, bitWidth: 1, access: read-write}
+  OPERATOR_TIMERSEL:
+    description: Select specific timer for PWM operators.
+    addressOffset: 0x38
+    fields:
+      OPERATOR0_TIMERSEL: {description: "Select which PWM timer's is the timing reference for PWM operator0, 0: timer0, 1: timer1, 2: timer2", bitOffset: 0, bitWidth: 2, access: read-write}
+      OPERATOR1_TIMERSEL: {description: "Select which PWM timer's is the timing reference for PWM operator1, 0: timer0, 1: timer1, 2: timer2", bitOffset: 2, bitWidth: 2, access: read-write}
+      OPERATOR2_TIMERSEL: {description: "Select which PWM timer's is the timing reference for PWM operator2, 0: timer0, 1: timer1, 2: timer2", bitOffset: 4, bitWidth: 2, access: read-write}
+  CMPR0_CFG:
+    description: Transfer status and update method for time stamp registers A and B
+    addressOffset: 0x3c
+    fields:
+      CMPR0_A_UPMETHOD: {description: "Update method for PWM generator 0 time stamp A's active register. When all bits are set to 0: immediately, when bit0 is set to 1: TEZ, when bit1 is set to 1: TEP,when bit2 is set to 1: sync, when bit3 is set to 1: disable the update.", bitOffset: 0, bitWidth: 4, access: read-write}
+      CMPR0_B_UPMETHOD: {description: "Update method for PWM generator 0 time stamp B's active register. When all bits are set to 0: immediately, when bit0 is set to 1: TEZ, when bit1 is set to 1: TEP,when bit2 is set to 1: sync, when bit3 is set to 1: disable the update.", bitOffset: 4, bitWidth: 4, access: read-write}
+      CMPR0_A_SHDW_FULL: {description: "Set and reset by hardware. If set, PWM generator 0 time stamp A's shadow reg is filled and waiting to be transferred to A's active reg. If cleared, A's active reg has been updated with shadow register latest value", bitOffset: 8, bitWidth: 1, access: read-write}
+      CMPR0_B_SHDW_FULL: {description: "Set and reset by hardware. If set, PWM generator 0 time stamp B's shadow reg is filled and waiting to be transferred to B's active reg. If cleared, B's active reg has been updated with shadow register latest value", bitOffset: 9, bitWidth: 1, access: read-write}
+  CMPR0_VALUE0:
+    description: Shadow register for register A.
+    addressOffset: 0x40
+    fields:
+      CMPR0_A: {description: "PWM generator 0 time stamp A's shadow register", bitOffset: 0, bitWidth: 16, access: read-write}
+  CMPR0_VALUE1:
+    description: Shadow register for register B.
+    addressOffset: 0x44
+    fields:
+      CMPR0_B: {description: "PWM generator 0 time stamp B's shadow register", bitOffset: 0, bitWidth: 16, access: read-write}
+  GEN0_CFG0:
+    description: Fault event T0 and T1 handling
+    addressOffset: 0x48
+    fields:
+      GEN0_CFG_UPMETHOD: {description: "Update method for PWM generator 0's active register of configuration. When all bits are set to 0: immediately, when bit0 is set to 1: TEZ, when bit1 is set to 1:", bitOffset: 0, bitWidth: 4, access: read-write}
+      GEN0_T0_SEL: {description: "Source selection for PWM generator 0 event_t0, take effect immediately, 0: fault_event0, 1: fault_event1, 2: fault_event2, 3: sync_taken, 4: none", bitOffset: 4, bitWidth: 3, access: read-write}
+      GEN0_T1_SEL: {description: "Source selection for PWM generator 0 event_t1, take effect immediately, 0: fault_event0, 1: fault_event1, 2: fault_event2, 3: sync_taken, 4: none", bitOffset: 7, bitWidth: 3, access: read-write}
+  GEN0_FORCE:
+    description: Permissives to force PWM0A and PWM0B outputs by software
+    addressOffset: 0x4c
+    resetValue: 0x20
+    fields:
+      GEN0_CNTUFORCE_UPMETHOD: {description: "Updating method for continuous software force of PWM generator0. When all bits are set to 0: immediately, when bit0 is set to 1: TEZ,,when bit1 is set to 1: TEP, when bit2 is set to 1: TEA, when bit3 is set to 1: TEB, when bit4 is set to 1: sync, when bit5 is set to 1: disable update. (TEA/B here and below means an event generated when the timer's value equals to that of register A/B.)", bitOffset: 0, bitWidth: 6, access: read-write}
+      GEN0_A_CNTUFORCE_MODE: {description: "Continuous software force mode for PWM0A. 0: disabled, 1: low, 2: high, 3: disabled", bitOffset: 6, bitWidth: 2, access: read-write}
+      GEN0_B_CNTUFORCE_MODE: {description: "Continuous software force mode for PWM0B. 0: disabled, 1: low, 2: high, 3: disabled", bitOffset: 8, bitWidth: 2, access: read-write}
+      GEN0_A_NCIFORCE: {description: "Trigger of non-continuous immediate software-force event for PWM0A, a toggle will trigger a force event.", bitOffset: 10, bitWidth: 1, access: read-write}
+      GEN0_A_NCIFORCE_MODE: {description: "non-continuous immediate software force mode for PWM0A, 0: disabled, 1: low, 2: high, 3: disabled", bitOffset: 11, bitWidth: 2, access: read-write}
+      GEN0_B_NCIFORCE: {description: "Trigger of non-continuous immediate software-force event for PWM0B, a toggle will trigger a force event.", bitOffset: 13, bitWidth: 1, access: read-write}
+      GEN0_B_NCIFORCE_MODE: {description: "non-continuous immediate software force mode for PWM0B, 0: disabled, 1: low, 2: high, 3: disabled", bitOffset: 14, bitWidth: 2, access: read-write}
+  GEN0_A:
+    description: Actions triggered by events on PWM0A
+    addressOffset: 0x50
+    fields:
+      UTEZ: {description: Action on PWM0A triggered by event TEZ when timer increasing, bitOffset: 0, bitWidth: 2, access: read-write}
+      UTEP: {description: Action on PWM0A triggered by event TEP when timer increasing, bitOffset: 2, bitWidth: 2, access: read-write}
+      UTEA: {description: Action on PWM0A triggered by event TEA when timer increasing, bitOffset: 4, bitWidth: 2, access: read-write}
+      UTEB: {description: Action on PWM0A triggered by event TEB when timer increasing, bitOffset: 6, bitWidth: 2, access: read-write}
+      UT0: {description: Action on PWM0A triggered by event_t0 when timer increasing, bitOffset: 8, bitWidth: 2, access: read-write}
+      UT1: {description: Action on PWM0A triggered by event_t1 when timer increasing, bitOffset: 10, bitWidth: 2, access: read-write}
+      DTEZ: {description: Action on PWM0A triggered by event TEZ when timer decreasing, bitOffset: 12, bitWidth: 2, access: read-write}
+      DTEP: {description: Action on PWM0A triggered by event TEP when timer decreasing, bitOffset: 14, bitWidth: 2, access: read-write}
+      DTEA: {description: Action on PWM0A triggered by event TEA when timer decreasing, bitOffset: 16, bitWidth: 2, access: read-write}
+      DTEB: {description: Action on PWM0A triggered by event TEB when timer decreasing, bitOffset: 18, bitWidth: 2, access: read-write}
+      DT0: {description: Action on PWM0A triggered by event_t0 when timer decreasing, bitOffset: 20, bitWidth: 2, access: read-write}
+      DT1: {description: "Action on PWM0A triggered by event_t1 when timer decreasing. 0: no change, 1: low, 2: high, 3: toggle", bitOffset: 22, bitWidth: 2, access: read-write}
+  GEN0_B:
+    description: Actions triggered by events on PWM0B
+    addressOffset: 0x54
+    fields:
+      UTEZ: {description: Action on PWM0B triggered by event TEZ when timer increasing, bitOffset: 0, bitWidth: 2, access: read-write}
+      UTEP: {description: Action on PWM0B triggered by event TEP when timer increasing, bitOffset: 2, bitWidth: 2, access: read-write}
+      UTEA: {description: Action on PWM0B triggered by event TEA when timer increasing, bitOffset: 4, bitWidth: 2, access: read-write}
+      UTEB: {description: Action on PWM0B triggered by event TEB when timer increasing, bitOffset: 6, bitWidth: 2, access: read-write}
+      UT0: {description: Action on PWM0B triggered by event_t0 when timer increasing, bitOffset: 8, bitWidth: 2, access: read-write}
+      UT1: {description: Action on PWM0B triggered by event_t1 when timer increasing, bitOffset: 10, bitWidth: 2, access: read-write}
+      DTEZ: {description: Action on PWM0B triggered by event TEZ when timer decreasing, bitOffset: 12, bitWidth: 2, access: read-write}
+      DTEP: {description: Action on PWM0B triggered by event TEP when timer decreasing, bitOffset: 14, bitWidth: 2, access: read-write}
+      DTEA: {description: Action on PWM0B triggered by event TEA when timer decreasing, bitOffset: 16, bitWidth: 2, access: read-write}
+      DTEB: {description: Action on PWM0B triggered by event TEB when timer decreasing, bitOffset: 18, bitWidth: 2, access: read-write}
+      DT0: {description: Action on PWM0B triggered by event_t0 when timer decreasing, bitOffset: 20, bitWidth: 2, access: read-write}
+      DT1: {description: "Action on PWM0B triggered by event_t1 when timer decreasing. 0: no change, 1: low, 2: high, 3: toggle", bitOffset: 22, bitWidth: 2, access: read-write}
+  DB0_CFG:
+    description: dead time type selection and configuration
+    addressOffset: 0x58
+    resetValue: 0x18000
+    fields:
+      DB0_FED_UPMETHOD: {description: "Update method for FED (falling edge delay) active register. 0: immediate, bit0: tez, bit1: tep, bit2: sync, bit3: freeze", bitOffset: 0, bitWidth: 4, access: read-write}
+      DB0_RED_UPMETHOD: {description: "Update method for RED (rising edge delay) active register. 0: immediate, bit0: tez, bit1: tep, bit2: sync, bit3: freeze", bitOffset: 4, bitWidth: 4, access: read-write}
+      DB0_DEB_MODE: {description: "S8 in documentation, dual-edge B mode, 0: fed/red take effect on different path separately, 1: fed/red take effect on B path, A out is in bypass or dulpB mode", bitOffset: 8, bitWidth: 1, access: read-write}
+      DB0_A_OUTSWAP: {description: S6 in documentation, bitOffset: 9, bitWidth: 1, access: read-write}
+      DB0_B_OUTSWAP: {description: S7 in documentation, bitOffset: 10, bitWidth: 1, access: read-write}
+      DB0_RED_INSEL: {description: S4 in documentation, bitOffset: 11, bitWidth: 1, access: read-write}
+      DB0_FED_INSEL: {description: S5 in documentation, bitOffset: 12, bitWidth: 1, access: read-write}
+      DB0_RED_OUTINVERT: {description: S2 in documentation, bitOffset: 13, bitWidth: 1, access: read-write}
+      DB0_FED_OUTINVERT: {description: S3 in documentation, bitOffset: 14, bitWidth: 1, access: read-write}
+      DB0_A_OUTBYPASS: {description: S1 in documentation, bitOffset: 15, bitWidth: 1, access: read-write}
+      DB0_B_OUTBYPASS: {description: S0 in documentation, bitOffset: 16, bitWidth: 1, access: read-write}
+      DB0_CLK_SEL: {description: "Dead time generator 0 clock selection. 0: PWM_clk, 1: PT_clk", bitOffset: 17, bitWidth: 1, access: read-write}
+  DB0_FED_CFG:
+    description: Shadow register for falling edge delay (FED).
+    addressOffset: 0x5c
+    fields:
+      DB0_FED: {description: Shadow register for FED, bitOffset: 0, bitWidth: 16, access: read-write}
+  DB0_RED_CFG:
+    description: Shadow register for rising edge delay (RED).
+    addressOffset: 0x60
+    fields:
+      DB0_RED: {description: Shadow register for RED, bitOffset: 0, bitWidth: 16, access: read-write}
+  CHOPPER0_CFG:
+    description: Carrier enable and configuratoin
+    addressOffset: 0x64
+    fields:
+      CHOPPER0_EN: {description: "When set, carrier0 function is enabled. When cleared, carrier0 is bypassed", bitOffset: 0, bitWidth: 1, access: read-write}
+      CHOPPER0_PRESCALE: {description: "PWM carrier0 clock (PC_clk) prescale value. Period of PC_clk = period of PWM_clk * (PWM_CARRIER0_PRESCALE + 1)", bitOffset: 1, bitWidth: 4, access: read-write}
+      CHOPPER0_DUTY: {description: "carrier duty selection. Duty = PWM_CARRIER0_DUTY / 8", bitOffset: 5, bitWidth: 3, access: read-write}
+      CHOPPER0_OSHTWTH: {description: width of the fist pulse in number of periods of the carrier, bitOffset: 8, bitWidth: 4, access: read-write}
+      CHOPPER0_OUT_INVERT: {description: "when set, invert the output of PWM0A and PWM0B for this submodule", bitOffset: 12, bitWidth: 1, access: read-write}
+      CHOPPER0_IN_INVERT: {description: "when set, invert the input of PWM0A and PWM0B for this submodule", bitOffset: 13, bitWidth: 1, access: read-write}
+  TZ0_CFG0:
+    description: Actions on PWM0A and PWM0B trip events
+    addressOffset: 0x68
+    fields:
+      TZ0_SW_CBC: {description: "Enable register for software force cycle-by-cycle mode action. 0: disable, 1: enable", bitOffset: 0, bitWidth: 1, access: read-write}
+      TZ0_F2_CBC: {description: "event_f2 will trigger cycle-by-cycle mode action. 0: disable, 1: enable", bitOffset: 1, bitWidth: 1, access: read-write}
+      TZ0_F1_CBC: {description: "event_f1 will trigger cycle-by-cycle mode action. 0: disable, 1: enable", bitOffset: 2, bitWidth: 1, access: read-write}
+      TZ0_F0_CBC: {description: "event_f0 will trigger cycle-by-cycle mode action. 0: disable, 1: enable", bitOffset: 3, bitWidth: 1, access: read-write}
+      TZ0_SW_OST: {description: "Enable register for software force one-shot mode action. 0: disable, 1: enable", bitOffset: 4, bitWidth: 1, access: read-write}
+      TZ0_F2_OST: {description: "event_f2 will trigger one-shot mode action. 0: disable, 1: enable", bitOffset: 5, bitWidth: 1, access: read-write}
+      TZ0_F1_OST: {description: "event_f1 will trigger one-shot mode action. 0: disable, 1: enable", bitOffset: 6, bitWidth: 1, access: read-write}
+      TZ0_F0_OST: {description: "event_f0 will trigger one-shot mode action. 0: disable, 1: enable", bitOffset: 7, bitWidth: 1, access: read-write}
+      TZ0_A_CBC_D: {description: "Cycle-by-cycle mode action on PWM0A when fault event occurs and timer is decreasing. 0: do nothing, 1: force lo, 2: force hi, 3: toggle", bitOffset: 8, bitWidth: 2, access: read-write}
+      TZ0_A_CBC_U: {description: "Cycle-by-cycle mode action on PWM0A when fault event occurs and timer is increasing. 0: do nothing, 1: force lo, 2: force hi, 3: toggle", bitOffset: 10, bitWidth: 2, access: read-write}
+      TZ0_A_OST_D: {description: "One-shot mode action on PWM0A when fault event occurs and timer is decreasing. 0: do nothing, 1: force lo, 2: force hi, 3: toggle", bitOffset: 12, bitWidth: 2, access: read-write}
+      TZ0_A_OST_U: {description: "One-shot mode action on PWM0A when fault event occurs and timer is increasing. 0: do nothing, 1: force lo, 2: force hi, 3: toggle", bitOffset: 14, bitWidth: 2, access: read-write}
+      TZ0_B_CBC_D: {description: "Cycle-by-cycle mode action on PWM0B when fault event occurs and timer is decreasing. 0: do nothing, 1: force lo, 2: force hi, 3: toggle", bitOffset: 16, bitWidth: 2, access: read-write}
+      TZ0_B_CBC_U: {description: "Cycle-by-cycle mode action on PWM0B when fault event occurs and timer is increasing. 0: do nothing, 1: force lo, 2: force hi, 3: toggle", bitOffset: 18, bitWidth: 2, access: read-write}
+      TZ0_B_OST_D: {description: "One-shot mode action on PWM0B when fault event occurs and timer is decreasing. 0: do nothing, 1: force lo, 2: force hi, 3: toggle", bitOffset: 20, bitWidth: 2, access: read-write}
+      TZ0_B_OST_U: {description: "One-shot mode action on PWM0B when fault event occurs and timer is increasing. 0: do nothing, 1: force lo, 2: force hi, 3: toggle", bitOffset: 22, bitWidth: 2, access: read-write}
+  TZ0_CFG1:
+    description: Software triggers for fault handler actions
+    addressOffset: 0x6c
+    fields:
+      TZ0_CLR_OST: {description: a rising edge will clear on going one-shot mode action, bitOffset: 0, bitWidth: 1, access: read-write}
+      TZ0_CBCPULSE: {description: "cycle-by-cycle mode action refresh moment selection. Bit0: TEZ, bit1:TEP", bitOffset: 1, bitWidth: 2, access: read-write}
+      TZ0_FORCE_CBC: {description: a toggle trigger a cycle-by-cycle mode action, bitOffset: 3, bitWidth: 1, access: read-write}
+      TZ0_FORCE_OST: {description: a toggle (software negate its value) triggers a one-shot mode action, bitOffset: 4, bitWidth: 1, access: read-write}
+  TZ0_STATUS:
+    description: Status of fault events.
+    addressOffset: 0x70
+    access: read-only
+    fields:
+      TZ0_CBC_ON: {description: "Set and reset by hardware. If set, a cycle-by-cycle mode action is on going", bitOffset: 0, bitWidth: 1, access: read-only}
+      TZ0_OST_ON: {description: "Set and reset by hardware. If set, an one-shot mode action is on going", bitOffset: 1, bitWidth: 1, access: read-only}
+  CMPR1_CFG:
+    description: Transfer status and update method for time stamp registers A and B
+    addressOffset: 0x74
+    fields:
+      CMPR1_A_UPMETHOD: {description: "Update method for PWM generator 1 time stamp A's active register. When all bits are set to 0: immediately, when bit0 is set to 1: TEZ, when bit1 is set to 1: TEP,when bit2 is set to 1: sync, when bit3 is set to 1: disable the update.", bitOffset: 0, bitWidth: 4, access: read-write}
+      CMPR1_B_UPMETHOD: {description: "Update method for PWM generator 1 time stamp B's active register. When all bits are set to 0: immediately, when bit0 is set to 1: TEZ, when bit1 is set to 1: TEP,when bit2 is set to 1: sync, when bit3 is set to 1: disable the update.", bitOffset: 4, bitWidth: 4, access: read-write}
+      CMPR1_A_SHDW_FULL: {description: "Set and reset by hardware. If set, PWM generator 1 time stamp A's shadow reg is filled and waiting to be transferred to A's active reg. If cleared, A's active reg has been updated with shadow register latest value", bitOffset: 8, bitWidth: 1, access: read-write}
+      CMPR1_B_SHDW_FULL: {description: "Set and reset by hardware. If set, PWM generator 1 time stamp B's shadow reg is filled and waiting to be transferred to B's active reg. If cleared, B's active reg has been updated with shadow register latest value", bitOffset: 9, bitWidth: 1, access: read-write}
+  CMPR1_VALUE0:
+    description: Shadow register for register A.
+    addressOffset: 0x78
+    fields:
+      CMPR1_A: {description: "PWM generator 1 time stamp A's shadow register", bitOffset: 0, bitWidth: 16, access: read-write}
+  CMPR1_VALUE1:
+    description: Shadow register for register B.
+    addressOffset: 0x7c
+    fields:
+      CMPR1_B: {description: "PWM generator 1 time stamp B's shadow register", bitOffset: 0, bitWidth: 16, access: read-write}
+  GEN1_CFG0:
+    description: Fault event T0 and T1 handling
+    addressOffset: 0x80
+    fields:
+      GEN1_CFG_UPMETHOD: {description: "Update method for PWM generator 1's active register of configuration. When all bits are set to 0: immediately, when bit0 is set to 1: TEZ, when bit1 is set to 1:", bitOffset: 0, bitWidth: 4, access: read-write}
+      GEN1_T0_SEL: {description: "Source selection for PWM generator 1 event_t0, take effect immediately, 0: fault_event0, 1: fault_event1, 2: fault_event2, 3: sync_taken, 4: none", bitOffset: 4, bitWidth: 3, access: read-write}
+      GEN1_T1_SEL: {description: "Source selection for PWM generator 1 event_t1, take effect immediately, 0: fault_event0, 1: fault_event1, 2: fault_event2, 3: sync_taken, 4: none", bitOffset: 7, bitWidth: 3, access: read-write}
+  GEN1_FORCE:
+    description: Permissives to force PWM1A and PWM1B outputs by software
+    addressOffset: 0x84
+    resetValue: 0x20
+    fields:
+      GEN1_CNTUFORCE_UPMETHOD: {description: "Updating method for continuous software force of PWM generator 1. When all bits are set to 0: immediately, when bit0 is set to 1: TEZ,,when bit1 is set to 1: TEP, when bit2 is set to 1: TEA, when bit3 is set to 1: TEB, when bit4 is set to 1: sync, when bit5 is set to 1: disable update. (TEA/B here and below means an event generated when the timer's value equals to that of register A/B.)", bitOffset: 0, bitWidth: 6, access: read-write}
+      GEN1_A_CNTUFORCE_MODE: {description: "Continuous software force mode for PWM1A. 0: disabled, 1: low, 2: high, 3: disabled", bitOffset: 6, bitWidth: 2, access: read-write}
+      GEN1_B_CNTUFORCE_MODE: {description: "Continuous software force mode for PWM1B. 0: disabled, 1: low, 2: high, 3: disabled", bitOffset: 8, bitWidth: 2, access: read-write}
+      GEN1_A_NCIFORCE: {description: "Trigger of non-continuous immediate software-force event for PWM1A, a toggle will trigger a force event.", bitOffset: 10, bitWidth: 1, access: read-write}
+      GEN1_A_NCIFORCE_MODE: {description: "non-continuous immediate software force mode for PWM1A, 0: disabled, 1: low, 2: high, 3: disabled", bitOffset: 11, bitWidth: 2, access: read-write}
+      GEN1_B_NCIFORCE: {description: "Trigger of non-continuous immediate software-force event for PWM1B, a toggle will trigger a force event.", bitOffset: 13, bitWidth: 1, access: read-write}
+      GEN1_B_NCIFORCE_MODE: {description: "non-continuous immediate software force mode for PWM1B, 0: disabled, 1: low, 2: high, 3: disabled", bitOffset: 14, bitWidth: 2, access: read-write}
+  GEN1_A:
+    description: Actions triggered by events on PWM1A
+    addressOffset: 0x88
+    fields:
+      UTEZ: {description: Action on PWM1A triggered by event TEZ when timer increasing, bitOffset: 0, bitWidth: 2, access: read-write}
+      UTEP: {description: Action on PWM1A triggered by event TEP when timer increasing, bitOffset: 2, bitWidth: 2, access: read-write}
+      UTEA: {description: Action on PWM1A triggered by event TEA when timer increasing, bitOffset: 4, bitWidth: 2, access: read-write}
+      UTEB: {description: Action on PWM1A triggered by event TEB when timer increasing, bitOffset: 6, bitWidth: 2, access: read-write}
+      UT0: {description: Action on PWM1A triggered by event_t0 when timer increasing, bitOffset: 8, bitWidth: 2, access: read-write}
+      UT1: {description: Action on PWM1A triggered by event_t1 when timer increasing, bitOffset: 10, bitWidth: 2, access: read-write}
+      DTEZ: {description: Action on PWM1A triggered by event TEZ when timer decreasing, bitOffset: 12, bitWidth: 2, access: read-write}
+      DTEP: {description: Action on PWM1A triggered by event TEP when timer decreasing, bitOffset: 14, bitWidth: 2, access: read-write}
+      DTEA: {description: Action on PWM1A triggered by event TEA when timer decreasing, bitOffset: 16, bitWidth: 2, access: read-write}
+      DTEB: {description: Action on PWM1A triggered by event TEB when timer decreasing, bitOffset: 18, bitWidth: 2, access: read-write}
+      DT0: {description: Action on PWM1A triggered by event_t0 when timer decreasing, bitOffset: 20, bitWidth: 2, access: read-write}
+      DT1: {description: "Action on PWM1A triggered by event_t1 when timer decreasing. 0: no change, 1: low, 2: high, 3: toggle", bitOffset: 22, bitWidth: 2, access: read-write}
+  GEN1_B:
+    description: Actions triggered by events on PWM1B
+    addressOffset: 0x8c
+    fields:
+      UTEZ: {description: Action on PWM1B triggered by event TEZ when timer increasing, bitOffset: 0, bitWidth: 2, access: read-write}
+      UTEP: {description: Action on PWM1B triggered by event TEP when timer increasing, bitOffset: 2, bitWidth: 2, access: read-write}
+      UTEA: {description: Action on PWM1B triggered by event TEA when timer increasing, bitOffset: 4, bitWidth: 2, access: read-write}
+      UTEB: {description: Action on PWM1B triggered by event TEB when timer increasing, bitOffset: 6, bitWidth: 2, access: read-write}
+      UT0: {description: Action on PWM1B triggered by event_t0 when timer increasing, bitOffset: 8, bitWidth: 2, access: read-write}
+      UT1: {description: Action on PWM1B triggered by event_t1 when timer increasing, bitOffset: 10, bitWidth: 2, access: read-write}
+      DTEZ: {description: Action on PWM1B triggered by event TEZ when timer decreasing, bitOffset: 12, bitWidth: 2, access: read-write}
+      DTEP: {description: Action on PWM1B triggered by event TEP when timer decreasing, bitOffset: 14, bitWidth: 2, access: read-write}
+      DTEA: {description: Action on PWM1B triggered by event TEA when timer decreasing, bitOffset: 16, bitWidth: 2, access: read-write}
+      DTEB: {description: Action on PWM1B triggered by event TEB when timer decreasing, bitOffset: 18, bitWidth: 2, access: read-write}
+      DT0: {description: Action on PWM1B triggered by event_t0 when timer decreasing, bitOffset: 20, bitWidth: 2, access: read-write}
+      DT1: {description: "Action on PWM1B triggered by event_t1 when timer decreasing. 0: no change, 1: low, 2: high, 3: toggle", bitOffset: 22, bitWidth: 2, access: read-write}
+  DB1_CFG:
+    description: dead time type selection and configuration
+    addressOffset: 0x90
+    resetValue: 0x18000
+    fields:
+      DB1_FED_UPMETHOD: {description: "Update method for FED (falling edge delay) active register. 0: immediate, bit0: tez, bit1: tep, bit2: sync, bit3: freeze", bitOffset: 0, bitWidth: 4, access: read-write}
+      DB1_RED_UPMETHOD: {description: "Update method for RED (rising edge delay) active register. 0: immediate, bit0: tez, bit1: tep, bit2: sync, bit3: freeze", bitOffset: 4, bitWidth: 4, access: read-write}
+      DB1_DEB_MODE: {description: "S8 in documentation, dual-edge B mode, 0: fed/red take effect on different path separately, 1: fed/red take effect on B path, A out is in bypass or dulpB mode", bitOffset: 8, bitWidth: 1, access: read-write}
+      DB1_A_OUTSWAP: {description: S6 in documentation, bitOffset: 9, bitWidth: 1, access: read-write}
+      DB1_B_OUTSWAP: {description: S7 in documentation, bitOffset: 10, bitWidth: 1, access: read-write}
+      DB1_RED_INSEL: {description: S4 in documentation, bitOffset: 11, bitWidth: 1, access: read-write}
+      DB1_FED_INSEL: {description: S5 in documentation, bitOffset: 12, bitWidth: 1, access: read-write}
+      DB1_RED_OUTINVERT: {description: S2 in documentation, bitOffset: 13, bitWidth: 1, access: read-write}
+      DB1_FED_OUTINVERT: {description: S3 in documentation, bitOffset: 14, bitWidth: 1, access: read-write}
+      DB1_A_OUTBYPASS: {description: S1 in documentation, bitOffset: 15, bitWidth: 1, access: read-write}
+      DB1_B_OUTBYPASS: {description: S0 in documentation, bitOffset: 16, bitWidth: 1, access: read-write}
+      DB1_CLK_SEL: {description: "Dead time generator 1 clock selection. 0: PWM_clk, 1: PT_clk", bitOffset: 17, bitWidth: 1, access: read-write}
+  DB1_FED_CFG:
+    description: Shadow register for falling edge delay (FED).
+    addressOffset: 0x94
+    fields:
+      DB1_FED: {description: Shadow register for FED, bitOffset: 0, bitWidth: 16, access: read-write}
+  DB1_RED_CFG:
+    description: Shadow register for rising edge delay (RED).
+    addressOffset: 0x98
+    fields:
+      DB1_RED: {description: Shadow register for RED, bitOffset: 0, bitWidth: 16, access: read-write}
+  CHOPPER1_CFG:
+    description: Carrier enable and configuratoin
+    addressOffset: 0x9c
+    fields:
+      CHOPPER1_EN: {description: "When set, carrier0 function is enabled. When cleared, carrier0 is bypassed", bitOffset: 0, bitWidth: 1, access: read-write}
+      CHOPPER1_PRESCALE: {description: "PWM carrier0 clock (PC_clk) prescale value. Period of PC_clk = period of PWM_clk * (PWM_CARRIER0_PRESCALE + 1)", bitOffset: 1, bitWidth: 4, access: read-write}
+      CHOPPER1_DUTY: {description: "carrier duty selection. Duty = PWM_CARRIER0_DUTY / 8", bitOffset: 5, bitWidth: 3, access: read-write}
+      CHOPPER1_OSHTWTH: {description: width of the fist pulse in number of periods of the carrier, bitOffset: 8, bitWidth: 4, access: read-write}
+      CHOPPER1_OUT_INVERT: {description: "when set, invert the output of PWM1A and PWM1B for this submodule", bitOffset: 12, bitWidth: 1, access: read-write}
+      CHOPPER1_IN_INVERT: {description: "when set, invert the input of PWM1A and PWM1B for this submodule", bitOffset: 13, bitWidth: 1, access: read-write}
+  TZ1_CFG0:
+    description: Actions on PWM1A and PWM1B trip events
+    addressOffset: 0xa0
+    fields:
+      TZ1_SW_CBC: {description: "Enable register for software force cycle-by-cycle mode action. 0: disable, 1: enable", bitOffset: 0, bitWidth: 1, access: read-write}
+      TZ1_F2_CBC: {description: "event_f2 will trigger cycle-by-cycle mode action. 0: disable, 1: enable", bitOffset: 1, bitWidth: 1, access: read-write}
+      TZ1_F1_CBC: {description: "event_f1 will trigger cycle-by-cycle mode action. 0: disable, 1: enable", bitOffset: 2, bitWidth: 1, access: read-write}
+      TZ1_F0_CBC: {description: "event_f0 will trigger cycle-by-cycle mode action. 0: disable, 1: enable", bitOffset: 3, bitWidth: 1, access: read-write}
+      TZ1_SW_OST: {description: "Enable register for software force one-shot mode action. 0: disable, 1: enable", bitOffset: 4, bitWidth: 1, access: read-write}
+      TZ1_F2_OST: {description: "event_f2 will trigger one-shot mode action. 0: disable, 1: enable", bitOffset: 5, bitWidth: 1, access: read-write}
+      TZ1_F1_OST: {description: "event_f1 will trigger one-shot mode action. 0: disable, 1: enable", bitOffset: 6, bitWidth: 1, access: read-write}
+      TZ1_F0_OST: {description: "event_f0 will trigger one-shot mode action. 0: disable, 1: enable", bitOffset: 7, bitWidth: 1, access: read-write}
+      TZ1_A_CBC_D: {description: "Cycle-by-cycle mode action on PWM1A when fault event occurs and timer is decreasing. 0: do nothing, 1: force lo, 2: force hi, 3: toggle", bitOffset: 8, bitWidth: 2, access: read-write}
+      TZ1_A_CBC_U: {description: "Cycle-by-cycle mode action on PWM1A when fault event occurs and timer is increasing. 0: do nothing, 1: force lo, 2: force hi, 3: toggle", bitOffset: 10, bitWidth: 2, access: read-write}
+      TZ1_A_OST_D: {description: "One-shot mode action on PWM1A when fault event occurs and timer is decreasing. 0: do nothing, 1: force lo, 2: force hi, 3: toggle", bitOffset: 12, bitWidth: 2, access: read-write}
+      TZ1_A_OST_U: {description: "One-shot mode action on PWM1A when fault event occurs and timer is increasing. 0: do nothing, 1: force lo, 2: force hi, 3: toggle", bitOffset: 14, bitWidth: 2, access: read-write}
+      TZ1_B_CBC_D: {description: "Cycle-by-cycle mode action on PWM1B when fault event occurs and timer is decreasing. 0: do nothing, 1: force lo, 2: force hi, 3: toggle", bitOffset: 16, bitWidth: 2, access: read-write}
+      TZ1_B_CBC_U: {description: "Cycle-by-cycle mode action on PWM1B when fault event occurs and timer is increasing. 0: do nothing, 1: force lo, 2: force hi, 3: toggle", bitOffset: 18, bitWidth: 2, access: read-write}
+      TZ1_B_OST_D: {description: "One-shot mode action on PWM1B when fault event occurs and timer is decreasing. 0: do nothing, 1: force lo, 2: force hi, 3: toggle", bitOffset: 20, bitWidth: 2, access: read-write}
+      TZ1_B_OST_U: {description: "One-shot mode action on PWM1B when fault event occurs and timer is increasing. 0: do nothing, 1: force lo, 2: force hi, 3: toggle", bitOffset: 22, bitWidth: 2, access: read-write}
+  TZ1_CFG1:
+    description: Software triggers for fault handler actions
+    addressOffset: 0xa4
+    fields:
+      TZ1_CLR_OST: {description: a rising edge will clear on going one-shot mode action, bitOffset: 0, bitWidth: 1, access: read-write}
+      TZ1_CBCPULSE: {description: "cycle-by-cycle mode action refresh moment selection. Bit0: TEZ, bit1:TEP", bitOffset: 1, bitWidth: 2, access: read-write}
+      TZ1_FORCE_CBC: {description: a toggle trigger a cycle-by-cycle mode action, bitOffset: 3, bitWidth: 1, access: read-write}
+      TZ1_FORCE_OST: {description: a toggle (software negate its value) triggers a one-shot mode action, bitOffset: 4, bitWidth: 1, access: read-write}
+  TZ1_STATUS:
+    description: Status of fault events.
+    addressOffset: 0xa8
+    access: read-only
+    fields:
+      TZ1_CBC_ON: {description: "Set and reset by hardware. If set, a cycle-by-cycle mode action is on going", bitOffset: 0, bitWidth: 1, access: read-only}
+      TZ1_OST_ON: {description: "Set and reset by hardware. If set, an one-shot mode action is on going", bitOffset: 1, bitWidth: 1, access: read-only}
+  CMPR2_CFG:
+    description: Transfer status and update method for time stamp registers A and B
+    addressOffset: 0xac
+    fields:
+      CMPR2_A_UPMETHOD: {description: "Update method for PWM generator 2 time stamp A's active register. When all bits are set to 0: immediately, when bit0 is set to 1: TEZ, when bit1 is set to 1: TEP,when bit2 is set to 1: sync, when bit3 is set to 1: disable the update.", bitOffset: 0, bitWidth: 4, access: read-write}
+      CMPR2_B_UPMETHOD: {description: "Update method for PWM generator 2 time stamp B's active register. When all bits are set to 0: immediately, when bit0 is set to 1: TEZ, when bit1 is set to 1: TEP,when bit2 is set to 1: sync, when bit3 is set to 1: disable the update.", bitOffset: 4, bitWidth: 4, access: read-write}
+      CMPR2_A_SHDW_FULL: {description: "Set and reset by hardware. If set, PWM generator 2 time stamp A's shadow reg is filled and waiting to be transferred to A's active reg. If cleared, A's active reg has been updated with shadow register latest value", bitOffset: 8, bitWidth: 1, access: read-write}
+      CMPR2_B_SHDW_FULL: {description: "Set and reset by hardware. If set, PWM generator 2 time stamp B's shadow reg is filled and waiting to be transferred to B's active reg. If cleared, B's active reg has been updated with shadow register latest value", bitOffset: 9, bitWidth: 1, access: read-write}
+  CMPR2_VALUE0:
+    description: Shadow register for register A.
+    addressOffset: 0xb0
+    fields:
+      CMPR2_A: {description: "PWM generator 2 time stamp A's shadow register", bitOffset: 0, bitWidth: 16, access: read-write}
+  CMPR2_VALUE1:
+    description: Shadow register for register B.
+    addressOffset: 0xb4
+    fields:
+      CMPR2_B: {description: "PWM generator 2 time stamp B's shadow register", bitOffset: 0, bitWidth: 16, access: read-write}
+  GEN2_CFG0:
+    description: Fault event T0 and T1 handling
+    addressOffset: 0xb8
+    fields:
+      GEN2_CFG_UPMETHOD: {description: "Update method for PWM generator 2's active register of configuration. When all bits are set to 0: immediately, when bit0 is set to 1: TEZ, when bit1 is set to 1:", bitOffset: 0, bitWidth: 4, access: read-write}
+      GEN2_T0_SEL: {description: "Source selection for PWM generator 2 event_t0, take effect immediately, 0: fault_event0, 1: fault_event1, 2: fault_event2, 3: sync_taken, 4: none", bitOffset: 4, bitWidth: 3, access: read-write}
+      GEN2_T1_SEL: {description: "Source selection for PWM generator 2 event_t1, take effect immediately, 0: fault_event0, 1: fault_event1, 2: fault_event2, 3: sync_taken, 4: none", bitOffset: 7, bitWidth: 3, access: read-write}
+  GEN2_FORCE:
+    description: Permissives to force PWM2A and PWM2B outputs by software
+    addressOffset: 0xbc
+    resetValue: 0x20
+    fields:
+      GEN2_CNTUFORCE_UPMETHOD: {description: "Updating method for continuous software force of PWM generator 2. When all bits are set to 0: immediately, when bit0 is set to 1: TEZ,,when bit1 is set to 1: TEP, when bit2 is set to 1: TEA, when bit3 is set to 1: TEB, when bit4 is set to 1: sync, when bit5 is set to 1: disable update. (TEA/B here and below means an event generated when the timer's value equals to that of register A/B.)", bitOffset: 0, bitWidth: 6, access: read-write}
+      GEN2_A_CNTUFORCE_MODE: {description: "Continuous software force mode for PWM2A. 0: disabled, 1: low, 2: high, 3: disabled", bitOffset: 6, bitWidth: 2, access: read-write}
+      GEN2_B_CNTUFORCE_MODE: {description: "Continuous software force mode for PWM2B. 0: disabled, 1: low, 2: high, 3: disabled", bitOffset: 8, bitWidth: 2, access: read-write}
+      GEN2_A_NCIFORCE: {description: "Trigger of non-continuous immediate software-force event for PWM2A, a toggle will trigger a force event.", bitOffset: 10, bitWidth: 1, access: read-write}
+      GEN2_A_NCIFORCE_MODE: {description: "non-continuous immediate software force mode for PWM2A, 0: disabled, 1: low, 2: high, 3: disabled", bitOffset: 11, bitWidth: 2, access: read-write}
+      GEN2_B_NCIFORCE: {description: "Trigger of non-continuous immediate software-force event for PWM2B, a toggle will trigger a force event.", bitOffset: 13, bitWidth: 1, access: read-write}
+      GEN2_B_NCIFORCE_MODE: {description: "non-continuous immediate software force mode for PWM2B, 0: disabled, 1: low, 2: high, 3: disabled", bitOffset: 14, bitWidth: 2, access: read-write}
+  GEN2_A:
+    description: Actions triggered by events on PWM2A
+    addressOffset: 0xc0
+    fields:
+      UTEZ: {description: Action on PWM2A triggered by event TEZ when timer increasing, bitOffset: 0, bitWidth: 2, access: read-write}
+      UTEP: {description: Action on PWM2A triggered by event TEP when timer increasing, bitOffset: 2, bitWidth: 2, access: read-write}
+      UTEA: {description: Action on PWM2A triggered by event TEA when timer increasing, bitOffset: 4, bitWidth: 2, access: read-write}
+      UTEB: {description: Action on PWM2A triggered by event TEB when timer increasing, bitOffset: 6, bitWidth: 2, access: read-write}
+      UT0: {description: Action on PWM2A triggered by event_t0 when timer increasing, bitOffset: 8, bitWidth: 2, access: read-write}
+      UT1: {description: Action on PWM2A triggered by event_t1 when timer increasing, bitOffset: 10, bitWidth: 2, access: read-write}
+      DTEZ: {description: Action on PWM2A triggered by event TEZ when timer decreasing, bitOffset: 12, bitWidth: 2, access: read-write}
+      DTEP: {description: Action on PWM2A triggered by event TEP when timer decreasing, bitOffset: 14, bitWidth: 2, access: read-write}
+      DTEA: {description: Action on PWM2A triggered by event TEA when timer decreasing, bitOffset: 16, bitWidth: 2, access: read-write}
+      DTEB: {description: Action on PWM2A triggered by event TEB when timer decreasing, bitOffset: 18, bitWidth: 2, access: read-write}
+      DT0: {description: Action on PWM2A triggered by event_t0 when timer decreasing, bitOffset: 20, bitWidth: 2, access: read-write}
+      DT1: {description: "Action on PWM2A triggered by event_t1 when timer decreasing. 0: no change, 1: low, 2: high, 3: toggle", bitOffset: 22, bitWidth: 2, access: read-write}
+  GEN2_B:
+    description: Actions triggered by events on PWM2B
+    addressOffset: 0xc4
+    fields:
+      UTEZ: {description: Action on PWM2B triggered by event TEZ when timer increasing, bitOffset: 0, bitWidth: 2, access: read-write}
+      UTEP: {description: Action on PWM2B triggered by event TEP when timer increasing, bitOffset: 2, bitWidth: 2, access: read-write}
+      UTEA: {description: Action on PWM2B triggered by event TEA when timer increasing, bitOffset: 4, bitWidth: 2, access: read-write}
+      UTEB: {description: Action on PWM2B triggered by event TEB when timer increasing, bitOffset: 6, bitWidth: 2, access: read-write}
+      UT0: {description: Action on PWM2B triggered by event_t0 when timer increasing, bitOffset: 8, bitWidth: 2, access: read-write}
+      UT1: {description: Action on PWM2B triggered by event_t1 when timer increasing, bitOffset: 10, bitWidth: 2, access: read-write}
+      DTEZ: {description: Action on PWM2B triggered by event TEZ when timer decreasing, bitOffset: 12, bitWidth: 2, access: read-write}
+      DTEP: {description: Action on PWM2B triggered by event TEP when timer decreasing, bitOffset: 14, bitWidth: 2, access: read-write}
+      DTEA: {description: Action on PWM2B triggered by event TEA when timer decreasing, bitOffset: 16, bitWidth: 2, access: read-write}
+      DTEB: {description: Action on PWM2B triggered by event TEB when timer decreasing, bitOffset: 18, bitWidth: 2, access: read-write}
+      DT0: {description: Action on PWM2B triggered by event_t0 when timer decreasing, bitOffset: 20, bitWidth: 2, access: read-write}
+      DT1: {description: "Action on PWM2B triggered by event_t1 when timer decreasing. 0: no change, 1: low, 2: high, 3: toggle", bitOffset: 22, bitWidth: 2, access: read-write}
+  DB2_CFG:
+    description: dead time type selection and configuration
+    addressOffset: 0xc8
+    resetValue: 0x18000
+    fields:
+      DB2_FED_UPMETHOD: {description: "Update method for FED (falling edge delay) active register. 0: immediate, bit0: tez, bit1: tep, bit2: sync, bit3: freeze", bitOffset: 0, bitWidth: 4, access: read-write}
+      DB2_RED_UPMETHOD: {description: "Update method for RED (rising edge delay) active register. 0: immediate, bit0: tez, bit1: tep, bit2: sync, bit3: freeze", bitOffset: 4, bitWidth: 4, access: read-write}
+      DB2_DEB_MODE: {description: "S8 in documentation, dual-edge B mode, 0: fed/red take effect on different path separately, 1: fed/red take effect on B path, A out is in bypass or dulpB mode", bitOffset: 8, bitWidth: 1, access: read-write}
+      DB2_A_OUTSWAP: {description: S6 in documentation, bitOffset: 9, bitWidth: 1, access: read-write}
+      DB2_B_OUTSWAP: {description: S7 in documentation, bitOffset: 10, bitWidth: 1, access: read-write}
+      DB2_RED_INSEL: {description: S4 in documentation, bitOffset: 11, bitWidth: 1, access: read-write}
+      DB2_FED_INSEL: {description: S5 in documentation, bitOffset: 12, bitWidth: 1, access: read-write}
+      DB2_RED_OUTINVERT: {description: S2 in documentation, bitOffset: 13, bitWidth: 1, access: read-write}
+      DB2_FED_OUTINVERT: {description: S3 in documentation, bitOffset: 14, bitWidth: 1, access: read-write}
+      DB2_A_OUTBYPASS: {description: S1 in documentation, bitOffset: 15, bitWidth: 1, access: read-write}
+      DB2_B_OUTBYPASS: {description: S0 in documentation, bitOffset: 16, bitWidth: 1, access: read-write}
+      DB2_CLK_SEL: {description: "Dead time generator 2 clock selection. 0: PWM_clk, 1: PT_clk", bitOffset: 17, bitWidth: 1, access: read-write}
+  DB2_FED_CFG:
+    description: Shadow register for falling edge delay (FED).
+    addressOffset: 0xcc
+    fields:
+      DB2_FED: {description: Shadow register for FED, bitOffset: 0, bitWidth: 16, access: read-write}
+  DB2_RED_CFG:
+    description: Shadow register for rising edge delay (RED).
+    addressOffset: 0xd0
+    fields:
+      DB2_RED: {description: Shadow register for RED, bitOffset: 0, bitWidth: 16, access: read-write}
+  CHOPPER2_CFG:
+    description: Carrier enable and configuratoin
+    addressOffset: 0xd4
+    fields:
+      CHOPPER2_EN: {description: "When set, carrier0 function is enabled. When cleared, carrier0 is bypassed", bitOffset: 0, bitWidth: 1, access: read-write}
+      CHOPPER2_PRESCALE: {description: "PWM carrier0 clock (PC_clk) prescale value. Period of PC_clk = period of PWM_clk * (PWM_CARRIER0_PRESCALE + 1)", bitOffset: 1, bitWidth: 4, access: read-write}
+      CHOPPER2_DUTY: {description: "carrier duty selection. Duty = PWM_CARRIER0_DUTY / 8", bitOffset: 5, bitWidth: 3, access: read-write}
+      CHOPPER2_OSHTWTH: {description: width of the fist pulse in number of periods of the carrier, bitOffset: 8, bitWidth: 4, access: read-write}
+      CHOPPER2_OUT_INVERT: {description: "when set, invert the output of PWM2A and PWM2B for this submodule", bitOffset: 12, bitWidth: 1, access: read-write}
+      CHOPPER2_IN_INVERT: {description: "when set, invert the input of PWM2A and PWM2B for this submodule", bitOffset: 13, bitWidth: 1, access: read-write}
+  TZ2_CFG0:
+    description: Actions on PWM2A and PWM2B trip events
+    addressOffset: 0xd8
+    fields:
+      TZ2_SW_CBC: {description: "Enable register for software force cycle-by-cycle mode action. 0: disable, 1: enable", bitOffset: 0, bitWidth: 1, access: read-write}
+      TZ2_F2_CBC: {description: "event_f2 will trigger cycle-by-cycle mode action. 0: disable, 1: enable", bitOffset: 1, bitWidth: 1, access: read-write}
+      TZ2_F1_CBC: {description: "event_f1 will trigger cycle-by-cycle mode action. 0: disable, 1: enable", bitOffset: 2, bitWidth: 1, access: read-write}
+      TZ2_F0_CBC: {description: "event_f0 will trigger cycle-by-cycle mode action. 0: disable, 1: enable", bitOffset: 3, bitWidth: 1, access: read-write}
+      TZ2_SW_OST: {description: "Enable register for software force one-shot mode action. 0: disable, 1: enable", bitOffset: 4, bitWidth: 1, access: read-write}
+      TZ2_F2_OST: {description: "event_f2 will trigger one-shot mode action. 0: disable, 1: enable", bitOffset: 5, bitWidth: 1, access: read-write}
+      TZ2_F1_OST: {description: "event_f1 will trigger one-shot mode action. 0: disable, 1: enable", bitOffset: 6, bitWidth: 1, access: read-write}
+      TZ2_F0_OST: {description: "event_f0 will trigger one-shot mode action. 0: disable, 1: enable", bitOffset: 7, bitWidth: 1, access: read-write}
+      TZ2_A_CBC_D: {description: "Cycle-by-cycle mode action on PWM2A when fault event occurs and timer is decreasing. 0: do nothing, 1: force lo, 2: force hi, 3: toggle", bitOffset: 8, bitWidth: 2, access: read-write}
+      TZ2_A_CBC_U: {description: "Cycle-by-cycle mode action on PWM2A when fault event occurs and timer is increasing. 0: do nothing, 1: force lo, 2: force hi, 3: toggle", bitOffset: 10, bitWidth: 2, access: read-write}
+      TZ2_A_OST_D: {description: "One-shot mode action on PWM2A when fault event occurs and timer is decreasing. 0: do nothing, 1: force lo, 2: force hi, 3: toggle", bitOffset: 12, bitWidth: 2, access: read-write}
+      TZ2_A_OST_U: {description: "One-shot mode action on PWM2A when fault event occurs and timer is increasing. 0: do nothing, 1: force lo, 2: force hi, 3: toggle", bitOffset: 14, bitWidth: 2, access: read-write}
+      TZ2_B_CBC_D: {description: "Cycle-by-cycle mode action on PWM2B when fault event occurs and timer is decreasing. 0: do nothing, 1: force lo, 2: force hi, 3: toggle", bitOffset: 16, bitWidth: 2, access: read-write}
+      TZ2_B_CBC_U: {description: "Cycle-by-cycle mode action on PWM2B when fault event occurs and timer is increasing. 0: do nothing, 1: force lo, 2: force hi, 3: toggle", bitOffset: 18, bitWidth: 2, access: read-write}
+      TZ2_B_OST_D: {description: "One-shot mode action on PWM2B when fault event occurs and timer is decreasing. 0: do nothing, 1: force lo, 2: force hi, 3: toggle", bitOffset: 20, bitWidth: 2, access: read-write}
+      TZ2_B_OST_U: {description: "One-shot mode action on PWM2B when fault event occurs and timer is increasing. 0: do nothing, 1: force lo, 2: force hi, 3: toggle", bitOffset: 22, bitWidth: 2, access: read-write}
+  TZ2_CFG1:
+    description: Software triggers for fault handler actions
+    addressOffset: 0xdc
+    fields:
+      TZ2_CLR_OST: {description: a rising edge will clear on going one-shot mode action, bitOffset: 0, bitWidth: 1, access: read-write}
+      TZ2_CBCPULSE: {description: "cycle-by-cycle mode action refresh moment selection. Bit0: TEZ, bit1:TEP", bitOffset: 1, bitWidth: 2, access: read-write}
+      TZ2_FORCE_CBC: {description: a toggle trigger a cycle-by-cycle mode action, bitOffset: 3, bitWidth: 1, access: read-write}
+      TZ2_FORCE_OST: {description: a toggle (software negate its value) triggers a one-shot mode action, bitOffset: 4, bitWidth: 1, access: read-write}
+  TZ2_STATUS:
+    description: Status of fault events.
+    addressOffset: 0xe0
+    access: read-only
+    fields:
+      TZ2_CBC_ON: {description: "Set and reset by hardware. If set, a cycle-by-cycle mode action is on going", bitOffset: 0, bitWidth: 1, access: read-only}
+      TZ2_OST_ON: {description: "Set and reset by hardware. If set, an one-shot mode action is on going", bitOffset: 1, bitWidth: 1, access: read-only}
+  FAULT_DETECT:
+    description: Fault detection configuration and status
+    addressOffset: 0xe4
+    fields:
+      F0_EN: {description: "When set, event_f0 generation is enabled", bitOffset: 0, bitWidth: 1, access: read-write}
+      F1_EN: {description: "When set, event_f1 generation is enabled", bitOffset: 1, bitWidth: 1, access: read-write}
+      F2_EN: {description: "When set, event_f2 generation is enabled", bitOffset: 2, bitWidth: 1, access: read-write}
+      F0_POLE: {description: "Set event_f0 trigger polarity on FAULT2 source from GPIO matrix. 0: level low, 1: level high", bitOffset: 3, bitWidth: 1, access: read-write}
+      F1_POLE: {description: "Set event_f1 trigger polarity on FAULT2 source from GPIO matrix. 0: level low, 1: level high", bitOffset: 4, bitWidth: 1, access: read-write}
+      F2_POLE: {description: "Set event_f2 trigger polarity on FAULT2 source from GPIO matrix. 0: level low, 1: level high", bitOffset: 5, bitWidth: 1, access: read-write}
+      EVENT_F0: {description: "Set and reset by hardware. If set, event_f0 is on going", bitOffset: 6, bitWidth: 1, access: read-only}
+      EVENT_F1: {description: "Set and reset by hardware. If set, event_f1 is on going", bitOffset: 7, bitWidth: 1, access: read-only}
+      EVENT_F2: {description: "Set and reset by hardware. If set, event_f2 is on going", bitOffset: 8, bitWidth: 1, access: read-only}
+  CAP_TIMER_CFG:
+    description: Configure capture timer
+    addressOffset: 0xe8
+    fields:
+      CAP_TIMER_EN: {description: "When set, capture timer incrementing under APB_clk is enabled.", bitOffset: 0, bitWidth: 1, access: read-write}
+      CAP_SYNCI_EN: {description: "When set, capture timer sync is enabled.", bitOffset: 1, bitWidth: 1, access: read-write}
+      CAP_SYNCI_SEL: {description: "capture module sync input selection. 0: none, 1: timer0 sync_out, 2: timer1 sync_out, 3: timer2 sync_out, 4: SYNC0 from GPIO matrix, 5: SYNC1 from GPIO matrix, 6: SYNC2 from GPIO matrix", bitOffset: 2, bitWidth: 3, access: read-write}
+      CAP_SYNC_SW: {description: "Write 1 will force a capture timer sync, capture timer is loaded with value in phase register.", bitOffset: 5, bitWidth: 1, access: write-only}
+  CAP_TIMER_PHASE:
+    description: Phase for capture timer sync
+    addressOffset: 0xec
+    fields:
+      CAP_PHASE: {description: Phase value for capture timer sync operation., bitOffset: 0, bitWidth: 32, access: read-write}
+  CAP_CH0_CFG:
+    description: Capture channel 0 configuration and enable
+    addressOffset: 0xf0
+    fields:
+      CAP0_EN: {description: "When set, capture on channel 0 is enabled", bitOffset: 0, bitWidth: 1, access: read-write}
+      CAP0_MODE: {description: "Edge of capture on channel 0 after prescaling. When bit0 is set to 1: enable capture on the negative edge, When bit1 is set to 1: enable capture on the positive edge.", bitOffset: 1, bitWidth: 2, access: read-write}
+      CAP0_PRESCALE: {description: "Value of prescaling on possitive edge of CAP0. Prescale value = PWM_CAP0_PRESCALE + 1", bitOffset: 3, bitWidth: 8, access: read-write}
+      CAP0_IN_INVERT: {description: "when set, CAP0 form GPIO matrix is inverted before prescale", bitOffset: 11, bitWidth: 1, access: read-write}
+      CAP0_SW: {description: Write 1 will trigger a software forced capture on channel 0, bitOffset: 12, bitWidth: 1, access: write-only}
+  CAP_CH1_CFG:
+    description: Capture channel 1 configuration and enable
+    addressOffset: 0xf4
+    fields:
+      CAP1_EN: {description: "When set, capture on channel 2 is enabled", bitOffset: 0, bitWidth: 1, access: read-write}
+      CAP1_MODE: {description: "Edge of capture on channel 1 after prescaling. When bit0 is set to 1: enable capture on the negative edge, When bit1 is set to 1: enable capture on the positive edge.", bitOffset: 1, bitWidth: 2, access: read-write}
+      CAP1_PRESCALE: {description: "Value of prescaling on possitive edge of CAP1. Prescale value = PWM_CAP1_PRESCALE + 1", bitOffset: 3, bitWidth: 8, access: read-write}
+      CAP1_IN_INVERT: {description: "when set, CAP1 form GPIO matrix is inverted before prescale", bitOffset: 11, bitWidth: 1, access: read-write}
+      CAP1_SW: {description: Write 1 will trigger a software forced capture on channel 1, bitOffset: 12, bitWidth: 1, access: write-only}
+  CAP_CH2_CFG:
+    description: Capture channel 2 configuration and enable
+    addressOffset: 0xf8
+    fields:
+      CAP2_EN: {description: "When set, capture on channel 2 is enabled", bitOffset: 0, bitWidth: 1, access: read-write}
+      CAP2_MODE: {description: "Edge of capture on channel 2 after prescaling. When bit0 is set to 1: enable capture on the negative edge, When bit1 is set to 1: enable capture on the positive edge.", bitOffset: 1, bitWidth: 2, access: read-write}
+      CAP2_PRESCALE: {description: "Value of prescaling on possitive edge of CAP2. Prescale value = PWM_CAP2_PRESCALE + 1", bitOffset: 3, bitWidth: 8, access: read-write}
+      CAP2_IN_INVERT: {description: "when set, CAP2 form GPIO matrix is inverted before prescale", bitOffset: 11, bitWidth: 1, access: read-write}
+      CAP2_SW: {description: Write 1 will trigger a software forced capture on channel 2, bitOffset: 12, bitWidth: 1, access: write-only}
+  CAP_CH0:
+    description: Value of last capture on channel 0
+    addressOffset: 0xfc
+    access: read-only
+    fields:
+      CAP0_VALUE: {description: Value of last capture on channel 0, bitOffset: 0, bitWidth: 32, access: read-only}
+  CAP_CH1:
+    description: Value of last capture on channel 1
+    addressOffset: 0x100
+    access: read-only
+    fields:
+      CAP1_VALUE: {description: Value of last capture on channel 1, bitOffset: 0, bitWidth: 32, access: read-only}
+  CAP_CH2:
+    description: Value of last capture on channel 2
+    addressOffset: 0x104
+    access: read-only
+    fields:
+      CAP2_VALUE: {description: Value of last capture on channel 2, bitOffset: 0, bitWidth: 32, access: read-only}
+  CAP_STATUS:
+    description: Edge of last capture trigger
+    addressOffset: 0x108
+    access: read-only
+    fields:
+      CAP0_EDGE: {description: "Edge of last capture trigger on channel 0, 0: posedge, 1: negedge", bitOffset: 0, bitWidth: 1, access: read-only}
+      CAP1_EDGE: {description: "Edge of last capture trigger on channel 1, 0: posedge, 1: negedge", bitOffset: 1, bitWidth: 1, access: read-only}
+      CAP2_EDGE: {description: "Edge of last capture trigger on channel 2, 0: posedge, 1: negedge", bitOffset: 2, bitWidth: 1, access: read-only}
+  UPDATE_CFG:
+    description: Enable update.
+    addressOffset: 0x10c
+    resetValue: 0x55
+    fields:
+      GLOBAL_UP_EN: {description: The global enable of update of all active registers in MCPWM module, bitOffset: 0, bitWidth: 1, access: read-write}
+      GLOBAL_FORCE_UP: {description: a toggle (software invert its value) will trigger a forced update of all active registers in MCPWM module, bitOffset: 1, bitWidth: 1, access: read-write}
+      OP0_UP_EN: {description: "When set and PWM_GLOBAL_UP_EN is set, update of active registers in PWM operator 0 are enabled", bitOffset: 2, bitWidth: 1, access: read-write}
+      OP0_FORCE_UP: {description: a toggle (software invert its value) will trigger a forced update of active registers in PWM operator 0, bitOffset: 3, bitWidth: 1, access: read-write}
+      OP1_UP_EN: {description: "When set and PWM_GLOBAL_UP_EN is set, update of active registers in PWM operator 1 are enabled", bitOffset: 4, bitWidth: 1, access: read-write}
+      OP1_FORCE_UP: {description: a toggle (software invert its value) will trigger a forced update of active registers in PWM operator 1, bitOffset: 5, bitWidth: 1, access: read-write}
+      OP2_UP_EN: {description: "When set and PWM_GLOBAL_UP_EN is set, update of active registers in PWM operator 2 are enabled", bitOffset: 6, bitWidth: 1, access: read-write}
+      OP2_FORCE_UP: {description: a toggle (software invert its value) will trigger a forced update of active registers in PWM operator 2, bitOffset: 7, bitWidth: 1, access: read-write}
+  INT_ENA:
+    description: Interrupt enable bits
+    addressOffset: 0x110
+    fields:
+      TIMER0_STOP_INT_ENA: {description: The enable bit for the interrupt triggered when the timer 0 stops., bitOffset: 0, bitWidth: 1, access: read-write}
+      TIMER1_STOP_INT_ENA: {description: The enable bit for the interrupt triggered when the timer 1 stops., bitOffset: 1, bitWidth: 1, access: read-write}
+      TIMER2_STOP_INT_ENA: {description: The enable bit for the interrupt triggered when the timer 2 stops., bitOffset: 2, bitWidth: 1, access: read-write}
+      TIMER0_TEZ_INT_ENA: {description: The enable bit for the interrupt triggered by a PWM timer 0 TEZ event., bitOffset: 3, bitWidth: 1, access: read-write}
+      TIMER1_TEZ_INT_ENA: {description: The enable bit for the interrupt triggered by a PWM timer 1 TEZ event., bitOffset: 4, bitWidth: 1, access: read-write}
+      TIMER2_TEZ_INT_ENA: {description: The enable bit for the interrupt triggered by a PWM timer 2 TEZ event., bitOffset: 5, bitWidth: 1, access: read-write}
+      TIMER0_TEP_INT_ENA: {description: The enable bit for the interrupt triggered by a PWM timer 0 TEP event., bitOffset: 6, bitWidth: 1, access: read-write}
+      TIMER1_TEP_INT_ENA: {description: The enable bit for the interrupt triggered by a PWM timer 1 TEP event., bitOffset: 7, bitWidth: 1, access: read-write}
+      TIMER2_TEP_INT_ENA: {description: The enable bit for the interrupt triggered by a PWM timer 2 TEP event., bitOffset: 8, bitWidth: 1, access: read-write}
+      FAULT0_INT_ENA: {description: The enable bit for the interrupt triggered when event_f0 starts., bitOffset: 9, bitWidth: 1, access: read-write}
+      FAULT1_INT_ENA: {description: The enable bit for the interrupt triggered when event_f1 starts., bitOffset: 10, bitWidth: 1, access: read-write}
+      FAULT2_INT_ENA: {description: The enable bit for the interrupt triggered when event_f2 starts., bitOffset: 11, bitWidth: 1, access: read-write}
+      FAULT0_CLR_INT_ENA: {description: The enable bit for the interrupt triggered when event_f0 ends., bitOffset: 12, bitWidth: 1, access: read-write}
+      FAULT1_CLR_INT_ENA: {description: The enable bit for the interrupt triggered when event_f1 ends., bitOffset: 13, bitWidth: 1, access: read-write}
+      FAULT2_CLR_INT_ENA: {description: The enable bit for the interrupt triggered when event_f2 ends., bitOffset: 14, bitWidth: 1, access: read-write}
+      CMPR0_TEA_INT_ENA: {description: The enable bit for the interrupt triggered by a PWM operator 0 TEA event, bitOffset: 15, bitWidth: 1, access: read-write}
+      CMPR1_TEA_INT_ENA: {description: The enable bit for the interrupt triggered by a PWM operator 1 TEA event, bitOffset: 16, bitWidth: 1, access: read-write}
+      CMPR2_TEA_INT_ENA: {description: The enable bit for the interrupt triggered by a PWM operator 2 TEA event, bitOffset: 17, bitWidth: 1, access: read-write}
+      CMPR0_TEB_INT_ENA: {description: The enable bit for the interrupt triggered by a PWM operator 0 TEB event, bitOffset: 18, bitWidth: 1, access: read-write}
+      CMPR1_TEB_INT_ENA: {description: The enable bit for the interrupt triggered by a PWM operator 1 TEB event, bitOffset: 19, bitWidth: 1, access: read-write}
+      CMPR2_TEB_INT_ENA: {description: The enable bit for the interrupt triggered by a PWM operator 2 TEB event, bitOffset: 20, bitWidth: 1, access: read-write}
+      TZ0_CBC_INT_ENA: {description: The enable bit for the interrupt triggered by a cycle-by-cycle mode action on PWM0., bitOffset: 21, bitWidth: 1, access: read-write}
+      TZ1_CBC_INT_ENA: {description: The enable bit for the interrupt triggered by a cycle-by-cycle mode action on PWM1., bitOffset: 22, bitWidth: 1, access: read-write}
+      TZ2_CBC_INT_ENA: {description: The enable bit for the interrupt triggered by a cycle-by-cycle mode action on PWM2., bitOffset: 23, bitWidth: 1, access: read-write}
+      TZ0_OST_INT_ENA: {description: The enable bit for the interrupt triggered by a one-shot mode action on PWM0., bitOffset: 24, bitWidth: 1, access: read-write}
+      TZ1_OST_INT_ENA: {description: The enable bit for the interrupt triggered by a one-shot mode action on PWM1., bitOffset: 25, bitWidth: 1, access: read-write}
+      TZ2_OST_INT_ENA: {description: The enable bit for the interrupt triggered by a one-shot mode action on PWM2., bitOffset: 26, bitWidth: 1, access: read-write}
+      CAP0_INT_ENA: {description: The enable bit for the interrupt triggered by capture on channel 0., bitOffset: 27, bitWidth: 1, access: read-write}
+      CAP1_INT_ENA: {description: The enable bit for the interrupt triggered by capture on channel 1., bitOffset: 28, bitWidth: 1, access: read-write}
+      CAP2_INT_ENA: {description: The enable bit for the interrupt triggered by capture on channel 2., bitOffset: 29, bitWidth: 1, access: read-write}
+  INT_RAW:
+    description: Raw interrupt status
+    addressOffset: 0x114
+    fields:
+      TIMER0_STOP_INT_RAW: {description: The raw status bit for the interrupt triggered when the timer 0 stops., bitOffset: 0, bitWidth: 1, access: read-write}
+      TIMER1_STOP_INT_RAW: {description: The raw status bit for the interrupt triggered when the timer 1 stops., bitOffset: 1, bitWidth: 1, access: read-write}
+      TIMER2_STOP_INT_RAW: {description: The raw status bit for the interrupt triggered when the timer 2 stops., bitOffset: 2, bitWidth: 1, access: read-write}
+      TIMER0_TEZ_INT_RAW: {description: The raw status bit for the interrupt triggered by a PWM timer 0 TEZ event., bitOffset: 3, bitWidth: 1, access: read-write}
+      TIMER1_TEZ_INT_RAW: {description: The raw status bit for the interrupt triggered by a PWM timer 1 TEZ event., bitOffset: 4, bitWidth: 1, access: read-write}
+      TIMER2_TEZ_INT_RAW: {description: The raw status bit for the interrupt triggered by a PWM timer 2 TEZ event., bitOffset: 5, bitWidth: 1, access: read-write}
+      TIMER0_TEP_INT_RAW: {description: The raw status bit for the interrupt triggered by a PWM timer 0 TEP event., bitOffset: 6, bitWidth: 1, access: read-write}
+      TIMER1_TEP_INT_RAW: {description: The raw status bit for the interrupt triggered by a PWM timer 1 TEP event., bitOffset: 7, bitWidth: 1, access: read-write}
+      TIMER2_TEP_INT_RAW: {description: The raw status bit for the interrupt triggered by a PWM timer 2 TEP event., bitOffset: 8, bitWidth: 1, access: read-write}
+      FAULT0_INT_RAW: {description: The raw status bit for the interrupt triggered when event_f0 starts., bitOffset: 9, bitWidth: 1, access: read-write}
+      FAULT1_INT_RAW: {description: The raw status bit for the interrupt triggered when event_f1 starts., bitOffset: 10, bitWidth: 1, access: read-write}
+      FAULT2_INT_RAW: {description: The raw status bit for the interrupt triggered when event_f2 starts., bitOffset: 11, bitWidth: 1, access: read-write}
+      FAULT0_CLR_INT_RAW: {description: The raw status bit for the interrupt triggered when event_f0 ends., bitOffset: 12, bitWidth: 1, access: read-write}
+      FAULT1_CLR_INT_RAW: {description: The raw status bit for the interrupt triggered when event_f1 ends., bitOffset: 13, bitWidth: 1, access: read-write}
+      FAULT2_CLR_INT_RAW: {description: The raw status bit for the interrupt triggered when event_f2 ends., bitOffset: 14, bitWidth: 1, access: read-write}
+      CMPR0_TEA_INT_RAW: {description: The raw status bit for the interrupt triggered by a PWM operator 0 TEA event, bitOffset: 15, bitWidth: 1, access: read-write}
+      CMPR1_TEA_INT_RAW: {description: The raw status bit for the interrupt triggered by a PWM operator 1 TEA event, bitOffset: 16, bitWidth: 1, access: read-write}
+      CMPR2_TEA_INT_RAW: {description: The raw status bit for the interrupt triggered by a PWM operator 2 TEA event, bitOffset: 17, bitWidth: 1, access: read-write}
+      CMPR0_TEB_INT_RAW: {description: The raw status bit for the interrupt triggered by a PWM operator 0 TEB event, bitOffset: 18, bitWidth: 1, access: read-write}
+      CMPR1_TEB_INT_RAW: {description: The raw status bit for the interrupt triggered by a PWM operator 1 TEB event, bitOffset: 19, bitWidth: 1, access: read-write}
+      CMPR2_TEB_INT_RAW: {description: The raw status bit for the interrupt triggered by a PWM operator 2 TEB event, bitOffset: 20, bitWidth: 1, access: read-write}
+      TZ0_CBC_INT_RAW: {description: The raw status bit for the interrupt triggered by a cycle-by-cycle mode action on PWM0., bitOffset: 21, bitWidth: 1, access: read-write}
+      TZ1_CBC_INT_RAW: {description: The raw status bit for the interrupt triggered by a cycle-by-cycle mode action on PWM1., bitOffset: 22, bitWidth: 1, access: read-write}
+      TZ2_CBC_INT_RAW: {description: The raw status bit for the interrupt triggered by a cycle-by-cycle mode action on PWM2., bitOffset: 23, bitWidth: 1, access: read-write}
+      TZ0_OST_INT_RAW: {description: The raw status bit for the interrupt triggered by a one-shot mode action on PWM0., bitOffset: 24, bitWidth: 1, access: read-write}
+      TZ1_OST_INT_RAW: {description: The raw status bit for the interrupt triggered by a one-shot mode action on PWM1., bitOffset: 25, bitWidth: 1, access: read-write}
+      TZ2_OST_INT_RAW: {description: The raw status bit for the interrupt triggered by a one-shot mode action on PWM2., bitOffset: 26, bitWidth: 1, access: read-write}
+      CAP0_INT_RAW: {description: The raw status bit for the interrupt triggered by capture on channel 0., bitOffset: 27, bitWidth: 1, access: read-write}
+      CAP1_INT_RAW: {description: The raw status bit for the interrupt triggered by capture on channel 1., bitOffset: 28, bitWidth: 1, access: read-write}
+      CAP2_INT_RAW: {description: The raw status bit for the interrupt triggered by capture on channel 2., bitOffset: 29, bitWidth: 1, access: read-write}
+  INT_ST:
+    description: Masked interrupt status
+    addressOffset: 0x118
+    access: read-only
+    fields:
+      TIMER0_STOP_INT_ST: {description: The masked status bit for the interrupt triggered when the timer 0 stops., bitOffset: 0, bitWidth: 1, access: read-only}
+      TIMER1_STOP_INT_ST: {description: The masked status bit for the interrupt triggered when the timer 1 stops., bitOffset: 1, bitWidth: 1, access: read-only}
+      TIMER2_STOP_INT_ST: {description: The masked status bit for the interrupt triggered when the timer 2 stops., bitOffset: 2, bitWidth: 1, access: read-only}
+      TIMER0_TEZ_INT_ST: {description: The masked status bit for the interrupt triggered by a PWM timer 0 TEZ event., bitOffset: 3, bitWidth: 1, access: read-only}
+      TIMER1_TEZ_INT_ST: {description: The masked status bit for the interrupt triggered by a PWM timer 1 TEZ event., bitOffset: 4, bitWidth: 1, access: read-only}
+      TIMER2_TEZ_INT_ST: {description: The masked status bit for the interrupt triggered by a PWM timer 2 TEZ event., bitOffset: 5, bitWidth: 1, access: read-only}
+      TIMER0_TEP_INT_ST: {description: The masked status bit for the interrupt triggered by a PWM timer 0 TEP event., bitOffset: 6, bitWidth: 1, access: read-only}
+      TIMER1_TEP_INT_ST: {description: The masked status bit for the interrupt triggered by a PWM timer 1 TEP event., bitOffset: 7, bitWidth: 1, access: read-only}
+      TIMER2_TEP_INT_ST: {description: The masked status bit for the interrupt triggered by a PWM timer 2 TEP event., bitOffset: 8, bitWidth: 1, access: read-only}
+      FAULT0_INT_ST: {description: The masked status bit for the interrupt triggered when event_f0 starts., bitOffset: 9, bitWidth: 1, access: read-only}
+      FAULT1_INT_ST: {description: The masked status bit for the interrupt triggered when event_f1 starts., bitOffset: 10, bitWidth: 1, access: read-only}
+      FAULT2_INT_ST: {description: The masked status bit for the interrupt triggered when event_f2 starts., bitOffset: 11, bitWidth: 1, access: read-only}
+      FAULT0_CLR_INT_ST: {description: The masked status bit for the interrupt triggered when event_f0 ends., bitOffset: 12, bitWidth: 1, access: read-only}
+      FAULT1_CLR_INT_ST: {description: The masked status bit for the interrupt triggered when event_f1 ends., bitOffset: 13, bitWidth: 1, access: read-only}
+      FAULT2_CLR_INT_ST: {description: The masked status bit for the interrupt triggered when event_f2 ends., bitOffset: 14, bitWidth: 1, access: read-only}
+      CMPR0_TEA_INT_ST: {description: The masked status bit for the interrupt triggered by a PWM operator 0 TEA event, bitOffset: 15, bitWidth: 1, access: read-only}
+      CMPR1_TEA_INT_ST: {description: The masked status bit for the interrupt triggered by a PWM operator 1 TEA event, bitOffset: 16, bitWidth: 1, access: read-only}
+      CMPR2_TEA_INT_ST: {description: The masked status bit for the interrupt triggered by a PWM operator 2 TEA event, bitOffset: 17, bitWidth: 1, access: read-only}
+      CMPR0_TEB_INT_ST: {description: The masked status bit for the interrupt triggered by a PWM operator 0 TEB event, bitOffset: 18, bitWidth: 1, access: read-only}
+      CMPR1_TEB_INT_ST: {description: The masked status bit for the interrupt triggered by a PWM operator 1 TEB event, bitOffset: 19, bitWidth: 1, access: read-only}
+      CMPR2_TEB_INT_ST: {description: The masked status bit for the interrupt triggered by a PWM operator 2 TEB event, bitOffset: 20, bitWidth: 1, access: read-only}
+      TZ0_CBC_INT_ST: {description: The masked status bit for the interrupt triggered by a cycle-by-cycle mode action on PWM0., bitOffset: 21, bitWidth: 1, access: read-only}
+      TZ1_CBC_INT_ST: {description: The masked status bit for the interrupt triggered by a cycle-by-cycle mode action on PWM1., bitOffset: 22, bitWidth: 1, access: read-only}
+      TZ2_CBC_INT_ST: {description: The masked status bit for the interrupt triggered by a cycle-by-cycle mode action on PWM2., bitOffset: 23, bitWidth: 1, access: read-only}
+      TZ0_OST_INT_ST: {description: The masked status bit for the interrupt triggered by a one-shot mode action on PWM0., bitOffset: 24, bitWidth: 1, access: read-only}
+      TZ1_OST_INT_ST: {description: The masked status bit for the interrupt triggered by a one-shot mode action on PWM1., bitOffset: 25, bitWidth: 1, access: read-only}
+      TZ2_OST_INT_ST: {description: The masked status bit for the interrupt triggered by a one-shot mode action on PWM2., bitOffset: 26, bitWidth: 1, access: read-only}
+      CAP0_INT_ST: {description: The masked status bit for the interrupt triggered by capture on channel 0., bitOffset: 27, bitWidth: 1, access: read-only}
+      CAP1_INT_ST: {description: The masked status bit for the interrupt triggered by capture on channel 1., bitOffset: 28, bitWidth: 1, access: read-only}
+      CAP2_INT_ST: {description: The masked status bit for the interrupt triggered by capture on channel 2., bitOffset: 29, bitWidth: 1, access: read-only}
+  INT_CLR:
+    description: Interrupt clear bits
+    addressOffset: 0x11c
+    access: write-only
+    fields:
+      TIMER0_STOP_INT_CLR: {description: Set this bit to clear the interrupt triggered when the timer 0 stops., bitOffset: 0, bitWidth: 1, access: write-only}
+      TIMER1_STOP_INT_CLR: {description: Set this bit to clear the interrupt triggered when the timer 1 stops., bitOffset: 1, bitWidth: 1, access: write-only}
+      TIMER2_STOP_INT_CLR: {description: Set this bit to clear the interrupt triggered when the timer 2 stops., bitOffset: 2, bitWidth: 1, access: write-only}
+      TIMER0_TEZ_INT_CLR: {description: Set this bit to clear the interrupt triggered by a PWM timer 0 TEZ event., bitOffset: 3, bitWidth: 1, access: write-only}
+      TIMER1_TEZ_INT_CLR: {description: Set this bit to clear the interrupt triggered by a PWM timer 1 TEZ event., bitOffset: 4, bitWidth: 1, access: write-only}
+      TIMER2_TEZ_INT_CLR: {description: Set this bit to clear the interrupt triggered by a PWM timer 2 TEZ event., bitOffset: 5, bitWidth: 1, access: write-only}
+      TIMER0_TEP_INT_CLR: {description: Set this bit to clear the interrupt triggered by a PWM timer 0 TEP event., bitOffset: 6, bitWidth: 1, access: write-only}
+      TIMER1_TEP_INT_CLR: {description: Set this bit to clear the interrupt triggered by a PWM timer 1 TEP event., bitOffset: 7, bitWidth: 1, access: write-only}
+      TIMER2_TEP_INT_CLR: {description: Set this bit to clear the interrupt triggered by a PWM timer 2 TEP event., bitOffset: 8, bitWidth: 1, access: write-only}
+      FAULT0_INT_CLR: {description: Set this bit to clear the interrupt triggered when event_f0 starts., bitOffset: 9, bitWidth: 1, access: write-only}
+      FAULT1_INT_CLR: {description: Set this bit to clear the interrupt triggered when event_f1 starts., bitOffset: 10, bitWidth: 1, access: write-only}
+      FAULT2_INT_CLR: {description: Set this bit to clear the interrupt triggered when event_f2 starts., bitOffset: 11, bitWidth: 1, access: write-only}
+      FAULT0_CLR_INT_CLR: {description: Set this bit to clear the interrupt triggered when event_f0 ends., bitOffset: 12, bitWidth: 1, access: write-only}
+      FAULT1_CLR_INT_CLR: {description: Set this bit to clear the interrupt triggered when event_f1 ends., bitOffset: 13, bitWidth: 1, access: write-only}
+      FAULT2_CLR_INT_CLR: {description: Set this bit to clear the interrupt triggered when event_f2 ends., bitOffset: 14, bitWidth: 1, access: write-only}
+      CMPR0_TEA_INT_CLR: {description: Set this bit to clear the interrupt triggered by a PWM operator 0 TEA event, bitOffset: 15, bitWidth: 1, access: write-only}
+      CMPR1_TEA_INT_CLR: {description: Set this bit to clear the interrupt triggered by a PWM operator 1 TEA event, bitOffset: 16, bitWidth: 1, access: write-only}
+      CMPR2_TEA_INT_CLR: {description: Set this bit to clear the interrupt triggered by a PWM operator 2 TEA event, bitOffset: 17, bitWidth: 1, access: write-only}
+      CMPR0_TEB_INT_CLR: {description: Set this bit to clear the interrupt triggered by a PWM operator 0 TEB event, bitOffset: 18, bitWidth: 1, access: write-only}
+      CMPR1_TEB_INT_CLR: {description: Set this bit to clear the interrupt triggered by a PWM operator 1 TEB event, bitOffset: 19, bitWidth: 1, access: write-only}
+      CMPR2_TEB_INT_CLR: {description: Set this bit to clear the interrupt triggered by a PWM operator 2 TEB event, bitOffset: 20, bitWidth: 1, access: write-only}
+      TZ0_CBC_INT_CLR: {description: Set this bit to clear the interrupt triggered by a cycle-by-cycle mode action on PWM0., bitOffset: 21, bitWidth: 1, access: write-only}
+      TZ1_CBC_INT_CLR: {description: Set this bit to clear the interrupt triggered by a cycle-by-cycle mode action on PWM1., bitOffset: 22, bitWidth: 1, access: write-only}
+      TZ2_CBC_INT_CLR: {description: Set this bit to clear the interrupt triggered by a cycle-by-cycle mode action on PWM2., bitOffset: 23, bitWidth: 1, access: write-only}
+      TZ0_OST_INT_CLR: {description: Set this bit to clear the interrupt triggered by a one-shot mode action on PWM0., bitOffset: 24, bitWidth: 1, access: write-only}
+      TZ1_OST_INT_CLR: {description: Set this bit to clear the interrupt triggered by a one-shot mode action on PWM1., bitOffset: 25, bitWidth: 1, access: write-only}
+      TZ2_OST_INT_CLR: {description: Set this bit to clear the interrupt triggered by a one-shot mode action on PWM2., bitOffset: 26, bitWidth: 1, access: write-only}
+      CAP0_INT_CLR: {description: Set this bit to clear the interrupt triggered by capture on channel 0., bitOffset: 27, bitWidth: 1, access: write-only}
+      CAP1_INT_CLR: {description: Set this bit to clear the interrupt triggered by capture on channel 1., bitOffset: 28, bitWidth: 1, access: write-only}
+      CAP2_INT_CLR: {description: Set this bit to clear the interrupt triggered by capture on channel 2., bitOffset: 29, bitWidth: 1, access: write-only}
+  CLK:
+    description: MCPWM APB configuration register
+    addressOffset: 0x120
+    fields:
+      EN: {description: Force clock on for this register file, bitOffset: 0, bitWidth: 1, access: read-write}
+  VERSION:
+    description: Version register.
+    addressOffset: 0x124
+    resetValue: 0x1509110
+    fields:
+      DATE: {description: Version of this register file, bitOffset: 0, bitWidth: 28, access: read-write}

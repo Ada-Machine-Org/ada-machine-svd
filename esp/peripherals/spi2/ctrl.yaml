@@ -1,0 +1,260 @@
+# SPDX-License-Identifier: Apache-2.0
+# Made by tools/import_svd.py. Do not edit: corrections go into patches/.
+_add:
+  CTRL:
+    description: SPI control register
+    addressOffset: 0x8
+    resetValue: 0x3c0000
+    fields:
+      DUMMY_OUT: {description: "0: In the dummy phase, the FSPI bus signals are not output. 1: In the dummy phase, the FSPI bus signals are output. Can be configured in CONF state.", bitOffset: 3, bitWidth: 1, access: read-write}
+      FADDR_DUAL: {description: "Apply 2 signals during addr phase 1:enable 0: disable. Can be configured in CONF state.", bitOffset: 5, bitWidth: 1, access: read-write}
+      FADDR_QUAD: {description: "Apply 4 signals during addr phase 1:enable 0: disable. Can be configured in CONF state.", bitOffset: 6, bitWidth: 1, access: read-write}
+      FADDR_OCT: {description: "Apply 8 signals during addr phase 1:enable 0: disable. Can be configured in CONF state.", bitOffset: 7, bitWidth: 1, access: read-write}
+      FCMD_DUAL: {description: "Apply 2 signals during command phase 1:enable 0: disable. Can be configured in CONF state.", bitOffset: 8, bitWidth: 1, access: read-write}
+      FCMD_QUAD: {description: "Apply 4 signals during command phase 1:enable 0: disable. Can be configured in CONF state.", bitOffset: 9, bitWidth: 1, access: read-write}
+      FCMD_OCT: {description: "Apply 8 signals during command phase 1:enable 0: disable. Can be configured in CONF state.", bitOffset: 10, bitWidth: 1, access: read-write}
+      FREAD_DUAL: {description: "In the read operations, read-data phase apply 2 signals. 1: enable 0: disable. Can be configured in CONF state.", bitOffset: 14, bitWidth: 1, access: read-write}
+      FREAD_QUAD: {description: "In the read operations read-data phase apply 4 signals. 1: enable 0: disable. Can be configured in CONF state.", bitOffset: 15, bitWidth: 1, access: read-write}
+      FREAD_OCT: {description: "In the read operations read-data phase apply 8 signals. 1: enable 0: disable. Can be configured in CONF state.", bitOffset: 16, bitWidth: 1, access: read-write}
+      Q_POL: {description: "The bit is used to set MISO line polarity, 1: high 0, low. Can be configured in CONF state.", bitOffset: 18, bitWidth: 1, access: read-write}
+      D_POL: {description: "The bit is used to set MOSI line polarity, 1: high 0, low. Can be configured in CONF state.", bitOffset: 19, bitWidth: 1, access: read-write}
+      HOLD_POL: {description: "SPI_HOLD output value when SPI is idle. 1: output high, 0: output low. Can be configured in CONF state.", bitOffset: 20, bitWidth: 1, access: read-write}
+      WP_POL: {description: "Write protect signal output when SPI is idle. 1: output high, 0: output low. Can be configured in CONF state.", bitOffset: 21, bitWidth: 1, access: read-write}
+      RD_BIT_ORDER: {description: "In read-data (MISO) phase 1: LSB first 0: MSB first. Can be configured in CONF state.", bitOffset: 23, bitWidth: 2, access: read-write}
+      WR_BIT_ORDER: {description: "In command address write-data (MOSI) phases 1: LSB firs 0: MSB first. Can be configured in CONF state.", bitOffset: 25, bitWidth: 2, access: read-write}
+  USER:
+    description: SPI USER control register
+    addressOffset: 0x10
+    resetValue: 0x800000c0
+    fields:
+      DOUTDIN: {description: "Set the bit to enable full duplex communication. 1: enable 0: disable. Can be configured in CONF state.", bitOffset: 0, bitWidth: 1, access: read-write}
+      QPI_MODE: {description: "Both for master mode and slave mode. 1: spi controller is in QPI mode. 0: others. Can be configured in CONF state.", bitOffset: 3, bitWidth: 1, access: read-write}
+      OPI_MODE: {description: "Just for master mode. 1: spi controller is in OPI mode (all in 8-b-m). 0: others. Can be configured in CONF state.", bitOffset: 4, bitWidth: 1, access: read-write}
+      TSCK_I_EDGE: {description: "In the slave mode, this bit can be used to change the polarity of tsck. 0: tsck = spi_ck_i. 1:tsck = !spi_ck_i.", bitOffset: 5, bitWidth: 1, access: read-write}
+      CS_HOLD: {description: "spi cs keep low when spi is in done phase. 1: enable 0: disable. Can be configured in CONF state.", bitOffset: 6, bitWidth: 1, access: read-write}
+      CS_SETUP: {description: "spi cs is enable when spi is in prepare phase. 1: enable 0: disable. Can be configured in CONF state.", bitOffset: 7, bitWidth: 1, access: read-write}
+      RSCK_I_EDGE: {description: "In the slave mode, this bit can be used to change the polarity of rsck. 0: rsck = !spi_ck_i. 1:rsck = spi_ck_i.", bitOffset: 8, bitWidth: 1, access: read-write}
+      CK_OUT_EDGE: {description: the bit combined with spi_mosi_delay_mode bits to set mosi signal delay mode. Can be configured in CONF state., bitOffset: 9, bitWidth: 1, access: read-write}
+      FWRITE_DUAL: {description: In the write operations read-data phase apply 2 signals. Can be configured in CONF state., bitOffset: 12, bitWidth: 1, access: read-write}
+      FWRITE_QUAD: {description: In the write operations read-data phase apply 4 signals. Can be configured in CONF state., bitOffset: 13, bitWidth: 1, access: read-write}
+      FWRITE_OCT: {description: In the write operations read-data phase apply 8 signals. Can be configured in CONF state., bitOffset: 14, bitWidth: 1, access: read-write}
+      USR_CONF_NXT: {description: "1: Enable the DMA CONF phase of next seg-trans operation, which means seg-trans will continue. 0: The seg-trans will end after the current SPI seg-trans or this is not seg-trans mode. Can be configured in CONF state.", bitOffset: 15, bitWidth: 1, access: read-write}
+      SIO: {description: "Set the bit to enable 3-line half duplex communication mosi and miso signals share the same pin. 1: enable 0: disable. Can be configured in CONF state.", bitOffset: 17, bitWidth: 1, access: read-write}
+      USR_MISO_HIGHPART: {description: "read-data phase only access to high-part of the buffer spi_w8~spi_w15. 1: enable 0: disable. Can be configured in CONF state.", bitOffset: 24, bitWidth: 1, access: read-write}
+      USR_MOSI_HIGHPART: {description: "write-data phase only access to high-part of the buffer spi_w8~spi_w15. 1: enable 0: disable. Can be configured in CONF state.", bitOffset: 25, bitWidth: 1, access: read-write}
+      USR_DUMMY_IDLE: {description: spi clock is disable in dummy phase when the bit is enable. Can be configured in CONF state., bitOffset: 26, bitWidth: 1, access: read-write}
+      USR_MOSI: {description: This bit enable the write-data phase of an operation. Can be configured in CONF state., bitOffset: 27, bitWidth: 1, access: read-write}
+      USR_MISO: {description: This bit enable the read-data phase of an operation. Can be configured in CONF state., bitOffset: 28, bitWidth: 1, access: read-write}
+      USR_DUMMY: {description: This bit enable the dummy phase of an operation. Can be configured in CONF state., bitOffset: 29, bitWidth: 1, access: read-write}
+      USR_ADDR: {description: This bit enable the address phase of an operation. Can be configured in CONF state., bitOffset: 30, bitWidth: 1, access: read-write}
+      USR_COMMAND: {description: This bit enable the command phase of an operation. Can be configured in CONF state., bitOffset: 31, bitWidth: 1, access: read-write}
+  MISC:
+    description: SPI misc register
+    addressOffset: 0x20
+    resetValue: 0x3e
+    fields:
+      CS0_DIS: {description: "SPI CS0 pin enable, 1: disable CS0, 0: spi_cs0 signal is from/to CS0 pin. Can be configured in CONF state.", bitOffset: 0, bitWidth: 1, access: read-write}
+      CS1_DIS: {description: "SPI CS1 pin enable, 1: disable CS1, 0: spi_cs1 signal is from/to CS1 pin. Can be configured in CONF state.", bitOffset: 1, bitWidth: 1, access: read-write}
+      CS2_DIS: {description: "SPI CS2 pin enable, 1: disable CS2, 0: spi_cs2 signal is from/to CS2 pin. Can be configured in CONF state.", bitOffset: 2, bitWidth: 1, access: read-write}
+      CS3_DIS: {description: "SPI CS3 pin enable, 1: disable CS3, 0: spi_cs3 signal is from/to CS3 pin. Can be configured in CONF state.", bitOffset: 3, bitWidth: 1, access: read-write}
+      CS4_DIS: {description: "SPI CS4 pin enable, 1: disable CS4, 0: spi_cs4 signal is from/to CS4 pin. Can be configured in CONF state.", bitOffset: 4, bitWidth: 1, access: read-write}
+      CS5_DIS: {description: "SPI CS5 pin enable, 1: disable CS5, 0: spi_cs5 signal is from/to CS5 pin. Can be configured in CONF state.", bitOffset: 5, bitWidth: 1, access: read-write}
+      CK_DIS: {description: "1: spi clk out disable, 0: spi clk out enable. Can be configured in CONF state.", bitOffset: 6, bitWidth: 1, access: read-write}
+      MASTER_CS_POL: {description: "In the master mode the bits are the polarity of spi cs line, the value is equivalent to spi_cs ^ spi_master_cs_pol. Can be configured in CONF state.", bitOffset: 7, bitWidth: 6, access: read-write}
+      CLK_DATA_DTR_EN: {description: "1: SPI master DTR mode is applied to SPI clk, data and spi_dqs. 0: SPI master DTR mode is only applied to spi_dqs. This bit should be used with bit 17/18/19.", bitOffset: 16, bitWidth: 1, access: read-write}
+      DATA_DTR_EN: {description: "1: SPI clk and data of SPI_DOUT and SPI_DIN state are in DTR mode, including master 1/2/4/8-bm. 0: SPI clk and data of SPI_DOUT and SPI_DIN state are in STR mode. Can be configured in CONF state.", bitOffset: 17, bitWidth: 1, access: read-write}
+      ADDR_DTR_EN: {description: "1: SPI clk and data of SPI_SEND_ADDR state are in DTR mode, including master 1/2/4/8-bm. 0: SPI clk and data of SPI_SEND_ADDR state are in STR mode. Can be configured in CONF state.", bitOffset: 18, bitWidth: 1, access: read-write}
+      CMD_DTR_EN: {description: "1: SPI clk and data of SPI_SEND_CMD state are in DTR mode, including master 1/2/4/8-bm. 0: SPI clk and data of SPI_SEND_CMD state are in STR mode. Can be configured in CONF state.", bitOffset: 19, bitWidth: 1, access: read-write}
+      SLAVE_CS_POL: {description: "spi slave input cs polarity select. 1: inv 0: not change. Can be configured in CONF state.", bitOffset: 23, bitWidth: 1, access: read-write}
+      DQS_IDLE_EDGE: {description: The default value of spi_dqs. Can be configured in CONF state., bitOffset: 24, bitWidth: 1, access: read-write}
+      CK_IDLE_EDGE: {description: "1: spi clk line is high when idle 0: spi clk line is low when idle. Can be configured in CONF state.", bitOffset: 29, bitWidth: 1, access: read-write}
+      CS_KEEP_ACTIVE: {description: spi cs line keep low when the bit is set. Can be configured in CONF state., bitOffset: 30, bitWidth: 1, access: read-write}
+      QUAD_DIN_PIN_SWAP: {description: "1: SPI quad input swap enable, swap FSPID with FSPIQ, swap FSPIWP with FSPIHD. 0: spi quad input swap disable. Can be configured in CONF state.", bitOffset: 31, bitWidth: 1, access: read-write}
+  DIN_MODE:
+    description: SPI input delay mode configuration
+    addressOffset: 0x24
+    fields:
+      DIN0_MODE: {description: "the input signals are delayed by SPI module clock cycles, 0: input without delayed, 1: input with the posedge of clk_apb,2 input with the negedge of clk_apb, 3: input with the spi_clk. Can be configured in CONF state.", bitOffset: 0, bitWidth: 2, access: read-write}
+      DIN1_MODE: {description: "the input signals are delayed by SPI module clock cycles, 0: input without delayed, 1: input with the posedge of clk_apb,2 input with the negedge of clk_apb, 3: input with the spi_clk. Can be configured in CONF state.", bitOffset: 2, bitWidth: 2, access: read-write}
+      DIN2_MODE: {description: "the input signals are delayed by SPI module clock cycles, 0: input without delayed, 1: input with the posedge of clk_apb,2 input with the negedge of clk_apb, 3: input with the spi_clk. Can be configured in CONF state.", bitOffset: 4, bitWidth: 2, access: read-write}
+      DIN3_MODE: {description: "the input signals are delayed by SPI module clock cycles, 0: input without delayed, 1: input with the posedge of clk_apb,2 input with the negedge of clk_apb, 3: input with the spi_clk. Can be configured in CONF state.", bitOffset: 6, bitWidth: 2, access: read-write}
+      DIN4_MODE: {description: "the input signals are delayed by SPI module clock cycles, 0: input without delayed, 1: input with the posedge of clk_apb,2 input with the negedge of clk_apb, 3: input with the spi_clk. Can be configured in CONF state.", bitOffset: 8, bitWidth: 2, access: read-write}
+      DIN5_MODE: {description: "the input signals are delayed by SPI module clock cycles, 0: input without delayed, 1: input with the posedge of clk_apb,2 input with the negedge of clk_apb, 3: input with the spi_clk. Can be configured in CONF state.", bitOffset: 10, bitWidth: 2, access: read-write}
+      DIN6_MODE: {description: "the input signals are delayed by SPI module clock cycles, 0: input without delayed, 1: input with the posedge of clk_apb,2 input with the negedge of clk_apb, 3: input with the spi_clk. Can be configured in CONF state.", bitOffset: 12, bitWidth: 2, access: read-write}
+      DIN7_MODE: {description: "the input signals are delayed by SPI module clock cycles, 0: input without delayed, 1: input with the posedge of clk_apb,2 input with the negedge of clk_apb, 3: input with the spi_clk. Can be configured in CONF state.", bitOffset: 14, bitWidth: 2, access: read-write}
+      TIMING_HCLK_ACTIVE: {description: "1:enable hclk in SPI input timing module. 0: disable it. Can be configured in CONF state.", bitOffset: 16, bitWidth: 1, access: read-write}
+  DIN_NUM:
+    description: SPI input delay number configuration
+    addressOffset: 0x28
+    fields:
+      DIN0_NUM: {description: "the input signals are delayed by SPI module clock cycles, 0: delayed by 1 cycle, 1: delayed by 2 cycles,... Can be configured in CONF state.", bitOffset: 0, bitWidth: 2, access: read-write}
+      DIN1_NUM: {description: "the input signals are delayed by SPI module clock cycles, 0: delayed by 1 cycle, 1: delayed by 2 cycles,... Can be configured in CONF state.", bitOffset: 2, bitWidth: 2, access: read-write}
+      DIN2_NUM: {description: "the input signals are delayed by SPI module clock cycles, 0: delayed by 1 cycle, 1: delayed by 2 cycles,... Can be configured in CONF state.", bitOffset: 4, bitWidth: 2, access: read-write}
+      DIN3_NUM: {description: "the input signals are delayed by SPI module clock cycles, 0: delayed by 1 cycle, 1: delayed by 2 cycles,... Can be configured in CONF state.", bitOffset: 6, bitWidth: 2, access: read-write}
+      DIN4_NUM: {description: "the input signals are delayed by SPI module clock cycles, 0: delayed by 1 cycle, 1: delayed by 2 cycles,... Can be configured in CONF state.", bitOffset: 8, bitWidth: 2, access: read-write}
+      DIN5_NUM: {description: "the input signals are delayed by SPI module clock cycles, 0: delayed by 1 cycle, 1: delayed by 2 cycles,... Can be configured in CONF state.", bitOffset: 10, bitWidth: 2, access: read-write}
+      DIN6_NUM: {description: "the input signals are delayed by SPI module clock cycles, 0: delayed by 1 cycle, 1: delayed by 2 cycles,... Can be configured in CONF state.", bitOffset: 12, bitWidth: 2, access: read-write}
+      DIN7_NUM: {description: "the input signals are delayed by SPI module clock cycles, 0: delayed by 1 cycle, 1: delayed by 2 cycles,... Can be configured in CONF state.", bitOffset: 14, bitWidth: 2, access: read-write}
+  DOUT_MODE:
+    description: SPI output delay mode configuration
+    addressOffset: 0x2c
+    fields:
+      DOUT0_MODE: {description: "The output signal 0 is delayed by the SPI module clock, 0: output without delayed, 1: output delay for a SPI module clock cycle at its negative edge. Can be configured in CONF state.", bitOffset: 0, bitWidth: 1, access: read-write}
+      DOUT1_MODE: {description: "The output signal 1 is delayed by the SPI module clock, 0: output without delayed, 1: output delay for a SPI module clock cycle at its negative edge. Can be configured in CONF state.", bitOffset: 1, bitWidth: 1, access: read-write}
+      DOUT2_MODE: {description: "The output signal 2 is delayed by the SPI module clock, 0: output without delayed, 1: output delay for a SPI module clock cycle at its negative edge. Can be configured in CONF state.", bitOffset: 2, bitWidth: 1, access: read-write}
+      DOUT3_MODE: {description: "The output signal 3 is delayed by the SPI module clock, 0: output without delayed, 1: output delay for a SPI module clock cycle at its negative edge. Can be configured in CONF state.", bitOffset: 3, bitWidth: 1, access: read-write}
+      DOUT4_MODE: {description: "The output signal 4 is delayed by the SPI module clock, 0: output without delayed, 1: output delay for a SPI module clock cycle at its negative edge. Can be configured in CONF state.", bitOffset: 4, bitWidth: 1, access: read-write}
+      DOUT5_MODE: {description: "The output signal 5 is delayed by the SPI module clock, 0: output without delayed, 1: output delay for a SPI module clock cycle at its negative edge. Can be configured in CONF state.", bitOffset: 5, bitWidth: 1, access: read-write}
+      DOUT6_MODE: {description: "The output signal 6 is delayed by the SPI module clock, 0: output without delayed, 1: output delay for a SPI module clock cycle at its negative edge. Can be configured in CONF state.", bitOffset: 6, bitWidth: 1, access: read-write}
+      DOUT7_MODE: {description: "The output signal 7 is delayed by the SPI module clock, 0: output without delayed, 1: output delay for a SPI module clock cycle at its negative edge. Can be configured in CONF state.", bitOffset: 7, bitWidth: 1, access: read-write}
+      D_DQS_MODE: {description: "The output signal SPI_DQS is delayed by the SPI module clock, 0: output without delayed, 1: output delay for a SPI module clock cycle at its negative edge. Can be configured in CONF state.", bitOffset: 8, bitWidth: 1, access: read-write}
+  DMA_CONF:
+    description: SPI DMA control register
+    addressOffset: 0x30
+    resetValue: 0x3
+    fields:
+      DMA_OUTFIFO_EMPTY: {description: "Records the status of DMA TX FIFO. 1: DMA TX FIFO is not ready for sending data. 0: DMA TX FIFO is ready for sending data.", bitOffset: 0, bitWidth: 1, access: read-only}
+      DMA_INFIFO_FULL: {description: "Records the status of DMA RX FIFO. 1: DMA RX FIFO is not ready for receiving data. 0: DMA RX FIFO is ready for receiving data.", bitOffset: 1, bitWidth: 1, access: read-only}
+      DMA_SLV_SEG_TRANS_EN: {description: "Enable dma segment transfer in spi dma half slave mode. 1: enable. 0: disable.", bitOffset: 18, bitWidth: 1, access: read-write}
+      SLV_RX_SEG_TRANS_CLR_EN: {description: "1: spi_dma_infifo_full_vld is cleared by spi slave cmd 5. 0: spi_dma_infifo_full_vld is cleared by spi_trans_done.", bitOffset: 19, bitWidth: 1, access: read-write}
+      SLV_TX_SEG_TRANS_CLR_EN: {description: "1: spi_dma_outfifo_empty_vld is cleared by spi slave cmd 6. 0: spi_dma_outfifo_empty_vld is cleared by spi_trans_done.", bitOffset: 20, bitWidth: 1, access: read-write}
+      RX_EOF_EN: {description: "1: spi_dma_inlink_eof is set when the number of dma pushed data bytes is equal to the value of spi_slv/mst_dma_rd_bytelen[19:0] in spi dma transition. 0: spi_dma_inlink_eof is set by spi_trans_done in non-seg-trans or spi_dma_seg_trans_done in seg-trans.", bitOffset: 21, bitWidth: 1, access: read-write}
+      DMA_RX_ENA: {description: Set this bit to enable SPI DMA controlled receive data mode., bitOffset: 27, bitWidth: 1, access: read-write}
+      DMA_TX_ENA: {description: Set this bit to enable SPI DMA controlled send data mode., bitOffset: 28, bitWidth: 1, access: read-write}
+      RX_AFIFO_RST: {description: "Set this bit to reset RX AFIFO, which is used to receive data in SPI master and slave mode transfer.", bitOffset: 29, bitWidth: 1, access: write-only}
+      BUF_AFIFO_RST: {description: "Set this bit to reset BUF TX AFIFO, which is used send data out in SPI slave CPU controlled mode transfer and master mode transfer.", bitOffset: 30, bitWidth: 1, access: write-only}
+      DMA_AFIFO_RST: {description: "Set this bit to reset DMA TX AFIFO, which is used to send data out in SPI slave DMA controlled mode transfer.", bitOffset: 31, bitWidth: 1, access: write-only}
+  DMA_INT_ENA:
+    description: SPI interrupt enable register
+    addressOffset: 0x34
+    fields:
+      DMA_INFIFO_FULL_ERR_INT_ENA: {description: The enable bit for SPI_DMA_INFIFO_FULL_ERR_INT interrupt., bitOffset: 0, bitWidth: 1, access: read-write}
+      DMA_OUTFIFO_EMPTY_ERR_INT_ENA: {description: The enable bit for SPI_DMA_OUTFIFO_EMPTY_ERR_INT interrupt., bitOffset: 1, bitWidth: 1, access: read-write}
+      SLV_EX_QPI_INT_ENA: {description: The enable bit for SPI slave Ex_QPI interrupt., bitOffset: 2, bitWidth: 1, access: read-write}
+      SLV_EN_QPI_INT_ENA: {description: The enable bit for SPI slave En_QPI interrupt., bitOffset: 3, bitWidth: 1, access: read-write}
+      SLV_CMD7_INT_ENA: {description: The enable bit for SPI slave CMD7 interrupt., bitOffset: 4, bitWidth: 1, access: read-write}
+      SLV_CMD8_INT_ENA: {description: The enable bit for SPI slave CMD8 interrupt., bitOffset: 5, bitWidth: 1, access: read-write}
+      SLV_CMD9_INT_ENA: {description: The enable bit for SPI slave CMD9 interrupt., bitOffset: 6, bitWidth: 1, access: read-write}
+      SLV_CMDA_INT_ENA: {description: The enable bit for SPI slave CMDA interrupt., bitOffset: 7, bitWidth: 1, access: read-write}
+      SLV_RD_DMA_DONE_INT_ENA: {description: The enable bit for SPI_SLV_RD_DMA_DONE_INT interrupt., bitOffset: 8, bitWidth: 1, access: read-write}
+      SLV_WR_DMA_DONE_INT_ENA: {description: The enable bit for SPI_SLV_WR_DMA_DONE_INT interrupt., bitOffset: 9, bitWidth: 1, access: read-write}
+      SLV_RD_BUF_DONE_INT_ENA: {description: The enable bit for SPI_SLV_RD_BUF_DONE_INT interrupt., bitOffset: 10, bitWidth: 1, access: read-write}
+      SLV_WR_BUF_DONE_INT_ENA: {description: The enable bit for SPI_SLV_WR_BUF_DONE_INT interrupt., bitOffset: 11, bitWidth: 1, access: read-write}
+      TRANS_DONE_INT_ENA: {description: The enable bit for SPI_TRANS_DONE_INT interrupt., bitOffset: 12, bitWidth: 1, access: read-write}
+      DMA_SEG_TRANS_DONE_INT_ENA: {description: The enable bit for SPI_DMA_SEG_TRANS_DONE_INT interrupt., bitOffset: 13, bitWidth: 1, access: read-write}
+      SEG_MAGIC_ERR_INT_ENA: {description: The enable bit for SPI_SEG_MAGIC_ERR_INT interrupt., bitOffset: 14, bitWidth: 1, access: read-write}
+      SLV_BUF_ADDR_ERR_INT_ENA: {description: The enable bit for SPI_SLV_BUF_ADDR_ERR_INT interrupt., bitOffset: 15, bitWidth: 1, access: read-write}
+      SLV_CMD_ERR_INT_ENA: {description: The enable bit for SPI_SLV_CMD_ERR_INT interrupt., bitOffset: 16, bitWidth: 1, access: read-write}
+      MST_RX_AFIFO_WFULL_ERR_INT_ENA: {description: The enable bit for SPI_MST_RX_AFIFO_WFULL_ERR_INT interrupt., bitOffset: 17, bitWidth: 1, access: read-write}
+      MST_TX_AFIFO_REMPTY_ERR_INT_ENA: {description: The enable bit for SPI_MST_TX_AFIFO_REMPTY_ERR_INT interrupt., bitOffset: 18, bitWidth: 1, access: read-write}
+      APP2_INT_ENA: {description: The enable bit for SPI_APP2_INT interrupt., bitOffset: 19, bitWidth: 1, access: read-write}
+      APP1_INT_ENA: {description: The enable bit for SPI_APP1_INT interrupt., bitOffset: 20, bitWidth: 1, access: read-write}
+  DMA_INT_CLR:
+    description: SPI interrupt clear register
+    addressOffset: 0x38
+    access: write-only
+    fields:
+      DMA_INFIFO_FULL_ERR_INT_CLR: {description: The clear bit for SPI_DMA_INFIFO_FULL_ERR_INT interrupt., bitOffset: 0, bitWidth: 1, access: write-only}
+      DMA_OUTFIFO_EMPTY_ERR_INT_CLR: {description: The clear bit for SPI_DMA_OUTFIFO_EMPTY_ERR_INT interrupt., bitOffset: 1, bitWidth: 1, access: write-only}
+      SLV_EX_QPI_INT_CLR: {description: The clear bit for SPI slave Ex_QPI interrupt., bitOffset: 2, bitWidth: 1, access: write-only}
+      SLV_EN_QPI_INT_CLR: {description: The clear bit for SPI slave En_QPI interrupt., bitOffset: 3, bitWidth: 1, access: write-only}
+      SLV_CMD7_INT_CLR: {description: The clear bit for SPI slave CMD7 interrupt., bitOffset: 4, bitWidth: 1, access: write-only}
+      SLV_CMD8_INT_CLR: {description: The clear bit for SPI slave CMD8 interrupt., bitOffset: 5, bitWidth: 1, access: write-only}
+      SLV_CMD9_INT_CLR: {description: The clear bit for SPI slave CMD9 interrupt., bitOffset: 6, bitWidth: 1, access: write-only}
+      SLV_CMDA_INT_CLR: {description: The clear bit for SPI slave CMDA interrupt., bitOffset: 7, bitWidth: 1, access: write-only}
+      SLV_RD_DMA_DONE_INT_CLR: {description: The clear bit for SPI_SLV_RD_DMA_DONE_INT interrupt., bitOffset: 8, bitWidth: 1, access: write-only}
+      SLV_WR_DMA_DONE_INT_CLR: {description: The clear bit for SPI_SLV_WR_DMA_DONE_INT interrupt., bitOffset: 9, bitWidth: 1, access: write-only}
+      SLV_RD_BUF_DONE_INT_CLR: {description: The clear bit for SPI_SLV_RD_BUF_DONE_INT interrupt., bitOffset: 10, bitWidth: 1, access: write-only}
+      SLV_WR_BUF_DONE_INT_CLR: {description: The clear bit for SPI_SLV_WR_BUF_DONE_INT interrupt., bitOffset: 11, bitWidth: 1, access: write-only}
+      TRANS_DONE_INT_CLR: {description: The clear bit for SPI_TRANS_DONE_INT interrupt., bitOffset: 12, bitWidth: 1, access: write-only}
+      DMA_SEG_TRANS_DONE_INT_CLR: {description: The clear bit for SPI_DMA_SEG_TRANS_DONE_INT interrupt., bitOffset: 13, bitWidth: 1, access: write-only}
+      SEG_MAGIC_ERR_INT_CLR: {description: The clear bit for SPI_SEG_MAGIC_ERR_INT interrupt., bitOffset: 14, bitWidth: 1, access: write-only}
+      SLV_BUF_ADDR_ERR_INT_CLR: {description: The clear bit for SPI_SLV_BUF_ADDR_ERR_INT interrupt., bitOffset: 15, bitWidth: 1, access: write-only}
+      SLV_CMD_ERR_INT_CLR: {description: The clear bit for SPI_SLV_CMD_ERR_INT interrupt., bitOffset: 16, bitWidth: 1, access: write-only}
+      MST_RX_AFIFO_WFULL_ERR_INT_CLR: {description: The clear bit for SPI_MST_RX_AFIFO_WFULL_ERR_INT interrupt., bitOffset: 17, bitWidth: 1, access: write-only}
+      MST_TX_AFIFO_REMPTY_ERR_INT_CLR: {description: The clear bit for SPI_MST_TX_AFIFO_REMPTY_ERR_INT interrupt., bitOffset: 18, bitWidth: 1, access: write-only}
+      APP2_INT_CLR: {description: The clear bit for SPI_APP2_INT interrupt., bitOffset: 19, bitWidth: 1, access: write-only}
+      APP1_INT_CLR: {description: The clear bit for SPI_APP1_INT interrupt., bitOffset: 20, bitWidth: 1, access: write-only}
+  DMA_INT_RAW:
+    description: SPI interrupt raw register
+    addressOffset: 0x3c
+    fields:
+      DMA_INFIFO_FULL_ERR_INT_RAW: {description: "1: The current data rate of DMA Rx is smaller than that of SPI, which will lose the receive data. 0: Others.", bitOffset: 0, bitWidth: 1, access: read-write}
+      DMA_OUTFIFO_EMPTY_ERR_INT_RAW: {description: "1: The current data rate of DMA TX is smaller than that of SPI. SPI will stop in master mode and send out all 0 in slave mode. 0: Others.", bitOffset: 1, bitWidth: 1, access: read-write}
+      SLV_EX_QPI_INT_RAW: {description: "The raw bit for SPI slave Ex_QPI interrupt. 1: SPI slave mode Ex_QPI transmission is ended. 0: Others.", bitOffset: 2, bitWidth: 1, access: read-write}
+      SLV_EN_QPI_INT_RAW: {description: "The raw bit for SPI slave En_QPI interrupt. 1: SPI slave mode En_QPI transmission is ended. 0: Others.", bitOffset: 3, bitWidth: 1, access: read-write}
+      SLV_CMD7_INT_RAW: {description: "The raw bit for SPI slave CMD7 interrupt. 1: SPI slave mode CMD7 transmission is ended. 0: Others.", bitOffset: 4, bitWidth: 1, access: read-write}
+      SLV_CMD8_INT_RAW: {description: "The raw bit for SPI slave CMD8 interrupt. 1: SPI slave mode CMD8 transmission is ended. 0: Others.", bitOffset: 5, bitWidth: 1, access: read-write}
+      SLV_CMD9_INT_RAW: {description: "The raw bit for SPI slave CMD9 interrupt. 1: SPI slave mode CMD9 transmission is ended. 0: Others.", bitOffset: 6, bitWidth: 1, access: read-write}
+      SLV_CMDA_INT_RAW: {description: "The raw bit for SPI slave CMDA interrupt. 1: SPI slave mode CMDA transmission is ended. 0: Others.", bitOffset: 7, bitWidth: 1, access: read-write}
+      SLV_RD_DMA_DONE_INT_RAW: {description: "The raw bit for SPI_SLV_RD_DMA_DONE_INT interrupt. 1: SPI slave mode Rd_DMA transmission is ended. 0: Others.", bitOffset: 8, bitWidth: 1, access: read-write}
+      SLV_WR_DMA_DONE_INT_RAW: {description: "The raw bit for SPI_SLV_WR_DMA_DONE_INT interrupt. 1: SPI slave mode Wr_DMA transmission is ended. 0: Others.", bitOffset: 9, bitWidth: 1, access: read-write}
+      SLV_RD_BUF_DONE_INT_RAW: {description: "The raw bit for SPI_SLV_RD_BUF_DONE_INT interrupt. 1: SPI slave mode Rd_BUF transmission is ended. 0: Others.", bitOffset: 10, bitWidth: 1, access: read-write}
+      SLV_WR_BUF_DONE_INT_RAW: {description: "The raw bit for SPI_SLV_WR_BUF_DONE_INT interrupt. 1: SPI slave mode Wr_BUF transmission is ended. 0: Others.", bitOffset: 11, bitWidth: 1, access: read-write}
+      TRANS_DONE_INT_RAW: {description: "The raw bit for SPI_TRANS_DONE_INT interrupt. 1: SPI master mode transmission is ended. 0: others.", bitOffset: 12, bitWidth: 1, access: read-write}
+      DMA_SEG_TRANS_DONE_INT_RAW: {description: "The raw bit for SPI_DMA_SEG_TRANS_DONE_INT interrupt. 1: spi master DMA full-duplex/half-duplex seg-conf-trans ends or slave half-duplex seg-trans ends. And data has been pushed to corresponding memory. 0: seg-conf-trans or seg-trans is not ended or not occurred.", bitOffset: 13, bitWidth: 1, access: read-write}
+      SEG_MAGIC_ERR_INT_RAW: {description: "The raw bit for SPI_SEG_MAGIC_ERR_INT interrupt. 1: The magic value in CONF buffer is error in the DMA seg-conf-trans. 0: others.", bitOffset: 14, bitWidth: 1, access: read-write}
+      SLV_BUF_ADDR_ERR_INT_RAW: {description: "The raw bit for SPI_SLV_BUF_ADDR_ERR_INT interrupt. 1: The accessing data address of the current SPI slave mode CPU controlled FD, Wr_BUF or Rd_BUF transmission is bigger than 63. 0: Others.", bitOffset: 15, bitWidth: 1, access: read-write}
+      SLV_CMD_ERR_INT_RAW: {description: "The raw bit for SPI_SLV_CMD_ERR_INT interrupt. 1: The slave command value in the current SPI slave HD mode transmission is not supported. 0: Others.", bitOffset: 16, bitWidth: 1, access: read-write}
+      MST_RX_AFIFO_WFULL_ERR_INT_RAW: {description: "The raw bit for SPI_MST_RX_AFIFO_WFULL_ERR_INT interrupt. 1: There is a RX AFIFO write-full error when SPI inputs data in master mode. 0: Others.", bitOffset: 17, bitWidth: 1, access: read-write}
+      MST_TX_AFIFO_REMPTY_ERR_INT_RAW: {description: "The raw bit for SPI_MST_TX_AFIFO_REMPTY_ERR_INT interrupt. 1: There is a TX BUF AFIFO read-empty error when SPI outputs data in master mode. 0: Others.", bitOffset: 18, bitWidth: 1, access: read-write}
+      APP2_INT_RAW: {description: The raw bit for SPI_APP2_INT interrupt. The value is only controlled by software., bitOffset: 19, bitWidth: 1, access: read-write}
+      APP1_INT_RAW: {description: The raw bit for SPI_APP1_INT interrupt. The value is only controlled by software., bitOffset: 20, bitWidth: 1, access: read-write}
+  DMA_INT_ST:
+    description: SPI interrupt status register
+    addressOffset: 0x40
+    access: read-only
+    fields:
+      DMA_INFIFO_FULL_ERR_INT_ST: {description: The status bit for SPI_DMA_INFIFO_FULL_ERR_INT interrupt., bitOffset: 0, bitWidth: 1, access: read-only}
+      DMA_OUTFIFO_EMPTY_ERR_INT_ST: {description: The status bit for SPI_DMA_OUTFIFO_EMPTY_ERR_INT interrupt., bitOffset: 1, bitWidth: 1, access: read-only}
+      SLV_EX_QPI_INT_ST: {description: The status bit for SPI slave Ex_QPI interrupt., bitOffset: 2, bitWidth: 1, access: read-only}
+      SLV_EN_QPI_INT_ST: {description: The status bit for SPI slave En_QPI interrupt., bitOffset: 3, bitWidth: 1, access: read-only}
+      SLV_CMD7_INT_ST: {description: The status bit for SPI slave CMD7 interrupt., bitOffset: 4, bitWidth: 1, access: read-only}
+      SLV_CMD8_INT_ST: {description: The status bit for SPI slave CMD8 interrupt., bitOffset: 5, bitWidth: 1, access: read-only}
+      SLV_CMD9_INT_ST: {description: The status bit for SPI slave CMD9 interrupt., bitOffset: 6, bitWidth: 1, access: read-only}
+      SLV_CMDA_INT_ST: {description: The status bit for SPI slave CMDA interrupt., bitOffset: 7, bitWidth: 1, access: read-only}
+      SLV_RD_DMA_DONE_INT_ST: {description: The status bit for SPI_SLV_RD_DMA_DONE_INT interrupt., bitOffset: 8, bitWidth: 1, access: read-only}
+      SLV_WR_DMA_DONE_INT_ST: {description: The status bit for SPI_SLV_WR_DMA_DONE_INT interrupt., bitOffset: 9, bitWidth: 1, access: read-only}
+      SLV_RD_BUF_DONE_INT_ST: {description: The status bit for SPI_SLV_RD_BUF_DONE_INT interrupt., bitOffset: 10, bitWidth: 1, access: read-only}
+      SLV_WR_BUF_DONE_INT_ST: {description: The status bit for SPI_SLV_WR_BUF_DONE_INT interrupt., bitOffset: 11, bitWidth: 1, access: read-only}
+      TRANS_DONE_INT_ST: {description: The status bit for SPI_TRANS_DONE_INT interrupt., bitOffset: 12, bitWidth: 1, access: read-only}
+      DMA_SEG_TRANS_DONE_INT_ST: {description: The status bit for SPI_DMA_SEG_TRANS_DONE_INT interrupt., bitOffset: 13, bitWidth: 1, access: read-only}
+      SEG_MAGIC_ERR_INT_ST: {description: The status bit for SPI_SEG_MAGIC_ERR_INT interrupt., bitOffset: 14, bitWidth: 1, access: read-only}
+      SLV_BUF_ADDR_ERR_INT_ST: {description: The status bit for SPI_SLV_BUF_ADDR_ERR_INT interrupt., bitOffset: 15, bitWidth: 1, access: read-only}
+      SLV_CMD_ERR_INT_ST: {description: The status bit for SPI_SLV_CMD_ERR_INT interrupt., bitOffset: 16, bitWidth: 1, access: read-only}
+      MST_RX_AFIFO_WFULL_ERR_INT_ST: {description: The status bit for SPI_MST_RX_AFIFO_WFULL_ERR_INT interrupt., bitOffset: 17, bitWidth: 1, access: read-only}
+      MST_TX_AFIFO_REMPTY_ERR_INT_ST: {description: The status bit for SPI_MST_TX_AFIFO_REMPTY_ERR_INT interrupt., bitOffset: 18, bitWidth: 1, access: read-only}
+      APP2_INT_ST: {description: The status bit for SPI_APP2_INT interrupt., bitOffset: 19, bitWidth: 1, access: read-only}
+      APP1_INT_ST: {description: The status bit for SPI_APP1_INT interrupt., bitOffset: 20, bitWidth: 1, access: read-only}
+  DMA_INT_SET:
+    description: SPI interrupt software set register
+    addressOffset: 0x44
+    access: write-only
+    fields:
+      DMA_INFIFO_FULL_ERR_INT_SET: {description: The software set bit for SPI_DMA_INFIFO_FULL_ERR_INT interrupt., bitOffset: 0, bitWidth: 1, access: write-only}
+      DMA_OUTFIFO_EMPTY_ERR_INT_SET: {description: The software set bit for SPI_DMA_OUTFIFO_EMPTY_ERR_INT interrupt., bitOffset: 1, bitWidth: 1, access: write-only}
+      SLV_EX_QPI_INT_SET: {description: The software set bit for SPI slave Ex_QPI interrupt., bitOffset: 2, bitWidth: 1, access: write-only}
+      SLV_EN_QPI_INT_SET: {description: The software set bit for SPI slave En_QPI interrupt., bitOffset: 3, bitWidth: 1, access: write-only}
+      SLV_CMD7_INT_SET: {description: The software set bit for SPI slave CMD7 interrupt., bitOffset: 4, bitWidth: 1, access: write-only}
+      SLV_CMD8_INT_SET: {description: The software set bit for SPI slave CMD8 interrupt., bitOffset: 5, bitWidth: 1, access: write-only}
+      SLV_CMD9_INT_SET: {description: The software set bit for SPI slave CMD9 interrupt., bitOffset: 6, bitWidth: 1, access: write-only}
+      SLV_CMDA_INT_SET: {description: The software set bit for SPI slave CMDA interrupt., bitOffset: 7, bitWidth: 1, access: write-only}
+      SLV_RD_DMA_DONE_INT_SET: {description: The software set bit for SPI_SLV_RD_DMA_DONE_INT interrupt., bitOffset: 8, bitWidth: 1, access: write-only}
+      SLV_WR_DMA_DONE_INT_SET: {description: The software set bit for SPI_SLV_WR_DMA_DONE_INT interrupt., bitOffset: 9, bitWidth: 1, access: write-only}
+      SLV_RD_BUF_DONE_INT_SET: {description: The software set bit for SPI_SLV_RD_BUF_DONE_INT interrupt., bitOffset: 10, bitWidth: 1, access: write-only}
+      SLV_WR_BUF_DONE_INT_SET: {description: The software set bit for SPI_SLV_WR_BUF_DONE_INT interrupt., bitOffset: 11, bitWidth: 1, access: write-only}
+      TRANS_DONE_INT_SET: {description: The software set bit for SPI_TRANS_DONE_INT interrupt., bitOffset: 12, bitWidth: 1, access: write-only}
+      DMA_SEG_TRANS_DONE_INT_SET: {description: The software set bit for SPI_DMA_SEG_TRANS_DONE_INT interrupt., bitOffset: 13, bitWidth: 1, access: write-only}
+      SEG_MAGIC_ERR_INT_SET: {description: The software set bit for SPI_SEG_MAGIC_ERR_INT interrupt., bitOffset: 14, bitWidth: 1, access: write-only}
+      SLV_BUF_ADDR_ERR_INT_SET: {description: The software set bit for SPI_SLV_BUF_ADDR_ERR_INT interrupt., bitOffset: 15, bitWidth: 1, access: write-only}
+      SLV_CMD_ERR_INT_SET: {description: The software set bit for SPI_SLV_CMD_ERR_INT interrupt., bitOffset: 16, bitWidth: 1, access: write-only}
+      MST_RX_AFIFO_WFULL_ERR_INT_SET: {description: The software set bit for SPI_MST_RX_AFIFO_WFULL_ERR_INT interrupt., bitOffset: 17, bitWidth: 1, access: write-only}
+      MST_TX_AFIFO_REMPTY_ERR_INT_SET: {description: The software set bit for SPI_MST_TX_AFIFO_REMPTY_ERR_INT interrupt., bitOffset: 18, bitWidth: 1, access: write-only}
+      APP2_INT_SET: {description: The software set bit for SPI_APP2_INT interrupt., bitOffset: 19, bitWidth: 1, access: write-only}
+      APP1_INT_SET: {description: The software set bit for SPI_APP1_INT interrupt., bitOffset: 20, bitWidth: 1, access: write-only}
+  DATE:
+    description: Version control
+    addressOffset: 0xf0
+    resetValue: 0x2101190
+    fields:
+      DATE: {description: SPI register version., bitOffset: 0, bitWidth: 28, access: read-write}

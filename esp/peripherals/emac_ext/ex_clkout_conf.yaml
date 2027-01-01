@@ -1,0 +1,50 @@
+# SPDX-License-Identifier: Apache-2.0
+# Made by tools/import_svd.py. Do not edit: corrections go into patches/.
+_add:
+  EX_CLKOUT_CONF:
+    description: RMII clock divider setting
+    addressOffset: 0x0
+    fields:
+      DIV_NUM: {bitOffset: 0, bitWidth: 4, access: read-write}
+      H_DIV_NUM: {bitOffset: 4, bitWidth: 4, access: read-write}
+      DLY_NUM: {bitOffset: 8, bitWidth: 2, access: read-write}
+  EX_OSCCLK_CONF:
+    description: RMII clock half and whole divider settings
+    addressOffset: 0x4
+    fields:
+      DIV_NUM_10M: {bitOffset: 0, bitWidth: 6, access: read-write}
+      H_DIV_NUM_10M: {bitOffset: 6, bitWidth: 6, access: read-write}
+      DIV_NUM_100M: {bitOffset: 12, bitWidth: 6, access: read-write}
+      H_DIV_NUM_100M: {bitOffset: 18, bitWidth: 6, access: read-write}
+      CLK_SEL: {bitOffset: 24, bitWidth: 1, access: read-write}
+  EX_CLK_CTRL:
+    description: Clock enable and external/internal clock selection
+    addressOffset: 0x8
+    fields:
+      EXT_EN: {bitOffset: 0, bitWidth: 1, access: read-write}
+      INT_EN: {bitOffset: 1, bitWidth: 1, access: read-write}
+      RX_125_CLK_EN: {bitOffset: 2, bitWidth: 1, access: read-write}
+      MII_CLK_TX_EN: {bitOffset: 3, bitWidth: 1, access: read-write}
+      MII_CLK_RX_EN: {bitOffset: 4, bitWidth: 1, access: read-write}
+      CLK_EN: {bitOffset: 5, bitWidth: 1, access: read-write}
+  EX_PHYINF_CONF:
+    description: Selection of MII/RMII phy
+    addressOffset: 0xc
+    fields:
+      INT_REVMII_RX_CLK_SEL: {bitOffset: 0, bitWidth: 1, access: read-write}
+      EXT_REVMII_RX_CLK_SEL: {bitOffset: 1, bitWidth: 1, access: read-write}
+      SBD_FLOWCTRL: {bitOffset: 2, bitWidth: 1, access: read-write}
+      CORE_PHY_ADDR: {bitOffset: 3, bitWidth: 5, access: read-write}
+      REVMII_PHY_ADDR: {bitOffset: 8, bitWidth: 5, access: read-write}
+      PHY_INTF_SEL: {bitOffset: 13, bitWidth: 3, access: read-write}
+      SS_MODE: {bitOffset: 16, bitWidth: 1, access: read-write}
+      SBD_CLK_GATING_EN: {bitOffset: 17, bitWidth: 1, access: read-write}
+      PMT_CTRL_EN: {bitOffset: 18, bitWidth: 1, access: read-write}
+      SCR_SMI_DLY_RX_SYNC: {bitOffset: 19, bitWidth: 1, access: read-write}
+      TX_ERR_OUT_EN: {bitOffset: 20, bitWidth: 1, access: read-write}
+  PD_SEL:
+    description: Ethernet RAM power-down enable
+    addressOffset: 0x10
+    fields:
+      RAM_PD_EN: {bitOffset: 0, bitWidth: 2, access: read-write}
+  EX_DATE: {addressOffset: 0xfc}

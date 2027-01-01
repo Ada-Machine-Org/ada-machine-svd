@@ -1,0 +1,53 @@
+# SPDX-License-Identifier: Apache-2.0
+# source: ESP-IDF v5.5.2 (30aaf645): the numbers and names of soc/interrupts.h. SLC0 and SLC1 were missing. 41 and 42
+#   are reserved there, and the chip has no MCPWM2 and MCPWM3. Each one is at the peripheral with the field that
+#   enables it. The radio is not described, and 55 to 57 "will be cancelled".
+# status: unverified
+# owner: Ada-Machine-Org
+# devices: esp32
+DPORT:
+  _delete:
+    _interrupts: [WIFI_MAC, WIFI_NMI, WIFI_BB, BT_MAC, BT_BB, BT_BB_NMI, RWBT, RWBLE, RWBT_NMI, RWBLE_NMI,
+      SDIO_HOST, ETH_MAC, WDT]
+EMAC_DMA:
+  _add:
+    _interrupts:
+      ETH_MAC: {description: "Ethernet controller", value: 38}
+LEDC:
+  _delete:
+    _interrupts: [TIMER1, TIMER2]
+MCPWM0:
+  _delete:
+    _interrupts: [MCPWM1, MCPWM2, MCPWM3]
+MCPWM1:
+  _add:
+    _interrupts:
+      MCPWM1: {description: "Motor control PWM 1", value: 40}
+SDHOST:
+  _add:
+    _interrupts:
+      SDIO_HOST: {description: "SD/MMC host controller", value: 37}
+SLC:
+  _add:
+    _interrupts:
+      SLC0: {description: "SDIO slave controller, host 0", value: 10}
+      SLC1: {description: "SDIO slave controller, host 1", value: 11}
+_add:
+  VIRTUAL:
+    description: Interrupts of what is not described here
+    groupName: VIRTUAL
+    baseAddress: 0x0000
+    interrupts:
+      WIFI_MAC: {description: "Radio: Wi-Fi MAC", value: 0}
+      WIFI_NMI: {description: "Radio: Wi-Fi NMI", value: 1}
+      WIFI_BB: {description: "Radio: Wi-Fi BB", value: 2}
+      BT_MAC: {description: "Radio: BT MAC", value: 3}
+      BT_BB: {description: "Radio: BT BB", value: 4}
+      BT_BB_NMI: {description: "Radio: BT BB NMI", value: 5}
+      RWBT: {description: "Radio: RWBT", value: 6}
+      RWBLE: {description: "Radio: RWBLE", value: 7}
+      RWBT_NMI: {description: "Radio: RWBT NMI", value: 8}
+      RWBLE_NMI: {description: "Radio: RWBLE NMI", value: 9}
+      WDT: {description: "Reserved", value: 55}
+      TIMER1: {description: "Reserved", value: 56}
+      TIMER2: {description: "Reserved", value: 57}
