@@ -16,6 +16,16 @@ package Output is
    --  Text as a comment with lines of up to 79 characters, or nothing if Text is
    --  empty. gnatformat leaves the length of comments alone
 
+   function Join (A, B : String) return String
+   is (if A = ""
+       then B
+       elsif B = ""
+       then A
+       elsif A (A'Last) = '.'
+       then A & " " & B
+       else A & ". " & B);
+   --  Two parts of a comment
+
    function Raw (S : Source) return String;
 
    function Contents (S : Source) return String;

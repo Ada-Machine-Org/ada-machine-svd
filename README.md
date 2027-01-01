@@ -213,6 +213,13 @@ alr with stm32_pac --use=../stm32_pac-2027.1.1
 ```
 
 The package is `STM32_PAC` for all of the family, with a child for each kind of peripheral.
+
+On an AVR, the registers of `USART1` are in two packages: with general names in `AVR_PAC.USART`, so that one driver is for
+the USARTs of many chips, and with those of the data sheet in `AVR_PAC.USART1`.
+[generator/README.md](generator/README.md#names-with-the-number-of-the-peripheral) has an example of such a driver. It is
+so for most peripherals with their number or letter in the names of the registers. One that differs from the others in more
+than that, as `TC3` of the ATmega2560, has only the names of the data sheet.
+
 Link the program with `-Wl,--gc-sections`, or it has functions for all types of the packages that it uses.
 
 A runtime should not depend on a crate. It takes the SVDs with `svdgen private` and

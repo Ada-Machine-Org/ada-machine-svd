@@ -27,6 +27,18 @@ is
    PAIR0_10     : constant := 17;
    PAIR0_1      : constant := 18;
    PAIR1_10     : constant := 19;
+   SER0_RX      : constant := 20;
+   --  SER0 received
+   SER1_RX      : constant := 21;
+   --  SER1 received
+   SER1_TX      : constant := 24;
+   --  SER1 sent
+   SER2_RX      : constant := 22;
+   --  SER2 received
+   TMR0         : constant := 25;
+   --  A single interrupt
+   TMR1         : constant := 26;
+   --  A single interrupt
    LONELY       : constant := 15;
 
 end Cases.Interrupts;

@@ -60,6 +60,8 @@ of 24, 40, 48 or 56 bits do not compile.
   one is not taken for the other by mistake. To assign one to the other, convert it.
   Types are equal if they have the same components with the same types, values after a reset and comments, or the same
   values with the same names.
+- **Registers with the number of their peripheral in the name have general names, too.** See
+  [below](#names-with-the-number-of-the-peripheral).
 - **A field is an enumeration only if all its values have names.** Otherwise it is a number with
   constants: hardware may return a value without a name, and that must not be invalid.
   A value with bits that don't matter, such as `0b1xx`, gives a constant for the lowest one.
@@ -101,6 +103,84 @@ procedure Pull (Pin : in out GROUP0_PINCFG_Element);
 ...
 Pull (GROUP1_PINCFG (4));
 ```
+
+### Names with the number of the peripheral
+
+On an AVR, `USART0` has the register `UCSR0B` with the bit `TXEN0`, and `USART1` has `UCSR1B` with `TXEN1`. `PORTB` has
+`PORTB` and `DDRB`. svdgen makes two kinds of packages for them:
+
+- `AVR_PAC.USART` has general names: the type `UCSRB_Register` with the component `TXEN`, and a generic `Instance` with
+  `UCSRB`. `USART.USART0` and `USART.USART1` are instances of it.
+- `AVR_PAC.USART1` has the names of the data sheet for the same things: `UCSR1B` renames `USART.USART1.UCSRB`. The types
+  are subtypes, and the values, constants and numbers of interrupts are there as well.
+
+So one driver is for several USARTs, and for other chips with such a USART:
+
+```ada
+with AVR_PAC.USART;
+
+generic
+   with package U is new AVR_PAC.USART.Instance (<>);
+package Serial is
+   procedure Start (Divider : AVR_PAC.Bits_16);
+end Serial;
+
+package body Serial is
+   procedure Start (Divider : AVR_PAC.Bits_16) is
+   begin
+      U.UBRR  := Divider;
+      U.UCSRB := (TXEN => True, RXEN => True, others => <>);
+   end Start;
+end Serial;
+```
+
+```ada
+package Console is new Serial (AVR_PAC.USART.USART0);
+```
+
+A program that wants the names of the data sheet uses `AVR_PAC.USART0`:
+
+```ada
+UCSR0B := (TXEN => True, others => <>);
+```
+
+What to know:
+
+- Ada can't rename the components of a record. So it is `UCSR0B.TXEN`, not `UCSR0B.TXEN0`. The comment at the component
+  says the name in the data sheet, with `n` for a number and `x` for a letter: `TXENn in the data sheet`.
+- The operators of a type are in the general package. `use AVR_PAC.USART0;` does not make `=` visible for a field,
+  but `use type AVR_PAC.USART0.UPM0_Field;` does.
+- The names of the values, as `V1_BIT`, are in `AVR_PAC.USART`, `AVR_PAC.USART0` and `AVR_PAC.USART1`, for one type. With a
+  `use` of two of them they are ambiguous: use only one, or write `USART0.V1_BIT`.
+- `USART0` is a child of `AVR_PAC` and an instance in `AVR_PAC.USART`. With `use AVR_PAC, AVR_PAC.USART;` the name alone
+  means neither: write `AVR_PAC.USART0` or `USART.USART0`.
+- The types are those of the device file, and it can differ for equal peripherals. `UBRR` is a number, but on the
+  ATmega16U2, ATmega169PA, ATmega328 and ATmega1284P it is a record with the component `UBRR`, so the driver above is
+  not for them. The ATmega64, ATmega128 and ATmega162 have `UBRRH` and `UBRRL`. Other registers that are a record on one
+  chip and a number on the others: `UBRRH` on the ATmega162, `OCRB` of `TC16` on the ATmega324PA, and `TCH` of `TC10` on
+  the ATmega16U4. `TCCRC` of `TC16` is a number on the ATmega64HVE, and a record on the others.
+
+How svdgen decides:
+
+- The number of a peripheral is the last one in its name. A letter counts if the name is the `groupName` and this letter,
+  as `PORTB`.
+- A register has the number if it is a whole number in its name, and no other register counts with it. So `CAN0` keeps
+  `MB0` and `MB1`. The bits of such a register may have further digits: `UCSZ12` is bit 2 of `UCSZ1`, and `WGM13_2` are
+  bits 3 and 2 of `WGM1`. If less than half of its bits have the number, they all keep their names.
+- The peripheral gets general names if more of its registers have the number than not. A register that other peripherals
+  have at the same address, as `GTCCR` of the timers, does not count against it, and keeps the digits in its bits.
+- It does not matter whether there is a second one. `USART0` of the ATmega328P has the same names as that of the
+  ATmega2560.
+- The general package is called like the `groupName`. If that is taken, it is the name without the number: `USART_SPI` for
+  `USART0_SPI` with the group `SPI`. If that is taken, too, it gets `_2`: the ATmega161 has another peripheral `USART`, so
+  the general package for its `USART0` and `USART1` is `USART_2`.
+- Peripherals are in it together only if they are equal without the number: also in the distance of their registers, the
+  values after a reset, and what is read-only. If there are several kinds, it is for the one with the most peripherals, and
+  then for the one with the lowest number. The others have only the package with the names of the data sheet. This is so
+  for the 16-bit timers of most AVRs, because their flags and their counters are not at the same distance.
+
+Peripherals that are equal with their names, as the ports of an STM32, have one package with a generic `Instance` and no
+second one.
 
 ## Registers for a runtime
 
@@ -157,8 +237,8 @@ This makes the packages of each chip, compiles them with all warnings as errors,
 the SVD, which `tests/check_pac.py` reads without the code of the generator: name, address, size, reset
 value and access of every register, bits, names and access of every field, and the interrupts of the chip and
 of each peripheral. It does not compare the names of values. `tests/cases.svd` has what few chips need, with the packages that must
-come out. `tests/twins.adb` uses equal types of one package, and `tests/errors.py` puts mistakes into the
-SVD. After a change that is meant to change the
+come out. `tests/twins.adb` uses equal types of one package, `tests/general.adb` the general names and those of the
+data sheet, and `tests/errors.py` puts mistakes into the SVD. After a change that is meant to change the
 packages:
 
 ```bash

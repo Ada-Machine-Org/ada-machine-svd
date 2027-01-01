@@ -7,9 +7,14 @@ the names, bits and access of its fields; and the interrupts, of the
 chip and of each peripheral. A register whose fields
 are over each other is only a number in Ada. It does not compare the names of values,
 and not descriptions.
+
+USART has general names, and the comments say those of the data sheet: UCSRA, and "UCSRnA in
+the data sheet". They are compared with the SVD. USART1, which has UCSR1A for it, must rename
+each register of its instance once, with the name in the SVD.
 """
 import collections
 import glob
+import itertools
 import re
 import sys
 import xml.etree.ElementTree as E
@@ -196,6 +201,8 @@ for p in root.iter('peripheral'):
 
 got = collections.defaultdict(list)
 brought = collections.defaultdict(list)    # Peripheral -> its interrupts: role, number, names in the SVD
+general = collections.defaultdict(list)    # The same, of packages with general names
+there, renamed = {}, []                    # Objects with general names, and what has the names of the data sheet
 
 
 def hexadecimal(s):
@@ -226,7 +233,7 @@ def records(text):
             reset |= value << low
             #  A field, or only what is between two
             gap = re.fullmatch(rf'Reserved_{low}(_\d+)?', n) and t == f'Bits_{high - low + 1}'
-            fields.append((low, high, n.lower(), comments[int(c)] if c else '', bool(gap)))
+            fields.append((low, high, n, comments[int(c)] if c else '', bool(gap)))
         assert not place
         result[m[1]] = size, sorted(fields), reset
     for n, first in equal(text):
@@ -268,15 +275,30 @@ def read(path):
     return re.sub(r'\s+', ' ', text).replace('( ', '(')
 
 
+def real(name, remark, unit):
+    """What a name can be in the data sheet: UCSR1A for UCSRA of USART1, if the remark says UCSRnA. An n or x can also
+    be a letter of the name itself"""
+    m = re.search(r'((?:\w+ or )*\w+) in the data sheet', remark)
+    if not m:
+        return (name.lower(),)
+    marks = [('n', i) for i in re.findall(r'\d+', unit)] + [('x', unit[-1])] * unit[-1].isalpha()
+    return tuple(''.join(c).lower() for w in m[1].split(' or ') for sign, i in marks
+                 for c in itertools.product(*((c, i) if c == sign else c for c in w)))
+
+
 texts = {g: read(g) for g in sorted(glob.glob(out + '/*.ads')) if not g.endswith('-interrupts.ads')}
 common = {}
 for t in texts.values():
     common |= {n: b for n, b in types(t).items() if re.fullmatch(r'Bits_\d+', n)}
+RENAMES = r'(\w+) : [\w.]+ renames (?:\w+\.)*?(\w+\.\w+\.\w+);(?: <(\d+)>)?'
+shared = {x.split('.')[0].lower() for t in texts.values() for _, x, _ in re.findall(RENAMES, t)}
 for t in texts.values():
     widths = common | types(re.sub(r' <\d+>', '', t))
     record = records(t)
     t = re.sub(r'(?<!;) <\d+>', '', t)
     unit = re.search(r'package [\w.]*?(\w+) with SPARK_Mode', t)[1].lower()
+    renamed += [(unit, n.lower(), x.lower(), comments[int(c)] if c else '')
+                for n, x, c in re.findall(RENAMES, t)]
     element = {n: (b, a) for n, b, a in re.findall(r'type (\w+) is new (\w+) with (\w+);', t)}
     array = {n: (int(c) + 1, e, int(s)) for n, c, e, s in re.findall(
         r'type (\w+) is array \(0 \.\. (\d+)\) of (\w+) with Component_Size => (\d+);', t)}
@@ -294,10 +316,11 @@ for t in texts.values():
         said_as = comments[int(remark)].strip()
         if value.isdigit():
             brought[unit].append((role, int(value), said_as.split(': ')[0].split(', ')))
-        else:
-            for u in actual:
-                if actual[u][value] not in nothing:
-                    brought[u].append((role, int(actual[u][value]), said_as.split(', ')))
+            continue
+        for u in actual:
+            if actual[u][value] not in nothing:
+                (general if unit in shared else brought)[u].append(
+                    (role, int(actual[u][value]), said_as.split(': ')[0].split(', ')))
     for name, kind, aspects, address, remark in re.findall(
             r"(\w+) : (\w+) with ([^;]*?), Address => System'To_Address \((.*?)\)[^;]*;(?: <(\d+)>)?", t):
         remark = comments[int(remark)] if remark else ''
@@ -315,9 +338,13 @@ for t in texts.values():
             reset = hexadecimal(reset[1]) if reset else 0
         assert not step or step == size
         for u, b in bases if 'Base' in address else [(unit, 0)]:
+            if unit in shared:
+                there[f'{unit}.{u}.{name.lower()}'] = u, real(name, remark, u), remark
             for k in range(count):
                 got[b + hexadecimal(address) + k * step // 8].append(
-                    (Register(u, name.lower(), None, size, fields, reset, aspects, remark), count))
+                    (Register(u, real(name, remark, u), None, size,
+                              [(a, z, real(n, c, u), c, gap) for a, z, n, c, gap in fields],
+                              reset, aspects, remark), count))
 
 
 def stem(name):
@@ -325,7 +352,9 @@ def stem(name):
 
 
 def like(mine, theirs, others):
-    """mine, with _K for a reserved word. _2 only if another name is near, or a type may have it"""
+    """One of mine, with _K for a reserved word. _2 only if another name is near, or a type may have it"""
+    if isinstance(mine, tuple):
+        return any(like(m, theirs, others) for m in mine)
     if mine in (theirs, theirs + '_k'):
         return True
     near = sum(stem(n) == stem(theirs) for n in others) > 1 or re.search(
@@ -366,6 +395,14 @@ for at in sorted(want.keys() | got.keys()):
             rest.remove(hit)
     bad += [f'{at:#x}: {g[0]} is not in the SVD' for g in rest] if not bad else []
 
+for unit, name, x, remark in renamed:
+    u, possible, said_there = there.pop(x, ('', (), ''))
+    if u != unit or not any(like(name, n, possible) for n in possible) or any(
+            r in said_there and r not in remark for r in REMARKS.values()):
+        bad.append(f'{unit}.{name} is not {x}')
+bad += [f'{x} has no name of the data sheet' for x in there]
+
+
 def words(name):
     return {w for w in re.split(r'[\W_]+', name.lower()) if w}
 
@@ -389,16 +426,17 @@ for p in root.iter('peripheral'):
         numbers |= mine
         if part(p, 'registers') is None:
             continue
-        unit = next((u for u in brought if like(u, ada(name), units)), None)
-        has, used = brought.pop(unit, []), []
-        for n, v in sorted(mine):
-            hit = next((h for h in has if h[1] == v and n in h[2] and means(h[0], n, len(has) == 1)), None)
-            if hit is None:
-                bad.append(f'{name} lacks interrupt {n} {v}, has {has}')
-            else:
-                used.append(hit)               # Two names of the SVD may be one here
-        bad += [f'{name} has interrupt {h}, which is not in the SVD' for h in has if h not in used]
-bad += [f'{u} has interrupts, but is not in the SVD' for u in brought]
+        for among in (brought, general) if ada(name) in {u for u, *_ in renamed} else (brought,):
+            unit = next((u for u in among if like(u, ada(name), units)), None)
+            has, used = among.pop(unit, []), []
+            for n, v in sorted(mine):
+                hit = next((h for h in has if h[1] == v and n in h[2] and means(h[0], n, len(has) == 1)), None)
+                if hit is None:
+                    bad.append(f'{name} lacks interrupt {n} {v}, has {has}')
+                else:
+                    used.append(hit)               # Two names of the SVD may be one here
+            bad += [f'{name} has interrupt {h}, which is not in the SVD' for h in has if h not in used]
+bad += [f'{u} has interrupts, but is not in the SVD' for u in [*brought, *general]]
 numbers = sorted((ada(n), v) for n, v in numbers)
 made = []
 for g in glob.glob(out + '/*-interrupts.ads'):

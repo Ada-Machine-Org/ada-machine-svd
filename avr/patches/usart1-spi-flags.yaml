@@ -1,0 +1,11 @@
+# source: RXC and UDRE are read-only in both USARTs, and the device files say so for
+#   USART0 only. Data sheets 8266, 8393 and 42073, UCSR1A.
+# status: unverified
+# owner: Ada-Machine-Org
+# devices: atmega64rfr2 atmega128rfa1 atmega128rfr2 atmega256rfr2 atmega644rfr2
+#   atmega1284rfr2 atmega2564rfr2
+USART1_SPI:
+  UCSR1A:
+    _modify:
+      UDRE1: {access: read-only}
+      RXC1: {access: read-only}

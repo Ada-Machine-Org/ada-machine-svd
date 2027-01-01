@@ -2,10 +2,10 @@
 
 with Ada.Characters.Handling; use Ada.Characters.Handling;
 with Ada.Containers.Ordered_Sets;
-with Ada.Containers.Vectors;
 with Ada.Strings.Fixed;
 with Ada.Strings.Unbounded;   use Ada.Strings.Unbounded;
 with Ada.Text_IO;
+with Groups;
 with Names;                   use Names;
 with Output;                  use Output;
 with Roles;
@@ -21,6 +21,13 @@ package body Generator is
      Ada.Containers.Indefinite_Ordered_Maps (String, String);
    package Number_Sets is new Ada.Containers.Ordered_Sets (Positive);
 
+   type Value_Names is record
+      Literals : Boolean := True;        --  Or constants
+      List     : Name_Vectors.Vector;
+   end record;
+   package Value_Maps is new
+     Ada.Containers.Indefinite_Ordered_Maps (String, Value_Names);
+
    type Scope is record
       Used         : Sets.Set;           --  Names of the package
       Codes        :
@@ -33,6 +40,10 @@ package body Generator is
       Numbered     : Text_Maps.Map;
       --  Its name without numbers, and what it is -> the first type like this
       Subtypes     : Text_Maps.Map;      --  A subtype -> its type
+      Named        : Name_Vectors.Vector;
+      --  The types of registers and of fields with values, for each one that has
+      --  such a type, so that two scopes can be compared
+      Values       : Value_Maps.Map;     --  A type of a field -> its values
       Widths       : Number_Sets.Set;    --  Which Bits_N of the root it needs
       Decls        : Source;             --  The types
       Record_There : Boolean := False;   --  A record is among them
@@ -155,16 +166,48 @@ package body Generator is
    function Aligned (Address : SVD.Word; R : SVD.Register) return Boolean
    is (Address mod SVD.Word (R.Size / 8) = 0);
 
-   function Layout (P : SVD.Peripheral) return String;
-   --  Equal for peripherals with the same registers
-
-   type Group is record
-      Name    : Unbounded_String;
-      Members : Roles.Index_Vectors.Vector;     --  Indexes in D.Peripherals
+   type Package_Names is record
+      S       : Scope;
+      Labels  : Name_Vectors.Vector;     --  The registers
+      Kinds   : Name_Vectors.Vector;     --  Their types
+      Members : Name_Vectors.Vector;     --  The instances, if it is generic
+      Uses    : Roles.Role_Vectors.Vector;
+      Marks   : Name_Vectors.Vector;     --  The interrupts
+      Formals : Name_Vectors.Vector;     --  Their numbers, if it is generic
+      Nothing : Unbounded_String;        --  That of No_Interrupt
    end record;
-   package Group_Vectors is new Ada.Containers.Vectors (Positive, Group);
+   --  What the package for some peripherals declares
 
-   function Groups_Of (D : SVD.Device) return Group_Vectors.Vector;
+   procedure Declare_Registers
+     (D       : SVD.Device;
+      G       : Groups.Group;
+      Generic_One : Boolean;
+      N       : in out Package_Names;
+      Objects : in out Source);
+   --  Generic_One: the registers are in Instance, and have addresses from Base
+
+   function Constants (N : Package_Names) return Source;
+   --  The numbers of the interrupts, if it is for one peripheral
+
+   procedure Add_Registers
+     (Files       : in out File_Maps.Map;
+      D           : SVD.Device;
+      Root        : String;
+      G           : Groups.Group;
+      Generic_One : Boolean;
+      N           : out Package_Names);
+   --  The package with the registers of these peripherals
+
+   procedure Add_Names
+     (Files   : in out File_Maps.Map;
+      D       : SVD.Device;
+      Root    : String;
+      G       : Groups.Group;
+      General : Groups.Group;
+      N       : Package_Names);
+   --  The package of a peripheral whose registers are in another one, with general
+   --  names. It has the names of the data sheet for the same things. N is what the
+   --  other one declares
 
    procedure Add_Root
      (Files  : in out File_Maps.Map;
@@ -307,15 +350,6 @@ package body Generator is
        then "A write sets it."
        else "");
 
-   function Join (A, B : String) return String
-   is (if A = ""
-       then B
-       elsif B = ""
-       then A
-       elsif A (A'Last) = '.'
-       then A & " " & B
-       else A & ". " & B);
-
    function Remark (F : SVD.Field; Of_Register : SVD.Access_Kind) return String
    is (Join
          (Join
@@ -444,6 +478,7 @@ package body Generator is
       end loop;
       Append (Key, "|" & To_Lower (Simple));
       if S.Types.Contains (To_String (Key)) then
+         S.Named.Append (S.Types (To_String (Key)));
          return S.Types (To_String (Key));
       end if;
       declare
@@ -458,14 +493,17 @@ package body Generator is
          Codes : Unbounded_String;
          Mine  : Sets.Set;
          List  : Source;
+         All_Of : Value_Names := (Literals => Is_Enumeration (F), others => <>);
       begin
          S.Types.Insert (To_String (Key), Name);
+         S.Named.Append (Name);
          if Is_Enumeration (F) then
             for V of F.Values loop
                declare
                   Literal : constant String :=
                     Unique (Identifier (To_String (V.Name)), Mine, S.Used);
                begin
+                  All_Of.List.Append (Literal);
                   Put
                     (List,
                      (if Length (Codes) = 0 then "(" else "      ")
@@ -511,13 +549,15 @@ package body Generator is
                end if;
             end;
             for V of F.Values loop
+               All_Of.List.Append
+                 (Unique
+                    (Stem & "_" & Identifier (To_String (V.Name)),
+                     S.Used,
+                     S.Codes));
                Put
                  (S.Decls,
                   "   "
-                  & Unique
-                      (Stem & "_" & Identifier (To_String (V.Name)),
-                       S.Used,
-                       S.Codes)
+                  & All_Of.List.Last_Element
                   & " : constant "
                   & Name
                   & " :="
@@ -527,6 +567,7 @@ package body Generator is
             end loop;
             Put (S.Decls, "");
          end if;
+         S.Values.Insert (Name, All_Of);
          return Name;
       end;
    end Declare_Field_Type;
@@ -687,6 +728,7 @@ package body Generator is
          "record" & ASCII.LF & Raw (Rep) & "   end record",
          Raw (Key) & Raw (Rep),
          S);
+      S.Named.Append (Name);
       return Name;
    end Declare_Register_Type;
 
@@ -777,114 +819,6 @@ package body Generator is
       return R & ".ads";
    end File_Name;
 
-   ------------
-   -- Layout --
-   ------------
-
-   function Layout (P : SVD.Peripheral) return String is
-      Key : Unbounded_String;
-   begin
-      for R of P.Registers loop
-         Append
-           (Key,
-            To_String (R.Name)
-            & R.Offset'Image
-            & R.Size'Image
-            & R.Kind'Image
-            & R.Read_Action'Image
-            & To_String (R.Writing)
-            & R.Reset'Image
-            & R.Count'Image
-            & "{");
-         for F of R.Fields loop
-            Append
-              (Key,
-               To_String (F.Name)
-               & F.Low'Image
-               & F.High'Image
-               & F.Kind'Image
-               & F.Read_Action'Image
-               & To_String (F.Writing)
-               & "(");
-            for V of F.Values loop
-               Append (Key, To_String (V.Name) & V.Number'Image & ",");
-            end loop;
-         end loop;
-      end loop;
-      return To_String (Key);
-   end Layout;
-
-   ---------------
-   -- Groups_Of --
-   ---------------
-
-   function Groups_Of (D : SVD.Device) return Group_Vectors.Vector is
-      package Index_Maps is new
-        Ada.Containers.Indefinite_Ordered_Maps (String, Positive);
-      Where  : Index_Maps.Map;
-      Result : Group_Vectors.Vector;
-      Used   : Sets.Set;
-   begin
-      Used.Insert ("interrupts");
-      for I in D.Peripherals.First_Index .. D.Peripherals.Last_Index loop
-         declare
-            Key : constant String := Layout (D.Peripherals (I));
-         begin
-            if not Where.Contains (Key) then
-               Result.Append (Group'(others => <>));
-               Where.Insert (Key, Result.Last_Index);
-            end if;
-            Result (Where (Key)).Members.Append (I);
-         end;
-      end loop;
-      --  A single peripheral has the first right to its name
-      for G of Result loop
-         if G.Members.Length = 1 then
-            G.Name :=
-              To_Unbounded_String
-                (Unique
-                   (Identifier
-                      (To_String (D.Peripherals (G.Members (1)).Name)),
-                    Used));
-         end if;
-      end loop;
-      for G of Result loop
-         if G.Members.Length > 1 then
-            --  What the names have in common: UART for UART0 and UART1
-            declare
-               First : constant String :=
-                 To_String (D.Peripherals (G.Members (1)).Name);
-               Same  : Natural := First'Length;
-            begin
-               for M of G.Members loop
-                  declare
-                     N : constant String := To_String (D.Peripherals (M).Name);
-                     K : Natural := 0;
-                  begin
-                     while K < Same
-                       and then K < N'Length
-                       and then N (K + 1) = First (K + 1)
-                     loop
-                        K := K + 1;
-                     end loop;
-                     Same := K;
-                  end;
-               end loop;
-               while Same > 0 and then First (Same) in '0' .. '9' | '_' loop
-                  Same := Same - 1;
-               end loop;
-               G.Name :=
-                 To_Unbounded_String
-                   (Unique
-                      (Identifier
-                         (if Same < 2 then First else First (1 .. Same)),
-                       Used));
-            end;
-         end if;
-      end loop;
-      return Result;
-   end Groups_Of;
-
    --------------
    -- Add_Root --
    --------------
@@ -938,6 +872,368 @@ package body Generator is
    function Type_Name_Of (Name : String; S : in out Scope) return String
    is (Unique (Name & "_Register", S.Used, S.Codes));
 
+   ---------------
+   -- Constants --
+   ---------------
+
+   function Constants (N : Package_Names) return Source is
+      Result : Source;
+   begin
+      for I in N.Marks.First_Index .. N.Marks.Last_Index loop
+         Put
+           (Result,
+            "   "
+            & N.Marks (I)
+            & " : constant :="
+            & Integer'Image (N.Uses (I).Numbers (1))
+            & ";");
+         Comment (Result, To_String (N.Uses (I).Remark), 3);
+      end loop;
+      if not N.Marks.Is_Empty then
+         Put (Result, "");
+      end if;
+      return Result;
+   end Constants;
+
+   -----------------------
+   -- Declare_Registers --
+   -----------------------
+
+   procedure Declare_Registers
+     (D           : SVD.Device;
+      G           : Groups.Group;
+      Generic_One : Boolean;
+      N           : in out Package_Names;
+      Objects     : in out Source)
+   is
+      P     : SVD.Peripheral renames G.Shape;
+      S     : Scope renames N.S;
+      Taken : Sets.Set;
+   begin
+      --  The registers have the first right to their names
+      for R of P.Registers loop
+         N.Labels.Append (Unique (Identifier (To_String (R.Name)), S.Used));
+      end loop;
+      for M of G.Members loop
+         N.Members.Append
+           (Unique (Identifier (To_String (D.Peripherals (M).Name)), Taken));
+      end loop;
+      S.Used.Union (Taken);
+      for I in P.Registers.First_Index .. P.Registers.Last_Index loop
+         declare
+            R          : SVD.Register renames P.Registers (I);
+            Label      : constant String := N.Labels (I);
+            Kind       : constant String :=
+              Declare_Register_Type (R, Type_Name_Of (Label, S), S, On_Chip);
+            Address    : constant String :=
+              (if Generic_One
+               then "Base + " & Hex (R.Offset)
+               else Hex (P.Base + R.Offset));
+            Everywhere : constant Boolean :=
+              (for all M of G.Members =>
+                 Aligned (D.Peripherals (M).Base + R.Offset, R));
+         begin
+            if R.Count > 1 then
+               --  The element is volatile, so that each access is to a whole one
+               declare
+                  Element : constant String :=
+                    Unique (Label & "_Element", S.Used, S.Codes);
+                  Many    : constant String :=
+                    Unique (Label & "_Array", S.Used, S.Codes);
+                  Full    : constant String :=
+                    (if R.Size <= D.Width and then R.Size in 8 | 16 | 32 | 64
+                     then "Volatile_Full_Access"
+                     else "Volatile");
+
+                  function Of_Kind (Name : String) return String
+                  is ("new " & Name & " with " & Full);
+
+                  function Of_Element (Name : String) return String
+                  is ("array (0 .. "
+                      & Image (R.Count - 1)
+                      & ") of "
+                      & Name
+                      & " with Component_Size => "
+                      & Image (R.Size));
+
+                  procedure Add (Name, Definition, Key : String);
+
+                  procedure Add (Name, Definition, Key : String) is
+                     Shared : Boolean;
+                  begin
+                     Share (Name, Key, S, Shared);
+                     if not Shared then
+                        Put
+                          (S.Decls,
+                           "   type " & Name & " is " & Definition & ";");
+                     end if;
+                     S.Named.Append (Name);
+                  end Add;
+               begin
+                  Add (Element, Of_Kind (Kind), Of_Kind (Type_Of (Kind, S)));
+                  Add
+                    (Many,
+                     Of_Element (Element),
+                     Of_Element (Type_Of (Element, S)));
+                  Put (S.Decls, "");
+                  N.Kinds.Append (Many);
+                  Declare_Object
+                    (Objects, R, Label, Many, Address, Everywhere, 1);
+               end;
+            else
+               N.Kinds.Append (Kind);
+               Declare_Object
+                 (Objects, R, Label, Kind, Address, Everywhere, D.Width);
+            end if;
+         end;
+      end loop;
+      N.Uses := Roles.Roles_Of (D, G.Members);
+      for U of N.Uses loop
+         N.Marks.Append
+           (Unique
+              (Identifier
+                 (To_String (U.Name)
+                  & (if U.Name = "" then "" else "_")
+                  & "Interrupt"),
+               S.Used,
+               S.Codes));
+      end loop;
+      for M of N.Marks loop
+         N.Formals.Append (Unique (M & "_Number", S.Used, S.Codes));
+      end loop;
+      N.Nothing :=
+        To_Unbounded_String (Unique ("No_Interrupt", S.Used, S.Codes));
+   end Declare_Registers;
+
+   -------------------
+   -- Add_Registers --
+   -------------------
+
+   procedure Add_Registers
+     (Files       : in out File_Maps.Map;
+      D           : SVD.Device;
+      Root        : String;
+      G           : Groups.Group;
+      Generic_One : Boolean;
+      N           : out Package_Names)
+   is
+      Unit    : constant String := Root & "." & To_String (G.Name);
+      Objects : Source;
+      Result  : Source := Head (D);
+
+      function Numbers (Member : Positive) return String;
+      --  The other actuals of an instance
+
+      function Numbers (Member : Positive) return String is
+         Result : Unbounded_String;
+      begin
+         for I in N.Marks.First_Index .. N.Marks.Last_Index loop
+            Append
+              (Result,
+               ", "
+               & N.Formals (I)
+               & " => "
+               & (if N.Uses (I).Numbers (Member) = Roles.No_Interrupt
+                  then To_String (N.Nothing)
+                  else Image (N.Uses (I).Numbers (Member))));
+         end loop;
+         return To_String (Result);
+      end Numbers;
+   begin
+      Declare_Registers (D, G, Generic_One, N, Objects);
+      Put (Result, "with System;");
+      if Generic_One then
+         Put (Result, "with System.Storage_Elements;");
+      end if;
+      Put (Result, "");
+      Put
+        (Result,
+         "package "
+         & Unit
+         & " with SPARK_Mode, Preelaborate, No_Elaboration_Code_All is");
+      Comment (Result, To_String (G.Shape.Description), 3);
+      Put (Result, "");
+      Put (Result, Raw (N.S.Decls));
+      if Generic_One then
+         if (for some U of N.Uses => U.Numbers.Contains (Roles.No_Interrupt))
+         then
+            Put
+              (Result,
+               "   " & To_String (N.Nothing) & " : constant := Integer'First;");
+            Comment
+              (Result,
+               "Of a peripheral that lacks this interrupt. No runtime has this number",
+               3);
+            Put (Result, "");
+         end if;
+         Put (Result, "   generic");
+         Put
+           (Result, "      Base : System.Storage_Elements.Integer_Address;");
+         for F of N.Formals loop
+            Put (Result, "      " & F & " : Integer;");
+         end loop;
+         Put (Result, "   package Instance is");
+         Put
+           (Result,
+            "      use type System.Storage_Elements.Integer_Address;");
+         Put (Result, "");
+         for I in N.Marks.First_Index .. N.Marks.Last_Index loop
+            Put
+              (Result,
+               "      "
+               & N.Marks (I)
+               & " : constant Integer := "
+               & N.Formals (I)
+               & ";");
+            Comment (Result, To_String (N.Uses (I).Remark), 6);
+         end loop;
+         if not N.Marks.Is_Empty then
+            Put (Result, "");
+         end if;
+         Put (Result, Raw (Objects) & "   end Instance;");
+         Put (Result, "");
+         for I in N.Members.First_Index .. N.Members.Last_Index loop
+            Put
+              (Result,
+               "   package "
+               & N.Members (I)
+               & " is new Instance ("
+               & (if N.Marks.Is_Empty then "" else "Base => ")
+               & Hex (D.Peripherals (G.Members (I)).Base)
+               & Numbers (I)
+               & ");");
+         end loop;
+      else
+         Put (Result, Raw (Constants (N)));
+         Put (Result, Raw (Objects));
+      end if;
+      Put (Result, "end " & Unit & ";");
+      Files.Insert (File_Name (Unit), Contents (Result));
+   end Add_Registers;
+
+   ---------------
+   -- Add_Names --
+   ---------------
+
+   procedure Add_Names
+     (Files   : in out File_Maps.Map;
+      D       : SVD.Device;
+      Root    : String;
+      G       : Groups.Group;
+      General : Groups.Group;
+      N       : Package_Names)
+   is
+      Unit   : constant String := Root & "." & To_String (G.Name);
+      P      : SVD.Peripheral renames G.Shape;
+      Mine   : Package_Names;
+      Unused : Source;
+      Result : Source := Head (D);
+      Seen   : Sets.Set;
+   begin
+      Declare_Registers (D, G, False, Mine, Unused);
+      declare
+         Other  : constant String :=
+           (if Mine.S.Used.Contains (To_Lower (To_String (General.Name)))
+            then Root & "."
+            else "")
+           & To_String (General.Name);
+         Source : constant String :=
+           Other
+           & "."
+           & N.Members (General.Members.Find_Index (G.Members (1)));
+      begin
+         Put (Result, "with " & Root & "." & To_String (General.Name) & ";");
+         Put (Result, "");
+         Put
+           (Result,
+            "package "
+            & Unit
+            & " with SPARK_Mode, Preelaborate, No_Elaboration_Code_All is");
+         Comment
+           (Result,
+            Join
+              (To_String (P.Description),
+               "The names of the data sheet for the registers of "
+               & Source
+               & ". Only the components of the records have other names"),
+            3);
+         Put (Result, "");
+         for I in Mine.S.Named.First_Index .. Mine.S.Named.Last_Index loop
+            declare
+               Name  : constant String := Mine.S.Named (I);
+               There : constant String := N.S.Named (I);
+            begin
+               if not Seen.Contains (Name) then
+                  Seen.Insert (Name);
+                  Put
+                    (Result,
+                     "   subtype " & Name & " is " & Other & "." & There & ";");
+                  if Mine.S.Values.Contains (Name) then
+                     for J in Mine.S.Values (Name).List.First_Index
+                              .. Mine.S.Values (Name).List.Last_Index
+                     loop
+                        declare
+                           Value : constant String :=
+                             Mine.S.Values (Name).List (J);
+                           Whole : constant String :=
+                             Other & "." & N.S.Values (There).List (J);
+                           Key   : constant String :=
+                             Value & " " & Type_Of (There, N.S);
+                        begin
+                           if not Mine.S.Values (Name).Literals then
+                              Put
+                                (Result,
+                                 "   "
+                                 & Value
+                                 & " : constant "
+                                 & Name
+                                 & " := "
+                                 & Whole
+                                 & ";");
+                           elsif not Seen.Contains (Key) then
+                              --  Once for two subtypes of one type
+                              Seen.Insert (Key);
+                              Put
+                                (Result,
+                                 "   function "
+                                 & Value
+                                 & " return "
+                                 & Name
+                                 & " renames "
+                                 & Whole
+                                 & ";");
+                           end if;
+                        end;
+                     end loop;
+                     Put (Result, "");
+                  end if;
+               end if;
+            end;
+         end loop;
+         Put (Result, "");
+         Put (Result, Raw (Constants (Mine)));
+         for I in Mine.Labels.First_Index .. Mine.Labels.Last_Index loop
+            Put
+              (Result,
+               "   "
+               & Mine.Labels (I)
+               & " : "
+               & (if N.S.Named.Contains (N.Kinds (I))
+                  then Other & "."
+                  else "")
+               & N.Kinds (I)
+               & " renames "
+               & Source
+               & "."
+               & N.Labels (I)
+               & ";");
+            Comment (Result, Remark (P.Registers (I)), 3);
+         end loop;
+      end;
+      Put (Result, "end " & Unit & ";");
+      Files.Insert (File_Name (Unit), Contents (Result));
+   end Add_Names;
+
    -----------------------
    -- Peripheral_Access --
    -----------------------
@@ -945,231 +1241,36 @@ package body Generator is
    function Peripheral_Access
      (D : SVD.Device; Root : String) return File_Maps.Map
    is
-      Files  : File_Maps.Map;
-      Widths : Number_Sets.Set;
+      Files   : File_Maps.Map;
+      Widths  : Number_Sets.Set;
+      Equal   : constant Groups.Group_Vectors.Vector := Groups.Equal_Ones (D);
+      General : constant Groups.Group_Vectors.Vector :=
+        Groups.General_Ones (D, Equal);
+      Done    : Sets.Set;     --  Packages that are only names
    begin
-      for G of Groups_Of (D) loop
+      for H of General loop
          declare
-            Unit    : constant String := Root & "." & To_String (G.Name);
-            P       : SVD.Peripheral renames D.Peripherals (G.Members (1));
-            Several : constant Boolean := G.Members.Length > 1;
-            S       : Scope;
-            Objects : Source;
-            Result  : Source := Head (D);
-            Labels  : Name_Vectors.Vector;
-            Members : Name_Vectors.Vector;     --  The names of the instances
-            Taken   : Sets.Set;
-            Uses    : constant Roles.Role_Vectors.Vector :=
-              Roles.Roles_Of (D, G.Members);
-            Marks   : Name_Vectors.Vector;     --  The names of the interrupts
-            Formals : Name_Vectors.Vector;     --  Those of the generic
-            Nothing : Unbounded_String;        --  That of No_Interrupt
-
-            function Numbers (Member : Positive) return String;
-            --  The other actuals of an instance
-
-            function Numbers (Member : Positive) return String is
-               Result : Unbounded_String;
-            begin
-               for I in Marks.First_Index .. Marks.Last_Index loop
-                  Append
-                    (Result,
-                     ", "
-                     & Formals (I)
-                     & " => "
-                     & (if Uses (I).Numbers (Member) = Roles.No_Interrupt
-                        then To_String (Nothing)
-                        else Image (Uses (I).Numbers (Member))));
-               end loop;
-               return To_String (Result);
-            end Numbers;
+            N : Package_Names;
          begin
-            --  The registers have the first right to their names
-            for R of P.Registers loop
-               Labels.Append
-                 (Unique (Identifier (To_String (R.Name)), S.Used));
-            end loop;
-            for M of G.Members loop
-               Members.Append
-                 (Unique
-                    (Identifier (To_String (D.Peripherals (M).Name)), Taken));
-            end loop;
-            S.Used.Union (Taken);
-            for I in P.Registers.First_Index .. P.Registers.Last_Index loop
-               declare
-                  R          : SVD.Register renames P.Registers (I);
-                  Label      : constant String := Labels (I);
-                  Kind       : constant String :=
-                    Declare_Register_Type
-                      (R, Type_Name_Of (Label, S), S, On_Chip);
-                  Address    : constant String :=
-                    (if Several
-                     then "Base + " & Hex (R.Offset)
-                     else Hex (P.Base + R.Offset));
-                  Everywhere : constant Boolean :=
-                    (for all M of G.Members =>
-                       Aligned (D.Peripherals (M).Base + R.Offset, R));
-               begin
-                  if R.Count > 1 then
-                     --  The element is volatile, so that each access is to a whole one
-                     declare
-                        Element : constant String :=
-                          Unique (Label & "_Element", S.Used, S.Codes);
-                        Many    : constant String :=
-                          Unique (Label & "_Array", S.Used, S.Codes);
-                        Full    : constant String :=
-                          (if R.Size <= D.Width
-                             and then R.Size in 8 | 16 | 32 | 64
-                           then "Volatile_Full_Access"
-                           else "Volatile");
-
-                        function Of_Kind (Name : String) return String
-                        is ("new " & Name & " with " & Full);
-
-                        function Of_Element (Name : String) return String
-                        is ("array (0 .. "
-                            & Image (R.Count - 1)
-                            & ") of "
-                            & Name
-                            & " with Component_Size => "
-                            & Image (R.Size));
-
-                        procedure Add (Name, Definition, Key : String);
-
-                        procedure Add (Name, Definition, Key : String) is
-                           Shared : Boolean;
-                        begin
-                           Share (Name, Key, S, Shared);
-                           if not Shared then
-                              Put
-                                (S.Decls,
-                                 "   type "
-                                 & Name
-                                 & " is "
-                                 & Definition
-                                 & ";");
-                           end if;
-                        end Add;
-                     begin
-                        Add
-                          (Element,
-                           Of_Kind (Kind),
-                           Of_Kind (Type_Of (Kind, S)));
-                        Add
-                          (Many,
-                           Of_Element (Element),
-                           Of_Element (Type_Of (Element, S)));
-                        Put (S.Decls, "");
-                        Declare_Object
-                          (Objects, R, Label, Many, Address, Everywhere, 1);
-                     end;
-                  else
-                     Declare_Object
-                       (Objects, R, Label, Kind, Address, Everywhere, D.Width);
-                  end if;
-               end;
-            end loop;
-            for U of Uses loop
-               Marks.Append
-                 (Unique
-                    (Identifier
-                       (To_String (U.Name)
-                        & (if U.Name = "" then "" else "_")
-                        & "Interrupt"),
-                     S.Used,
-                     S.Codes));
-            end loop;
-            for M of Marks loop
-               Formals.Append (Unique (M & "_Number", S.Used, S.Codes));
-            end loop;
-            Nothing :=
-              To_Unbounded_String (Unique ("No_Interrupt", S.Used, S.Codes));
-            Put (Result, "with System;");
-            if Several then
-               Put (Result, "with System.Storage_Elements;");
-            end if;
-            Put (Result, "");
-            Put
-              (Result,
-               "package "
-               & Unit
-               & " with SPARK_Mode, Preelaborate, No_Elaboration_Code_All is");
-            Comment (Result, To_String (P.Description), 3);
-            Put (Result, "");
-            Put (Result, Raw (S.Decls));
-            if Several then
-               if (for some U of Uses =>
-                     U.Numbers.Contains (Roles.No_Interrupt))
-               then
-                  Put
-                    (Result,
-                     "   "
-                     & To_String (Nothing)
-                     & " : constant := Integer'First;");
-                  Comment
-                    (Result,
-                     "Of a peripheral that lacks this interrupt. No runtime has this number",
-                     3);
-                  Put (Result, "");
+            Add_Registers (Files, D, Root, H, True, N);
+            Widths.Union (N.S.Widths);
+            for G of Equal loop
+               if H.Members.Contains (G.Members (1)) then
+                  Add_Names (Files, D, Root, G, H, N);
+                  Done.Insert (To_String (G.Name));
                end if;
-               Put (Result, "   generic");
-               Put
-                 (Result,
-                  "      Base : System.Storage_Elements.Integer_Address;");
-               for F of Formals loop
-                  Put (Result, "      " & F & " : Integer;");
-               end loop;
-               Put (Result, "   package Instance is");
-               Put
-                 (Result,
-                  "      use type System.Storage_Elements.Integer_Address;");
-               Put (Result, "");
-               for I in Marks.First_Index .. Marks.Last_Index loop
-                  Put
-                    (Result,
-                     "      "
-                     & Marks (I)
-                     & " : constant Integer := "
-                     & Formals (I)
-                     & ";");
-                  Comment (Result, To_String (Uses (I).Remark), 6);
-               end loop;
-               if not Marks.Is_Empty then
-                  Put (Result, "");
-               end if;
-               Put (Result, Raw (Objects) & "   end Instance;");
-               Put (Result, "");
-               for I in Members.First_Index .. Members.Last_Index loop
-                  Put
-                    (Result,
-                     "   package "
-                     & Members (I)
-                     & " is new Instance ("
-                     & (if Marks.Is_Empty then "" else "Base => ")
-                     & Hex (D.Peripherals (G.Members (I)).Base)
-                     & Numbers (I)
-                     & ");");
-               end loop;
-            else
-               for I in Marks.First_Index .. Marks.Last_Index loop
-                  Put
-                    (Result,
-                     "   "
-                     & Marks (I)
-                     & " : constant :="
-                     & Integer'Image (Uses (I).Numbers (1))
-                     & ";");
-                  Comment (Result, To_String (Uses (I).Remark), 3);
-               end loop;
-               if not Marks.Is_Empty then
-                  Put (Result, "");
-               end if;
-               Put (Result, Raw (Objects));
-            end if;
-            Put (Result, "end " & Unit & ";");
-            Files.Insert (File_Name (Unit), Contents (Result));
-            Widths.Union (S.Widths);
+            end loop;
          end;
+      end loop;
+      for G of Equal loop
+         if not Done.Contains (To_String (G.Name)) then
+            declare
+               N : Package_Names;
+            begin
+               Add_Registers (Files, D, Root, G, G.Members.Length > 1, N);
+               Widths.Union (N.S.Widths);
+            end;
+         end if;
       end loop;
       if not D.Interrupts.Is_Empty then
          declare
@@ -1500,10 +1601,10 @@ package body Generator is
       Files  : File_Maps.Map;
       Widths : Number_Sets.Set;
    begin
-      for G of Groups_Of (D) loop
+      for G of Groups.Equal_Ones (D) loop
          declare
             Unit    : constant String := Root & "." & To_String (G.Name);
-            P       : SVD.Peripheral renames D.Peripherals (G.Members (1));
+            P       : SVD.Peripheral renames G.Shape;
             S       : Scope;
             Numbers : Source;
             Result  : Source := Head (D);

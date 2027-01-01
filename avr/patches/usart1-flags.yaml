@@ -1,0 +1,21 @@
+# source: The flags of UCSRnA are read-only in every USART, and the device files say so
+#   for USART0 only. In the data sheets DS40002211A (ATmega640 to 2561), DS40002070B
+#   (ATmega164A to 1284P), DS40001906C (ATmega328PB), doc2467 and 8151J (ATmega128,
+#   128A), 2490 (ATmega64), 2513 (ATmega162), 8303 (ATtiny1634), 8495 (ATtiny441, 841),
+#   8266, 8393 and 42073 (ATmega with radio). The data sheets of ATmega164P, 324P, 644P,
+#   64A and ATmegaS128 were not read, their USARTs are those of the chips above.
+# status: unverified
+# owner: Ada-Machine-Org
+# devices: atmega640 atmega1280 atmega2560 atmega1281 atmega2561 atmega1284 atmega1284p
+#   atmega164a atmega164p atmega164pa atmega324a atmega324p atmega324pa atmega644a
+#   atmega644p atmega644pa atmega328pb atmega64 atmega64a atmega128 atmega128a atmegas128
+#   atmega162 attiny1634 attiny441 attiny841 atmega64rfr2 atmega128rfa1 atmega128rfr2
+#   atmega256rfr2 atmega644rfr2 atmega1284rfr2 atmega2564rfr2
+USART1:
+  UCSR1A:
+    _modify:
+      UPE1: {access: read-only}
+      DOR1: {access: read-only}
+      FE1: {access: read-only}
+      UDRE1: {access: read-only}
+      RXC1: {access: read-only}
