@@ -40,6 +40,11 @@ package body Generator is
    function Origin (Devices : Selection.Device_Vectors.Vector) return String;
    --  The comment at the top of each file
 
+   function Licences
+     (Devices : Selection.Device_Vectors.Vector) return Name_Vectors.Vector;
+   --  What their element licenseText says, for the top of each file: first the
+   --  SPDX tags, then who has the copyright. Each line once
+
    function Head (D : SVD.Device) return Source;
 
    function Bits (Width : Positive; S : in out Scope) return String;
@@ -182,9 +187,63 @@ package body Generator is
         To_String (Result) & ". Do not edit: corrections belong into the SVD.";
    end Origin;
 
+   --------------
+   -- Licences --
+   --------------
+
+   function Licences
+     (Devices : Selection.Device_Vectors.Vector) return Name_Vectors.Vector
+   is
+      Mark          : constant String := "SPDX-License-Identifier: ";
+      Tags, Holders : Name_Vectors.Vector;
+
+      procedure Add (To : in out Name_Vectors.Vector; S : String);
+
+      procedure Add (To : in out Name_Vectors.Vector; S : String) is
+      begin
+         if S /= "" and then not To.Contains (S) then
+            To.Append (S);
+         end if;
+      end Add;
+   begin
+      for D of Devices loop
+         declare
+            use Ada.Strings.Fixed;
+            Text  : constant String := To_String (D.Licence);
+            First : constant Natural := Index (Text, Mark);
+            Stop  : constant Natural :=
+              (if First = 0 then 0 else Index (Text, ". ", First));
+            Last  : constant Natural :=
+              (if Stop = 0 then Text'Last else Stop - 1);
+         begin
+            if First = 0 then
+               Add (Holders, Text);
+            else
+               Add (Tags, Text (First .. Last));
+               Add
+                 (Holders,
+                  Trim
+                    (Trim (Text (Text'First .. First - 1), Ada.Strings.Both)
+                     & Text
+                         (Integer'Min (Last + 2, Text'Last + 1) .. Text'Last),
+                     Ada.Strings.Both));
+            end if;
+         end;
+      end loop;
+      Tags.Append_Vector (Holders);
+      return Tags;
+   end Licences;
+
+   ----------
+   -- Head --
+   ----------
+
    function Head (D : SVD.Device) return Source is
       S : Source;
    begin
+      for L of Licences ([D]) loop
+         Comment (S, L, 0);
+      end loop;
       Comment (S, Origin ([D]), 0);
       Put (S, "");
       return S;
@@ -1197,6 +1256,9 @@ package body Generator is
             end if;
          end;
       end loop;
+      for L of Licences (Devices) loop
+         Comment (Result, L, 0);
+      end loop;
       Comment (Result, Origin (Devices), 0);
       Put (Result, "");
       if not Numbers then
@@ -1234,8 +1296,7 @@ package body Generator is
       Wanted  : Name_Vectors.Vector) return File_Maps.Map
    is
       Files  : File_Maps.Map;
-      Result : Unbounded_String :=
-        To_Unbounded_String ("/* " & Origin (Devices) & " */" & ASCII.LF);
+      Result : Unbounded_String := Null_Unbounded_String;
       Used   : Sets.Set;
 
       procedure Define (Name, Value, Text : String);
@@ -1259,6 +1320,10 @@ package body Generator is
             & ASCII.LF);
       end Define;
    begin
+      for L of Licences (Devices) loop
+         Append (Result, "/* " & L & " */" & ASCII.LF);
+      end loop;
+      Append (Result, "/* " & Origin (Devices) & " */" & ASCII.LF);
       for I of Selection.Chosen (Devices, Wanted) loop
          declare
             Name : constant String :=

@@ -61,6 +61,7 @@ of 24, 40, 48 or 56 bits do not compile.
   of 24 bits would be 32 bits in memory, and writing it would change the byte behind it.
 - **Read only and write only are comments**, for a register, and for a field that differs from it. Ada
   can't forbid it, and changing one field of a write-only register reads it.
+- Each file begins with the licence and the copyright that the SVD has in `licenseText`.
 - No elaboration code, and no dependence except on `System` and `Interfaces`.
 
 GNATprove warns for each object that its address is "imprecisely supported": it can't see that
