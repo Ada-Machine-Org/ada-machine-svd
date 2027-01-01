@@ -156,9 +156,10 @@ What to know:
   means neither: write `AVR_PAC.USART0` or `USART.USART0`.
 - The types are those of the device file, and it can differ for equal peripherals. `UBRR` is a number, but on the
   ATmega16U2, ATmega169PA, ATmega328 and ATmega1284P it is a record with the component `UBRR`, so the driver above is
-  not for them. The ATmega64, ATmega128 and ATmega162 have `UBRRH` and `UBRRL`. Other registers that are a record on one
-  chip and a number on the others: `UBRRH` on the ATmega162, `OCRB` of `TC16` on the ATmega324PA, and `TCH` of `TC10` on
-  the ATmega16U4. `TCCRC` of `TC16` is a number on the ATmega64HVE, and a record on the others.
+  not for them. The ATmega64, ATmega128 and ATmega162 have `UBRRH` and `UBRRL`. Of
+  these, only the ATmega162 has `UBRRH` as a record, because it has one more bit there, `URSEL`.
+- `TCCRC` of `TC16` is a number on the ATmega64HVE and a record on the others: we found no data sheet of this chip that
+  says what its bits are.
 
 How svdgen decides:
 
