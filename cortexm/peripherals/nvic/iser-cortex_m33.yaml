@@ -1,0 +1,83 @@
+# SPDX-License-Identifier: Apache-2.0
+# source: CMSIS_6 of Arm, commit 840f74e17d60, CMSIS/Core/Include/core_cm33.h. The names of the
+#   fields as in the manuals. Arrays for the 480 interrupts that the core can have. The header has
+#   room for 496. The access of single fields, what reading and writing changes, and the reset
+#   values are from general knowledge of the Armv8-M Architecture Reference Manual, which was not
+#   at hand.
+# status: unverified
+# owner: Ada-Machine-Org
+_add:
+  ISER[%s]:
+    dim: 15
+    dimIncrement: 0x4
+    dimIndex: "0-14"
+    description: "Set enable, one bit for each interrupt"
+    addressOffset: 0x0
+    resetValue: 0x0
+    resetMask: 0xffffffff
+    fields:
+      SETENA: {description: Writing 1 enables the interrupt. Reads 1 if it is enabled, bitOffset: 0, bitWidth: 32, modifiedWriteValues: oneToSet}
+  ICER[%s]:
+    dim: 15
+    dimIncrement: 0x4
+    dimIndex: "0-14"
+    description: "Clear enable, one bit for each interrupt"
+    addressOffset: 0x80
+    resetValue: 0x0
+    resetMask: 0xffffffff
+    fields:
+      CLRENA: {description: Writing 1 disables the interrupt. Reads 1 if it is enabled, bitOffset: 0, bitWidth: 32, modifiedWriteValues: oneToClear}
+  ISPR[%s]:
+    dim: 15
+    dimIncrement: 0x4
+    dimIndex: "0-14"
+    description: "Set pending, one bit for each interrupt"
+    addressOffset: 0x100
+    resetValue: 0x0
+    resetMask: 0xffffffff
+    fields:
+      SETPEND: {description: Writing 1 makes the interrupt pending. Reads 1 if it is pending, bitOffset: 0, bitWidth: 32, modifiedWriteValues: oneToSet}
+  ICPR[%s]:
+    dim: 15
+    dimIncrement: 0x4
+    dimIndex: "0-14"
+    description: "Clear pending, one bit for each interrupt"
+    addressOffset: 0x180
+    resetValue: 0x0
+    resetMask: 0xffffffff
+    fields:
+      CLRPEND: {description: Writing 1 makes the interrupt no longer pending. Reads 1 if it is pending, bitOffset: 0, bitWidth: 32, modifiedWriteValues: oneToClear}
+  IABR[%s]:
+    dim: 15
+    dimIncrement: 0x4
+    dimIndex: "0-14"
+    description: "Active, one bit for each interrupt"
+    addressOffset: 0x200
+    access: read-only
+    resetValue: 0x0
+    resetMask: 0xffffffff
+    fields:
+      ACTIVE: {description: "1: the handler has begun and not ended", bitOffset: 0, bitWidth: 32}
+  ITNS[%s]:
+    dim: 15
+    dimIncrement: 0x4
+    dimIndex: "0-14"
+    description: "Security state, one bit for each interrupt. Only for secure code"
+    addressOffset: 0x280
+    resetValue: 0x0
+    resetMask: 0xffffffff
+    fields:
+      ITNS: {description: "1: the interrupt belongs to the non-secure state", bitOffset: 0, bitWidth: 32}
+  IPR[%s]:
+    dim: 120
+    dimIncrement: 0x4
+    dimIndex: "0-119"
+    description: Priorities of four interrupts. A chip has only the upper bits of each
+    addressOffset: 0x300
+    resetValue: 0x0
+    resetMask: 0xffffffff
+    fields:
+      PRI_N3: {description: "Priority of interrupt 4n + 3", bitOffset: 24, bitWidth: 8}
+      PRI_N2: {description: "Priority of interrupt 4n + 2", bitOffset: 16, bitWidth: 8}
+      PRI_N1: {description: "Priority of interrupt 4n + 1", bitOffset: 8, bitWidth: 8}
+      PRI_N0: {description: Priority of interrupt 4n, bitOffset: 0, bitWidth: 8}

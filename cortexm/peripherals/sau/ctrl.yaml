@@ -1,0 +1,39 @@
+# SPDX-License-Identifier: Apache-2.0
+# source: CMSIS_6 of Arm, commit 840f74e17d60, CMSIS/Core/Include/core_cm33.h. SFSR and SFAR have
+#   older names in SAU there, and are in SCB here. The access of single fields, what reading and
+#   writing changes, and the reset values are from general knowledge of the Armv8-M Architecture
+#   Reference Manual, which was not at hand.
+# status: unverified
+# owner: Ada-Machine-Org
+_add:
+  CTRL:
+    description: Control
+    addressOffset: 0x0
+    resetValue: 0x0
+    resetMask: 0xffffffff
+    fields:
+      ALLNS: {description: "While the unit is off, all memory is non-secure", bitOffset: 1, bitWidth: 1}
+      ENABLE: {description: Enable it, bitOffset: 0, bitWidth: 1}
+  TYPE:
+    description: What the chip has
+    addressOffset: 0x4
+    access: read-only
+    fields:
+      SREGION: {description: Number of regions, bitOffset: 0, bitWidth: 8}
+  RNR:
+    description: Region number
+    addressOffset: 0x8
+    fields:
+      REGION: {description: The region of the registers below, bitOffset: 0, bitWidth: 8}
+  RBAR:
+    description: Base address of a region
+    addressOffset: 0xc
+    fields:
+      BADDR: {description: Base address, bitOffset: 5, bitWidth: 27}
+  RLAR:
+    description: Limit address of a region
+    addressOffset: 0x10
+    fields:
+      LADDR: {description: "The last address, its lower bits are 1", bitOffset: 5, bitWidth: 27}
+      NSC: {description: Non-secure code may call functions here, bitOffset: 1, bitWidth: 1}
+      ENABLE: {description: Enable the region, bitOffset: 0, bitWidth: 1}

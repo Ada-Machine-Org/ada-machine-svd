@@ -1,0 +1,67 @@
+# SPDX-License-Identifier: Apache-2.0
+# source: CMSIS_6 of Arm, commit 840f74e17d60, CMSIS/Core/Include/core_cm33.h, for the
+#   addresses. The fragments name what they are from. The security extension, the FPU and the MPU
+#   are optional. The peripherals with _NS are those of the non-secure state, for secure code:
+#   what belongs only to the secure state is not there. The header has the STIR and the MVFR
+#   registers in SCB too: here they are only in NVIC and FPU.
+# status: unverified
+# owner: Ada-Machine-Org
+_svd: ../device.svd
+_modify:
+  name: cortex_m33
+  version: "CMSIS_6 840f74e17d60"
+  description: "Cortex-M33, what is inside the processor"
+  cpu: {name: CM33, revision: r0p0, endian: little, mpuPresent: true, fpuPresent: true, nvicPrioBits: 8, vendorSystickConfig: false, deviceNumInterrupts: 480}
+_add:
+  SysTick: {description: System timer, groupName: SysTick, baseAddress: 0xe000e010, addressBlock: {offset: 0x0, size: 0x10, usage: registers}}
+  NVIC: {description: Nested vectored interrupt controller, groupName: NVIC, baseAddress: 0xe000e100, addressBlock: {offset: 0x0, size: 0xe04, usage: registers}}
+  SCnSCB: {description: "System control, not in the SCB", groupName: SCnSCB, baseAddress: 0xe000e000, addressBlock: {offset: 0x0, size: 0x10, usage: registers}}
+  SCB: {description: System control block, groupName: SCB, baseAddress: 0xe000ed00, addressBlock: {offset: 0x0, size: 0xec, usage: registers}}
+  MPU: {description: Memory protection unit, groupName: MPU, baseAddress: 0xe000ed90, addressBlock: {offset: 0x0, size: 0x38, usage: registers}}
+  SAU: {description: Security attribution unit, groupName: SAU, baseAddress: 0xe000edd0, addressBlock: {offset: 0x0, size: 0x14, usage: registers}}
+  FPU: {description: Floating-point unit, groupName: FPU, baseAddress: 0xe000ef30, addressBlock: {offset: 0x0, size: 0x1c, usage: registers}}
+  DWT: {description: Data watchpoint and trace unit, groupName: DWT, baseAddress: 0xe0001000, addressBlock: {offset: 0x0, size: 0xfd0, usage: registers}}
+  CoreDebug: {description: Debug registers, groupName: CoreDebug, baseAddress: 0xe000edf0, addressBlock: {offset: 0x0, size: 0x1c, usage: registers}}
+  SysTick_NS: {description: "System timer, non-secure", groupName: SysTick, derivedFrom: SysTick, baseAddress: 0xe002e010}
+  NVIC_NS: {description: "Nested vectored interrupt controller, non-secure", groupName: NVIC, derivedFrom: NVIC, baseAddress: 0xe002e100}
+  SCnSCB_NS: {description: "System control, not in the SCB, non-secure", groupName: SCnSCB, derivedFrom: SCnSCB, baseAddress: 0xe002e000}
+  SCB_NS: {description: "System control block, non-secure", groupName: SCB, derivedFrom: SCB, baseAddress: 0xe002ed00}
+  MPU_NS: {description: "Memory protection unit, non-secure", groupName: MPU, derivedFrom: MPU, baseAddress: 0xe002ed90}
+  FPU_NS: {description: "Floating-point unit, non-secure", groupName: FPU, derivedFrom: FPU, baseAddress: 0xe002ef30}
+  CoreDebug_NS: {description: "Debug registers, non-secure", groupName: CoreDebug, derivedFrom: CoreDebug, baseAddress: 0xe002edf0}
+SysTick:
+  _include:
+    - ../peripherals/systick/csr.yaml
+NVIC:
+  _include:
+    - ../peripherals/nvic/iser-cortex_m33.yaml
+    - ../peripherals/nvic/stir.yaml
+SCnSCB:
+  _include:
+    - ../peripherals/scnscb/actlr-cortex_m33.yaml
+    - ../peripherals/scnscb/ictr.yaml
+SCB:
+  _include:
+    - ../peripherals/scb/cpuid.yaml
+    - ../peripherals/scb/ctr.yaml
+    - ../peripherals/scb/icsr-cortex_m33.yaml
+    - ../peripherals/scb/vtor.yaml
+MPU:
+  _include:
+    - ../peripherals/mpu/ctrl.yaml
+    - ../peripherals/mpu/type-cortex_m33.yaml
+SAU:
+  _include:
+    - ../peripherals/sau/ctrl.yaml
+FPU:
+  _include:
+    - ../peripherals/fpu/fpcar.yaml
+    - ../peripherals/fpu/fpccr-cortex_m33.yaml
+DWT:
+  _include:
+    - ../peripherals/dwt/ctrl-cortex_m33.yaml
+    - ../peripherals/dwt/cyccnt.yaml
+CoreDebug:
+  _include:
+    - ../peripherals/coredebug/dcrsr.yaml
+    - ../peripherals/coredebug/dhcsr-cortex_m33.yaml

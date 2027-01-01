@@ -1,0 +1,65 @@
+# SPDX-License-Identifier: Apache-2.0
+# source: CMSIS_6 of Arm, commit 840f74e17d60, CMSIS/Core/Include/core_cm4.h, core_cm7.h and
+#   core_cm33.h. There SHPR3 is four elements of an array, and some ID registers have no number.
+#   The access of single fields, what reading and writing changes, and the reset values are from
+#   general knowledge of the Armv7-M Architecture Reference Manual, which was not at hand.
+# status: unverified
+# owner: Ada-Machine-Org
+_add:
+  VTOR:
+    description: Address of the vector table
+    addressOffset: 0x8
+    fields:
+      TBLOFF: {description: The upper bits of the address. A large table needs more alignment than this field says, bitOffset: 7, bitWidth: 25}
+  SHPR3:
+    description: Priorities of the exceptions 12 to 15. A chip has only the upper bits of each
+    addressOffset: 0x20
+    resetValue: 0x0
+    resetMask: 0xffffffff
+    fields:
+      PRI_15: {description: Priority of SysTick, bitOffset: 24, bitWidth: 8}
+      PRI_14: {description: Priority of PendSV, bitOffset: 16, bitWidth: 8}
+      PRI_12: {description: Priority of DebugMonitor, bitOffset: 0, bitWidth: 8}
+  HFSR:
+    description: HardFault status. Writing 1 clears a bit
+    addressOffset: 0x2c
+    resetValue: 0x0
+    resetMask: 0xffffffff
+    fields:
+      DEBUGEVT: {description: A debug event while debugging is off, bitOffset: 31, bitWidth: 1, modifiedWriteValues: oneToClear}
+      FORCED: {description: "A fault that could not be taken as its own exception: see CFSR", bitOffset: 30, bitWidth: 1, modifiedWriteValues: oneToClear}
+      VECTTBL: {description: Reading the vector table failed, bitOffset: 1, bitWidth: 1, modifiedWriteValues: oneToClear}
+  DFSR:
+    description: Debug fault status. Writing 1 clears a bit
+    addressOffset: 0x30
+    resetValue: 0x0
+    resetMask: 0xffffffff
+    fields:
+      EXTERNAL: {description: Request from outside of the processor, bitOffset: 4, bitWidth: 1, modifiedWriteValues: oneToClear}
+      VCATCH: {description: Vector catch, bitOffset: 3, bitWidth: 1, modifiedWriteValues: oneToClear}
+      DWTTRAP: {description: DWT, bitOffset: 2, bitWidth: 1, modifiedWriteValues: oneToClear}
+      BKPT: {description: "Instruction BKPT, or the breakpoint unit", bitOffset: 1, bitWidth: 1, modifiedWriteValues: oneToClear}
+      HALTED: {description: Request to halt or step, bitOffset: 0, bitWidth: 1, modifiedWriteValues: oneToClear}
+  MMFAR:
+    description: Address of a MemManage fault
+    addressOffset: 0x34
+    fields:
+      ADDRESS: {description: Valid only if MMARVALID of CFSR is 1, bitOffset: 0, bitWidth: 32}
+  BFAR:
+    description: Address of a BusFault
+    addressOffset: 0x38
+    fields:
+      ADDRESS: {description: Valid only if BFARVALID of CFSR is 1, bitOffset: 0, bitWidth: 32}
+  ID_PFR0: {description: Processor features 0, addressOffset: 0x40, access: read-only}
+  ID_PFR1: {description: Processor features 1, addressOffset: 0x44, access: read-only}
+  ID_DFR0: {description: Debug features, addressOffset: 0x48, access: read-only}
+  ID_AFR0: {description: Auxiliary features, addressOffset: 0x4c, access: read-only}
+  ID_MMFR0: {description: Memory model features 0, addressOffset: 0x50, access: read-only}
+  ID_MMFR1: {description: Memory model features 1, addressOffset: 0x54, access: read-only}
+  ID_MMFR2: {description: Memory model features 2, addressOffset: 0x58, access: read-only}
+  ID_MMFR3: {description: Memory model features 3, addressOffset: 0x5c, access: read-only}
+  ID_ISAR0: {description: Instruction set 0, addressOffset: 0x60, access: read-only}
+  ID_ISAR1: {description: Instruction set 1, addressOffset: 0x64, access: read-only}
+  ID_ISAR2: {description: Instruction set 2, addressOffset: 0x68, access: read-only}
+  ID_ISAR3: {description: Instruction set 3, addressOffset: 0x6c, access: read-only}
+  ID_ISAR4: {description: Instruction set 4, addressOffset: 0x70, access: read-only}

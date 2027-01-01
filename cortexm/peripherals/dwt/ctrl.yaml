@@ -1,0 +1,101 @@
+# SPDX-License-Identifier: Apache-2.0
+# source: CMSIS_6 of Arm, commit 840f74e17d60, CMSIS/Core/Include/core_cm4.h and core_cm7.h. The
+#   access of single fields, what reading and writing changes, and the reset values are from
+#   general knowledge of the Armv7-M Architecture Reference Manual, which was not at hand.
+# status: unverified
+# owner: Ada-Machine-Org
+_add:
+  CTRL:
+    description: Control
+    addressOffset: 0x0
+    fields:
+      NUMCOMP: {description: Number of comparators, bitOffset: 28, bitWidth: 4, access: read-only}
+      NOTRCPKT: {description: There is no trace, bitOffset: 27, bitWidth: 1, access: read-only}
+      NOEXTTRIG: {description: There are no signals for a match, bitOffset: 26, bitWidth: 1, access: read-only}
+      NOCYCCNT: {description: There is no cycle counter, bitOffset: 25, bitWidth: 1, access: read-only}
+      NOPRFCNT: {description: There are no other counters, bitOffset: 24, bitWidth: 1, access: read-only}
+      CYCEVTENA: {description: Packets when POSTCNT reaches 0, bitOffset: 22, bitWidth: 1}
+      FOLDEVTENA: {description: Packets when FOLDCNT overflows, bitOffset: 21, bitWidth: 1}
+      LSUEVTENA: {description: Packets when LSUCNT overflows, bitOffset: 20, bitWidth: 1}
+      SLEEPEVTENA: {description: Packets when SLEEPCNT overflows, bitOffset: 19, bitWidth: 1}
+      EXCEVTENA: {description: Packets when EXCCNT overflows, bitOffset: 18, bitWidth: 1}
+      CPIEVTENA: {description: Packets when CPICNT overflows, bitOffset: 17, bitWidth: 1}
+      EXCTRCENA: {description: Packets for exceptions, bitOffset: 16, bitWidth: 1}
+      PCSAMPLENA: {description: Packets with the program counter, bitOffset: 12, bitWidth: 1}
+      SYNCTAP: {description: Which bit of CYCCNT makes synchronization packets, bitOffset: 10, bitWidth: 2}
+      CYCTAP: {description: Which bit of CYCCNT clocks POSTCNT, bitOffset: 9, bitWidth: 1}
+      POSTINIT: {description: Initial value of POSTCNT, bitOffset: 5, bitWidth: 4}
+      POSTPRESET: {description: Reload value of POSTCNT, bitOffset: 1, bitWidth: 4}
+      CYCCNTENA: {description: Enable CYCCNT, bitOffset: 0, bitWidth: 1}
+  MASK0:
+    description: Mask of comparator 0
+    addressOffset: 0x24
+    fields:
+      MASK: {description: How many lower bits of the address do not matter, bitOffset: 0, bitWidth: 5}
+  FUNCTION0:
+    description: Function of comparator 0. Not every comparator has all bits
+    addressOffset: 0x28
+    fields:
+      MATCHED: {description: There was a match since the last read of this register. Reading clears it, bitOffset: 24, bitWidth: 1, access: read-only, readAction: clear}
+      DATAVADDR1: {description: "A second comparator for the address, if DATAVMATCH is 1", bitOffset: 16, bitWidth: 4}
+      DATAVADDR0: {description: "A comparator for the address, if DATAVMATCH is 1", bitOffset: 12, bitWidth: 4}
+      DATAVSIZE: {description: "Size of the data to compare: 0 is a byte, 1 a half-word, 2 a word", bitOffset: 10, bitWidth: 2}
+      LNK1ENA: {description: There can be a second comparator for the address, bitOffset: 9, bitWidth: 1, access: read-only}
+      DATAVMATCH: {description: "Compare data, not addresses", bitOffset: 8, bitWidth: 1}
+      CYCMATCH: {description: Compare with CYCCNT, bitOffset: 7, bitWidth: 1}
+      EMITRANGE: {description: Packets with the address, bitOffset: 5, bitWidth: 1}
+      FUNCTION: {description: What to do after a match, bitOffset: 0, bitWidth: 4}
+  MASK1:
+    description: Mask of comparator 1
+    addressOffset: 0x34
+    fields:
+      MASK: {description: How many lower bits of the address do not matter, bitOffset: 0, bitWidth: 5}
+  FUNCTION1:
+    description: Function of comparator 1. Not every comparator has all bits
+    addressOffset: 0x38
+    fields:
+      MATCHED: {description: There was a match since the last read of this register. Reading clears it, bitOffset: 24, bitWidth: 1, access: read-only, readAction: clear}
+      DATAVADDR1: {description: "A second comparator for the address, if DATAVMATCH is 1", bitOffset: 16, bitWidth: 4}
+      DATAVADDR0: {description: "A comparator for the address, if DATAVMATCH is 1", bitOffset: 12, bitWidth: 4}
+      DATAVSIZE: {description: "Size of the data to compare: 0 is a byte, 1 a half-word, 2 a word", bitOffset: 10, bitWidth: 2}
+      LNK1ENA: {description: There can be a second comparator for the address, bitOffset: 9, bitWidth: 1, access: read-only}
+      DATAVMATCH: {description: "Compare data, not addresses", bitOffset: 8, bitWidth: 1}
+      CYCMATCH: {description: Compare with CYCCNT, bitOffset: 7, bitWidth: 1}
+      EMITRANGE: {description: Packets with the address, bitOffset: 5, bitWidth: 1}
+      FUNCTION: {description: What to do after a match, bitOffset: 0, bitWidth: 4}
+  MASK2:
+    description: Mask of comparator 2
+    addressOffset: 0x44
+    fields:
+      MASK: {description: How many lower bits of the address do not matter, bitOffset: 0, bitWidth: 5}
+  FUNCTION2:
+    description: Function of comparator 2. Not every comparator has all bits
+    addressOffset: 0x48
+    fields:
+      MATCHED: {description: There was a match since the last read of this register. Reading clears it, bitOffset: 24, bitWidth: 1, access: read-only, readAction: clear}
+      DATAVADDR1: {description: "A second comparator for the address, if DATAVMATCH is 1", bitOffset: 16, bitWidth: 4}
+      DATAVADDR0: {description: "A comparator for the address, if DATAVMATCH is 1", bitOffset: 12, bitWidth: 4}
+      DATAVSIZE: {description: "Size of the data to compare: 0 is a byte, 1 a half-word, 2 a word", bitOffset: 10, bitWidth: 2}
+      LNK1ENA: {description: There can be a second comparator for the address, bitOffset: 9, bitWidth: 1, access: read-only}
+      DATAVMATCH: {description: "Compare data, not addresses", bitOffset: 8, bitWidth: 1}
+      CYCMATCH: {description: Compare with CYCCNT, bitOffset: 7, bitWidth: 1}
+      EMITRANGE: {description: Packets with the address, bitOffset: 5, bitWidth: 1}
+      FUNCTION: {description: What to do after a match, bitOffset: 0, bitWidth: 4}
+  MASK3:
+    description: Mask of comparator 3
+    addressOffset: 0x54
+    fields:
+      MASK: {description: How many lower bits of the address do not matter, bitOffset: 0, bitWidth: 5}
+  FUNCTION3:
+    description: Function of comparator 3. Not every comparator has all bits
+    addressOffset: 0x58
+    fields:
+      MATCHED: {description: There was a match since the last read of this register. Reading clears it, bitOffset: 24, bitWidth: 1, access: read-only, readAction: clear}
+      DATAVADDR1: {description: "A second comparator for the address, if DATAVMATCH is 1", bitOffset: 16, bitWidth: 4}
+      DATAVADDR0: {description: "A comparator for the address, if DATAVMATCH is 1", bitOffset: 12, bitWidth: 4}
+      DATAVSIZE: {description: "Size of the data to compare: 0 is a byte, 1 a half-word, 2 a word", bitOffset: 10, bitWidth: 2}
+      LNK1ENA: {description: There can be a second comparator for the address, bitOffset: 9, bitWidth: 1, access: read-only}
+      DATAVMATCH: {description: "Compare data, not addresses", bitOffset: 8, bitWidth: 1}
+      CYCMATCH: {description: Compare with CYCCNT, bitOffset: 7, bitWidth: 1}
+      EMITRANGE: {description: Packets with the address, bitOffset: 5, bitWidth: 1}
+      FUNCTION: {description: What to do after a match, bitOffset: 0, bitWidth: 4}

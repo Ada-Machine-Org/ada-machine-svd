@@ -1,0 +1,119 @@
+# SPDX-License-Identifier: Apache-2.0
+# source: CMSIS_6 of Arm, commit 840f74e17d60, CMSIS/Core/Include/core_cm4.h and core_cm7.h. There
+#   SHPR1 is four elements of an array. CPACR has no fields there. They are from ATSAMD51P20A.svd
+#   of Microchip, SAMD51_DFP 3.10.283. AFSR from the same file. The access of single fields, what
+#   reading and writing changes, and the reset values are from general knowledge of the Armv7-M
+#   Architecture Reference Manual, which was not at hand.
+# status: unverified
+# owner: Ada-Machine-Org
+_add:
+  ICSR:
+    description: Interrupt control and state
+    addressOffset: 0x4
+    resetValue: 0x0
+    resetMask: 0xfffff7ff
+    fields:
+      NMIPENDSET: {description: Writing 1 requests an NMI, bitOffset: 31, bitWidth: 1, modifiedWriteValues: oneToSet}
+      PENDSVSET: {description: Writing 1 requests PendSV. Reads 1 if it is pending, bitOffset: 28, bitWidth: 1, modifiedWriteValues: oneToSet}
+      PENDSVCLR: {description: Writing 1 takes the request of PendSV back, bitOffset: 27, bitWidth: 1, access: write-only, modifiedWriteValues: oneToClear}
+      PENDSTSET: {description: Writing 1 requests SysTick. Reads 1 if it is pending, bitOffset: 26, bitWidth: 1, modifiedWriteValues: oneToSet}
+      PENDSTCLR: {description: Writing 1 takes the request of SysTick back, bitOffset: 25, bitWidth: 1, access: write-only, modifiedWriteValues: oneToClear}
+      ISRPREEMPT: {description: A pending exception will be taken when the processor leaves the debug state, bitOffset: 23, bitWidth: 1, access: read-only}
+      ISRPENDING: {description: "An interrupt is pending, NMI and faults not counted", bitOffset: 22, bitWidth: 1, access: read-only}
+      VECTPENDING: {description: "Number of the pending exception with the highest priority, 0 if there is none", bitOffset: 12, bitWidth: 9, access: read-only}
+      RETTOBASE: {description: No other exception is active than the one that is running, bitOffset: 11, bitWidth: 1, access: read-only}
+      VECTACTIVE: {description: "Number of the exception that is running, 0 for a thread", bitOffset: 0, bitWidth: 9, access: read-only}
+  AIRCR:
+    description: Interrupt priorities and reset. Writing it has no effect without the key
+    addressOffset: 0xc
+    resetValue: 0xfa050000
+    resetMask: 0xffff7fff
+    fields:
+      VECTKEY: {description: "Write 0x05FA, or the write is ignored. Reads 0xFA05", bitOffset: 16, bitWidth: 16}
+      ENDIANNESS: {description: "1: data is big-endian", bitOffset: 15, bitWidth: 1, access: read-only}
+      PRIGROUP: {description: The bits of a priority from this one down do not preempt, bitOffset: 8, bitWidth: 3}
+      SYSRESETREQ: {description: Writing 1 requests a reset of the chip, bitOffset: 2, bitWidth: 1}
+      VECTCLRACTIVE: {description: "Only for a debugger: write 0", bitOffset: 1, bitWidth: 1, access: write-only}
+      VECTRESET: {description: "Only for a debugger: write 0", bitOffset: 0, bitWidth: 1, access: write-only}
+  SHPR1:
+    description: Priorities of the exceptions 4 to 7. A chip has only the upper bits of each
+    addressOffset: 0x18
+    resetValue: 0x0
+    resetMask: 0xffffffff
+    fields:
+      PRI_6: {description: Priority of UsageFault, bitOffset: 16, bitWidth: 8}
+      PRI_5: {description: Priority of BusFault, bitOffset: 8, bitWidth: 8}
+      PRI_4: {description: Priority of MemManage, bitOffset: 0, bitWidth: 8}
+  SHCSR:
+    description: Enable and state of the system handlers
+    addressOffset: 0x24
+    resetValue: 0x0
+    resetMask: 0xffffffff
+    fields:
+      USGFAULTENA: {description: Enable UsageFault, bitOffset: 18, bitWidth: 1}
+      BUSFAULTENA: {description: Enable BusFault, bitOffset: 17, bitWidth: 1}
+      MEMFAULTENA: {description: Enable MemManage, bitOffset: 16, bitWidth: 1}
+      SVCALLPENDED: {description: SVCall is pending, bitOffset: 15, bitWidth: 1}
+      BUSFAULTPENDED: {description: BusFault is pending, bitOffset: 14, bitWidth: 1}
+      MEMFAULTPENDED: {description: MemManage is pending, bitOffset: 13, bitWidth: 1}
+      USGFAULTPENDED: {description: UsageFault is pending, bitOffset: 12, bitWidth: 1}
+      SYSTICKACT: {description: SysTick is active, bitOffset: 11, bitWidth: 1}
+      PENDSVACT: {description: PendSV is active, bitOffset: 10, bitWidth: 1}
+      MONITORACT: {description: DebugMonitor is active, bitOffset: 8, bitWidth: 1}
+      SVCALLACT: {description: SVCall is active, bitOffset: 7, bitWidth: 1}
+      USGFAULTACT: {description: UsageFault is active, bitOffset: 3, bitWidth: 1}
+      BUSFAULTACT: {description: BusFault is active, bitOffset: 1, bitWidth: 1}
+      MEMFAULTACT: {description: MemManage is active, bitOffset: 0, bitWidth: 1}
+  CFSR:
+    description: "Status of MemManage (bits 0 to 7), BusFault (8 to 15) and UsageFault (16 to 31). Writing 1 clears a bit"
+    addressOffset: 0x28
+    resetValue: 0x0
+    resetMask: 0xffffffff
+    fields:
+      DIVBYZERO: {description: "UsageFault: division by 0, if DIV_0_TRP of CCR is set", bitOffset: 25, bitWidth: 1, modifiedWriteValues: oneToClear}
+      UNALIGNED: {description: "UsageFault: unaligned access", bitOffset: 24, bitWidth: 1, modifiedWriteValues: oneToClear}
+      NOCP: {description: "UsageFault: the coprocessor is not there or not enabled", bitOffset: 19, bitWidth: 1, modifiedWriteValues: oneToClear}
+      INVPC: {description: "UsageFault: wrong value of EXC_RETURN, or wrong state when an exception ends", bitOffset: 18, bitWidth: 1, modifiedWriteValues: oneToClear}
+      INVSTATE: {description: "UsageFault: wrong state of EPSR, such as no Thumb bit in an address", bitOffset: 17, bitWidth: 1, modifiedWriteValues: oneToClear}
+      UNDEFINSTR: {description: "UsageFault: undefined instruction", bitOffset: 16, bitWidth: 1, modifiedWriteValues: oneToClear}
+      BFARVALID: {description: "BusFault: BFAR has the address", bitOffset: 15, bitWidth: 1, modifiedWriteValues: oneToClear}
+      LSPERR: {description: "BusFault: while the floating-point state was saved later", bitOffset: 13, bitWidth: 1, modifiedWriteValues: oneToClear}
+      STKERR: {description: "BusFault: while an exception began", bitOffset: 12, bitWidth: 1, modifiedWriteValues: oneToClear}
+      UNSTKERR: {description: "BusFault: while an exception ended", bitOffset: 11, bitWidth: 1, modifiedWriteValues: oneToClear}
+      IMPRECISERR: {description: "BusFault: data, but the saved PC is not the instruction that did it", bitOffset: 10, bitWidth: 1, modifiedWriteValues: oneToClear}
+      PRECISERR: {description: "BusFault: data, and the saved PC is the instruction that did it", bitOffset: 9, bitWidth: 1, modifiedWriteValues: oneToClear}
+      IBUSERR: {description: "BusFault: instruction fetch", bitOffset: 8, bitWidth: 1, modifiedWriteValues: oneToClear}
+      MMARVALID: {description: "MemManage: MMFAR has the address", bitOffset: 7, bitWidth: 1, modifiedWriteValues: oneToClear}
+      MLSPERR: {description: "MemManage: while the floating-point state was saved later", bitOffset: 5, bitWidth: 1, modifiedWriteValues: oneToClear}
+      MSTKERR: {description: "MemManage: while an exception began", bitOffset: 4, bitWidth: 1, modifiedWriteValues: oneToClear}
+      MUNSTKERR: {description: "MemManage: while an exception ended", bitOffset: 3, bitWidth: 1, modifiedWriteValues: oneToClear}
+      DACCVIOL: {description: "MemManage: data access not allowed", bitOffset: 1, bitWidth: 1, modifiedWriteValues: oneToClear}
+      IACCVIOL: {description: "MemManage: instruction fetch not allowed", bitOffset: 0, bitWidth: 1, modifiedWriteValues: oneToClear}
+  AFSR:
+    description: Auxiliary fault status
+    addressOffset: 0x3c
+    resetValue: 0x0
+    resetMask: 0xffffffff
+    fields:
+      IMPDEF: {description: Defined by the maker of the chip. Writing 1 clears a bit, bitOffset: 0, bitWidth: 32, modifiedWriteValues: oneToClear}
+  CPACR:
+    description: "Access to the coprocessors. CP10 and CP11 are the floating-point unit, and have to be equal"
+    addressOffset: 0x88
+    resetValue: 0x0
+    resetMask: 0xffffffff
+    fields:
+      CP11: {description: Coprocessor 11, bitOffset: 22, bitWidth: 2}
+      CP10: {description: Coprocessor 10, bitOffset: 20, bitWidth: 2}
+AIRCR:
+  VECTKEY:
+    _write:
+      KEY: [1530, "Without it, nothing is written"]
+CPACR:
+  CP11:
+    DENIED: [0, No access]
+    PRIV: [1, Only privileged code]
+    FULL: [3, Full access]
+  CP10:
+    DENIED: [0, No access]
+    PRIV: [1, Only privileged code]
+    FULL: [3, Full access]

@@ -1,0 +1,62 @@
+# SPDX-License-Identifier: Apache-2.0
+# source: CMSIS_6 of Arm, commit 840f74e17d60, CMSIS/Core/Include/core_cm33.h. The peripheral is
+#   called DCB there, and CoreDebug is an older name. DBGKEY is left out: it has the same bits as
+#   the state. The access of single fields, what reading and writing changes, and the reset values
+#   are from general knowledge of the Armv8-M Architecture Reference Manual, which was not at hand.
+# status: unverified
+# owner: Ada-Machine-Org
+_add:
+  DHCSR:
+    description: "Halting debug. A write needs the key 0xA05F in the bits 31:16, which read as below"
+    addressOffset: 0x0
+    fields:
+      S_RESTART_ST: {description: The processor has left the debug state since the last read of this register. Reading clears it, bitOffset: 26, bitWidth: 1, access: read-only, readAction: clear}
+      S_RESET_ST: {description: There was a reset since the last read of this register. Reading clears it, bitOffset: 25, bitWidth: 1, access: read-only, readAction: clear}
+      S_RETIRE_ST: {description: An instruction completed since the last read of this register. Reading clears it, bitOffset: 24, bitWidth: 1, access: read-only, readAction: clear}
+      S_SDE: {description: Secure debugging is allowed, bitOffset: 20, bitWidth: 1, access: read-only}
+      S_LOCKUP: {description: The processor is locked up, bitOffset: 19, bitWidth: 1, access: read-only}
+      S_SLEEP: {description: The processor sleeps, bitOffset: 18, bitWidth: 1, access: read-only}
+      S_HALT: {description: The processor is halted, bitOffset: 17, bitWidth: 1, access: read-only}
+      S_REGRDY: {description: The access with DCRSR is complete, bitOffset: 16, bitWidth: 1, access: read-only}
+      C_SNAPSTALL: {description: Allow to halt a load or store that does not end, bitOffset: 5, bitWidth: 1}
+      C_MASKINTS: {description: "No PendSV, SysTick and interrupts while debugging", bitOffset: 3, bitWidth: 1}
+      C_STEP: {description: Execute one instruction, bitOffset: 2, bitWidth: 1}
+      C_HALT: {description: Halt, bitOffset: 1, bitWidth: 1}
+      C_DEBUGEN: {description: Enable halting debug. Only a debugger can write it, bitOffset: 0, bitWidth: 1}
+  DEMCR:
+    description: Vector catch and DebugMonitor
+    addressOffset: 0xc
+    resetValue: 0x0
+    resetMask: 0xffffffff
+    fields:
+      TRCENA: {description: Enable DWT and ITM, bitOffset: 24, bitWidth: 1}
+      SDME: {description: DebugMonitor belongs to the secure state, bitOffset: 20, bitWidth: 1, access: read-only}
+      MON_REQ: {description: For the use of the handler of DebugMonitor, bitOffset: 19, bitWidth: 1}
+      MON_STEP: {description: DebugMonitor after one instruction, bitOffset: 18, bitWidth: 1}
+      MON_PEND: {description: DebugMonitor is pending, bitOffset: 17, bitWidth: 1}
+      MON_EN: {description: Enable DebugMonitor, bitOffset: 16, bitWidth: 1}
+      VC_SFERR: {description: Halt at a SecureFault, bitOffset: 11, bitWidth: 1}
+      VC_HARDERR: {description: Halt at a HardFault, bitOffset: 10, bitWidth: 1}
+      VC_INTERR: {description: Halt at a fault while an exception begins or ends, bitOffset: 9, bitWidth: 1}
+      VC_BUSERR: {description: Halt at a BusFault, bitOffset: 8, bitWidth: 1}
+      VC_STATERR: {description: Halt at a UsageFault for a wrong state, bitOffset: 7, bitWidth: 1}
+      VC_CHKERR: {description: Halt at a UsageFault for a check that is enabled, bitOffset: 6, bitWidth: 1}
+      VC_NOCPERR: {description: Halt at a UsageFault for a coprocessor, bitOffset: 5, bitWidth: 1}
+      VC_MMERR: {description: Halt at a MemManage fault, bitOffset: 4, bitWidth: 1}
+      VC_CORERESET: {description: Halt after a reset, bitOffset: 0, bitWidth: 1}
+  DAUTHCTRL:
+    description: Debug authentication
+    addressOffset: 0x14
+    fields:
+      INTSPNIDEN: {description: "Allow secure non-invasive debugging, if SPNIDENSEL is 1", bitOffset: 3, bitWidth: 1}
+      SPNIDENSEL: {description: "INTSPNIDEN counts, and not the signal of the chip", bitOffset: 2, bitWidth: 1}
+      INTSPIDEN: {description: "Allow secure invasive debugging, if SPIDENSEL is 1", bitOffset: 1, bitWidth: 1}
+      SPIDENSEL: {description: "INTSPIDEN counts, and not the signal of the chip", bitOffset: 0, bitWidth: 1}
+  DSCSR:
+    description: Security state for debugging
+    addressOffset: 0x18
+    fields:
+      CDSKEY: {description: "Write 0, or CDS is not written", bitOffset: 17, bitWidth: 1}
+      CDS: {description: The processor is in the secure state, bitOffset: 16, bitWidth: 1}
+      SBRSEL: {description: "1: the debugger sees the secure registers, if SBRSELEN is 1", bitOffset: 1, bitWidth: 1}
+      SBRSELEN: {description: "SBRSEL counts, and not the state of the processor", bitOffset: 0, bitWidth: 1}

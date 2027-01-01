@@ -1,0 +1,22 @@
+# SPDX-License-Identifier: Apache-2.0
+# source: CMSIS_6 of Arm, commit 840f74e17d60, CMSIS/Core/Include/core_cm0plus.h, core_cm4.h,
+#   core_cm7.h and core_cm33.h. The access of single fields, what reading and writing changes, and
+#   the reset values are from general knowledge of the architecture manuals, which were not at
+#   hand.
+# status: unverified
+# owner: Ada-Machine-Org
+_add:
+  CTRL:
+    description: Control
+    addressOffset: 0x4
+    resetValue: 0x0
+    resetMask: 0xffffffff
+    fields:
+      PRIVDEFENA: {description: Privileged code has the normal memory map where there is no region, bitOffset: 2, bitWidth: 1}
+      HFNMIENA: {description: On in HardFault and NMI handlers too, bitOffset: 1, bitWidth: 1}
+      ENABLE: {description: Enable it, bitOffset: 0, bitWidth: 1}
+  RNR:
+    description: Region number
+    addressOffset: 0x8
+    fields:
+      REGION: {description: The region of the registers below, bitOffset: 0, bitWidth: 8}

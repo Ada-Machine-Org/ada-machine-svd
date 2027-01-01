@@ -1,0 +1,37 @@
+# SPDX-License-Identifier: Apache-2.0
+# source: CMSIS_6 of Arm, commit 840f74e17d60, CMSIS/Core/Include/core_cm0plus.h, core_cm4.h,
+#   core_cm7.h and core_cm33.h. There the registers are CTRL, LOAD and VAL. The reset value of
+#   CLKSOURCE depends on the chip. The access of single fields, what reading and writing changes,
+#   and the reset values are from general knowledge of the architecture manuals, which were not at
+#   hand.
+# status: unverified
+# owner: Ada-Machine-Org
+_add:
+  CSR:
+    description: Control and status
+    addressOffset: 0x0
+    resetValue: 0x0
+    resetMask: 0xfffffffb
+    fields:
+      COUNTFLAG: {description: "The counter has reached 0 since the last read of this register. Reading clears it, and so does writing CVR", bitOffset: 16, bitWidth: 1, access: read-only, readAction: clear}
+      CLKSOURCE: {description: "0: the reference clock of the chip, 1: the clock of the processor", bitOffset: 2, bitWidth: 1}
+      TICKINT: {description: Request the SysTick exception when the counter reaches 0, bitOffset: 1, bitWidth: 1}
+      ENABLE: {description: Enable the counter, bitOffset: 0, bitWidth: 1}
+  RVR:
+    description: Reload value
+    addressOffset: 0x4
+    fields:
+      RELOAD: {description: Loaded into CVR after it has reached 0, bitOffset: 0, bitWidth: 24}
+  CVR:
+    description: Current value
+    addressOffset: 0x8
+    fields:
+      CURRENT: {description: "The counter. Writing any value sets it to 0, and clears COUNTFLAG", bitOffset: 0, bitWidth: 24, modifiedWriteValues: clear}
+  CALIB:
+    description: "Calibration, set by the maker of the chip"
+    addressOffset: 0xc
+    access: read-only
+    fields:
+      NOREF: {description: There is no reference clock, bitOffset: 31, bitWidth: 1}
+      SKEW: {description: TENMS is not exactly 10 ms, bitOffset: 30, bitWidth: 1}
+      TENMS: {description: "Reload value for 10 ms, 0 if it is not known", bitOffset: 0, bitWidth: 24}

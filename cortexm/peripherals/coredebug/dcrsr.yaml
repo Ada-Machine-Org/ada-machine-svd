@@ -1,0 +1,18 @@
+# SPDX-License-Identifier: Apache-2.0
+# source: CMSIS_6 of Arm, commit 840f74e17d60, CMSIS/Core/Include/core_cm4.h, core_cm7.h and
+#   core_cm33.h.
+# status: unverified
+# owner: Ada-Machine-Org
+_add:
+  DCRSR:
+    description: Access to a register of the processor while it is halted
+    addressOffset: 0x4
+    access: write-only
+    fields:
+      REGWnR: {description: "1: write the register, 0: read it", bitOffset: 16, bitWidth: 1}
+      REGSEL: {description: Which register, bitOffset: 0, bitWidth: 7}
+  DCRDR:
+    description: Data for DCRSR
+    addressOffset: 0x8
+    fields:
+      DBGTMP: {description: The value, bitOffset: 0, bitWidth: 32}

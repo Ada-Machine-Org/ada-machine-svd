@@ -1,0 +1,46 @@
+# SPDX-License-Identifier: Apache-2.0
+# source: CMSIS_6 of Arm, commit 840f74e17d60, CMSIS/Core/Include/core_cm33.h. It has no fields of
+#   ACTLR: names and bits are those of PPB.ACTLR in RP2350.svd, pico-sdk 2.3.1 (commit
+#   079c6f39023649b154152db30f1d781e884879bc). SU0 to SUS7 of CPPWR are from PIC32CK2051SG01144.svd
+#   of Microchip, PIC32CK-SG_DFP 1.11.288. The access of single fields, what reading and writing
+#   changes, and the reset values are from general knowledge of the Armv8-M Architecture Reference
+#   Manual, which was not at hand.
+# status: unverified
+# owner: Ada-Machine-Org
+_add:
+  ACTLR:
+    description: Auxiliary control
+    addressOffset: 0x8
+    resetValue: 0x0
+    resetMask: 0xffffffff
+    fields:
+      EXTEXCLALL: {description: "Exclusive access to all memory goes to the bus, not only to shared memory", bitOffset: 29, bitWidth: 1}
+      DISITMATBFLUSH: {description: Disable the flush of ITM and DWT over ATB, bitOffset: 12, bitWidth: 1}
+      FPEXCODIS: {description: Disable the outputs for floating-point exceptions, bitOffset: 10, bitWidth: 1}
+      DISOOFP: {description: Floating-point instructions complete in order, bitOffset: 9, bitWidth: 1}
+      DISFOLD: {description: Disable IT folding, bitOffset: 2, bitWidth: 1}
+      DISMCYCINT: {description: Instructions of several cycles can not be interrupted, bitOffset: 0, bitWidth: 1}
+  CPPWR:
+    description: Power of the coprocessors
+    addressOffset: 0xc
+    fields:
+      SUS11: {description: SU11 is only for secure code, bitOffset: 23, bitWidth: 1}
+      SU11: {description: The state of coprocessor 11 may become unknown, bitOffset: 22, bitWidth: 1}
+      SUS10: {description: SU10 is only for secure code, bitOffset: 21, bitWidth: 1}
+      SU10: {description: The state of coprocessor 10 may become unknown, bitOffset: 20, bitWidth: 1}
+      SUS7: {description: SU7 is only for secure code, bitOffset: 15, bitWidth: 1}
+      SU7: {description: The state of coprocessor 7 may become unknown, bitOffset: 14, bitWidth: 1}
+      SUS6: {description: SU6 is only for secure code, bitOffset: 13, bitWidth: 1}
+      SU6: {description: The state of coprocessor 6 may become unknown, bitOffset: 12, bitWidth: 1}
+      SUS5: {description: SU5 is only for secure code, bitOffset: 11, bitWidth: 1}
+      SU5: {description: The state of coprocessor 5 may become unknown, bitOffset: 10, bitWidth: 1}
+      SUS4: {description: SU4 is only for secure code, bitOffset: 9, bitWidth: 1}
+      SU4: {description: The state of coprocessor 4 may become unknown, bitOffset: 8, bitWidth: 1}
+      SUS3: {description: SU3 is only for secure code, bitOffset: 7, bitWidth: 1}
+      SU3: {description: The state of coprocessor 3 may become unknown, bitOffset: 6, bitWidth: 1}
+      SUS2: {description: SU2 is only for secure code, bitOffset: 5, bitWidth: 1}
+      SU2: {description: The state of coprocessor 2 may become unknown, bitOffset: 4, bitWidth: 1}
+      SUS1: {description: SU1 is only for secure code, bitOffset: 3, bitWidth: 1}
+      SU1: {description: The state of coprocessor 1 may become unknown, bitOffset: 2, bitWidth: 1}
+      SUS0: {description: SU0 is only for secure code, bitOffset: 1, bitWidth: 1}
+      SU0: {description: The state of coprocessor 0 may become unknown, bitOffset: 0, bitWidth: 1}

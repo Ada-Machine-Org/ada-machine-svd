@@ -1,0 +1,55 @@
+# SPDX-License-Identifier: Apache-2.0
+# source: CMSIS_6 of Arm, commit 840f74e17d60, CMSIS/Core/Include/core_cm4.h, for the addresses.
+#   The fragments name what they are from. The FPU and the MPU are optional.
+# status: unverified
+# owner: Ada-Machine-Org
+_svd: ../device.svd
+_modify:
+  name: cortex_m4
+  version: "CMSIS_6 840f74e17d60"
+  description: "Cortex-M4, what is inside the processor"
+  cpu: {name: CM4, revision: r0p0, endian: little, mpuPresent: true, fpuPresent: true, nvicPrioBits: 8, vendorSystickConfig: false, deviceNumInterrupts: 240}
+_add:
+  SysTick: {description: System timer, groupName: SysTick, baseAddress: 0xe000e010, addressBlock: {offset: 0x0, size: 0x10, usage: registers}}
+  NVIC: {description: Nested vectored interrupt controller, groupName: NVIC, baseAddress: 0xe000e100, addressBlock: {offset: 0x0, size: 0xe04, usage: registers}}
+  SCnSCB: {description: "System control, not in the SCB", groupName: SCnSCB, baseAddress: 0xe000e000, addressBlock: {offset: 0x0, size: 0xc, usage: registers}}
+  SCB: {description: System control block, groupName: SCB, baseAddress: 0xe000ed00, addressBlock: {offset: 0x0, size: 0x8c, usage: registers}}
+  MPU: {description: Memory protection unit, groupName: MPU, baseAddress: 0xe000ed90, addressBlock: {offset: 0x0, size: 0x2c, usage: registers}}
+  FPU: {description: Floating-point unit, groupName: FPU, baseAddress: 0xe000ef30, addressBlock: {offset: 0x0, size: 0x1c, usage: registers}}
+  DWT: {description: Data watchpoint and trace unit, groupName: DWT, baseAddress: 0xe0001000, addressBlock: {offset: 0x0, size: 0x5c, usage: registers}}
+  CoreDebug: {description: Debug registers, groupName: CoreDebug, baseAddress: 0xe000edf0, addressBlock: {offset: 0x0, size: 0x10, usage: registers}}
+SysTick:
+  _include:
+    - ../peripherals/systick/csr.yaml
+NVIC:
+  _include:
+    - ../peripherals/nvic/iser.yaml
+    - ../peripherals/nvic/stir.yaml
+SCnSCB:
+  _include:
+    - ../peripherals/scnscb/actlr-cortex_m4.yaml
+    - ../peripherals/scnscb/ictr.yaml
+SCB:
+  _include:
+    - ../peripherals/scb/ccr-cortex_m4.yaml
+    - ../peripherals/scb/cpuid.yaml
+    - ../peripherals/scb/icsr.yaml
+    - ../peripherals/scb/scr.yaml
+    - ../peripherals/scb/vtor.yaml
+MPU:
+  _include:
+    - ../peripherals/mpu/ctrl.yaml
+    - ../peripherals/mpu/rbar.yaml
+    - ../peripherals/mpu/type.yaml
+FPU:
+  _include:
+    - ../peripherals/fpu/fpcar.yaml
+    - ../peripherals/fpu/fpccr.yaml
+DWT:
+  _include:
+    - ../peripherals/dwt/ctrl.yaml
+    - ../peripherals/dwt/cyccnt.yaml
+CoreDebug:
+  _include:
+    - ../peripherals/coredebug/dcrsr.yaml
+    - ../peripherals/coredebug/dhcsr.yaml

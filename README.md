@@ -8,6 +8,7 @@ for those whose vendor publishes no SVD. Register packages in Ada are generated 
 | Family | Devices | Made from |
 |---|---|---|
 | `avr` | 208 ATmega and ATtiny | 196 from the device files (ATDF) of Microchip, 12 by hand |
+| `cortexm` | the processors Cortex-M0+, M4, M7 and M33 | by hand, after the C headers of Arm |
 | `rp` | RP2040 and RP2350 | the SVDs in the SDK of Raspberry Pi |
 | `stm32` | STM32F401, F407, F411 and F446 | the SVDs of ST with the corrections of [stm32-rs](https://github.com/stm32-rs/stm32-rs) |
 
@@ -57,6 +58,7 @@ without them and without the patches.
 ## Changing it
 
 `devices/`, `peripherals/` and `memories.yaml` are made from the files of the vendor and never edited.
+Only `cortexm` is all by hand, also its `peripherals/`.
 After a change in `FAMILY/sources.json` or `avr/interrupts.yaml`:
 
 ```bash
@@ -71,7 +73,7 @@ python3 tools/import_svd.py rp stm32      # families whose vendor has SVDs
 - **The vendor has no file, or none with a free licence:** add a device to `additions/`. It includes the fragments of similar
   chips, and has the other registers in itself.
 
-Both begin with a header, which `svd.py check` wants to see:
+Both begin with a header, and so does a fragment made by hand, which `svd.py check` wants to see:
 
 ```yaml
 # source: where this is from: the document, its revision and the section
@@ -128,6 +130,13 @@ or the meaning of values: the headers don't have these. They describe all timers
 one of them has lost is not found. The differences that remain are in
 `stm32/differences.txt`. What a read changes, which flags are cleared by writing, and some values are in
 `stm32/patches`, mostly from the [HAL of ST](https://github.com/STMicroelectronics/stm32f4xx-hal-driver). One SVD is for several chips, and `STM32F407` is also the one for the STM32F417.
+
+`cortexm` has what is inside the processor and the same in every chip with it: SysTick, NVIC, SCB, MPU, FPU, SAU,
+DWT and the debug registers, but not ITM, TPIU and cross triggering. Optional parts and all interrupts that
+are possible are there, and a chip can have less. The registers and bits are by hand, and CI compares their names,
+addresses and positions and the access of each register in both directions with the headers of
+[CMSIS_6](https://github.com/ARM-software/CMSIS_6). `cortexm/differences.txt` has the rest. The headers don't know
+the access of a single field, what reading and writing changes, values and reset values: no check compares these.
 
 A change of a SVD can also break the packages made from it, so CI makes and compiles those of every
 chip.
@@ -190,6 +199,7 @@ Apache-2.0, see `LICENSE`, except for the data in `rp`. Sources of the data:
 | `avr/peripherals`, `avr/devices` | ATmega_DFP and ATtiny_DFP of Microchip, versions and SHA-256 in `avr/sources.json` | Apache-2.0 |
 | `avr/additions` | fragments of the above; addresses, bits and vectors after avr-libc (Modified BSD) | Apache-2.0 |
 | `avr/patches` | what the header of each file names | Apache-2.0 |
+| `cortexm` | CMSIS_6 of Arm, and a few fields from packs of Microchip, versions and SHA-256 in `cortexm/sources.json`. Names and positions of the bits of ACTLR in the Cortex-M33 after the SVD of the RP2350 (BSD-3-Clause) | Apache-2.0 |
 | `rp` | pico-sdk of Raspberry Pi, commit and SHA-256 in `rp/sources.json` | BSD-3-Clause, see `rp/LICENSE` |
 | `stm32` | SVDs of ST, corrected by stm32-rs (MIT or Apache-2.0), commit in `stm32/sources.json` | Apache-2.0 |
 | `schema/CMSIS-SVD.xsd` | Arm, CMSIS 1.3.9 | Apache-2.0 |

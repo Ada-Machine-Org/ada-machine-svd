@@ -1,0 +1,49 @@
+# Where the descriptions of the processors differ from the C headers of CMSIS_6, and why.
+# Made with tools/check_cmsis_core.py, which fails if there is another one.
+# The reasons come from the headers and the SVDs in sources.json: the manuals of Arm were not at hand.
+
+# The header has names for a part of the register and for the bits in it. Here are only the bits
+MPU.RASR: only the header has ATTRS [31:16]: cortex_m0plus cortex_m4 cortex_m7
+MPU.RASR_A1: only the header has ATTRS [31:16]: cortex_m4 cortex_m7
+MPU.RASR_A2: only the header has ATTRS [31:16]: cortex_m4 cortex_m7
+MPU.RASR_A3: only the header has ATTRS [31:16]: cortex_m4 cortex_m7
+SCB.CFSR: only the header has USGFAULTSR [31:16] BUSFAULTSR [15:8] MEMFAULTSR [7:0]: cortex_m33 cortex_m4 cortex_m7
+
+# The key for writing has the same bits as the state for reading, and a field can not be over another one
+CoreDebug.DHCSR: only the header has DBGKEY [31:16]: cortex_m33 cortex_m4 cortex_m7
+
+# Fields that the headers do not have. Each file in peripherals/ says where its own are from
+NVIC.IPR[%s]: the header has no PRI_N3 [31:24] PRI_N2 [23:16] PRI_N1 [15:8] PRI_N0 [7:0]: cortex_m0plus
+SCB.CPACR: the header has no CP11 [23:22] CP10 [21:20]: cortex_m4 cortex_m7
+SCB.CPACR: the header has no CP11 [23:22] CP10 [21:20] CP7 [15:14] CP6 [13:12] CP5 [11:10] CP4 [9:8] CP3 [7:6] CP2 [5:4] CP1 [3:2] CP0 [1:0]: cortex_m33
+SCB.NSACR: the header has no CP7 [7:7] CP6 [6:6] CP5 [5:5] CP4 [4:4] CP3 [3:3] CP2 [2:2] CP1 [1:1] CP0 [0:0]: cortex_m33
+SCB.SHPR2: the header has no PRI_11 [31:24]: cortex_m0plus
+SCB.SHPR3: the header has no PRI_15 [31:24] PRI_14 [23:16]: cortex_m0plus
+SCnSCB.ACTLR: the header has no EXTEXCLALL [29:29] DISITMATBFLUSH [12:12] FPEXCODIS [10:10] DISOOFP [9:9] DISFOLD [2:2] DISMCYCINT [0:0]: cortex_m33
+SCnSCB.CPPWR: the header has no SUS7 [15:15] SU7 [14:14] SUS6 [13:13] SU6 [12:12] SUS5 [11:11] SU5 [10:10] SUS4 [9:9] SU4 [8:8] SUS3 [7:7] SU3 [6:6] SUS2 [5:5] SU2 [4:4] SUS1 [3:3] SU1 [2:2] SUS0 [1:1] SU0 [0:0]: cortex_m33
+
+# The headers describe priorities as bytes without a name, also for exceptions that do not exist
+SCB.SHPR1: only the header has byte 3 [31:24]: cortex_m4 cortex_m7
+SCB.SHPR2: only the header has byte 0 [7:0] byte 1 [15:8] byte 2 [23:16]: cortex_m33 cortex_m4 cortex_m7
+SCB.SHPR3: only the header has byte 1 [15:8]: cortex_m33 cortex_m4 cortex_m7
+
+# Writing IABR does nothing
+NVIC.IABR[%s]: read-only, in the header read-write: cortex_m33 cortex_m4 cortex_m7
+
+# The Cortex-M33 has up to 480 interrupts. The header has room for 496, which is the limit of the architecture
+NVIC: only the header has ISER15 ICER15 ISPR15 ICPR15 IABR15 ITNS15 IPR120 IPR121 IPR122 IPR123: cortex_m33
+NVIC_NS: only the header has ISER15 ICER15 ISPR15 ICPR15 IABR15 ITNS15 IPR120 IPR121 IPR122 IPR123: cortex_m33
+
+# The Cortex-M33 has no caches. RP2350.svd has none of these registers, only CTR
+SCB: only the header has CLIDR CCSIDR CSSELR ICIALLU ICIMVAU DCIMVAC DCISW DCCMVAU DCCMVAC DCCSW DCCIMVAC DCCISW BPIALL: cortex_m33
+SCB_NS: only the header has CLIDR CCSIDR CSSELR ICIALLU ICIMVAU DCIMVAC DCISW DCCMVAU DCCMVAC DCCSW DCCIMVAC DCCISW BPIALL: cortex_m33
+
+# Armv8.1-M has these bits, the Cortex-M33 is Armv8.0-M. RP2350.svd and PIC32CK2051SG01144.svd do not have them
+CoreDebug.DEMCR: only the header has MONPRKEY [23:23] UMON_EN [21:21]: cortex_m33
+MPU.RLAR: only the header has PXN [4:4]: cortex_m33
+MPU.RLAR_A1: only the header has PXN [4:4]: cortex_m33
+MPU.RLAR_A2: only the header has PXN [4:4]: cortex_m33
+MPU.RLAR_A3: only the header has PXN [4:4]: cortex_m33
+
+# From the MPU of Armv7-M. The same two files do not have it
+MPU.TYPE: only the header has IREGION [23:16]: cortex_m33

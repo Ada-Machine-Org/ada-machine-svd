@@ -312,17 +312,11 @@ def compare(dev, cmsis, directory):
     return list(dict.fromkeys(out)), counts
 
 
-def main():
-    if len(sys.argv) != 3:
-        sys.exit(__doc__)
-    found, counts = set(), collections.Counter()
-    for dev in sorted(svd.Family(f'{svd.ROOT}/stm32').devices):
-        out, more = compare(dev, *sys.argv[1:])
-        found |= {(x, dev) for x in out}
-        counts.update(more)
+def report(found, path, counted):
+    """Print the differences that are not in the file, and those in it that are gone. found: (difference, device)"""
     known = set()
-    if os.path.exists(KNOWN):
-        with open(KNOWN, encoding='utf-8') as f:
+    if os.path.exists(path):
+        with open(path, encoding='utf-8') as f:
             for l in f:
                 if l.strip() and l[0] != '#':
                     what, _, chips = l.strip().rpartition(': ')
@@ -333,9 +327,19 @@ def main():
             chips[l].append(dev)
         for l, devs in chips.items():
             print(f'{before}{l}: {" ".join(devs)}')
-    print(f'{counts["registers"]} registers, {counts["with fields"]} with fields that both know: '
-          f'{len(found)} differences, {len(found - known)} of them new', file=sys.stderr)
+    print(f'{counted} that both know: {len(found)} differences, {len(found - known)} of them new', file=sys.stderr)
     return bool(found ^ known)
+
+
+def main():
+    if len(sys.argv) != 3:
+        sys.exit(__doc__)
+    found, counts = set(), collections.Counter()
+    for dev in sorted(svd.Family(f'{svd.ROOT}/stm32').devices):
+        out, more = compare(dev, *sys.argv[1:])
+        found |= {(x, dev) for x in out}
+        counts.update(more)
+    return report(found, KNOWN, f'{counts["registers"]} registers, {counts["with fields"]} with fields')
 
 
 if __name__ == '__main__':

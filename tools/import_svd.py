@@ -9,7 +9,8 @@ writes FAMILY/peripherals/ and FAMILY/devices/. For the STM32, that is the
 repository of stm32-rs, which has the SVDs of ST and corrections of them. With --check, writes nothing. It
 says whether the files are what the vendor gives, and whether svdtools makes
 exactly the registers, fields, values and interrupts of the vendor from them.
-FAMILY/patches/ is made by hand and stays as it is.
+FAMILY/patches/ is made by hand and stays as it is. A family without SVDs of a
+vendor is made by hand, and this does nothing to it.
 
 What is not as the vendor has it, because svdtools can't write it, or for the
 fragments:
@@ -134,6 +135,9 @@ def main():
     bad = 0
     for family in a.family:
         sources = vendor.sources(family)
+        if not sources.keys() & {'svd', 'stm32-rs'}:
+            print(f'{family}: by hand, nothing to import')
+            continue
         found = {e['device']: fragments.read(io.BytesIO(vendor.download(e))) for e in sources.get('svd', ())}
         if 'stm32-rs' in sources:
             found.update(stm32_rs(sources['stm32-rs']))

@@ -1,0 +1,33 @@
+# SPDX-License-Identifier: Apache-2.0
+# source: CMSIS_6 of Arm, commit 840f74e17d60, CMSIS/Core/Include/core_cm0plus.h, for the
+#   addresses. The fragments name what they are from. The DWT and debug registers are left out:
+#   only a debugger can use them, and the header does not describe them.
+# status: unverified
+# owner: Ada-Machine-Org
+_svd: ../device.svd
+_modify:
+  name: cortex_m0plus
+  version: "CMSIS_6 840f74e17d60"
+  description: "Cortex-M0+, what is inside the processor"
+  cpu: {name: CM0PLUS, revision: r0p0, endian: little, mpuPresent: true, fpuPresent: false, vtorPresent: true, nvicPrioBits: 2, vendorSystickConfig: false, deviceNumInterrupts: 32}
+_add:
+  SysTick: {description: System timer, groupName: SysTick, baseAddress: 0xe000e010, addressBlock: {offset: 0x0, size: 0x10, usage: registers}}
+  NVIC: {description: Nested vectored interrupt controller, groupName: NVIC, baseAddress: 0xe000e100, addressBlock: {offset: 0x0, size: 0x320, usage: registers}}
+  SCB: {description: System control block, groupName: SCB, baseAddress: 0xe000ed00, addressBlock: {offset: 0x0, size: 0x28, usage: registers}}
+  MPU: {description: Memory protection unit, groupName: MPU, baseAddress: 0xe000ed90, addressBlock: {offset: 0x0, size: 0x14, usage: registers}}
+SysTick:
+  _include:
+    - ../peripherals/systick/csr.yaml
+NVIC:
+  _include:
+    - ../peripherals/nvic/iser-cortex_m0plus.yaml
+SCB:
+  _include:
+    - ../peripherals/scb/cpuid.yaml
+    - ../peripherals/scb/icsr-cortex_m0plus.yaml
+    - ../peripherals/scb/scr.yaml
+MPU:
+  _include:
+    - ../peripherals/mpu/ctrl.yaml
+    - ../peripherals/mpu/rbar-cortex_m0plus.yaml
+    - ../peripherals/mpu/type.yaml

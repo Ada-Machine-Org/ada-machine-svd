@@ -1,0 +1,67 @@
+# SPDX-License-Identifier: Apache-2.0
+# source: CMSIS_6 of Arm, commit 840f74e17d60, CMSIS/Core/Include/core_cm0plus.h. There SHPR3 is
+#   four elements of an array. The access of single fields, what reading and writing changes, and
+#   the reset values are from general knowledge of the Armv6-M Architecture Reference Manual, which
+#   was not at hand.
+# status: unverified
+# owner: Ada-Machine-Org
+_add:
+  ICSR:
+    description: Interrupt control and state
+    addressOffset: 0x4
+    resetValue: 0x0
+    resetMask: 0xffffffff
+    fields:
+      NMIPENDSET: {description: Writing 1 requests an NMI, bitOffset: 31, bitWidth: 1, modifiedWriteValues: oneToSet}
+      PENDSVSET: {description: Writing 1 requests PendSV. Reads 1 if it is pending, bitOffset: 28, bitWidth: 1, modifiedWriteValues: oneToSet}
+      PENDSVCLR: {description: Writing 1 takes the request of PendSV back, bitOffset: 27, bitWidth: 1, access: write-only, modifiedWriteValues: oneToClear}
+      PENDSTSET: {description: Writing 1 requests SysTick. Reads 1 if it is pending, bitOffset: 26, bitWidth: 1, modifiedWriteValues: oneToSet}
+      PENDSTCLR: {description: Writing 1 takes the request of SysTick back, bitOffset: 25, bitWidth: 1, access: write-only, modifiedWriteValues: oneToClear}
+      ISRPREEMPT: {description: A pending exception will be taken when the processor leaves the debug state, bitOffset: 23, bitWidth: 1, access: read-only}
+      ISRPENDING: {description: "An interrupt is pending, NMI and faults not counted", bitOffset: 22, bitWidth: 1, access: read-only}
+      VECTPENDING: {description: "Number of the pending exception with the highest priority, 0 if there is none", bitOffset: 12, bitWidth: 9, access: read-only}
+      VECTACTIVE: {description: "Number of the exception that is running, 0 for a thread", bitOffset: 0, bitWidth: 9, access: read-only}
+  VTOR:
+    description: Address of the vector table
+    addressOffset: 0x8
+    resetValue: 0x0
+    resetMask: 0xffffffff
+    fields:
+      TBLOFF: {description: The upper bits of the address. A large table needs more alignment than this field says, bitOffset: 8, bitWidth: 24}
+  AIRCR:
+    description: Interrupt priorities and reset. Writing it has no effect without the key
+    addressOffset: 0xc
+    resetValue: 0xfa050000
+    resetMask: 0xffff7fff
+    fields:
+      VECTKEY: {description: "Write 0x05FA, or the write is ignored. Reads 0xFA05", bitOffset: 16, bitWidth: 16}
+      ENDIANNESS: {description: "1: data is big-endian", bitOffset: 15, bitWidth: 1, access: read-only}
+      SYSRESETREQ: {description: Writing 1 requests a reset of the chip, bitOffset: 2, bitWidth: 1}
+      VECTCLRACTIVE: {description: "Only for a debugger: write 0", bitOffset: 1, bitWidth: 1, access: write-only}
+  CCR:
+    description: Configuration. Both bits are always 1
+    addressOffset: 0x14
+    resetValue: 0x208
+    resetMask: 0xffffffff
+    fields:
+      STKALIGN: {description: The stack is aligned to 8 bytes when an exception begins, bitOffset: 9, bitWidth: 1, access: read-only}
+      UNALIGN_TRP: {description: Unaligned access is a HardFault, bitOffset: 3, bitWidth: 1, access: read-only}
+  SHPR3:
+    description: Priorities of the exceptions 12 to 15. A chip has only the upper bits of each
+    addressOffset: 0x20
+    resetValue: 0x0
+    resetMask: 0xffffffff
+    fields:
+      PRI_15: {description: Priority of SysTick, bitOffset: 24, bitWidth: 8}
+      PRI_14: {description: Priority of PendSV, bitOffset: 16, bitWidth: 8}
+  SHCSR:
+    description: State of the system handlers
+    addressOffset: 0x24
+    resetValue: 0x0
+    resetMask: 0xffffffff
+    fields:
+      SVCALLPENDED: {description: SVCall is pending, bitOffset: 15, bitWidth: 1}
+AIRCR:
+  VECTKEY:
+    _write:
+      KEY: [1530, "Without it, nothing is written"]

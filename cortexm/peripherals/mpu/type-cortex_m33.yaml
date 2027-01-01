@@ -1,0 +1,100 @@
+# SPDX-License-Identifier: Apache-2.0
+# source: CMSIS_6 of Arm, commit 840f74e17d60, CMSIS/Core/Include/core_cm33.h. The fields of
+#   RBAR_A1 to RLAR_A3 are those of RBAR and RLAR. The values of SH and AP are from
+#   PIC32CK2051SG01144.svd of Microchip, PIC32CK-SG_DFP 1.11.288.
+# status: unverified
+# owner: Ada-Machine-Org
+_add:
+  TYPE:
+    description: What the chip has
+    addressOffset: 0x0
+    access: read-only
+    fields:
+      DREGION: {description: "Number of regions, 0 if there is no MPU", bitOffset: 8, bitWidth: 8}
+      SEPARATE: {description: "1: separate regions for instructions and data", bitOffset: 0, bitWidth: 1}
+  RBAR:
+    description: Base address of a region
+    addressOffset: 0xc
+    fields:
+      BASE: {description: Base address, bitOffset: 5, bitWidth: 27}
+      SH: {description: Shareable, bitOffset: 3, bitWidth: 2}
+      AP: {description: Access permissions, bitOffset: 1, bitWidth: 2}
+      XN: {description: No instructions from here, bitOffset: 0, bitWidth: 1}
+  RLAR:
+    description: Limit address of a region
+    addressOffset: 0x10
+    fields:
+      LIMIT: {description: "The last address, its lower bits are 1", bitOffset: 5, bitWidth: 27}
+      AttrIndx: {description: Which field of MAIR0 and MAIR1, bitOffset: 1, bitWidth: 3}
+      EN: {description: Enable the region, bitOffset: 0, bitWidth: 1}
+  RBAR_A1:
+    description: Base address of a region
+    addressOffset: 0x14
+    fields:
+      BASE: {description: Base address, bitOffset: 5, bitWidth: 27}
+      SH: {description: Shareable, bitOffset: 3, bitWidth: 2}
+      AP: {description: Access permissions, bitOffset: 1, bitWidth: 2}
+      XN: {description: No instructions from here, bitOffset: 0, bitWidth: 1}
+  RLAR_A1:
+    description: Limit address of a region
+    addressOffset: 0x18
+    fields:
+      LIMIT: {description: "The last address, its lower bits are 1", bitOffset: 5, bitWidth: 27}
+      AttrIndx: {description: Which field of MAIR0 and MAIR1, bitOffset: 1, bitWidth: 3}
+      EN: {description: Enable the region, bitOffset: 0, bitWidth: 1}
+  RBAR_A2:
+    description: Base address of a region
+    addressOffset: 0x1c
+    fields:
+      BASE: {description: Base address, bitOffset: 5, bitWidth: 27}
+      SH: {description: Shareable, bitOffset: 3, bitWidth: 2}
+      AP: {description: Access permissions, bitOffset: 1, bitWidth: 2}
+      XN: {description: No instructions from here, bitOffset: 0, bitWidth: 1}
+  RLAR_A2:
+    description: Limit address of a region
+    addressOffset: 0x20
+    fields:
+      LIMIT: {description: "The last address, its lower bits are 1", bitOffset: 5, bitWidth: 27}
+      AttrIndx: {description: Which field of MAIR0 and MAIR1, bitOffset: 1, bitWidth: 3}
+      EN: {description: Enable the region, bitOffset: 0, bitWidth: 1}
+  RBAR_A3:
+    description: Base address of a region
+    addressOffset: 0x24
+    fields:
+      BASE: {description: Base address, bitOffset: 5, bitWidth: 27}
+      SH: {description: Shareable, bitOffset: 3, bitWidth: 2}
+      AP: {description: Access permissions, bitOffset: 1, bitWidth: 2}
+      XN: {description: No instructions from here, bitOffset: 0, bitWidth: 1}
+  RLAR_A3:
+    description: Limit address of a region
+    addressOffset: 0x28
+    fields:
+      LIMIT: {description: "The last address, its lower bits are 1", bitOffset: 5, bitWidth: 27}
+      AttrIndx: {description: Which field of MAIR0 and MAIR1, bitOffset: 1, bitWidth: 3}
+      EN: {description: Enable the region, bitOffset: 0, bitWidth: 1}
+  MAIR0:
+    description: Memory attributes 0 to 3
+    addressOffset: 0x30
+    fields:
+      Attr3: {description: Attributes 3, bitOffset: 24, bitWidth: 8}
+      Attr2: {description: Attributes 2, bitOffset: 16, bitWidth: 8}
+      Attr1: {description: Attributes 1, bitOffset: 8, bitWidth: 8}
+      Attr0: {description: Attributes 0, bitOffset: 0, bitWidth: 8}
+  MAIR1:
+    description: Memory attributes 4 to 7
+    addressOffset: 0x34
+    fields:
+      Attr7: {description: Attributes 7, bitOffset: 24, bitWidth: 8}
+      Attr6: {description: Attributes 6, bitOffset: 16, bitWidth: 8}
+      Attr5: {description: Attributes 5, bitOffset: 8, bitWidth: 8}
+      Attr4: {description: Attributes 4, bitOffset: 0, bitWidth: 8}
+"RBAR,RBAR_A1,RBAR_A2,RBAR_A3":
+  SH:
+    "NO": [0, Not shareable]
+    OUTER: [2, Outer shareable]
+    INNER: [3, Inner shareable]
+  AP:
+    RWPRIV: [0, Privileged code reads and writes]
+    RWANY: [1, All code reads and writes]
+    RPRIV: [2, Privileged code reads]
+    RANY: [3, All code reads]

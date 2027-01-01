@@ -47,6 +47,8 @@ jobs:
           git init -q cmsis && git -C cmsis fetch -q --depth 1 "$url" "$commit"
           git -C cmsis checkout -q FETCH_HEAD
           python3 tools/check_st_headers.py cmsis build/svd
+      - name: Compare with the headers of Arm
+        run: python3 tools/check_cmsis_core.py build/svd
       - uses: actions/upload-artifact@v4
         with:
           name: svd
@@ -63,4 +65,4 @@ jobs:
           key: packs-${{ hashFiles('*/sources.json') }}
       - uses: ./.github/actions/tools
       - run: python3 tools/import_avr.py --check
-      - run: python3 tools/import_svd.py --check rp stm32
+      - run: python3 tools/import_svd.py --check cortexm rp stm32

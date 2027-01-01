@@ -1,0 +1,16 @@
+# SPDX-License-Identifier: Apache-2.0
+# source: CMSIS_6 of Arm, commit 840f74e17d60, CMSIS/Core/Include/core_cm7.h. The key is from
+#   ATSAME70Q21B.svd of Microchip, SAME70_DFP 4.14.307.
+# status: unverified
+# owner: Ada-Machine-Org
+_add:
+  LAR:
+    description: Lock for writing the registers of the unit
+    addressOffset: 0xfb0
+    access: write-only
+    fields:
+      KEY: {description: "UNLOCK allows it, any other value forbids it", bitOffset: 0, bitWidth: 32}
+  LSR: {description: State of the lock, addressOffset: 0xfb4, access: read-only}
+LAR:
+  KEY:
+    UNLOCK: [3316436565, Allow writing]

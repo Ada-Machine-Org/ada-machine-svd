@@ -1,0 +1,57 @@
+# SPDX-License-Identifier: Apache-2.0
+# source: CMSIS_6 of Arm, commit 840f74e17d60, CMSIS/Core/Include/core_cm4.h, core_cm7.h and
+#   core_cm33.h. The values of RMode are from ATSAMD51P20A.svd of Microchip, SAMD51_DFP 3.10.283.
+#   The access of single fields, what reading and writing changes, and the reset values are from
+#   general knowledge of the architecture manuals, which were not at hand.
+# status: unverified
+# owner: Ada-Machine-Org
+_add:
+  FPCAR:
+    description: Where the floating-point state will be saved
+    addressOffset: 0x8
+    fields:
+      ADDRESS: {description: Address on the stack, bitOffset: 3, bitWidth: 29}
+  FPDSCR:
+    description: What FPSCR is when floating-point code begins
+    addressOffset: 0xc
+    resetValue: 0x0
+    resetMask: 0xffffffff
+    fields:
+      AHP: {description: Alternative format of half precision, bitOffset: 26, bitWidth: 1}
+      DN: {description: Results that are not a number are the default NaN, bitOffset: 25, bitWidth: 1}
+      FZ: {description: Flush denormalized numbers to zero, bitOffset: 24, bitWidth: 1}
+      RMode: {description: Rounding, bitOffset: 22, bitWidth: 2}
+  MVFR0:
+    description: What the floating-point unit has
+    addressOffset: 0x10
+    access: read-only
+    fields:
+      FPRound: {description: Rounding modes, bitOffset: 28, bitWidth: 4}
+      FPShortvec: {description: Short vectors, bitOffset: 24, bitWidth: 4}
+      FPSqrt: {description: Square root, bitOffset: 20, bitWidth: 4}
+      FPDivide: {description: Division, bitOffset: 16, bitWidth: 4}
+      FPExceptrap: {description: Traps for exceptions, bitOffset: 12, bitWidth: 4}
+      FPDP: {description: Double precision, bitOffset: 8, bitWidth: 4}
+      FPSP: {description: Single precision, bitOffset: 4, bitWidth: 4}
+      SIMDReg: {description: Number of registers, bitOffset: 0, bitWidth: 4}
+  MVFR1:
+    description: What the floating-point unit has
+    addressOffset: 0x14
+    access: read-only
+    fields:
+      FMAC: {description: Fused multiply and add, bitOffset: 28, bitWidth: 4}
+      FPHP: {description: Half precision, bitOffset: 24, bitWidth: 4}
+      FPDNaN: {description: NaN are kept, bitOffset: 4, bitWidth: 4}
+      FPFtZ: {description: Denormalized numbers, bitOffset: 0, bitWidth: 4}
+  MVFR2:
+    description: What the floating-point unit has
+    addressOffset: 0x18
+    access: read-only
+    fields:
+      FPMisc: {description: Other instructions, bitOffset: 4, bitWidth: 4}
+FPDSCR:
+  RMode:
+    RN: [0, To the nearest]
+    RP: [1, Towards plus infinity]
+    RM: [2, Towards minus infinity]
+    RZ: [3, Towards zero]

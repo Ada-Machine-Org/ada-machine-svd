@@ -1,0 +1,24 @@
+# SPDX-License-Identifier: Apache-2.0
+# source: CMSIS_6 of Arm, commit 840f74e17d60, CMSIS/Core/Include/core_cm4.h and core_cm7.h. The
+#   reset value is from ATSAMD51P20A.svd and ATSAME70Q21B.svd of Microchip, SAMD51_DFP 3.10.283 and
+#   SAME70_DFP 4.14.307. The access of single fields, what reading and writing changes, and the
+#   reset values are from general knowledge of the Armv7-M Architecture Reference Manual, which was
+#   not at hand.
+# status: unverified
+# owner: Ada-Machine-Org
+_add:
+  FPCCR:
+    description: Control of saving the floating-point state
+    addressOffset: 0x4
+    resetValue: 0xc0000000
+    resetMask: 0xffffffff
+    fields:
+      ASPEN: {description: Save the floating-point state automatically when an exception begins, bitOffset: 31, bitWidth: 1}
+      LSPEN: {description: Save it only when the handler uses the unit, bitOffset: 30, bitWidth: 1}
+      MONRDY: {description: DebugMonitor could become pending when the space on the stack was reserved, bitOffset: 8, bitWidth: 1}
+      BFRDY: {description: BusFault could become pending when the space on the stack was reserved, bitOffset: 6, bitWidth: 1}
+      MMRDY: {description: MemManage could become pending when the space on the stack was reserved, bitOffset: 5, bitWidth: 1}
+      HFRDY: {description: HardFault could become pending when the space on the stack was reserved, bitOffset: 4, bitWidth: 1}
+      THREAD: {description: The space on the stack was reserved in a thread, bitOffset: 3, bitWidth: 1}
+      USER: {description: The space on the stack was reserved by unprivileged code, bitOffset: 1, bitWidth: 1}
+      LSPACT: {description: "The state is not saved yet, only the space for it is reserved", bitOffset: 0, bitWidth: 1}

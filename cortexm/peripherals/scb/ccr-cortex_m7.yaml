@@ -1,0 +1,122 @@
+# SPDX-License-Identifier: Apache-2.0
+# source: CMSIS_6 of Arm, commit 840f74e17d60, CMSIS/Core/Include/core_cm7.h. The access of
+#   single fields, what reading and writing changes, and the reset values are from general knowledge
+#   of the Armv7-M Architecture Reference Manual and the Cortex-M7 Technical Reference Manual, which
+#   were not at hand. The second says that BP and STKALIGN are always 1, and any write clears ABFSR.
+# status: unverified
+# owner: Ada-Machine-Org
+_add:
+  CCR:
+    description: Configuration
+    addressOffset: 0x14
+    resetValue: 0x40200
+    resetMask: 0xffffffff
+    fields:
+      BP: {description: Branch prediction. Always 1, bitOffset: 18, bitWidth: 1, access: read-only}
+      IC: {description: Enable the instruction cache, bitOffset: 17, bitWidth: 1}
+      DC: {description: Enable the data cache, bitOffset: 16, bitWidth: 1}
+      STKALIGN: {description: The stack is aligned to 8 bytes when an exception begins. Always 1, bitOffset: 9, bitWidth: 1, access: read-only}
+      BFHFNMIGN: {description: HardFault and NMI handlers ignore bus faults of data, bitOffset: 8, bitWidth: 1}
+      DIV_0_TRP: {description: Division by 0 is a UsageFault, bitOffset: 4, bitWidth: 1}
+      UNALIGN_TRP: {description: Unaligned access is a UsageFault, bitOffset: 3, bitWidth: 1}
+      USERSETMPEND: {description: Unprivileged code may write STIR, bitOffset: 1, bitWidth: 1}
+      NONBASETHRDENA: {description: A handler may return to a thread although other exceptions are active, bitOffset: 0, bitWidth: 1}
+  CLIDR:
+    description: Levels of cache
+    addressOffset: 0x78
+    access: read-only
+    fields:
+      LOUU: {description: "Level of unification, uniprocessor", bitOffset: 27, bitWidth: 3}
+      LOC: {description: Level of coherency, bitOffset: 24, bitWidth: 3}
+  CCSIDR:
+    description: Size of the cache that CSSELR selects
+    addressOffset: 0x80
+    access: read-only
+    fields:
+      WT: {description: Has write-through, bitOffset: 31, bitWidth: 1}
+      WB: {description: Has write-back, bitOffset: 30, bitWidth: 1}
+      RA: {description: Has read-allocation, bitOffset: 29, bitWidth: 1}
+      WA: {description: Has write-allocation, bitOffset: 28, bitWidth: 1}
+      NUMSETS: {description: "Number of sets - 1", bitOffset: 13, bitWidth: 15}
+      ASSOCIATIVITY: {description: "Number of ways - 1", bitOffset: 3, bitWidth: 10}
+      LINESIZE: {description: "Line of 2 ** (LINESIZE + 2) words", bitOffset: 0, bitWidth: 3}
+  CSSELR:
+    description: Which cache CCSIDR describes
+    addressOffset: 0x84
+    fields:
+      LEVEL: {description: "Level - 1", bitOffset: 1, bitWidth: 3}
+      IND: {description: "0: data cache, 1: instruction cache", bitOffset: 0, bitWidth: 1}
+  ICIALLU: {description: Invalidate the whole instruction cache. Write 0, addressOffset: 0x250, access: write-only}
+  ICIMVAU: {description: Invalidate the line of the instruction cache with this address, addressOffset: 0x258, access: write-only}
+  DCIMVAC: {description: Invalidate the line of the data cache with this address, addressOffset: 0x25c, access: write-only}
+  DCISW:
+    description: Invalidate a line of the data cache
+    addressOffset: 0x260
+    access: write-only
+    fields:
+      WAY: {description: Way, bitOffset: 30, bitWidth: 2}
+      SET: {description: Set, bitOffset: 5, bitWidth: 9}
+  DCCMVAU: {description: "Clean the line of the data cache with this address, to the point of unification", addressOffset: 0x264, access: write-only}
+  DCCMVAC: {description: "Clean the line of the data cache with this address, to the point of coherency", addressOffset: 0x268, access: write-only}
+  DCCSW:
+    description: Clean a line of the data cache
+    addressOffset: 0x26c
+    access: write-only
+    fields:
+      WAY: {description: Way, bitOffset: 30, bitWidth: 2}
+      SET: {description: Set, bitOffset: 5, bitWidth: 9}
+  DCCIMVAC: {description: Clean and invalidate the line of the data cache with this address, addressOffset: 0x270, access: write-only}
+  DCCISW:
+    description: Clean and invalidate a line of the data cache
+    addressOffset: 0x274
+    access: write-only
+    fields:
+      WAY: {description: Way, bitOffset: 30, bitWidth: 2}
+      SET: {description: Set, bitOffset: 5, bitWidth: 9}
+  BPIALL: {description: Invalidate the branch predictor, addressOffset: 0x278, access: write-only}
+  ITCMCR:
+    description: Control of the instruction tightly coupled memory
+    addressOffset: 0x290
+    fields:
+      SZ: {description: "Size: 0 for none, otherwise 2 ** (SZ - 1) KB", bitOffset: 3, bitWidth: 4, access: read-only}
+      RETEN: {description: Repeat an access that reports an error, bitOffset: 2, bitWidth: 1}
+      RMW: {description: "Write parts of a word as read, modify and write", bitOffset: 1, bitWidth: 1}
+      EN: {description: Enable it, bitOffset: 0, bitWidth: 1}
+  DTCMCR:
+    description: Control of the data tightly coupled memory
+    addressOffset: 0x294
+    fields:
+      SZ: {description: "Size: 0 for none, otherwise 2 ** (SZ - 1) KB", bitOffset: 3, bitWidth: 4, access: read-only}
+      RETEN: {description: Repeat an access that reports an error, bitOffset: 2, bitWidth: 1}
+      RMW: {description: "Write parts of a word as read, modify and write", bitOffset: 1, bitWidth: 1}
+      EN: {description: Enable it, bitOffset: 0, bitWidth: 1}
+  AHBPCR:
+    description: Control of the AHB peripheral bus
+    addressOffset: 0x298
+    fields:
+      SZ: {description: Size, bitOffset: 1, bitWidth: 3, access: read-only}
+      EN: {description: Enable it, bitOffset: 0, bitWidth: 1}
+  CACR:
+    description: Control of the caches
+    addressOffset: 0x29c
+    fields:
+      FORCEWT: {description: Force write-through in the data cache, bitOffset: 2, bitWidth: 1}
+      ECCDIS: {description: Disable the error correction in the caches, bitOffset: 1, bitWidth: 1}
+      SIWT: {description: Shared memory is write-through cacheable, bitOffset: 0, bitWidth: 1}
+  AHBSCR:
+    description: Control of the AHB slave port
+    addressOffset: 0x2a0
+    fields:
+      INITCOUNT: {description: Initial value of the fairness counter, bitOffset: 11, bitWidth: 5}
+      TPRI: {description: Priority of the exception from which on CTL counts, bitOffset: 2, bitWidth: 9}
+      CTL: {description: Which access goes first, bitOffset: 0, bitWidth: 2}
+  ABFSR:
+    description: Which bus had an imprecise BusFault. Any write clears it
+    addressOffset: 0x2a8
+    fields:
+      AXIMTYPE: {description: Type of the error on the AXI bus, bitOffset: 8, bitWidth: 2, modifiedWriteValues: clear}
+      EPPB: {description: External private peripheral bus, bitOffset: 4, bitWidth: 1, modifiedWriteValues: clear}
+      AXIM: {description: AXI bus, bitOffset: 3, bitWidth: 1, modifiedWriteValues: clear}
+      AHBP: {description: AHB peripheral bus, bitOffset: 2, bitWidth: 1, modifiedWriteValues: clear}
+      DTCM: {description: Data tightly coupled memory, bitOffset: 1, bitWidth: 1, modifiedWriteValues: clear}
+      ITCM: {description: Instruction tightly coupled memory, bitOffset: 0, bitWidth: 1, modifiedWriteValues: clear}

@@ -1,0 +1,27 @@
+# SPDX-License-Identifier: Apache-2.0
+# source: CMSIS_6 of Arm, commit 840f74e17d60, CMSIS/Core/Include/core_cm0plus.h, core_cm4.h and
+#   core_cm7.h.
+# status: unverified
+# owner: Ada-Machine-Org
+_add:
+  TYPE:
+    description: What the chip has
+    addressOffset: 0x0
+    access: read-only
+    fields:
+      IREGION: {description: "Number of regions for instructions, always 0", bitOffset: 16, bitWidth: 8}
+      DREGION: {description: "Number of regions, 0 if there is no MPU", bitOffset: 8, bitWidth: 8}
+      SEPARATE: {description: "1: separate regions for instructions and data", bitOffset: 0, bitWidth: 1}
+  RASR:
+    description: Attributes and size of a region
+    addressOffset: 0x10
+    fields:
+      XN: {description: No instructions from here, bitOffset: 28, bitWidth: 1}
+      AP: {description: Access permissions, bitOffset: 24, bitWidth: 3}
+      TEX: {description: "Type of memory, together with C and B", bitOffset: 19, bitWidth: 3}
+      S: {description: Shareable, bitOffset: 18, bitWidth: 1}
+      C: {description: Cacheable, bitOffset: 17, bitWidth: 1}
+      B: {description: Bufferable, bitOffset: 16, bitWidth: 1}
+      SRD: {description: Eighths of the region that are switched off, bitOffset: 8, bitWidth: 8}
+      SIZE: {description: "Size of 2 ** (SIZE + 1) bytes", bitOffset: 1, bitWidth: 5}
+      ENABLE: {description: Enable the region, bitOffset: 0, bitWidth: 1}

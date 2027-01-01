@@ -44,6 +44,7 @@ VERSION = re.compile(r'(\d{4})\.(0[1-9]|1[0-2])\.(\d{3})')
 REPOSITORY = 'https://github.com/Ada-Machine-Org/ada-machine-svd'
 #  Family -> what the crate is for (at most 72 characters with the text around it), licence and its file
 FAMILIES = {'avr': ('ATmega and ATtiny', 'Apache-2.0', 'LICENSE'),
+            'cortexm': ('Cortex-M0+, M4, M7 and M33', 'Apache-2.0', 'LICENSE'),
             'rp': ('RP2040 and RP2350', 'BSD-3-Clause', 'rp/LICENSE'),
             'stm32': ('STM32F401, F407, F411 and F446', 'Apache-2.0', 'LICENSE')}
 

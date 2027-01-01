@@ -85,6 +85,12 @@ def header(path, chips):
     return out
 
 
+def generated(path):
+    """Whether an import made this file"""
+    with open(path, encoding='utf-8') as f:
+        return any(l.startswith('# Made by tools/') for l in f.readlines()[:2])
+
+
 def run(command):
     try:
         r = subprocess.run(command, capture_output=True, text=True)
@@ -262,14 +268,14 @@ class Family:
             if k[0] != '_' and isinstance(y, dict):
                 interrupts((y.get('_modify') or {}).get('_interrupts'), [before[p] for p in matches(before, k)], f'{k}.')
 
-    def unused(self):
-        """Fragments that no device includes"""
-        used = set()
-        for f in self.devices.values():
+    def users(self):
+        """Fragment -> the devices that include it"""
+        out = {f: set() for f in sorted(glob.glob(f'{self.path}/peripherals/*/*'))}
+        for d, f in self.devices.items():
             for p in load(f).values():
-                if isinstance(p, dict):
-                    used |= {os.path.normpath(f'{os.path.dirname(f)}/{i}') for i in p.get('_include', ())}
-        return sorted(set(glob.glob(f'{self.path}/peripherals/*/*')) - used)
+                for i in p.get('_include', ()) if isinstance(p, dict) else ():
+                    out.setdefault(os.path.normpath(f'{os.path.dirname(f)}/{i}'), set()).add(d)
+        return out
 
 
 def families():
@@ -412,7 +418,11 @@ def check(directory):
         for d, p in f.devices.items():
             if '/additions/' in p:
                 header(p, lambda _, d=d: {d})
-        bad += [f'{os.path.relpath(p, ROOT)}: no device has it' for p in f.unused()]
+        for p, used in f.users().items():
+            if not used:
+                bad.append(f'{os.path.relpath(p, ROOT)}: no device has it')
+            elif not generated(p):
+                header(p, lambda _, used=used: used)
         for d, _, files in os.walk(f.path):
             for n in files:
                 if n == 'interrupts.yaml' and d == f.path:

@@ -1,0 +1,19 @@
+# SPDX-License-Identifier: Apache-2.0
+# source: CMSIS_6 of Arm, commit 840f74e17d60, CMSIS/Core/Include/core_cm4.h. The access of single
+#   fields, what reading and writing changes, and the reset values are from general knowledge of
+#   the Armv7-M Architecture Reference Manual, which was not at hand.
+# status: unverified
+# owner: Ada-Machine-Org
+_add:
+  CCR:
+    description: Configuration
+    addressOffset: 0x14
+    resetValue: 0x200
+    resetMask: 0xffffffff
+    fields:
+      STKALIGN: {description: The stack is aligned to 8 bytes when an exception begins, bitOffset: 9, bitWidth: 1}
+      BFHFNMIGN: {description: HardFault and NMI handlers ignore bus faults of data, bitOffset: 8, bitWidth: 1}
+      DIV_0_TRP: {description: Division by 0 is a UsageFault, bitOffset: 4, bitWidth: 1}
+      UNALIGN_TRP: {description: Unaligned access is a UsageFault, bitOffset: 3, bitWidth: 1}
+      USERSETMPEND: {description: Unprivileged code may write STIR, bitOffset: 1, bitWidth: 1}
+      NONBASETHRDENA: {description: A handler may return to a thread although other exceptions are active, bitOffset: 0, bitWidth: 1}

@@ -1,0 +1,61 @@
+# SPDX-License-Identifier: Apache-2.0
+# source: CMSIS_6 of Arm, commit 840f74e17d60, CMSIS/Core/Include/core_cm0plus.h. The names of the
+#   fields as in the manuals. The access of single fields, what reading and writing changes, and
+#   the reset values are from general knowledge of the Armv6-M Architecture Reference Manual, which
+#   was not at hand.
+# status: unverified
+# owner: Ada-Machine-Org
+_add:
+  ISER[%s]:
+    dim: 1
+    dimIncrement: 0x4
+    dimIndex: "0-0"
+    description: "Set enable, one bit for each interrupt"
+    addressOffset: 0x0
+    resetValue: 0x0
+    resetMask: 0xffffffff
+    fields:
+      SETENA: {description: Writing 1 enables the interrupt. Reads 1 if it is enabled, bitOffset: 0, bitWidth: 32, modifiedWriteValues: oneToSet}
+  ICER[%s]:
+    dim: 1
+    dimIncrement: 0x4
+    dimIndex: "0-0"
+    description: "Clear enable, one bit for each interrupt"
+    addressOffset: 0x80
+    resetValue: 0x0
+    resetMask: 0xffffffff
+    fields:
+      CLRENA: {description: Writing 1 disables the interrupt. Reads 1 if it is enabled, bitOffset: 0, bitWidth: 32, modifiedWriteValues: oneToClear}
+  ISPR[%s]:
+    dim: 1
+    dimIncrement: 0x4
+    dimIndex: "0-0"
+    description: "Set pending, one bit for each interrupt"
+    addressOffset: 0x100
+    resetValue: 0x0
+    resetMask: 0xffffffff
+    fields:
+      SETPEND: {description: Writing 1 makes the interrupt pending. Reads 1 if it is pending, bitOffset: 0, bitWidth: 32, modifiedWriteValues: oneToSet}
+  ICPR[%s]:
+    dim: 1
+    dimIncrement: 0x4
+    dimIndex: "0-0"
+    description: "Clear pending, one bit for each interrupt"
+    addressOffset: 0x180
+    resetValue: 0x0
+    resetMask: 0xffffffff
+    fields:
+      CLRPEND: {description: Writing 1 makes the interrupt no longer pending. Reads 1 if it is pending, bitOffset: 0, bitWidth: 32, modifiedWriteValues: oneToClear}
+  IPR[%s]:
+    dim: 8
+    dimIncrement: 0x4
+    dimIndex: "0-7"
+    description: Priorities of four interrupts. A chip has only the upper bits of each
+    addressOffset: 0x300
+    resetValue: 0x0
+    resetMask: 0xffffffff
+    fields:
+      PRI_N3: {description: "Priority of interrupt 4n + 3", bitOffset: 24, bitWidth: 8}
+      PRI_N2: {description: "Priority of interrupt 4n + 2", bitOffset: 16, bitWidth: 8}
+      PRI_N1: {description: "Priority of interrupt 4n + 1", bitOffset: 8, bitWidth: 8}
+      PRI_N0: {description: Priority of interrupt 4n, bitOffset: 0, bitWidth: 8}
