@@ -228,6 +228,12 @@ def add_register(name, r, pad, size):
     return out
 
 
+def spec(names):
+    """Key that stands for these names, where svdtools looks for them: the brackets of an array are no pattern"""
+    key = ','.join(n.replace('[%s]', '[[]%s]') for n in names)
+    return f'"{key}"' if ',' in key or '[' in key else key
+
+
 def add_values(registers, pad):
     """The lists of values. Registers with the same lists share them"""
     out, same = [], collections.OrderedDict()
@@ -237,10 +243,9 @@ def add_values(registers, pad):
         if v:
             same.setdefault(str(v), (v, []))[1].append(n)
     for lists, names in same.values():
-        key = names[0] if len(names) == 1 else f'"{",".join(names)}"'
-        out.append(f'{pad}{key}:')
+        out.append(f'{pad}{spec(names)}:')
         for n, values in lists.items():
-            out.append(f'{pad}  {n}:')
+            out.append(f'{pad}  {spec([n])}:')
             for usage, one in values.items():
                 more = '' if usage == 'values' else '  '
                 out += [f'{pad}    {usage}:'] if more else []
@@ -273,7 +278,7 @@ def add_parts(parts, irqs, size, pad=''):
         out.append(f'{pad}_clusters:')
         for n, v in lists:
             if v:
-                out += [f'{pad}  {n}:'] + v
+                out += [f'{pad}  {spec([n])}:'] + v
     return out
 
 
@@ -335,7 +340,7 @@ def split(devices, common, licence, tool):
         for (_, *users), keys in together.items():
             regs = {k: content[k, c] for k, c in keys if k != '_interrupts'}
             irqs = next((content[k, c] for k, c in keys if k == '_interrupts'), None)
-            name = next(iter(regs), 'interrupts').lower()
+            name = next(iter(regs), 'interrupts').replace('[%s]', '').lower()
             name = f'{name}-{users[0][0]}' if name in taken else name
             if name in taken:
                 name = f'{name}-{users[0][1].lower()}'

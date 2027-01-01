@@ -1,0 +1,61 @@
+# SPDX-License-Identifier: BSD-3-Clause
+# Made by tools/import_svd.py. Do not edit: corrections go into patches/.
+_add:
+  CRV:
+    description: Counter reload value
+    addressOffset: 0x504
+    resetValue: 0xffffffff
+    fields:
+      CRV: {description: Counter reload value in number of cycles of the 32.768 kHz clock, bitOffset: 0, bitWidth: 32}
+  RREN:
+    description: Enable register for reload request registers
+    addressOffset: 0x508
+    resetValue: 0x1
+    fields:
+      RR0: {description: "Enable or disable RR[0] register", bitOffset: 0, bitWidth: 1}
+      RR1: {description: "Enable or disable RR[1] register", bitOffset: 1, bitWidth: 1}
+      RR2: {description: "Enable or disable RR[2] register", bitOffset: 2, bitWidth: 1}
+      RR3: {description: "Enable or disable RR[3] register", bitOffset: 3, bitWidth: 1}
+      RR4: {description: "Enable or disable RR[4] register", bitOffset: 4, bitWidth: 1}
+      RR5: {description: "Enable or disable RR[5] register", bitOffset: 5, bitWidth: 1}
+      RR6: {description: "Enable or disable RR[6] register", bitOffset: 6, bitWidth: 1}
+      RR7: {description: "Enable or disable RR[7] register", bitOffset: 7, bitWidth: 1}
+  CONFIG:
+    description: Configuration register
+    addressOffset: 0x50c
+    resetValue: 0x1
+    fields:
+      SLEEP: {description: "Configure the watchdog to either be paused, or kept running, while the CPU is sleeping", bitOffset: 0, bitWidth: 1}
+      HALT: {description: "Configure the watchdog to either be paused, or kept running, while the CPU is halted by the debugger", bitOffset: 3, bitWidth: 1}
+RREN:
+  RR0:
+    Disabled: [0, "Disable RR[0] register"]
+    Enabled: [1, "Enable RR[0] register"]
+  RR1:
+    Disabled: [0, "Disable RR[1] register"]
+    Enabled: [1, "Enable RR[1] register"]
+  RR2:
+    Disabled: [0, "Disable RR[2] register"]
+    Enabled: [1, "Enable RR[2] register"]
+  RR3:
+    Disabled: [0, "Disable RR[3] register"]
+    Enabled: [1, "Enable RR[3] register"]
+  RR4:
+    Disabled: [0, "Disable RR[4] register"]
+    Enabled: [1, "Enable RR[4] register"]
+  RR5:
+    Disabled: [0, "Disable RR[5] register"]
+    Enabled: [1, "Enable RR[5] register"]
+  RR6:
+    Disabled: [0, "Disable RR[6] register"]
+    Enabled: [1, "Enable RR[6] register"]
+  RR7:
+    Disabled: [0, "Disable RR[7] register"]
+    Enabled: [1, "Enable RR[7] register"]
+CONFIG:
+  SLEEP:
+    Pause: [0, Pause watchdog while the CPU is sleeping]
+    Run: [1, Keep the watchdog running while the CPU is sleeping]
+  HALT:
+    Pause: [0, Pause watchdog while the CPU is halted by the debugger]
+    Run: [1, Keep the watchdog running while the CPU is halted by the debugger]

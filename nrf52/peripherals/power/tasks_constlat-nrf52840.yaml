@@ -1,0 +1,301 @@
+# SPDX-License-Identifier: BSD-3-Clause
+# Made by tools/import_svd.py. Do not edit: corrections go into patches/.
+_add:
+  TASKS_CONSTLAT:
+    description: Enable Constant Latency mode
+    addressOffset: 0x78
+    access: write-only
+    resetValue: 0x0
+    fields:
+      TASKS_CONSTLAT: {description: Enable Constant Latency mode, bitOffset: 0, bitWidth: 1}
+  TASKS_LOWPWR:
+    description: Enable Low-power mode (variable latency)
+    addressOffset: 0x7c
+    access: write-only
+    resetValue: 0x0
+    fields:
+      TASKS_LOWPWR: {description: Enable Low-power mode (variable latency), bitOffset: 0, bitWidth: 1}
+  EVENTS_POFWARN:
+    description: Power failure warning
+    addressOffset: 0x108
+    resetValue: 0x0
+    fields:
+      EVENTS_POFWARN: {description: Power failure warning, bitOffset: 0, bitWidth: 1}
+  EVENTS_SLEEPENTER:
+    description: CPU entered WFI/WFE sleep
+    addressOffset: 0x114
+    resetValue: 0x0
+    fields:
+      EVENTS_SLEEPENTER: {description: CPU entered WFI/WFE sleep, bitOffset: 0, bitWidth: 1}
+  EVENTS_SLEEPEXIT:
+    description: CPU exited WFI/WFE sleep
+    addressOffset: 0x118
+    resetValue: 0x0
+    fields:
+      EVENTS_SLEEPEXIT: {description: CPU exited WFI/WFE sleep, bitOffset: 0, bitWidth: 1}
+  EVENTS_USBDETECTED:
+    description: Voltage supply detected on VBUS
+    addressOffset: 0x11c
+    resetValue: 0x0
+    fields:
+      EVENTS_USBDETECTED: {description: Voltage supply detected on VBUS, bitOffset: 0, bitWidth: 1}
+  EVENTS_USBREMOVED:
+    description: Voltage supply removed from VBUS
+    addressOffset: 0x120
+    resetValue: 0x0
+    fields:
+      EVENTS_USBREMOVED: {description: Voltage supply removed from VBUS, bitOffset: 0, bitWidth: 1}
+  EVENTS_USBPWRRDY:
+    description: USB 3.3 V supply ready
+    addressOffset: 0x124
+    resetValue: 0x0
+    fields:
+      EVENTS_USBPWRRDY: {description: USB 3.3 V supply ready, bitOffset: 0, bitWidth: 1}
+  INTENSET:
+    description: Enable interrupt
+    addressOffset: 0x304
+    resetValue: 0x0
+    fields:
+      POFWARN: {description: "Write '1' to enable interrupt for event POFWARN", bitOffset: 2, bitWidth: 1}
+      SLEEPENTER: {description: "Write '1' to enable interrupt for event SLEEPENTER", bitOffset: 5, bitWidth: 1}
+      SLEEPEXIT: {description: "Write '1' to enable interrupt for event SLEEPEXIT", bitOffset: 6, bitWidth: 1}
+      USBDETECTED: {description: "Write '1' to enable interrupt for event USBDETECTED", bitOffset: 7, bitWidth: 1}
+      USBREMOVED: {description: "Write '1' to enable interrupt for event USBREMOVED", bitOffset: 8, bitWidth: 1}
+      USBPWRRDY: {description: "Write '1' to enable interrupt for event USBPWRRDY", bitOffset: 9, bitWidth: 1}
+  INTENCLR:
+    description: Disable interrupt
+    addressOffset: 0x308
+    resetValue: 0x0
+    fields:
+      POFWARN: {description: "Write '1' to disable interrupt for event POFWARN", bitOffset: 2, bitWidth: 1}
+      SLEEPENTER: {description: "Write '1' to disable interrupt for event SLEEPENTER", bitOffset: 5, bitWidth: 1}
+      SLEEPEXIT: {description: "Write '1' to disable interrupt for event SLEEPEXIT", bitOffset: 6, bitWidth: 1}
+      USBDETECTED: {description: "Write '1' to disable interrupt for event USBDETECTED", bitOffset: 7, bitWidth: 1}
+      USBREMOVED: {description: "Write '1' to disable interrupt for event USBREMOVED", bitOffset: 8, bitWidth: 1}
+      USBPWRRDY: {description: "Write '1' to disable interrupt for event USBPWRRDY", bitOffset: 9, bitWidth: 1}
+  RESETREAS:
+    description: Reset reason
+    addressOffset: 0x400
+    resetValue: 0x0
+    fields:
+      RESETPIN: {description: Reset from pin-reset detected, bitOffset: 0, bitWidth: 1}
+      DOG: {description: Reset from watchdog detected, bitOffset: 1, bitWidth: 1}
+      SREQ: {description: Reset from soft reset detected, bitOffset: 2, bitWidth: 1}
+      LOCKUP: {description: Reset from CPU lock-up detected, bitOffset: 3, bitWidth: 1}
+      OFF: {description: Reset due to wake up from System OFF mode when wakeup is triggered from DETECT signal from GPIO, bitOffset: 16, bitWidth: 1}
+      LPCOMP: {description: Reset due to wake up from System OFF mode when wakeup is triggered from ANADETECT signal from LPCOMP, bitOffset: 17, bitWidth: 1}
+      DIF: {description: Reset due to wake up from System OFF mode when wakeup is triggered from entering into debug interface mode, bitOffset: 18, bitWidth: 1}
+      NFC: {description: Reset due to wake up from System OFF mode by NFC field detect, bitOffset: 19, bitWidth: 1}
+      VBUS: {description: Reset due to wake up from System OFF mode by VBUS rising into valid range, bitOffset: 20, bitWidth: 1}
+  SYSTEMOFF:
+    description: System OFF register
+    addressOffset: 0x500
+    access: write-only
+    resetValue: 0x0
+    fields:
+      SYSTEMOFF: {description: Enable System OFF mode, bitOffset: 0, bitWidth: 1}
+  POFCON:
+    description: Power-fail comparator configuration
+    addressOffset: 0x510
+    resetValue: 0x0
+    fields:
+      POF: {description: Enable or disable power failure warning, bitOffset: 0, bitWidth: 1}
+      THRESHOLD: {description: Power-fail comparator threshold setting. This setting applies both for normal voltage mode (supply connected to both VDD and VDDH) and high voltage mode (supply connected to VDDH only). Values 0-3 set threshold below 1.7 V and should not be used as brown out detection will be activated before power failure warning on such low voltages., bitOffset: 1, bitWidth: 4}
+      THRESHOLDVDDH: {description: Power-fail comparator threshold setting for high voltage mode (supply connected to VDDH only). This setting does not apply for normal voltage mode (supply connected to both VDD and VDDH)., bitOffset: 8, bitWidth: 4}
+  GPREGRET:
+    description: General purpose retention register
+    addressOffset: 0x51c
+    resetValue: 0x0
+    fields:
+      GPREGRET: {description: General purpose retention register, bitOffset: 0, bitWidth: 8}
+  GPREGRET2:
+    description: General purpose retention register
+    addressOffset: 0x520
+    resetValue: 0x0
+    fields:
+      GPREGRET: {description: General purpose retention register, bitOffset: 0, bitWidth: 8}
+  DCDCEN:
+    description: Enable DC/DC converter for REG1 stage
+    addressOffset: 0x578
+    resetValue: 0x0
+    fields:
+      DCDCEN: {description: Enable DC/DC converter for REG1 stage., bitOffset: 0, bitWidth: 1}
+  DCDCEN0:
+    description: Enable DC/DC converter for REG0 stage
+    addressOffset: 0x580
+    resetValue: 0x0
+    fields:
+      DCDCEN: {description: Enable DC/DC converter for REG0 stage., bitOffset: 0, bitWidth: 1}
+TASKS_CONSTLAT:
+  TASKS_CONSTLAT:
+    Trigger: [1, Trigger task]
+TASKS_LOWPWR:
+  TASKS_LOWPWR:
+    Trigger: [1, Trigger task]
+EVENTS_POFWARN:
+  EVENTS_POFWARN:
+    NotGenerated: [0, Event not generated]
+    Generated: [1, Event generated]
+EVENTS_SLEEPENTER:
+  EVENTS_SLEEPENTER:
+    NotGenerated: [0, Event not generated]
+    Generated: [1, Event generated]
+EVENTS_SLEEPEXIT:
+  EVENTS_SLEEPEXIT:
+    NotGenerated: [0, Event not generated]
+    Generated: [1, Event generated]
+EVENTS_USBDETECTED:
+  EVENTS_USBDETECTED:
+    NotGenerated: [0, Event not generated]
+    Generated: [1, Event generated]
+EVENTS_USBREMOVED:
+  EVENTS_USBREMOVED:
+    NotGenerated: [0, Event not generated]
+    Generated: [1, Event generated]
+EVENTS_USBPWRRDY:
+  EVENTS_USBPWRRDY:
+    NotGenerated: [0, Event not generated]
+    Generated: [1, Event generated]
+INTENSET:
+  POFWARN:
+    _read:
+      Disabled: [0, "Read: Disabled"]
+      Enabled: [1, "Read: Enabled"]
+    _write:
+      Set: [1, Enable]
+  SLEEPENTER:
+    _read:
+      Disabled: [0, "Read: Disabled"]
+      Enabled: [1, "Read: Enabled"]
+    _write:
+      Set: [1, Enable]
+  SLEEPEXIT:
+    _read:
+      Disabled: [0, "Read: Disabled"]
+      Enabled: [1, "Read: Enabled"]
+    _write:
+      Set: [1, Enable]
+  USBDETECTED:
+    _read:
+      Disabled: [0, "Read: Disabled"]
+      Enabled: [1, "Read: Enabled"]
+    _write:
+      Set: [1, Enable]
+  USBREMOVED:
+    _read:
+      Disabled: [0, "Read: Disabled"]
+      Enabled: [1, "Read: Enabled"]
+    _write:
+      Set: [1, Enable]
+  USBPWRRDY:
+    _read:
+      Disabled: [0, "Read: Disabled"]
+      Enabled: [1, "Read: Enabled"]
+    _write:
+      Set: [1, Enable]
+INTENCLR:
+  POFWARN:
+    _read:
+      Disabled: [0, "Read: Disabled"]
+      Enabled: [1, "Read: Enabled"]
+    _write:
+      Clear: [1, Disable]
+  SLEEPENTER:
+    _read:
+      Disabled: [0, "Read: Disabled"]
+      Enabled: [1, "Read: Enabled"]
+    _write:
+      Clear: [1, Disable]
+  SLEEPEXIT:
+    _read:
+      Disabled: [0, "Read: Disabled"]
+      Enabled: [1, "Read: Enabled"]
+    _write:
+      Clear: [1, Disable]
+  USBDETECTED:
+    _read:
+      Disabled: [0, "Read: Disabled"]
+      Enabled: [1, "Read: Enabled"]
+    _write:
+      Clear: [1, Disable]
+  USBREMOVED:
+    _read:
+      Disabled: [0, "Read: Disabled"]
+      Enabled: [1, "Read: Enabled"]
+    _write:
+      Clear: [1, Disable]
+  USBPWRRDY:
+    _read:
+      Disabled: [0, "Read: Disabled"]
+      Enabled: [1, "Read: Enabled"]
+    _write:
+      Clear: [1, Disable]
+RESETREAS:
+  RESETPIN:
+    NotDetected: [0, Not detected]
+    Detected: [1, Detected]
+  DOG:
+    NotDetected: [0, Not detected]
+    Detected: [1, Detected]
+  SREQ:
+    NotDetected: [0, Not detected]
+    Detected: [1, Detected]
+  LOCKUP:
+    NotDetected: [0, Not detected]
+    Detected: [1, Detected]
+  OFF:
+    NotDetected: [0, Not detected]
+    Detected: [1, Detected]
+  LPCOMP:
+    NotDetected: [0, Not detected]
+    Detected: [1, Detected]
+  DIF:
+    NotDetected: [0, Not detected]
+    Detected: [1, Detected]
+  NFC:
+    NotDetected: [0, Not detected]
+    Detected: [1, Detected]
+  VBUS:
+    NotDetected: [0, Not detected]
+    Detected: [1, Detected]
+SYSTEMOFF:
+  SYSTEMOFF:
+    Enter: [1, Enable System OFF mode]
+POFCON:
+  POF:
+    Disabled: [0, Disable]
+    Enabled: [1, Enable]
+  THRESHOLD:
+    V17: [4, Set threshold to 1.7 V]
+    V18: [5, Set threshold to 1.8 V]
+    V19: [6, Set threshold to 1.9 V]
+    V20: [7, Set threshold to 2.0 V]
+    V21: [8, Set threshold to 2.1 V]
+    V22: [9, Set threshold to 2.2 V]
+    V23: [10, Set threshold to 2.3 V]
+    V24: [11, Set threshold to 2.4 V]
+    V25: [12, Set threshold to 2.5 V]
+    V26: [13, Set threshold to 2.6 V]
+    V27: [14, Set threshold to 2.7 V]
+    V28: [15, Set threshold to 2.8 V]
+  THRESHOLDVDDH:
+    V27: [0, Set threshold to 2.7 V]
+    V28: [1, Set threshold to 2.8 V]
+    V29: [2, Set threshold to 2.9 V]
+    V30: [3, Set threshold to 3.0 V]
+    V31: [4, Set threshold to 3.1 V]
+    V32: [5, Set threshold to 3.2 V]
+    V33: [6, Set threshold to 3.3 V]
+    V34: [7, Set threshold to 3.4 V]
+    V35: [8, Set threshold to 3.5 V]
+    V36: [9, Set threshold to 3.6 V]
+    V37: [10, Set threshold to 3.7 V]
+    V38: [11, Set threshold to 3.8 V]
+    V39: [12, Set threshold to 3.9 V]
+    V40: [13, Set threshold to 4.0 V]
+    V41: [14, Set threshold to 4.1 V]
+    V42: [15, Set threshold to 4.2 V]
+"DCDCEN,DCDCEN0":
+  DCDCEN:
+    Disabled: [0, Disable]
+    Enabled: [1, Enable]

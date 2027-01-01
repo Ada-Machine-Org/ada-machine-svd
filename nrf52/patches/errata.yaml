@@ -1,0 +1,28 @@
+# SPDX-License-Identifier: BSD-3-Clause
+# source: nrf52_erratas.h in bsp/stable/mdk/nrf52 of nrfx 4.7.1 (commit 5822caf07442). Nordic has no name and no
+#   description for these addresses, and only reads them. The names are ours. FICR.INFO has the documented PART and
+#   VARIANT, at other addresses and with other values. The reset values are not known.
+# status: unverified
+# owner: Ada-Machine-Org
+# devices: nrf52*
+FICR:
+  _add:
+    ERRATA_PART:
+      description: "Which chip this is, for the workarounds of its errata. Not documented: Nordic uses it only in nrf52_erratas.h, and the name is ours"
+      addressOffset: 0x130
+      access: read-only
+      resetMask: 0x0
+      fields:
+        PART: {description: Chip, bitOffset: 0, bitWidth: 32}
+    ERRATA_VARIANT:
+      description: "Which revision of the chip this is, for the workarounds of its errata. Not documented: Nordic uses it only in nrf52_erratas.h, and the name is ours"
+      addressOffset: 0x134
+      access: read-only
+      resetMask: 0x0
+      fields:
+        VARIANT: {description: Revision, bitOffset: 0, bitWidth: 32}
+  ERRATA_PART:
+    PART:
+      NRF52832: [0x6, nRF52832]
+      NRF52840: [0x8, nRF52840]
+      NRF52833: [0xD, nRF52833]

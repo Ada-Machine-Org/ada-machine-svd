@@ -1,0 +1,131 @@
+# SPDX-License-Identifier: BSD-3-Clause
+# Made by tools/import_svd.py. Do not edit: corrections go into patches/.
+_add:
+  HASH_H[%s]:
+    dim: 8
+    dimIncrement: 0x4
+    description: "Description collection: HASH_H value registers. The initial HASH_H[0] register holds the least significant bits [31:0] of the value."
+    addressOffset: 0x640
+    resetValue: 0x0
+    fields:
+      VALUE: {description: "Write the initial hash value before start of digest operation, and read the final hash value result after the digest operation has been completed.", bitOffset: 0, bitWidth: 32}
+  HASH_PAD_AUTO:
+    description: Configure the HASH engine to automatically pad data at the end of the DMA transfer to complete the digest operation.
+    addressOffset: 0x684
+    access: write-only
+    resetValue: 0x0
+    fields:
+      HWPAD: {description: Enable automatic padding in hardware., bitOffset: 0, bitWidth: 1}
+  HASH_INIT_STATE:
+    description: Configure HASH engine initial state registers.
+    addressOffset: 0x694
+    access: write-only
+    resetValue: 0x0
+    fields:
+      LOAD: {description: Enable loading of data to initial state registers. Digest/IV for HASH/AES_MAC., bitOffset: 0, bitWidth: 1}
+  HASH_VERSION:
+    description: HASH engine HW version
+    addressOffset: 0x7b0
+    access: read-only
+    resetValue: 0x0
+    fields:
+      PATCH: {bitOffset: 0, bitWidth: 8}
+      MINOR_VERSION_NUMBER: {description: Minor version number, bitOffset: 8, bitWidth: 4}
+      MAJOR_VERSION_NUMBER: {description: Major version number, bitOffset: 12, bitWidth: 4}
+  HASH_CONTROL:
+    description: Control the HASH engine behavior.
+    addressOffset: 0x7c0
+    resetValue: 0x0
+    fields:
+      MODE: {description: Select HASH mode to execute, bitOffset: 0, bitWidth: 4}
+  HASH_PAD:
+    description: Enable the hardware padding feature of the HASH engine.
+    addressOffset: 0x7c4
+    resetValue: 0x1
+    fields:
+      ENABLE: {description: Configure hardware padding feature., bitOffset: 0, bitWidth: 1}
+  HASH_PAD_FORCE:
+    description: Force the hardware padding operation to trigger if the input data length is zero bytes.
+    addressOffset: 0x7c8
+    resetValue: 0x0
+    fields:
+      ENABLE: {description: Trigger hardware padding operation., bitOffset: 2, bitWidth: 1}
+  HASH_CUR_LEN_0:
+    description: "Bits [31:0] of the number of bytes that have been digested so far."
+    addressOffset: 0x7cc
+    resetValue: 0x0
+    fields:
+      VALUE: {description: "Bits [31:0] of current length of digested data in bytes.", bitOffset: 0, bitWidth: 32}
+  HASH_CUR_LEN_1:
+    description: "Bits [63:32] of the number of bytes that have been digested so far."
+    addressOffset: 0x7d0
+    resetValue: 0x0
+    fields:
+      VALUE: {description: "Bits [63:32] of current length of digested data in bytes.", bitOffset: 0, bitWidth: 32}
+  HASH_HW_FLAGS:
+    description: Hardware configuration of the HASH engine. Reset value holds the supported features.
+    addressOffset: 0x7dc
+    access: read-only
+    resetValue: 0x12001
+    fields:
+      CW: {description: Indicates the number of concurrent words the hash is using to compute signature., bitOffset: 0, bitWidth: 4}
+      CH: {description: Indicate if Hi adders are present for each Hi value or 1 adder is shared for all Hi., bitOffset: 4, bitWidth: 4}
+      DW: {description: Determine the granularity of word size., bitOffset: 8, bitWidth: 4}
+      SHA_512_EXISTS: {description: "If this flag is set, the engine include SHA-512 support.", bitOffset: 12, bitWidth: 1}
+      PAD_EXISTS: {description: "If this flag is set, the engine include pad block support.", bitOffset: 13, bitWidth: 1}
+      MD5_EXISTS: {description: "If this flag is set, the engine include MD5 support.", bitOffset: 14, bitWidth: 1}
+      HMAC_EXISTS: {description: "If this flag is set, the engine include HMAC support.", bitOffset: 15, bitWidth: 1}
+      SHA_256_EXISTS: {description: "If this flag is set, the engine include SHA-256 support.", bitOffset: 16, bitWidth: 1}
+      HASH_COMPARE_EXISTS: {description: "If this flag is set, the engine include compare digest logic.", bitOffset: 17, bitWidth: 1}
+      DUMP_HASH_TO_DOUT_EXISTS: {description: "If this flag is set, the engine include HASH to DOUT support.", bitOffset: 18, bitWidth: 1}
+  HASH_SW_RESET:
+    description: Reset the HASH engine.
+    addressOffset: 0x7e4
+    access: write-only
+    resetValue: 0x0
+    fields:
+      RESET: {description: Writing any value to this address resets the HASH engine. The reset takes 4 CPU clock cycles to complete., bitOffset: 0, bitWidth: 1}
+  HASH_ENDIANNESS:
+    description: Configure the endianness of HASH data and padding generation.
+    addressOffset: 0x7e8
+    resetValue: 0x1
+    fields:
+      ENDIAN: {description: Endianness of HASH data and padding generation. The default value is little-endian., bitOffset: 0, bitWidth: 1}
+HASH_PAD_AUTO:
+  HWPAD:
+    Disable: [0, Do not enable automatic hardware padding.]
+    Enable: [1, Enable automatic hardware padding.]
+HASH_INIT_STATE:
+  LOAD:
+    Disable: [0, Disable loading of data to initial state registers.]
+    Enable: [1, Enable loading of data to initial state registers.]
+HASH_CONTROL:
+  MODE:
+    SHA1: [1, Select SHA1 mode]
+    SHA256: [2, Select SHA256 mode]
+    SHA224: [10, Select SHA224 mode]
+HASH_PAD:
+  ENABLE:
+    Disable: [0, Disable hardware padding feature.]
+    Enable: [1, Enable hardware padding feature.]
+HASH_PAD_FORCE:
+  ENABLE:
+    Disable: [0, Do not force hardware padding to trigger.]
+    Enable: [1, Force hardware padding to trigger.]
+HASH_HW_FLAGS:
+  CW:
+    One: [1, One concurrent word used by hash during signature generation]
+    Two: [2, Two concurrent words used by hash during signature generation]
+  CH:
+    One: [0, One Hi value is updated at a time.]
+    All: [1, All Hi values are updated at the same time.]
+  DW:
+    V32Bits: [0, "32 bits word data."]
+    V64Bits: [1, "64 bits word data."]
+HASH_SW_RESET:
+  RESET:
+    Enable: [1, Reset HASH engine.]
+HASH_ENDIANNESS:
+  ENDIAN:
+    LittleEndian: [0, Use little-endian format for data and padding]
+    BigEndian: [1, Use big-endian format for data and padding]

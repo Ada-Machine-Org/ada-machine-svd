@@ -1,0 +1,29 @@
+# SPDX-License-Identifier: BSD-3-Clause
+# Made by tools/import_svd.py. Do not edit: corrections go into patches/.
+_add:
+  ENABLE:
+    description: PWM module enable register
+    addressOffset: 0x500
+    resetValue: 0x0
+    fields:
+      ENABLE: {description: Enable or disable PWM module, bitOffset: 0, bitWidth: 1}
+  DECODER:
+    description: Configuration of the decoder
+    addressOffset: 0x510
+    resetValue: 0x0
+    fields:
+      LOAD: {description: How a sequence is read from RAM and spread to the compare register, bitOffset: 0, bitWidth: 2}
+      MODE: {description: Selects source for advancing the active sequence, bitOffset: 8, bitWidth: 1}
+ENABLE:
+  ENABLE:
+    Disabled: [0, Disabled]
+    Enabled: [1, Enable]
+DECODER:
+  LOAD:
+    Common: [0, "1st half word (16-bit) used in all PWM channels 0..3"]
+    Grouped: [1, "1st half word (16-bit) used in channel 0..1; 2nd word in channel 2..3"]
+    Individual: [2, "1st half word (16-bit) in ch.0; 2nd in ch.1; ...; 4th in ch.3"]
+    WaveForm: [3, "1st half word (16-bit) in ch.0; 2nd in ch.1; ...; 4th in COUNTERTOP"]
+  MODE:
+    RefreshCount: [0, "SEQ[n].REFRESH is used to determine loading internal compare registers"]
+    NextStep: [1, NEXTSTEP task causes a new value to be loaded to internal compare registers]

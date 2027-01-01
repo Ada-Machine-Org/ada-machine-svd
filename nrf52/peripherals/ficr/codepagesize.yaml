@@ -1,0 +1,55 @@
+# SPDX-License-Identifier: BSD-3-Clause
+# Made by tools/import_svd.py. Do not edit: corrections go into patches/.
+_add:
+  CODEPAGESIZE:
+    description: Code memory page size
+    addressOffset: 0x10
+    access: read-only
+    resetValue: 0xffffffff
+    fields:
+      CODEPAGESIZE: {description: Code memory page size, bitOffset: 0, bitWidth: 32}
+  CODESIZE:
+    description: Code memory size
+    addressOffset: 0x14
+    access: read-only
+    resetValue: 0xffffffff
+    fields:
+      CODESIZE: {description: Code memory size in number of pages, bitOffset: 0, bitWidth: 32}
+  DEVICEID[%s]:
+    dim: 2
+    dimIncrement: 0x4
+    description: "Description collection: Device identifier"
+    addressOffset: 0x60
+    access: read-only
+    resetValue: 0xffffffff
+    fields:
+      DEVICEID: {description: "64 bit unique device identifier", bitOffset: 0, bitWidth: 32}
+  IR[%s]:
+    dim: 4
+    dimIncrement: 0x4
+    description: "Description collection: Identity Root, word n"
+    addressOffset: 0x90
+    access: read-only
+    resetValue: 0xffffffff
+    fields:
+      IR: {description: "Identity Root, word n", bitOffset: 0, bitWidth: 32}
+  DEVICEADDRTYPE:
+    description: Device address type
+    addressOffset: 0xa0
+    access: read-only
+    resetValue: 0xffffffff
+    fields:
+      DEVICEADDRTYPE: {description: Device address type, bitOffset: 0, bitWidth: 1}
+  DEVICEADDR[%s]:
+    dim: 2
+    dimIncrement: 0x4
+    description: "Description collection: Device address n"
+    addressOffset: 0xa4
+    access: read-only
+    resetValue: 0xffffffff
+    fields:
+      DEVICEADDR: {description: "48 bit device address", bitOffset: 0, bitWidth: 32}
+DEVICEADDRTYPE:
+  DEVICEADDRTYPE:
+    Public: [0, Public address]
+    Random: [1, Random address]

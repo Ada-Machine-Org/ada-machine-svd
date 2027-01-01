@@ -1,0 +1,49 @@
+# SPDX-License-Identifier: BSD-3-Clause
+# source: The SVDs themselves: the only value that these fields have for writing is Set or Clear, or On or Off,
+#   and it is 1. RESETREAS: nrf_power_resetreas_clear in hal/nrf_power.h of nrfx 4.7.1 (commit 5822caf07442) writes
+#   a 1 for each reason to clear. LATCH: "The LATCH register is cleared by writing a '1' to the bit that shall be
+#   cleared", hal/nrf_gpio.h. The SVDs had modifiedWriteValues for some registers, but not for these.
+# status: unverified
+# owner: Ada-Machine-Org
+# devices: nrf52*
+"AAR,CCM,CLOCK,COMP,ECB,EGU0,GPIOTE,I2S,LPCOMP,MWU,NFCT,PDM,POWER,PWM0,QDEC,QSPI,RADIO,RNG,RTC0,SAADC,SPI0,SPIM0,SPIS0,TEMP,TIMER0,TWI0,TWIM0,TWIS0,UART0,UARTE0,USBD,WDT":
+  INTENSET:
+    _modify:
+      "*": {modifiedWriteValues: oneToSet}
+  INTENCLR:
+    _modify:
+      "*": {modifiedWriteValues: oneToClear}
+MWU:
+  "NMIENSET,REGIONENSET":
+    _modify:
+      "*": {modifiedWriteValues: oneToSet}
+  "NMIENCLR,REGIONENCLR":
+    _modify:
+      "*": {modifiedWriteValues: oneToClear}
+P0:
+  LATCH:
+    _modify:
+      "*": {modifiedWriteValues: oneToClear}
+POWER:
+  RESETREAS:
+    _modify:
+      "*": {modifiedWriteValues: oneToClear}
+  _clusters:
+    "RAM[[]%s]":
+      POWERSET:
+        _modify:
+          "*": {modifiedWriteValues: oneToSet}
+      POWERCLR:
+        _modify:
+          "*": {modifiedWriteValues: oneToClear}
+RTC0:
+  EVTENSET:
+    _modify:
+      "*": {modifiedWriteValues: oneToSet}
+  EVTENCLR:
+    _modify:
+      "*": {modifiedWriteValues: oneToClear}
+SPIS0:
+  STATUS:
+    _modify:
+      "*": {modifiedWriteValues: oneToClear}

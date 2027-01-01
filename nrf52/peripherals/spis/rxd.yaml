@@ -1,0 +1,65 @@
+# SPDX-License-Identifier: BSD-3-Clause
+# Made by tools/import_svd.py. Do not edit: corrections go into patches/.
+_add:
+  _clusters:
+    RXD:
+      description: Unspecified
+      addressOffset: 0x534
+      registers:
+        PTR:
+          description: RXD data pointer
+          addressOffset: 0x0
+          fields:
+            PTR: {description: RXD data pointer, bitOffset: 0, bitWidth: 32}
+        MAXCNT:
+          description: Maximum number of bytes in receive buffer
+          addressOffset: 0x4
+          fields:
+            MAXCNT: {description: Maximum number of bytes in receive buffer, bitOffset: 0, bitWidth: 16}
+        AMOUNT:
+          description: Number of bytes received in last granted transaction
+          addressOffset: 0x8
+          access: read-only
+          fields:
+            AMOUNT: {description: Number of bytes received in the last granted transaction, bitOffset: 0, bitWidth: 16}
+        LIST:
+          description: EasyDMA list type
+          addressOffset: 0xc
+          fields:
+            LIST: {description: List type, bitOffset: 0, bitWidth: 2}
+    TXD:
+      description: Unspecified
+      addressOffset: 0x544
+      registers:
+        PTR:
+          description: TXD data pointer
+          addressOffset: 0x0
+          fields:
+            PTR: {description: TXD data pointer, bitOffset: 0, bitWidth: 32}
+        MAXCNT:
+          description: Maximum number of bytes in transmit buffer
+          addressOffset: 0x4
+          fields:
+            MAXCNT: {description: Maximum number of bytes in transmit buffer, bitOffset: 0, bitWidth: 16}
+        AMOUNT:
+          description: Number of bytes transmitted in last granted transaction
+          addressOffset: 0x8
+          access: read-only
+          fields:
+            AMOUNT: {description: Number of bytes transmitted in last granted transaction, bitOffset: 0, bitWidth: 16}
+        LIST:
+          description: EasyDMA list type
+          addressOffset: 0xc
+          fields:
+            LIST: {description: List type, bitOffset: 0, bitWidth: 2}
+_clusters:
+  RXD:
+    LIST:
+      LIST:
+        Disabled: [0, Disable EasyDMA list]
+        ArrayList: [1, Use array list]
+  TXD:
+    LIST:
+      LIST:
+        Disabled: [0, Disable EasyDMA list]
+        ArrayList: [1, Use array list]

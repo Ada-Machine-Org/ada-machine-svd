@@ -1,0 +1,142 @@
+# SPDX-License-Identifier: BSD-3-Clause
+# Made by tools/import_svd.py. Do not edit: corrections go into patches/.
+_add:
+  TASKS_START:
+    description: Start resolving addresses based on IRKs specified in the IRK data structure
+    addressOffset: 0x0
+    access: write-only
+    resetValue: 0x0
+    fields:
+      TASKS_START: {description: Start resolving addresses based on IRKs specified in the IRK data structure, bitOffset: 0, bitWidth: 1}
+  TASKS_STOP:
+    description: Stop resolving addresses
+    addressOffset: 0x8
+    access: write-only
+    resetValue: 0x0
+    fields:
+      TASKS_STOP: {description: Stop resolving addresses, bitOffset: 0, bitWidth: 1}
+  EVENTS_END:
+    description: Address resolution procedure complete
+    addressOffset: 0x100
+    resetValue: 0x0
+    fields:
+      EVENTS_END: {description: Address resolution procedure complete, bitOffset: 0, bitWidth: 1}
+  EVENTS_RESOLVED:
+    description: Address resolved
+    addressOffset: 0x104
+    resetValue: 0x0
+    fields:
+      EVENTS_RESOLVED: {description: Address resolved, bitOffset: 0, bitWidth: 1}
+  EVENTS_NOTRESOLVED:
+    description: Address not resolved
+    addressOffset: 0x108
+    resetValue: 0x0
+    fields:
+      EVENTS_NOTRESOLVED: {description: Address not resolved, bitOffset: 0, bitWidth: 1}
+  INTENSET:
+    description: Enable interrupt
+    addressOffset: 0x304
+    resetValue: 0x0
+    fields:
+      END: {description: "Write '1' to enable interrupt for event END", bitOffset: 0, bitWidth: 1}
+      RESOLVED: {description: "Write '1' to enable interrupt for event RESOLVED", bitOffset: 1, bitWidth: 1}
+      NOTRESOLVED: {description: "Write '1' to enable interrupt for event NOTRESOLVED", bitOffset: 2, bitWidth: 1}
+  INTENCLR:
+    description: Disable interrupt
+    addressOffset: 0x308
+    resetValue: 0x0
+    fields:
+      END: {description: "Write '1' to disable interrupt for event END", bitOffset: 0, bitWidth: 1}
+      RESOLVED: {description: "Write '1' to disable interrupt for event RESOLVED", bitOffset: 1, bitWidth: 1}
+      NOTRESOLVED: {description: "Write '1' to disable interrupt for event NOTRESOLVED", bitOffset: 2, bitWidth: 1}
+  STATUS:
+    description: Resolution status
+    addressOffset: 0x400
+    access: read-only
+    resetValue: 0x0
+    fields:
+      STATUS: {description: The IRK that was used last time an address was resolved, bitOffset: 0, bitWidth: 4}
+  ENABLE:
+    description: Enable AAR
+    addressOffset: 0x500
+    resetValue: 0x0
+    fields:
+      ENABLE: {description: Enable or disable AAR, bitOffset: 0, bitWidth: 2}
+  IRKPTR:
+    description: Pointer to IRK data structure
+    addressOffset: 0x508
+    resetValue: 0x0
+    fields:
+      IRKPTR: {description: Pointer to the IRK data structure, bitOffset: 0, bitWidth: 32}
+  ADDRPTR:
+    description: Pointer to the resolvable address
+    addressOffset: 0x510
+    resetValue: 0x0
+    fields:
+      ADDRPTR: {description: Pointer to the resolvable address (6-bytes), bitOffset: 0, bitWidth: 32}
+  SCRATCHPTR:
+    description: Pointer to data area used for temporary storage
+    addressOffset: 0x514
+    resetValue: 0x0
+    fields:
+      SCRATCHPTR: {description: Pointer to a scratch data area used for temporary storage during resolution. A space of minimum 3 bytes must be reserved., bitOffset: 0, bitWidth: 32}
+TASKS_START:
+  TASKS_START:
+    Trigger: [1, Trigger task]
+TASKS_STOP:
+  TASKS_STOP:
+    Trigger: [1, Trigger task]
+EVENTS_END:
+  EVENTS_END:
+    NotGenerated: [0, Event not generated]
+    Generated: [1, Event generated]
+EVENTS_RESOLVED:
+  EVENTS_RESOLVED:
+    NotGenerated: [0, Event not generated]
+    Generated: [1, Event generated]
+EVENTS_NOTRESOLVED:
+  EVENTS_NOTRESOLVED:
+    NotGenerated: [0, Event not generated]
+    Generated: [1, Event generated]
+INTENSET:
+  END:
+    _read:
+      Disabled: [0, "Read: Disabled"]
+      Enabled: [1, "Read: Enabled"]
+    _write:
+      Set: [1, Enable]
+  RESOLVED:
+    _read:
+      Disabled: [0, "Read: Disabled"]
+      Enabled: [1, "Read: Enabled"]
+    _write:
+      Set: [1, Enable]
+  NOTRESOLVED:
+    _read:
+      Disabled: [0, "Read: Disabled"]
+      Enabled: [1, "Read: Enabled"]
+    _write:
+      Set: [1, Enable]
+INTENCLR:
+  END:
+    _read:
+      Disabled: [0, "Read: Disabled"]
+      Enabled: [1, "Read: Enabled"]
+    _write:
+      Clear: [1, Disable]
+  RESOLVED:
+    _read:
+      Disabled: [0, "Read: Disabled"]
+      Enabled: [1, "Read: Enabled"]
+    _write:
+      Clear: [1, Disable]
+  NOTRESOLVED:
+    _read:
+      Disabled: [0, "Read: Disabled"]
+      Enabled: [1, "Read: Enabled"]
+    _write:
+      Clear: [1, Disable]
+ENABLE:
+  ENABLE:
+    Disabled: [0, Disable]
+    Enabled: [3, Enable]

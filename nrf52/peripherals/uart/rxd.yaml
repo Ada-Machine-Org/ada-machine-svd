@@ -1,0 +1,30 @@
+# SPDX-License-Identifier: BSD-3-Clause
+# Made by tools/import_svd.py. Do not edit: corrections go into patches/.
+_add:
+  RXD:
+    description: RXD register
+    addressOffset: 0x518
+    access: read-only
+    fields:
+      RXD: {description: "RX data received in previous transfers, double buffered", bitOffset: 0, bitWidth: 8, readAction: modifyExternal}
+  CONFIG:
+    description: Configuration of parity and hardware flow control
+    addressOffset: 0x56c
+    fields:
+      HWFC: {description: Hardware flow control, bitOffset: 0, bitWidth: 1}
+      PARITY: {description: Parity, bitOffset: 1, bitWidth: 3}
+      STOP: {description: Stop bits, bitOffset: 4, bitWidth: 1}
+      PARITYTYPE: {description: Even or odd parity type, bitOffset: 8, bitWidth: 1}
+CONFIG:
+  HWFC:
+    Disabled: [0, Disabled]
+    Enabled: [1, Enabled]
+  PARITY:
+    Excluded: [0, Exclude parity bit]
+    Included: [7, Include parity bit]
+  STOP:
+    One: [0, One stop bit]
+    Two: [1, Two stop bits]
+  PARITYTYPE:
+    Even: [0, Even parity]
+    Odd: [1, Odd parity]

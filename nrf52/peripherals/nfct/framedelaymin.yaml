@@ -1,0 +1,30 @@
+# SPDX-License-Identifier: BSD-3-Clause
+# Made by tools/import_svd.py. Do not edit: corrections go into patches/.
+_add:
+  FRAMEDELAYMIN:
+    description: Minimum frame delay
+    addressOffset: 0x504
+    resetValue: 0x480
+    fields:
+      FRAMEDELAYMIN: {description: Minimum frame delay in number of 13.56 MHz clocks, bitOffset: 0, bitWidth: 16}
+  FRAMEDELAYMODE:
+    description: Configuration register for the Frame Delay Timer
+    addressOffset: 0x50c
+    resetValue: 0x1
+    fields:
+      FRAMEDELAYMODE: {description: Configuration register for the Frame Delay Timer, bitOffset: 0, bitWidth: 2}
+  NFCID1_LAST:
+    description: "Last NFCID1 part (4, 7 or 10 bytes ID)"
+    addressOffset: 0x590
+    resetValue: 0x6363
+    fields:
+      NFCID1_Z: {description: NFCID1 byte Z (very last byte sent), bitOffset: 0, bitWidth: 8}
+      NFCID1_Y: {description: NFCID1 byte Y, bitOffset: 8, bitWidth: 8}
+      NFCID1_X: {description: NFCID1 byte X, bitOffset: 16, bitWidth: 8}
+      NFCID1_W: {description: NFCID1 byte W, bitOffset: 24, bitWidth: 8}
+FRAMEDELAYMODE:
+  FRAMEDELAYMODE:
+    FreeRun: [0, Transmission is independent of frame timer and will start when the STARTTX task is triggered. No timeout.]
+    Window: [1, Frame is transmitted between FRAMEDELAYMIN and FRAMEDELAYMAX]
+    ExactVal: [2, Frame is transmitted exactly at FRAMEDELAYMAX]
+    WindowGrid: [3, Frame is transmitted on a bit grid between FRAMEDELAYMIN and FRAMEDELAYMAX]

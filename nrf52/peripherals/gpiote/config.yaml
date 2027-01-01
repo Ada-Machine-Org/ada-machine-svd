@@ -1,0 +1,26 @@
+# SPDX-License-Identifier: BSD-3-Clause
+# Made by tools/import_svd.py. Do not edit: corrections go into patches/.
+_add:
+  CONFIG[%s]:
+    dim: 8
+    dimIncrement: 0x4
+    description: "Description collection: Configuration for OUT[n], SET[n] and CLR[n] tasks and IN[n] event"
+    addressOffset: 0x510
+    fields:
+      MODE: {description: Mode, bitOffset: 0, bitWidth: 2}
+      PSEL: {description: "GPIO number associated with SET[n], CLR[n] and OUT[n] tasks and IN[n] event", bitOffset: 8, bitWidth: 5}
+      POLARITY: {description: "When In task mode: Operation to be performed on output when OUT[n] task is triggered. When In event mode: Operation on input that shall trigger IN[n] event.", bitOffset: 16, bitWidth: 2}
+      OUTINIT: {description: "When in task mode: Initial value of the output when the GPIOTE channel is configured. When in event mode: No effect.", bitOffset: 20, bitWidth: 1}
+"CONFIG[[]%s]":
+  MODE:
+    Disabled: [0, Disabled. Pin specified by PSEL will not be acquired by the GPIOTE module.]
+    Event: [1, Event mode]
+    Task: [3, Task mode]
+  POLARITY:
+    None: [0, "Task mode: No effect on pin from OUT[n] task. Event mode: no IN[n] event generated on pin activity."]
+    LoToHi: [1, "Task mode: Set pin from OUT[n] task. Event mode: Generate IN[n] event when rising edge on pin."]
+    HiToLo: [2, "Task mode: Clear pin from OUT[n] task. Event mode: Generate IN[n] event when falling edge on pin."]
+    Toggle: [3, "Task mode: Toggle pin from OUT[n]. Event mode: Generate IN[n] when any change on pin."]
+  OUTINIT:
+    Low: [0, "Task mode: Initial value of pin before task triggering is low"]
+    High: [1, "Task mode: Initial value of pin before task triggering is high"]

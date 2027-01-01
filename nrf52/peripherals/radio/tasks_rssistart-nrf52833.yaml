@@ -1,0 +1,974 @@
+# SPDX-License-Identifier: BSD-3-Clause
+# Made by tools/import_svd.py. Do not edit: corrections go into patches/.
+_add:
+  _clusters:
+    PSEL:
+      description: Unspecified
+      addressOffset: 0x930
+      registers:
+        DFEGPIO[%s]:
+          dim: 8
+          dimIncrement: 0x4
+          description: "Description collection: Pin select for DFE pin n"
+          addressOffset: 0x0
+          resetValue: 0xffffffff
+          fields:
+            PIN: {description: Pin number, bitOffset: 0, bitWidth: 5}
+            PORT: {description: Port number, bitOffset: 5, bitWidth: 1}
+            CONNECT: {description: Connection, bitOffset: 31, bitWidth: 1}
+    DFEPACKET:
+      description: DFE packet EasyDMA channel
+      addressOffset: 0x950
+      registers:
+        PTR:
+          description: Data pointer
+          addressOffset: 0x0
+          resetValue: 0x0
+          fields:
+            PTR: {description: Data pointer, bitOffset: 0, bitWidth: 32}
+        MAXCNT:
+          description: Maximum number of buffer words to transfer
+          addressOffset: 0x4
+          resetValue: 0x1000
+          fields:
+            MAXCNT: {description: Maximum number of buffer words to transfer, bitOffset: 0, bitWidth: 14}
+        AMOUNT:
+          description: Number of samples transferred in the last transaction
+          addressOffset: 0x8
+          access: read-only
+          fields:
+            AMOUNT: {description: Number of samples transferred in the last transaction, bitOffset: 0, bitWidth: 16}
+  TASKS_RSSISTART:
+    description: Start the RSSI and take one single sample of the receive signal strength
+    addressOffset: 0x14
+    access: write-only
+    fields:
+      TASKS_RSSISTART: {description: Start the RSSI and take one single sample of the receive signal strength, bitOffset: 0, bitWidth: 1}
+  TASKS_EDSTART:
+    description: Start the energy detect measurement used in IEEE 802.15.4 mode
+    addressOffset: 0x24
+    access: write-only
+    fields:
+      TASKS_EDSTART: {description: Start the energy detect measurement used in IEEE 802.15.4 mode, bitOffset: 0, bitWidth: 1}
+  TASKS_EDSTOP:
+    description: Stop the energy detect measurement
+    addressOffset: 0x28
+    access: write-only
+    fields:
+      TASKS_EDSTOP: {description: Stop the energy detect measurement, bitOffset: 0, bitWidth: 1}
+  TASKS_CCASTART:
+    description: Start the clear channel assessment used in IEEE 802.15.4 mode
+    addressOffset: 0x2c
+    access: write-only
+    fields:
+      TASKS_CCASTART: {description: Start the clear channel assessment used in IEEE 802.15.4 mode, bitOffset: 0, bitWidth: 1}
+  TASKS_CCASTOP:
+    description: Stop the clear channel assessment
+    addressOffset: 0x30
+    access: write-only
+    fields:
+      TASKS_CCASTOP: {description: Stop the clear channel assessment, bitOffset: 0, bitWidth: 1}
+  EVENTS_RSSIEND:
+    description: Sampling of receive signal strength complete
+    addressOffset: 0x11c
+    fields:
+      EVENTS_RSSIEND: {description: Sampling of receive signal strength complete, bitOffset: 0, bitWidth: 1}
+  EVENTS_BCMATCH:
+    description: Bit counter reached bit count value
+    addressOffset: 0x128
+    fields:
+      EVENTS_BCMATCH: {description: Bit counter reached bit count value, bitOffset: 0, bitWidth: 1}
+  EVENTS_FRAMESTART:
+    description: IEEE 802.15.4 length field received
+    addressOffset: 0x138
+    fields:
+      EVENTS_FRAMESTART: {description: IEEE 802.15.4 length field received, bitOffset: 0, bitWidth: 1}
+  EVENTS_EDEND:
+    description: Sampling of energy detection complete. A new ED sample is ready for readout from the RADIO.EDSAMPLE register.
+    addressOffset: 0x13c
+    fields:
+      EVENTS_EDEND: {description: Sampling of energy detection complete. A new ED sample is ready for readout from the RADIO.EDSAMPLE register., bitOffset: 0, bitWidth: 1}
+  EVENTS_EDSTOPPED:
+    description: The sampling of energy detection has stopped
+    addressOffset: 0x140
+    fields:
+      EVENTS_EDSTOPPED: {description: The sampling of energy detection has stopped, bitOffset: 0, bitWidth: 1}
+  EVENTS_CCAIDLE:
+    description: "Wireless medium in idle - clear to send"
+    addressOffset: 0x144
+    fields:
+      EVENTS_CCAIDLE: {description: "Wireless medium in idle - clear to send", bitOffset: 0, bitWidth: 1}
+  EVENTS_CCABUSY:
+    description: "Wireless medium busy - do not send"
+    addressOffset: 0x148
+    fields:
+      EVENTS_CCABUSY: {description: "Wireless medium busy - do not send", bitOffset: 0, bitWidth: 1}
+  EVENTS_CCASTOPPED:
+    description: The CCA has stopped
+    addressOffset: 0x14c
+    fields:
+      EVENTS_CCASTOPPED: {description: The CCA has stopped, bitOffset: 0, bitWidth: 1}
+  EVENTS_RATEBOOST:
+    description: "Ble_LR CI field received, receive mode is changed from Ble_LR125Kbit to Ble_LR500Kbit."
+    addressOffset: 0x150
+    fields:
+      EVENTS_RATEBOOST: {description: "Ble_LR CI field received, receive mode is changed from Ble_LR125Kbit to Ble_LR500Kbit.", bitOffset: 0, bitWidth: 1}
+  EVENTS_TXREADY:
+    description: RADIO has ramped up and is ready to be started TX path
+    addressOffset: 0x154
+    fields:
+      EVENTS_TXREADY: {description: RADIO has ramped up and is ready to be started TX path, bitOffset: 0, bitWidth: 1}
+  EVENTS_RXREADY:
+    description: RADIO has ramped up and is ready to be started RX path
+    addressOffset: 0x158
+    fields:
+      EVENTS_RXREADY: {description: RADIO has ramped up and is ready to be started RX path, bitOffset: 0, bitWidth: 1}
+  EVENTS_MHRMATCH:
+    description: MAC header match found
+    addressOffset: 0x15c
+    fields:
+      EVENTS_MHRMATCH: {description: MAC header match found, bitOffset: 0, bitWidth: 1}
+  EVENTS_SYNC:
+    description: Preamble indicator
+    addressOffset: 0x168
+    fields:
+      EVENTS_SYNC: {description: Preamble indicator, bitOffset: 0, bitWidth: 1}
+  EVENTS_PHYEND:
+    description: "Generated when last bit is sent on air, or received from air"
+    addressOffset: 0x16c
+    fields:
+      EVENTS_PHYEND: {description: "Generated when last bit is sent on air, or received from air", bitOffset: 0, bitWidth: 1}
+  EVENTS_CTEPRESENT:
+    description: CTE is present (early warning right after receiving CTEInfo byte)
+    addressOffset: 0x170
+    fields:
+      EVENTS_CTEPRESENT: {description: CTE is present (early warning right after receiving CTEInfo byte), bitOffset: 0, bitWidth: 1}
+  SHORTS:
+    description: Shortcuts between local events and tasks
+    addressOffset: 0x200
+    fields:
+      READY_START: {description: Shortcut between event READY and task START, bitOffset: 0, bitWidth: 1}
+      END_DISABLE: {description: Shortcut between event END and task DISABLE, bitOffset: 1, bitWidth: 1}
+      DISABLED_TXEN: {description: Shortcut between event DISABLED and task TXEN, bitOffset: 2, bitWidth: 1}
+      DISABLED_RXEN: {description: Shortcut between event DISABLED and task RXEN, bitOffset: 3, bitWidth: 1}
+      ADDRESS_RSSISTART: {description: Shortcut between event ADDRESS and task RSSISTART, bitOffset: 4, bitWidth: 1}
+      END_START: {description: Shortcut between event END and task START, bitOffset: 5, bitWidth: 1}
+      ADDRESS_BCSTART: {description: Shortcut between event ADDRESS and task BCSTART, bitOffset: 6, bitWidth: 1}
+      DISABLED_RSSISTOP: {description: Shortcut between event DISABLED and task RSSISTOP, bitOffset: 8, bitWidth: 1}
+      RXREADY_CCASTART: {description: Shortcut between event RXREADY and task CCASTART, bitOffset: 11, bitWidth: 1}
+      CCAIDLE_TXEN: {description: Shortcut between event CCAIDLE and task TXEN, bitOffset: 12, bitWidth: 1}
+      CCABUSY_DISABLE: {description: Shortcut between event CCABUSY and task DISABLE, bitOffset: 13, bitWidth: 1}
+      FRAMESTART_BCSTART: {description: Shortcut between event FRAMESTART and task BCSTART, bitOffset: 14, bitWidth: 1}
+      READY_EDSTART: {description: Shortcut between event READY and task EDSTART, bitOffset: 15, bitWidth: 1}
+      EDEND_DISABLE: {description: Shortcut between event EDEND and task DISABLE, bitOffset: 16, bitWidth: 1}
+      CCAIDLE_STOP: {description: Shortcut between event CCAIDLE and task STOP, bitOffset: 17, bitWidth: 1}
+      TXREADY_START: {description: Shortcut between event TXREADY and task START, bitOffset: 18, bitWidth: 1}
+      RXREADY_START: {description: Shortcut between event RXREADY and task START, bitOffset: 19, bitWidth: 1}
+      PHYEND_DISABLE: {description: Shortcut between event PHYEND and task DISABLE, bitOffset: 20, bitWidth: 1}
+      PHYEND_START: {description: Shortcut between event PHYEND and task START, bitOffset: 21, bitWidth: 1}
+  INTENSET:
+    description: Enable interrupt
+    addressOffset: 0x304
+    fields:
+      READY: {description: "Write '1' to enable interrupt for event READY", bitOffset: 0, bitWidth: 1}
+      ADDRESS: {description: "Write '1' to enable interrupt for event ADDRESS", bitOffset: 1, bitWidth: 1}
+      PAYLOAD: {description: "Write '1' to enable interrupt for event PAYLOAD", bitOffset: 2, bitWidth: 1}
+      END: {description: "Write '1' to enable interrupt for event END", bitOffset: 3, bitWidth: 1}
+      DISABLED: {description: "Write '1' to enable interrupt for event DISABLED", bitOffset: 4, bitWidth: 1}
+      DEVMATCH: {description: "Write '1' to enable interrupt for event DEVMATCH", bitOffset: 5, bitWidth: 1}
+      DEVMISS: {description: "Write '1' to enable interrupt for event DEVMISS", bitOffset: 6, bitWidth: 1}
+      RSSIEND: {description: "Write '1' to enable interrupt for event RSSIEND", bitOffset: 7, bitWidth: 1}
+      BCMATCH: {description: "Write '1' to enable interrupt for event BCMATCH", bitOffset: 10, bitWidth: 1}
+      CRCOK: {description: "Write '1' to enable interrupt for event CRCOK", bitOffset: 12, bitWidth: 1}
+      CRCERROR: {description: "Write '1' to enable interrupt for event CRCERROR", bitOffset: 13, bitWidth: 1}
+      FRAMESTART: {description: "Write '1' to enable interrupt for event FRAMESTART", bitOffset: 14, bitWidth: 1}
+      EDEND: {description: "Write '1' to enable interrupt for event EDEND", bitOffset: 15, bitWidth: 1}
+      EDSTOPPED: {description: "Write '1' to enable interrupt for event EDSTOPPED", bitOffset: 16, bitWidth: 1}
+      CCAIDLE: {description: "Write '1' to enable interrupt for event CCAIDLE", bitOffset: 17, bitWidth: 1}
+      CCABUSY: {description: "Write '1' to enable interrupt for event CCABUSY", bitOffset: 18, bitWidth: 1}
+      CCASTOPPED: {description: "Write '1' to enable interrupt for event CCASTOPPED", bitOffset: 19, bitWidth: 1}
+      RATEBOOST: {description: "Write '1' to enable interrupt for event RATEBOOST", bitOffset: 20, bitWidth: 1}
+      TXREADY: {description: "Write '1' to enable interrupt for event TXREADY", bitOffset: 21, bitWidth: 1}
+      RXREADY: {description: "Write '1' to enable interrupt for event RXREADY", bitOffset: 22, bitWidth: 1}
+      MHRMATCH: {description: "Write '1' to enable interrupt for event MHRMATCH", bitOffset: 23, bitWidth: 1}
+      SYNC: {description: "Write '1' to enable interrupt for event SYNC", bitOffset: 26, bitWidth: 1}
+      PHYEND: {description: "Write '1' to enable interrupt for event PHYEND", bitOffset: 27, bitWidth: 1}
+      CTEPRESENT: {description: "Write '1' to enable interrupt for event CTEPRESENT", bitOffset: 28, bitWidth: 1}
+  INTENCLR:
+    description: Disable interrupt
+    addressOffset: 0x308
+    fields:
+      READY: {description: "Write '1' to disable interrupt for event READY", bitOffset: 0, bitWidth: 1}
+      ADDRESS: {description: "Write '1' to disable interrupt for event ADDRESS", bitOffset: 1, bitWidth: 1}
+      PAYLOAD: {description: "Write '1' to disable interrupt for event PAYLOAD", bitOffset: 2, bitWidth: 1}
+      END: {description: "Write '1' to disable interrupt for event END", bitOffset: 3, bitWidth: 1}
+      DISABLED: {description: "Write '1' to disable interrupt for event DISABLED", bitOffset: 4, bitWidth: 1}
+      DEVMATCH: {description: "Write '1' to disable interrupt for event DEVMATCH", bitOffset: 5, bitWidth: 1}
+      DEVMISS: {description: "Write '1' to disable interrupt for event DEVMISS", bitOffset: 6, bitWidth: 1}
+      RSSIEND: {description: "Write '1' to disable interrupt for event RSSIEND", bitOffset: 7, bitWidth: 1}
+      BCMATCH: {description: "Write '1' to disable interrupt for event BCMATCH", bitOffset: 10, bitWidth: 1}
+      CRCOK: {description: "Write '1' to disable interrupt for event CRCOK", bitOffset: 12, bitWidth: 1}
+      CRCERROR: {description: "Write '1' to disable interrupt for event CRCERROR", bitOffset: 13, bitWidth: 1}
+      FRAMESTART: {description: "Write '1' to disable interrupt for event FRAMESTART", bitOffset: 14, bitWidth: 1}
+      EDEND: {description: "Write '1' to disable interrupt for event EDEND", bitOffset: 15, bitWidth: 1}
+      EDSTOPPED: {description: "Write '1' to disable interrupt for event EDSTOPPED", bitOffset: 16, bitWidth: 1}
+      CCAIDLE: {description: "Write '1' to disable interrupt for event CCAIDLE", bitOffset: 17, bitWidth: 1}
+      CCABUSY: {description: "Write '1' to disable interrupt for event CCABUSY", bitOffset: 18, bitWidth: 1}
+      CCASTOPPED: {description: "Write '1' to disable interrupt for event CCASTOPPED", bitOffset: 19, bitWidth: 1}
+      RATEBOOST: {description: "Write '1' to disable interrupt for event RATEBOOST", bitOffset: 20, bitWidth: 1}
+      TXREADY: {description: "Write '1' to disable interrupt for event TXREADY", bitOffset: 21, bitWidth: 1}
+      RXREADY: {description: "Write '1' to disable interrupt for event RXREADY", bitOffset: 22, bitWidth: 1}
+      MHRMATCH: {description: "Write '1' to disable interrupt for event MHRMATCH", bitOffset: 23, bitWidth: 1}
+      SYNC: {description: "Write '1' to disable interrupt for event SYNC", bitOffset: 26, bitWidth: 1}
+      PHYEND: {description: "Write '1' to disable interrupt for event PHYEND", bitOffset: 27, bitWidth: 1}
+      CTEPRESENT: {description: "Write '1' to disable interrupt for event CTEPRESENT", bitOffset: 28, bitWidth: 1}
+  PDUSTAT:
+    description: Payload status
+    addressOffset: 0x414
+    access: read-only
+    fields:
+      PDUSTAT: {description: Status on payload length vs. PCNF1.MAXLEN, bitOffset: 0, bitWidth: 1}
+      CISTAT: {description: Status on what rate packet is received with in Long Range, bitOffset: 1, bitWidth: 2}
+  CTESTATUS:
+    description: CTEInfo parsed from received packet
+    addressOffset: 0x44c
+    access: read-only
+    fields:
+      CTETIME: {description: CTETime parsed from packet, bitOffset: 0, bitWidth: 5}
+      RFU: {description: RFU parsed from packet, bitOffset: 5, bitWidth: 1}
+      CTETYPE: {description: CTEType parsed from packet, bitOffset: 6, bitWidth: 2}
+  DFESTATUS:
+    description: DFE status information
+    addressOffset: 0x458
+    access: read-only
+    fields:
+      SWITCHINGSTATE: {description: Internal state of switching state machine, bitOffset: 0, bitWidth: 3}
+      SAMPLINGSTATE: {description: Internal state of sampling state machine, bitOffset: 4, bitWidth: 1}
+  FREQUENCY:
+    description: Frequency
+    addressOffset: 0x508
+    resetValue: 0x2
+    fields:
+      FREQUENCY: {description: Radio channel frequency, bitOffset: 0, bitWidth: 7}
+      MAP: {description: Channel map selection, bitOffset: 8, bitWidth: 1}
+  TXPOWER:
+    description: Output power
+    addressOffset: 0x50c
+    fields:
+      TXPOWER: {description: RADIO output power, bitOffset: 0, bitWidth: 8}
+  MODE:
+    description: Data rate and modulation
+    addressOffset: 0x510
+    fields:
+      MODE: {description: Radio data rate and modulation setting. The radio supports frequency-shift keying (FSK) modulation., bitOffset: 0, bitWidth: 4}
+  PCNF0:
+    description: Packet configuration register 0
+    addressOffset: 0x514
+    fields:
+      LFLEN: {description: Length on air of LENGTH field in number of bits, bitOffset: 0, bitWidth: 4}
+      S0LEN: {description: Length on air of S0 field in number of bytes, bitOffset: 8, bitWidth: 1}
+      S1LEN: {description: Length on air of S1 field in number of bits, bitOffset: 16, bitWidth: 4}
+      S1INCL: {description: Include or exclude S1 field in RAM, bitOffset: 20, bitWidth: 1}
+      CILEN: {description: "Length of code indicator - long range", bitOffset: 22, bitWidth: 2}
+      PLEN: {description: "Length of preamble on air. Decision point: TASKS_START task", bitOffset: 24, bitWidth: 2}
+      CRCINC: {description: Indicates if LENGTH field contains CRC or not, bitOffset: 26, bitWidth: 1}
+      TERMLEN: {description: Length of TERM field in Long Range operation, bitOffset: 29, bitWidth: 2}
+  PCNF1:
+    description: Packet configuration register 1
+    addressOffset: 0x518
+    fields:
+      MAXLEN: {description: "Maximum length of packet payload. If the packet payload is larger than MAXLEN, the radio will truncate the payload to MAXLEN.", bitOffset: 0, bitWidth: 8}
+      STATLEN: {description: Static length in number of bytes, bitOffset: 8, bitWidth: 8}
+      BALEN: {description: Base address length in number of bytes, bitOffset: 16, bitWidth: 3}
+      ENDIAN: {description: "On-air endianness of packet, this applies to the S0, LENGTH, S1, and the PAYLOAD fields.", bitOffset: 24, bitWidth: 1}
+      WHITEEN: {description: Enable or disable packet whitening, bitOffset: 25, bitWidth: 1}
+  CRCCNF:
+    description: CRC configuration
+    addressOffset: 0x534
+    fields:
+      LEN: {description: "CRC length in number of bytes For MODE Ble_LR125Kbit and Ble_LR500Kbit, only LEN set to 3 is supported", bitOffset: 0, bitWidth: 2}
+      SKIPADDR: {description: Include or exclude packet address field out of CRC calculation., bitOffset: 8, bitWidth: 2}
+  TIFS:
+    description: Interframe spacing in us
+    addressOffset: 0x544
+    fields:
+      TIFS: {description: Interframe spacing in us., bitOffset: 0, bitWidth: 10}
+  RSSISAMPLE:
+    description: RSSI sample
+    addressOffset: 0x548
+    access: read-only
+    fields:
+      RSSISAMPLE: {description: RSSI sample., bitOffset: 0, bitWidth: 7}
+  DATAWHITEIV:
+    description: Data whitening initial value
+    addressOffset: 0x554
+    resetValue: 0x40
+    fields:
+      DATAWHITEIV: {description: "Data whitening initial value. Bit 6 is hardwired to '1', writing '0' to it has no effect, and it will always be read back and used by the device as '1'.", bitOffset: 0, bitWidth: 7}
+  MHRMATCHCONF:
+    description: Search pattern configuration
+    addressOffset: 0x644
+    fields:
+      MHRMATCHCONF: {description: Search pattern configuration, bitOffset: 0, bitWidth: 32}
+  MHRMATCHMAS:
+    description: Pattern mask
+    addressOffset: 0x648
+    fields:
+      MHRMATCHMAS: {description: Pattern mask, bitOffset: 0, bitWidth: 32}
+  MODECNF0:
+    description: Radio mode configuration register 0
+    addressOffset: 0x650
+    resetValue: 0x200
+    fields:
+      RU: {description: Radio ramp-up time, bitOffset: 0, bitWidth: 1}
+      DTX: {description: Default TX value, bitOffset: 8, bitWidth: 2}
+  EDSAMPLE:
+    description: IEEE 802.15.4 energy detect level
+    addressOffset: 0x668
+    access: read-only
+    resetValue: 0x0
+    fields:
+      EDLVL: {description: IEEE 802.15.4 energy detect level, bitOffset: 0, bitWidth: 8}
+  CCACTRL:
+    description: IEEE 802.15.4 clear channel assessment control
+    addressOffset: 0x66c
+    resetValue: 0x52d0000
+    fields:
+      CCAMODE: {description: CCA mode of operation, bitOffset: 0, bitWidth: 3}
+      CCAEDTHRES: {description: CCA energy busy threshold. Used in all the CCA modes except CarrierMode., bitOffset: 8, bitWidth: 8}
+      CCACORRTHRES: {description: "CCA correlator busy threshold. Only relevant to CarrierMode, CarrierAndEdMode, and CarrierOrEdMode.", bitOffset: 16, bitWidth: 8}
+      CCACORRCNT: {description: Limit for occurances above CCACORRTHRES. When not equal to zero the corrolator based signal detect is enabled., bitOffset: 24, bitWidth: 8}
+  DFEMODE:
+    description: Whether to use Angle-of-Arrival (AOA) or Angle-of-Departure (AOD)
+    addressOffset: 0x900
+    resetValue: 0x0
+    fields:
+      DFEOPMODE: {description: Direction finding operation mode, bitOffset: 0, bitWidth: 2}
+  CTEINLINECONF:
+    description: Configuration for CTE inline mode
+    addressOffset: 0x904
+    resetValue: 0x2800
+    fields:
+      CTEINLINECTRLEN: {description: Enable parsing of CTEInfo from received packet in BLE modes, bitOffset: 0, bitWidth: 1}
+      CTEINFOINS1: {description: CTEInfo is S1 byte or not, bitOffset: 3, bitWidth: 1}
+      CTEERRORHANDLING: {description: Sampling/switching if CRC is not OK, bitOffset: 4, bitWidth: 1}
+      CTETIMEVALIDRANGE: {description: Max range of CTETime, bitOffset: 6, bitWidth: 2}
+      CTEINLINERXMODE1US: {description: Spacing between samples for the samples in the SWITCHING period when CTEINLINEMODE is set., bitOffset: 10, bitWidth: 3}
+      CTEINLINERXMODE2US: {description: Spacing between samples for the samples in the SWITCHING period when CTEINLINEMODE is set., bitOffset: 13, bitWidth: 3}
+      S0CONF: {description: S0 bit pattern to match, bitOffset: 16, bitWidth: 8}
+      S0MASK: {description: S0 bit mask to set which bit to match, bitOffset: 24, bitWidth: 8}
+  DFECTRL1:
+    description: Various configuration for Direction finding
+    addressOffset: 0x910
+    resetValue: 0x23282
+    fields:
+      NUMBEROF8US: {description: Length of the AoA/AoD procedure in number of 8 us units, bitOffset: 0, bitWidth: 6}
+      DFEINEXTENSION: {description: Add CTE extension and do antenna switching/sampling in this extension, bitOffset: 7, bitWidth: 1}
+      TSWITCHSPACING: {description: Interval between every time the antenna is changed in the SWITCHING state, bitOffset: 8, bitWidth: 3}
+      TSAMPLESPACINGREF: {description: Interval between samples in the REFERENCE period, bitOffset: 12, bitWidth: 3}
+      SAMPLETYPE: {description: Whether to sample I/Q or magnitude/phase, bitOffset: 15, bitWidth: 1}
+      TSAMPLESPACING: {description: Interval between samples in the SWITCHING period when CTEINLINECTRLEN is 0, bitOffset: 16, bitWidth: 3}
+      REPEATPATTERN: {description: "Repeat each individual antenna pattern N times sequentially, i.e. P0, P0, P1, P1, P2, P2, P3, P3, etc.", bitOffset: 20, bitWidth: 4}
+      AGCBACKOFFGAIN: {description: Gain will be lowered by the specified number of gain steps at the start of CTE, bitOffset: 24, bitWidth: 4}
+  DFECTRL2:
+    description: Start offset for Direction finding
+    addressOffset: 0x914
+    resetValue: 0x0
+    fields:
+      TSWITCHOFFSET: {description: Signed value offset after the end of the CRC before starting switching in number of 16M cycles, bitOffset: 0, bitWidth: 13}
+      TSAMPLEOFFSET: {description: "Signed value offset before starting sampling in number of 16M cycles relative to the beginning of the REFERENCE state - 12 us after switching start", bitOffset: 16, bitWidth: 12}
+  SWITCHPATTERN:
+    description: GPIO patterns to be used for each antenna
+    addressOffset: 0x928
+    resetValue: 0x0
+    fields:
+      SWITCHPATTERN: {description: Fill array of GPIO patterns for antenna control., bitOffset: 0, bitWidth: 8}
+  CLEARPATTERN:
+    description: Clear the GPIO pattern array for antenna control
+    addressOffset: 0x92c
+    fields:
+      CLEARPATTERN: {description: Clears GPIO pattern array for antenna control, bitOffset: 0, bitWidth: 1, modifiedWriteValues: oneToClear}
+TASKS_RSSISTART:
+  TASKS_RSSISTART:
+    Trigger: [1, Trigger task]
+TASKS_EDSTART:
+  TASKS_EDSTART:
+    Trigger: [1, Trigger task]
+TASKS_EDSTOP:
+  TASKS_EDSTOP:
+    Trigger: [1, Trigger task]
+TASKS_CCASTART:
+  TASKS_CCASTART:
+    Trigger: [1, Trigger task]
+TASKS_CCASTOP:
+  TASKS_CCASTOP:
+    Trigger: [1, Trigger task]
+EVENTS_RSSIEND:
+  EVENTS_RSSIEND:
+    NotGenerated: [0, Event not generated]
+    Generated: [1, Event generated]
+EVENTS_BCMATCH:
+  EVENTS_BCMATCH:
+    NotGenerated: [0, Event not generated]
+    Generated: [1, Event generated]
+EVENTS_FRAMESTART:
+  EVENTS_FRAMESTART:
+    NotGenerated: [0, Event not generated]
+    Generated: [1, Event generated]
+EVENTS_EDEND:
+  EVENTS_EDEND:
+    NotGenerated: [0, Event not generated]
+    Generated: [1, Event generated]
+EVENTS_EDSTOPPED:
+  EVENTS_EDSTOPPED:
+    NotGenerated: [0, Event not generated]
+    Generated: [1, Event generated]
+EVENTS_CCAIDLE:
+  EVENTS_CCAIDLE:
+    NotGenerated: [0, Event not generated]
+    Generated: [1, Event generated]
+EVENTS_CCABUSY:
+  EVENTS_CCABUSY:
+    NotGenerated: [0, Event not generated]
+    Generated: [1, Event generated]
+EVENTS_CCASTOPPED:
+  EVENTS_CCASTOPPED:
+    NotGenerated: [0, Event not generated]
+    Generated: [1, Event generated]
+EVENTS_RATEBOOST:
+  EVENTS_RATEBOOST:
+    NotGenerated: [0, Event not generated]
+    Generated: [1, Event generated]
+EVENTS_TXREADY:
+  EVENTS_TXREADY:
+    NotGenerated: [0, Event not generated]
+    Generated: [1, Event generated]
+EVENTS_RXREADY:
+  EVENTS_RXREADY:
+    NotGenerated: [0, Event not generated]
+    Generated: [1, Event generated]
+EVENTS_MHRMATCH:
+  EVENTS_MHRMATCH:
+    NotGenerated: [0, Event not generated]
+    Generated: [1, Event generated]
+EVENTS_SYNC:
+  EVENTS_SYNC:
+    NotGenerated: [0, Event not generated]
+    Generated: [1, Event generated]
+EVENTS_PHYEND:
+  EVENTS_PHYEND:
+    NotGenerated: [0, Event not generated]
+    Generated: [1, Event generated]
+EVENTS_CTEPRESENT:
+  EVENTS_CTEPRESENT:
+    NotGenerated: [0, Event not generated]
+    Generated: [1, Event generated]
+SHORTS:
+  READY_START:
+    Disabled: [0, Disable shortcut]
+    Enabled: [1, Enable shortcut]
+  END_DISABLE:
+    Disabled: [0, Disable shortcut]
+    Enabled: [1, Enable shortcut]
+  DISABLED_TXEN:
+    Disabled: [0, Disable shortcut]
+    Enabled: [1, Enable shortcut]
+  DISABLED_RXEN:
+    Disabled: [0, Disable shortcut]
+    Enabled: [1, Enable shortcut]
+  ADDRESS_RSSISTART:
+    Disabled: [0, Disable shortcut]
+    Enabled: [1, Enable shortcut]
+  END_START:
+    Disabled: [0, Disable shortcut]
+    Enabled: [1, Enable shortcut]
+  ADDRESS_BCSTART:
+    Disabled: [0, Disable shortcut]
+    Enabled: [1, Enable shortcut]
+  DISABLED_RSSISTOP:
+    Disabled: [0, Disable shortcut]
+    Enabled: [1, Enable shortcut]
+  RXREADY_CCASTART:
+    Disabled: [0, Disable shortcut]
+    Enabled: [1, Enable shortcut]
+  CCAIDLE_TXEN:
+    Disabled: [0, Disable shortcut]
+    Enabled: [1, Enable shortcut]
+  CCABUSY_DISABLE:
+    Disabled: [0, Disable shortcut]
+    Enabled: [1, Enable shortcut]
+  FRAMESTART_BCSTART:
+    Disabled: [0, Disable shortcut]
+    Enabled: [1, Enable shortcut]
+  READY_EDSTART:
+    Disabled: [0, Disable shortcut]
+    Enabled: [1, Enable shortcut]
+  EDEND_DISABLE:
+    Disabled: [0, Disable shortcut]
+    Enabled: [1, Enable shortcut]
+  CCAIDLE_STOP:
+    Disabled: [0, Disable shortcut]
+    Enabled: [1, Enable shortcut]
+  TXREADY_START:
+    Disabled: [0, Disable shortcut]
+    Enabled: [1, Enable shortcut]
+  RXREADY_START:
+    Disabled: [0, Disable shortcut]
+    Enabled: [1, Enable shortcut]
+  PHYEND_DISABLE:
+    Disabled: [0, Disable shortcut]
+    Enabled: [1, Enable shortcut]
+  PHYEND_START:
+    Disabled: [0, Disable shortcut]
+    Enabled: [1, Enable shortcut]
+INTENSET:
+  READY:
+    _read:
+      Disabled: [0, "Read: Disabled"]
+      Enabled: [1, "Read: Enabled"]
+    _write:
+      Set: [1, Enable]
+  ADDRESS:
+    _read:
+      Disabled: [0, "Read: Disabled"]
+      Enabled: [1, "Read: Enabled"]
+    _write:
+      Set: [1, Enable]
+  PAYLOAD:
+    _read:
+      Disabled: [0, "Read: Disabled"]
+      Enabled: [1, "Read: Enabled"]
+    _write:
+      Set: [1, Enable]
+  END:
+    _read:
+      Disabled: [0, "Read: Disabled"]
+      Enabled: [1, "Read: Enabled"]
+    _write:
+      Set: [1, Enable]
+  DISABLED:
+    _read:
+      Disabled: [0, "Read: Disabled"]
+      Enabled: [1, "Read: Enabled"]
+    _write:
+      Set: [1, Enable]
+  DEVMATCH:
+    _read:
+      Disabled: [0, "Read: Disabled"]
+      Enabled: [1, "Read: Enabled"]
+    _write:
+      Set: [1, Enable]
+  DEVMISS:
+    _read:
+      Disabled: [0, "Read: Disabled"]
+      Enabled: [1, "Read: Enabled"]
+    _write:
+      Set: [1, Enable]
+  RSSIEND:
+    _read:
+      Disabled: [0, "Read: Disabled"]
+      Enabled: [1, "Read: Enabled"]
+    _write:
+      Set: [1, Enable]
+  BCMATCH:
+    _read:
+      Disabled: [0, "Read: Disabled"]
+      Enabled: [1, "Read: Enabled"]
+    _write:
+      Set: [1, Enable]
+  CRCOK:
+    _read:
+      Disabled: [0, "Read: Disabled"]
+      Enabled: [1, "Read: Enabled"]
+    _write:
+      Set: [1, Enable]
+  CRCERROR:
+    _read:
+      Disabled: [0, "Read: Disabled"]
+      Enabled: [1, "Read: Enabled"]
+    _write:
+      Set: [1, Enable]
+  FRAMESTART:
+    _read:
+      Disabled: [0, "Read: Disabled"]
+      Enabled: [1, "Read: Enabled"]
+    _write:
+      Set: [1, Enable]
+  EDEND:
+    _read:
+      Disabled: [0, "Read: Disabled"]
+      Enabled: [1, "Read: Enabled"]
+    _write:
+      Set: [1, Enable]
+  EDSTOPPED:
+    _read:
+      Disabled: [0, "Read: Disabled"]
+      Enabled: [1, "Read: Enabled"]
+    _write:
+      Set: [1, Enable]
+  CCAIDLE:
+    _read:
+      Disabled: [0, "Read: Disabled"]
+      Enabled: [1, "Read: Enabled"]
+    _write:
+      Set: [1, Enable]
+  CCABUSY:
+    _read:
+      Disabled: [0, "Read: Disabled"]
+      Enabled: [1, "Read: Enabled"]
+    _write:
+      Set: [1, Enable]
+  CCASTOPPED:
+    _read:
+      Disabled: [0, "Read: Disabled"]
+      Enabled: [1, "Read: Enabled"]
+    _write:
+      Set: [1, Enable]
+  RATEBOOST:
+    _read:
+      Disabled: [0, "Read: Disabled"]
+      Enabled: [1, "Read: Enabled"]
+    _write:
+      Set: [1, Enable]
+  TXREADY:
+    _read:
+      Disabled: [0, "Read: Disabled"]
+      Enabled: [1, "Read: Enabled"]
+    _write:
+      Set: [1, Enable]
+  RXREADY:
+    _read:
+      Disabled: [0, "Read: Disabled"]
+      Enabled: [1, "Read: Enabled"]
+    _write:
+      Set: [1, Enable]
+  MHRMATCH:
+    _read:
+      Disabled: [0, "Read: Disabled"]
+      Enabled: [1, "Read: Enabled"]
+    _write:
+      Set: [1, Enable]
+  SYNC:
+    _read:
+      Disabled: [0, "Read: Disabled"]
+      Enabled: [1, "Read: Enabled"]
+    _write:
+      Set: [1, Enable]
+  PHYEND:
+    _read:
+      Disabled: [0, "Read: Disabled"]
+      Enabled: [1, "Read: Enabled"]
+    _write:
+      Set: [1, Enable]
+  CTEPRESENT:
+    _read:
+      Disabled: [0, "Read: Disabled"]
+      Enabled: [1, "Read: Enabled"]
+    _write:
+      Set: [1, Enable]
+INTENCLR:
+  READY:
+    _read:
+      Disabled: [0, "Read: Disabled"]
+      Enabled: [1, "Read: Enabled"]
+    _write:
+      Clear: [1, Disable]
+  ADDRESS:
+    _read:
+      Disabled: [0, "Read: Disabled"]
+      Enabled: [1, "Read: Enabled"]
+    _write:
+      Clear: [1, Disable]
+  PAYLOAD:
+    _read:
+      Disabled: [0, "Read: Disabled"]
+      Enabled: [1, "Read: Enabled"]
+    _write:
+      Clear: [1, Disable]
+  END:
+    _read:
+      Disabled: [0, "Read: Disabled"]
+      Enabled: [1, "Read: Enabled"]
+    _write:
+      Clear: [1, Disable]
+  DISABLED:
+    _read:
+      Disabled: [0, "Read: Disabled"]
+      Enabled: [1, "Read: Enabled"]
+    _write:
+      Clear: [1, Disable]
+  DEVMATCH:
+    _read:
+      Disabled: [0, "Read: Disabled"]
+      Enabled: [1, "Read: Enabled"]
+    _write:
+      Clear: [1, Disable]
+  DEVMISS:
+    _read:
+      Disabled: [0, "Read: Disabled"]
+      Enabled: [1, "Read: Enabled"]
+    _write:
+      Clear: [1, Disable]
+  RSSIEND:
+    _read:
+      Disabled: [0, "Read: Disabled"]
+      Enabled: [1, "Read: Enabled"]
+    _write:
+      Clear: [1, Disable]
+  BCMATCH:
+    _read:
+      Disabled: [0, "Read: Disabled"]
+      Enabled: [1, "Read: Enabled"]
+    _write:
+      Clear: [1, Disable]
+  CRCOK:
+    _read:
+      Disabled: [0, "Read: Disabled"]
+      Enabled: [1, "Read: Enabled"]
+    _write:
+      Clear: [1, Disable]
+  CRCERROR:
+    _read:
+      Disabled: [0, "Read: Disabled"]
+      Enabled: [1, "Read: Enabled"]
+    _write:
+      Clear: [1, Disable]
+  FRAMESTART:
+    _read:
+      Disabled: [0, "Read: Disabled"]
+      Enabled: [1, "Read: Enabled"]
+    _write:
+      Clear: [1, Disable]
+  EDEND:
+    _read:
+      Disabled: [0, "Read: Disabled"]
+      Enabled: [1, "Read: Enabled"]
+    _write:
+      Clear: [1, Disable]
+  EDSTOPPED:
+    _read:
+      Disabled: [0, "Read: Disabled"]
+      Enabled: [1, "Read: Enabled"]
+    _write:
+      Clear: [1, Disable]
+  CCAIDLE:
+    _read:
+      Disabled: [0, "Read: Disabled"]
+      Enabled: [1, "Read: Enabled"]
+    _write:
+      Clear: [1, Disable]
+  CCABUSY:
+    _read:
+      Disabled: [0, "Read: Disabled"]
+      Enabled: [1, "Read: Enabled"]
+    _write:
+      Clear: [1, Disable]
+  CCASTOPPED:
+    _read:
+      Disabled: [0, "Read: Disabled"]
+      Enabled: [1, "Read: Enabled"]
+    _write:
+      Clear: [1, Disable]
+  RATEBOOST:
+    _read:
+      Disabled: [0, "Read: Disabled"]
+      Enabled: [1, "Read: Enabled"]
+    _write:
+      Clear: [1, Disable]
+  TXREADY:
+    _read:
+      Disabled: [0, "Read: Disabled"]
+      Enabled: [1, "Read: Enabled"]
+    _write:
+      Clear: [1, Disable]
+  RXREADY:
+    _read:
+      Disabled: [0, "Read: Disabled"]
+      Enabled: [1, "Read: Enabled"]
+    _write:
+      Clear: [1, Disable]
+  MHRMATCH:
+    _read:
+      Disabled: [0, "Read: Disabled"]
+      Enabled: [1, "Read: Enabled"]
+    _write:
+      Clear: [1, Disable]
+  SYNC:
+    _read:
+      Disabled: [0, "Read: Disabled"]
+      Enabled: [1, "Read: Enabled"]
+    _write:
+      Clear: [1, Disable]
+  PHYEND:
+    _read:
+      Disabled: [0, "Read: Disabled"]
+      Enabled: [1, "Read: Enabled"]
+    _write:
+      Clear: [1, Disable]
+  CTEPRESENT:
+    _read:
+      Disabled: [0, "Read: Disabled"]
+      Enabled: [1, "Read: Enabled"]
+    _write:
+      Clear: [1, Disable]
+PDUSTAT:
+  PDUSTAT:
+    LessThan: [0, Payload less than PCNF1.MAXLEN]
+    GreaterThan: [1, Payload greater than PCNF1.MAXLEN]
+  CISTAT:
+    LR125kbit: [0, Frame is received at 125 kbps]
+    LR500kbit: [1, Frame is received at 500 kbps]
+DFESTATUS:
+  SWITCHINGSTATE:
+    Idle: [0, Switching state Idle]
+    Offset: [1, Switching state Offset]
+    Guard: [2, Switching state Guard]
+    Ref: [3, Switching state Ref]
+    Switching: [4, Switching state Switching]
+    Ending: [5, Switching state Ending]
+  SAMPLINGSTATE:
+    Idle: [0, Sampling state Idle]
+    Sampling: [1, Sampling state Sampling]
+FREQUENCY:
+  MAP:
+    Default: [0, "Channel map between 2400 MHZ .. 2500 MHz"]
+    Low: [1, "Channel map between 2360 MHZ .. 2460 MHz"]
+TXPOWER:
+  TXPOWER:
+    Pos8dBm: [8, "+8 dBm"]
+    Pos7dBm: [7, "+7 dBm"]
+    Pos6dBm: [6, "+6 dBm"]
+    Pos5dBm: [5, "+5 dBm"]
+    Pos4dBm: [4, "+4 dBm"]
+    Pos3dBm: [3, "+3 dBm"]
+    Pos2dBm: [2, "+2 dBm"]
+    V0dBm: [0, "0 dBm"]
+    Neg4dBm: [252, "-4 dBm"]
+    Neg8dBm: [248, "-8 dBm"]
+    Neg12dBm: [244, "-12 dBm"]
+    Neg16dBm: [240, "-16 dBm"]
+    Neg20dBm: [236, "-20 dBm"]
+    Neg30dBm: [226, "Deprecated enumerator - -40 dBm"]
+    Neg40dBm: [216, "-40 dBm"]
+MODE:
+  MODE:
+    Nrf_1Mbit: [0, "1 Mbps Nordic proprietary radio mode"]
+    Nrf_2Mbit: [1, "2 Mbps Nordic proprietary radio mode"]
+    Ble_1Mbit: [3, "1 Mbps BLE"]
+    Ble_2Mbit: [4, "2 Mbps BLE"]
+    Ble_LR125Kbit: [5, "Long range 125 kbps TX, 125 kbps and 500 kbps RX"]
+    Ble_LR500Kbit: [6, "Long range 500 kbps TX, 125 kbps and 500 kbps RX"]
+    Ieee802154_250Kbit: [15, IEEE 802.15.4-2006 250 kbps]
+PCNF0:
+  S1INCL:
+    Automatic: [0, "Include S1 field in RAM only if S1LEN &gt; 0"]
+    Include: [1, Always include S1 field in RAM independent of S1LEN]
+  PLEN:
+    V8bit: [0, "8-bit preamble"]
+    V16bit: [1, "16-bit preamble"]
+    V32bitZero: [2, "32-bit zero preamble - used for IEEE 802.15.4"]
+    LongRange: [3, "Preamble - used for BLE long range"]
+  CRCINC:
+    Exclude: [0, LENGTH does not contain CRC]
+    Include: [1, LENGTH includes CRC]
+PCNF1:
+  ENDIAN:
+    Little: [0, Least significant bit on air first]
+    Big: [1, Most significant bit on air first]
+  WHITEEN:
+    Disabled: [0, Disable]
+    Enabled: [1, Enable]
+CRCCNF:
+  LEN:
+    Disabled: [0, CRC length is zero and CRC calculation is disabled]
+    One: [1, CRC length is one byte and CRC calculation is enabled]
+    Two: [2, CRC length is two bytes and CRC calculation is enabled]
+    Three: [3, CRC length is three bytes and CRC calculation is enabled]
+  SKIPADDR:
+    Include: [0, CRC calculation includes address field]
+    Skip: [1, CRC calculation does not include address field. The CRC calculation will start at the first byte after the address.]
+    Ieee802154: [2, CRC calculation as per 802.15.4 standard. Starting at first byte after length field.]
+MODECNF0:
+  RU:
+    Default: [0, "Default ramp-up time (tRXEN and tTXEN), compatible with firmware written for nRF51"]
+    Fast: [1, "Fast ramp-up (tRXEN,FAST and tTXEN,FAST), see electrical specifications for more information"]
+  DTX:
+    B1: [0, "Transmit '1'"]
+    B0: [1, "Transmit '0'"]
+    Center: [2, Transmit center frequency]
+CCACTRL:
+  CCAMODE:
+    EdMode: [0, Energy above threshold]
+    CarrierMode: [1, Carrier seen]
+    CarrierAndEdMode: [2, Energy above threshold AND carrier seen]
+    CarrierOrEdMode: [3, Energy above threshold OR carrier seen]
+    EdModeTest1: [4, Energy above threshold test mode that will abort when first ED measurement over threshold is seen. No averaging.]
+DFEMODE:
+  DFEOPMODE:
+    Disabled: [0, Direction finding mode disabled]
+    AoD: [2, Direction finding mode set to AoD]
+    AoA: [3, Direction finding mode set to AoA]
+CTEINLINECONF:
+  CTEINLINECTRLEN:
+    Enabled: [1, Parsing of CTEInfo is enabled]
+    Disabled: [0, Parsing of CTEInfo is disabled]
+  CTEINFOINS1:
+    InS1: [1, CTEInfo is in S1 byte (data PDU)]
+    NotInS1: [0, CTEInfo is NOT in S1 byte (advertising PDU)]
+  CTEERRORHANDLING:
+    "Yes": [1, Sampling and antenna switching also when CRC is not OK]
+    "No": [0, No sampling and antenna switching when CRC is not OK]
+  CTETIMEVALIDRANGE:
+    V20: [0, "20 in 8 us unit (default) Set to 20 if parsed CTETime is larger than 20"]
+    V31: [1, "31 in 8 us unit"]
+    V63: [2, "63 in 8 us unit"]
+  CTEINLINERXMODE1US:
+    V4us: [1, "4 us"]
+    V2us: [2, "2 us"]
+    V1us: [3, "1 us"]
+    V500ns: [4, "0.5 us"]
+    V250ns: [5, "0.25 us"]
+    V125ns: [6, "0.125 us"]
+  CTEINLINERXMODE2US:
+    V4us: [1, "4 us"]
+    V2us: [2, "2 us"]
+    V1us: [3, "1 us"]
+    V500ns: [4, "0.5 us"]
+    V250ns: [5, "0.25 us"]
+    V125ns: [6, "0.125 us"]
+DFECTRL1:
+  DFEINEXTENSION:
+    CRC: [1, AoA/AoD procedure triggered at end of CRC]
+    Payload: [0, Antenna switching/sampling is done in the packet payload]
+  TSWITCHSPACING:
+    V4us: [1, "4 us"]
+    V2us: [2, "2 us"]
+    V1us: [3, "1 us"]
+  TSAMPLESPACINGREF:
+    V4us: [1, "4 us"]
+    V2us: [2, "2 us"]
+    V1us: [3, "1 us"]
+    V500ns: [4, "0.5 us"]
+    V250ns: [5, "0.25 us"]
+    V125ns: [6, "0.125 us"]
+  SAMPLETYPE:
+    IQ: [0, Complex samples in I and Q]
+    MagPhase: [1, Complex samples as magnitude and phase]
+  TSAMPLESPACING:
+    V4us: [1, "4 us"]
+    V2us: [2, "2 us"]
+    V1us: [3, "1 us"]
+    V500ns: [4, "0.5 us"]
+    V250ns: [5, "0.25 us"]
+    V125ns: [6, "0.125 us"]
+  REPEATPATTERN:
+    NoRepeat: [0, Do not repeat (1 time in total)]
+CLEARPATTERN:
+  CLEARPATTERN:
+    Clear: [1, Clear the GPIO pattern]
+_clusters:
+  PSEL:
+    "DFEGPIO[[]%s]":
+      CONNECT:
+        Disconnected: [1, Disconnect]
+        Connected: [0, Connect]

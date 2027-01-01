@@ -1,0 +1,30 @@
+# SPDX-License-Identifier: BSD-3-Clause
+# Made by tools/import_svd.py. Do not edit: corrections go into patches/.
+_add:
+  _clusters:
+    PSEL:
+      description: Unspecified
+      addressOffset: 0x508
+      registers:
+        SCL:
+          description: Pin select for SCL signal
+          addressOffset: 0x0
+          resetValue: 0xffffffff
+          fields:
+            PIN: {description: Pin number, bitOffset: 0, bitWidth: 5}
+            PORT: {description: Port number, bitOffset: 5, bitWidth: 1}
+            CONNECT: {description: Connection, bitOffset: 31, bitWidth: 1}
+        SDA:
+          description: Pin select for SDA signal
+          addressOffset: 0x4
+          resetValue: 0xffffffff
+          fields:
+            PIN: {description: Pin number, bitOffset: 0, bitWidth: 5}
+            PORT: {description: Port number, bitOffset: 5, bitWidth: 1}
+            CONNECT: {description: Connection, bitOffset: 31, bitWidth: 1}
+_clusters:
+  PSEL:
+    "SCL,SDA":
+      CONNECT:
+        Disconnected: [1, Disconnect]
+        Connected: [0, Connect]

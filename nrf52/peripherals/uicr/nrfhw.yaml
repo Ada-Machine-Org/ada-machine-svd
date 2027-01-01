@@ -1,0 +1,40 @@
+# SPDX-License-Identifier: BSD-3-Clause
+# Made by tools/import_svd.py. Do not edit: corrections go into patches/.
+_add:
+  NRFHW[%s]:
+    dim: 12
+    dimIncrement: 0x4
+    description: "Description collection: Reserved for Nordic hardware design"
+    addressOffset: 0x50
+    resetValue: 0xffffffff
+    fields:
+      NRFHW: {description: Reserved for Nordic hardware design, bitOffset: 0, bitWidth: 32}
+  CUSTOMER[%s]:
+    dim: 32
+    dimIncrement: 0x4
+    description: "Description collection: Reserved for customer"
+    addressOffset: 0x80
+    resetValue: 0xffffffff
+    fields:
+      CUSTOMER: {description: Reserved for customer, bitOffset: 0, bitWidth: 32}
+  APPROTECT:
+    description: Access port protection
+    addressOffset: 0x208
+    resetValue: 0xffffffff
+    fields:
+      PALL: {description: Enable or disable access port protection., bitOffset: 0, bitWidth: 8}
+  NFCPINS:
+    description: "Setting of pins dedicated to NFC functionality: NFC antenna or GPIO"
+    addressOffset: 0x20c
+    resetValue: 0xffffffff
+    fields:
+      PROTECT: {description: Setting of pins dedicated to NFC functionality, bitOffset: 0, bitWidth: 1}
+APPROTECT:
+  PALL:
+    Disabled: [255, Hardware disable of access port protection for devices where access port protection is controlled by hardware]
+    HwDisabled: [90, Hardware disable of access port protection for devices where access port protection is controlled by hardware and software]
+    Enabled: [0, Enable]
+NFCPINS:
+  PROTECT:
+    Disabled: [0, Operation as GPIO pins. Same protection as normal GPIO pins.]
+    NFC: [1, Operation as NFC antenna pins. Configures the protection for NFC operation.]

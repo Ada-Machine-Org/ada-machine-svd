@@ -1,0 +1,63 @@
+# SPDX-License-Identifier: BSD-3-Clause
+# Made by tools/import_svd.py. Do not edit: corrections go into patches/.
+_add:
+  _clusters:
+    PSEL:
+      description: Unspecified
+      addressOffset: 0x508
+      registers:
+        SCK:
+          description: Pin select for SCK
+          addressOffset: 0x0
+          resetValue: 0xffffffff
+          fields:
+            PSELSCK: {description: Pin number configuration for SPI SCK signal, bitOffset: 0, bitWidth: 32}
+        MOSI:
+          description: Pin select for MOSI
+          addressOffset: 0x4
+          resetValue: 0xffffffff
+          fields:
+            PSELMOSI: {description: Pin number configuration for SPI MOSI signal, bitOffset: 0, bitWidth: 32}
+        MISO:
+          description: Pin select for MISO
+          addressOffset: 0x8
+          resetValue: 0xffffffff
+          fields:
+            PSELMISO: {description: Pin number configuration for SPI MISO signal, bitOffset: 0, bitWidth: 32}
+  RXD:
+    description: RXD register
+    addressOffset: 0x518
+    access: read-only
+    fields:
+      RXD: {description: RX data received. Double buffered, bitOffset: 0, bitWidth: 8}
+  TXD:
+    description: TXD register
+    addressOffset: 0x51c
+    fields:
+      TXD: {description: TX data to send. Double buffered, bitOffset: 0, bitWidth: 8}
+  FREQUENCY:
+    description: SPI frequency
+    addressOffset: 0x524
+    resetValue: 0x4000000
+    fields:
+      FREQUENCY: {description: SPI master data rate, bitOffset: 0, bitWidth: 32}
+FREQUENCY:
+  FREQUENCY:
+    K125: [33554432, "125 kbps"]
+    K250: [67108864, "250 kbps"]
+    K500: [134217728, "500 kbps"]
+    M1: [268435456, "1 Mbps"]
+    M2: [536870912, "2 Mbps"]
+    M4: [1073741824, "4 Mbps"]
+    M8: [2147483648, "8 Mbps"]
+_clusters:
+  PSEL:
+    SCK:
+      PSELSCK:
+        Disconnected: [4294967295, Disconnect]
+    MOSI:
+      PSELMOSI:
+        Disconnected: [4294967295, Disconnect]
+    MISO:
+      PSELMISO:
+        Disconnected: [4294967295, Disconnect]

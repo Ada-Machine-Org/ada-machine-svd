@@ -1,0 +1,244 @@
+# SPDX-License-Identifier: BSD-3-Clause
+# Made by tools/import_svd.py. Do not edit: corrections go into patches/.
+_add:
+  TASKS_START:
+    description: Start RTC COUNTER
+    addressOffset: 0x0
+    access: write-only
+    resetValue: 0x0
+    fields:
+      TASKS_START: {description: Start RTC COUNTER, bitOffset: 0, bitWidth: 1}
+  TASKS_STOP:
+    description: Stop RTC COUNTER
+    addressOffset: 0x4
+    access: write-only
+    resetValue: 0x0
+    fields:
+      TASKS_STOP: {description: Stop RTC COUNTER, bitOffset: 0, bitWidth: 1}
+  TASKS_CLEAR:
+    description: Clear RTC COUNTER
+    addressOffset: 0x8
+    access: write-only
+    resetValue: 0x0
+    fields:
+      TASKS_CLEAR: {description: Clear RTC COUNTER, bitOffset: 0, bitWidth: 1}
+  TASKS_TRIGOVRFLW:
+    description: Set COUNTER to 0xFFFFF0
+    addressOffset: 0xc
+    access: write-only
+    resetValue: 0x0
+    fields:
+      TASKS_TRIGOVRFLW: {description: Set COUNTER to 0xFFFFF0, bitOffset: 0, bitWidth: 1}
+  EVENTS_TICK:
+    description: Event on COUNTER increment
+    addressOffset: 0x100
+    resetValue: 0x0
+    fields:
+      EVENTS_TICK: {description: Event on COUNTER increment, bitOffset: 0, bitWidth: 1}
+  EVENTS_OVRFLW:
+    description: Event on COUNTER overflow
+    addressOffset: 0x104
+    resetValue: 0x0
+    fields:
+      EVENTS_OVRFLW: {description: Event on COUNTER overflow, bitOffset: 0, bitWidth: 1}
+  EVENTS_COMPARE[%s]:
+    dim: 4
+    dimIncrement: 0x4
+    description: "Description collection: Compare event on CC[n] match"
+    addressOffset: 0x140
+    resetValue: 0x0
+    fields:
+      EVENTS_COMPARE: {description: "Compare event on CC[n] match", bitOffset: 0, bitWidth: 1}
+  INTENSET:
+    description: Enable interrupt
+    addressOffset: 0x304
+    resetValue: 0x0
+    fields:
+      TICK: {description: "Write '1' to enable interrupt for event TICK", bitOffset: 0, bitWidth: 1}
+      OVRFLW: {description: "Write '1' to enable interrupt for event OVRFLW", bitOffset: 1, bitWidth: 1}
+      COMPARE0: {description: "Write '1' to enable interrupt for event COMPARE[0]", bitOffset: 16, bitWidth: 1}
+      COMPARE1: {description: "Write '1' to enable interrupt for event COMPARE[1]", bitOffset: 17, bitWidth: 1}
+      COMPARE2: {description: "Write '1' to enable interrupt for event COMPARE[2]", bitOffset: 18, bitWidth: 1}
+      COMPARE3: {description: "Write '1' to enable interrupt for event COMPARE[3]", bitOffset: 19, bitWidth: 1}
+  INTENCLR:
+    description: Disable interrupt
+    addressOffset: 0x308
+    resetValue: 0x0
+    fields:
+      TICK: {description: "Write '1' to disable interrupt for event TICK", bitOffset: 0, bitWidth: 1}
+      OVRFLW: {description: "Write '1' to disable interrupt for event OVRFLW", bitOffset: 1, bitWidth: 1}
+      COMPARE0: {description: "Write '1' to disable interrupt for event COMPARE[0]", bitOffset: 16, bitWidth: 1}
+      COMPARE1: {description: "Write '1' to disable interrupt for event COMPARE[1]", bitOffset: 17, bitWidth: 1}
+      COMPARE2: {description: "Write '1' to disable interrupt for event COMPARE[2]", bitOffset: 18, bitWidth: 1}
+      COMPARE3: {description: "Write '1' to disable interrupt for event COMPARE[3]", bitOffset: 19, bitWidth: 1}
+  EVTEN:
+    description: Enable or disable event routing
+    addressOffset: 0x340
+    resetValue: 0x0
+    fields:
+      TICK: {description: Enable or disable event routing for event TICK, bitOffset: 0, bitWidth: 1}
+      OVRFLW: {description: Enable or disable event routing for event OVRFLW, bitOffset: 1, bitWidth: 1}
+      COMPARE0: {description: "Enable or disable event routing for event COMPARE[0]", bitOffset: 16, bitWidth: 1}
+      COMPARE1: {description: "Enable or disable event routing for event COMPARE[1]", bitOffset: 17, bitWidth: 1}
+      COMPARE2: {description: "Enable or disable event routing for event COMPARE[2]", bitOffset: 18, bitWidth: 1}
+      COMPARE3: {description: "Enable or disable event routing for event COMPARE[3]", bitOffset: 19, bitWidth: 1}
+  EVTENSET:
+    description: Enable event routing
+    addressOffset: 0x344
+    resetValue: 0x0
+    fields:
+      TICK: {description: "Write '1' to enable event routing for event TICK", bitOffset: 0, bitWidth: 1}
+      OVRFLW: {description: "Write '1' to enable event routing for event OVRFLW", bitOffset: 1, bitWidth: 1}
+      COMPARE0: {description: "Write '1' to enable event routing for event COMPARE[0]", bitOffset: 16, bitWidth: 1}
+      COMPARE1: {description: "Write '1' to enable event routing for event COMPARE[1]", bitOffset: 17, bitWidth: 1}
+      COMPARE2: {description: "Write '1' to enable event routing for event COMPARE[2]", bitOffset: 18, bitWidth: 1}
+      COMPARE3: {description: "Write '1' to enable event routing for event COMPARE[3]", bitOffset: 19, bitWidth: 1}
+  EVTENCLR:
+    description: Disable event routing
+    addressOffset: 0x348
+    resetValue: 0x0
+    fields:
+      TICK: {description: "Write '1' to disable event routing for event TICK", bitOffset: 0, bitWidth: 1}
+      OVRFLW: {description: "Write '1' to disable event routing for event OVRFLW", bitOffset: 1, bitWidth: 1}
+      COMPARE0: {description: "Write '1' to disable event routing for event COMPARE[0]", bitOffset: 16, bitWidth: 1}
+      COMPARE1: {description: "Write '1' to disable event routing for event COMPARE[1]", bitOffset: 17, bitWidth: 1}
+      COMPARE2: {description: "Write '1' to disable event routing for event COMPARE[2]", bitOffset: 18, bitWidth: 1}
+      COMPARE3: {description: "Write '1' to disable event routing for event COMPARE[3]", bitOffset: 19, bitWidth: 1}
+  COUNTER:
+    description: Current COUNTER value
+    addressOffset: 0x504
+    access: read-only
+    resetValue: 0x0
+    fields:
+      COUNTER: {description: Counter value, bitOffset: 0, bitWidth: 24}
+  PRESCALER:
+    description: "12 bit prescaler for COUNTER frequency (32768/(PRESCALER+1)). Must be written when RTC is stopped."
+    addressOffset: 0x508
+    resetValue: 0x0
+    fields:
+      PRESCALER: {description: Prescaler value, bitOffset: 0, bitWidth: 12}
+  CC[%s]:
+    dim: 4
+    dimIncrement: 0x4
+    description: "Description collection: Compare register n"
+    addressOffset: 0x540
+    resetValue: 0x0
+    fields:
+      COMPARE: {description: Compare value, bitOffset: 0, bitWidth: 24}
+TASKS_START:
+  TASKS_START:
+    Trigger: [1, Trigger task]
+TASKS_STOP:
+  TASKS_STOP:
+    Trigger: [1, Trigger task]
+TASKS_CLEAR:
+  TASKS_CLEAR:
+    Trigger: [1, Trigger task]
+TASKS_TRIGOVRFLW:
+  TASKS_TRIGOVRFLW:
+    Trigger: [1, Trigger task]
+EVENTS_TICK:
+  EVENTS_TICK:
+    NotGenerated: [0, Event not generated]
+    Generated: [1, Event generated]
+EVENTS_OVRFLW:
+  EVENTS_OVRFLW:
+    NotGenerated: [0, Event not generated]
+    Generated: [1, Event generated]
+"EVENTS_COMPARE[[]%s]":
+  EVENTS_COMPARE:
+    NotGenerated: [0, Event not generated]
+    Generated: [1, Event generated]
+"INTENSET,EVTENSET":
+  TICK:
+    _read:
+      Disabled: [0, "Read: Disabled"]
+      Enabled: [1, "Read: Enabled"]
+    _write:
+      Set: [1, Enable]
+  OVRFLW:
+    _read:
+      Disabled: [0, "Read: Disabled"]
+      Enabled: [1, "Read: Enabled"]
+    _write:
+      Set: [1, Enable]
+  COMPARE0:
+    _read:
+      Disabled: [0, "Read: Disabled"]
+      Enabled: [1, "Read: Enabled"]
+    _write:
+      Set: [1, Enable]
+  COMPARE1:
+    _read:
+      Disabled: [0, "Read: Disabled"]
+      Enabled: [1, "Read: Enabled"]
+    _write:
+      Set: [1, Enable]
+  COMPARE2:
+    _read:
+      Disabled: [0, "Read: Disabled"]
+      Enabled: [1, "Read: Enabled"]
+    _write:
+      Set: [1, Enable]
+  COMPARE3:
+    _read:
+      Disabled: [0, "Read: Disabled"]
+      Enabled: [1, "Read: Enabled"]
+    _write:
+      Set: [1, Enable]
+"INTENCLR,EVTENCLR":
+  TICK:
+    _read:
+      Disabled: [0, "Read: Disabled"]
+      Enabled: [1, "Read: Enabled"]
+    _write:
+      Clear: [1, Disable]
+  OVRFLW:
+    _read:
+      Disabled: [0, "Read: Disabled"]
+      Enabled: [1, "Read: Enabled"]
+    _write:
+      Clear: [1, Disable]
+  COMPARE0:
+    _read:
+      Disabled: [0, "Read: Disabled"]
+      Enabled: [1, "Read: Enabled"]
+    _write:
+      Clear: [1, Disable]
+  COMPARE1:
+    _read:
+      Disabled: [0, "Read: Disabled"]
+      Enabled: [1, "Read: Enabled"]
+    _write:
+      Clear: [1, Disable]
+  COMPARE2:
+    _read:
+      Disabled: [0, "Read: Disabled"]
+      Enabled: [1, "Read: Enabled"]
+    _write:
+      Clear: [1, Disable]
+  COMPARE3:
+    _read:
+      Disabled: [0, "Read: Disabled"]
+      Enabled: [1, "Read: Enabled"]
+    _write:
+      Clear: [1, Disable]
+EVTEN:
+  TICK:
+    Disabled: [0, Disable]
+    Enabled: [1, Enable]
+  OVRFLW:
+    Disabled: [0, Disable]
+    Enabled: [1, Enable]
+  COMPARE0:
+    Disabled: [0, Disable]
+    Enabled: [1, Enable]
+  COMPARE1:
+    Disabled: [0, Disable]
+    Enabled: [1, Enable]
+  COMPARE2:
+    Disabled: [0, Disable]
+    Enabled: [1, Enable]
+  COMPARE3:
+    Disabled: [0, Disable]
+    Enabled: [1, Enable]

@@ -1,0 +1,54 @@
+# SPDX-License-Identifier: BSD-3-Clause
+# Made by tools/import_svd.py. Do not edit: corrections go into patches/.
+_add:
+  NRFFW[%s]:
+    dim: 13
+    dimIncrement: 0x4
+    description: "Description collection: Reserved for Nordic firmware design"
+    addressOffset: 0x14
+    resetValue: 0xffffffff
+    fields:
+      NRFFW: {description: Reserved for Nordic firmware design, bitOffset: 0, bitWidth: 32}
+  PSELRESET[%s]:
+    dim: 2
+    dimIncrement: 0x4
+    description: "Description collection: Mapping of the nRESET function (see POWER chapter for details)"
+    addressOffset: 0x200
+    resetValue: 0xffffffff
+    fields:
+      PIN: {description: GPIO pin number onto which nRESET is exposed, bitOffset: 0, bitWidth: 5}
+      PORT: {description: Port number onto which nRESET is exposed, bitOffset: 5, bitWidth: 1}
+      CONNECT: {description: Connection, bitOffset: 31, bitWidth: 1}
+  DEBUGCTRL:
+    description: Processor debug control
+    addressOffset: 0x210
+    resetValue: 0xffffffff
+    fields:
+      CPUNIDEN: {description: Configure CPU non-intrusive debug features, bitOffset: 0, bitWidth: 8}
+      CPUFPBEN: {description: Configure CPU flash patch and breakpoint (FPB) unit behavior, bitOffset: 8, bitWidth: 8}
+  REGOUT0:
+    description: "Output voltage from REG0 regulator stage. The maximum output voltage from this stage is given as VDDH - V_VDDH-VDD."
+    addressOffset: 0x304
+    resetValue: 0xffffffff
+    fields:
+      VOUT: {description: Output voltage from REG0 regulator stage., bitOffset: 0, bitWidth: 3}
+"PSELRESET[[]%s]":
+  CONNECT:
+    Disconnected: [1, Disconnect]
+    Connected: [0, Connect]
+DEBUGCTRL:
+  CPUNIDEN:
+    Enabled: [255, Enable CPU ITM and ETM functionality (default behavior)]
+    Disabled: [0, Disable CPU ITM and ETM functionality]
+  CPUFPBEN:
+    Enabled: [255, Enable CPU FPB unit (default behavior)]
+    Disabled: [0, Disable CPU FPB unit. Writes into the FPB registers will be ignored.]
+REGOUT0:
+  VOUT:
+    V1V8: [0, "1.8 V"]
+    V2V1: [1, "2.1 V"]
+    V2V4: [2, "2.4 V"]
+    V2V7: [3, "2.7 V"]
+    V3V0: [4, "3.0 V"]
+    V3V3: [5, "3.3 V"]
+    DEFAULT: [7, "Default voltage: 1.8 V"]

@@ -1,0 +1,24 @@
+# SPDX-License-Identifier: BSD-3-Clause
+# Made by tools/import_svd.py. Do not edit: corrections go into patches/.
+_add:
+  NRFFW[%s]:
+    dim: 15
+    dimIncrement: 0x4
+    description: "Description collection: Reserved for Nordic firmware design"
+    addressOffset: 0x14
+    resetValue: 0xffffffff
+    fields:
+      NRFFW: {description: Reserved for Nordic firmware design, bitOffset: 0, bitWidth: 32}
+  PSELRESET[%s]:
+    dim: 2
+    dimIncrement: 0x4
+    description: "Description collection: Mapping of the nRESET function (see POWER chapter for details)"
+    addressOffset: 0x200
+    resetValue: 0xffffffff
+    fields:
+      PIN: {description: GPIO number P0.n onto which Reset is exposed, bitOffset: 0, bitWidth: 6}
+      CONNECT: {description: Connection, bitOffset: 31, bitWidth: 1}
+"PSELRESET[[]%s]":
+  CONNECT:
+    Disconnected: [1, Disconnect]
+    Connected: [0, Connect]

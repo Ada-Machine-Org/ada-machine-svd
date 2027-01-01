@@ -1,0 +1,74 @@
+# SPDX-License-Identifier: BSD-3-Clause
+# Made by tools/import_svd.py. Do not edit: corrections go into patches/.
+_add:
+  TASKS_CTSTART:
+    description: Start calibration timer
+    addressOffset: 0x14
+    access: write-only
+    fields:
+      TASKS_CTSTART: {description: Start calibration timer, bitOffset: 0, bitWidth: 1}
+  TASKS_CTSTOP:
+    description: Stop calibration timer
+    addressOffset: 0x18
+    access: write-only
+    fields:
+      TASKS_CTSTOP: {description: Stop calibration timer, bitOffset: 0, bitWidth: 1}
+  EVENTS_LFCLKSTARTED:
+    description: LFCLK started
+    addressOffset: 0x104
+    fields:
+      EVENTS_LFCLKSTARTED: {description: LFCLK started, bitOffset: 0, bitWidth: 1}
+  EVENTS_CTTO:
+    description: Calibration timer timeout
+    addressOffset: 0x110
+    fields:
+      EVENTS_CTTO: {description: Calibration timer timeout, bitOffset: 0, bitWidth: 1}
+  HFCLKRUN:
+    description: Status indicating that HFCLKSTART task has been triggered
+    addressOffset: 0x408
+    access: read-only
+    fields:
+      STATUS: {description: HFCLKSTART task triggered or not, bitOffset: 0, bitWidth: 1}
+  HFCLKSTAT:
+    description: HFCLK status
+    addressOffset: 0x40c
+    access: read-only
+    fields:
+      SRC: {description: Source of HFCLK, bitOffset: 0, bitWidth: 1}
+      STATE: {description: HFCLK state, bitOffset: 16, bitWidth: 1}
+  LFCLKRUN:
+    description: Status indicating that LFCLKSTART task has been triggered
+    addressOffset: 0x414
+    access: read-only
+    fields:
+      STATUS: {description: LFCLKSTART task triggered or not, bitOffset: 0, bitWidth: 1}
+  CTIV:
+    description: Calibration timer interval
+    addressOffset: 0x538
+    fields:
+      CTIV: {description: "Calibration timer interval in multiple of 0.25 seconds. Range: 0.25 seconds to 31.75 seconds.", bitOffset: 0, bitWidth: 7}
+TASKS_CTSTART:
+  TASKS_CTSTART:
+    Trigger: [1, Trigger task]
+TASKS_CTSTOP:
+  TASKS_CTSTOP:
+    Trigger: [1, Trigger task]
+EVENTS_LFCLKSTARTED:
+  EVENTS_LFCLKSTARTED:
+    NotGenerated: [0, Event not generated]
+    Generated: [1, Event generated]
+EVENTS_CTTO:
+  EVENTS_CTTO:
+    NotGenerated: [0, Event not generated]
+    Generated: [1, Event generated]
+"HFCLKRUN,LFCLKRUN":
+  STATUS:
+    NotTriggered: [0, Task not triggered]
+    Triggered: [1, Task triggered]
+HFCLKSTAT:
+  SRC:
+    RC: [0, "64 MHz internal oscillator (HFINT)"]
+    Xtal: [1, "64 MHz crystal oscillator (HFXO)"]
+  STATE:
+    NotRunning: [0, HFCLK not running]
+    Running: [1, HFCLK running]

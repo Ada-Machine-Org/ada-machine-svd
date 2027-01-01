@@ -1,0 +1,267 @@
+# SPDX-License-Identifier: BSD-3-Clause
+# Made by tools/import_svd.py. Do not edit: corrections go into patches/.
+_add:
+  _clusters:
+    EVENTS_CH[%s]:
+      description: Peripheral events.
+      addressOffset: 0x118
+      dim: 8
+      dimIncrement: 0x8
+      registers:
+        LIMITH:
+          description: "Description cluster: Last results is equal or above CH[n].LIMIT.HIGH"
+          addressOffset: 0x0
+          fields:
+            LIMITH: {description: "Last results is equal or above CH[n].LIMIT.HIGH", bitOffset: 0, bitWidth: 1}
+        LIMITL:
+          description: "Description cluster: Last results is equal or below CH[n].LIMIT.LOW"
+          addressOffset: 0x4
+          fields:
+            LIMITL: {description: "Last results is equal or below CH[n].LIMIT.LOW", bitOffset: 0, bitWidth: 1}
+    CH[%s]:
+      description: Unspecified
+      addressOffset: 0x510
+      dim: 8
+      dimIncrement: 0x10
+      registers:
+        PSELP:
+          description: "Description cluster: Input positive pin selection for CH[n]"
+          addressOffset: 0x0
+          resetValue: 0x0
+          fields:
+            PSELP: {description: Analog positive input channel, bitOffset: 0, bitWidth: 5}
+        PSELN:
+          description: "Description cluster: Input negative pin selection for CH[n]"
+          addressOffset: 0x4
+          resetValue: 0x0
+          fields:
+            PSELN: {description: "Analog negative input, enables differential channel", bitOffset: 0, bitWidth: 5}
+        CONFIG:
+          description: "Description cluster: Input configuration for CH[n]"
+          addressOffset: 0x8
+          resetValue: 0x20000
+          fields:
+            RESP: {description: Positive channel resistor control, bitOffset: 0, bitWidth: 2}
+            RESN: {description: Negative channel resistor control, bitOffset: 4, bitWidth: 2}
+            GAIN: {description: Gain control, bitOffset: 8, bitWidth: 3}
+            REFSEL: {description: Reference control, bitOffset: 12, bitWidth: 1}
+            TACQ: {description: "Acquisition time, the time the ADC uses to sample the input voltage", bitOffset: 16, bitWidth: 3}
+            MODE: {description: Enable differential mode, bitOffset: 20, bitWidth: 1}
+            BURST: {description: Enable burst mode, bitOffset: 24, bitWidth: 1}
+        LIMIT:
+          description: "Description cluster: High/low limits for event monitoring a channel"
+          addressOffset: 0xc
+          resetValue: 0x7fff8000
+          fields:
+            LOW: {description: Low level limit, bitOffset: 0, bitWidth: 16}
+            HIGH: {description: High level limit, bitOffset: 16, bitWidth: 16}
+    RESULT:
+      description: RESULT EasyDMA channel
+      addressOffset: 0x62c
+      registers:
+        PTR:
+          description: Data pointer
+          addressOffset: 0x0
+          fields:
+            PTR: {description: Data pointer, bitOffset: 0, bitWidth: 32}
+        MAXCNT:
+          description: Maximum number of buffer words to transfer
+          addressOffset: 0x4
+          fields:
+            MAXCNT: {description: Maximum number of buffer words to transfer, bitOffset: 0, bitWidth: 15}
+        AMOUNT:
+          description: Number of buffer words transferred since last START
+          addressOffset: 0x8
+          access: read-only
+          fields:
+            AMOUNT: {description: Number of buffer words transferred since last START. This register can be read after an END or STOPPED event., bitOffset: 0, bitWidth: 15}
+  TASKS_START:
+    description: Start the ADC and prepare the result buffer in RAM
+    addressOffset: 0x0
+    access: write-only
+    fields:
+      TASKS_START: {description: Start the ADC and prepare the result buffer in RAM, bitOffset: 0, bitWidth: 1}
+  TASKS_SAMPLE:
+    description: "Take one ADC sample, if scan is enabled all channels are sampled"
+    addressOffset: 0x4
+    access: write-only
+    fields:
+      TASKS_SAMPLE: {description: "Take one ADC sample, if scan is enabled all channels are sampled", bitOffset: 0, bitWidth: 1}
+  TASKS_STOP:
+    description: Stop the ADC and terminate any on-going conversion
+    addressOffset: 0x8
+    access: write-only
+    fields:
+      TASKS_STOP: {description: Stop the ADC and terminate any on-going conversion, bitOffset: 0, bitWidth: 1}
+  EVENTS_STARTED:
+    description: The ADC has started
+    addressOffset: 0x100
+    fields:
+      EVENTS_STARTED: {description: The ADC has started, bitOffset: 0, bitWidth: 1}
+  EVENTS_END:
+    description: The ADC has filled up the Result buffer
+    addressOffset: 0x104
+    fields:
+      EVENTS_END: {description: The ADC has filled up the Result buffer, bitOffset: 0, bitWidth: 1}
+  EVENTS_DONE:
+    description: "A conversion task has been completed. Depending on the mode, multiple conversions might be needed for a result to be transferred to RAM."
+    addressOffset: 0x108
+    fields:
+      EVENTS_DONE: {description: "A conversion task has been completed. Depending on the mode, multiple conversions might be needed for a result to be transferred to RAM.", bitOffset: 0, bitWidth: 1}
+  EVENTS_RESULTDONE:
+    description: A result is ready to get transferred to RAM.
+    addressOffset: 0x10c
+    fields:
+      EVENTS_RESULTDONE: {description: A result is ready to get transferred to RAM., bitOffset: 0, bitWidth: 1}
+  EVENTS_STOPPED:
+    description: The ADC has stopped
+    addressOffset: 0x114
+    fields:
+      EVENTS_STOPPED: {description: The ADC has stopped, bitOffset: 0, bitWidth: 1}
+  STATUS:
+    description: Status
+    addressOffset: 0x400
+    access: read-only
+    fields:
+      STATUS: {description: Status, bitOffset: 0, bitWidth: 1}
+  ENABLE:
+    description: Enable or disable ADC
+    addressOffset: 0x500
+    fields:
+      ENABLE: {description: Enable or disable ADC, bitOffset: 0, bitWidth: 1}
+  RESOLUTION:
+    description: Resolution configuration
+    addressOffset: 0x5f0
+    resetValue: 0x1
+    fields:
+      VAL: {description: Set the resolution, bitOffset: 0, bitWidth: 3}
+  OVERSAMPLE:
+    description: "Oversampling configuration. OVERSAMPLE should not be combined with SCAN. The RESOLUTION is applied before averaging, thus for high OVERSAMPLE a higher RESOLUTION should be used."
+    addressOffset: 0x5f4
+    fields:
+      OVERSAMPLE: {description: Oversample control, bitOffset: 0, bitWidth: 4}
+TASKS_START:
+  TASKS_START:
+    Trigger: [1, Trigger task]
+TASKS_SAMPLE:
+  TASKS_SAMPLE:
+    Trigger: [1, Trigger task]
+TASKS_STOP:
+  TASKS_STOP:
+    Trigger: [1, Trigger task]
+EVENTS_STARTED:
+  EVENTS_STARTED:
+    NotGenerated: [0, Event not generated]
+    Generated: [1, Event generated]
+EVENTS_END:
+  EVENTS_END:
+    NotGenerated: [0, Event not generated]
+    Generated: [1, Event generated]
+EVENTS_DONE:
+  EVENTS_DONE:
+    NotGenerated: [0, Event not generated]
+    Generated: [1, Event generated]
+EVENTS_RESULTDONE:
+  EVENTS_RESULTDONE:
+    NotGenerated: [0, Event not generated]
+    Generated: [1, Event generated]
+EVENTS_STOPPED:
+  EVENTS_STOPPED:
+    NotGenerated: [0, Event not generated]
+    Generated: [1, Event generated]
+STATUS:
+  STATUS:
+    Ready: [0, ADC is ready. No on-going conversion.]
+    Busy: [1, ADC is busy. Conversion in progress.]
+ENABLE:
+  ENABLE:
+    Disabled: [0, Disable ADC]
+    Enabled: [1, Enable ADC]
+RESOLUTION:
+  VAL:
+    V8bit: [0, "8 bit"]
+    V10bit: [1, "10 bit"]
+    V12bit: [2, "12 bit"]
+    V14bit: [3, "14 bit"]
+OVERSAMPLE:
+  OVERSAMPLE:
+    Bypass: [0, Bypass oversampling]
+    Over2x: [1, Oversample 2x]
+    Over4x: [2, Oversample 4x]
+    Over8x: [3, Oversample 8x]
+    Over16x: [4, Oversample 16x]
+    Over32x: [5, Oversample 32x]
+    Over64x: [6, Oversample 64x]
+    Over128x: [7, Oversample 128x]
+    Over256x: [8, Oversample 256x]
+_clusters:
+  "EVENTS_CH[[]%s]":
+    LIMITH:
+      LIMITH:
+        NotGenerated: [0, Event not generated]
+        Generated: [1, Event generated]
+    LIMITL:
+      LIMITL:
+        NotGenerated: [0, Event not generated]
+        Generated: [1, Event generated]
+  "CH[[]%s]":
+    PSELP:
+      PSELP:
+        NC: [0, Not connected]
+        AnalogInput0: [1, AIN0]
+        AnalogInput1: [2, AIN1]
+        AnalogInput2: [3, AIN2]
+        AnalogInput3: [4, AIN3]
+        AnalogInput4: [5, AIN4]
+        AnalogInput5: [6, AIN5]
+        AnalogInput6: [7, AIN6]
+        AnalogInput7: [8, AIN7]
+        VDD: [9, VDD]
+    PSELN:
+      PSELN:
+        NC: [0, Not connected]
+        AnalogInput0: [1, AIN0]
+        AnalogInput1: [2, AIN1]
+        AnalogInput2: [3, AIN2]
+        AnalogInput3: [4, AIN3]
+        AnalogInput4: [5, AIN4]
+        AnalogInput5: [6, AIN5]
+        AnalogInput6: [7, AIN6]
+        AnalogInput7: [8, AIN7]
+        VDD: [9, VDD]
+    CONFIG:
+      RESP:
+        Bypass: [0, Bypass resistor ladder]
+        Pulldown: [1, Pull-down to GND]
+        Pullup: [2, Pull-up to VDD]
+        VDD1_2: [3, Set input at VDD/2]
+      RESN:
+        Bypass: [0, Bypass resistor ladder]
+        Pulldown: [1, Pull-down to GND]
+        Pullup: [2, Pull-up to VDD]
+        VDD1_2: [3, Set input at VDD/2]
+      GAIN:
+        Gain1_6: [0, "1/6"]
+        Gain1_5: [1, "1/5"]
+        Gain1_4: [2, "1/4"]
+        Gain1_3: [3, "1/3"]
+        Gain1_2: [4, "1/2"]
+        Gain1: [5, "1"]
+        Gain2: [6, "2"]
+        Gain4: [7, "4"]
+      REFSEL:
+        Internal: [0, Internal reference (0.6 V)]
+        VDD1_4: [1, VDD/4 as reference]
+      TACQ:
+        V3us: [0, "3 us"]
+        V5us: [1, "5 us"]
+        V10us: [2, "10 us"]
+        V15us: [3, "15 us"]
+        V20us: [4, "20 us"]
+        V40us: [5, "40 us"]
+      MODE:
+        SE: [0, "Single ended, PSELN will be ignored, negative input to ADC shorted to GND"]
+        Diff: [1, Differential]
+      BURST:
+        Disabled: [0, Burst mode is disabled (normal operation)]
+        Enabled: [1, "Burst mode is enabled. SAADC takes 2^OVERSAMPLE number of samples as fast as it can, and sends the average to Data RAM."]

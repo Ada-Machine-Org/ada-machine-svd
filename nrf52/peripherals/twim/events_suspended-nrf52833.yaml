@@ -1,0 +1,103 @@
+# SPDX-License-Identifier: BSD-3-Clause
+# Made by tools/import_svd.py. Do not edit: corrections go into patches/.
+_add:
+  _clusters:
+    RXD:
+      description: RXD EasyDMA channel
+      addressOffset: 0x534
+      registers:
+        PTR:
+          description: Data pointer
+          addressOffset: 0x0
+          fields:
+            PTR: {description: Data pointer, bitOffset: 0, bitWidth: 32}
+        MAXCNT:
+          description: Maximum number of bytes in receive buffer
+          addressOffset: 0x4
+          fields:
+            MAXCNT: {description: Maximum number of bytes in receive buffer, bitOffset: 0, bitWidth: 16}
+        AMOUNT:
+          description: Number of bytes transferred in the last transaction
+          addressOffset: 0x8
+          access: read-only
+          fields:
+            AMOUNT: {description: "Number of bytes transferred in the last transaction. In case of NACK error, includes the NACK'ed byte.", bitOffset: 0, bitWidth: 16}
+        LIST:
+          description: EasyDMA list type
+          addressOffset: 0xc
+          fields:
+            LIST: {description: List type, bitOffset: 0, bitWidth: 3}
+    TXD:
+      description: TXD EasyDMA channel
+      addressOffset: 0x544
+      registers:
+        PTR:
+          description: Data pointer
+          addressOffset: 0x0
+          fields:
+            PTR: {description: Data pointer, bitOffset: 0, bitWidth: 32}
+        MAXCNT:
+          description: Maximum number of bytes in transmit buffer
+          addressOffset: 0x4
+          fields:
+            MAXCNT: {description: Maximum number of bytes in transmit buffer, bitOffset: 0, bitWidth: 16}
+        AMOUNT:
+          description: Number of bytes transferred in the last transaction
+          addressOffset: 0x8
+          access: read-only
+          fields:
+            AMOUNT: {description: "Number of bytes transferred in the last transaction. In case of NACK error, includes the NACK'ed byte.", bitOffset: 0, bitWidth: 16}
+        LIST:
+          description: EasyDMA list type
+          addressOffset: 0xc
+          fields:
+            LIST: {description: List type, bitOffset: 0, bitWidth: 3}
+  EVENTS_SUSPENDED:
+    description: "SUSPEND task has been issued, TWI traffic is now suspended."
+    addressOffset: 0x148
+    fields:
+      EVENTS_SUSPENDED: {description: "SUSPEND task has been issued, TWI traffic is now suspended.", bitOffset: 0, bitWidth: 1}
+  SHORTS:
+    description: Shortcuts between local events and tasks
+    addressOffset: 0x200
+    fields:
+      LASTTX_STARTRX: {description: Shortcut between event LASTTX and task STARTRX, bitOffset: 7, bitWidth: 1}
+      LASTTX_SUSPEND: {description: Shortcut between event LASTTX and task SUSPEND, bitOffset: 8, bitWidth: 1}
+      LASTTX_STOP: {description: Shortcut between event LASTTX and task STOP, bitOffset: 9, bitWidth: 1}
+      LASTRX_STARTTX: {description: Shortcut between event LASTRX and task STARTTX, bitOffset: 10, bitWidth: 1}
+      LASTRX_SUSPEND: {description: Shortcut between event LASTRX and task SUSPEND, bitOffset: 11, bitWidth: 1}
+      LASTRX_STOP: {description: Shortcut between event LASTRX and task STOP, bitOffset: 12, bitWidth: 1}
+EVENTS_SUSPENDED:
+  EVENTS_SUSPENDED:
+    NotGenerated: [0, Event not generated]
+    Generated: [1, Event generated]
+SHORTS:
+  LASTTX_STARTRX:
+    Disabled: [0, Disable shortcut]
+    Enabled: [1, Enable shortcut]
+  LASTTX_SUSPEND:
+    Disabled: [0, Disable shortcut]
+    Enabled: [1, Enable shortcut]
+  LASTTX_STOP:
+    Disabled: [0, Disable shortcut]
+    Enabled: [1, Enable shortcut]
+  LASTRX_STARTTX:
+    Disabled: [0, Disable shortcut]
+    Enabled: [1, Enable shortcut]
+  LASTRX_SUSPEND:
+    Disabled: [0, Disable shortcut]
+    Enabled: [1, Enable shortcut]
+  LASTRX_STOP:
+    Disabled: [0, Disable shortcut]
+    Enabled: [1, Enable shortcut]
+_clusters:
+  RXD:
+    LIST:
+      LIST:
+        Disabled: [0, Disable EasyDMA list]
+        ArrayList: [1, Use array list]
+  TXD:
+    LIST:
+      LIST:
+        Disabled: [0, Disable EasyDMA list]
+        ArrayList: [1, Use array list]

@@ -1,0 +1,235 @@
+# SPDX-License-Identifier: BSD-3-Clause
+# Made by tools/import_svd.py. Do not edit: corrections go into patches/.
+_add:
+  TASKS_START:
+    description: Start comparator
+    addressOffset: 0x0
+    access: write-only
+    resetValue: 0x0
+    fields:
+      TASKS_START: {description: Start comparator, bitOffset: 0, bitWidth: 1}
+  TASKS_STOP:
+    description: Stop comparator
+    addressOffset: 0x4
+    access: write-only
+    resetValue: 0x0
+    fields:
+      TASKS_STOP: {description: Stop comparator, bitOffset: 0, bitWidth: 1}
+  TASKS_SAMPLE:
+    description: Sample comparator value
+    addressOffset: 0x8
+    access: write-only
+    resetValue: 0x0
+    fields:
+      TASKS_SAMPLE: {description: Sample comparator value, bitOffset: 0, bitWidth: 1}
+  EVENTS_READY:
+    description: LPCOMP is ready and output is valid
+    addressOffset: 0x100
+    resetValue: 0x0
+    fields:
+      EVENTS_READY: {description: LPCOMP is ready and output is valid, bitOffset: 0, bitWidth: 1}
+  EVENTS_DOWN:
+    description: Downward crossing
+    addressOffset: 0x104
+    resetValue: 0x0
+    fields:
+      EVENTS_DOWN: {description: Downward crossing, bitOffset: 0, bitWidth: 1}
+  EVENTS_UP:
+    description: Upward crossing
+    addressOffset: 0x108
+    resetValue: 0x0
+    fields:
+      EVENTS_UP: {description: Upward crossing, bitOffset: 0, bitWidth: 1}
+  EVENTS_CROSS:
+    description: Downward or upward crossing
+    addressOffset: 0x10c
+    resetValue: 0x0
+    fields:
+      EVENTS_CROSS: {description: Downward or upward crossing, bitOffset: 0, bitWidth: 1}
+  SHORTS:
+    description: Shortcuts between local events and tasks
+    addressOffset: 0x200
+    resetValue: 0x0
+    fields:
+      READY_SAMPLE: {description: Shortcut between event READY and task SAMPLE, bitOffset: 0, bitWidth: 1}
+      READY_STOP: {description: Shortcut between event READY and task STOP, bitOffset: 1, bitWidth: 1}
+      DOWN_STOP: {description: Shortcut between event DOWN and task STOP, bitOffset: 2, bitWidth: 1}
+      UP_STOP: {description: Shortcut between event UP and task STOP, bitOffset: 3, bitWidth: 1}
+      CROSS_STOP: {description: Shortcut between event CROSS and task STOP, bitOffset: 4, bitWidth: 1}
+  INTENSET:
+    description: Enable interrupt
+    addressOffset: 0x304
+    resetValue: 0x0
+    fields:
+      READY: {description: "Write '1' to enable interrupt for event READY", bitOffset: 0, bitWidth: 1}
+      DOWN: {description: "Write '1' to enable interrupt for event DOWN", bitOffset: 1, bitWidth: 1}
+      UP: {description: "Write '1' to enable interrupt for event UP", bitOffset: 2, bitWidth: 1}
+      CROSS: {description: "Write '1' to enable interrupt for event CROSS", bitOffset: 3, bitWidth: 1}
+  INTENCLR:
+    description: Disable interrupt
+    addressOffset: 0x308
+    resetValue: 0x0
+    fields:
+      READY: {description: "Write '1' to disable interrupt for event READY", bitOffset: 0, bitWidth: 1}
+      DOWN: {description: "Write '1' to disable interrupt for event DOWN", bitOffset: 1, bitWidth: 1}
+      UP: {description: "Write '1' to disable interrupt for event UP", bitOffset: 2, bitWidth: 1}
+      CROSS: {description: "Write '1' to disable interrupt for event CROSS", bitOffset: 3, bitWidth: 1}
+  RESULT:
+    description: Compare result
+    addressOffset: 0x400
+    access: read-only
+    resetValue: 0x0
+    fields:
+      RESULT: {description: Result of last compare. Decision point SAMPLE task., bitOffset: 0, bitWidth: 1}
+  ENABLE:
+    description: Enable LPCOMP
+    addressOffset: 0x500
+    resetValue: 0x0
+    fields:
+      ENABLE: {description: Enable or disable LPCOMP, bitOffset: 0, bitWidth: 2}
+  PSEL:
+    description: Input pin select
+    addressOffset: 0x504
+    resetValue: 0x0
+    fields:
+      PSEL: {description: Analog pin select, bitOffset: 0, bitWidth: 3}
+  EXTREFSEL:
+    description: External reference select
+    addressOffset: 0x50c
+    resetValue: 0x0
+    fields:
+      EXTREFSEL: {description: External analog reference select, bitOffset: 0, bitWidth: 1}
+  ANADETECT:
+    description: Analog detect configuration
+    addressOffset: 0x520
+    resetValue: 0x0
+    fields:
+      ANADETECT: {description: Analog detect configuration, bitOffset: 0, bitWidth: 2}
+  HYST:
+    description: Comparator hysteresis enable
+    addressOffset: 0x538
+    resetValue: 0x0
+    fields:
+      HYST: {description: Comparator hysteresis enable, bitOffset: 0, bitWidth: 1}
+TASKS_START:
+  TASKS_START:
+    Trigger: [1, Trigger task]
+TASKS_STOP:
+  TASKS_STOP:
+    Trigger: [1, Trigger task]
+TASKS_SAMPLE:
+  TASKS_SAMPLE:
+    Trigger: [1, Trigger task]
+EVENTS_READY:
+  EVENTS_READY:
+    NotGenerated: [0, Event not generated]
+    Generated: [1, Event generated]
+EVENTS_DOWN:
+  EVENTS_DOWN:
+    NotGenerated: [0, Event not generated]
+    Generated: [1, Event generated]
+EVENTS_UP:
+  EVENTS_UP:
+    NotGenerated: [0, Event not generated]
+    Generated: [1, Event generated]
+EVENTS_CROSS:
+  EVENTS_CROSS:
+    NotGenerated: [0, Event not generated]
+    Generated: [1, Event generated]
+SHORTS:
+  READY_SAMPLE:
+    Disabled: [0, Disable shortcut]
+    Enabled: [1, Enable shortcut]
+  READY_STOP:
+    Disabled: [0, Disable shortcut]
+    Enabled: [1, Enable shortcut]
+  DOWN_STOP:
+    Disabled: [0, Disable shortcut]
+    Enabled: [1, Enable shortcut]
+  UP_STOP:
+    Disabled: [0, Disable shortcut]
+    Enabled: [1, Enable shortcut]
+  CROSS_STOP:
+    Disabled: [0, Disable shortcut]
+    Enabled: [1, Enable shortcut]
+INTENSET:
+  READY:
+    _read:
+      Disabled: [0, "Read: Disabled"]
+      Enabled: [1, "Read: Enabled"]
+    _write:
+      Set: [1, Enable]
+  DOWN:
+    _read:
+      Disabled: [0, "Read: Disabled"]
+      Enabled: [1, "Read: Enabled"]
+    _write:
+      Set: [1, Enable]
+  UP:
+    _read:
+      Disabled: [0, "Read: Disabled"]
+      Enabled: [1, "Read: Enabled"]
+    _write:
+      Set: [1, Enable]
+  CROSS:
+    _read:
+      Disabled: [0, "Read: Disabled"]
+      Enabled: [1, "Read: Enabled"]
+    _write:
+      Set: [1, Enable]
+INTENCLR:
+  READY:
+    _read:
+      Disabled: [0, "Read: Disabled"]
+      Enabled: [1, "Read: Enabled"]
+    _write:
+      Clear: [1, Disable]
+  DOWN:
+    _read:
+      Disabled: [0, "Read: Disabled"]
+      Enabled: [1, "Read: Enabled"]
+    _write:
+      Clear: [1, Disable]
+  UP:
+    _read:
+      Disabled: [0, "Read: Disabled"]
+      Enabled: [1, "Read: Enabled"]
+    _write:
+      Clear: [1, Disable]
+  CROSS:
+    _read:
+      Disabled: [0, "Read: Disabled"]
+      Enabled: [1, "Read: Enabled"]
+    _write:
+      Clear: [1, Disable]
+RESULT:
+  RESULT:
+    Below: [0, "Input voltage is below the reference threshold (VIN+ &lt; VIN-)"]
+    Above: [1, "Input voltage is above the reference threshold (VIN+ &gt; VIN-)"]
+ENABLE:
+  ENABLE:
+    Disabled: [0, Disable]
+    Enabled: [1, Enable]
+PSEL:
+  PSEL:
+    AnalogInput0: [0, AIN0 selected as analog input]
+    AnalogInput1: [1, AIN1 selected as analog input]
+    AnalogInput2: [2, AIN2 selected as analog input]
+    AnalogInput3: [3, AIN3 selected as analog input]
+    AnalogInput4: [4, AIN4 selected as analog input]
+    AnalogInput5: [5, AIN5 selected as analog input]
+    AnalogInput6: [6, AIN6 selected as analog input]
+    AnalogInput7: [7, AIN7 selected as analog input]
+EXTREFSEL:
+  EXTREFSEL:
+    AnalogReference0: [0, Use AIN0 as external analog reference]
+    AnalogReference1: [1, Use AIN1 as external analog reference]
+ANADETECT:
+  ANADETECT:
+    Cross: [0, "Generate ANADETECT on crossing, both upward crossing and downward crossing"]
+    Up: [1, Generate ANADETECT on upward crossing only]
+    Down: [2, Generate ANADETECT on downward crossing only]
+HYST:
+  HYST:
+    Disabled: [0, Comparator hysteresis disabled]
+    Enabled: [1, Comparator hysteresis enabled]

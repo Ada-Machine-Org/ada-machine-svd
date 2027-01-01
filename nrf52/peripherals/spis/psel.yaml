@@ -1,0 +1,82 @@
+# SPDX-License-Identifier: BSD-3-Clause
+# Made by tools/import_svd.py. Do not edit: corrections go into patches/.
+_add:
+  _clusters:
+    PSEL:
+      description: Unspecified
+      addressOffset: 0x508
+      registers:
+        SCK:
+          description: Pin select for SCK
+          addressOffset: 0x0
+          resetValue: 0xffffffff
+          fields:
+            PIN: {description: Pin number, bitOffset: 0, bitWidth: 5}
+            CONNECT: {description: Connection, bitOffset: 31, bitWidth: 1}
+        MISO:
+          description: Pin select for MISO signal
+          addressOffset: 0x4
+          resetValue: 0xffffffff
+          fields:
+            PIN: {description: Pin number, bitOffset: 0, bitWidth: 5}
+            CONNECT: {description: Connection, bitOffset: 31, bitWidth: 1}
+        MOSI:
+          description: Pin select for MOSI signal
+          addressOffset: 0x8
+          resetValue: 0xffffffff
+          fields:
+            PIN: {description: Pin number, bitOffset: 0, bitWidth: 5}
+            CONNECT: {description: Connection, bitOffset: 31, bitWidth: 1}
+        CSN:
+          description: Pin select for CSN signal
+          addressOffset: 0xc
+          resetValue: 0xffffffff
+          fields:
+            PIN: {description: Pin number, bitOffset: 0, bitWidth: 5}
+            CONNECT: {description: Connection, bitOffset: 31, bitWidth: 1}
+    RXD:
+      description: Unspecified
+      addressOffset: 0x534
+      registers:
+        PTR:
+          description: RXD data pointer
+          addressOffset: 0x0
+          fields:
+            PTR: {description: RXD data pointer, bitOffset: 0, bitWidth: 32}
+        MAXCNT:
+          description: Maximum number of bytes in receive buffer
+          addressOffset: 0x4
+          fields:
+            MAXCNT: {description: Maximum number of bytes in receive buffer, bitOffset: 0, bitWidth: 8}
+        AMOUNT:
+          description: Number of bytes received in last granted transaction
+          addressOffset: 0x8
+          access: read-only
+          fields:
+            AMOUNT: {description: Number of bytes received in the last granted transaction, bitOffset: 0, bitWidth: 8}
+    TXD:
+      description: Unspecified
+      addressOffset: 0x544
+      registers:
+        PTR:
+          description: TXD data pointer
+          addressOffset: 0x0
+          fields:
+            PTR: {description: TXD data pointer, bitOffset: 0, bitWidth: 32}
+        MAXCNT:
+          description: Maximum number of bytes in transmit buffer
+          addressOffset: 0x4
+          fields:
+            MAXCNT: {description: Maximum number of bytes in transmit buffer, bitOffset: 0, bitWidth: 8}
+        AMOUNT:
+          description: Number of bytes transmitted in last granted transaction
+          addressOffset: 0x8
+          access: read-only
+          fields:
+            AMOUNT: {description: Number of bytes transmitted in last granted transaction, bitOffset: 0, bitWidth: 8}
+_clusters:
+  PSEL:
+    "SCK,MISO,MOSI,CSN":
+      CONNECT:
+        Disconnected: [1, Disconnect]
+        Connected: [0, Connect]

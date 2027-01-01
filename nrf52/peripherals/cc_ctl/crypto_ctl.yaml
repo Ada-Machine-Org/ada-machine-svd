@@ -1,0 +1,48 @@
+# SPDX-License-Identifier: BSD-3-Clause
+# Made by tools/import_svd.py. Do not edit: corrections go into patches/.
+_add:
+  CRYPTO_CTL:
+    description: Defines the cryptographic flow.
+    addressOffset: 0x900
+    access: write-only
+    resetValue: 0x0
+    fields:
+      MODE: {description: Configure the cryptographic engine mode., bitOffset: 0, bitWidth: 5}
+  CRYPTO_BUSY:
+    description: Status register for cryptographic cores engine activity.
+    addressOffset: 0x910
+    access: read-only
+    resetValue: 0x0
+    fields:
+      STATUS: {description: Cryptographic core engines status., bitOffset: 0, bitWidth: 1}
+  HASH_BUSY:
+    description: Status register for HASH engine activity.
+    addressOffset: 0x91c
+    access: read-only
+    resetValue: 0x0
+    fields:
+      STATUS: {description: Hash engine status., bitOffset: 0, bitWidth: 1}
+  CONTEXT_ID:
+    description: A general-purpose read/write register.
+    addressOffset: 0x930
+    resetValue: 0x0
+    fields:
+      CONTEXT_ID: {description: Context ID, bitOffset: 0, bitWidth: 8}
+CRYPTO_CTL:
+  MODE:
+    Bypass: [0, Bypass cryptographic engine]
+    AESActive: [1, Use AES engine]
+    AESToHashActive: [2, Pipe AES engine output to HASH engine input]
+    AESAndHashActive: [3, Process input using both AES and HASH engine in parallell]
+    HashActive: [7, Use HASH engine]
+    AESMACAndBypassActive: [9, Calculate AES MAC and bypass]
+    AESToHashAndDOUTActive: [10, Pipe AES engine output to HASH engine input. The resulting digest output is piped to DOUT buffer.]
+    ChaChaActive: [16, Use CHACHA engine]
+CRYPTO_BUSY:
+  STATUS:
+    Idle: [0, Cryptographic core engines are idle]
+    Busy: [1, Cryptographic core engines are busy]
+HASH_BUSY:
+  STATUS:
+    Idle: [0, HASH engine is idle]
+    Busy: [1, HASH engine is busy]

@@ -1,0 +1,213 @@
+# SPDX-License-Identifier: BSD-3-Clause
+# Made by tools/import_svd.py. Do not edit: corrections go into patches/.
+_add:
+  BMREQUESTTYPE:
+    description: "SETUP data, byte 0, bmRequestType"
+    addressOffset: 0x480
+    access: read-only
+    resetValue: 0x0
+    fields:
+      RECIPIENT: {description: Data transfer type, bitOffset: 0, bitWidth: 5}
+      TYPE: {description: Data transfer type, bitOffset: 5, bitWidth: 2}
+      DIRECTION: {description: Data transfer direction, bitOffset: 7, bitWidth: 1}
+  BREQUEST:
+    description: "SETUP data, byte 1, bRequest"
+    addressOffset: 0x484
+    access: read-only
+    resetValue: 0x0
+    fields:
+      BREQUEST: {description: "SETUP data, byte 1, bRequest. Values provided for standard requests only, user must implement class and vendor values.", bitOffset: 0, bitWidth: 8}
+  WVALUEL:
+    description: "SETUP data, byte 2, LSB of wValue"
+    addressOffset: 0x488
+    access: read-only
+    resetValue: 0x0
+    fields:
+      WVALUEL: {description: "SETUP data, byte 2, LSB of wValue", bitOffset: 0, bitWidth: 8}
+  WVALUEH:
+    description: "SETUP data, byte 3, MSB of wValue"
+    addressOffset: 0x48c
+    access: read-only
+    resetValue: 0x0
+    fields:
+      WVALUEH: {description: "SETUP data, byte 3, MSB of wValue", bitOffset: 0, bitWidth: 8}
+  WINDEXL:
+    description: "SETUP data, byte 4, LSB of wIndex"
+    addressOffset: 0x490
+    access: read-only
+    resetValue: 0x0
+    fields:
+      WINDEXL: {description: "SETUP data, byte 4, LSB of wIndex", bitOffset: 0, bitWidth: 8}
+  WINDEXH:
+    description: "SETUP data, byte 5, MSB of wIndex"
+    addressOffset: 0x494
+    access: read-only
+    resetValue: 0x0
+    fields:
+      WINDEXH: {description: "SETUP data, byte 5, MSB of wIndex", bitOffset: 0, bitWidth: 8}
+  WLENGTHL:
+    description: "SETUP data, byte 6, LSB of wLength"
+    addressOffset: 0x498
+    access: read-only
+    resetValue: 0x0
+    fields:
+      WLENGTHL: {description: "SETUP data, byte 6, LSB of wLength", bitOffset: 0, bitWidth: 8}
+  WLENGTHH:
+    description: "SETUP data, byte 7, MSB of wLength"
+    addressOffset: 0x49c
+    access: read-only
+    resetValue: 0x0
+    fields:
+      WLENGTHH: {description: "SETUP data, byte 7, MSB of wLength", bitOffset: 0, bitWidth: 8}
+  DTOGGLE:
+    description: Data toggle control and status
+    addressOffset: 0x50c
+    resetValue: 0x100
+    fields:
+      EP: {description: Select bulk endpoint number, bitOffset: 0, bitWidth: 3}
+      IO: {description: Selects IN or OUT endpoint, bitOffset: 7, bitWidth: 1}
+      VALUE: {description: Data toggle value, bitOffset: 8, bitWidth: 2}
+  EPINEN:
+    description: Endpoint IN enable
+    addressOffset: 0x510
+    resetValue: 0x1
+    fields:
+      IN0: {description: Enable IN endpoint 0, bitOffset: 0, bitWidth: 1}
+      IN1: {description: Enable IN endpoint 1, bitOffset: 1, bitWidth: 1}
+      IN2: {description: Enable IN endpoint 2, bitOffset: 2, bitWidth: 1}
+      IN3: {description: Enable IN endpoint 3, bitOffset: 3, bitWidth: 1}
+      IN4: {description: Enable IN endpoint 4, bitOffset: 4, bitWidth: 1}
+      IN5: {description: Enable IN endpoint 5, bitOffset: 5, bitWidth: 1}
+      IN6: {description: Enable IN endpoint 6, bitOffset: 6, bitWidth: 1}
+      IN7: {description: Enable IN endpoint 7, bitOffset: 7, bitWidth: 1}
+      ISOIN: {description: Enable ISO IN endpoint, bitOffset: 8, bitWidth: 1}
+  EPOUTEN:
+    description: Endpoint OUT enable
+    addressOffset: 0x514
+    resetValue: 0x1
+    fields:
+      OUT0: {description: Enable OUT endpoint 0, bitOffset: 0, bitWidth: 1}
+      OUT1: {description: Enable OUT endpoint 1, bitOffset: 1, bitWidth: 1}
+      OUT2: {description: Enable OUT endpoint 2, bitOffset: 2, bitWidth: 1}
+      OUT3: {description: Enable OUT endpoint 3, bitOffset: 3, bitWidth: 1}
+      OUT4: {description: Enable OUT endpoint 4, bitOffset: 4, bitWidth: 1}
+      OUT5: {description: Enable OUT endpoint 5, bitOffset: 5, bitWidth: 1}
+      OUT6: {description: Enable OUT endpoint 6, bitOffset: 6, bitWidth: 1}
+      OUT7: {description: Enable OUT endpoint 7, bitOffset: 7, bitWidth: 1}
+      ISOOUT: {description: Enable ISO OUT endpoint 8, bitOffset: 8, bitWidth: 1}
+  EPSTALL:
+    description: STALL endpoints
+    addressOffset: 0x518
+    access: write-only
+    resetValue: 0x0
+    fields:
+      EP: {description: Select endpoint number, bitOffset: 0, bitWidth: 3, readAction: modifyExternal}
+      IO: {description: Selects IN or OUT endpoint, bitOffset: 7, bitWidth: 1, readAction: modifyExternal}
+      STALL: {description: Stall selected endpoint, bitOffset: 8, bitWidth: 1, readAction: modifyExternal}
+  LOWPOWER:
+    description: Controls USBD peripheral low power mode during USB suspend
+    addressOffset: 0x52c
+    resetValue: 0x0
+    fields:
+      LOWPOWER: {description: Controls USBD peripheral low-power mode during USB suspend, bitOffset: 0, bitWidth: 1}
+BMREQUESTTYPE:
+  RECIPIENT:
+    Device: [0, Device]
+    Interface: [1, Interface]
+    Endpoint: [2, Endpoint]
+    Other: [3, Other]
+  TYPE:
+    Standard: [0, Standard]
+    Class: [1, Class]
+    Vendor: [2, Vendor]
+  DIRECTION:
+    HostToDevice: [0, Host-to-device]
+    DeviceToHost: [1, Device-to-host]
+BREQUEST:
+  BREQUEST:
+    STD_GET_STATUS: [0, Standard request GET_STATUS]
+    STD_CLEAR_FEATURE: [1, Standard request CLEAR_FEATURE]
+    STD_SET_FEATURE: [3, Standard request SET_FEATURE]
+    STD_SET_ADDRESS: [5, Standard request SET_ADDRESS]
+    STD_GET_DESCRIPTOR: [6, Standard request GET_DESCRIPTOR]
+    STD_SET_DESCRIPTOR: [7, Standard request SET_DESCRIPTOR]
+    STD_GET_CONFIGURATION: [8, Standard request GET_CONFIGURATION]
+    STD_SET_CONFIGURATION: [9, Standard request SET_CONFIGURATION]
+    STD_GET_INTERFACE: [10, Standard request GET_INTERFACE]
+    STD_SET_INTERFACE: [11, Standard request SET_INTERFACE]
+    STD_SYNCH_FRAME: [12, Standard request SYNCH_FRAME]
+DTOGGLE:
+  IO:
+    Out: [0, Selects OUT endpoint]
+    In: [1, Selects IN endpoint]
+  VALUE:
+    Nop: [0, No action on data toggle when writing the register with this value]
+    Data0: [1, Data toggle is DATA0 on endpoint set by EP and IO]
+    Data1: [2, Data toggle is DATA1 on endpoint set by EP and IO]
+EPINEN:
+  IN0:
+    Disable: [0, Disable endpoint IN 0 (no response to IN tokens)]
+    Enable: [1, Enable endpoint IN 0 (response to IN tokens)]
+  IN1:
+    Disable: [0, Disable endpoint IN 1 (no response to IN tokens)]
+    Enable: [1, Enable endpoint IN 1 (response to IN tokens)]
+  IN2:
+    Disable: [0, Disable endpoint IN 2 (no response to IN tokens)]
+    Enable: [1, Enable endpoint IN 2 (response to IN tokens)]
+  IN3:
+    Disable: [0, Disable endpoint IN 3 (no response to IN tokens)]
+    Enable: [1, Enable endpoint IN 3 (response to IN tokens)]
+  IN4:
+    Disable: [0, Disable endpoint IN 4 (no response to IN tokens)]
+    Enable: [1, Enable endpoint IN 4 (response to IN tokens)]
+  IN5:
+    Disable: [0, Disable endpoint IN 5 (no response to IN tokens)]
+    Enable: [1, Enable endpoint IN 5 (response to IN tokens)]
+  IN6:
+    Disable: [0, Disable endpoint IN 6 (no response to IN tokens)]
+    Enable: [1, Enable endpoint IN 6 (response to IN tokens)]
+  IN7:
+    Disable: [0, Disable endpoint IN 7 (no response to IN tokens)]
+    Enable: [1, Enable endpoint IN 7 (response to IN tokens)]
+  ISOIN:
+    Disable: [0, Disable ISO IN endpoint 8]
+    Enable: [1, Enable ISO IN endpoint 8]
+EPOUTEN:
+  OUT0:
+    Disable: [0, Disable endpoint OUT 0 (no response to OUT tokens)]
+    Enable: [1, Enable endpoint OUT 0 (response to OUT tokens)]
+  OUT1:
+    Disable: [0, Disable endpoint OUT 1 (no response to OUT tokens)]
+    Enable: [1, Enable endpoint OUT 1 (response to OUT tokens)]
+  OUT2:
+    Disable: [0, Disable endpoint OUT 2 (no response to OUT tokens)]
+    Enable: [1, Enable endpoint OUT 2 (response to OUT tokens)]
+  OUT3:
+    Disable: [0, Disable endpoint OUT 3 (no response to OUT tokens)]
+    Enable: [1, Enable endpoint OUT 3 (response to OUT tokens)]
+  OUT4:
+    Disable: [0, Disable endpoint OUT 4 (no response to OUT tokens)]
+    Enable: [1, Enable endpoint OUT 4 (response to OUT tokens)]
+  OUT5:
+    Disable: [0, Disable endpoint OUT 5 (no response to OUT tokens)]
+    Enable: [1, Enable endpoint OUT 5 (response to OUT tokens)]
+  OUT6:
+    Disable: [0, Disable endpoint OUT 6 (no response to OUT tokens)]
+    Enable: [1, Enable endpoint OUT 6 (response to OUT tokens)]
+  OUT7:
+    Disable: [0, Disable endpoint OUT 7 (no response to OUT tokens)]
+    Enable: [1, Enable endpoint OUT 7 (response to OUT tokens)]
+  ISOOUT:
+    Disable: [0, Disable ISO OUT endpoint 8]
+    Enable: [1, Enable ISO OUT endpoint 8]
+EPSTALL:
+  IO:
+    Out: [0, Selects OUT endpoint]
+    In: [1, Selects IN endpoint]
+  STALL:
+    UnStall: [0, "Don't stall selected endpoint"]
+    Stall: [1, Stall selected endpoint]
+LOWPOWER:
+  LOWPOWER:
+    ForceNormal: [0, Software must write this value to exit low power mode and before performing a remote wake-up]
+    LowPower: [1, Software must write this value to enter low power mode after DMA and software have finished interacting with the USB peripheral]

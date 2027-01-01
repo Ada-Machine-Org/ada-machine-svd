@@ -1,0 +1,62 @@
+# SPDX-License-Identifier: BSD-3-Clause
+# Made by tools/import_svd.py. Do not edit: corrections go into patches/.
+_add:
+  CONFIG:
+    description: Configuration register
+    addressOffset: 0x504
+    resetValue: 0x0
+    fields:
+      WEN: {description: Program memory access mode. It is strongly recommended to only activate erase and write modes when they are actively used. Enabling write or erase will invalidate the cache and keep it invalidated., bitOffset: 0, bitWidth: 2}
+  ERASEPAGE:
+    description: Register for erasing a page in code area
+    addressOffset: 0x508
+    access: write-only
+    resetValue: 0x0
+    fields:
+      ERASEPAGE: {description: Register for starting erase of a page in code area, bitOffset: 0, bitWidth: 32}
+  ERASEALL:
+    description: Register for erasing all non-volatile user memory
+    addressOffset: 0x50c
+    access: write-only
+    resetValue: 0x0
+    fields:
+      ERASEALL: {description: Erase all non-volatile memory including UICR registers. The erase must be enabled using CONFIG.WEN before the non-volatile memory can be erased., bitOffset: 0, bitWidth: 1}
+  ERASEUICR:
+    description: Register for erasing user information configuration registers
+    addressOffset: 0x514
+    access: write-only
+    resetValue: 0x0
+    fields:
+      ERASEUICR: {description: Register starting erase of all user information configuration registers. The erase must be enabled using CONFIG.WEN before the UICR can be erased., bitOffset: 0, bitWidth: 1}
+  ERASEPAGEPARTIAL:
+    description: Register for partial erase of a page in code area
+    addressOffset: 0x518
+    access: write-only
+    resetValue: 0x0
+    fields:
+      ERASEPAGEPARTIAL: {description: Register for starting partial erase of a page in code area, bitOffset: 0, bitWidth: 32}
+  IHIT:
+    description: I-code cache hit counter
+    addressOffset: 0x548
+    resetValue: 0x0
+    fields:
+      HITS: {description: "Number of cache hits. Register is writable, but only to '0'.", bitOffset: 0, bitWidth: 32}
+  IMISS:
+    description: I-code cache miss counter
+    addressOffset: 0x54c
+    resetValue: 0x0
+    fields:
+      MISSES: {description: "Number of cache misses. Register is writable, but only to '0'.", bitOffset: 0, bitWidth: 32}
+CONFIG:
+  WEN:
+    Ren: [0, Read only access]
+    Wen: [1, Write enabled]
+    Een: [2, Erase enabled]
+ERASEALL:
+  ERASEALL:
+    NoOperation: [0, No operation]
+    Erase: [1, Start chip erase]
+ERASEUICR:
+  ERASEUICR:
+    NoOperation: [0, No operation]
+    Erase: [1, Start erase of UICR]

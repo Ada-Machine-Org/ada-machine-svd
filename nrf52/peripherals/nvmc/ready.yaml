@@ -1,0 +1,81 @@
+# SPDX-License-Identifier: BSD-3-Clause
+# Made by tools/import_svd.py. Do not edit: corrections go into patches/.
+_add:
+  READY:
+    description: Ready flag
+    addressOffset: 0x400
+    access: read-only
+    fields:
+      READY: {description: NVMC is ready or busy, bitOffset: 0, bitWidth: 1}
+  CONFIG:
+    description: Configuration register
+    addressOffset: 0x504
+    fields:
+      WEN: {description: Program memory access mode. It is strongly recommended to only activate erase and write modes when they are actively used. Enabling write or erase will invalidate the cache and keep it invalidated., bitOffset: 0, bitWidth: 2}
+  ERASEPAGE:
+    description: Register for erasing a page in Code area
+    addressOffset: 0x508
+    fields:
+      ERASEPAGE: {description: Register for starting erase of a page in Code area, bitOffset: 0, bitWidth: 32}
+  ERASEPCR1:
+    description: "Deprecated register - Register for erasing a page in Code area. Equivalent to ERASEPAGE."
+    alternateRegister: ERASEPAGE
+    addressOffset: 0x508
+    fields:
+      ERASEPCR1: {description: Register for erasing a page in Code area. Equivalent to ERASEPAGE., bitOffset: 0, bitWidth: 32}
+  ERASEALL:
+    description: Register for erasing all non-volatile user memory
+    addressOffset: 0x50c
+    fields:
+      ERASEALL: {description: Erase all non-volatile memory including UICR registers. Note that code erase has to be enabled by CONFIG.EEN before the UICR can be erased., bitOffset: 0, bitWidth: 1}
+  ERASEPCR0:
+    description: "Deprecated register - Register for erasing a page in Code area. Equivalent to ERASEPAGE."
+    addressOffset: 0x510
+    fields:
+      ERASEPCR0: {description: Register for starting erase of a page in Code area. Equivalent to ERASEPAGE., bitOffset: 0, bitWidth: 32}
+  ERASEUICR:
+    description: Register for erasing User Information Configuration Registers
+    addressOffset: 0x514
+    fields:
+      ERASEUICR: {description: Register starting erase of all User Information Configuration Registers. Note that code erase has to be enabled by CONFIG.EEN before the UICR can be erased., bitOffset: 0, bitWidth: 1}
+  ICACHECNF:
+    description: I-Code cache configuration register.
+    addressOffset: 0x540
+    resetValue: 0x0
+    fields:
+      CACHEEN: {description: Cache enable, bitOffset: 0, bitWidth: 1}
+      CACHEPROFEN: {description: Cache profiling enable, bitOffset: 8, bitWidth: 1}
+  IHIT:
+    description: I-Code cache hit counter.
+    addressOffset: 0x548
+    fields:
+      HITS: {description: Number of cache hits, bitOffset: 0, bitWidth: 32}
+  IMISS:
+    description: I-Code cache miss counter.
+    addressOffset: 0x54c
+    fields:
+      MISSES: {description: Number of cache misses, bitOffset: 0, bitWidth: 32}
+READY:
+  READY:
+    Busy: [0, NVMC is busy (on-going write or erase operation)]
+    Ready: [1, NVMC is ready]
+CONFIG:
+  WEN:
+    Ren: [0, Read only access]
+    Wen: [1, Write Enabled]
+    Een: [2, Erase enabled]
+ERASEALL:
+  ERASEALL:
+    NoOperation: [0, No operation]
+    Erase: [1, Start chip erase]
+ERASEUICR:
+  ERASEUICR:
+    NoOperation: [0, No operation]
+    Erase: [1, Start erase of UICR]
+ICACHECNF:
+  CACHEEN:
+    Disabled: [0, Disable cache. Invalidates all cache entries.]
+    Enabled: [1, Enable cache]
+  CACHEPROFEN:
+    Disabled: [0, Disable cache profiling]
+    Enabled: [1, Enable cache profiling]

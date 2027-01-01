@@ -1,0 +1,194 @@
+# SPDX-License-Identifier: BSD-3-Clause
+# Made by tools/import_svd.py. Do not edit: corrections go into patches/.
+_add:
+  IRR:
+    description: "Interrupt request register. Each bit of this register holds the interrupt status of a single interrupt source. If corresponding IMR bit is unmasked, an interrupt is generated."
+    addressOffset: 0xa00
+    access: read-only
+    resetValue: 0x0
+    fields:
+      SRAM_TO_DIN_INT: {description: The RNG SRAM to DIN DMA done interrupt status. This interrupt is asserted when all data was delivered from RNG SRAM to DIN buffer., bitOffset: 4, bitWidth: 1}
+      DOUT_TO_SRAM_INT: {description: The DOUT to RNG SRAM DMA done interrupt status. This interrupt is asserted when all data was delivered from DOUT buffer to RNG SRAM., bitOffset: 5, bitWidth: 1}
+      MEM_TO_DIN_INT: {description: The memory to DIN DMA done interrupt status. This interrupt is asserted when all data was delivered from memory to DIN buffer., bitOffset: 6, bitWidth: 1}
+      DOUT_TO_MEM_INT: {description: The DOUT to memory DMA done interrupt status. This interrupt is asserted when all data was delivered from DOUT buffer to memory., bitOffset: 7, bitWidth: 1}
+      AHB_ERR_INT: {description: The AHB error interrupt status., bitOffset: 8, bitWidth: 1}
+      PKA_INT: {description: The PKA end of operation interrupt status., bitOffset: 9, bitWidth: 1}
+      RNG_INT: {description: The RNG interrupt status., bitOffset: 10, bitWidth: 1}
+  IMR:
+    description: Interrupt mask register. Each bit of this register holds the mask of a single interrupt source.
+    addressOffset: 0xa04
+    resetValue: 0x1ffffff
+    fields:
+      SRAM_TO_DIN_MASK: {description: The RNG SRAM to DIN DMA done interrupt mask., bitOffset: 4, bitWidth: 1}
+      DOUT_TO_SRAM_MASK: {description: The DOUT to RNG SRAM DMA done interrupt mask., bitOffset: 5, bitWidth: 1}
+      MEM_TO_DIN_MASK: {description: The memory to DIN DMA done interrupt mask., bitOffset: 6, bitWidth: 1}
+      DOUT_TO_MEM_MASK: {description: The DOUT to memory DMA done interrupt mask., bitOffset: 7, bitWidth: 1}
+      AHB_ERR_MASK: {description: The AHB error interrupt mask., bitOffset: 8, bitWidth: 1}
+      PKA_MASK: {description: The PKA end of operation interrupt mask., bitOffset: 9, bitWidth: 1}
+      RNG_MASK: {description: The RNG interrupt mask., bitOffset: 10, bitWidth: 1}
+  ICR:
+    description: Interrupt clear register. Writing a 1 bit into a field in this register will clear the corresponding bit in IRR.
+    addressOffset: 0xa08
+    access: write-only
+    resetValue: 0x0
+    fields:
+      SRAM_TO_DIN_CLEAR: {description: The RNG SRAM to DIN DMA done interrupt clear., bitOffset: 4, bitWidth: 1}
+      DOUT_TO_SRAM_CLEAR: {description: The DOUT to RNG SRAM DMA done interrupt clear., bitOffset: 5, bitWidth: 1}
+      MEM_TO_DIN_CLEAR: {description: The memory to DIN DMA done interrupt clear., bitOffset: 6, bitWidth: 1}
+      DOUT_TO_MEM_CLEAR: {description: The DOUT to memory DMA done interrupt clear., bitOffset: 7, bitWidth: 1}
+      AHB_ERR_CLEAR: {description: The AHB error interrupt clear., bitOffset: 8, bitWidth: 1}
+      PKA_CLEAR: {description: The PKA end of operation interrupt clear., bitOffset: 9, bitWidth: 1}
+      RNG_CLEAR: {description: The RNG interrupt clear. Register RNG_ISR in the RNG engine must be cleared before this interrupt can be cleared., bitOffset: 10, bitWidth: 1}
+  ENDIANNESS:
+    description: "This register defines the endianness of the Host-accessible registers, and can only be written once."
+    addressOffset: 0xa0c
+    resetValue: 0x0
+    fields:
+      DOUT_WR_BG: {description: DOUT write endianness., bitOffset: 3, bitWidth: 1}
+      DIN_RD_BG: {description: DIN read endianness., bitOffset: 7, bitWidth: 1}
+      DOUT_WR_WBG: {description: DOUT write word endianness., bitOffset: 11, bitWidth: 1}
+      DIN_RD_WBG: {description: DIN read word endianness., bitOffset: 15, bitWidth: 1}
+  HOST_SIGNATURE:
+    description: This register holds the CRYPTOCELL subsystem signature. See reset value.
+    addressOffset: 0xa24
+    access: read-only
+    resetValue: 0x20e00000
+    fields:
+      VALUE: {description: Fixed-value identification signature used by host driver to verify CRYPTOCELL presence at this address., bitOffset: 0, bitWidth: 32}
+  HOST_BOOT:
+    description: Hardware configuration of the CRYPTOCELL subsystem. Reset value holds the supported features.
+    addressOffset: 0xa28
+    access: read-only
+    resetValue: 0x4622982c
+    fields:
+      POWER_GATING_EXISTS_LOCAL: {description: "If this flag is set, full power gating is implemented", bitOffset: 0, bitWidth: 1}
+      LARGE_RKEK_LOCAL: {description: "If this flag is set, large RKEK is supported", bitOffset: 1, bitWidth: 1}
+      HASH_IN_FUSES_LOCAL: {description: "If this flag is set, HASH in fuses is supported", bitOffset: 2, bitWidth: 1}
+      EXT_MEM_SECURED_LOCAL: {description: "If this flag is set, external secure memory is supported", bitOffset: 3, bitWidth: 1}
+      RKEK_ECC_EXISTS_LOCAL_N: {description: "If this flag is set, RKEK ECC is supported", bitOffset: 5, bitWidth: 1}
+      SRAM_SIZE_LOCAL: {description: SRAM size, bitOffset: 6, bitWidth: 3}
+      DSCRPTR_EXISTS_LOCAL: {description: "If this flag is set, Descriptors are supported", bitOffset: 9, bitWidth: 1}
+      PAU_EXISTS_LOCAL: {description: "If this flag is set, PAU is supported", bitOffset: 10, bitWidth: 1}
+      RNG_EXISTS_LOCAL: {description: "If this flag is set, the RNG engine is present", bitOffset: 11, bitWidth: 1}
+      PKA_EXISTS_LOCAL: {description: "If this flag is set, the PKA engine is present", bitOffset: 12, bitWidth: 1}
+      RC4_EXISTS_LOCAL: {description: "If this flag is set, the RC4 engine is present", bitOffset: 13, bitWidth: 1}
+      SHA_512_PRSNT_LOCAL: {description: "If this flag is set, the HASH engine supports SHA512", bitOffset: 14, bitWidth: 1}
+      SHA_256_PRSNT_LOCAL: {description: "If this flag is set, the HASH engine supports SHA256", bitOffset: 15, bitWidth: 1}
+      MD5_PRSNT_LOCAL: {description: "If this flag is set, the HASH engine supports MD5", bitOffset: 16, bitWidth: 1}
+      HASH_EXISTS_LOCAL: {description: "If this flag is set, the HASH engine is present", bitOffset: 17, bitWidth: 1}
+      C2_EXISTS_LOCAL: {description: "If this flag is set, the C2 engine is present", bitOffset: 18, bitWidth: 1}
+      DES_EXISTS_LOCAL: {description: "If this flag is set, the DES engine is present", bitOffset: 19, bitWidth: 1}
+      AES_XCBC_MAC_EXISTS_LOCAL: {description: "If this flag is set, AES XCBC-MAC mode is supported", bitOffset: 20, bitWidth: 1}
+      AES_CMAC_EXISTS_LOCAL: {description: "If this flag is set, AES CMAC mode is supported", bitOffset: 21, bitWidth: 1}
+      AES_CCM_EXISTS_LOCAL: {description: "If this flag is set, AES CCM mode is supported", bitOffset: 22, bitWidth: 1}
+      AES_XEX_HW_T_CALC_LOCAL: {description: "If this flag is set, AES XEX mode T-value calculation in HW is supported", bitOffset: 23, bitWidth: 1}
+      AES_XEX_EXISTS_LOCAL: {description: "If this flag is set, AES XEX mode is supported", bitOffset: 24, bitWidth: 1}
+      CTR_EXISTS_LOCAL: {description: "If this flag is set, AES CTR mode is supported", bitOffset: 25, bitWidth: 1}
+      AES_DIN_BYTE_RESOLUTION_LOCAL: {description: "If this flag is set, the AES engine data input support byte size resolution", bitOffset: 26, bitWidth: 1}
+      TUNNELING_ENB_LOCAL: {description: "If this flag is set, the AES engine supports tunneling operations", bitOffset: 27, bitWidth: 1}
+      SUPPORT_256_192_KEY_LOCAL: {description: "If this flag is set, the AES engine supports 192/256 bits key sizes", bitOffset: 28, bitWidth: 1}
+      ONLY_ENCRYPT_LOCAL: {description: "If this flag is set, the AES engine only support encryption", bitOffset: 29, bitWidth: 1}
+      AES_EXISTS_LOCAL: {description: "If this flag is set, the AES engine is present", bitOffset: 30, bitWidth: 1}
+  HOST_CRYPTOKEY_SEL:
+    description: AES hardware key select.
+    addressOffset: 0xa38
+    resetValue: 0x0
+    fields:
+      HOST_CRYPTOKEY_SEL: {description: Select the source of the HW key that is used by the AES engine, bitOffset: 0, bitWidth: 2}
+  HOST_IOT_KPRTL_LOCK:
+    description: "This write-once register is the K_PRTL lock register. When this register is set, K_PRTL cannot be used and a zeroed key will be used instead. The value of this register is saved in the CRYPTOCELL AO power domain."
+    addressOffset: 0xa4c
+    access: read-writeOnce
+    resetValue: 0x0
+    fields:
+      HOST_IOT_KPRTL_LOCK: {description: "This register is the K_PRTL lock register. When this register is set, K_PRTL cannot be used and a zeroed key will be used instead. The value of this register is saved in the CRYPTOCELL AO power domain.", bitOffset: 0, bitWidth: 1}
+  HOST_IOT_KDR0:
+    description: "This register holds bits 31:0 of K_DR. The value of this register is saved in the CRYPTOCELL AO power domain. Reading from this address returns the K_DR valid status indicating if K_DR is successfully retained."
+    addressOffset: 0xa50
+    access: read-writeOnce
+    resetValue: 0x0
+    fields:
+      HOST_IOT_KDR0: {description: "This register holds bits 31:0 of K_DR. The value of this register is saved in the CRYPTOCELL AO power domain. Reading from this address returns the K_DR valid status indicating if K_DR is successfully retained. Write: K_DR bits 31:0.", bitOffset: 0, bitWidth: 32}
+  HOST_IOT_KDR1:
+    description: "This register holds bits 63:32 of K_DR. The value of this register is saved in the CRYPTOCELL AO power domain."
+    addressOffset: 0xa54
+    access: writeOnce
+    resetValue: 0x0
+    fields:
+      HOST_IOT_KDR1: {description: "K_DR bits 63:32", bitOffset: 0, bitWidth: 32}
+  HOST_IOT_KDR2:
+    description: "This register holds bits 95:64 of K_DR. The value of this register is saved in the CRYPTOCELL AO power domain."
+    addressOffset: 0xa58
+    access: writeOnce
+    resetValue: 0x0
+    fields:
+      HOST_IOT_KDR2: {description: "K_DR bits 95:64", bitOffset: 0, bitWidth: 32}
+  HOST_IOT_KDR3:
+    description: "This register holds bits 127:96 of K_DR. The value of this register is saved in the CRYPTOCELL AO power domain."
+    addressOffset: 0xa5c
+    access: writeOnce
+    resetValue: 0x0
+    fields:
+      HOST_IOT_KDR3: {description: "K_DR bits 127:96", bitOffset: 0, bitWidth: 32}
+  HOST_IOT_LCS:
+    description: Controls life-cycle state (LCS) for CRYPTOCELL subsystem
+    addressOffset: 0xa60
+    resetValue: 0x2
+    fields:
+      LCS: {description: Life-cycle state value. This field is write-once per reset., bitOffset: 0, bitWidth: 3, access: read-writeOnce}
+      LCS_IS_VALID: {description: Read-only field. Indicates if CRYPTOCELL LCS has been successfully configured since last reset., bitOffset: 8, bitWidth: 1, access: read-only}
+IMR:
+  SRAM_TO_DIN_MASK:
+    IRQEnable: [0, Do not mask RNG SRAM to DIN DMA done interrupt i.e. interrupt is generated]
+    IRQDisable: [1, Mask RNG SRAM to DIN DMA done interrupt i.e. no interrupt is generated]
+  DOUT_TO_SRAM_MASK:
+    IRQEnable: [0, Do not mask DOUT to RNG SRAM DMA done interrupt i.e. interrupt is generated]
+    IRQDisable: [1, Mask DOUT to RNG SRAM DMA done interrupt i.e. no interrupt is generated]
+  MEM_TO_DIN_MASK:
+    IRQEnable: [0, Do not mask memory to DIN DMA done interrupt i.e. interrupt is generated]
+    IRQDisable: [1, Mask memory to DIN DMA done interrupt i.e. no interrupt is generated]
+  DOUT_TO_MEM_MASK:
+    IRQEnable: [0, Do not mask DOUT to memory DMA done interrupt i.e. interrupt is generated]
+    IRQDisable: [1, Mask DOUT to memory DMA done interrupt i.e. no interrupt is generated]
+  AHB_ERR_MASK:
+    IRQEnable: [0, Do not mask AHB error interrupt i.e. interrupt is generated]
+    IRQDisable: [1, Mask AHB error interrupt i.e. no interrupt is generated]
+  PKA_MASK:
+    IRQEnable: [0, Do not mask PKA end of operation interrupt i.e. interrupt is generated]
+    IRQDisable: [1, Mask PKA end of operation interrupt i.e. no interrupt is generated]
+  RNG_MASK:
+    IRQEnable: [0, Do not mask RNG interrupt i.e. interrupt is generated]
+    IRQDisable: [1, Mask RNG interrupt i.e. no interrupt is generated]
+ENDIANNESS:
+  DOUT_WR_BG:
+    LittleEndian: [0, Configure DOUT write as little-endian]
+    BigEndian: [1, Configure DOUT write as big-endian]
+  DIN_RD_BG:
+    LittleEndian: [0, Configure DIN read as little-endian]
+    BigEndian: [1, Configure DIN read as big-endian]
+  DOUT_WR_WBG:
+    LittleEndian: [0, Configure DOUT write word as little-endian]
+    BigEndian: [1, Configure DOUT write word as big-endian]
+  DIN_RD_WBG:
+    LittleEndian: [0, Configure DIN read word as little-endian]
+    BigEndian: [1, Configure DIN read word as big-endian]
+HOST_CRYPTOKEY_SEL:
+  HOST_CRYPTOKEY_SEL:
+    K_DR: [0, Use device root key K_DR from CRYPTOCELL AO power domain]
+    K_PRTL: [1, Use hard-coded RTL key K_PRTL]
+    Session: [2, Use provided session key]
+HOST_IOT_KPRTL_LOCK:
+  HOST_IOT_KPRTL_LOCK:
+    Disabled: [0, K_PRTL can be selected for use from register HOST_CRYPTOKEY_SEL]
+    Enabled: [1, "K_PRTL has been locked until next power-on reset (POR). If K_PRTL is selected anyway, a zeroed key will be used instead."]
+HOST_IOT_KDR0:
+  HOST_IOT_KDR0:
+    NotRetained: [0, "Read: 128 bits K_DR key value is not yet retained in the CRYPTOCELL AO power domain."]
+    Retained: [1, "Read: 128 bits K_DR key value is successfully retained in the CRYPTOCELL AO power domain."]
+HOST_IOT_LCS:
+  LCS:
+    DebugEnable: [0, CC310 operates in debug mode]
+    Secure: [2, CC310 operates in secure mode]
+  LCS_IS_VALID:
+    Invalid: [0, Valid LCS not yet retained in the CRYPTOCELL AO power domain]
+    Valid: [1, Valid LCS successfully retained in the CRYPTOCELL AO power domain]

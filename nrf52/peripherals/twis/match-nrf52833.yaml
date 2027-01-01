@@ -1,0 +1,71 @@
+# SPDX-License-Identifier: BSD-3-Clause
+# Made by tools/import_svd.py. Do not edit: corrections go into patches/.
+_add:
+  _clusters:
+    RXD:
+      description: RXD EasyDMA channel
+      addressOffset: 0x534
+      registers:
+        PTR:
+          description: RXD Data pointer
+          addressOffset: 0x0
+          fields:
+            PTR: {description: RXD Data pointer, bitOffset: 0, bitWidth: 32}
+        MAXCNT:
+          description: Maximum number of bytes in RXD buffer
+          addressOffset: 0x4
+          fields:
+            MAXCNT: {description: Maximum number of bytes in RXD buffer, bitOffset: 0, bitWidth: 16}
+        AMOUNT:
+          description: Number of bytes transferred in the last RXD transaction
+          addressOffset: 0x8
+          access: read-only
+          fields:
+            AMOUNT: {description: Number of bytes transferred in the last RXD transaction, bitOffset: 0, bitWidth: 16}
+        LIST:
+          description: EasyDMA list type
+          addressOffset: 0xc
+          fields:
+            LIST: {description: List type, bitOffset: 0, bitWidth: 2}
+    TXD:
+      description: TXD EasyDMA channel
+      addressOffset: 0x544
+      registers:
+        PTR:
+          description: TXD Data pointer
+          addressOffset: 0x0
+          fields:
+            PTR: {description: TXD Data pointer, bitOffset: 0, bitWidth: 32}
+        MAXCNT:
+          description: Maximum number of bytes in TXD buffer
+          addressOffset: 0x4
+          fields:
+            MAXCNT: {description: Maximum number of bytes in TXD buffer, bitOffset: 0, bitWidth: 16}
+        AMOUNT:
+          description: Number of bytes transferred in the last TXD transaction
+          addressOffset: 0x8
+          access: read-only
+          fields:
+            AMOUNT: {description: Number of bytes transferred in the last TXD transaction, bitOffset: 0, bitWidth: 16}
+        LIST:
+          description: EasyDMA list type
+          addressOffset: 0xc
+          fields:
+            LIST: {description: List type, bitOffset: 0, bitWidth: 2}
+  MATCH:
+    description: Status register indicating which address had a match
+    addressOffset: 0x4d4
+    access: read-only
+    fields:
+      MATCH: {description: "Indication of which address in {ADDRESS} that matched the incoming address", bitOffset: 0, bitWidth: 1}
+_clusters:
+  RXD:
+    LIST:
+      LIST:
+        Disabled: [0, Disable EasyDMA list]
+        ArrayList: [1, Use array list]
+  TXD:
+    LIST:
+      LIST:
+        Disabled: [0, Disable EasyDMA list]
+        ArrayList: [1, Use array list]

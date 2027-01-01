@@ -1,0 +1,90 @@
+# SPDX-License-Identifier: BSD-3-Clause
+# Made by tools/import_svd.py. Do not edit: corrections go into patches/.
+_add:
+  _clusters:
+    RXD:
+      description: RXD EasyDMA channel
+      addressOffset: 0x534
+      registers:
+        PTR:
+          description: Data pointer
+          addressOffset: 0x0
+          fields:
+            PTR: {description: Data pointer, bitOffset: 0, bitWidth: 32}
+        MAXCNT:
+          description: Maximum number of bytes in receive buffer
+          addressOffset: 0x4
+          fields:
+            MAXCNT: {description: Maximum number of bytes in receive buffer, bitOffset: 0, bitWidth: 16}
+        AMOUNT:
+          description: Number of bytes transferred in the last transaction
+          addressOffset: 0x8
+          access: read-only
+          fields:
+            AMOUNT: {description: Number of bytes transferred in the last transaction, bitOffset: 0, bitWidth: 16}
+    TXD:
+      description: TXD EasyDMA channel
+      addressOffset: 0x544
+      registers:
+        PTR:
+          description: Data pointer
+          addressOffset: 0x0
+          fields:
+            PTR: {description: Data pointer, bitOffset: 0, bitWidth: 32}
+        MAXCNT:
+          description: Maximum number of bytes in transmit buffer
+          addressOffset: 0x4
+          fields:
+            MAXCNT: {description: Maximum number of bytes in transmit buffer, bitOffset: 0, bitWidth: 16}
+        AMOUNT:
+          description: Number of bytes transferred in the last transaction
+          addressOffset: 0x8
+          access: read-only
+          fields:
+            AMOUNT: {description: Number of bytes transferred in the last transaction, bitOffset: 0, bitWidth: 16}
+  ERRORSRC:
+    description: Error source This register is read/write one to clear.
+    addressOffset: 0x480
+    fields:
+      OVERRUN: {description: Overrun error, bitOffset: 0, bitWidth: 1, modifiedWriteValues: oneToClear}
+      PARITY: {description: Parity error, bitOffset: 1, bitWidth: 1, modifiedWriteValues: oneToClear}
+      FRAMING: {description: Framing error occurred, bitOffset: 2, bitWidth: 1, modifiedWriteValues: oneToClear}
+      BREAK: {description: Break condition, bitOffset: 3, bitWidth: 1, modifiedWriteValues: oneToClear}
+  CONFIG:
+    description: Configuration of parity and hardware flow control
+    addressOffset: 0x56c
+    fields:
+      HWFC: {description: Hardware flow control, bitOffset: 0, bitWidth: 1}
+      PARITY: {description: Parity, bitOffset: 1, bitWidth: 3}
+      STOP: {description: Stop bits, bitOffset: 4, bitWidth: 1}
+      PARITYTYPE: {description: Even or odd parity type, bitOffset: 8, bitWidth: 1}
+ERRORSRC:
+  OVERRUN:
+    _read:
+      NotPresent: [0, "Read: error not present"]
+      Present: [1, "Read: error present"]
+  PARITY:
+    _read:
+      NotPresent: [0, "Read: error not present"]
+      Present: [1, "Read: error present"]
+  FRAMING:
+    _read:
+      NotPresent: [0, "Read: error not present"]
+      Present: [1, "Read: error present"]
+  BREAK:
+    _read:
+      NotPresent: [0, "Read: error not present"]
+      Present: [1, "Read: error present"]
+CONFIG:
+  HWFC:
+    Disabled: [0, Disabled]
+    Enabled: [1, Enabled]
+  PARITY:
+    Excluded: [0, Exclude parity bit]
+    Included: [7, Include even parity bit]
+  STOP:
+    One: [0, One stop bit]
+    Two: [1, Two stop bits]
+  PARITYTYPE:
+    Even: [0, Even parity]
+    Odd: [1, Odd parity]

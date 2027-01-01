@@ -1,0 +1,192 @@
+# SPDX-License-Identifier: BSD-3-Clause
+# Made by tools/import_svd.py. Do not edit: corrections go into patches/.
+_add:
+  TASKS_OUT[%s]:
+    dim: 8
+    dimIncrement: 0x4
+    description: "Description collection: Task for writing to pin specified in CONFIG[n].PSEL. Action on pin is configured in CONFIG[n].POLARITY."
+    addressOffset: 0x0
+    access: write-only
+    fields:
+      TASKS_OUT: {description: "Task for writing to pin specified in CONFIG[n].PSEL. Action on pin is configured in CONFIG[n].POLARITY.", bitOffset: 0, bitWidth: 1}
+  TASKS_SET[%s]:
+    dim: 8
+    dimIncrement: 0x4
+    description: "Description collection: Task for writing to pin specified in CONFIG[n].PSEL. Action on pin is to set it high."
+    addressOffset: 0x30
+    access: write-only
+    fields:
+      TASKS_SET: {description: "Task for writing to pin specified in CONFIG[n].PSEL. Action on pin is to set it high.", bitOffset: 0, bitWidth: 1}
+  TASKS_CLR[%s]:
+    dim: 8
+    dimIncrement: 0x4
+    description: "Description collection: Task for writing to pin specified in CONFIG[n].PSEL. Action on pin is to set it low."
+    addressOffset: 0x60
+    access: write-only
+    fields:
+      TASKS_CLR: {description: "Task for writing to pin specified in CONFIG[n].PSEL. Action on pin is to set it low.", bitOffset: 0, bitWidth: 1}
+  EVENTS_IN[%s]:
+    dim: 8
+    dimIncrement: 0x4
+    description: "Description collection: Event generated from pin specified in CONFIG[n].PSEL"
+    addressOffset: 0x100
+    fields:
+      EVENTS_IN: {description: "Event generated from pin specified in CONFIG[n].PSEL", bitOffset: 0, bitWidth: 1}
+  EVENTS_PORT:
+    description: Event generated from multiple input GPIO pins with SENSE mechanism enabled
+    addressOffset: 0x17c
+    fields:
+      EVENTS_PORT: {description: Event generated from multiple input GPIO pins with SENSE mechanism enabled, bitOffset: 0, bitWidth: 1}
+  INTENSET:
+    description: Enable interrupt
+    addressOffset: 0x304
+    fields:
+      IN0: {description: "Write '1' to enable interrupt for event IN[0]", bitOffset: 0, bitWidth: 1}
+      IN1: {description: "Write '1' to enable interrupt for event IN[1]", bitOffset: 1, bitWidth: 1}
+      IN2: {description: "Write '1' to enable interrupt for event IN[2]", bitOffset: 2, bitWidth: 1}
+      IN3: {description: "Write '1' to enable interrupt for event IN[3]", bitOffset: 3, bitWidth: 1}
+      IN4: {description: "Write '1' to enable interrupt for event IN[4]", bitOffset: 4, bitWidth: 1}
+      IN5: {description: "Write '1' to enable interrupt for event IN[5]", bitOffset: 5, bitWidth: 1}
+      IN6: {description: "Write '1' to enable interrupt for event IN[6]", bitOffset: 6, bitWidth: 1}
+      IN7: {description: "Write '1' to enable interrupt for event IN[7]", bitOffset: 7, bitWidth: 1}
+      PORT: {description: "Write '1' to enable interrupt for event PORT", bitOffset: 31, bitWidth: 1}
+  INTENCLR:
+    description: Disable interrupt
+    addressOffset: 0x308
+    fields:
+      IN0: {description: "Write '1' to disable interrupt for event IN[0]", bitOffset: 0, bitWidth: 1}
+      IN1: {description: "Write '1' to disable interrupt for event IN[1]", bitOffset: 1, bitWidth: 1}
+      IN2: {description: "Write '1' to disable interrupt for event IN[2]", bitOffset: 2, bitWidth: 1}
+      IN3: {description: "Write '1' to disable interrupt for event IN[3]", bitOffset: 3, bitWidth: 1}
+      IN4: {description: "Write '1' to disable interrupt for event IN[4]", bitOffset: 4, bitWidth: 1}
+      IN5: {description: "Write '1' to disable interrupt for event IN[5]", bitOffset: 5, bitWidth: 1}
+      IN6: {description: "Write '1' to disable interrupt for event IN[6]", bitOffset: 6, bitWidth: 1}
+      IN7: {description: "Write '1' to disable interrupt for event IN[7]", bitOffset: 7, bitWidth: 1}
+      PORT: {description: "Write '1' to disable interrupt for event PORT", bitOffset: 31, bitWidth: 1}
+"TASKS_OUT[[]%s]":
+  TASKS_OUT:
+    Trigger: [1, Trigger task]
+"TASKS_SET[[]%s]":
+  TASKS_SET:
+    Trigger: [1, Trigger task]
+"TASKS_CLR[[]%s]":
+  TASKS_CLR:
+    Trigger: [1, Trigger task]
+"EVENTS_IN[[]%s]":
+  EVENTS_IN:
+    NotGenerated: [0, Event not generated]
+    Generated: [1, Event generated]
+EVENTS_PORT:
+  EVENTS_PORT:
+    NotGenerated: [0, Event not generated]
+    Generated: [1, Event generated]
+INTENSET:
+  IN0:
+    _read:
+      Disabled: [0, "Read: Disabled"]
+      Enabled: [1, "Read: Enabled"]
+    _write:
+      Set: [1, Enable]
+  IN1:
+    _read:
+      Disabled: [0, "Read: Disabled"]
+      Enabled: [1, "Read: Enabled"]
+    _write:
+      Set: [1, Enable]
+  IN2:
+    _read:
+      Disabled: [0, "Read: Disabled"]
+      Enabled: [1, "Read: Enabled"]
+    _write:
+      Set: [1, Enable]
+  IN3:
+    _read:
+      Disabled: [0, "Read: Disabled"]
+      Enabled: [1, "Read: Enabled"]
+    _write:
+      Set: [1, Enable]
+  IN4:
+    _read:
+      Disabled: [0, "Read: Disabled"]
+      Enabled: [1, "Read: Enabled"]
+    _write:
+      Set: [1, Enable]
+  IN5:
+    _read:
+      Disabled: [0, "Read: Disabled"]
+      Enabled: [1, "Read: Enabled"]
+    _write:
+      Set: [1, Enable]
+  IN6:
+    _read:
+      Disabled: [0, "Read: Disabled"]
+      Enabled: [1, "Read: Enabled"]
+    _write:
+      Set: [1, Enable]
+  IN7:
+    _read:
+      Disabled: [0, "Read: Disabled"]
+      Enabled: [1, "Read: Enabled"]
+    _write:
+      Set: [1, Enable]
+  PORT:
+    _read:
+      Disabled: [0, "Read: Disabled"]
+      Enabled: [1, "Read: Enabled"]
+    _write:
+      Set: [1, Enable]
+INTENCLR:
+  IN0:
+    _read:
+      Disabled: [0, "Read: Disabled"]
+      Enabled: [1, "Read: Enabled"]
+    _write:
+      Clear: [1, Disable]
+  IN1:
+    _read:
+      Disabled: [0, "Read: Disabled"]
+      Enabled: [1, "Read: Enabled"]
+    _write:
+      Clear: [1, Disable]
+  IN2:
+    _read:
+      Disabled: [0, "Read: Disabled"]
+      Enabled: [1, "Read: Enabled"]
+    _write:
+      Clear: [1, Disable]
+  IN3:
+    _read:
+      Disabled: [0, "Read: Disabled"]
+      Enabled: [1, "Read: Enabled"]
+    _write:
+      Clear: [1, Disable]
+  IN4:
+    _read:
+      Disabled: [0, "Read: Disabled"]
+      Enabled: [1, "Read: Enabled"]
+    _write:
+      Clear: [1, Disable]
+  IN5:
+    _read:
+      Disabled: [0, "Read: Disabled"]
+      Enabled: [1, "Read: Enabled"]
+    _write:
+      Clear: [1, Disable]
+  IN6:
+    _read:
+      Disabled: [0, "Read: Disabled"]
+      Enabled: [1, "Read: Enabled"]
+    _write:
+      Clear: [1, Disable]
+  IN7:
+    _read:
+      Disabled: [0, "Read: Disabled"]
+      Enabled: [1, "Read: Enabled"]
+    _write:
+      Clear: [1, Disable]
+  PORT:
+    _read:
+      Disabled: [0, "Read: Disabled"]
+      Enabled: [1, "Read: Enabled"]
+    _write:
+      Clear: [1, Disable]

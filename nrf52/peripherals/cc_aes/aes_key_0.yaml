@@ -1,0 +1,138 @@
+# SPDX-License-Identifier: BSD-3-Clause
+# Made by tools/import_svd.py. Do not edit: corrections go into patches/.
+_add:
+  AES_KEY_0[%s]:
+    dim: 8
+    dimIncrement: 0x4
+    description: "Description collection: AES key value to use. The initial AES_KEY_0[0] register holds the least significant bits [31:0] of the key value."
+    addressOffset: 0x400
+    access: write-only
+    resetValue: 0x0
+    fields:
+      VALUE: {description: AES key value., bitOffset: 0, bitWidth: 32}
+  AES_IV_0[%s]:
+    dim: 4
+    dimIncrement: 0x4
+    description: "Description collection: AES Initialization Vector (IV) to use. The initial AES_IV_0[0] register holds the least significant bits [31:0] of the IV."
+    addressOffset: 0x440
+    resetValue: 0x0
+    fields:
+      VALUE: {description: AES non-tunneling or first tunnel stage IV value., bitOffset: 0, bitWidth: 32}
+  AES_CTR[%s]:
+    dim: 4
+    dimIncrement: 0x4
+    description: "Description collection: AES counter (CTR) to use. The initial AES_CTR[0] register holds the least significant bits [31:0] of the CTR."
+    addressOffset: 0x460
+    resetValue: 0x0
+    fields:
+      VALUE: {description: AES CTR value., bitOffset: 0, bitWidth: 32}
+  AES_BUSY:
+    description: Status register for AES engine activity.
+    addressOffset: 0x470
+    access: read-only
+    resetValue: 0x0
+    fields:
+      STATUS: {description: AES engine status., bitOffset: 0, bitWidth: 1}
+  AES_SK:
+    description: Writing to this address trigger sampling of the HW key to the AES_KEY_0 register
+    addressOffset: 0x478
+    access: write-only
+    resetValue: 0x0
+    fields:
+      AES_SK: {description: Sample HW key to AES_KEY_0 registers., bitOffset: 0, bitWidth: 1}
+  AES_CMAC_INIT:
+    description: Writing to this address triggers the AES engine to generate K1 and K2 for AES-CMAC operations.
+    addressOffset: 0x47c
+    access: write-only
+    resetValue: 0x0
+    fields:
+      ENABLE: {description: Generate K1 and K2 for the AES-CMAC operations., bitOffset: 0, bitWidth: 1}
+  AES_REMAINING_BYTES:
+    description: This register should be set with the amount of remaining bytes until the end of the current AES operation.
+    addressOffset: 0x4bc
+    resetValue: 0x0
+    fields:
+      VALUE: {description: Remaining bytes util the end of the current AES operation., bitOffset: 0, bitWidth: 32}
+  AES_CONTROL:
+    description: Control the AES engine behavior.
+    addressOffset: 0x4c0
+    resetValue: 0x0
+    fields:
+      DEC_KEY0: {description: Set AES encrypt or decrypt mode in non-tunneling operations., bitOffset: 0, bitWidth: 1}
+      MODE_KEY0: {description: Set the AES mode., bitOffset: 2, bitWidth: 3}
+      NK_KEY0: {description: Set the AES key length., bitOffset: 12, bitWidth: 2}
+      AES_XOR_CRYPTOKEY: {description: "This field determines the value that is written to AES_KEY_0, when AES_SK is kicked.", bitOffset: 29, bitWidth: 1}
+      DIRECT_ACCESS: {description: Using direct access and not the DIN-DOUT DMA interface, bitOffset: 31, bitWidth: 1}
+  AES_HW_FLAGS:
+    description: Hardware configuration of the AES engine. Reset value holds the supported features.
+    addressOffset: 0x4c8
+    access: read-only
+    resetValue: 0x108
+    fields:
+      SUPPORT_256_192_KEY: {description: "If this flag is set, the engine support 192 bits and 256 bits key size.", bitOffset: 0, bitWidth: 1}
+      AES_LARGE_RKEK: {description: "If this flag is set, the engine support AES_LARGE_RKEK.", bitOffset: 1, bitWidth: 1}
+      DPA_CNTRMSR_EXIST: {description: "If this flag is set, the engine support DPA countermeasures.", bitOffset: 2, bitWidth: 1}
+      CTR_EXIST: {description: "If this flag is set, the engine support AES CTR mode.", bitOffset: 3, bitWidth: 1}
+      ONLY_ENCRYPT: {description: "If this flag is set, the engine only support encrypt operations.", bitOffset: 4, bitWidth: 1}
+      USE_SBOX_TABLE: {description: "If this flag is set, the engine uses SBOX tables.", bitOffset: 5, bitWidth: 1}
+      USE_5_SBOXES: {description: "If this flag is set, the engine uses 5 SBOX where each AES round takes 4 cycles.", bitOffset: 8, bitWidth: 1}
+      AES_SUPPORT_PREV_IV: {description: "If this flag is set, the engine contains the PREV_IV register for faster AES XCBC MAC calculation.", bitOffset: 9, bitWidth: 1}
+      AES_TUNNEL_EXIST: {description: "If this flag is set, the engine support tunneling operations.", bitOffset: 10, bitWidth: 1}
+      SECOND_REGS_SET_EXIST: {description: "If this flag is set, the engine support a second register set for tunneling operations.", bitOffset: 11, bitWidth: 1}
+      DFA_CNTRMSR_EXIST: {description: "If this flag is set, the engine support DFA countermeasures.", bitOffset: 12, bitWidth: 1}
+  AES_CTR_NO_INCREMENT:
+    description: This register enables the AES CTR no increment mode in which the counter mode is not incremented between two blocks
+    addressOffset: 0x4d8
+    resetValue: 0x0
+    fields:
+      ENABLE: {description: This field enables the AES CTR no increment mode in which the counter mode is not incremented between two blocks, bitOffset: 0, bitWidth: 1}
+  AES_SW_RESET:
+    description: Reset the AES engine.
+    addressOffset: 0x4f4
+    access: write-only
+    resetValue: 0x0
+    fields:
+      RESET: {description: Writing any value to this address resets the AES engine. The reset takes 4 CPU clock cycles to complete., bitOffset: 0, bitWidth: 1}
+  AES_CMAC_SIZE0_KICK:
+    description: Writing to this address triggers the AES engine to perform a CMAC operation with size 0. The CMAC result can be read from the AES_IV_0 register.
+    addressOffset: 0x524
+    access: write-only
+    resetValue: 0x0
+    fields:
+      ENABLE: {description: Force AES CMAC operation with size 0., bitOffset: 0, bitWidth: 1}
+AES_BUSY:
+  STATUS:
+    Idle: [0, AES engine is idle]
+    Busy: [1, AES engine is busy]
+AES_CMAC_INIT:
+  ENABLE:
+    Enable: [1, Initialize AES-CMAC operations.]
+AES_CONTROL:
+  DEC_KEY0:
+    Encrypt: [0, Perform AES encryption]
+    Decrypt: [1, Perform AES decryption]
+  MODE_KEY0:
+    ECB: [0, Electronic codebook mode]
+    CBC: [1, Cipher block chaining mode]
+    CTR: [2, Counter mode]
+    CBC_MAC: [3, Cipher Block Chaining Message Authentication Code]
+    CMAC: [7, Cipher-based Message Authentication Code]
+  NK_KEY0:
+    V128Bits: [0, "128 bits key length"]
+  AES_XOR_CRYPTOKEY:
+    Disable: [0, The value that is written to AES_KEY_0 is the value of the HW cryptokey as is.]
+    Enable: [1, The value that is written to AES_KEY_0 is the value of the HW cryptokey XOR with the current value of AES_KEY_0.]
+  DIRECT_ACCESS:
+    Disable: [0, Access using the DIN-DOUT DMA interface]
+    Enable: [1, Access using direct access]
+AES_CTR_NO_INCREMENT:
+  ENABLE:
+    Disable: [0, Counter always incremented between blocks]
+    Enable: [1, Do not increment counter between blocks]
+AES_SW_RESET:
+  RESET:
+    Enable: [1, Reset AES engine.]
+AES_CMAC_SIZE0_KICK:
+  ENABLE:
+    Disable: [0, Normal AES CMAC operation]
+    Enable: [1, Force CMAC operation with size 0]

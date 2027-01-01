@@ -1,0 +1,167 @@
+# SPDX-License-Identifier: BSD-3-Clause
+# Made by tools/import_svd.py. Do not edit: corrections go into patches/.
+_add:
+  MEMORY_MAP[%s]:
+    dim: 32
+    dimIncrement: 0x4
+    description: "Description collection: Register for mapping the virtual register R[n] to a physical address in the PKA SRAM."
+    addressOffset: 0x0
+    resetValue: 0x0
+    fields:
+      ADDR: {description: The physical word address used for the virtual register., bitOffset: 1, bitWidth: 9}
+  OPCODE:
+    description: Operation code to be executed by the PKA engine. Writing to this register triggers the PKA operation.
+    addressOffset: 0x80
+    resetValue: 0x0
+    fields:
+      TAG: {description: Holds the operation tag or the operand C virtual register index., bitOffset: 0, bitWidth: 6}
+      REG_R: {description: Result register virtual register index., bitOffset: 6, bitWidth: 5}
+      DISCARD_R: {description: This field controls the interpretation of REG_R., bitOffset: 11, bitWidth: 1}
+      REG_B: {description: Operand B virtual register index., bitOffset: 12, bitWidth: 5}
+      CONST_B: {description: This field controls the interpretation of REG_B., bitOffset: 17, bitWidth: 1}
+      REG_A: {description: Operand A virtual register index., bitOffset: 18, bitWidth: 5}
+      CONST_A: {description: This field controls the interpretation of REG_A., bitOffset: 23, bitWidth: 1}
+      LEN: {description: "The length of the operands. This value serves as an PKA length register index. E.g.: if LEN field value is set to 0, PKA_L[0] holds the size of the operands.", bitOffset: 24, bitWidth: 3}
+      OPCODE: {description: Operation code to be executed by the PKA engine, bitOffset: 27, bitWidth: 5}
+  N_NP_T0_T1_ADDR:
+    description: "This register defines the N, Np, T0, and T1 virtual register index."
+    addressOffset: 0x84
+    resetValue: 0xff820
+    fields:
+      N_VIRTUAL_ADDR: {description: Register N virtual register index. Default is R0., bitOffset: 0, bitWidth: 5}
+      NP_VIRTUAL_ADDR: {description: Register Np virtual register index. Default is R1., bitOffset: 5, bitWidth: 5}
+      T0_VIRTUAL_ADDR: {description: Temporary register 0 virtual register index. Default is R30., bitOffset: 10, bitWidth: 5}
+      T1_VIRTUAL_ADDR: {description: Temporary register 1 virtual register index. Default is R31., bitOffset: 15, bitWidth: 5}
+  PKA_STATUS:
+    description: This register holds the status for the PKA pipeline.
+    addressOffset: 0x88
+    access: read-only
+    resetValue: 0x1000
+    fields:
+      ALU_MSB_4BITS: {description: The most significant 4-bits of the operand updated in shift operation., bitOffset: 0, bitWidth: 4}
+      ALU_LSB_4BITS: {description: The least significant 4-bits of the operand updated in shift operation., bitOffset: 4, bitWidth: 4}
+      ALU_SIGN_OUT: {description: Indicates the MSB sign of the last operation., bitOffset: 8, bitWidth: 1}
+      ALU_CARRY: {description: Holds the carry of the last ALU operation., bitOffset: 9, bitWidth: 1}
+      ALU_CARRY_MOD: {description: Holds the carry of the last modular operation., bitOffset: 10, bitWidth: 1}
+      ALU_SUB_IS_ZERO: {description: Indicates the last subtraction operation sign., bitOffset: 11, bitWidth: 1}
+      ALU_OUT_ZERO: {description: Indicates if the result of ALU OUT is zero., bitOffset: 12, bitWidth: 1}
+      ALU_MODOVRFLW: {description: Modular overflow flag., bitOffset: 13, bitWidth: 1}
+      DIV_BY_ZERO: {description: Indication if the division is done by zero., bitOffset: 14, bitWidth: 1}
+      MODINV_OF_ZERO: {description: Indicates the modular inverse of zero., bitOffset: 15, bitWidth: 1}
+      OPCODE: {description: Opcode of the last operation, bitOffset: 16, bitWidth: 5}
+  PKA_SW_RESET:
+    description: Reset the PKA engine.
+    addressOffset: 0x8c
+    access: write-only
+    resetValue: 0x0
+    fields:
+      RESET: {description: Writing any value to this address resets the PKA engine. The reset takes 4 CPU clock cycles to complete., bitOffset: 0, bitWidth: 1}
+  PKA_L[%s]:
+    dim: 8
+    dimIncrement: 0x4
+    description: "Description collection: This register holds the operands bit size."
+    addressOffset: 0x90
+    resetValue: 0x0
+    fields:
+      OpSize: {description: Operand bit size., bitOffset: 0, bitWidth: 13}
+  PKA_PIPE:
+    description: Status register indicating if the PKA pipeline is ready to receive a new OPCODE.
+    addressOffset: 0xb0
+    access: read-only
+    resetValue: 0x1
+    fields:
+      STATUS: {description: PKA pipeline status., bitOffset: 0, bitWidth: 1}
+  PKA_DONE:
+    description: Status register indicating if the PKA operation has been completed.
+    addressOffset: 0xb4
+    access: read-only
+    resetValue: 0x1
+    fields:
+      STATUS: {description: PKA operation status., bitOffset: 0, bitWidth: 1}
+  PKA_VERSION:
+    description: PKA engine HW version. Reset value holds the version.
+    addressOffset: 0xc4
+    access: read-only
+    resetValue: 0x16110215
+    fields:
+      PKA_VERSION: {bitOffset: 0, bitWidth: 32}
+  PKA_SRAM_WADDR:
+    description: Start address in PKA SRAM for subsequent write transactions.
+    addressOffset: 0xd4
+    access: write-only
+    resetValue: 0x0
+    fields:
+      ADDR: {description: PKA SRAM start address for write transaction, bitOffset: 0, bitWidth: 32}
+  PKA_SRAM_WDATA:
+    description: Write data to PKA SRAM. Writing to this register triggers a DMA transaction writing data into PKA SRAM. The DMA address offset is automatically incremented during write.
+    addressOffset: 0xd8
+    access: write-only
+    resetValue: 0x0
+    fields:
+      DATA: {description: Data to write to PKA SRAM., bitOffset: 0, bitWidth: 32}
+  PKA_SRAM_RDATA:
+    description: Read data from PKA SRAM. Reading from this register triggers a DMA transaction read data from PKA SRAM. The DMA address offset is automatically incremented during read.
+    addressOffset: 0xdc
+    access: read-only
+    resetValue: 0x0
+    fields:
+      DATA: {description: Data to read from PKA SRAM, bitOffset: 0, bitWidth: 32}
+  PKA_SRAM_WCLEAR:
+    description: Register for clearing PKA SRAM write buffer.
+    addressOffset: 0xe0
+    access: write-only
+    resetValue: 0x0
+    fields:
+      CLEAR: {description: Clear the PKA SRAM write buffer., bitOffset: 0, bitWidth: 32}
+  PKA_SRAM_RADDR:
+    description: Start address in PKA SRAM for subsequent read transactions.
+    addressOffset: 0xe4
+    access: write-only
+    resetValue: 0x0
+    fields:
+      ADDR: {description: PKA SRAM start address for read transaction, bitOffset: 0, bitWidth: 32}
+OPCODE:
+  DISCARD_R:
+    Register: [0, REG_R is intepreted as a register index.]
+    Discard: [1, Result is discarded.]
+  CONST_B:
+    Register: [0, REG_B is intepreted as a register index.]
+    Constant: [1, REG_B is intepreted as a constant.]
+  CONST_A:
+    Register: [0, REG_A is intepreted as a register index.]
+    Constant: [1, REG_A is intepreted as a constant.]
+  OPCODE:
+    Terminate: [0, Terminate operation]
+    AddInc: [4, Add or Increment]
+    SubDecNeg: [5, "Subtract, Decrement, or Negate"]
+    ModAddInc: [6, Modular Add or Modular Increment]
+    ModSubDecNeg: [7, "Modular Subtract, Modular Decrement, or Modular Negate"]
+    ANDTST0CLR0: [8, "Perform AND, test, or clear"]
+    ORCOPYSET0: [9, "Perform OR, copy, or set bits"]
+    XORFLP0INVCMP: [10, "Perform XOR, flip bits, invert, or compare"]
+    SHR0: [12, Shift right 0 operation]
+    SHR1: [13, Shift right 1 operation]
+    SHL0: [14, Shift left 0 operation]
+    SHL1: [15, Shift left 1 operation]
+    MulLow: [16, Multiply low operation]
+    ModMul: [17, Modular multiply operation]
+    ModMulN: [18, Modular multiply N operation]
+    ModExp: [19, Modular exponentiation operation]
+    Division: [20, Division operation]
+    ModInv: [21, Modular inversion operation]
+    ModDiv: [22, Modular division operation]
+    MulHigh: [23, Multiply high operation]
+    ModMLAC: [24, Modular multiplication acceleration]
+    ModMLACNR: [25, Modular multiplication acceleration where final reduction is omitted]
+    Reduction: [27, Reduction operation]
+PKA_SW_RESET:
+  RESET:
+    Enable: [1, Reset PKA engine.]
+PKA_PIPE:
+  STATUS:
+    NotReady: [0, PKA pipeline is not ready for a new OPCODE]
+    Ready: [1, PKA pipeline is ready for a new OPCODE]
+PKA_DONE:
+  STATUS:
+    Processing: [0, PKA operation is processing]
+    Completed: [1, PKA operation is completed and pipeline is empty]

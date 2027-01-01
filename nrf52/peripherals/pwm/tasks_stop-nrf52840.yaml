@@ -1,0 +1,259 @@
+# SPDX-License-Identifier: BSD-3-Clause
+# Made by tools/import_svd.py. Do not edit: corrections go into patches/.
+_add:
+  TASKS_STOP:
+    description: "Stops PWM pulse generation on all channels at the end of current PWM period, and stops sequence playback"
+    addressOffset: 0x4
+    access: write-only
+    resetValue: 0x0
+    fields:
+      TASKS_STOP: {description: "Stops PWM pulse generation on all channels at the end of current PWM period, and stops sequence playback", bitOffset: 0, bitWidth: 1}
+  TASKS_SEQSTART[%s]:
+    dim: 2
+    dimIncrement: 0x4
+    description: "Description collection: Loads the first PWM value on all enabled channels from sequence n, and starts playing that sequence at the rate defined in SEQ[n]REFRESH and/or DECODER.MODE. Causes PWM generation to start if not running."
+    addressOffset: 0x8
+    access: write-only
+    resetValue: 0x0
+    fields:
+      TASKS_SEQSTART: {description: "Loads the first PWM value on all enabled channels from sequence n, and starts playing that sequence at the rate defined in SEQ[n]REFRESH and/or DECODER.MODE. Causes PWM generation to start if not running.", bitOffset: 0, bitWidth: 1}
+  TASKS_NEXTSTEP:
+    description: "Steps by one value in the current sequence on all enabled channels if DECODER.MODE=NextStep. Does not cause PWM generation to start if not running."
+    addressOffset: 0x10
+    access: write-only
+    resetValue: 0x0
+    fields:
+      TASKS_NEXTSTEP: {description: "Steps by one value in the current sequence on all enabled channels if DECODER.MODE=NextStep. Does not cause PWM generation to start if not running.", bitOffset: 0, bitWidth: 1}
+  EVENTS_STOPPED:
+    description: "Response to STOP task, emitted when PWM pulses are no longer generated"
+    addressOffset: 0x104
+    resetValue: 0x0
+    fields:
+      EVENTS_STOPPED: {description: "Response to STOP task, emitted when PWM pulses are no longer generated", bitOffset: 0, bitWidth: 1}
+  EVENTS_SEQSTARTED[%s]:
+    dim: 2
+    dimIncrement: 0x4
+    description: "Description collection: First PWM period started on sequence n"
+    addressOffset: 0x108
+    resetValue: 0x0
+    fields:
+      EVENTS_SEQSTARTED: {description: First PWM period started on sequence n, bitOffset: 0, bitWidth: 1}
+  EVENTS_SEQEND[%s]:
+    dim: 2
+    dimIncrement: 0x4
+    description: "Description collection: Emitted at end of every sequence n, when last value from RAM has been applied to wave counter"
+    addressOffset: 0x110
+    resetValue: 0x0
+    fields:
+      EVENTS_SEQEND: {description: "Emitted at end of every sequence n, when last value from RAM has been applied to wave counter", bitOffset: 0, bitWidth: 1}
+  EVENTS_PWMPERIODEND:
+    description: Emitted at the end of each PWM period
+    addressOffset: 0x118
+    resetValue: 0x0
+    fields:
+      EVENTS_PWMPERIODEND: {description: Emitted at the end of each PWM period, bitOffset: 0, bitWidth: 1}
+  EVENTS_LOOPSDONE:
+    description: Concatenated sequences have been played the amount of times defined in LOOP.CNT
+    addressOffset: 0x11c
+    resetValue: 0x0
+    fields:
+      EVENTS_LOOPSDONE: {description: Concatenated sequences have been played the amount of times defined in LOOP.CNT, bitOffset: 0, bitWidth: 1}
+  SHORTS:
+    description: Shortcuts between local events and tasks
+    addressOffset: 0x200
+    resetValue: 0x0
+    fields:
+      SEQEND0_STOP: {description: "Shortcut between event SEQEND[0] and task STOP", bitOffset: 0, bitWidth: 1}
+      SEQEND1_STOP: {description: "Shortcut between event SEQEND[1] and task STOP", bitOffset: 1, bitWidth: 1}
+      LOOPSDONE_SEQSTART0: {description: "Shortcut between event LOOPSDONE and task SEQSTART[0]", bitOffset: 2, bitWidth: 1}
+      LOOPSDONE_SEQSTART1: {description: "Shortcut between event LOOPSDONE and task SEQSTART[1]", bitOffset: 3, bitWidth: 1}
+      LOOPSDONE_STOP: {description: Shortcut between event LOOPSDONE and task STOP, bitOffset: 4, bitWidth: 1}
+  INTEN:
+    description: Enable or disable interrupt
+    addressOffset: 0x300
+    resetValue: 0x0
+    fields:
+      STOPPED: {description: Enable or disable interrupt for event STOPPED, bitOffset: 1, bitWidth: 1}
+      SEQSTARTED0: {description: "Enable or disable interrupt for event SEQSTARTED[0]", bitOffset: 2, bitWidth: 1}
+      SEQSTARTED1: {description: "Enable or disable interrupt for event SEQSTARTED[1]", bitOffset: 3, bitWidth: 1}
+      SEQEND0: {description: "Enable or disable interrupt for event SEQEND[0]", bitOffset: 4, bitWidth: 1}
+      SEQEND1: {description: "Enable or disable interrupt for event SEQEND[1]", bitOffset: 5, bitWidth: 1}
+      PWMPERIODEND: {description: Enable or disable interrupt for event PWMPERIODEND, bitOffset: 6, bitWidth: 1}
+      LOOPSDONE: {description: Enable or disable interrupt for event LOOPSDONE, bitOffset: 7, bitWidth: 1}
+  INTENSET:
+    description: Enable interrupt
+    addressOffset: 0x304
+    resetValue: 0x0
+    fields:
+      STOPPED: {description: "Write '1' to enable interrupt for event STOPPED", bitOffset: 1, bitWidth: 1}
+      SEQSTARTED0: {description: "Write '1' to enable interrupt for event SEQSTARTED[0]", bitOffset: 2, bitWidth: 1}
+      SEQSTARTED1: {description: "Write '1' to enable interrupt for event SEQSTARTED[1]", bitOffset: 3, bitWidth: 1}
+      SEQEND0: {description: "Write '1' to enable interrupt for event SEQEND[0]", bitOffset: 4, bitWidth: 1}
+      SEQEND1: {description: "Write '1' to enable interrupt for event SEQEND[1]", bitOffset: 5, bitWidth: 1}
+      PWMPERIODEND: {description: "Write '1' to enable interrupt for event PWMPERIODEND", bitOffset: 6, bitWidth: 1}
+      LOOPSDONE: {description: "Write '1' to enable interrupt for event LOOPSDONE", bitOffset: 7, bitWidth: 1}
+  INTENCLR:
+    description: Disable interrupt
+    addressOffset: 0x308
+    resetValue: 0x0
+    fields:
+      STOPPED: {description: "Write '1' to disable interrupt for event STOPPED", bitOffset: 1, bitWidth: 1}
+      SEQSTARTED0: {description: "Write '1' to disable interrupt for event SEQSTARTED[0]", bitOffset: 2, bitWidth: 1}
+      SEQSTARTED1: {description: "Write '1' to disable interrupt for event SEQSTARTED[1]", bitOffset: 3, bitWidth: 1}
+      SEQEND0: {description: "Write '1' to disable interrupt for event SEQEND[0]", bitOffset: 4, bitWidth: 1}
+      SEQEND1: {description: "Write '1' to disable interrupt for event SEQEND[1]", bitOffset: 5, bitWidth: 1}
+      PWMPERIODEND: {description: "Write '1' to disable interrupt for event PWMPERIODEND", bitOffset: 6, bitWidth: 1}
+      LOOPSDONE: {description: "Write '1' to disable interrupt for event LOOPSDONE", bitOffset: 7, bitWidth: 1}
+TASKS_STOP:
+  TASKS_STOP:
+    Trigger: [1, Trigger task]
+"TASKS_SEQSTART[[]%s]":
+  TASKS_SEQSTART:
+    Trigger: [1, Trigger task]
+TASKS_NEXTSTEP:
+  TASKS_NEXTSTEP:
+    Trigger: [1, Trigger task]
+EVENTS_STOPPED:
+  EVENTS_STOPPED:
+    NotGenerated: [0, Event not generated]
+    Generated: [1, Event generated]
+"EVENTS_SEQSTARTED[[]%s]":
+  EVENTS_SEQSTARTED:
+    NotGenerated: [0, Event not generated]
+    Generated: [1, Event generated]
+"EVENTS_SEQEND[[]%s]":
+  EVENTS_SEQEND:
+    NotGenerated: [0, Event not generated]
+    Generated: [1, Event generated]
+EVENTS_PWMPERIODEND:
+  EVENTS_PWMPERIODEND:
+    NotGenerated: [0, Event not generated]
+    Generated: [1, Event generated]
+EVENTS_LOOPSDONE:
+  EVENTS_LOOPSDONE:
+    NotGenerated: [0, Event not generated]
+    Generated: [1, Event generated]
+SHORTS:
+  SEQEND0_STOP:
+    Disabled: [0, Disable shortcut]
+    Enabled: [1, Enable shortcut]
+  SEQEND1_STOP:
+    Disabled: [0, Disable shortcut]
+    Enabled: [1, Enable shortcut]
+  LOOPSDONE_SEQSTART0:
+    Disabled: [0, Disable shortcut]
+    Enabled: [1, Enable shortcut]
+  LOOPSDONE_SEQSTART1:
+    Disabled: [0, Disable shortcut]
+    Enabled: [1, Enable shortcut]
+  LOOPSDONE_STOP:
+    Disabled: [0, Disable shortcut]
+    Enabled: [1, Enable shortcut]
+INTEN:
+  STOPPED:
+    Disabled: [0, Disable]
+    Enabled: [1, Enable]
+  SEQSTARTED0:
+    Disabled: [0, Disable]
+    Enabled: [1, Enable]
+  SEQSTARTED1:
+    Disabled: [0, Disable]
+    Enabled: [1, Enable]
+  SEQEND0:
+    Disabled: [0, Disable]
+    Enabled: [1, Enable]
+  SEQEND1:
+    Disabled: [0, Disable]
+    Enabled: [1, Enable]
+  PWMPERIODEND:
+    Disabled: [0, Disable]
+    Enabled: [1, Enable]
+  LOOPSDONE:
+    Disabled: [0, Disable]
+    Enabled: [1, Enable]
+INTENSET:
+  STOPPED:
+    _read:
+      Disabled: [0, "Read: Disabled"]
+      Enabled: [1, "Read: Enabled"]
+    _write:
+      Set: [1, Enable]
+  SEQSTARTED0:
+    _read:
+      Disabled: [0, "Read: Disabled"]
+      Enabled: [1, "Read: Enabled"]
+    _write:
+      Set: [1, Enable]
+  SEQSTARTED1:
+    _read:
+      Disabled: [0, "Read: Disabled"]
+      Enabled: [1, "Read: Enabled"]
+    _write:
+      Set: [1, Enable]
+  SEQEND0:
+    _read:
+      Disabled: [0, "Read: Disabled"]
+      Enabled: [1, "Read: Enabled"]
+    _write:
+      Set: [1, Enable]
+  SEQEND1:
+    _read:
+      Disabled: [0, "Read: Disabled"]
+      Enabled: [1, "Read: Enabled"]
+    _write:
+      Set: [1, Enable]
+  PWMPERIODEND:
+    _read:
+      Disabled: [0, "Read: Disabled"]
+      Enabled: [1, "Read: Enabled"]
+    _write:
+      Set: [1, Enable]
+  LOOPSDONE:
+    _read:
+      Disabled: [0, "Read: Disabled"]
+      Enabled: [1, "Read: Enabled"]
+    _write:
+      Set: [1, Enable]
+INTENCLR:
+  STOPPED:
+    _read:
+      Disabled: [0, "Read: Disabled"]
+      Enabled: [1, "Read: Enabled"]
+    _write:
+      Clear: [1, Disable]
+  SEQSTARTED0:
+    _read:
+      Disabled: [0, "Read: Disabled"]
+      Enabled: [1, "Read: Enabled"]
+    _write:
+      Clear: [1, Disable]
+  SEQSTARTED1:
+    _read:
+      Disabled: [0, "Read: Disabled"]
+      Enabled: [1, "Read: Enabled"]
+    _write:
+      Clear: [1, Disable]
+  SEQEND0:
+    _read:
+      Disabled: [0, "Read: Disabled"]
+      Enabled: [1, "Read: Enabled"]
+    _write:
+      Clear: [1, Disable]
+  SEQEND1:
+    _read:
+      Disabled: [0, "Read: Disabled"]
+      Enabled: [1, "Read: Enabled"]
+    _write:
+      Clear: [1, Disable]
+  PWMPERIODEND:
+    _read:
+      Disabled: [0, "Read: Disabled"]
+      Enabled: [1, "Read: Enabled"]
+    _write:
+      Clear: [1, Disable]
+  LOOPSDONE:
+    _read:
+      Disabled: [0, "Read: Disabled"]
+      Enabled: [1, "Read: Enabled"]
+    _write:
+      Clear: [1, Disable]

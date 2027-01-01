@@ -1,0 +1,320 @@
+# SPDX-License-Identifier: BSD-3-Clause
+# Made by tools/import_svd.py. Do not edit: corrections go into patches/.
+_add:
+  TASKS_START:
+    description: Task starting the quadrature decoder
+    addressOffset: 0x0
+    access: write-only
+    resetValue: 0x0
+    fields:
+      TASKS_START: {description: Task starting the quadrature decoder, bitOffset: 0, bitWidth: 1}
+  TASKS_STOP:
+    description: Task stopping the quadrature decoder
+    addressOffset: 0x4
+    access: write-only
+    resetValue: 0x0
+    fields:
+      TASKS_STOP: {description: Task stopping the quadrature decoder, bitOffset: 0, bitWidth: 1}
+  TASKS_READCLRACC:
+    description: Read and clear ACC and ACCDBL
+    addressOffset: 0x8
+    access: write-only
+    resetValue: 0x0
+    fields:
+      TASKS_READCLRACC: {description: Read and clear ACC and ACCDBL, bitOffset: 0, bitWidth: 1}
+  TASKS_RDCLRACC:
+    description: Read and clear ACC
+    addressOffset: 0xc
+    access: write-only
+    resetValue: 0x0
+    fields:
+      TASKS_RDCLRACC: {description: Read and clear ACC, bitOffset: 0, bitWidth: 1}
+  TASKS_RDCLRDBL:
+    description: Read and clear ACCDBL
+    addressOffset: 0x10
+    access: write-only
+    resetValue: 0x0
+    fields:
+      TASKS_RDCLRDBL: {description: Read and clear ACCDBL, bitOffset: 0, bitWidth: 1}
+  EVENTS_SAMPLERDY:
+    description: Event being generated for every new sample value written to the SAMPLE register
+    addressOffset: 0x100
+    resetValue: 0x0
+    fields:
+      EVENTS_SAMPLERDY: {description: Event being generated for every new sample value written to the SAMPLE register, bitOffset: 0, bitWidth: 1}
+  EVENTS_REPORTRDY:
+    description: Non-null report ready
+    addressOffset: 0x104
+    resetValue: 0x0
+    fields:
+      EVENTS_REPORTRDY: {description: Non-null report ready, bitOffset: 0, bitWidth: 1}
+  EVENTS_ACCOF:
+    description: ACC or ACCDBL register overflow
+    addressOffset: 0x108
+    resetValue: 0x0
+    fields:
+      EVENTS_ACCOF: {description: ACC or ACCDBL register overflow, bitOffset: 0, bitWidth: 1}
+  EVENTS_DBLRDY:
+    description: Double displacement(s) detected
+    addressOffset: 0x10c
+    resetValue: 0x0
+    fields:
+      EVENTS_DBLRDY: {description: Double displacement(s) detected, bitOffset: 0, bitWidth: 1}
+  EVENTS_STOPPED:
+    description: QDEC has been stopped
+    addressOffset: 0x110
+    resetValue: 0x0
+    fields:
+      EVENTS_STOPPED: {description: QDEC has been stopped, bitOffset: 0, bitWidth: 1}
+  SHORTS:
+    description: Shortcuts between local events and tasks
+    addressOffset: 0x200
+    resetValue: 0x0
+    fields:
+      REPORTRDY_READCLRACC: {description: Shortcut between event REPORTRDY and task READCLRACC, bitOffset: 0, bitWidth: 1}
+      SAMPLERDY_STOP: {description: Shortcut between event SAMPLERDY and task STOP, bitOffset: 1, bitWidth: 1}
+      REPORTRDY_RDCLRACC: {description: Shortcut between event REPORTRDY and task RDCLRACC, bitOffset: 2, bitWidth: 1}
+      REPORTRDY_STOP: {description: Shortcut between event REPORTRDY and task STOP, bitOffset: 3, bitWidth: 1}
+      DBLRDY_RDCLRDBL: {description: Shortcut between event DBLRDY and task RDCLRDBL, bitOffset: 4, bitWidth: 1}
+      DBLRDY_STOP: {description: Shortcut between event DBLRDY and task STOP, bitOffset: 5, bitWidth: 1}
+      SAMPLERDY_READCLRACC: {description: Shortcut between event SAMPLERDY and task READCLRACC, bitOffset: 6, bitWidth: 1}
+  INTENSET:
+    description: Enable interrupt
+    addressOffset: 0x304
+    resetValue: 0x0
+    fields:
+      SAMPLERDY: {description: "Write '1' to enable interrupt for event SAMPLERDY", bitOffset: 0, bitWidth: 1}
+      REPORTRDY: {description: "Write '1' to enable interrupt for event REPORTRDY", bitOffset: 1, bitWidth: 1}
+      ACCOF: {description: "Write '1' to enable interrupt for event ACCOF", bitOffset: 2, bitWidth: 1}
+      DBLRDY: {description: "Write '1' to enable interrupt for event DBLRDY", bitOffset: 3, bitWidth: 1}
+      STOPPED: {description: "Write '1' to enable interrupt for event STOPPED", bitOffset: 4, bitWidth: 1}
+  INTENCLR:
+    description: Disable interrupt
+    addressOffset: 0x308
+    resetValue: 0x0
+    fields:
+      SAMPLERDY: {description: "Write '1' to disable interrupt for event SAMPLERDY", bitOffset: 0, bitWidth: 1}
+      REPORTRDY: {description: "Write '1' to disable interrupt for event REPORTRDY", bitOffset: 1, bitWidth: 1}
+      ACCOF: {description: "Write '1' to disable interrupt for event ACCOF", bitOffset: 2, bitWidth: 1}
+      DBLRDY: {description: "Write '1' to disable interrupt for event DBLRDY", bitOffset: 3, bitWidth: 1}
+      STOPPED: {description: "Write '1' to disable interrupt for event STOPPED", bitOffset: 4, bitWidth: 1}
+  ENABLE:
+    description: Enable the quadrature decoder
+    addressOffset: 0x500
+    resetValue: 0x0
+    fields:
+      ENABLE: {description: Enable or disable the quadrature decoder, bitOffset: 0, bitWidth: 1}
+  LEDPOL:
+    description: LED output pin polarity
+    addressOffset: 0x504
+    resetValue: 0x0
+    fields:
+      LEDPOL: {description: LED output pin polarity, bitOffset: 0, bitWidth: 1}
+  SAMPLEPER:
+    description: Sample period
+    addressOffset: 0x508
+    resetValue: 0x0
+    fields:
+      SAMPLEPER: {description: Sample period. The SAMPLE register will be updated for every new sample, bitOffset: 0, bitWidth: 4}
+  SAMPLE:
+    description: Motion sample value
+    addressOffset: 0x50c
+    access: read-only
+    resetValue: 0x0
+    fields:
+      SAMPLE: {description: Last motion sample, bitOffset: 0, bitWidth: 32}
+  REPORTPER:
+    description: Number of samples to be taken before REPORTRDY and DBLRDY events can be generated
+    addressOffset: 0x510
+    resetValue: 0x0
+    fields:
+      REPORTPER: {description: Specifies the number of samples to be accumulated in the ACC register before the REPORTRDY and DBLRDY events can be generated., bitOffset: 0, bitWidth: 4}
+  ACC:
+    description: Register accumulating the valid transitions
+    addressOffset: 0x514
+    access: read-only
+    resetValue: 0x0
+    fields:
+      ACC: {description: Register accumulating all valid samples (not double transition) read from the SAMPLE register., bitOffset: 0, bitWidth: 32}
+  ACCREAD:
+    description: "Snapshot of the ACC register, updated by the READCLRACC or RDCLRACC task"
+    addressOffset: 0x518
+    access: read-only
+    resetValue: 0x0
+    fields:
+      ACCREAD: {description: Snapshot of the ACC register., bitOffset: 0, bitWidth: 32}
+  DBFEN:
+    description: Enable input debounce filters
+    addressOffset: 0x528
+    resetValue: 0x0
+    fields:
+      DBFEN: {description: Enable input debounce filters, bitOffset: 0, bitWidth: 1}
+  ACCDBL:
+    description: Register accumulating the number of detected double transitions
+    addressOffset: 0x544
+    access: read-only
+    resetValue: 0x0
+    fields:
+      ACCDBL: {description: "Register accumulating the number of detected double or illegal transitions. ( SAMPLE = 2 ).", bitOffset: 0, bitWidth: 4}
+  ACCDBLREAD:
+    description: "Snapshot of the ACCDBL, updated by the READCLRACC or RDCLRDBL task"
+    addressOffset: 0x548
+    access: read-only
+    resetValue: 0x0
+    fields:
+      ACCDBLREAD: {description: Snapshot of the ACCDBL register. This field is updated when the READCLRACC or RDCLRDBL task is triggered., bitOffset: 0, bitWidth: 4}
+TASKS_START:
+  TASKS_START:
+    Trigger: [1, Trigger task]
+TASKS_STOP:
+  TASKS_STOP:
+    Trigger: [1, Trigger task]
+TASKS_READCLRACC:
+  TASKS_READCLRACC:
+    Trigger: [1, Trigger task]
+TASKS_RDCLRACC:
+  TASKS_RDCLRACC:
+    Trigger: [1, Trigger task]
+TASKS_RDCLRDBL:
+  TASKS_RDCLRDBL:
+    Trigger: [1, Trigger task]
+EVENTS_SAMPLERDY:
+  EVENTS_SAMPLERDY:
+    NotGenerated: [0, Event not generated]
+    Generated: [1, Event generated]
+EVENTS_REPORTRDY:
+  EVENTS_REPORTRDY:
+    NotGenerated: [0, Event not generated]
+    Generated: [1, Event generated]
+EVENTS_ACCOF:
+  EVENTS_ACCOF:
+    NotGenerated: [0, Event not generated]
+    Generated: [1, Event generated]
+EVENTS_DBLRDY:
+  EVENTS_DBLRDY:
+    NotGenerated: [0, Event not generated]
+    Generated: [1, Event generated]
+EVENTS_STOPPED:
+  EVENTS_STOPPED:
+    NotGenerated: [0, Event not generated]
+    Generated: [1, Event generated]
+SHORTS:
+  REPORTRDY_READCLRACC:
+    Disabled: [0, Disable shortcut]
+    Enabled: [1, Enable shortcut]
+  SAMPLERDY_STOP:
+    Disabled: [0, Disable shortcut]
+    Enabled: [1, Enable shortcut]
+  REPORTRDY_RDCLRACC:
+    Disabled: [0, Disable shortcut]
+    Enabled: [1, Enable shortcut]
+  REPORTRDY_STOP:
+    Disabled: [0, Disable shortcut]
+    Enabled: [1, Enable shortcut]
+  DBLRDY_RDCLRDBL:
+    Disabled: [0, Disable shortcut]
+    Enabled: [1, Enable shortcut]
+  DBLRDY_STOP:
+    Disabled: [0, Disable shortcut]
+    Enabled: [1, Enable shortcut]
+  SAMPLERDY_READCLRACC:
+    Disabled: [0, Disable shortcut]
+    Enabled: [1, Enable shortcut]
+INTENSET:
+  SAMPLERDY:
+    _read:
+      Disabled: [0, "Read: Disabled"]
+      Enabled: [1, "Read: Enabled"]
+    _write:
+      Set: [1, Enable]
+  REPORTRDY:
+    _read:
+      Disabled: [0, "Read: Disabled"]
+      Enabled: [1, "Read: Enabled"]
+    _write:
+      Set: [1, Enable]
+  ACCOF:
+    _read:
+      Disabled: [0, "Read: Disabled"]
+      Enabled: [1, "Read: Enabled"]
+    _write:
+      Set: [1, Enable]
+  DBLRDY:
+    _read:
+      Disabled: [0, "Read: Disabled"]
+      Enabled: [1, "Read: Enabled"]
+    _write:
+      Set: [1, Enable]
+  STOPPED:
+    _read:
+      Disabled: [0, "Read: Disabled"]
+      Enabled: [1, "Read: Enabled"]
+    _write:
+      Set: [1, Enable]
+INTENCLR:
+  SAMPLERDY:
+    _read:
+      Disabled: [0, "Read: Disabled"]
+      Enabled: [1, "Read: Enabled"]
+    _write:
+      Clear: [1, Disable]
+  REPORTRDY:
+    _read:
+      Disabled: [0, "Read: Disabled"]
+      Enabled: [1, "Read: Enabled"]
+    _write:
+      Clear: [1, Disable]
+  ACCOF:
+    _read:
+      Disabled: [0, "Read: Disabled"]
+      Enabled: [1, "Read: Enabled"]
+    _write:
+      Clear: [1, Disable]
+  DBLRDY:
+    _read:
+      Disabled: [0, "Read: Disabled"]
+      Enabled: [1, "Read: Enabled"]
+    _write:
+      Clear: [1, Disable]
+  STOPPED:
+    _read:
+      Disabled: [0, "Read: Disabled"]
+      Enabled: [1, "Read: Enabled"]
+    _write:
+      Clear: [1, Disable]
+ENABLE:
+  ENABLE:
+    Disabled: [0, Disable]
+    Enabled: [1, Enable]
+LEDPOL:
+  LEDPOL:
+    ActiveLow: [0, Led active on output pin low]
+    ActiveHigh: [1, Led active on output pin high]
+SAMPLEPER:
+  SAMPLEPER:
+    V128us: [0, "128 us"]
+    V256us: [1, "256 us"]
+    V512us: [2, "512 us"]
+    V1024us: [3, "1024 us"]
+    V2048us: [4, "2048 us"]
+    V4096us: [5, "4096 us"]
+    V8192us: [6, "8192 us"]
+    V16384us: [7, "16384 us"]
+    V32ms: [8, "32768 us"]
+    V65ms: [9, "65536 us"]
+    V131ms: [10, "131072 us"]
+REPORTPER:
+  REPORTPER:
+    V10Smpl: [0, "10 samples/report"]
+    V40Smpl: [1, "40 samples/report"]
+    V80Smpl: [2, "80 samples/report"]
+    V120Smpl: [3, "120 samples/report"]
+    V160Smpl: [4, "160 samples/report"]
+    V200Smpl: [5, "200 samples/report"]
+    V240Smpl: [6, "240 samples/report"]
+    V280Smpl: [7, "280 samples/report"]
+    V1Smpl: [8, "1 sample/report"]
+DBFEN:
+  DBFEN:
+    Disabled: [0, Debounce input filters disabled]
+    Enabled: [1, Debounce input filters enabled]

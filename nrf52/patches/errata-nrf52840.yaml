@@ -1,0 +1,31 @@
+# SPDX-License-Identifier: BSD-3-Clause
+# source: system_nrf52.c (workarounds 98 and 115) in bsp/stable/mdk/nrf52 of nrfx 4.7.1 (commit 5822caf07442), which is
+#   Apache-2.0, by Arm and Nordic: only addresses and bits are from it. Nordic has no name and no description for these
+#   addresses. The names are ours, the fields are the bits that Nordic reads or writes. The code says nothing about the
+#   others, about the reset values, and whether ERRATA_98 can be read.
+# status: unverified
+# owner: Ada-Machine-Org
+# devices: nrf52840
+FICR:
+  _add:
+    ERRATA_RAM:
+      description: "Erratum 115: value for POWER.ERRATA_RAM. Not documented: Nordic uses it only in system_nrf52.c, and the name is ours"
+      addressOffset: 0x258
+      access: read-only
+      resetMask: 0x0
+      fields:
+        LOW: {description: Bits 3 to 0 of the value, bitOffset: 0, bitWidth: 4}
+NFCT:
+  _add:
+    ERRATA_98:
+      description: "Erratum 98: its workaround writes 0x00038148. Not documented: Nordic uses it only in system_nrf52.c, and the name is ours"
+      addressOffset: 0x68C
+      resetMask: 0x0
+POWER:
+  _add:
+    ERRATA_RAM:
+      description: "Erratum 115: gets the value in FICR.ERRATA_RAM, and keeps its other bits. Not documented: Nordic uses it only in system_nrf52.c, and the name is ours"
+      addressOffset: 0xEE4
+      resetMask: 0x0
+      fields:
+        LOW: {description: Bits 3 to 0 of the value, bitOffset: 0, bitWidth: 4}

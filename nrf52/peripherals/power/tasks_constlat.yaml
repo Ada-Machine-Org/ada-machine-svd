@@ -1,0 +1,255 @@
+# SPDX-License-Identifier: BSD-3-Clause
+# Made by tools/import_svd.py. Do not edit: corrections go into patches/.
+_add:
+  _clusters:
+    RAM[%s]:
+      description: Unspecified
+      addressOffset: 0x900
+      dim: 8
+      dimIncrement: 0x10
+      registers:
+        POWER:
+          description: "Description cluster: RAMn power control register"
+          addressOffset: 0x0
+          resetValue: 0xffff
+          fields:
+            S0POWER: {description: Keep RAM section S0 ON or OFF in System ON mode., bitOffset: 0, bitWidth: 1}
+            S1POWER: {description: Keep RAM section S1 ON or OFF in System ON mode., bitOffset: 1, bitWidth: 1}
+            S0RETENTION: {description: Keep retention on RAM section S0 when RAM section is in OFF, bitOffset: 16, bitWidth: 1}
+            S1RETENTION: {description: Keep retention on RAM section S1 when RAM section is in OFF, bitOffset: 17, bitWidth: 1}
+        POWERSET:
+          description: "Description cluster: RAMn power control set register"
+          addressOffset: 0x4
+          access: write-only
+          resetValue: 0xffff
+          fields:
+            S0POWER: {description: Keep RAM section S0 of RAMn on or off in System ON mode, bitOffset: 0, bitWidth: 1}
+            S1POWER: {description: Keep RAM section S1 of RAMn on or off in System ON mode, bitOffset: 1, bitWidth: 1}
+            S0RETENTION: {description: Keep retention on RAM section S0 when RAM section is switched off, bitOffset: 16, bitWidth: 1}
+            S1RETENTION: {description: Keep retention on RAM section S1 when RAM section is switched off, bitOffset: 17, bitWidth: 1}
+        POWERCLR:
+          description: "Description cluster: RAMn power control clear register"
+          addressOffset: 0x8
+          access: write-only
+          resetValue: 0xffff
+          fields:
+            S0POWER: {description: Keep RAM section S0 of RAMn on or off in System ON mode, bitOffset: 0, bitWidth: 1}
+            S1POWER: {description: Keep RAM section S1 of RAMn on or off in System ON mode, bitOffset: 1, bitWidth: 1}
+            S0RETENTION: {description: Keep retention on RAM section S0 when RAM section is switched off, bitOffset: 16, bitWidth: 1}
+            S1RETENTION: {description: Keep retention on RAM section S1 when RAM section is switched off, bitOffset: 17, bitWidth: 1}
+  TASKS_CONSTLAT:
+    description: Enable constant latency mode
+    addressOffset: 0x78
+    access: write-only
+    fields:
+      TASKS_CONSTLAT: {description: Enable constant latency mode, bitOffset: 0, bitWidth: 1}
+  TASKS_LOWPWR:
+    description: Enable low power mode (variable latency)
+    addressOffset: 0x7c
+    access: write-only
+    fields:
+      TASKS_LOWPWR: {description: Enable low power mode (variable latency), bitOffset: 0, bitWidth: 1}
+  INTENSET:
+    description: Enable interrupt
+    addressOffset: 0x304
+    fields:
+      POFWARN: {description: "Write '1' to enable interrupt for event POFWARN", bitOffset: 2, bitWidth: 1}
+      SLEEPENTER: {description: "Write '1' to enable interrupt for event SLEEPENTER", bitOffset: 5, bitWidth: 1}
+      SLEEPEXIT: {description: "Write '1' to enable interrupt for event SLEEPEXIT", bitOffset: 6, bitWidth: 1}
+  INTENCLR:
+    description: Disable interrupt
+    addressOffset: 0x308
+    fields:
+      POFWARN: {description: "Write '1' to disable interrupt for event POFWARN", bitOffset: 2, bitWidth: 1}
+      SLEEPENTER: {description: "Write '1' to disable interrupt for event SLEEPENTER", bitOffset: 5, bitWidth: 1}
+      SLEEPEXIT: {description: "Write '1' to disable interrupt for event SLEEPEXIT", bitOffset: 6, bitWidth: 1}
+  RESETREAS:
+    description: Reset reason
+    addressOffset: 0x400
+    fields:
+      RESETPIN: {description: Reset from pin-reset detected, bitOffset: 0, bitWidth: 1}
+      DOG: {description: Reset from watchdog detected, bitOffset: 1, bitWidth: 1}
+      SREQ: {description: Reset from soft reset detected, bitOffset: 2, bitWidth: 1}
+      LOCKUP: {description: Reset from CPU lock-up detected, bitOffset: 3, bitWidth: 1}
+      OFF: {description: Reset due to wake up from System OFF mode when wakeup is triggered from DETECT signal from GPIO, bitOffset: 16, bitWidth: 1}
+      LPCOMP: {description: Reset due to wake up from System OFF mode when wakeup is triggered from ANADETECT signal from LPCOMP, bitOffset: 17, bitWidth: 1}
+      DIF: {description: Reset due to wake up from System OFF mode when wakeup is triggered from entering into debug interface mode, bitOffset: 18, bitWidth: 1}
+      NFC: {description: Reset due to wake up from System OFF mode by NFC field detect, bitOffset: 19, bitWidth: 1}
+  POFCON:
+    description: Power failure comparator configuration
+    addressOffset: 0x510
+    fields:
+      POF: {description: Enable or disable power failure comparator, bitOffset: 0, bitWidth: 1}
+      THRESHOLD: {description: Power failure comparator threshold setting, bitOffset: 1, bitWidth: 4}
+  RAMON:
+    description: "Deprecated register - RAM on/off register (this register is retained)"
+    addressOffset: 0x524
+    resetValue: 0x3
+    fields:
+      ONRAM0: {description: Keep RAM block 0 on or off in system ON Mode, bitOffset: 0, bitWidth: 1}
+      ONRAM1: {description: Keep RAM block 1 on or off in system ON Mode, bitOffset: 1, bitWidth: 1}
+      OFFRAM0: {description: Keep retention on RAM block 0 when RAM block is switched off, bitOffset: 16, bitWidth: 1}
+      OFFRAM1: {description: Keep retention on RAM block 1 when RAM block is switched off, bitOffset: 17, bitWidth: 1}
+  RAMONB:
+    description: "Deprecated register - RAM on/off register (this register is retained)"
+    addressOffset: 0x554
+    resetValue: 0x3
+    fields:
+      ONRAM2: {description: Keep RAM block 2 on or off in system ON Mode, bitOffset: 0, bitWidth: 1}
+      ONRAM3: {description: Keep RAM block 3 on or off in system ON Mode, bitOffset: 1, bitWidth: 1}
+      OFFRAM2: {description: Keep retention on RAM block 2 when RAM block is switched off, bitOffset: 16, bitWidth: 1}
+      OFFRAM3: {description: Keep retention on RAM block 3 when RAM block is switched off, bitOffset: 17, bitWidth: 1}
+  DCDCEN:
+    description: DC/DC enable register
+    addressOffset: 0x578
+    fields:
+      DCDCEN: {description: Enable or disable DC/DC converter, bitOffset: 0, bitWidth: 1}
+TASKS_CONSTLAT:
+  TASKS_CONSTLAT:
+    Trigger: [1, Trigger task]
+TASKS_LOWPWR:
+  TASKS_LOWPWR:
+    Trigger: [1, Trigger task]
+INTENSET:
+  POFWARN:
+    _read:
+      Disabled: [0, "Read: Disabled"]
+      Enabled: [1, "Read: Enabled"]
+    _write:
+      Set: [1, Enable]
+  SLEEPENTER:
+    _read:
+      Disabled: [0, "Read: Disabled"]
+      Enabled: [1, "Read: Enabled"]
+    _write:
+      Set: [1, Enable]
+  SLEEPEXIT:
+    _read:
+      Disabled: [0, "Read: Disabled"]
+      Enabled: [1, "Read: Enabled"]
+    _write:
+      Set: [1, Enable]
+INTENCLR:
+  POFWARN:
+    _read:
+      Disabled: [0, "Read: Disabled"]
+      Enabled: [1, "Read: Enabled"]
+    _write:
+      Clear: [1, Disable]
+  SLEEPENTER:
+    _read:
+      Disabled: [0, "Read: Disabled"]
+      Enabled: [1, "Read: Enabled"]
+    _write:
+      Clear: [1, Disable]
+  SLEEPEXIT:
+    _read:
+      Disabled: [0, "Read: Disabled"]
+      Enabled: [1, "Read: Enabled"]
+    _write:
+      Clear: [1, Disable]
+RESETREAS:
+  RESETPIN:
+    NotDetected: [0, Not detected]
+    Detected: [1, Detected]
+  DOG:
+    NotDetected: [0, Not detected]
+    Detected: [1, Detected]
+  SREQ:
+    NotDetected: [0, Not detected]
+    Detected: [1, Detected]
+  LOCKUP:
+    NotDetected: [0, Not detected]
+    Detected: [1, Detected]
+  OFF:
+    NotDetected: [0, Not detected]
+    Detected: [1, Detected]
+  LPCOMP:
+    NotDetected: [0, Not detected]
+    Detected: [1, Detected]
+  DIF:
+    NotDetected: [0, Not detected]
+    Detected: [1, Detected]
+  NFC:
+    NotDetected: [0, Not detected]
+    Detected: [1, Detected]
+POFCON:
+  POF:
+    Disabled: [0, Disable]
+    Enabled: [1, Enable]
+  THRESHOLD:
+    V17: [4, Set threshold to 1.7 V]
+    V18: [5, Set threshold to 1.8 V]
+    V19: [6, Set threshold to 1.9 V]
+    V20: [7, Set threshold to 2.0 V]
+    V21: [8, Set threshold to 2.1 V]
+    V22: [9, Set threshold to 2.2 V]
+    V23: [10, Set threshold to 2.3 V]
+    V24: [11, Set threshold to 2.4 V]
+    V25: [12, Set threshold to 2.5 V]
+    V26: [13, Set threshold to 2.6 V]
+    V27: [14, Set threshold to 2.7 V]
+    V28: [15, Set threshold to 2.8 V]
+RAMON:
+  ONRAM0:
+    RAM0Off: [0, "Off"]
+    RAM0On: [1, "On"]
+  ONRAM1:
+    RAM1Off: [0, "Off"]
+    RAM1On: [1, "On"]
+  OFFRAM0:
+    RAM0Off: [0, "Off"]
+    RAM0On: [1, "On"]
+  OFFRAM1:
+    RAM1Off: [0, "Off"]
+    RAM1On: [1, "On"]
+RAMONB:
+  ONRAM2:
+    RAM2Off: [0, "Off"]
+    RAM2On: [1, "On"]
+  ONRAM3:
+    RAM3Off: [0, "Off"]
+    RAM3On: [1, "On"]
+  OFFRAM2:
+    RAM2Off: [0, "Off"]
+    RAM2On: [1, "On"]
+  OFFRAM3:
+    RAM3Off: [0, "Off"]
+    RAM3On: [1, "On"]
+DCDCEN:
+  DCDCEN:
+    Disabled: [0, Disable]
+    Enabled: [1, Enable]
+_clusters:
+  "RAM[[]%s]":
+    POWER:
+      S0POWER:
+        "Off": [0, "Off"]
+        "On": [1, "On"]
+      S1POWER:
+        "Off": [0, "Off"]
+        "On": [1, "On"]
+      S0RETENTION:
+        "Off": [0, "Off"]
+        "On": [1, "On"]
+      S1RETENTION:
+        "Off": [0, "Off"]
+        "On": [1, "On"]
+    POWERSET:
+      S0POWER:
+        "On": [1, "On"]
+      S1POWER:
+        "On": [1, "On"]
+      S0RETENTION:
+        "On": [1, "On"]
+      S1RETENTION:
+        "On": [1, "On"]
+    POWERCLR:
+      S0POWER:
+        "Off": [1, "Off"]
+      S1POWER:
+        "Off": [1, "Off"]
+      S0RETENTION:
+        "Off": [1, "Off"]
+      S1RETENTION:
+        "Off": [1, "Off"]

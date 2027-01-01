@@ -1,0 +1,110 @@
+# SPDX-License-Identifier: BSD-3-Clause
+# Made by tools/import_svd.py. Do not edit: corrections go into patches/.
+_add:
+  TASKS_KSGEN:
+    description: Start generation of key-stream. This operation will stop by itself when completed.
+    addressOffset: 0x0
+    access: write-only
+    fields:
+      TASKS_KSGEN: {description: Start generation of key-stream. This operation will stop by itself when completed., bitOffset: 0, bitWidth: 1}
+  EVENTS_ENDKSGEN:
+    description: Key-stream generation complete
+    addressOffset: 0x100
+    fields:
+      EVENTS_ENDKSGEN: {description: Key-stream generation complete, bitOffset: 0, bitWidth: 1}
+  EVENTS_ERROR:
+    description: CCM error event
+    addressOffset: 0x108
+    fields:
+      EVENTS_ERROR: {description: CCM error event, bitOffset: 0, bitWidth: 1}
+  INTENSET:
+    description: Enable interrupt
+    addressOffset: 0x304
+    fields:
+      ENDKSGEN: {description: "Write '1' to enable interrupt for event ENDKSGEN", bitOffset: 0, bitWidth: 1}
+      ENDCRYPT: {description: "Write '1' to enable interrupt for event ENDCRYPT", bitOffset: 1, bitWidth: 1}
+      ERROR: {description: "Write '1' to enable interrupt for event ERROR", bitOffset: 2, bitWidth: 1}
+  INTENCLR:
+    description: Disable interrupt
+    addressOffset: 0x308
+    fields:
+      ENDKSGEN: {description: "Write '1' to disable interrupt for event ENDKSGEN", bitOffset: 0, bitWidth: 1}
+      ENDCRYPT: {description: "Write '1' to disable interrupt for event ENDCRYPT", bitOffset: 1, bitWidth: 1}
+      ERROR: {description: "Write '1' to disable interrupt for event ERROR", bitOffset: 2, bitWidth: 1}
+  MODE:
+    description: Operation mode
+    addressOffset: 0x504
+    resetValue: 0x1
+    fields:
+      MODE: {description: The mode of operation to be used, bitOffset: 0, bitWidth: 1}
+      DATARATE: {description: Data rate that the CCM shall run in synch with, bitOffset: 16, bitWidth: 1}
+      LENGTH: {description: Packet length configuration, bitOffset: 24, bitWidth: 1}
+  CNFPTR:
+    description: Pointer to data structure holding AES key and NONCE vector
+    addressOffset: 0x508
+    fields:
+      CNFPTR: {description: Pointer to the data structure holding the AES key and the CCM NONCE vector (see Table 1 CCM data structure overview), bitOffset: 0, bitWidth: 32}
+  SCRATCHPTR:
+    description: Pointer to data area used for temporary storage
+    addressOffset: 0x514
+    fields:
+      SCRATCHPTR: {description: "Pointer to a scratch data area used for temporary storage during key-stream generation, MIC generation and encryption/decryption.", bitOffset: 0, bitWidth: 32}
+TASKS_KSGEN:
+  TASKS_KSGEN:
+    Trigger: [1, Trigger task]
+EVENTS_ENDKSGEN:
+  EVENTS_ENDKSGEN:
+    NotGenerated: [0, Event not generated]
+    Generated: [1, Event generated]
+EVENTS_ERROR:
+  EVENTS_ERROR:
+    NotGenerated: [0, Event not generated]
+    Generated: [1, Event generated]
+INTENSET:
+  ENDKSGEN:
+    _read:
+      Disabled: [0, "Read: Disabled"]
+      Enabled: [1, "Read: Enabled"]
+    _write:
+      Set: [1, Enable]
+  ENDCRYPT:
+    _read:
+      Disabled: [0, "Read: Disabled"]
+      Enabled: [1, "Read: Enabled"]
+    _write:
+      Set: [1, Enable]
+  ERROR:
+    _read:
+      Disabled: [0, "Read: Disabled"]
+      Enabled: [1, "Read: Enabled"]
+    _write:
+      Set: [1, Enable]
+INTENCLR:
+  ENDKSGEN:
+    _read:
+      Disabled: [0, "Read: Disabled"]
+      Enabled: [1, "Read: Enabled"]
+    _write:
+      Clear: [1, Disable]
+  ENDCRYPT:
+    _read:
+      Disabled: [0, "Read: Disabled"]
+      Enabled: [1, "Read: Enabled"]
+    _write:
+      Clear: [1, Disable]
+  ERROR:
+    _read:
+      Disabled: [0, "Read: Disabled"]
+      Enabled: [1, "Read: Enabled"]
+    _write:
+      Clear: [1, Disable]
+MODE:
+  MODE:
+    Encryption: [0, AES CCM packet encryption mode]
+    Decryption: [1, AES CCM packet decryption mode]
+  DATARATE:
+    V1Mbit: [0, In synch with 1 Mbit data rate]
+    V2Mbit: [1, In synch with 2 Mbit data rate]
+  LENGTH:
+    Default: [0, Default length. Effective length of LENGTH field is 5-bit]
+    Extended: [1, Extended length. Effective length of LENGTH field is 8-bit]

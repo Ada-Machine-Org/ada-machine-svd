@@ -49,6 +49,14 @@ jobs:
           python3 tools/check_st_headers.py cmsis build/svd
       - name: Compare with the headers of Arm
         run: python3 tools/check_cmsis_core.py build/svd
+      - name: Compare with the headers of Nordic
+        run: |
+          url=$(jq -r '.nrfx.url' nrf52/sources.json)
+          commit=$(jq -r '.nrfx.commit' nrf52/sources.json)
+          git init -q nrfx && cd nrfx
+          git sparse-checkout set bsp/stable/mdk/nrf52
+          git fetch -q --depth 1 --filter=blob:none "$url" "$commit" && git checkout -q FETCH_HEAD
+          cd .. && python3 tools/check_nrfx.py nrfx build/svd
       - uses: actions/upload-artifact@v4
         with:
           name: svd
@@ -65,4 +73,4 @@ jobs:
           key: packs-${{ hashFiles('*/sources.json') }}
       - uses: ./.github/actions/tools
       - run: python3 tools/import_avr.py --check
-      - run: python3 tools/import_svd.py --check cortexm rp stm32
+      - run: python3 tools/import_svd.py --check cortexm nrf52 rp stm32

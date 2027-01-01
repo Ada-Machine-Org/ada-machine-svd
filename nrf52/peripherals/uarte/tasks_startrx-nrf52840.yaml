@@ -1,0 +1,494 @@
+# SPDX-License-Identifier: BSD-3-Clause
+# Made by tools/import_svd.py. Do not edit: corrections go into patches/.
+_add:
+  _clusters:
+    RXD:
+      description: RXD EasyDMA channel
+      addressOffset: 0x534
+      registers:
+        PTR:
+          description: Data pointer
+          addressOffset: 0x0
+          resetValue: 0x0
+          fields:
+            PTR: {description: Data pointer, bitOffset: 0, bitWidth: 32}
+        MAXCNT:
+          description: Maximum number of bytes in receive buffer
+          addressOffset: 0x4
+          resetValue: 0x0
+          fields:
+            MAXCNT: {description: Maximum number of bytes in receive buffer, bitOffset: 0, bitWidth: 16}
+        AMOUNT:
+          description: Number of bytes transferred in the last transaction
+          addressOffset: 0x8
+          access: read-only
+          resetValue: 0x0
+          fields:
+            AMOUNT: {description: Number of bytes transferred in the last transaction, bitOffset: 0, bitWidth: 16}
+    TXD:
+      description: TXD EasyDMA channel
+      addressOffset: 0x544
+      registers:
+        PTR:
+          description: Data pointer
+          addressOffset: 0x0
+          resetValue: 0x0
+          fields:
+            PTR: {description: Data pointer, bitOffset: 0, bitWidth: 32}
+        MAXCNT:
+          description: Maximum number of bytes in transmit buffer
+          addressOffset: 0x4
+          resetValue: 0x0
+          fields:
+            MAXCNT: {description: Maximum number of bytes in transmit buffer, bitOffset: 0, bitWidth: 16}
+        AMOUNT:
+          description: Number of bytes transferred in the last transaction
+          addressOffset: 0x8
+          access: read-only
+          resetValue: 0x0
+          fields:
+            AMOUNT: {description: Number of bytes transferred in the last transaction, bitOffset: 0, bitWidth: 16}
+  TASKS_STARTRX:
+    description: Start UART receiver
+    addressOffset: 0x0
+    access: write-only
+    resetValue: 0x0
+    fields:
+      TASKS_STARTRX: {description: Start UART receiver, bitOffset: 0, bitWidth: 1}
+  TASKS_STOPRX:
+    description: Stop UART receiver
+    addressOffset: 0x4
+    access: write-only
+    resetValue: 0x0
+    fields:
+      TASKS_STOPRX: {description: Stop UART receiver, bitOffset: 0, bitWidth: 1}
+  TASKS_STARTTX:
+    description: Start UART transmitter
+    addressOffset: 0x8
+    access: write-only
+    resetValue: 0x0
+    fields:
+      TASKS_STARTTX: {description: Start UART transmitter, bitOffset: 0, bitWidth: 1}
+  TASKS_STOPTX:
+    description: Stop UART transmitter
+    addressOffset: 0xc
+    access: write-only
+    resetValue: 0x0
+    fields:
+      TASKS_STOPTX: {description: Stop UART transmitter, bitOffset: 0, bitWidth: 1}
+  TASKS_FLUSHRX:
+    description: Flush RX FIFO into RX buffer
+    addressOffset: 0x2c
+    access: write-only
+    resetValue: 0x0
+    fields:
+      TASKS_FLUSHRX: {description: Flush RX FIFO into RX buffer, bitOffset: 0, bitWidth: 1}
+  EVENTS_CTS:
+    description: CTS is activated (set low). Clear To Send.
+    addressOffset: 0x100
+    resetValue: 0x0
+    fields:
+      EVENTS_CTS: {description: CTS is activated (set low). Clear To Send., bitOffset: 0, bitWidth: 1}
+  EVENTS_NCTS:
+    description: CTS is deactivated (set high). Not Clear To Send.
+    addressOffset: 0x104
+    resetValue: 0x0
+    fields:
+      EVENTS_NCTS: {description: CTS is deactivated (set high). Not Clear To Send., bitOffset: 0, bitWidth: 1}
+  EVENTS_RXDRDY:
+    description: Data received in RXD (but potentially not yet transferred to Data RAM)
+    addressOffset: 0x108
+    resetValue: 0x0
+    fields:
+      EVENTS_RXDRDY: {description: Data received in RXD (but potentially not yet transferred to Data RAM), bitOffset: 0, bitWidth: 1}
+  EVENTS_ENDRX:
+    description: Receive buffer is filled up
+    addressOffset: 0x110
+    resetValue: 0x0
+    fields:
+      EVENTS_ENDRX: {description: Receive buffer is filled up, bitOffset: 0, bitWidth: 1}
+  EVENTS_TXDRDY:
+    description: Data sent from TXD
+    addressOffset: 0x11c
+    resetValue: 0x0
+    fields:
+      EVENTS_TXDRDY: {description: Data sent from TXD, bitOffset: 0, bitWidth: 1}
+  EVENTS_ENDTX:
+    description: Last TX byte transmitted
+    addressOffset: 0x120
+    resetValue: 0x0
+    fields:
+      EVENTS_ENDTX: {description: Last TX byte transmitted, bitOffset: 0, bitWidth: 1}
+  EVENTS_ERROR:
+    description: Error detected
+    addressOffset: 0x124
+    resetValue: 0x0
+    fields:
+      EVENTS_ERROR: {description: Error detected, bitOffset: 0, bitWidth: 1}
+  EVENTS_RXTO:
+    description: Receiver timeout
+    addressOffset: 0x144
+    resetValue: 0x0
+    fields:
+      EVENTS_RXTO: {description: Receiver timeout, bitOffset: 0, bitWidth: 1}
+  EVENTS_RXSTARTED:
+    description: UART receiver has started
+    addressOffset: 0x14c
+    resetValue: 0x0
+    fields:
+      EVENTS_RXSTARTED: {description: UART receiver has started, bitOffset: 0, bitWidth: 1}
+  EVENTS_TXSTARTED:
+    description: UART transmitter has started
+    addressOffset: 0x150
+    resetValue: 0x0
+    fields:
+      EVENTS_TXSTARTED: {description: UART transmitter has started, bitOffset: 0, bitWidth: 1}
+  EVENTS_TXSTOPPED:
+    description: Transmitter stopped
+    addressOffset: 0x158
+    resetValue: 0x0
+    fields:
+      EVENTS_TXSTOPPED: {description: Transmitter stopped, bitOffset: 0, bitWidth: 1}
+  SHORTS:
+    description: Shortcuts between local events and tasks
+    addressOffset: 0x200
+    resetValue: 0x0
+    fields:
+      ENDRX_STARTRX: {description: Shortcut between event ENDRX and task STARTRX, bitOffset: 5, bitWidth: 1}
+      ENDRX_STOPRX: {description: Shortcut between event ENDRX and task STOPRX, bitOffset: 6, bitWidth: 1}
+  INTEN:
+    description: Enable or disable interrupt
+    addressOffset: 0x300
+    resetValue: 0x0
+    fields:
+      CTS: {description: Enable or disable interrupt for event CTS, bitOffset: 0, bitWidth: 1}
+      NCTS: {description: Enable or disable interrupt for event NCTS, bitOffset: 1, bitWidth: 1}
+      RXDRDY: {description: Enable or disable interrupt for event RXDRDY, bitOffset: 2, bitWidth: 1}
+      ENDRX: {description: Enable or disable interrupt for event ENDRX, bitOffset: 4, bitWidth: 1}
+      TXDRDY: {description: Enable or disable interrupt for event TXDRDY, bitOffset: 7, bitWidth: 1}
+      ENDTX: {description: Enable or disable interrupt for event ENDTX, bitOffset: 8, bitWidth: 1}
+      ERROR: {description: Enable or disable interrupt for event ERROR, bitOffset: 9, bitWidth: 1}
+      RXTO: {description: Enable or disable interrupt for event RXTO, bitOffset: 17, bitWidth: 1}
+      RXSTARTED: {description: Enable or disable interrupt for event RXSTARTED, bitOffset: 19, bitWidth: 1}
+      TXSTARTED: {description: Enable or disable interrupt for event TXSTARTED, bitOffset: 20, bitWidth: 1}
+      TXSTOPPED: {description: Enable or disable interrupt for event TXSTOPPED, bitOffset: 22, bitWidth: 1}
+  INTENSET:
+    description: Enable interrupt
+    addressOffset: 0x304
+    resetValue: 0x0
+    fields:
+      CTS: {description: "Write '1' to enable interrupt for event CTS", bitOffset: 0, bitWidth: 1}
+      NCTS: {description: "Write '1' to enable interrupt for event NCTS", bitOffset: 1, bitWidth: 1}
+      RXDRDY: {description: "Write '1' to enable interrupt for event RXDRDY", bitOffset: 2, bitWidth: 1}
+      ENDRX: {description: "Write '1' to enable interrupt for event ENDRX", bitOffset: 4, bitWidth: 1}
+      TXDRDY: {description: "Write '1' to enable interrupt for event TXDRDY", bitOffset: 7, bitWidth: 1}
+      ENDTX: {description: "Write '1' to enable interrupt for event ENDTX", bitOffset: 8, bitWidth: 1}
+      ERROR: {description: "Write '1' to enable interrupt for event ERROR", bitOffset: 9, bitWidth: 1}
+      RXTO: {description: "Write '1' to enable interrupt for event RXTO", bitOffset: 17, bitWidth: 1}
+      RXSTARTED: {description: "Write '1' to enable interrupt for event RXSTARTED", bitOffset: 19, bitWidth: 1}
+      TXSTARTED: {description: "Write '1' to enable interrupt for event TXSTARTED", bitOffset: 20, bitWidth: 1}
+      TXSTOPPED: {description: "Write '1' to enable interrupt for event TXSTOPPED", bitOffset: 22, bitWidth: 1}
+  INTENCLR:
+    description: Disable interrupt
+    addressOffset: 0x308
+    resetValue: 0x0
+    fields:
+      CTS: {description: "Write '1' to disable interrupt for event CTS", bitOffset: 0, bitWidth: 1}
+      NCTS: {description: "Write '1' to disable interrupt for event NCTS", bitOffset: 1, bitWidth: 1}
+      RXDRDY: {description: "Write '1' to disable interrupt for event RXDRDY", bitOffset: 2, bitWidth: 1}
+      ENDRX: {description: "Write '1' to disable interrupt for event ENDRX", bitOffset: 4, bitWidth: 1}
+      TXDRDY: {description: "Write '1' to disable interrupt for event TXDRDY", bitOffset: 7, bitWidth: 1}
+      ENDTX: {description: "Write '1' to disable interrupt for event ENDTX", bitOffset: 8, bitWidth: 1}
+      ERROR: {description: "Write '1' to disable interrupt for event ERROR", bitOffset: 9, bitWidth: 1}
+      RXTO: {description: "Write '1' to disable interrupt for event RXTO", bitOffset: 17, bitWidth: 1}
+      RXSTARTED: {description: "Write '1' to disable interrupt for event RXSTARTED", bitOffset: 19, bitWidth: 1}
+      TXSTARTED: {description: "Write '1' to disable interrupt for event TXSTARTED", bitOffset: 20, bitWidth: 1}
+      TXSTOPPED: {description: "Write '1' to disable interrupt for event TXSTOPPED", bitOffset: 22, bitWidth: 1}
+  ERRORSRC:
+    description: Error source This register is read/write one to clear.
+    addressOffset: 0x480
+    resetValue: 0x0
+    fields:
+      OVERRUN: {description: Overrun error, bitOffset: 0, bitWidth: 1, modifiedWriteValues: oneToClear}
+      PARITY: {description: Parity error, bitOffset: 1, bitWidth: 1, modifiedWriteValues: oneToClear}
+      FRAMING: {description: Framing error occurred, bitOffset: 2, bitWidth: 1, modifiedWriteValues: oneToClear}
+      BREAK: {description: Break condition, bitOffset: 3, bitWidth: 1, modifiedWriteValues: oneToClear}
+  ENABLE:
+    description: Enable UART
+    addressOffset: 0x500
+    resetValue: 0x0
+    fields:
+      ENABLE: {description: Enable or disable UARTE, bitOffset: 0, bitWidth: 4}
+  CONFIG:
+    description: Configuration of parity and hardware flow control
+    addressOffset: 0x56c
+    resetValue: 0x0
+    fields:
+      HWFC: {description: Hardware flow control, bitOffset: 0, bitWidth: 1}
+      PARITY: {description: Parity, bitOffset: 1, bitWidth: 3}
+      STOP: {description: Stop bits, bitOffset: 4, bitWidth: 1}
+TASKS_STARTRX:
+  TASKS_STARTRX:
+    Trigger: [1, Trigger task]
+TASKS_STOPRX:
+  TASKS_STOPRX:
+    Trigger: [1, Trigger task]
+TASKS_STARTTX:
+  TASKS_STARTTX:
+    Trigger: [1, Trigger task]
+TASKS_STOPTX:
+  TASKS_STOPTX:
+    Trigger: [1, Trigger task]
+TASKS_FLUSHRX:
+  TASKS_FLUSHRX:
+    Trigger: [1, Trigger task]
+EVENTS_CTS:
+  EVENTS_CTS:
+    NotGenerated: [0, Event not generated]
+    Generated: [1, Event generated]
+EVENTS_NCTS:
+  EVENTS_NCTS:
+    NotGenerated: [0, Event not generated]
+    Generated: [1, Event generated]
+EVENTS_RXDRDY:
+  EVENTS_RXDRDY:
+    NotGenerated: [0, Event not generated]
+    Generated: [1, Event generated]
+EVENTS_ENDRX:
+  EVENTS_ENDRX:
+    NotGenerated: [0, Event not generated]
+    Generated: [1, Event generated]
+EVENTS_TXDRDY:
+  EVENTS_TXDRDY:
+    NotGenerated: [0, Event not generated]
+    Generated: [1, Event generated]
+EVENTS_ENDTX:
+  EVENTS_ENDTX:
+    NotGenerated: [0, Event not generated]
+    Generated: [1, Event generated]
+EVENTS_ERROR:
+  EVENTS_ERROR:
+    NotGenerated: [0, Event not generated]
+    Generated: [1, Event generated]
+EVENTS_RXTO:
+  EVENTS_RXTO:
+    NotGenerated: [0, Event not generated]
+    Generated: [1, Event generated]
+EVENTS_RXSTARTED:
+  EVENTS_RXSTARTED:
+    NotGenerated: [0, Event not generated]
+    Generated: [1, Event generated]
+EVENTS_TXSTARTED:
+  EVENTS_TXSTARTED:
+    NotGenerated: [0, Event not generated]
+    Generated: [1, Event generated]
+EVENTS_TXSTOPPED:
+  EVENTS_TXSTOPPED:
+    NotGenerated: [0, Event not generated]
+    Generated: [1, Event generated]
+SHORTS:
+  ENDRX_STARTRX:
+    Disabled: [0, Disable shortcut]
+    Enabled: [1, Enable shortcut]
+  ENDRX_STOPRX:
+    Disabled: [0, Disable shortcut]
+    Enabled: [1, Enable shortcut]
+INTEN:
+  CTS:
+    Disabled: [0, Disable]
+    Enabled: [1, Enable]
+  NCTS:
+    Disabled: [0, Disable]
+    Enabled: [1, Enable]
+  RXDRDY:
+    Disabled: [0, Disable]
+    Enabled: [1, Enable]
+  ENDRX:
+    Disabled: [0, Disable]
+    Enabled: [1, Enable]
+  TXDRDY:
+    Disabled: [0, Disable]
+    Enabled: [1, Enable]
+  ENDTX:
+    Disabled: [0, Disable]
+    Enabled: [1, Enable]
+  ERROR:
+    Disabled: [0, Disable]
+    Enabled: [1, Enable]
+  RXTO:
+    Disabled: [0, Disable]
+    Enabled: [1, Enable]
+  RXSTARTED:
+    Disabled: [0, Disable]
+    Enabled: [1, Enable]
+  TXSTARTED:
+    Disabled: [0, Disable]
+    Enabled: [1, Enable]
+  TXSTOPPED:
+    Disabled: [0, Disable]
+    Enabled: [1, Enable]
+INTENSET:
+  CTS:
+    _read:
+      Disabled: [0, "Read: Disabled"]
+      Enabled: [1, "Read: Enabled"]
+    _write:
+      Set: [1, Enable]
+  NCTS:
+    _read:
+      Disabled: [0, "Read: Disabled"]
+      Enabled: [1, "Read: Enabled"]
+    _write:
+      Set: [1, Enable]
+  RXDRDY:
+    _read:
+      Disabled: [0, "Read: Disabled"]
+      Enabled: [1, "Read: Enabled"]
+    _write:
+      Set: [1, Enable]
+  ENDRX:
+    _read:
+      Disabled: [0, "Read: Disabled"]
+      Enabled: [1, "Read: Enabled"]
+    _write:
+      Set: [1, Enable]
+  TXDRDY:
+    _read:
+      Disabled: [0, "Read: Disabled"]
+      Enabled: [1, "Read: Enabled"]
+    _write:
+      Set: [1, Enable]
+  ENDTX:
+    _read:
+      Disabled: [0, "Read: Disabled"]
+      Enabled: [1, "Read: Enabled"]
+    _write:
+      Set: [1, Enable]
+  ERROR:
+    _read:
+      Disabled: [0, "Read: Disabled"]
+      Enabled: [1, "Read: Enabled"]
+    _write:
+      Set: [1, Enable]
+  RXTO:
+    _read:
+      Disabled: [0, "Read: Disabled"]
+      Enabled: [1, "Read: Enabled"]
+    _write:
+      Set: [1, Enable]
+  RXSTARTED:
+    _read:
+      Disabled: [0, "Read: Disabled"]
+      Enabled: [1, "Read: Enabled"]
+    _write:
+      Set: [1, Enable]
+  TXSTARTED:
+    _read:
+      Disabled: [0, "Read: Disabled"]
+      Enabled: [1, "Read: Enabled"]
+    _write:
+      Set: [1, Enable]
+  TXSTOPPED:
+    _read:
+      Disabled: [0, "Read: Disabled"]
+      Enabled: [1, "Read: Enabled"]
+    _write:
+      Set: [1, Enable]
+INTENCLR:
+  CTS:
+    _read:
+      Disabled: [0, "Read: Disabled"]
+      Enabled: [1, "Read: Enabled"]
+    _write:
+      Clear: [1, Disable]
+  NCTS:
+    _read:
+      Disabled: [0, "Read: Disabled"]
+      Enabled: [1, "Read: Enabled"]
+    _write:
+      Clear: [1, Disable]
+  RXDRDY:
+    _read:
+      Disabled: [0, "Read: Disabled"]
+      Enabled: [1, "Read: Enabled"]
+    _write:
+      Clear: [1, Disable]
+  ENDRX:
+    _read:
+      Disabled: [0, "Read: Disabled"]
+      Enabled: [1, "Read: Enabled"]
+    _write:
+      Clear: [1, Disable]
+  TXDRDY:
+    _read:
+      Disabled: [0, "Read: Disabled"]
+      Enabled: [1, "Read: Enabled"]
+    _write:
+      Clear: [1, Disable]
+  ENDTX:
+    _read:
+      Disabled: [0, "Read: Disabled"]
+      Enabled: [1, "Read: Enabled"]
+    _write:
+      Clear: [1, Disable]
+  ERROR:
+    _read:
+      Disabled: [0, "Read: Disabled"]
+      Enabled: [1, "Read: Enabled"]
+    _write:
+      Clear: [1, Disable]
+  RXTO:
+    _read:
+      Disabled: [0, "Read: Disabled"]
+      Enabled: [1, "Read: Enabled"]
+    _write:
+      Clear: [1, Disable]
+  RXSTARTED:
+    _read:
+      Disabled: [0, "Read: Disabled"]
+      Enabled: [1, "Read: Enabled"]
+    _write:
+      Clear: [1, Disable]
+  TXSTARTED:
+    _read:
+      Disabled: [0, "Read: Disabled"]
+      Enabled: [1, "Read: Enabled"]
+    _write:
+      Clear: [1, Disable]
+  TXSTOPPED:
+    _read:
+      Disabled: [0, "Read: Disabled"]
+      Enabled: [1, "Read: Enabled"]
+    _write:
+      Clear: [1, Disable]
+ERRORSRC:
+  OVERRUN:
+    _read:
+      NotPresent: [0, "Read: error not present"]
+      Present: [1, "Read: error present"]
+  PARITY:
+    _read:
+      NotPresent: [0, "Read: error not present"]
+      Present: [1, "Read: error present"]
+  FRAMING:
+    _read:
+      NotPresent: [0, "Read: error not present"]
+      Present: [1, "Read: error present"]
+  BREAK:
+    _read:
+      NotPresent: [0, "Read: error not present"]
+      Present: [1, "Read: error present"]
+ENABLE:
+  ENABLE:
+    Disabled: [0, Disable UARTE]
+    Enabled: [8, Enable UARTE]
+CONFIG:
+  HWFC:
+    Disabled: [0, Disabled]
+    Enabled: [1, Enabled]
+  PARITY:
+    Excluded: [0, Exclude parity bit]
+    Included: [7, Include even parity bit]
+  STOP:
+    One: [0, One stop bit]
+    Two: [1, Two stop bits]

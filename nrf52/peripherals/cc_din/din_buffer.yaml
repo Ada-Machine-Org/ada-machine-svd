@@ -1,0 +1,119 @@
+# SPDX-License-Identifier: BSD-3-Clause
+# Made by tools/import_svd.py. Do not edit: corrections go into patches/.
+_add:
+  DIN_BUFFER:
+    description: "Used by CPU to write data directly to the DIN buffer, which is then sent to the cryptographic engines for processing."
+    addressOffset: 0xc00
+    access: write-only
+    resetValue: 0x0
+    fields:
+      DATA: {description: This register is mapped into 8 addresses in order to enable a CPU burst., bitOffset: 0, bitWidth: 32}
+  DIN_DMA_MEM_BUSY:
+    description: Status register for DIN DMA engine activity when accessing memory.
+    addressOffset: 0xc20
+    access: read-only
+    resetValue: 0x0
+    fields:
+      STATUS: {description: DIN memory DMA engine status., bitOffset: 0, bitWidth: 1}
+  SRC_MEM_ADDR:
+    description: Data source address in memory.
+    addressOffset: 0xc28
+    access: write-only
+    resetValue: 0x0
+    fields:
+      ADDR: {description: Source address in memory., bitOffset: 0, bitWidth: 32}
+  SRC_MEM_SIZE:
+    description: The number of bytes to be read from memory. Writing to this register triggers the DMA operation.
+    addressOffset: 0xc2c
+    access: write-only
+    resetValue: 0x0
+    fields:
+      SIZE: {description: Total number of bytes to read from memory., bitOffset: 0, bitWidth: 30}
+      FIRST: {description: This field is reserved, bitOffset: 30, bitWidth: 1}
+      LAST: {description: This field is reserved, bitOffset: 31, bitWidth: 1}
+  SRC_SRAM_ADDR:
+    description: Data source address in RNG SRAM.
+    addressOffset: 0xc30
+    resetValue: 0x0
+    fields:
+      ADDR: {description: Source address in RNG SRAM., bitOffset: 0, bitWidth: 32}
+  SRC_SRAM_SIZE:
+    description: The number of bytes to be read from RNG SRAM. Writing to this register triggers the DMA operation.
+    addressOffset: 0xc34
+    access: write-only
+    resetValue: 0x0
+    fields:
+      SIZE: {description: Total number of bytes to read from RNG SRAM., bitOffset: 0, bitWidth: 32}
+  DIN_DMA_SRAM_BUSY:
+    description: Status register for DIN DMA engine activity when accessing RNG SRAM.
+    addressOffset: 0xc38
+    access: read-only
+    resetValue: 0x0
+    fields:
+      STATUS: {description: DIN RNG SRAM DMA engine status., bitOffset: 0, bitWidth: 1}
+  DIN_DMA_SRAM_ENDIANNESS:
+    description: Configure the endianness of DIN DMA transactions towards RNG SRAM.
+    addressOffset: 0xc3c
+    resetValue: 0x0
+    fields:
+      ENDIAN: {description: Endianness of DIN DMA transactions towards RNG SRAM. The default value is little-endian., bitOffset: 0, bitWidth: 1}
+  DIN_SW_RESET:
+    description: Reset the DIN DMA engine.
+    addressOffset: 0xc44
+    access: write-only
+    resetValue: 0x0
+    fields:
+      RESET: {description: Writing any value to this address resets the DIN DMA engine. The reset takes 4 CPU clock cycles to complete., bitOffset: 0, bitWidth: 1}
+  DIN_CPU_DATA:
+    description: "Specifies the number of bytes the CPU will write to the DIN_BUFFER, ensuring the cryptographic engine processes the correct amount of data."
+    addressOffset: 0xc48
+    access: write-only
+    resetValue: 0x0
+    fields:
+      SIZE: {description: "When using CPU direct write to the DIN_BUFFER, the size of input data in bytes should be written to this register.", bitOffset: 0, bitWidth: 16}
+  DIN_WRITE_ALIGN:
+    description: Indicates that the next CPU write to the DIN_BUFFER is the last in the sequence. This is needed only when the data size is NOT modulo 4 (e.g. HASH padding).
+    addressOffset: 0xc4c
+    access: write-only
+    resetValue: 0x0
+    fields:
+      LAST: {description: Next CPU write to the DIN_BUFFER is the last word., bitOffset: 0, bitWidth: 1}
+  DIN_FIFO_EMPTY:
+    description: Register indicating if DIN FIFO is empty and if more data can be accepted.
+    addressOffset: 0xc50
+    access: read-only
+    resetValue: 0x1
+    fields:
+      STATUS: {description: DIN FIFO status, bitOffset: 0, bitWidth: 1}
+  DIN_FIFO_RESET:
+    description: "Reset the DIN FIFO, effectively clearing the FIFO for new data."
+    addressOffset: 0xc58
+    access: write-only
+    resetValue: 0x0
+    fields:
+      RESET: {description: Writing any value to this address resets the DIN FIFO., bitOffset: 0, bitWidth: 1}
+DIN_DMA_MEM_BUSY:
+  STATUS:
+    Idle: [0, DIN memory DMA engine is idle]
+    Busy: [1, DIN memory DMA engine is busy]
+DIN_DMA_SRAM_BUSY:
+  STATUS:
+    Idle: [0, DIN RNG SRAM DMA engine is idle]
+    Busy: [1, DIN RNG SRAM DMA engine is busy]
+DIN_DMA_SRAM_ENDIANNESS:
+  ENDIAN:
+    LittleEndian: [0, Use little-endian format for RNG SRAM DMA transactions]
+    BigEndian: [1, Use big-endian format for RNG SRAM DMA transactions]
+DIN_SW_RESET:
+  RESET:
+    Enable: [1, Reset DIN DMA engine.]
+DIN_WRITE_ALIGN:
+  LAST:
+    Confirm: [1, The next CPU write is the last in the sequence.]
+DIN_FIFO_EMPTY:
+  STATUS:
+    NotEmpty: [0, DIN FIFO is not empty]
+    Empty: [1, "DIN FIFO is empty, and more data can be accepted"]
+DIN_FIFO_RESET:
+  RESET:
+    Enable: [1, Reset DIN FIFO.]

@@ -1,0 +1,64 @@
+# SPDX-License-Identifier: BSD-3-Clause
+# Made by tools/import_svd.py. Do not edit: corrections go into patches/.
+_add:
+  ERRORSRC:
+    description: Error source
+    addressOffset: 0x4c4
+    fields:
+      OVERRUN: {description: Overrun error, bitOffset: 0, bitWidth: 1, modifiedWriteValues: oneToClear}
+      ANACK: {description: "NACK received after sending the address (write '1' to clear)", bitOffset: 1, bitWidth: 1, modifiedWriteValues: oneToClear}
+      DNACK: {description: "NACK received after sending a data byte (write '1' to clear)", bitOffset: 2, bitWidth: 1, modifiedWriteValues: oneToClear}
+  PSELSCL:
+    description: Pin select for SCL
+    addressOffset: 0x508
+    resetValue: 0xffffffff
+    fields:
+      PSELSCL: {description: Pin number configuration for TWI SCL signal, bitOffset: 0, bitWidth: 32}
+  PSELSDA:
+    description: Pin select for SDA
+    addressOffset: 0x50c
+    resetValue: 0xffffffff
+    fields:
+      PSELSDA: {description: Pin number configuration for TWI SDA signal, bitOffset: 0, bitWidth: 32}
+  RXD:
+    description: RXD register
+    addressOffset: 0x518
+    access: read-only
+    fields:
+      RXD: {description: RXD register, bitOffset: 0, bitWidth: 8}
+  FREQUENCY:
+    description: TWI frequency
+    addressOffset: 0x524
+    resetValue: 0x4000000
+    fields:
+      FREQUENCY: {description: TWI master clock frequency, bitOffset: 0, bitWidth: 32}
+ERRORSRC:
+  OVERRUN:
+    _read:
+      NotPresent: [0, "Read: no overrun occured"]
+      Present: [1, "Read: overrun occured"]
+    _write:
+      Clear: [1, "Write: clear error on writing '1'"]
+  ANACK:
+    _read:
+      NotPresent: [0, "Read: error not present"]
+      Present: [1, "Read: error present"]
+    _write:
+      Clear: [1, "Write: clear error on writing '1'"]
+  DNACK:
+    _read:
+      NotPresent: [0, "Read: error not present"]
+      Present: [1, "Read: error present"]
+    _write:
+      Clear: [1, "Write: clear error on writing '1'"]
+PSELSCL:
+  PSELSCL:
+    Disconnected: [4294967295, Disconnect]
+PSELSDA:
+  PSELSDA:
+    Disconnected: [4294967295, Disconnect]
+FREQUENCY:
+  FREQUENCY:
+    K100: [26738688, "100 kbps"]
+    K250: [67108864, "250 kbps"]
+    K400: [107479040, "400 kbps (actual rate 410.256 kbps)"]

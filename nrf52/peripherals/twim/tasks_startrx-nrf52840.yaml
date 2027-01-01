@@ -1,0 +1,401 @@
+# SPDX-License-Identifier: BSD-3-Clause
+# Made by tools/import_svd.py. Do not edit: corrections go into patches/.
+_add:
+  _clusters:
+    RXD:
+      description: RXD EasyDMA channel
+      addressOffset: 0x534
+      registers:
+        PTR:
+          description: Data pointer
+          addressOffset: 0x0
+          resetValue: 0x0
+          fields:
+            PTR: {description: Data pointer, bitOffset: 0, bitWidth: 32}
+        MAXCNT:
+          description: Maximum number of bytes in receive buffer
+          addressOffset: 0x4
+          resetValue: 0x0
+          fields:
+            MAXCNT: {description: Maximum number of bytes in receive buffer, bitOffset: 0, bitWidth: 16}
+        AMOUNT:
+          description: Number of bytes transferred in the last transaction
+          addressOffset: 0x8
+          access: read-only
+          resetValue: 0x0
+          fields:
+            AMOUNT: {description: "Number of bytes transferred in the last transaction. In case of NACK error, includes the NACK'ed byte.", bitOffset: 0, bitWidth: 16}
+        LIST:
+          description: EasyDMA list type
+          addressOffset: 0xc
+          resetValue: 0x0
+          fields:
+            LIST: {description: List type, bitOffset: 0, bitWidth: 3}
+    TXD:
+      description: TXD EasyDMA channel
+      addressOffset: 0x544
+      registers:
+        PTR:
+          description: Data pointer
+          addressOffset: 0x0
+          resetValue: 0x0
+          fields:
+            PTR: {description: Data pointer, bitOffset: 0, bitWidth: 32}
+        MAXCNT:
+          description: Maximum number of bytes in transmit buffer
+          addressOffset: 0x4
+          resetValue: 0x0
+          fields:
+            MAXCNT: {description: Maximum number of bytes in transmit buffer, bitOffset: 0, bitWidth: 16}
+        AMOUNT:
+          description: Number of bytes transferred in the last transaction
+          addressOffset: 0x8
+          access: read-only
+          resetValue: 0x0
+          fields:
+            AMOUNT: {description: "Number of bytes transferred in the last transaction. In case of NACK error, includes the NACK'ed byte.", bitOffset: 0, bitWidth: 16}
+        LIST:
+          description: EasyDMA list type
+          addressOffset: 0xc
+          resetValue: 0x0
+          fields:
+            LIST: {description: List type, bitOffset: 0, bitWidth: 3}
+  TASKS_STARTRX:
+    description: Start TWI receive sequence
+    addressOffset: 0x0
+    access: write-only
+    resetValue: 0x0
+    fields:
+      TASKS_STARTRX: {description: Start TWI receive sequence, bitOffset: 0, bitWidth: 1}
+  TASKS_STARTTX:
+    description: Start TWI transmit sequence
+    addressOffset: 0x8
+    access: write-only
+    resetValue: 0x0
+    fields:
+      TASKS_STARTTX: {description: Start TWI transmit sequence, bitOffset: 0, bitWidth: 1}
+  TASKS_STOP:
+    description: Stop TWI transaction. Must be issued while the TWI master is not suspended.
+    addressOffset: 0x14
+    access: write-only
+    resetValue: 0x0
+    fields:
+      TASKS_STOP: {description: Stop TWI transaction. Must be issued while the TWI master is not suspended., bitOffset: 0, bitWidth: 1}
+  TASKS_SUSPEND:
+    description: Suspend TWI transaction
+    addressOffset: 0x1c
+    access: write-only
+    resetValue: 0x0
+    fields:
+      TASKS_SUSPEND: {description: Suspend TWI transaction, bitOffset: 0, bitWidth: 1}
+  TASKS_RESUME:
+    description: Resume TWI transaction
+    addressOffset: 0x20
+    access: write-only
+    resetValue: 0x0
+    fields:
+      TASKS_RESUME: {description: Resume TWI transaction, bitOffset: 0, bitWidth: 1}
+  EVENTS_STOPPED:
+    description: TWI stopped
+    addressOffset: 0x104
+    resetValue: 0x0
+    fields:
+      EVENTS_STOPPED: {description: TWI stopped, bitOffset: 0, bitWidth: 1}
+  EVENTS_ERROR:
+    description: TWI error
+    addressOffset: 0x124
+    resetValue: 0x0
+    fields:
+      EVENTS_ERROR: {description: TWI error, bitOffset: 0, bitWidth: 1}
+  EVENTS_SUSPENDED:
+    description: "SUSPEND task has been issued, TWI traffic is now suspended."
+    addressOffset: 0x148
+    resetValue: 0x0
+    fields:
+      EVENTS_SUSPENDED: {description: "SUSPEND task has been issued, TWI traffic is now suspended.", bitOffset: 0, bitWidth: 1}
+  EVENTS_RXSTARTED:
+    description: Receive sequence started
+    addressOffset: 0x14c
+    resetValue: 0x0
+    fields:
+      EVENTS_RXSTARTED: {description: Receive sequence started, bitOffset: 0, bitWidth: 1}
+  EVENTS_TXSTARTED:
+    description: Transmit sequence started
+    addressOffset: 0x150
+    resetValue: 0x0
+    fields:
+      EVENTS_TXSTARTED: {description: Transmit sequence started, bitOffset: 0, bitWidth: 1}
+  EVENTS_LASTRX:
+    description: "Byte boundary, starting to receive the last byte"
+    addressOffset: 0x15c
+    resetValue: 0x0
+    fields:
+      EVENTS_LASTRX: {description: "Byte boundary, starting to receive the last byte", bitOffset: 0, bitWidth: 1}
+  EVENTS_LASTTX:
+    description: "Byte boundary, starting to transmit the last byte"
+    addressOffset: 0x160
+    resetValue: 0x0
+    fields:
+      EVENTS_LASTTX: {description: "Byte boundary, starting to transmit the last byte", bitOffset: 0, bitWidth: 1}
+  SHORTS:
+    description: Shortcuts between local events and tasks
+    addressOffset: 0x200
+    resetValue: 0x0
+    fields:
+      LASTTX_STARTRX: {description: Shortcut between event LASTTX and task STARTRX, bitOffset: 7, bitWidth: 1}
+      LASTTX_SUSPEND: {description: Shortcut between event LASTTX and task SUSPEND, bitOffset: 8, bitWidth: 1}
+      LASTTX_STOP: {description: Shortcut between event LASTTX and task STOP, bitOffset: 9, bitWidth: 1}
+      LASTRX_STARTTX: {description: Shortcut between event LASTRX and task STARTTX, bitOffset: 10, bitWidth: 1}
+      LASTRX_SUSPEND: {description: Shortcut between event LASTRX and task SUSPEND, bitOffset: 11, bitWidth: 1}
+      LASTRX_STOP: {description: Shortcut between event LASTRX and task STOP, bitOffset: 12, bitWidth: 1}
+  INTEN:
+    description: Enable or disable interrupt
+    addressOffset: 0x300
+    resetValue: 0x0
+    fields:
+      STOPPED: {description: Enable or disable interrupt for event STOPPED, bitOffset: 1, bitWidth: 1}
+      ERROR: {description: Enable or disable interrupt for event ERROR, bitOffset: 9, bitWidth: 1}
+      SUSPENDED: {description: Enable or disable interrupt for event SUSPENDED, bitOffset: 18, bitWidth: 1}
+      RXSTARTED: {description: Enable or disable interrupt for event RXSTARTED, bitOffset: 19, bitWidth: 1}
+      TXSTARTED: {description: Enable or disable interrupt for event TXSTARTED, bitOffset: 20, bitWidth: 1}
+      LASTRX: {description: Enable or disable interrupt for event LASTRX, bitOffset: 23, bitWidth: 1}
+      LASTTX: {description: Enable or disable interrupt for event LASTTX, bitOffset: 24, bitWidth: 1}
+  INTENSET:
+    description: Enable interrupt
+    addressOffset: 0x304
+    resetValue: 0x0
+    fields:
+      STOPPED: {description: "Write '1' to enable interrupt for event STOPPED", bitOffset: 1, bitWidth: 1}
+      ERROR: {description: "Write '1' to enable interrupt for event ERROR", bitOffset: 9, bitWidth: 1}
+      SUSPENDED: {description: "Write '1' to enable interrupt for event SUSPENDED", bitOffset: 18, bitWidth: 1}
+      RXSTARTED: {description: "Write '1' to enable interrupt for event RXSTARTED", bitOffset: 19, bitWidth: 1}
+      TXSTARTED: {description: "Write '1' to enable interrupt for event TXSTARTED", bitOffset: 20, bitWidth: 1}
+      LASTRX: {description: "Write '1' to enable interrupt for event LASTRX", bitOffset: 23, bitWidth: 1}
+      LASTTX: {description: "Write '1' to enable interrupt for event LASTTX", bitOffset: 24, bitWidth: 1}
+  INTENCLR:
+    description: Disable interrupt
+    addressOffset: 0x308
+    resetValue: 0x0
+    fields:
+      STOPPED: {description: "Write '1' to disable interrupt for event STOPPED", bitOffset: 1, bitWidth: 1}
+      ERROR: {description: "Write '1' to disable interrupt for event ERROR", bitOffset: 9, bitWidth: 1}
+      SUSPENDED: {description: "Write '1' to disable interrupt for event SUSPENDED", bitOffset: 18, bitWidth: 1}
+      RXSTARTED: {description: "Write '1' to disable interrupt for event RXSTARTED", bitOffset: 19, bitWidth: 1}
+      TXSTARTED: {description: "Write '1' to disable interrupt for event TXSTARTED", bitOffset: 20, bitWidth: 1}
+      LASTRX: {description: "Write '1' to disable interrupt for event LASTRX", bitOffset: 23, bitWidth: 1}
+      LASTTX: {description: "Write '1' to disable interrupt for event LASTTX", bitOffset: 24, bitWidth: 1}
+  ERRORSRC:
+    description: Error source
+    addressOffset: 0x4c4
+    resetValue: 0x0
+    fields:
+      OVERRUN: {description: Overrun error, bitOffset: 0, bitWidth: 1, modifiedWriteValues: oneToClear}
+      ANACK: {description: "NACK received after sending the address (write '1' to clear)", bitOffset: 1, bitWidth: 1, modifiedWriteValues: oneToClear}
+      DNACK: {description: "NACK received after sending a data byte (write '1' to clear)", bitOffset: 2, bitWidth: 1, modifiedWriteValues: oneToClear}
+  ENABLE:
+    description: Enable TWIM
+    addressOffset: 0x500
+    resetValue: 0x0
+    fields:
+      ENABLE: {description: Enable or disable TWIM, bitOffset: 0, bitWidth: 4}
+  ADDRESS:
+    description: Address used in the TWI transfer
+    addressOffset: 0x588
+    resetValue: 0x0
+    fields:
+      ADDRESS: {description: Address used in the TWI transfer, bitOffset: 0, bitWidth: 7}
+TASKS_STARTRX:
+  TASKS_STARTRX:
+    Trigger: [1, Trigger task]
+TASKS_STARTTX:
+  TASKS_STARTTX:
+    Trigger: [1, Trigger task]
+TASKS_STOP:
+  TASKS_STOP:
+    Trigger: [1, Trigger task]
+TASKS_SUSPEND:
+  TASKS_SUSPEND:
+    Trigger: [1, Trigger task]
+TASKS_RESUME:
+  TASKS_RESUME:
+    Trigger: [1, Trigger task]
+EVENTS_STOPPED:
+  EVENTS_STOPPED:
+    NotGenerated: [0, Event not generated]
+    Generated: [1, Event generated]
+EVENTS_ERROR:
+  EVENTS_ERROR:
+    NotGenerated: [0, Event not generated]
+    Generated: [1, Event generated]
+EVENTS_SUSPENDED:
+  EVENTS_SUSPENDED:
+    NotGenerated: [0, Event not generated]
+    Generated: [1, Event generated]
+EVENTS_RXSTARTED:
+  EVENTS_RXSTARTED:
+    NotGenerated: [0, Event not generated]
+    Generated: [1, Event generated]
+EVENTS_TXSTARTED:
+  EVENTS_TXSTARTED:
+    NotGenerated: [0, Event not generated]
+    Generated: [1, Event generated]
+EVENTS_LASTRX:
+  EVENTS_LASTRX:
+    NotGenerated: [0, Event not generated]
+    Generated: [1, Event generated]
+EVENTS_LASTTX:
+  EVENTS_LASTTX:
+    NotGenerated: [0, Event not generated]
+    Generated: [1, Event generated]
+SHORTS:
+  LASTTX_STARTRX:
+    Disabled: [0, Disable shortcut]
+    Enabled: [1, Enable shortcut]
+  LASTTX_SUSPEND:
+    Disabled: [0, Disable shortcut]
+    Enabled: [1, Enable shortcut]
+  LASTTX_STOP:
+    Disabled: [0, Disable shortcut]
+    Enabled: [1, Enable shortcut]
+  LASTRX_STARTTX:
+    Disabled: [0, Disable shortcut]
+    Enabled: [1, Enable shortcut]
+  LASTRX_SUSPEND:
+    Disabled: [0, Disable shortcut]
+    Enabled: [1, Enable shortcut]
+  LASTRX_STOP:
+    Disabled: [0, Disable shortcut]
+    Enabled: [1, Enable shortcut]
+INTEN:
+  STOPPED:
+    Disabled: [0, Disable]
+    Enabled: [1, Enable]
+  ERROR:
+    Disabled: [0, Disable]
+    Enabled: [1, Enable]
+  SUSPENDED:
+    Disabled: [0, Disable]
+    Enabled: [1, Enable]
+  RXSTARTED:
+    Disabled: [0, Disable]
+    Enabled: [1, Enable]
+  TXSTARTED:
+    Disabled: [0, Disable]
+    Enabled: [1, Enable]
+  LASTRX:
+    Disabled: [0, Disable]
+    Enabled: [1, Enable]
+  LASTTX:
+    Disabled: [0, Disable]
+    Enabled: [1, Enable]
+INTENSET:
+  STOPPED:
+    _read:
+      Disabled: [0, "Read: Disabled"]
+      Enabled: [1, "Read: Enabled"]
+    _write:
+      Set: [1, Enable]
+  ERROR:
+    _read:
+      Disabled: [0, "Read: Disabled"]
+      Enabled: [1, "Read: Enabled"]
+    _write:
+      Set: [1, Enable]
+  SUSPENDED:
+    _read:
+      Disabled: [0, "Read: Disabled"]
+      Enabled: [1, "Read: Enabled"]
+    _write:
+      Set: [1, Enable]
+  RXSTARTED:
+    _read:
+      Disabled: [0, "Read: Disabled"]
+      Enabled: [1, "Read: Enabled"]
+    _write:
+      Set: [1, Enable]
+  TXSTARTED:
+    _read:
+      Disabled: [0, "Read: Disabled"]
+      Enabled: [1, "Read: Enabled"]
+    _write:
+      Set: [1, Enable]
+  LASTRX:
+    _read:
+      Disabled: [0, "Read: Disabled"]
+      Enabled: [1, "Read: Enabled"]
+    _write:
+      Set: [1, Enable]
+  LASTTX:
+    _read:
+      Disabled: [0, "Read: Disabled"]
+      Enabled: [1, "Read: Enabled"]
+    _write:
+      Set: [1, Enable]
+INTENCLR:
+  STOPPED:
+    _read:
+      Disabled: [0, "Read: Disabled"]
+      Enabled: [1, "Read: Enabled"]
+    _write:
+      Clear: [1, Disable]
+  ERROR:
+    _read:
+      Disabled: [0, "Read: Disabled"]
+      Enabled: [1, "Read: Enabled"]
+    _write:
+      Clear: [1, Disable]
+  SUSPENDED:
+    _read:
+      Disabled: [0, "Read: Disabled"]
+      Enabled: [1, "Read: Enabled"]
+    _write:
+      Clear: [1, Disable]
+  RXSTARTED:
+    _read:
+      Disabled: [0, "Read: Disabled"]
+      Enabled: [1, "Read: Enabled"]
+    _write:
+      Clear: [1, Disable]
+  TXSTARTED:
+    _read:
+      Disabled: [0, "Read: Disabled"]
+      Enabled: [1, "Read: Enabled"]
+    _write:
+      Clear: [1, Disable]
+  LASTRX:
+    _read:
+      Disabled: [0, "Read: Disabled"]
+      Enabled: [1, "Read: Enabled"]
+    _write:
+      Clear: [1, Disable]
+  LASTTX:
+    _read:
+      Disabled: [0, "Read: Disabled"]
+      Enabled: [1, "Read: Enabled"]
+    _write:
+      Clear: [1, Disable]
+ERRORSRC:
+  OVERRUN:
+    NotReceived: [0, Error did not occur]
+    Received: [1, Error occurred]
+  ANACK:
+    NotReceived: [0, Error did not occur]
+    Received: [1, Error occurred]
+  DNACK:
+    NotReceived: [0, Error did not occur]
+    Received: [1, Error occurred]
+ENABLE:
+  ENABLE:
+    Disabled: [0, Disable TWIM]
+    Enabled: [6, Enable TWIM]
+_clusters:
+  RXD:
+    LIST:
+      LIST:
+        Disabled: [0, Disable EasyDMA list]
+        ArrayList: [1, Use array list]
+  TXD:
+    LIST:
+      LIST:
+        Disabled: [0, Disable EasyDMA list]
+        ArrayList: [1, Use array list]

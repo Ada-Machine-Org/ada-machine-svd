@@ -1,0 +1,86 @@
+# SPDX-License-Identifier: BSD-3-Clause
+# Made by tools/import_svd.py. Do not edit: corrections go into patches/.
+_add:
+  TASKS_START:
+    description: Task starting the random number generator
+    addressOffset: 0x0
+    access: write-only
+    resetValue: 0x0
+    fields:
+      TASKS_START: {description: Task starting the random number generator, bitOffset: 0, bitWidth: 1}
+  TASKS_STOP:
+    description: Task stopping the random number generator
+    addressOffset: 0x4
+    access: write-only
+    resetValue: 0x0
+    fields:
+      TASKS_STOP: {description: Task stopping the random number generator, bitOffset: 0, bitWidth: 1}
+  EVENTS_VALRDY:
+    description: Event being generated for every new random number written to the VALUE register
+    addressOffset: 0x100
+    resetValue: 0x0
+    fields:
+      EVENTS_VALRDY: {description: Event being generated for every new random number written to the VALUE register, bitOffset: 0, bitWidth: 1}
+  SHORTS:
+    description: Shortcuts between local events and tasks
+    addressOffset: 0x200
+    resetValue: 0x0
+    fields:
+      VALRDY_STOP: {description: Shortcut between event VALRDY and task STOP, bitOffset: 0, bitWidth: 1}
+  INTENSET:
+    description: Enable interrupt
+    addressOffset: 0x304
+    resetValue: 0x0
+    fields:
+      VALRDY: {description: "Write '1' to enable interrupt for event VALRDY", bitOffset: 0, bitWidth: 1}
+  INTENCLR:
+    description: Disable interrupt
+    addressOffset: 0x308
+    resetValue: 0x0
+    fields:
+      VALRDY: {description: "Write '1' to disable interrupt for event VALRDY", bitOffset: 0, bitWidth: 1}
+  CONFIG:
+    description: Configuration register
+    addressOffset: 0x504
+    resetValue: 0x0
+    fields:
+      DERCEN: {description: Bias correction, bitOffset: 0, bitWidth: 1}
+  VALUE:
+    description: Output random number
+    addressOffset: 0x508
+    access: read-only
+    resetValue: 0x0
+    fields:
+      VALUE: {description: Generated random number, bitOffset: 0, bitWidth: 8}
+TASKS_START:
+  TASKS_START:
+    Trigger: [1, Trigger task]
+TASKS_STOP:
+  TASKS_STOP:
+    Trigger: [1, Trigger task]
+EVENTS_VALRDY:
+  EVENTS_VALRDY:
+    NotGenerated: [0, Event not generated]
+    Generated: [1, Event generated]
+SHORTS:
+  VALRDY_STOP:
+    Disabled: [0, Disable shortcut]
+    Enabled: [1, Enable shortcut]
+INTENSET:
+  VALRDY:
+    _read:
+      Disabled: [0, "Read: Disabled"]
+      Enabled: [1, "Read: Enabled"]
+    _write:
+      Set: [1, Enable]
+INTENCLR:
+  VALRDY:
+    _read:
+      Disabled: [0, "Read: Disabled"]
+      Enabled: [1, "Read: Enabled"]
+    _write:
+      Clear: [1, Disable]
+CONFIG:
+  DERCEN:
+    Disabled: [0, Disabled]
+    Enabled: [1, Enabled]

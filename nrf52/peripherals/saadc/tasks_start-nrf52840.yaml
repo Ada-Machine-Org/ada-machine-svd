@@ -1,0 +1,618 @@
+# SPDX-License-Identifier: BSD-3-Clause
+# Made by tools/import_svd.py. Do not edit: corrections go into patches/.
+_add:
+  _clusters:
+    EVENTS_CH[%s]:
+      description: Peripheral events.
+      addressOffset: 0x118
+      dim: 8
+      dimIncrement: 0x8
+      registers:
+        LIMITH:
+          description: "Description cluster: Last result is equal or above CH[n].LIMIT.HIGH"
+          addressOffset: 0x0
+          resetValue: 0x0
+          fields:
+            LIMITH: {description: "Last result is equal or above CH[n].LIMIT.HIGH", bitOffset: 0, bitWidth: 1}
+        LIMITL:
+          description: "Description cluster: Last result is equal or below CH[n].LIMIT.LOW"
+          addressOffset: 0x4
+          resetValue: 0x0
+          fields:
+            LIMITL: {description: "Last result is equal or below CH[n].LIMIT.LOW", bitOffset: 0, bitWidth: 1}
+    RESULT:
+      description: RESULT EasyDMA channel
+      addressOffset: 0x62c
+      registers:
+        PTR:
+          description: Data pointer
+          addressOffset: 0x0
+          resetValue: 0x0
+          fields:
+            PTR: {description: Data pointer, bitOffset: 0, bitWidth: 32}
+        MAXCNT:
+          description: Maximum number of 16-bit samples to be written to output RAM buffer
+          addressOffset: 0x4
+          resetValue: 0x0
+          fields:
+            MAXCNT: {description: Maximum number of 16-bit samples to be written to output RAM buffer, bitOffset: 0, bitWidth: 15}
+        AMOUNT:
+          description: Number of 16-bit samples written to output RAM buffer since the previous START task
+          addressOffset: 0x8
+          access: read-only
+          resetValue: 0x0
+          fields:
+            AMOUNT: {description: Number of 16-bit samples written to output RAM buffer since the previous START task. This register can be read after an END or STOPPED event., bitOffset: 0, bitWidth: 15}
+  TASKS_START:
+    description: Starts the SAADC and prepares the result buffer in RAM
+    addressOffset: 0x0
+    access: write-only
+    resetValue: 0x0
+    fields:
+      TASKS_START: {description: Starts the SAADC and prepares the result buffer in RAM, bitOffset: 0, bitWidth: 1}
+  TASKS_SAMPLE:
+    description: Takes one SAADC sample
+    addressOffset: 0x4
+    access: write-only
+    resetValue: 0x0
+    fields:
+      TASKS_SAMPLE: {description: Takes one SAADC sample, bitOffset: 0, bitWidth: 1}
+  TASKS_STOP:
+    description: Stops the SAADC and terminates all on-going conversions
+    addressOffset: 0x8
+    access: write-only
+    resetValue: 0x0
+    fields:
+      TASKS_STOP: {description: Stops the SAADC and terminates all on-going conversions, bitOffset: 0, bitWidth: 1}
+  TASKS_CALIBRATEOFFSET:
+    description: Starts offset auto-calibration
+    addressOffset: 0xc
+    access: write-only
+    resetValue: 0x0
+    fields:
+      TASKS_CALIBRATEOFFSET: {description: Starts offset auto-calibration, bitOffset: 0, bitWidth: 1}
+  EVENTS_STARTED:
+    description: The SAADC has started
+    addressOffset: 0x100
+    resetValue: 0x0
+    fields:
+      EVENTS_STARTED: {description: The SAADC has started, bitOffset: 0, bitWidth: 1}
+  EVENTS_END:
+    description: The SAADC has filled up the result buffer
+    addressOffset: 0x104
+    resetValue: 0x0
+    fields:
+      EVENTS_END: {description: The SAADC has filled up the result buffer, bitOffset: 0, bitWidth: 1}
+  EVENTS_DONE:
+    description: "A conversion task has been completed. Depending on the configuration, multiple conversions might be needed for a result to be transferred to RAM."
+    addressOffset: 0x108
+    resetValue: 0x0
+    fields:
+      EVENTS_DONE: {description: "A conversion task has been completed. Depending on the configuration, multiple conversions might be needed for a result to be transferred to RAM.", bitOffset: 0, bitWidth: 1}
+  EVENTS_RESULTDONE:
+    description: Result ready for transfer to RAM
+    addressOffset: 0x10c
+    resetValue: 0x0
+    fields:
+      EVENTS_RESULTDONE: {description: Result ready for transfer to RAM, bitOffset: 0, bitWidth: 1}
+  EVENTS_CALIBRATEDONE:
+    description: Calibration is complete
+    addressOffset: 0x110
+    resetValue: 0x0
+    fields:
+      EVENTS_CALIBRATEDONE: {description: Calibration is complete, bitOffset: 0, bitWidth: 1}
+  EVENTS_STOPPED:
+    description: The SAADC has stopped
+    addressOffset: 0x114
+    resetValue: 0x0
+    fields:
+      EVENTS_STOPPED: {description: The SAADC has stopped, bitOffset: 0, bitWidth: 1}
+  INTEN:
+    description: Enable or disable interrupt
+    addressOffset: 0x300
+    resetValue: 0x0
+    fields:
+      STARTED: {description: Enable or disable interrupt for event STARTED, bitOffset: 0, bitWidth: 1}
+      END: {description: Enable or disable interrupt for event END, bitOffset: 1, bitWidth: 1}
+      DONE: {description: Enable or disable interrupt for event DONE, bitOffset: 2, bitWidth: 1}
+      RESULTDONE: {description: Enable or disable interrupt for event RESULTDONE, bitOffset: 3, bitWidth: 1}
+      CALIBRATEDONE: {description: Enable or disable interrupt for event CALIBRATEDONE, bitOffset: 4, bitWidth: 1}
+      STOPPED: {description: Enable or disable interrupt for event STOPPED, bitOffset: 5, bitWidth: 1}
+      CH0LIMITH: {description: Enable or disable interrupt for event CH0LIMITH, bitOffset: 6, bitWidth: 1}
+      CH0LIMITL: {description: Enable or disable interrupt for event CH0LIMITL, bitOffset: 7, bitWidth: 1}
+      CH1LIMITH: {description: Enable or disable interrupt for event CH1LIMITH, bitOffset: 8, bitWidth: 1}
+      CH1LIMITL: {description: Enable or disable interrupt for event CH1LIMITL, bitOffset: 9, bitWidth: 1}
+      CH2LIMITH: {description: Enable or disable interrupt for event CH2LIMITH, bitOffset: 10, bitWidth: 1}
+      CH2LIMITL: {description: Enable or disable interrupt for event CH2LIMITL, bitOffset: 11, bitWidth: 1}
+      CH3LIMITH: {description: Enable or disable interrupt for event CH3LIMITH, bitOffset: 12, bitWidth: 1}
+      CH3LIMITL: {description: Enable or disable interrupt for event CH3LIMITL, bitOffset: 13, bitWidth: 1}
+      CH4LIMITH: {description: Enable or disable interrupt for event CH4LIMITH, bitOffset: 14, bitWidth: 1}
+      CH4LIMITL: {description: Enable or disable interrupt for event CH4LIMITL, bitOffset: 15, bitWidth: 1}
+      CH5LIMITH: {description: Enable or disable interrupt for event CH5LIMITH, bitOffset: 16, bitWidth: 1}
+      CH5LIMITL: {description: Enable or disable interrupt for event CH5LIMITL, bitOffset: 17, bitWidth: 1}
+      CH6LIMITH: {description: Enable or disable interrupt for event CH6LIMITH, bitOffset: 18, bitWidth: 1}
+      CH6LIMITL: {description: Enable or disable interrupt for event CH6LIMITL, bitOffset: 19, bitWidth: 1}
+      CH7LIMITH: {description: Enable or disable interrupt for event CH7LIMITH, bitOffset: 20, bitWidth: 1}
+      CH7LIMITL: {description: Enable or disable interrupt for event CH7LIMITL, bitOffset: 21, bitWidth: 1}
+  INTENSET:
+    description: Enable interrupt
+    addressOffset: 0x304
+    resetValue: 0x0
+    fields:
+      STARTED: {description: "Write '1' to enable interrupt for event STARTED", bitOffset: 0, bitWidth: 1}
+      END: {description: "Write '1' to enable interrupt for event END", bitOffset: 1, bitWidth: 1}
+      DONE: {description: "Write '1' to enable interrupt for event DONE", bitOffset: 2, bitWidth: 1}
+      RESULTDONE: {description: "Write '1' to enable interrupt for event RESULTDONE", bitOffset: 3, bitWidth: 1}
+      CALIBRATEDONE: {description: "Write '1' to enable interrupt for event CALIBRATEDONE", bitOffset: 4, bitWidth: 1}
+      STOPPED: {description: "Write '1' to enable interrupt for event STOPPED", bitOffset: 5, bitWidth: 1}
+      CH0LIMITH: {description: "Write '1' to enable interrupt for event CH0LIMITH", bitOffset: 6, bitWidth: 1}
+      CH0LIMITL: {description: "Write '1' to enable interrupt for event CH0LIMITL", bitOffset: 7, bitWidth: 1}
+      CH1LIMITH: {description: "Write '1' to enable interrupt for event CH1LIMITH", bitOffset: 8, bitWidth: 1}
+      CH1LIMITL: {description: "Write '1' to enable interrupt for event CH1LIMITL", bitOffset: 9, bitWidth: 1}
+      CH2LIMITH: {description: "Write '1' to enable interrupt for event CH2LIMITH", bitOffset: 10, bitWidth: 1}
+      CH2LIMITL: {description: "Write '1' to enable interrupt for event CH2LIMITL", bitOffset: 11, bitWidth: 1}
+      CH3LIMITH: {description: "Write '1' to enable interrupt for event CH3LIMITH", bitOffset: 12, bitWidth: 1}
+      CH3LIMITL: {description: "Write '1' to enable interrupt for event CH3LIMITL", bitOffset: 13, bitWidth: 1}
+      CH4LIMITH: {description: "Write '1' to enable interrupt for event CH4LIMITH", bitOffset: 14, bitWidth: 1}
+      CH4LIMITL: {description: "Write '1' to enable interrupt for event CH4LIMITL", bitOffset: 15, bitWidth: 1}
+      CH5LIMITH: {description: "Write '1' to enable interrupt for event CH5LIMITH", bitOffset: 16, bitWidth: 1}
+      CH5LIMITL: {description: "Write '1' to enable interrupt for event CH5LIMITL", bitOffset: 17, bitWidth: 1}
+      CH6LIMITH: {description: "Write '1' to enable interrupt for event CH6LIMITH", bitOffset: 18, bitWidth: 1}
+      CH6LIMITL: {description: "Write '1' to enable interrupt for event CH6LIMITL", bitOffset: 19, bitWidth: 1}
+      CH7LIMITH: {description: "Write '1' to enable interrupt for event CH7LIMITH", bitOffset: 20, bitWidth: 1}
+      CH7LIMITL: {description: "Write '1' to enable interrupt for event CH7LIMITL", bitOffset: 21, bitWidth: 1}
+  INTENCLR:
+    description: Disable interrupt
+    addressOffset: 0x308
+    resetValue: 0x0
+    fields:
+      STARTED: {description: "Write '1' to disable interrupt for event STARTED", bitOffset: 0, bitWidth: 1}
+      END: {description: "Write '1' to disable interrupt for event END", bitOffset: 1, bitWidth: 1}
+      DONE: {description: "Write '1' to disable interrupt for event DONE", bitOffset: 2, bitWidth: 1}
+      RESULTDONE: {description: "Write '1' to disable interrupt for event RESULTDONE", bitOffset: 3, bitWidth: 1}
+      CALIBRATEDONE: {description: "Write '1' to disable interrupt for event CALIBRATEDONE", bitOffset: 4, bitWidth: 1}
+      STOPPED: {description: "Write '1' to disable interrupt for event STOPPED", bitOffset: 5, bitWidth: 1}
+      CH0LIMITH: {description: "Write '1' to disable interrupt for event CH0LIMITH", bitOffset: 6, bitWidth: 1}
+      CH0LIMITL: {description: "Write '1' to disable interrupt for event CH0LIMITL", bitOffset: 7, bitWidth: 1}
+      CH1LIMITH: {description: "Write '1' to disable interrupt for event CH1LIMITH", bitOffset: 8, bitWidth: 1}
+      CH1LIMITL: {description: "Write '1' to disable interrupt for event CH1LIMITL", bitOffset: 9, bitWidth: 1}
+      CH2LIMITH: {description: "Write '1' to disable interrupt for event CH2LIMITH", bitOffset: 10, bitWidth: 1}
+      CH2LIMITL: {description: "Write '1' to disable interrupt for event CH2LIMITL", bitOffset: 11, bitWidth: 1}
+      CH3LIMITH: {description: "Write '1' to disable interrupt for event CH3LIMITH", bitOffset: 12, bitWidth: 1}
+      CH3LIMITL: {description: "Write '1' to disable interrupt for event CH3LIMITL", bitOffset: 13, bitWidth: 1}
+      CH4LIMITH: {description: "Write '1' to disable interrupt for event CH4LIMITH", bitOffset: 14, bitWidth: 1}
+      CH4LIMITL: {description: "Write '1' to disable interrupt for event CH4LIMITL", bitOffset: 15, bitWidth: 1}
+      CH5LIMITH: {description: "Write '1' to disable interrupt for event CH5LIMITH", bitOffset: 16, bitWidth: 1}
+      CH5LIMITL: {description: "Write '1' to disable interrupt for event CH5LIMITL", bitOffset: 17, bitWidth: 1}
+      CH6LIMITH: {description: "Write '1' to disable interrupt for event CH6LIMITH", bitOffset: 18, bitWidth: 1}
+      CH6LIMITL: {description: "Write '1' to disable interrupt for event CH6LIMITL", bitOffset: 19, bitWidth: 1}
+      CH7LIMITH: {description: "Write '1' to disable interrupt for event CH7LIMITH", bitOffset: 20, bitWidth: 1}
+      CH7LIMITL: {description: "Write '1' to disable interrupt for event CH7LIMITL", bitOffset: 21, bitWidth: 1}
+  STATUS:
+    description: Status
+    addressOffset: 0x400
+    access: read-only
+    resetValue: 0x0
+    fields:
+      STATUS: {description: Status, bitOffset: 0, bitWidth: 1}
+  ENABLE:
+    description: Enable or disable SAADC
+    addressOffset: 0x500
+    resetValue: 0x0
+    fields:
+      ENABLE: {description: Enable or disable SAADC, bitOffset: 0, bitWidth: 1}
+  OVERSAMPLE:
+    description: "Oversampling configuration. The RESOLUTION is applied before averaging, thus for high OVERSAMPLE a higher RESOLUTION should be used."
+    addressOffset: 0x5f4
+    resetValue: 0x0
+    fields:
+      OVERSAMPLE: {description: Oversample control, bitOffset: 0, bitWidth: 4}
+  SAMPLERATE:
+    description: Controls normal or continuous sample rate
+    addressOffset: 0x5f8
+    resetValue: 0x0
+    fields:
+      CC: {description: Capture and compare value. Sample rate is 16 MHz/CC, bitOffset: 0, bitWidth: 11}
+      MODE: {description: Select mode for sample rate control, bitOffset: 12, bitWidth: 1}
+TASKS_START:
+  TASKS_START:
+    Trigger: [1, Trigger task]
+TASKS_SAMPLE:
+  TASKS_SAMPLE:
+    Trigger: [1, Trigger task]
+TASKS_STOP:
+  TASKS_STOP:
+    Trigger: [1, Trigger task]
+TASKS_CALIBRATEOFFSET:
+  TASKS_CALIBRATEOFFSET:
+    Trigger: [1, Trigger task]
+EVENTS_STARTED:
+  EVENTS_STARTED:
+    NotGenerated: [0, Event not generated]
+    Generated: [1, Event generated]
+EVENTS_END:
+  EVENTS_END:
+    NotGenerated: [0, Event not generated]
+    Generated: [1, Event generated]
+EVENTS_DONE:
+  EVENTS_DONE:
+    NotGenerated: [0, Event not generated]
+    Generated: [1, Event generated]
+EVENTS_RESULTDONE:
+  EVENTS_RESULTDONE:
+    NotGenerated: [0, Event not generated]
+    Generated: [1, Event generated]
+EVENTS_CALIBRATEDONE:
+  EVENTS_CALIBRATEDONE:
+    NotGenerated: [0, Event not generated]
+    Generated: [1, Event generated]
+EVENTS_STOPPED:
+  EVENTS_STOPPED:
+    NotGenerated: [0, Event not generated]
+    Generated: [1, Event generated]
+INTEN:
+  STARTED:
+    Disabled: [0, Disable]
+    Enabled: [1, Enable]
+  END:
+    Disabled: [0, Disable]
+    Enabled: [1, Enable]
+  DONE:
+    Disabled: [0, Disable]
+    Enabled: [1, Enable]
+  RESULTDONE:
+    Disabled: [0, Disable]
+    Enabled: [1, Enable]
+  CALIBRATEDONE:
+    Disabled: [0, Disable]
+    Enabled: [1, Enable]
+  STOPPED:
+    Disabled: [0, Disable]
+    Enabled: [1, Enable]
+  CH0LIMITH:
+    Disabled: [0, Disable]
+    Enabled: [1, Enable]
+  CH0LIMITL:
+    Disabled: [0, Disable]
+    Enabled: [1, Enable]
+  CH1LIMITH:
+    Disabled: [0, Disable]
+    Enabled: [1, Enable]
+  CH1LIMITL:
+    Disabled: [0, Disable]
+    Enabled: [1, Enable]
+  CH2LIMITH:
+    Disabled: [0, Disable]
+    Enabled: [1, Enable]
+  CH2LIMITL:
+    Disabled: [0, Disable]
+    Enabled: [1, Enable]
+  CH3LIMITH:
+    Disabled: [0, Disable]
+    Enabled: [1, Enable]
+  CH3LIMITL:
+    Disabled: [0, Disable]
+    Enabled: [1, Enable]
+  CH4LIMITH:
+    Disabled: [0, Disable]
+    Enabled: [1, Enable]
+  CH4LIMITL:
+    Disabled: [0, Disable]
+    Enabled: [1, Enable]
+  CH5LIMITH:
+    Disabled: [0, Disable]
+    Enabled: [1, Enable]
+  CH5LIMITL:
+    Disabled: [0, Disable]
+    Enabled: [1, Enable]
+  CH6LIMITH:
+    Disabled: [0, Disable]
+    Enabled: [1, Enable]
+  CH6LIMITL:
+    Disabled: [0, Disable]
+    Enabled: [1, Enable]
+  CH7LIMITH:
+    Disabled: [0, Disable]
+    Enabled: [1, Enable]
+  CH7LIMITL:
+    Disabled: [0, Disable]
+    Enabled: [1, Enable]
+INTENSET:
+  STARTED:
+    _read:
+      Disabled: [0, "Read: Disabled"]
+      Enabled: [1, "Read: Enabled"]
+    _write:
+      Set: [1, Enable]
+  END:
+    _read:
+      Disabled: [0, "Read: Disabled"]
+      Enabled: [1, "Read: Enabled"]
+    _write:
+      Set: [1, Enable]
+  DONE:
+    _read:
+      Disabled: [0, "Read: Disabled"]
+      Enabled: [1, "Read: Enabled"]
+    _write:
+      Set: [1, Enable]
+  RESULTDONE:
+    _read:
+      Disabled: [0, "Read: Disabled"]
+      Enabled: [1, "Read: Enabled"]
+    _write:
+      Set: [1, Enable]
+  CALIBRATEDONE:
+    _read:
+      Disabled: [0, "Read: Disabled"]
+      Enabled: [1, "Read: Enabled"]
+    _write:
+      Set: [1, Enable]
+  STOPPED:
+    _read:
+      Disabled: [0, "Read: Disabled"]
+      Enabled: [1, "Read: Enabled"]
+    _write:
+      Set: [1, Enable]
+  CH0LIMITH:
+    _read:
+      Disabled: [0, "Read: Disabled"]
+      Enabled: [1, "Read: Enabled"]
+    _write:
+      Set: [1, Enable]
+  CH0LIMITL:
+    _read:
+      Disabled: [0, "Read: Disabled"]
+      Enabled: [1, "Read: Enabled"]
+    _write:
+      Set: [1, Enable]
+  CH1LIMITH:
+    _read:
+      Disabled: [0, "Read: Disabled"]
+      Enabled: [1, "Read: Enabled"]
+    _write:
+      Set: [1, Enable]
+  CH1LIMITL:
+    _read:
+      Disabled: [0, "Read: Disabled"]
+      Enabled: [1, "Read: Enabled"]
+    _write:
+      Set: [1, Enable]
+  CH2LIMITH:
+    _read:
+      Disabled: [0, "Read: Disabled"]
+      Enabled: [1, "Read: Enabled"]
+    _write:
+      Set: [1, Enable]
+  CH2LIMITL:
+    _read:
+      Disabled: [0, "Read: Disabled"]
+      Enabled: [1, "Read: Enabled"]
+    _write:
+      Set: [1, Enable]
+  CH3LIMITH:
+    _read:
+      Disabled: [0, "Read: Disabled"]
+      Enabled: [1, "Read: Enabled"]
+    _write:
+      Set: [1, Enable]
+  CH3LIMITL:
+    _read:
+      Disabled: [0, "Read: Disabled"]
+      Enabled: [1, "Read: Enabled"]
+    _write:
+      Set: [1, Enable]
+  CH4LIMITH:
+    _read:
+      Disabled: [0, "Read: Disabled"]
+      Enabled: [1, "Read: Enabled"]
+    _write:
+      Set: [1, Enable]
+  CH4LIMITL:
+    _read:
+      Disabled: [0, "Read: Disabled"]
+      Enabled: [1, "Read: Enabled"]
+    _write:
+      Set: [1, Enable]
+  CH5LIMITH:
+    _read:
+      Disabled: [0, "Read: Disabled"]
+      Enabled: [1, "Read: Enabled"]
+    _write:
+      Set: [1, Enable]
+  CH5LIMITL:
+    _read:
+      Disabled: [0, "Read: Disabled"]
+      Enabled: [1, "Read: Enabled"]
+    _write:
+      Set: [1, Enable]
+  CH6LIMITH:
+    _read:
+      Disabled: [0, "Read: Disabled"]
+      Enabled: [1, "Read: Enabled"]
+    _write:
+      Set: [1, Enable]
+  CH6LIMITL:
+    _read:
+      Disabled: [0, "Read: Disabled"]
+      Enabled: [1, "Read: Enabled"]
+    _write:
+      Set: [1, Enable]
+  CH7LIMITH:
+    _read:
+      Disabled: [0, "Read: Disabled"]
+      Enabled: [1, "Read: Enabled"]
+    _write:
+      Set: [1, Enable]
+  CH7LIMITL:
+    _read:
+      Disabled: [0, "Read: Disabled"]
+      Enabled: [1, "Read: Enabled"]
+    _write:
+      Set: [1, Enable]
+INTENCLR:
+  STARTED:
+    _read:
+      Disabled: [0, "Read: Disabled"]
+      Enabled: [1, "Read: Enabled"]
+    _write:
+      Clear: [1, Disable]
+  END:
+    _read:
+      Disabled: [0, "Read: Disabled"]
+      Enabled: [1, "Read: Enabled"]
+    _write:
+      Clear: [1, Disable]
+  DONE:
+    _read:
+      Disabled: [0, "Read: Disabled"]
+      Enabled: [1, "Read: Enabled"]
+    _write:
+      Clear: [1, Disable]
+  RESULTDONE:
+    _read:
+      Disabled: [0, "Read: Disabled"]
+      Enabled: [1, "Read: Enabled"]
+    _write:
+      Clear: [1, Disable]
+  CALIBRATEDONE:
+    _read:
+      Disabled: [0, "Read: Disabled"]
+      Enabled: [1, "Read: Enabled"]
+    _write:
+      Clear: [1, Disable]
+  STOPPED:
+    _read:
+      Disabled: [0, "Read: Disabled"]
+      Enabled: [1, "Read: Enabled"]
+    _write:
+      Clear: [1, Disable]
+  CH0LIMITH:
+    _read:
+      Disabled: [0, "Read: Disabled"]
+      Enabled: [1, "Read: Enabled"]
+    _write:
+      Clear: [1, Disable]
+  CH0LIMITL:
+    _read:
+      Disabled: [0, "Read: Disabled"]
+      Enabled: [1, "Read: Enabled"]
+    _write:
+      Clear: [1, Disable]
+  CH1LIMITH:
+    _read:
+      Disabled: [0, "Read: Disabled"]
+      Enabled: [1, "Read: Enabled"]
+    _write:
+      Clear: [1, Disable]
+  CH1LIMITL:
+    _read:
+      Disabled: [0, "Read: Disabled"]
+      Enabled: [1, "Read: Enabled"]
+    _write:
+      Clear: [1, Disable]
+  CH2LIMITH:
+    _read:
+      Disabled: [0, "Read: Disabled"]
+      Enabled: [1, "Read: Enabled"]
+    _write:
+      Clear: [1, Disable]
+  CH2LIMITL:
+    _read:
+      Disabled: [0, "Read: Disabled"]
+      Enabled: [1, "Read: Enabled"]
+    _write:
+      Clear: [1, Disable]
+  CH3LIMITH:
+    _read:
+      Disabled: [0, "Read: Disabled"]
+      Enabled: [1, "Read: Enabled"]
+    _write:
+      Clear: [1, Disable]
+  CH3LIMITL:
+    _read:
+      Disabled: [0, "Read: Disabled"]
+      Enabled: [1, "Read: Enabled"]
+    _write:
+      Clear: [1, Disable]
+  CH4LIMITH:
+    _read:
+      Disabled: [0, "Read: Disabled"]
+      Enabled: [1, "Read: Enabled"]
+    _write:
+      Clear: [1, Disable]
+  CH4LIMITL:
+    _read:
+      Disabled: [0, "Read: Disabled"]
+      Enabled: [1, "Read: Enabled"]
+    _write:
+      Clear: [1, Disable]
+  CH5LIMITH:
+    _read:
+      Disabled: [0, "Read: Disabled"]
+      Enabled: [1, "Read: Enabled"]
+    _write:
+      Clear: [1, Disable]
+  CH5LIMITL:
+    _read:
+      Disabled: [0, "Read: Disabled"]
+      Enabled: [1, "Read: Enabled"]
+    _write:
+      Clear: [1, Disable]
+  CH6LIMITH:
+    _read:
+      Disabled: [0, "Read: Disabled"]
+      Enabled: [1, "Read: Enabled"]
+    _write:
+      Clear: [1, Disable]
+  CH6LIMITL:
+    _read:
+      Disabled: [0, "Read: Disabled"]
+      Enabled: [1, "Read: Enabled"]
+    _write:
+      Clear: [1, Disable]
+  CH7LIMITH:
+    _read:
+      Disabled: [0, "Read: Disabled"]
+      Enabled: [1, "Read: Enabled"]
+    _write:
+      Clear: [1, Disable]
+  CH7LIMITL:
+    _read:
+      Disabled: [0, "Read: Disabled"]
+      Enabled: [1, "Read: Enabled"]
+    _write:
+      Clear: [1, Disable]
+STATUS:
+  STATUS:
+    Ready: [0, SAADC is ready. No on-going conversions.]
+    Busy: [1, SAADC is busy. Conversion in progress.]
+ENABLE:
+  ENABLE:
+    Disabled: [0, Disable SAADC]
+    Enabled: [1, Enable SAADC]
+OVERSAMPLE:
+  OVERSAMPLE:
+    Bypass: [0, Bypass oversampling]
+    Over2x: [1, Oversample 2x]
+    Over4x: [2, Oversample 4x]
+    Over8x: [3, Oversample 8x]
+    Over16x: [4, Oversample 16x]
+    Over32x: [5, Oversample 32x]
+    Over64x: [6, Oversample 64x]
+    Over128x: [7, Oversample 128x]
+    Over256x: [8, Oversample 256x]
+SAMPLERATE:
+  MODE:
+    Task: [0, Rate is controlled from SAMPLE task]
+    Timers: [1, Rate is controlled from local timer (use CC to control the rate)]
+_clusters:
+  "EVENTS_CH[[]%s]":
+    LIMITH:
+      LIMITH:
+        NotGenerated: [0, Event not generated]
+        Generated: [1, Event generated]
+    LIMITL:
+      LIMITL:
+        NotGenerated: [0, Event not generated]
+        Generated: [1, Event generated]

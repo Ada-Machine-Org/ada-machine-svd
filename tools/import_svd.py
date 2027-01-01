@@ -19,6 +19,10 @@ fragments:
   Registers of the same kind share it in the fragments anyway.
 - Text has no line breaks.
 - A register whose access is not given is read-write.
+- The size and access that a peripheral or a cluster has for its registers are at the registers, and what
+  reading or writing a register does is at its fields.
+- lsb and msb of a field are bitOffset and bitWidth.
+- What is only for the header files, or for a debugger, is left out (UNUSED).
 - The name of a value begins with a letter: V8K for 8K.
 - A peripheral has a groupName. If there is none, it is the name without the
   number at its end, and that of a derived peripheral is that of the other one.
@@ -38,6 +42,20 @@ import svd
 import vendor
 
 
+UNUSED = 'headerStructName', 'alternatePeripheral', 'dataType', 'headerSystemFilename', 'headerDefinitionsPrefix'
+
+
+def inherit(x, tags, below):
+    """Move elements down to what they are for, where that has none of its own"""
+    for tag in tags:
+        e = x.find(tag)
+        if e is not None and x.find(below) is not None:
+            for y in x.iter(below.split('/')[-1]):
+                if y.find(tag) is None:
+                    y.append(copy.deepcopy(e))
+            x.remove(e)
+
+
 def convert(root):
     for x in root.iter():
         if x.text:
@@ -48,6 +66,23 @@ def convert(root):
     for x in root.iter('enumeratedValue'):
         if x.findtext('name')[0].isdigit():
             x.find('name').text = 'V' + x.findtext('name')
+    for x in root.iter():
+        for c in [c for c in x if c.tag in UNUSED]:
+            x.remove(c)
+    for x in root.iter('access'):
+        x.text = re.sub('once$', 'Once', x.text)
+    for f in root.iter('field'):
+        if f.find('lsb') is not None:
+            low, high = (int(f.findtext(t), 0) for t in ('lsb', 'msb'))
+            f.find('lsb').text, f.find('msb').text = str(low), str(high - low + 1)
+            f.find('lsb').tag, f.find('msb').tag = 'bitOffset', 'bitWidth'
+    #  From the inside to the outside: the nearest one counts
+    for x in root.iter('cluster'):
+        inherit(x, ('size', 'access'), 'register')
+    for x in root.iter('peripheral'):
+        inherit(x, ('size', 'access'), 'registers//register')
+    for x in root.iter('register'):
+        inherit(x, fragments.ACTIONS, 'fields/field')
     if root.find('access') is None:
         root.insert(list(root).index(root.find('peripherals')), fragments.ET.Element('access'))
         root.find('access').text = 'read-write'

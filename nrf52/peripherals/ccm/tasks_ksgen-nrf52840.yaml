@@ -1,0 +1,182 @@
+# SPDX-License-Identifier: BSD-3-Clause
+# Made by tools/import_svd.py. Do not edit: corrections go into patches/.
+_add:
+  TASKS_KSGEN:
+    description: Start generation of keystream. This operation will stop by itself when completed.
+    addressOffset: 0x0
+    access: write-only
+    resetValue: 0x0
+    fields:
+      TASKS_KSGEN: {description: Start generation of keystream. This operation will stop by itself when completed., bitOffset: 0, bitWidth: 1}
+  TASKS_CRYPT:
+    description: Start encryption/decryption. This operation will stop by itself when completed.
+    addressOffset: 0x4
+    access: write-only
+    resetValue: 0x0
+    fields:
+      TASKS_CRYPT: {description: Start encryption/decryption. This operation will stop by itself when completed., bitOffset: 0, bitWidth: 1}
+  TASKS_STOP:
+    description: Stop encryption/decryption
+    addressOffset: 0x8
+    access: write-only
+    resetValue: 0x0
+    fields:
+      TASKS_STOP: {description: Stop encryption/decryption, bitOffset: 0, bitWidth: 1}
+  TASKS_RATEOVERRIDE:
+    description: Override DATARATE setting in MODE register with the contents of the RATEOVERRIDE register for any ongoing encryption/decryption
+    addressOffset: 0xc
+    access: write-only
+    resetValue: 0x0
+    fields:
+      TASKS_RATEOVERRIDE: {description: Override DATARATE setting in MODE register with the contents of the RATEOVERRIDE register for any ongoing encryption/decryption, bitOffset: 0, bitWidth: 1}
+  EVENTS_ENDKSGEN:
+    description: Keystream generation complete
+    addressOffset: 0x100
+    resetValue: 0x0
+    fields:
+      EVENTS_ENDKSGEN: {description: Keystream generation complete, bitOffset: 0, bitWidth: 1}
+  EVENTS_ENDCRYPT:
+    description: Encrypt/decrypt complete
+    addressOffset: 0x104
+    resetValue: 0x0
+    fields:
+      EVENTS_ENDCRYPT: {description: Encrypt/decrypt complete, bitOffset: 0, bitWidth: 1}
+  EVENTS_ERROR:
+    description: "Deprecated register - CCM error event"
+    addressOffset: 0x108
+    resetValue: 0x0
+    fields:
+      EVENTS_ERROR: {description: "Deprecated field - CCM error event", bitOffset: 0, bitWidth: 1}
+  SHORTS:
+    description: Shortcuts between local events and tasks
+    addressOffset: 0x200
+    resetValue: 0x0
+    fields:
+      ENDKSGEN_CRYPT: {description: Shortcut between event ENDKSGEN and task CRYPT, bitOffset: 0, bitWidth: 1}
+  INTENSET:
+    description: Enable interrupt
+    addressOffset: 0x304
+    resetValue: 0x0
+    fields:
+      ENDKSGEN: {description: "Write '1' to enable interrupt for event ENDKSGEN", bitOffset: 0, bitWidth: 1}
+      ENDCRYPT: {description: "Write '1' to enable interrupt for event ENDCRYPT", bitOffset: 1, bitWidth: 1}
+      ERROR: {description: "Deprecated intsetfield - Write '1' to enable interrupt for event ERROR", bitOffset: 2, bitWidth: 1}
+  INTENCLR:
+    description: Disable interrupt
+    addressOffset: 0x308
+    resetValue: 0x0
+    fields:
+      ENDKSGEN: {description: "Write '1' to disable interrupt for event ENDKSGEN", bitOffset: 0, bitWidth: 1}
+      ENDCRYPT: {description: "Write '1' to disable interrupt for event ENDCRYPT", bitOffset: 1, bitWidth: 1}
+      ERROR: {description: "Deprecated intclrfield - Write '1' to disable interrupt for event ERROR", bitOffset: 2, bitWidth: 1}
+  MICSTATUS:
+    description: MIC check result
+    addressOffset: 0x400
+    access: read-only
+    resetValue: 0x0
+    fields:
+      MICSTATUS: {description: The result of the MIC check performed during the previous decryption operation, bitOffset: 0, bitWidth: 1}
+  ENABLE:
+    description: Enable
+    addressOffset: 0x500
+    resetValue: 0x0
+    fields:
+      ENABLE: {description: Enable or disable CCM, bitOffset: 0, bitWidth: 2}
+  CNFPTR:
+    description: Pointer to data structure holding the AES key and the NONCE vector
+    addressOffset: 0x508
+    resetValue: 0x0
+    fields:
+      CNFPTR: {description: Pointer to the data structure holding the AES key and the CCM NONCE vector (see table CCM data structure overview), bitOffset: 0, bitWidth: 32}
+  INPTR:
+    description: Input pointer
+    addressOffset: 0x50c
+    resetValue: 0x0
+    fields:
+      INPTR: {description: Input pointer, bitOffset: 0, bitWidth: 32}
+  OUTPTR:
+    description: Output pointer
+    addressOffset: 0x510
+    resetValue: 0x0
+    fields:
+      OUTPTR: {description: Output pointer, bitOffset: 0, bitWidth: 32}
+  SCRATCHPTR:
+    description: Pointer to data area used for temporary storage
+    addressOffset: 0x514
+    resetValue: 0x0
+    fields:
+      SCRATCHPTR: {description: "Pointer to a scratch data area used for temporary storage during keystream generation, MIC generation and encryption/decryption.", bitOffset: 0, bitWidth: 32}
+TASKS_KSGEN:
+  TASKS_KSGEN:
+    Trigger: [1, Trigger task]
+TASKS_CRYPT:
+  TASKS_CRYPT:
+    Trigger: [1, Trigger task]
+TASKS_STOP:
+  TASKS_STOP:
+    Trigger: [1, Trigger task]
+TASKS_RATEOVERRIDE:
+  TASKS_RATEOVERRIDE:
+    Trigger: [1, Trigger task]
+EVENTS_ENDKSGEN:
+  EVENTS_ENDKSGEN:
+    NotGenerated: [0, Event not generated]
+    Generated: [1, Event generated]
+EVENTS_ENDCRYPT:
+  EVENTS_ENDCRYPT:
+    NotGenerated: [0, Event not generated]
+    Generated: [1, Event generated]
+EVENTS_ERROR:
+  EVENTS_ERROR:
+    NotGenerated: [0, Event not generated]
+    Generated: [1, Event generated]
+SHORTS:
+  ENDKSGEN_CRYPT:
+    Disabled: [0, Disable shortcut]
+    Enabled: [1, Enable shortcut]
+INTENSET:
+  ENDKSGEN:
+    _read:
+      Disabled: [0, "Read: Disabled"]
+      Enabled: [1, "Read: Enabled"]
+    _write:
+      Set: [1, Enable]
+  ENDCRYPT:
+    _read:
+      Disabled: [0, "Read: Disabled"]
+      Enabled: [1, "Read: Enabled"]
+    _write:
+      Set: [1, Enable]
+  ERROR:
+    _read:
+      Disabled: [0, "Read: Disabled"]
+      Enabled: [1, "Read: Enabled"]
+    _write:
+      Set: [1, Enable]
+INTENCLR:
+  ENDKSGEN:
+    _read:
+      Disabled: [0, "Read: Disabled"]
+      Enabled: [1, "Read: Enabled"]
+    _write:
+      Clear: [1, Disable]
+  ENDCRYPT:
+    _read:
+      Disabled: [0, "Read: Disabled"]
+      Enabled: [1, "Read: Enabled"]
+    _write:
+      Clear: [1, Disable]
+  ERROR:
+    _read:
+      Disabled: [0, "Read: Disabled"]
+      Enabled: [1, "Read: Enabled"]
+    _write:
+      Clear: [1, Disable]
+MICSTATUS:
+  MICSTATUS:
+    CheckFailed: [0, MIC check failed]
+    CheckPassed: [1, MIC check passed]
+ENABLE:
+  ENABLE:
+    Disabled: [0, Disable]
+    Enabled: [2, Enable]

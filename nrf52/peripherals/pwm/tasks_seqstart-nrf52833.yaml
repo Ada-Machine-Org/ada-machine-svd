@@ -1,0 +1,23 @@
+# SPDX-License-Identifier: BSD-3-Clause
+# Made by tools/import_svd.py. Do not edit: corrections go into patches/.
+_add:
+  TASKS_SEQSTART[%s]:
+    dim: 2
+    dimIncrement: 0x4
+    description: "Description collection: Loads the first PWM value on all enabled channels from sequence n, and starts playing that sequence at the rate defined in SEQ[n]REFRESH and/or DECODER.MODE. Causes PWM generation to start if not running."
+    addressOffset: 0x8
+    access: write-only
+    fields:
+      TASKS_SEQSTART: {description: "Loads the first PWM value on all enabled channels from sequence n, and starts playing that sequence at the rate defined in SEQ[n]REFRESH and/or DECODER.MODE. Causes PWM generation to start if not running.", bitOffset: 0, bitWidth: 1}
+  TASKS_NEXTSTEP:
+    description: "Steps by one value in the current sequence on all enabled channels if DECODER.MODE=NextStep. Does not cause PWM generation to start if not running."
+    addressOffset: 0x10
+    access: write-only
+    fields:
+      TASKS_NEXTSTEP: {description: "Steps by one value in the current sequence on all enabled channels if DECODER.MODE=NextStep. Does not cause PWM generation to start if not running.", bitOffset: 0, bitWidth: 1}
+"TASKS_SEQSTART[[]%s]":
+  TASKS_SEQSTART:
+    Trigger: [1, Trigger task]
+TASKS_NEXTSTEP:
+  TASKS_NEXTSTEP:
+    Trigger: [1, Trigger task]

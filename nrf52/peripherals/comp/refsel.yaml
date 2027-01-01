@@ -1,0 +1,27 @@
+# SPDX-License-Identifier: BSD-3-Clause
+# Made by tools/import_svd.py. Do not edit: corrections go into patches/.
+_add:
+  REFSEL:
+    description: Reference source select for single-ended mode
+    addressOffset: 0x508
+    resetValue: 0x4
+    fields:
+      REFSEL: {description: Reference select, bitOffset: 0, bitWidth: 3}
+  ISOURCE:
+    description: Current source select on analog input
+    addressOffset: 0x53c
+    fields:
+      ISOURCE: {description: Comparator hysteresis, bitOffset: 0, bitWidth: 2}
+REFSEL:
+  REFSEL:
+    Int1V2: [0, "VREF = internal 1.2 V reference (VDD &gt;= 1.7 V)"]
+    Int1V8: [1, "VREF = internal 1.8 V reference (VDD &gt;= VREF + 0.2 V)"]
+    Int2V4: [2, "VREF = internal 2.4 V reference (VDD &gt;= VREF + 0.2 V)"]
+    VDD: [4, "VREF = VDD"]
+    ARef: [7, "VREF = AREF (VDD &gt;= VREF &gt;= AREFMIN)"]
+ISOURCE:
+  ISOURCE:
+    "Off": [0, Current source disabled]
+    Ien2mA5: [1, "Current source enabled (+/- 2.5 uA)"]
+    Ien5mA: [2, "Current source enabled (+/- 5 uA)"]
+    Ien10mA: [3, "Current source enabled (+/- 10 uA)"]

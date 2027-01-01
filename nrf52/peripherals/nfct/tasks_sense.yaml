@@ -1,0 +1,437 @@
+# SPDX-License-Identifier: BSD-3-Clause
+# Made by tools/import_svd.py. Do not edit: corrections go into patches/.
+_add:
+  TASKS_SENSE:
+    description: "Enable NFC sense field mode, change state to sense mode"
+    addressOffset: 0x8
+    access: write-only
+    fields:
+      TASKS_SENSE: {description: "Enable NFC sense field mode, change state to sense mode", bitOffset: 0, bitWidth: 1}
+  TASKS_ENABLERXDATA:
+    description: Initializes the EasyDMA for receive.
+    addressOffset: 0x1c
+    access: write-only
+    fields:
+      TASKS_ENABLERXDATA: {description: Initializes the EasyDMA for receive., bitOffset: 0, bitWidth: 1}
+  TASKS_GOIDLE:
+    description: Force state machine to IDLE state
+    addressOffset: 0x24
+    access: write-only
+    fields:
+      TASKS_GOIDLE: {description: Force state machine to IDLE state, bitOffset: 0, bitWidth: 1}
+  TASKS_GOSLEEP:
+    description: Force state machine to SLEEP_A state
+    addressOffset: 0x28
+    access: write-only
+    fields:
+      TASKS_GOSLEEP: {description: Force state machine to SLEEP_A state, bitOffset: 0, bitWidth: 1}
+  EVENTS_FIELDDETECTED:
+    description: Remote NFC field detected
+    addressOffset: 0x104
+    fields:
+      EVENTS_FIELDDETECTED: {description: Remote NFC field detected, bitOffset: 0, bitWidth: 1}
+  EVENTS_FIELDLOST:
+    description: Remote NFC field lost
+    addressOffset: 0x108
+    fields:
+      EVENTS_FIELDLOST: {description: Remote NFC field lost, bitOffset: 0, bitWidth: 1}
+  EVENTS_TXFRAMESTART:
+    description: Marks the start of the first symbol of a transmitted frame
+    addressOffset: 0x10c
+    fields:
+      EVENTS_TXFRAMESTART: {description: Marks the start of the first symbol of a transmitted frame, bitOffset: 0, bitWidth: 1}
+  EVENTS_TXFRAMEEND:
+    description: Marks the end of the last transmitted on-air symbol of a frame
+    addressOffset: 0x110
+    fields:
+      EVENTS_TXFRAMEEND: {description: Marks the end of the last transmitted on-air symbol of a frame, bitOffset: 0, bitWidth: 1}
+  EVENTS_RXFRAMESTART:
+    description: Marks the end of the first symbol of a received frame
+    addressOffset: 0x114
+    fields:
+      EVENTS_RXFRAMESTART: {description: Marks the end of the first symbol of a received frame, bitOffset: 0, bitWidth: 1}
+  EVENTS_ERROR:
+    description: NFC error reported. The ERRORSTATUS register contains details on the source of the error.
+    addressOffset: 0x11c
+    fields:
+      EVENTS_ERROR: {description: NFC error reported. The ERRORSTATUS register contains details on the source of the error., bitOffset: 0, bitWidth: 1}
+  EVENTS_RXERROR:
+    description: NFC RX frame error reported. The FRAMESTATUS.RX register contains details on the source of the error.
+    addressOffset: 0x128
+    fields:
+      EVENTS_RXERROR: {description: NFC RX frame error reported. The FRAMESTATUS.RX register contains details on the source of the error., bitOffset: 0, bitWidth: 1}
+  EVENTS_ENDRX:
+    description: RX buffer (as defined by PACKETPTR and MAXLEN) in Data RAM full.
+    addressOffset: 0x12c
+    fields:
+      EVENTS_ENDRX: {description: RX buffer (as defined by PACKETPTR and MAXLEN) in Data RAM full., bitOffset: 0, bitWidth: 1}
+  EVENTS_ENDTX:
+    description: "Transmission of data in RAM has ended, and EasyDMA has ended accessing the TX buffer"
+    addressOffset: 0x130
+    fields:
+      EVENTS_ENDTX: {description: "Transmission of data in RAM has ended, and EasyDMA has ended accessing the TX buffer", bitOffset: 0, bitWidth: 1}
+  EVENTS_AUTOCOLRESSTARTED:
+    description: Auto collision resolution process has started
+    addressOffset: 0x138
+    fields:
+      EVENTS_AUTOCOLRESSTARTED: {description: Auto collision resolution process has started, bitOffset: 0, bitWidth: 1}
+  EVENTS_STARTED:
+    description: EasyDMA is ready to receive or send frames.
+    addressOffset: 0x150
+    fields:
+      EVENTS_STARTED: {description: EasyDMA is ready to receive or send frames., bitOffset: 0, bitWidth: 1}
+  INTEN:
+    description: Enable or disable interrupt
+    addressOffset: 0x300
+    fields:
+      READY: {description: Enable or disable interrupt for event READY, bitOffset: 0, bitWidth: 1}
+      FIELDDETECTED: {description: Enable or disable interrupt for event FIELDDETECTED, bitOffset: 1, bitWidth: 1}
+      FIELDLOST: {description: Enable or disable interrupt for event FIELDLOST, bitOffset: 2, bitWidth: 1}
+      TXFRAMESTART: {description: Enable or disable interrupt for event TXFRAMESTART, bitOffset: 3, bitWidth: 1}
+      TXFRAMEEND: {description: Enable or disable interrupt for event TXFRAMEEND, bitOffset: 4, bitWidth: 1}
+      RXFRAMESTART: {description: Enable or disable interrupt for event RXFRAMESTART, bitOffset: 5, bitWidth: 1}
+      RXFRAMEEND: {description: Enable or disable interrupt for event RXFRAMEEND, bitOffset: 6, bitWidth: 1}
+      ERROR: {description: Enable or disable interrupt for event ERROR, bitOffset: 7, bitWidth: 1}
+      RXERROR: {description: Enable or disable interrupt for event RXERROR, bitOffset: 10, bitWidth: 1}
+      ENDRX: {description: Enable or disable interrupt for event ENDRX, bitOffset: 11, bitWidth: 1}
+      ENDTX: {description: Enable or disable interrupt for event ENDTX, bitOffset: 12, bitWidth: 1}
+      AUTOCOLRESSTARTED: {description: Enable or disable interrupt for event AUTOCOLRESSTARTED, bitOffset: 14, bitWidth: 1}
+      COLLISION: {description: Enable or disable interrupt for event COLLISION, bitOffset: 18, bitWidth: 1}
+      SELECTED: {description: Enable or disable interrupt for event SELECTED, bitOffset: 19, bitWidth: 1}
+      STARTED: {description: Enable or disable interrupt for event STARTED, bitOffset: 20, bitWidth: 1}
+  INTENSET:
+    description: Enable interrupt
+    addressOffset: 0x304
+    fields:
+      READY: {description: "Write '1' to enable interrupt for event READY", bitOffset: 0, bitWidth: 1}
+      FIELDDETECTED: {description: "Write '1' to enable interrupt for event FIELDDETECTED", bitOffset: 1, bitWidth: 1}
+      FIELDLOST: {description: "Write '1' to enable interrupt for event FIELDLOST", bitOffset: 2, bitWidth: 1}
+      TXFRAMESTART: {description: "Write '1' to enable interrupt for event TXFRAMESTART", bitOffset: 3, bitWidth: 1}
+      TXFRAMEEND: {description: "Write '1' to enable interrupt for event TXFRAMEEND", bitOffset: 4, bitWidth: 1}
+      RXFRAMESTART: {description: "Write '1' to enable interrupt for event RXFRAMESTART", bitOffset: 5, bitWidth: 1}
+      RXFRAMEEND: {description: "Write '1' to enable interrupt for event RXFRAMEEND", bitOffset: 6, bitWidth: 1}
+      ERROR: {description: "Write '1' to enable interrupt for event ERROR", bitOffset: 7, bitWidth: 1}
+      RXERROR: {description: "Write '1' to enable interrupt for event RXERROR", bitOffset: 10, bitWidth: 1}
+      ENDRX: {description: "Write '1' to enable interrupt for event ENDRX", bitOffset: 11, bitWidth: 1}
+      ENDTX: {description: "Write '1' to enable interrupt for event ENDTX", bitOffset: 12, bitWidth: 1}
+      AUTOCOLRESSTARTED: {description: "Write '1' to enable interrupt for event AUTOCOLRESSTARTED", bitOffset: 14, bitWidth: 1}
+      COLLISION: {description: "Write '1' to enable interrupt for event COLLISION", bitOffset: 18, bitWidth: 1}
+      SELECTED: {description: "Write '1' to enable interrupt for event SELECTED", bitOffset: 19, bitWidth: 1}
+      STARTED: {description: "Write '1' to enable interrupt for event STARTED", bitOffset: 20, bitWidth: 1}
+  INTENCLR:
+    description: Disable interrupt
+    addressOffset: 0x308
+    fields:
+      READY: {description: "Write '1' to disable interrupt for event READY", bitOffset: 0, bitWidth: 1}
+      FIELDDETECTED: {description: "Write '1' to disable interrupt for event FIELDDETECTED", bitOffset: 1, bitWidth: 1}
+      FIELDLOST: {description: "Write '1' to disable interrupt for event FIELDLOST", bitOffset: 2, bitWidth: 1}
+      TXFRAMESTART: {description: "Write '1' to disable interrupt for event TXFRAMESTART", bitOffset: 3, bitWidth: 1}
+      TXFRAMEEND: {description: "Write '1' to disable interrupt for event TXFRAMEEND", bitOffset: 4, bitWidth: 1}
+      RXFRAMESTART: {description: "Write '1' to disable interrupt for event RXFRAMESTART", bitOffset: 5, bitWidth: 1}
+      RXFRAMEEND: {description: "Write '1' to disable interrupt for event RXFRAMEEND", bitOffset: 6, bitWidth: 1}
+      ERROR: {description: "Write '1' to disable interrupt for event ERROR", bitOffset: 7, bitWidth: 1}
+      RXERROR: {description: "Write '1' to disable interrupt for event RXERROR", bitOffset: 10, bitWidth: 1}
+      ENDRX: {description: "Write '1' to disable interrupt for event ENDRX", bitOffset: 11, bitWidth: 1}
+      ENDTX: {description: "Write '1' to disable interrupt for event ENDTX", bitOffset: 12, bitWidth: 1}
+      AUTOCOLRESSTARTED: {description: "Write '1' to disable interrupt for event AUTOCOLRESSTARTED", bitOffset: 14, bitWidth: 1}
+      COLLISION: {description: "Write '1' to disable interrupt for event COLLISION", bitOffset: 18, bitWidth: 1}
+      SELECTED: {description: "Write '1' to disable interrupt for event SELECTED", bitOffset: 19, bitWidth: 1}
+      STARTED: {description: "Write '1' to disable interrupt for event STARTED", bitOffset: 20, bitWidth: 1}
+  NFCID1_2ND_LAST:
+    description: Second last NFCID1 part (7 or 10 bytes ID)
+    addressOffset: 0x594
+    fields:
+      NFCID1_V: {description: NFCID1 byte V, bitOffset: 0, bitWidth: 8}
+      NFCID1_U: {description: NFCID1 byte U, bitOffset: 8, bitWidth: 8}
+      NFCID1_T: {description: NFCID1 byte T, bitOffset: 16, bitWidth: 8}
+  NFCID1_3RD_LAST:
+    description: Third last NFCID1 part (10 bytes ID)
+    addressOffset: 0x598
+    fields:
+      NFCID1_S: {description: NFCID1 byte S, bitOffset: 0, bitWidth: 8}
+      NFCID1_R: {description: NFCID1 byte R, bitOffset: 8, bitWidth: 8}
+      NFCID1_Q: {description: NFCID1 byte Q, bitOffset: 16, bitWidth: 8}
+TASKS_SENSE:
+  TASKS_SENSE:
+    Trigger: [1, Trigger task]
+TASKS_ENABLERXDATA:
+  TASKS_ENABLERXDATA:
+    Trigger: [1, Trigger task]
+TASKS_GOIDLE:
+  TASKS_GOIDLE:
+    Trigger: [1, Trigger task]
+TASKS_GOSLEEP:
+  TASKS_GOSLEEP:
+    Trigger: [1, Trigger task]
+EVENTS_FIELDDETECTED:
+  EVENTS_FIELDDETECTED:
+    NotGenerated: [0, Event not generated]
+    Generated: [1, Event generated]
+EVENTS_FIELDLOST:
+  EVENTS_FIELDLOST:
+    NotGenerated: [0, Event not generated]
+    Generated: [1, Event generated]
+EVENTS_TXFRAMESTART:
+  EVENTS_TXFRAMESTART:
+    NotGenerated: [0, Event not generated]
+    Generated: [1, Event generated]
+EVENTS_TXFRAMEEND:
+  EVENTS_TXFRAMEEND:
+    NotGenerated: [0, Event not generated]
+    Generated: [1, Event generated]
+EVENTS_RXFRAMESTART:
+  EVENTS_RXFRAMESTART:
+    NotGenerated: [0, Event not generated]
+    Generated: [1, Event generated]
+EVENTS_ERROR:
+  EVENTS_ERROR:
+    NotGenerated: [0, Event not generated]
+    Generated: [1, Event generated]
+EVENTS_RXERROR:
+  EVENTS_RXERROR:
+    NotGenerated: [0, Event not generated]
+    Generated: [1, Event generated]
+EVENTS_ENDRX:
+  EVENTS_ENDRX:
+    NotGenerated: [0, Event not generated]
+    Generated: [1, Event generated]
+EVENTS_ENDTX:
+  EVENTS_ENDTX:
+    NotGenerated: [0, Event not generated]
+    Generated: [1, Event generated]
+EVENTS_AUTOCOLRESSTARTED:
+  EVENTS_AUTOCOLRESSTARTED:
+    NotGenerated: [0, Event not generated]
+    Generated: [1, Event generated]
+EVENTS_STARTED:
+  EVENTS_STARTED:
+    NotGenerated: [0, Event not generated]
+    Generated: [1, Event generated]
+INTEN:
+  READY:
+    Disabled: [0, Disable]
+    Enabled: [1, Enable]
+  FIELDDETECTED:
+    Disabled: [0, Disable]
+    Enabled: [1, Enable]
+  FIELDLOST:
+    Disabled: [0, Disable]
+    Enabled: [1, Enable]
+  TXFRAMESTART:
+    Disabled: [0, Disable]
+    Enabled: [1, Enable]
+  TXFRAMEEND:
+    Disabled: [0, Disable]
+    Enabled: [1, Enable]
+  RXFRAMESTART:
+    Disabled: [0, Disable]
+    Enabled: [1, Enable]
+  RXFRAMEEND:
+    Disabled: [0, Disable]
+    Enabled: [1, Enable]
+  ERROR:
+    Disabled: [0, Disable]
+    Enabled: [1, Enable]
+  RXERROR:
+    Disabled: [0, Disable]
+    Enabled: [1, Enable]
+  ENDRX:
+    Disabled: [0, Disable]
+    Enabled: [1, Enable]
+  ENDTX:
+    Disabled: [0, Disable]
+    Enabled: [1, Enable]
+  AUTOCOLRESSTARTED:
+    Disabled: [0, Disable]
+    Enabled: [1, Enable]
+  COLLISION:
+    Disabled: [0, Disable]
+    Enabled: [1, Enable]
+  SELECTED:
+    Disabled: [0, Disable]
+    Enabled: [1, Enable]
+  STARTED:
+    Disabled: [0, Disable]
+    Enabled: [1, Enable]
+INTENSET:
+  READY:
+    _read:
+      Disabled: [0, "Read: Disabled"]
+      Enabled: [1, "Read: Enabled"]
+    _write:
+      Set: [1, Enable]
+  FIELDDETECTED:
+    _read:
+      Disabled: [0, "Read: Disabled"]
+      Enabled: [1, "Read: Enabled"]
+    _write:
+      Set: [1, Enable]
+  FIELDLOST:
+    _read:
+      Disabled: [0, "Read: Disabled"]
+      Enabled: [1, "Read: Enabled"]
+    _write:
+      Set: [1, Enable]
+  TXFRAMESTART:
+    _read:
+      Disabled: [0, "Read: Disabled"]
+      Enabled: [1, "Read: Enabled"]
+    _write:
+      Set: [1, Enable]
+  TXFRAMEEND:
+    _read:
+      Disabled: [0, "Read: Disabled"]
+      Enabled: [1, "Read: Enabled"]
+    _write:
+      Set: [1, Enable]
+  RXFRAMESTART:
+    _read:
+      Disabled: [0, "Read: Disabled"]
+      Enabled: [1, "Read: Enabled"]
+    _write:
+      Set: [1, Enable]
+  RXFRAMEEND:
+    _read:
+      Disabled: [0, "Read: Disabled"]
+      Enabled: [1, "Read: Enabled"]
+    _write:
+      Set: [1, Enable]
+  ERROR:
+    _read:
+      Disabled: [0, "Read: Disabled"]
+      Enabled: [1, "Read: Enabled"]
+    _write:
+      Set: [1, Enable]
+  RXERROR:
+    _read:
+      Disabled: [0, "Read: Disabled"]
+      Enabled: [1, "Read: Enabled"]
+    _write:
+      Set: [1, Enable]
+  ENDRX:
+    _read:
+      Disabled: [0, "Read: Disabled"]
+      Enabled: [1, "Read: Enabled"]
+    _write:
+      Set: [1, Enable]
+  ENDTX:
+    _read:
+      Disabled: [0, "Read: Disabled"]
+      Enabled: [1, "Read: Enabled"]
+    _write:
+      Set: [1, Enable]
+  AUTOCOLRESSTARTED:
+    _read:
+      Disabled: [0, "Read: Disabled"]
+      Enabled: [1, "Read: Enabled"]
+    _write:
+      Set: [1, Enable]
+  COLLISION:
+    _read:
+      Disabled: [0, "Read: Disabled"]
+      Enabled: [1, "Read: Enabled"]
+    _write:
+      Set: [1, Enable]
+  SELECTED:
+    _read:
+      Disabled: [0, "Read: Disabled"]
+      Enabled: [1, "Read: Enabled"]
+    _write:
+      Set: [1, Enable]
+  STARTED:
+    _read:
+      Disabled: [0, "Read: Disabled"]
+      Enabled: [1, "Read: Enabled"]
+    _write:
+      Set: [1, Enable]
+INTENCLR:
+  READY:
+    _read:
+      Disabled: [0, "Read: Disabled"]
+      Enabled: [1, "Read: Enabled"]
+    _write:
+      Clear: [1, Disable]
+  FIELDDETECTED:
+    _read:
+      Disabled: [0, "Read: Disabled"]
+      Enabled: [1, "Read: Enabled"]
+    _write:
+      Clear: [1, Disable]
+  FIELDLOST:
+    _read:
+      Disabled: [0, "Read: Disabled"]
+      Enabled: [1, "Read: Enabled"]
+    _write:
+      Clear: [1, Disable]
+  TXFRAMESTART:
+    _read:
+      Disabled: [0, "Read: Disabled"]
+      Enabled: [1, "Read: Enabled"]
+    _write:
+      Clear: [1, Disable]
+  TXFRAMEEND:
+    _read:
+      Disabled: [0, "Read: Disabled"]
+      Enabled: [1, "Read: Enabled"]
+    _write:
+      Clear: [1, Disable]
+  RXFRAMESTART:
+    _read:
+      Disabled: [0, "Read: Disabled"]
+      Enabled: [1, "Read: Enabled"]
+    _write:
+      Clear: [1, Disable]
+  RXFRAMEEND:
+    _read:
+      Disabled: [0, "Read: Disabled"]
+      Enabled: [1, "Read: Enabled"]
+    _write:
+      Clear: [1, Disable]
+  ERROR:
+    _read:
+      Disabled: [0, "Read: Disabled"]
+      Enabled: [1, "Read: Enabled"]
+    _write:
+      Clear: [1, Disable]
+  RXERROR:
+    _read:
+      Disabled: [0, "Read: Disabled"]
+      Enabled: [1, "Read: Enabled"]
+    _write:
+      Clear: [1, Disable]
+  ENDRX:
+    _read:
+      Disabled: [0, "Read: Disabled"]
+      Enabled: [1, "Read: Enabled"]
+    _write:
+      Clear: [1, Disable]
+  ENDTX:
+    _read:
+      Disabled: [0, "Read: Disabled"]
+      Enabled: [1, "Read: Enabled"]
+    _write:
+      Clear: [1, Disable]
+  AUTOCOLRESSTARTED:
+    _read:
+      Disabled: [0, "Read: Disabled"]
+      Enabled: [1, "Read: Enabled"]
+    _write:
+      Clear: [1, Disable]
+  COLLISION:
+    _read:
+      Disabled: [0, "Read: Disabled"]
+      Enabled: [1, "Read: Enabled"]
+    _write:
+      Clear: [1, Disable]
+  SELECTED:
+    _read:
+      Disabled: [0, "Read: Disabled"]
+      Enabled: [1, "Read: Enabled"]
+    _write:
+      Clear: [1, Disable]
+  STARTED:
+    _read:
+      Disabled: [0, "Read: Disabled"]
+      Enabled: [1, "Read: Enabled"]
+    _write:
+      Clear: [1, Disable]

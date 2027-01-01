@@ -1,0 +1,87 @@
+# SPDX-License-Identifier: BSD-3-Clause
+# source: system_nrf52.c (workarounds 12, 31, 108 and 182) and nrf52_erratas.h (ROM) in bsp/stable/mdk/nrf52 of
+#   nrfx 4.7.1 (commit 5822caf07442). system_nrf52.c is Apache-2.0, by Arm and Nordic: only addresses and bits are
+#   from it. Nordic has no name and no description for these addresses. The names are ours, the fields are the bits
+#   that Nordic reads or writes. The code says nothing about the others, about the reset values, and, for those that
+#   it only writes, whether they can be read.
+# status: unverified
+# owner: Ada-Machine-Org
+# devices: nrf52832
+_add:
+  ROM:
+    description: "Two registers about the chip. Not documented: Nordic uses them only in nrf52_erratas.h, and the names are ours"
+    groupName: ROM
+    baseAddress: 0xF0000000
+    addressBlock: {offset: 0x0, size: 0x1000, usage: registers}
+    registers:
+      PART:
+        description: "Which chip this is, if FICR.ERRATA_PART is 0xFFFFFFFF. Not documented: Nordic uses it only in nrf52_erratas.h"
+        addressOffset: 0xFE0
+        access: read-only
+        resetMask: 0x0
+        fields:
+          PART: {description: "Chip, as in FICR.ERRATA_PART", bitOffset: 0, bitWidth: 8}
+      VARIANT:
+        description: "Which revision of the chip this is, if FICR.ERRATA_PART is 0xFFFFFFFF. Not documented: Nordic uses it only in nrf52_erratas.h"
+        addressOffset: 0xFE8
+        access: read-only
+        resetMask: 0x0
+        fields:
+          VARIANT: {description: "Revision, as in FICR.ERRATA_VARIANT", bitOffset: 4, bitWidth: 4}
+CLOCK:
+  _add:
+    ERRATA_CTAT:
+      description: "Erratum 31: gets the value in FICR.ERRATA_CTAT. Not documented: Nordic uses it only in system_nrf52.c, and the name is ours"
+      addressOffset: 0x53C
+      resetMask: 0x0
+      fields:
+        VALUE: {description: Calibration value, bitOffset: 0, bitWidth: 3}
+COMP:
+  _add:
+    ERRATA_REFTRIM:
+      description: "Erratum 12: gets the value in FICR.ERRATA_COMP. Not documented: Nordic uses it only in system_nrf52.c, and the name is ours"
+      addressOffset: 0x540
+      resetMask: 0x0
+      fields:
+        VALUE: {description: Calibration of the reference ladder, bitOffset: 0, bitWidth: 5}
+FICR:
+  _add:
+    ERRATA_CTAT:
+      description: "Erratum 31: value for CLOCK.ERRATA_CTAT. Not documented: Nordic uses it only in system_nrf52.c, and the name is ours"
+      addressOffset: 0x244
+      access: read-only
+      resetMask: 0x0
+      fields:
+        VALUE: {description: Calibration value, bitOffset: 13, bitWidth: 3}
+    ERRATA_RAM:
+      description: "Erratum 108: value for POWER.ERRATA_RAM. Not documented: Nordic uses it only in system_nrf52.c, and the name is ours"
+      addressOffset: 0x258
+      access: read-only
+      resetMask: 0x0
+      fields:
+        LOW: {description: Bits 3 to 0 of the value, bitOffset: 0, bitWidth: 4}
+        BIT6: {description: Bit 6 of the value, bitOffset: 6, bitWidth: 1}
+    ERRATA_COMP:
+      description: "Erratum 12: value for COMP.ERRATA_REFTRIM. Not documented: Nordic uses it only in system_nrf52.c, and the name is ours"
+      addressOffset: 0x324
+      access: read-only
+      resetMask: 0x0
+      fields:
+        VALUE: {description: Calibration of the reference ladder, bitOffset: 8, bitWidth: 5}
+POWER:
+  _add:
+    ERRATA_RAM:
+      description: "Erratum 108: gets the value in FICR.ERRATA_RAM, with 0 in all other bits. Not documented: Nordic uses it only in system_nrf52.c, and the name is ours"
+      addressOffset: 0xEE4
+      resetMask: 0x0
+      fields:
+        LOW: {description: Bits 3 to 0 of the value, bitOffset: 0, bitWidth: 4}
+        BIT6: {description: Bit 6 of the value, bitOffset: 6, bitWidth: 1}
+RADIO:
+  _add:
+    ERRATA_182:
+      description: "Erratum 182: its workaround sets a bit. Not documented: Nordic uses it only in system_nrf52.c, and the name is ours"
+      addressOffset: 0x73C
+      resetMask: 0x0
+      fields:
+        FIX: {description: The workaround sets it, bitOffset: 10, bitWidth: 1}

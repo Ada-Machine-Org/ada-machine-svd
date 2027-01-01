@@ -1,0 +1,265 @@
+# SPDX-License-Identifier: BSD-3-Clause
+# Made by tools/import_svd.py. Do not edit: corrections go into patches/.
+_add:
+  RNG_IMR:
+    description: Interrupt mask register. Each bit of this register holds the mask of a single interrupt source.
+    addressOffset: 0x100
+    resetValue: 0x3f
+    fields:
+      EHR_VALID_MASK: {description: See RNG_ISR for explanation on this interrupt., bitOffset: 0, bitWidth: 1}
+      AUTOCORR_ERR_MASK: {description: See RNG_ISR for explanation on this interrupt., bitOffset: 1, bitWidth: 1}
+      CRNGT_ERR_MASK: {description: See RNG_ISR for explanation on this interrupt., bitOffset: 2, bitWidth: 1}
+      VNC_ERR_MASK: {description: See RNG_ISR for explanation on this interrupt., bitOffset: 3, bitWidth: 1}
+      WATCHDOG_MASK: {description: See RNG_ISR for explanation on this interrupt., bitOffset: 4, bitWidth: 1}
+      DMA_DONE_MASK: {description: See RNG_ISR for explanation on this interrupt., bitOffset: 5, bitWidth: 1}
+  RNG_ISR:
+    description: "Interrupt status register. Each bit of this register holds the interrupt status of a single interrupt source. If corresponding RNG_IMR bit is unmasked, an interrupt is generated."
+    addressOffset: 0x104
+    access: read-only
+    resetValue: 0x0
+    fields:
+      EHR_VALID_INT: {description: "192-bits have been collected and are ready to be read.", bitOffset: 0, bitWidth: 1}
+      AUTOCORR_ERR_INT: {description: "Autocorrelation error. Failure occurs when autocorrelation test has failed four times in a row. Once set, the TRNG ceases to function until next reset.", bitOffset: 1, bitWidth: 1}
+      CRNGT_ERR_INT: {description: Continuous random number generator test error. Failure occurs when two consecutive blocks of 16 collected bits are equal., bitOffset: 2, bitWidth: 1}
+      VNC_ERR_INT: {description: "von Neumann corrector error. Failure occurs if 32 consecutive collected bits are identical, ZERO, or ONE.", bitOffset: 3, bitWidth: 1}
+      WATCHDOG_INT: {description: Maximum number of CPU clock cycles per sample have been exceeded. See RNG_WATCHDOG_VAL for more information., bitOffset: 4, bitWidth: 1}
+      DMA_DONE_INT: {description: RNG DMA to SRAM is completed., bitOffset: 5, bitWidth: 1}
+  RNG_ICR:
+    description: Interrupt clear register. Writing a 1 bit into a field in this register will clear the corresponding bit in RNG_ISR.
+    addressOffset: 0x108
+    access: write-only
+    resetValue: 0x0
+    fields:
+      EHR_VALID_CLEAR: {description: "Writing value '1' clears corresponding bit in RNG_ISR", bitOffset: 0, bitWidth: 1}
+      AUTOCORR_ERR_CLEAR: {description: "Cannot be cleared by software! Only RNG reset clears this bit.", bitOffset: 1, bitWidth: 1}
+      CRNGT_ERR_CLEAR: {description: "Writing value '1' clears corresponding bit in RNG_ISR", bitOffset: 2, bitWidth: 1}
+      VNC_ERR_CLEAR: {description: "Writing value '1' clears corresponding bit in RNG_ISR", bitOffset: 3, bitWidth: 1}
+      WATCHDOG_CLEAR: {description: "Writing value '1' clears corresponding bit in RNG_ISR", bitOffset: 4, bitWidth: 1}
+      DMA_DONE_CLEAR: {description: "Writing value '1' clears corresponding bit in RNG_ISR", bitOffset: 5, bitWidth: 1}
+  TRNG_CONFIG:
+    description: TRNG ring oscillator length configuration
+    addressOffset: 0x10c
+    resetValue: 0x0
+    fields:
+      ROSC_LEN: {description: "Set the length of the oscillator ring (= the number of inverters) out of four possible configurations.", bitOffset: 0, bitWidth: 2}
+  TRNG_VALID:
+    description: This register indicates if TRNG entropy collection is valid.
+    addressOffset: 0x110
+    access: read-only
+    resetValue: 0x0
+    fields:
+      EHR_DATA: {description: "A value of 1 indicates that collection of bits in the TRNG is completed, and data can be read from EHR_DATA registers.", bitOffset: 0, bitWidth: 1}
+  EHR_DATA[%s]:
+    dim: 6
+    dimIncrement: 0x4
+    description: "Description collection: The entropy holding registers (EHR) hold 192-bits random data collected by the TRNG. The initial EHR_DATA[0] register holds the least significant bits [31:0] of the random data value."
+    addressOffset: 0x114
+    access: read-only
+    resetValue: 0x0
+    fields:
+      VALUE: {description: Random data value., bitOffset: 0, bitWidth: 32}
+  NOISE_SOURCE:
+    description: This register controls the ring oscillator circuit used as a noise source.
+    addressOffset: 0x12c
+    resetValue: 0x0
+    fields:
+      ENABLE: {description: Enable or disable the noise source., bitOffset: 0, bitWidth: 1}
+  SAMPLE_CNT:
+    description: Sample count defining the number of CPU clock cycles between two consecutive noise source samples.
+    addressOffset: 0x130
+    resetValue: 0xffff
+    fields:
+      VALUE: {description: Number of CPU clock cycles between two consecutive noise source samples., bitOffset: 0, bitWidth: 32}
+  AUTOCORR_STATISTIC:
+    description: Statistics counter for autocorrelation test activations. Statistics collection is stopped if one of the counters reach its limit of all ones.
+    addressOffset: 0x134
+    resetValue: 0x0
+    fields:
+      AUTOCORR_TRYS: {description: Count each time an autocorrelation test starts. Any write to the field resets the counter., bitOffset: 0, bitWidth: 14}
+      AUTOCORR_FAILS: {description: Count each time an autocorrelation test fails. Any write to the field resets the counter., bitOffset: 14, bitWidth: 8}
+  TRNG_DEBUG:
+    description: Debug register for the TRNG. This register is used to bypass TRNG tests in hardware.
+    addressOffset: 0x138
+    resetValue: 0x0
+    fields:
+      VNC_BYPASS: {description: "Bypass the von Neumann corrector post-processing test, including the 32 consecutive bits test.", bitOffset: 1, bitWidth: 1}
+      CRNGT_BYPASS: {description: Bypass the Continuous Random Number Generator Test (CRNGT)., bitOffset: 2, bitWidth: 1}
+      AUTOCORR_BYPASS: {description: Bypass the autocorrelation test., bitOffset: 3, bitWidth: 1}
+  RNG_SW_RESET:
+    description: Reset the RNG engine.
+    addressOffset: 0x140
+    access: write-only
+    resetValue: 0x0
+    fields:
+      RESET: {description: Writing any value to this address resets the RNG engine. The reset takes 4 CPU clock cycles to complete., bitOffset: 0, bitWidth: 1}
+  RNG_BUSY:
+    description: Status register for RNG engine activity.
+    addressOffset: 0x1b8
+    access: read-only
+    resetValue: 0x0
+    fields:
+      STATUS: {description: RNG engine status., bitOffset: 0, bitWidth: 1}
+      TRNG_STATUS: {description: TRNG status., bitOffset: 1, bitWidth: 1}
+  TRNG_RESET:
+    description: "Reset the TRNG, including internal counter of collected bits and registers EHR_DATA and TRNG_VALID."
+    addressOffset: 0x1bc
+    access: write-only
+    resetValue: 0x0
+    fields:
+      RESET: {description: Writing any value to this address resets the internal bits counter and registers EHR_DATA and TRNG_VALID. Register NOISE_SOURCE must be disabled in order for the reset to take place., bitOffset: 0, bitWidth: 1}
+  RNG_HW_FLAGS:
+    description: Hardware configuration of RNG engine. Reset value holds the supported features.
+    addressOffset: 0x1c0
+    access: read-only
+    resetValue: 0xf
+    fields:
+      EHR_WIDTH: {description: Data width supported by the entropy collector, bitOffset: 0, bitWidth: 1}
+      CRNGT_EXISTS: {description: "If this flag is set, the engine include support for continuous random number generator test.", bitOffset: 1, bitWidth: 1}
+      AUTOCORR_EXISTS: {description: "If this flag is set, the engine include support for autocorrelation test.", bitOffset: 2, bitWidth: 1}
+      BYPASS_EXISTS: {description: "If this flag is set, the engine include support for bypassing TRNG tests.", bitOffset: 3, bitWidth: 1}
+      PRNG_EXISTS: {description: "If this flag is set, the engine include a pseudo-random number generator.", bitOffset: 4, bitWidth: 1}
+      KAT_EXISTS: {description: "If this flag is set, the engine include support for known answer tests.", bitOffset: 5, bitWidth: 1}
+      RESEEDING_EXISTS: {description: "If this flag is set, the engine include support for automatic reseeding.", bitOffset: 6, bitWidth: 1}
+      RNG_USE_5_SBOXES: {bitOffset: 7, bitWidth: 1}
+  RNG_CLK:
+    description: Control clock for the RNG engine.
+    addressOffset: 0x1c4
+    access: write-only
+    resetValue: 0x0
+    fields:
+      ENABLE: {description: Enables clock for the RNG engine., bitOffset: 0, bitWidth: 1}
+  RNG_DMA:
+    description: Writing to this register enables the RNG DMA engine.
+    addressOffset: 0x1c8
+    resetValue: 0x0
+    fields:
+      ENABLE: {bitOffset: 0, bitWidth: 1}
+  RNG_DMA_ROSC_LEN:
+    description: This register defines which ring oscillator length configuration should be used when using the RNG DMA engine.
+    addressOffset: 0x1cc
+    resetValue: 0x0
+    fields:
+      ROSC1: {description: Use shortest ROSC1 ring oscillator configuration., bitOffset: 0, bitWidth: 1}
+      ROSC2: {description: Use ROSC2 ring oscillator configuration., bitOffset: 1, bitWidth: 1}
+      ROSC3: {description: Use ROSC3 ring oscillator configuration., bitOffset: 2, bitWidth: 1}
+      ROSC4: {description: Use longest ROSC4 ring oscillator configuration., bitOffset: 3, bitWidth: 1}
+  RNG_DMA_SRAM_ADDR:
+    description: This register defines the start address in TRNG SRAM for the TRNG data to be collected by the RNG DMA engine.
+    addressOffset: 0x1d0
+    resetValue: 0x0
+    fields:
+      RNG_SRAM_DMA_ADDR: {description: Start address of the TRNG data in TRNG SRAM., bitOffset: 0, bitWidth: 11}
+  RNG_DMA_SAMPLES_NUM:
+    description: This register defines the number of 192-bits samples that the RNG DMA engine collects per run.
+    addressOffset: 0x1d4
+    resetValue: 0x0
+    fields:
+      RNG_SAMPLES_NUM: {description: Defines the number of 192-bits samples that the DMA engine collects per run., bitOffset: 0, bitWidth: 8}
+  RNG_WATCHDOG_VAL:
+    description: This register defines the maximum number of CPU clock cycles per TRNG collection of 192-bits samples. If the number of cycles for a collection exceeds this threshold the WATCHDOG interrupt is triggered.
+    addressOffset: 0x1d8
+    resetValue: 0x0
+    fields:
+      RNG_WATCHDOG_VAL: {description: Defines the maximum number of CPU clock cycles per TRNG collection of 192-bits samples. If the number of cycles for a collection exceeds this threshold the WATCHDOG interrupt is triggered., bitOffset: 0, bitWidth: 32}
+  RNG_DMA_BUSY:
+    description: Status register for RNG DMA engine activity.
+    addressOffset: 0x1dc
+    access: read-only
+    resetValue: 0x0
+    fields:
+      STATUS: {description: RNG DMA engine status., bitOffset: 0, bitWidth: 1}
+      ROSC_LEN: {description: The active ring oscillator length configuration used by the RNG DMA engine., bitOffset: 1, bitWidth: 2}
+      NUM_OF_SAMPLES: {description: Number of samples already collected using the current ring oscillator configuration., bitOffset: 3, bitWidth: 8}
+RNG_IMR:
+  EHR_VALID_MASK:
+    IRQEnable: [0, Do not mask EHR interrupt i.e. interrupt is generated]
+    IRQDisable: [1, Mask EHR interrupt i.e. no interrupt is generated]
+  AUTOCORR_ERR_MASK:
+    IRQEnable: [0, Do not mask autocorrelation interrupt i.e. interrupt is generated]
+    IRQDisable: [1, Mask autocorrelation interrupt i.e. no interrupt is generated]
+  CRNGT_ERR_MASK:
+    IRQEnable: [0, Do not mask the CRNGT error interrupt i.e. interrupt is generated]
+    IRQDisable: [1, Mask the CRNGT error interrupt i.e. no interrupt is generated]
+  VNC_ERR_MASK:
+    IRQEnable: [0, Do not mask the von Neumann corrector error interrupt i.e. interrupt is generated]
+    IRQDisable: [1, Mask the von Neumann corrector error interrupt i.e. no interrupt is generated]
+  WATCHDOG_MASK:
+    IRQEnable: [0, Do not mask the watchdog interrupt i.e. interrupt is generated]
+    IRQDisable: [1, Mask the watchdog interrupt i.e. no interrupt is generated]
+  DMA_DONE_MASK:
+    IRQEnable: [0, Do not mask the RNG DMA completion interrupt i.e. interrupt is generated]
+    IRQDisable: [1, Mask the RNG DMA completion interrupt i.e. no interrupt is generated]
+TRNG_CONFIG:
+  ROSC_LEN:
+    ROSC1: [0, Use shortest ROSC1 ring oscillator configuration.]
+    ROSC2: [1, Use ROSC2 ring oscillator configuration.]
+    ROSC3: [2, Use ROSC3 ring oscillator configuration.]
+    ROSC4: [3, Use longest ROSC4 ring oscillator configuration.]
+TRNG_VALID:
+  EHR_DATA:
+    NotValid: [0, Collection of bits not valid.]
+    Valid: [1, Collection of bits valid.]
+NOISE_SOURCE:
+  ENABLE:
+    Disabled: [0, Noise source is disabled]
+    Enabled: [1, Noise source is enabled]
+TRNG_DEBUG:
+  VNC_BYPASS:
+    Disabled: [0, von Neumann corrector post-processing is active]
+    Enabled: [1, Bypass the von Neumann corrector]
+  CRNGT_BYPASS:
+    Disabled: [0, CRNGT is active]
+    Enabled: [1, Bypass CRNGT]
+  AUTOCORR_BYPASS:
+    Disabled: [0, Autocorrelation test is active]
+    Enabled: [1, Bypass the autocorrelation test]
+RNG_SW_RESET:
+  RESET:
+    Enable: [1, Reset RNG engine.]
+RNG_BUSY:
+  STATUS:
+    Idle: [0, RNG engine is idle]
+    Busy: [1, RNG engine is busy]
+  TRNG_STATUS:
+    Idle: [0, TRNG is idle]
+    Busy: [1, TRNG is busy]
+TRNG_RESET:
+  RESET:
+    Enable: [1, Reset TRNG.]
+RNG_HW_FLAGS:
+  EHR_WIDTH:
+    V128Bits: [0, "128 bits EHR width"]
+    V192Bits: [1, "192 bits EHR width"]
+  RNG_USE_5_SBOXES:
+    Disable: [0, "20 SBOX AES"]
+    Enable: [1, "5 SBOX AES"]
+RNG_CLK:
+  ENABLE:
+    Disable: [0, Disable clock for RNG engine.]
+    Enable: [1, Enable clock for RNG engine.]
+RNG_DMA:
+  ENABLE:
+    Disable: [0, Disable RNG DMA engine]
+    Enable: [1, Enable RNG DMA engine This value is cleared when the RNG DMA engine completes its operation.]
+RNG_DMA_ROSC_LEN:
+  ROSC1:
+    Disable: [0, Disable ROSC1]
+    Enable: [1, Enable ROSC1]
+  ROSC2:
+    Disable: [0, Disable ROSC2]
+    Enable: [1, Enable ROSC2]
+  ROSC3:
+    Disable: [0, Disable ROSC3]
+    Enable: [1, Enable ROSC3]
+  ROSC4:
+    Disable: [0, Disable ROSC4]
+    Enable: [1, Enable ROSC4]
+RNG_DMA_BUSY:
+  STATUS:
+    Idle: [0, RNG DMA engine is idle]
+    Busy: [1, RNG DMA engine is busy]
+  ROSC_LEN:
+    ROSC1: [0, Shortest ROSC1 ring oscillator configuration used.]
+    ROSC2: [1, ROSC2 ring oscillator configuration used.]
+    ROSC3: [2, ROSC3 ring oscillator configuration used.]
+    ROSC4: [3, Longest ROSC4 ring oscillator configuration used.]

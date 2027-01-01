@@ -1,0 +1,1037 @@
+# SPDX-License-Identifier: BSD-3-Clause
+# Made by tools/import_svd.py. Do not edit: corrections go into patches/.
+_add:
+  _clusters:
+    HALTED:
+      description: Unspecified
+      addressOffset: 0x420
+      registers:
+        EPIN[%s]:
+          dim: 8
+          dimIncrement: 0x4
+          description: "Description collection: IN endpoint halted status. Can be used as is as response to a GetStatus() request to endpoint."
+          addressOffset: 0x0
+          access: read-only
+          fields:
+            GETSTATUS: {description: IN endpoint halted status. Can be used as is as response to a GetStatus() request to endpoint., bitOffset: 0, bitWidth: 16}
+        EPOUT[%s]:
+          dim: 8
+          dimIncrement: 0x4
+          description: "Description collection: OUT endpoint halted status. Can be used as is as response to a GetStatus() request to endpoint."
+          addressOffset: 0x24
+          access: read-only
+          fields:
+            GETSTATUS: {description: OUT endpoint halted status. Can be used as is as response to a GetStatus() request to endpoint., bitOffset: 0, bitWidth: 16}
+    SIZE:
+      description: Unspecified
+      addressOffset: 0x4a0
+      registers:
+        EPOUT[%s]:
+          dim: 8
+          dimIncrement: 0x4
+          description: "Description collection: Number of bytes received last in the data stage of this OUT endpoint"
+          addressOffset: 0x0
+          fields:
+            SIZE: {description: Number of bytes received last in the data stage of this OUT endpoint, bitOffset: 0, bitWidth: 7}
+        ISOOUT:
+          description: Number of bytes received last on this ISO OUT data endpoint
+          addressOffset: 0x20
+          access: read-only
+          resetValue: 0x10000
+          fields:
+            SIZE: {description: Number of bytes received last on this ISO OUT data endpoint, bitOffset: 0, bitWidth: 10}
+            ZERO: {description: Zero-length data packet received, bitOffset: 16, bitWidth: 1}
+    EPIN[%s]:
+      description: Unspecified
+      addressOffset: 0x600
+      dim: 8
+      dimIncrement: 0x14
+      registers:
+        PTR:
+          description: "Description cluster: Data pointer"
+          addressOffset: 0x0
+          fields:
+            PTR: {description: Data pointer, bitOffset: 0, bitWidth: 32}
+        MAXCNT:
+          description: "Description cluster: Maximum number of bytes to transfer"
+          addressOffset: 0x4
+          fields:
+            MAXCNT: {description: Maximum number of bytes to transfer, bitOffset: 0, bitWidth: 7}
+        AMOUNT:
+          description: "Description cluster: Number of bytes transferred in the last transaction"
+          addressOffset: 0x8
+          access: read-only
+          fields:
+            AMOUNT: {description: Number of bytes transferred in the last transaction, bitOffset: 0, bitWidth: 7}
+    ISOIN:
+      description: Unspecified
+      addressOffset: 0x6a0
+      registers:
+        PTR:
+          description: Data pointer
+          addressOffset: 0x0
+          fields:
+            PTR: {description: Data pointer, bitOffset: 0, bitWidth: 32}
+        MAXCNT:
+          description: Maximum number of bytes to transfer
+          addressOffset: 0x4
+          fields:
+            MAXCNT: {description: Maximum number of bytes to transfer, bitOffset: 0, bitWidth: 10}
+        AMOUNT:
+          description: Number of bytes transferred in the last transaction
+          addressOffset: 0x8
+          access: read-only
+          fields:
+            AMOUNT: {description: Number of bytes transferred in the last transaction, bitOffset: 0, bitWidth: 10}
+    EPOUT[%s]:
+      description: Unspecified
+      addressOffset: 0x700
+      dim: 8
+      dimIncrement: 0x14
+      registers:
+        PTR:
+          description: "Description cluster: Data pointer"
+          addressOffset: 0x0
+          fields:
+            PTR: {description: Data pointer, bitOffset: 0, bitWidth: 32}
+        MAXCNT:
+          description: "Description cluster: Maximum number of bytes to transfer"
+          addressOffset: 0x4
+          fields:
+            MAXCNT: {description: Maximum number of bytes to transfer, bitOffset: 0, bitWidth: 7}
+        AMOUNT:
+          description: "Description cluster: Number of bytes transferred in the last transaction"
+          addressOffset: 0x8
+          access: read-only
+          fields:
+            AMOUNT: {description: Number of bytes transferred in the last transaction, bitOffset: 0, bitWidth: 7}
+    ISOOUT:
+      description: Unspecified
+      addressOffset: 0x7a0
+      registers:
+        PTR:
+          description: Data pointer
+          addressOffset: 0x0
+          fields:
+            PTR: {description: Data pointer, bitOffset: 0, bitWidth: 32}
+        MAXCNT:
+          description: Maximum number of bytes to transfer
+          addressOffset: 0x4
+          fields:
+            MAXCNT: {description: Maximum number of bytes to transfer, bitOffset: 0, bitWidth: 10}
+        AMOUNT:
+          description: Number of bytes transferred in the last transaction
+          addressOffset: 0x8
+          access: read-only
+          fields:
+            AMOUNT: {description: Number of bytes transferred in the last transaction, bitOffset: 0, bitWidth: 10}
+  TASKS_STARTEPIN[%s]:
+    dim: 8
+    dimIncrement: 0x4
+    description: "Description collection: Captures the EPIN[n].PTR and EPIN[n].MAXCNT registers values, and enables endpoint IN n to respond to traffic from host"
+    addressOffset: 0x4
+    access: write-only
+    fields:
+      TASKS_STARTEPIN: {description: "Captures the EPIN[n].PTR and EPIN[n].MAXCNT registers values, and enables endpoint IN n to respond to traffic from host", bitOffset: 0, bitWidth: 1}
+  TASKS_STARTISOIN:
+    description: "Captures the ISOIN.PTR and ISOIN.MAXCNT registers values, and enables sending data on ISO endpoint"
+    addressOffset: 0x24
+    access: write-only
+    fields:
+      TASKS_STARTISOIN: {description: "Captures the ISOIN.PTR and ISOIN.MAXCNT registers values, and enables sending data on ISO endpoint", bitOffset: 0, bitWidth: 1}
+  TASKS_STARTEPOUT[%s]:
+    dim: 8
+    dimIncrement: 0x4
+    description: "Description collection: Captures the EPOUT[n].PTR and EPOUT[n].MAXCNT registers values, and enables endpoint n to respond to traffic from host"
+    addressOffset: 0x28
+    access: write-only
+    fields:
+      TASKS_STARTEPOUT: {description: "Captures the EPOUT[n].PTR and EPOUT[n].MAXCNT registers values, and enables endpoint n to respond to traffic from host", bitOffset: 0, bitWidth: 1}
+  TASKS_STARTISOOUT:
+    description: "Captures the ISOOUT.PTR and ISOOUT.MAXCNT registers values, and enables receiving of data on ISO endpoint"
+    addressOffset: 0x48
+    access: write-only
+    fields:
+      TASKS_STARTISOOUT: {description: "Captures the ISOOUT.PTR and ISOOUT.MAXCNT registers values, and enables receiving of data on ISO endpoint", bitOffset: 0, bitWidth: 1}
+  TASKS_EP0RCVOUT:
+    description: Allows OUT data stage on control endpoint 0
+    addressOffset: 0x4c
+    access: write-only
+    fields:
+      TASKS_EP0RCVOUT: {description: Allows OUT data stage on control endpoint 0, bitOffset: 0, bitWidth: 1}
+  TASKS_EP0STATUS:
+    description: Allows status stage on control endpoint 0
+    addressOffset: 0x50
+    access: write-only
+    fields:
+      TASKS_EP0STATUS: {description: Allows status stage on control endpoint 0, bitOffset: 0, bitWidth: 1}
+  TASKS_EP0STALL:
+    description: Stalls data and status stage on control endpoint 0
+    addressOffset: 0x54
+    access: write-only
+    fields:
+      TASKS_EP0STALL: {description: Stalls data and status stage on control endpoint 0, bitOffset: 0, bitWidth: 1}
+  TASKS_DPDMDRIVE:
+    description: "Forces D+ and D- lines into the state defined in the DPDMVALUE register"
+    addressOffset: 0x58
+    access: write-only
+    fields:
+      TASKS_DPDMDRIVE: {description: "Forces D+ and D- lines into the state defined in the DPDMVALUE register", bitOffset: 0, bitWidth: 1}
+  TASKS_DPDMNODRIVE:
+    description: "Stops forcing D+ and D- lines into any state (USB engine takes control)"
+    addressOffset: 0x5c
+    access: write-only
+    fields:
+      TASKS_DPDMNODRIVE: {description: "Stops forcing D+ and D- lines into any state (USB engine takes control)", bitOffset: 0, bitWidth: 1}
+  EVENTS_USBRESET:
+    description: Signals that a USB reset condition has been detected on USB lines
+    addressOffset: 0x100
+    fields:
+      EVENTS_USBRESET: {description: Signals that a USB reset condition has been detected on USB lines, bitOffset: 0, bitWidth: 1}
+  EVENTS_STARTED:
+    description: "Confirms that the EPIN[n].PTR and EPIN[n].MAXCNT, or EPOUT[n].PTR and EPOUT[n].MAXCNT registers have been captured on all endpoints reported in the EPSTATUS register"
+    addressOffset: 0x104
+    fields:
+      EVENTS_STARTED: {description: "Confirms that the EPIN[n].PTR and EPIN[n].MAXCNT, or EPOUT[n].PTR and EPOUT[n].MAXCNT registers have been captured on all endpoints reported in the EPSTATUS register", bitOffset: 0, bitWidth: 1}
+  EVENTS_ENDEPIN[%s]:
+    dim: 8
+    dimIncrement: 0x4
+    description: "Description collection: The whole EPIN[n] buffer has been consumed. The buffer can be accessed safely by software."
+    addressOffset: 0x108
+    fields:
+      EVENTS_ENDEPIN: {description: "The whole EPIN[n] buffer has been consumed. The buffer can be accessed safely by software.", bitOffset: 0, bitWidth: 1}
+  EVENTS_EP0DATADONE:
+    description: An acknowledged data transfer has taken place on the control endpoint
+    addressOffset: 0x128
+    fields:
+      EVENTS_EP0DATADONE: {description: An acknowledged data transfer has taken place on the control endpoint, bitOffset: 0, bitWidth: 1}
+  EVENTS_ENDISOIN:
+    description: The whole ISOIN buffer has been consumed. The buffer can be accessed safely by software.
+    addressOffset: 0x12c
+    fields:
+      EVENTS_ENDISOIN: {description: The whole ISOIN buffer has been consumed. The buffer can be accessed safely by software., bitOffset: 0, bitWidth: 1}
+  EVENTS_ENDEPOUT[%s]:
+    dim: 8
+    dimIncrement: 0x4
+    description: "Description collection: The whole EPOUT[n] buffer has been consumed. The buffer can be accessed safely by software."
+    addressOffset: 0x130
+    fields:
+      EVENTS_ENDEPOUT: {description: "The whole EPOUT[n] buffer has been consumed. The buffer can be accessed safely by software.", bitOffset: 0, bitWidth: 1}
+  EVENTS_ENDISOOUT:
+    description: The whole ISOOUT buffer has been consumed. The buffer can be accessed safely by software.
+    addressOffset: 0x150
+    fields:
+      EVENTS_ENDISOOUT: {description: The whole ISOOUT buffer has been consumed. The buffer can be accessed safely by software., bitOffset: 0, bitWidth: 1}
+  EVENTS_SOF:
+    description: Signals that a SOF (start of frame) condition has been detected on USB lines
+    addressOffset: 0x154
+    fields:
+      EVENTS_SOF: {description: Signals that a SOF (start of frame) condition has been detected on USB lines, bitOffset: 0, bitWidth: 1}
+  EVENTS_USBEVENT:
+    description: An event or an error not covered by specific events has occurred. Check EVENTCAUSE register to find the cause.
+    addressOffset: 0x158
+    fields:
+      EVENTS_USBEVENT: {description: An event or an error not covered by specific events has occurred. Check EVENTCAUSE register to find the cause., bitOffset: 0, bitWidth: 1}
+  EVENTS_EP0SETUP:
+    description: A valid SETUP token has been received (and acknowledged) on the control endpoint
+    addressOffset: 0x15c
+    fields:
+      EVENTS_EP0SETUP: {description: A valid SETUP token has been received (and acknowledged) on the control endpoint, bitOffset: 0, bitWidth: 1}
+  EVENTS_EPDATA:
+    description: "A data transfer has occurred on a data endpoint, indicated by the EPDATASTATUS register"
+    addressOffset: 0x160
+    fields:
+      EVENTS_EPDATA: {description: "A data transfer has occurred on a data endpoint, indicated by the EPDATASTATUS register", bitOffset: 0, bitWidth: 1}
+  SHORTS:
+    description: Shortcuts between local events and tasks
+    addressOffset: 0x200
+    fields:
+      EP0DATADONE_STARTEPIN0: {description: "Shortcut between event EP0DATADONE and task STARTEPIN[0]", bitOffset: 0, bitWidth: 1}
+      EP0DATADONE_STARTEPOUT0: {description: "Shortcut between event EP0DATADONE and task STARTEPOUT[0]", bitOffset: 1, bitWidth: 1}
+      EP0DATADONE_EP0STATUS: {description: Shortcut between event EP0DATADONE and task EP0STATUS, bitOffset: 2, bitWidth: 1}
+      ENDEPOUT0_EP0STATUS: {description: "Shortcut between event ENDEPOUT[0] and task EP0STATUS", bitOffset: 3, bitWidth: 1}
+      ENDEPOUT0_EP0RCVOUT: {description: "Shortcut between event ENDEPOUT[0] and task EP0RCVOUT", bitOffset: 4, bitWidth: 1}
+  INTEN:
+    description: Enable or disable interrupt
+    addressOffset: 0x300
+    fields:
+      USBRESET: {description: Enable or disable interrupt for event USBRESET, bitOffset: 0, bitWidth: 1}
+      STARTED: {description: Enable or disable interrupt for event STARTED, bitOffset: 1, bitWidth: 1}
+      ENDEPIN0: {description: "Enable or disable interrupt for event ENDEPIN[0]", bitOffset: 2, bitWidth: 1}
+      ENDEPIN1: {description: "Enable or disable interrupt for event ENDEPIN[1]", bitOffset: 3, bitWidth: 1}
+      ENDEPIN2: {description: "Enable or disable interrupt for event ENDEPIN[2]", bitOffset: 4, bitWidth: 1}
+      ENDEPIN3: {description: "Enable or disable interrupt for event ENDEPIN[3]", bitOffset: 5, bitWidth: 1}
+      ENDEPIN4: {description: "Enable or disable interrupt for event ENDEPIN[4]", bitOffset: 6, bitWidth: 1}
+      ENDEPIN5: {description: "Enable or disable interrupt for event ENDEPIN[5]", bitOffset: 7, bitWidth: 1}
+      ENDEPIN6: {description: "Enable or disable interrupt for event ENDEPIN[6]", bitOffset: 8, bitWidth: 1}
+      ENDEPIN7: {description: "Enable or disable interrupt for event ENDEPIN[7]", bitOffset: 9, bitWidth: 1}
+      EP0DATADONE: {description: Enable or disable interrupt for event EP0DATADONE, bitOffset: 10, bitWidth: 1}
+      ENDISOIN: {description: Enable or disable interrupt for event ENDISOIN, bitOffset: 11, bitWidth: 1}
+      ENDEPOUT0: {description: "Enable or disable interrupt for event ENDEPOUT[0]", bitOffset: 12, bitWidth: 1}
+      ENDEPOUT1: {description: "Enable or disable interrupt for event ENDEPOUT[1]", bitOffset: 13, bitWidth: 1}
+      ENDEPOUT2: {description: "Enable or disable interrupt for event ENDEPOUT[2]", bitOffset: 14, bitWidth: 1}
+      ENDEPOUT3: {description: "Enable or disable interrupt for event ENDEPOUT[3]", bitOffset: 15, bitWidth: 1}
+      ENDEPOUT4: {description: "Enable or disable interrupt for event ENDEPOUT[4]", bitOffset: 16, bitWidth: 1}
+      ENDEPOUT5: {description: "Enable or disable interrupt for event ENDEPOUT[5]", bitOffset: 17, bitWidth: 1}
+      ENDEPOUT6: {description: "Enable or disable interrupt for event ENDEPOUT[6]", bitOffset: 18, bitWidth: 1}
+      ENDEPOUT7: {description: "Enable or disable interrupt for event ENDEPOUT[7]", bitOffset: 19, bitWidth: 1}
+      ENDISOOUT: {description: Enable or disable interrupt for event ENDISOOUT, bitOffset: 20, bitWidth: 1}
+      SOF: {description: Enable or disable interrupt for event SOF, bitOffset: 21, bitWidth: 1}
+      USBEVENT: {description: Enable or disable interrupt for event USBEVENT, bitOffset: 22, bitWidth: 1}
+      EP0SETUP: {description: Enable or disable interrupt for event EP0SETUP, bitOffset: 23, bitWidth: 1}
+      EPDATA: {description: Enable or disable interrupt for event EPDATA, bitOffset: 24, bitWidth: 1}
+  INTENSET:
+    description: Enable interrupt
+    addressOffset: 0x304
+    fields:
+      USBRESET: {description: "Write '1' to enable interrupt for event USBRESET", bitOffset: 0, bitWidth: 1}
+      STARTED: {description: "Write '1' to enable interrupt for event STARTED", bitOffset: 1, bitWidth: 1}
+      ENDEPIN0: {description: "Write '1' to enable interrupt for event ENDEPIN[0]", bitOffset: 2, bitWidth: 1}
+      ENDEPIN1: {description: "Write '1' to enable interrupt for event ENDEPIN[1]", bitOffset: 3, bitWidth: 1}
+      ENDEPIN2: {description: "Write '1' to enable interrupt for event ENDEPIN[2]", bitOffset: 4, bitWidth: 1}
+      ENDEPIN3: {description: "Write '1' to enable interrupt for event ENDEPIN[3]", bitOffset: 5, bitWidth: 1}
+      ENDEPIN4: {description: "Write '1' to enable interrupt for event ENDEPIN[4]", bitOffset: 6, bitWidth: 1}
+      ENDEPIN5: {description: "Write '1' to enable interrupt for event ENDEPIN[5]", bitOffset: 7, bitWidth: 1}
+      ENDEPIN6: {description: "Write '1' to enable interrupt for event ENDEPIN[6]", bitOffset: 8, bitWidth: 1}
+      ENDEPIN7: {description: "Write '1' to enable interrupt for event ENDEPIN[7]", bitOffset: 9, bitWidth: 1}
+      EP0DATADONE: {description: "Write '1' to enable interrupt for event EP0DATADONE", bitOffset: 10, bitWidth: 1}
+      ENDISOIN: {description: "Write '1' to enable interrupt for event ENDISOIN", bitOffset: 11, bitWidth: 1}
+      ENDEPOUT0: {description: "Write '1' to enable interrupt for event ENDEPOUT[0]", bitOffset: 12, bitWidth: 1}
+      ENDEPOUT1: {description: "Write '1' to enable interrupt for event ENDEPOUT[1]", bitOffset: 13, bitWidth: 1}
+      ENDEPOUT2: {description: "Write '1' to enable interrupt for event ENDEPOUT[2]", bitOffset: 14, bitWidth: 1}
+      ENDEPOUT3: {description: "Write '1' to enable interrupt for event ENDEPOUT[3]", bitOffset: 15, bitWidth: 1}
+      ENDEPOUT4: {description: "Write '1' to enable interrupt for event ENDEPOUT[4]", bitOffset: 16, bitWidth: 1}
+      ENDEPOUT5: {description: "Write '1' to enable interrupt for event ENDEPOUT[5]", bitOffset: 17, bitWidth: 1}
+      ENDEPOUT6: {description: "Write '1' to enable interrupt for event ENDEPOUT[6]", bitOffset: 18, bitWidth: 1}
+      ENDEPOUT7: {description: "Write '1' to enable interrupt for event ENDEPOUT[7]", bitOffset: 19, bitWidth: 1}
+      ENDISOOUT: {description: "Write '1' to enable interrupt for event ENDISOOUT", bitOffset: 20, bitWidth: 1}
+      SOF: {description: "Write '1' to enable interrupt for event SOF", bitOffset: 21, bitWidth: 1}
+      USBEVENT: {description: "Write '1' to enable interrupt for event USBEVENT", bitOffset: 22, bitWidth: 1}
+      EP0SETUP: {description: "Write '1' to enable interrupt for event EP0SETUP", bitOffset: 23, bitWidth: 1}
+      EPDATA: {description: "Write '1' to enable interrupt for event EPDATA", bitOffset: 24, bitWidth: 1}
+  INTENCLR:
+    description: Disable interrupt
+    addressOffset: 0x308
+    fields:
+      USBRESET: {description: "Write '1' to disable interrupt for event USBRESET", bitOffset: 0, bitWidth: 1}
+      STARTED: {description: "Write '1' to disable interrupt for event STARTED", bitOffset: 1, bitWidth: 1}
+      ENDEPIN0: {description: "Write '1' to disable interrupt for event ENDEPIN[0]", bitOffset: 2, bitWidth: 1}
+      ENDEPIN1: {description: "Write '1' to disable interrupt for event ENDEPIN[1]", bitOffset: 3, bitWidth: 1}
+      ENDEPIN2: {description: "Write '1' to disable interrupt for event ENDEPIN[2]", bitOffset: 4, bitWidth: 1}
+      ENDEPIN3: {description: "Write '1' to disable interrupt for event ENDEPIN[3]", bitOffset: 5, bitWidth: 1}
+      ENDEPIN4: {description: "Write '1' to disable interrupt for event ENDEPIN[4]", bitOffset: 6, bitWidth: 1}
+      ENDEPIN5: {description: "Write '1' to disable interrupt for event ENDEPIN[5]", bitOffset: 7, bitWidth: 1}
+      ENDEPIN6: {description: "Write '1' to disable interrupt for event ENDEPIN[6]", bitOffset: 8, bitWidth: 1}
+      ENDEPIN7: {description: "Write '1' to disable interrupt for event ENDEPIN[7]", bitOffset: 9, bitWidth: 1}
+      EP0DATADONE: {description: "Write '1' to disable interrupt for event EP0DATADONE", bitOffset: 10, bitWidth: 1}
+      ENDISOIN: {description: "Write '1' to disable interrupt for event ENDISOIN", bitOffset: 11, bitWidth: 1}
+      ENDEPOUT0: {description: "Write '1' to disable interrupt for event ENDEPOUT[0]", bitOffset: 12, bitWidth: 1}
+      ENDEPOUT1: {description: "Write '1' to disable interrupt for event ENDEPOUT[1]", bitOffset: 13, bitWidth: 1}
+      ENDEPOUT2: {description: "Write '1' to disable interrupt for event ENDEPOUT[2]", bitOffset: 14, bitWidth: 1}
+      ENDEPOUT3: {description: "Write '1' to disable interrupt for event ENDEPOUT[3]", bitOffset: 15, bitWidth: 1}
+      ENDEPOUT4: {description: "Write '1' to disable interrupt for event ENDEPOUT[4]", bitOffset: 16, bitWidth: 1}
+      ENDEPOUT5: {description: "Write '1' to disable interrupt for event ENDEPOUT[5]", bitOffset: 17, bitWidth: 1}
+      ENDEPOUT6: {description: "Write '1' to disable interrupt for event ENDEPOUT[6]", bitOffset: 18, bitWidth: 1}
+      ENDEPOUT7: {description: "Write '1' to disable interrupt for event ENDEPOUT[7]", bitOffset: 19, bitWidth: 1}
+      ENDISOOUT: {description: "Write '1' to disable interrupt for event ENDISOOUT", bitOffset: 20, bitWidth: 1}
+      SOF: {description: "Write '1' to disable interrupt for event SOF", bitOffset: 21, bitWidth: 1}
+      USBEVENT: {description: "Write '1' to disable interrupt for event USBEVENT", bitOffset: 22, bitWidth: 1}
+      EP0SETUP: {description: "Write '1' to disable interrupt for event EP0SETUP", bitOffset: 23, bitWidth: 1}
+      EPDATA: {description: "Write '1' to disable interrupt for event EPDATA", bitOffset: 24, bitWidth: 1}
+  EVENTCAUSE:
+    description: Details on what caused the USBEVENT event
+    addressOffset: 0x400
+    fields:
+      ISOOUTCRC: {description: "CRC error was detected on isochronous OUT endpoint 8. Write '1' to clear.", bitOffset: 0, bitWidth: 1, modifiedWriteValues: oneToClear}
+      SUSPEND: {description: "Signals that USB lines have been idle long enough for the device to enter suspend. Write '1' to clear.", bitOffset: 8, bitWidth: 1, modifiedWriteValues: oneToClear}
+      RESUME: {description: "Signals that a RESUME condition (K state or activity restart) has been detected on USB lines. Write '1' to clear.", bitOffset: 9, bitWidth: 1, modifiedWriteValues: oneToClear}
+      USBWUALLOWED: {description: "USB MAC has been woken up and operational. Write '1' to clear.", bitOffset: 10, bitWidth: 1, modifiedWriteValues: oneToClear}
+      READY: {description: "USB device is ready for normal operation. Write '1' to clear.", bitOffset: 11, bitWidth: 1, modifiedWriteValues: oneToClear}
+  EPSTATUS:
+    description: "Provides information on which endpoint's EasyDMA registers have been captured"
+    addressOffset: 0x468
+    fields:
+      EPIN0: {description: "Captured state of endpoint's EasyDMA registers. Write '1' to clear.", bitOffset: 0, bitWidth: 1, modifiedWriteValues: oneToClear}
+      EPIN1: {description: "Captured state of endpoint's EasyDMA registers. Write '1' to clear.", bitOffset: 1, bitWidth: 1, modifiedWriteValues: oneToClear}
+      EPIN2: {description: "Captured state of endpoint's EasyDMA registers. Write '1' to clear.", bitOffset: 2, bitWidth: 1, modifiedWriteValues: oneToClear}
+      EPIN3: {description: "Captured state of endpoint's EasyDMA registers. Write '1' to clear.", bitOffset: 3, bitWidth: 1, modifiedWriteValues: oneToClear}
+      EPIN4: {description: "Captured state of endpoint's EasyDMA registers. Write '1' to clear.", bitOffset: 4, bitWidth: 1, modifiedWriteValues: oneToClear}
+      EPIN5: {description: "Captured state of endpoint's EasyDMA registers. Write '1' to clear.", bitOffset: 5, bitWidth: 1, modifiedWriteValues: oneToClear}
+      EPIN6: {description: "Captured state of endpoint's EasyDMA registers. Write '1' to clear.", bitOffset: 6, bitWidth: 1, modifiedWriteValues: oneToClear}
+      EPIN7: {description: "Captured state of endpoint's EasyDMA registers. Write '1' to clear.", bitOffset: 7, bitWidth: 1, modifiedWriteValues: oneToClear}
+      EPIN8: {description: "Captured state of endpoint's EasyDMA registers. Write '1' to clear.", bitOffset: 8, bitWidth: 1, modifiedWriteValues: oneToClear}
+      EPOUT0: {description: "Captured state of endpoint's EasyDMA registers. Write '1' to clear.", bitOffset: 16, bitWidth: 1, modifiedWriteValues: oneToClear}
+      EPOUT1: {description: "Captured state of endpoint's EasyDMA registers. Write '1' to clear.", bitOffset: 17, bitWidth: 1, modifiedWriteValues: oneToClear}
+      EPOUT2: {description: "Captured state of endpoint's EasyDMA registers. Write '1' to clear.", bitOffset: 18, bitWidth: 1, modifiedWriteValues: oneToClear}
+      EPOUT3: {description: "Captured state of endpoint's EasyDMA registers. Write '1' to clear.", bitOffset: 19, bitWidth: 1, modifiedWriteValues: oneToClear}
+      EPOUT4: {description: "Captured state of endpoint's EasyDMA registers. Write '1' to clear.", bitOffset: 20, bitWidth: 1, modifiedWriteValues: oneToClear}
+      EPOUT5: {description: "Captured state of endpoint's EasyDMA registers. Write '1' to clear.", bitOffset: 21, bitWidth: 1, modifiedWriteValues: oneToClear}
+      EPOUT6: {description: "Captured state of endpoint's EasyDMA registers. Write '1' to clear.", bitOffset: 22, bitWidth: 1, modifiedWriteValues: oneToClear}
+      EPOUT7: {description: "Captured state of endpoint's EasyDMA registers. Write '1' to clear.", bitOffset: 23, bitWidth: 1, modifiedWriteValues: oneToClear}
+      EPOUT8: {description: "Captured state of endpoint's EasyDMA registers. Write '1' to clear.", bitOffset: 24, bitWidth: 1, modifiedWriteValues: oneToClear}
+  EPDATASTATUS:
+    description: Provides information on which endpoint(s) an acknowledged data transfer has occurred (EPDATA event)
+    addressOffset: 0x46c
+    fields:
+      EPIN1: {description: "Acknowledged data transfer on this IN endpoint. Write '1' to clear.", bitOffset: 1, bitWidth: 1, modifiedWriteValues: oneToClear}
+      EPIN2: {description: "Acknowledged data transfer on this IN endpoint. Write '1' to clear.", bitOffset: 2, bitWidth: 1, modifiedWriteValues: oneToClear}
+      EPIN3: {description: "Acknowledged data transfer on this IN endpoint. Write '1' to clear.", bitOffset: 3, bitWidth: 1, modifiedWriteValues: oneToClear}
+      EPIN4: {description: "Acknowledged data transfer on this IN endpoint. Write '1' to clear.", bitOffset: 4, bitWidth: 1, modifiedWriteValues: oneToClear}
+      EPIN5: {description: "Acknowledged data transfer on this IN endpoint. Write '1' to clear.", bitOffset: 5, bitWidth: 1, modifiedWriteValues: oneToClear}
+      EPIN6: {description: "Acknowledged data transfer on this IN endpoint. Write '1' to clear.", bitOffset: 6, bitWidth: 1, modifiedWriteValues: oneToClear}
+      EPIN7: {description: "Acknowledged data transfer on this IN endpoint. Write '1' to clear.", bitOffset: 7, bitWidth: 1, modifiedWriteValues: oneToClear}
+      EPOUT1: {description: "Acknowledged data transfer on this OUT endpoint. Write '1' to clear.", bitOffset: 17, bitWidth: 1, modifiedWriteValues: oneToClear}
+      EPOUT2: {description: "Acknowledged data transfer on this OUT endpoint. Write '1' to clear.", bitOffset: 18, bitWidth: 1, modifiedWriteValues: oneToClear}
+      EPOUT3: {description: "Acknowledged data transfer on this OUT endpoint. Write '1' to clear.", bitOffset: 19, bitWidth: 1, modifiedWriteValues: oneToClear}
+      EPOUT4: {description: "Acknowledged data transfer on this OUT endpoint. Write '1' to clear.", bitOffset: 20, bitWidth: 1, modifiedWriteValues: oneToClear}
+      EPOUT5: {description: "Acknowledged data transfer on this OUT endpoint. Write '1' to clear.", bitOffset: 21, bitWidth: 1, modifiedWriteValues: oneToClear}
+      EPOUT6: {description: "Acknowledged data transfer on this OUT endpoint. Write '1' to clear.", bitOffset: 22, bitWidth: 1, modifiedWriteValues: oneToClear}
+      EPOUT7: {description: "Acknowledged data transfer on this OUT endpoint. Write '1' to clear.", bitOffset: 23, bitWidth: 1, modifiedWriteValues: oneToClear}
+  USBADDR:
+    description: Device USB address
+    addressOffset: 0x470
+    access: read-only
+    fields:
+      ADDR: {description: Device USB address, bitOffset: 0, bitWidth: 7}
+  ENABLE:
+    description: Enable USB
+    addressOffset: 0x500
+    fields:
+      ENABLE: {description: Enable USB, bitOffset: 0, bitWidth: 1}
+  USBPULLUP:
+    description: Control of the USB pull-up
+    addressOffset: 0x504
+    fields:
+      CONNECT: {description: "Control of the USB pull-up on the D+ line", bitOffset: 0, bitWidth: 1}
+  DPDMVALUE:
+    description: "State D+ and D- lines will be forced into by the DPDMDRIVE task. The DPDMNODRIVE task reverts the control of the lines to MAC IP (no forcing)."
+    addressOffset: 0x508
+    fields:
+      STATE: {description: "State D+ and D- lines will be forced into by the DPDMDRIVE task", bitOffset: 0, bitWidth: 5}
+  ISOSPLIT:
+    description: Controls the split of ISO buffers
+    addressOffset: 0x51c
+    fields:
+      SPLIT: {description: Controls the split of ISO buffers, bitOffset: 0, bitWidth: 16}
+  FRAMECNTR:
+    description: Returns the current value of the start of frame counter
+    addressOffset: 0x520
+    access: read-only
+    fields:
+      FRAMECNTR: {description: Returns the current value of the start of frame counter, bitOffset: 0, bitWidth: 11}
+  ISOINCONFIG:
+    description: Controls the response of the ISO IN endpoint to an IN token when no data is ready to be sent
+    addressOffset: 0x530
+    fields:
+      RESPONSE: {description: Controls the response of the ISO IN endpoint to an IN token when no data is ready to be sent, bitOffset: 0, bitWidth: 1}
+"TASKS_STARTEPIN[[]%s]":
+  TASKS_STARTEPIN:
+    Trigger: [1, Trigger task]
+TASKS_STARTISOIN:
+  TASKS_STARTISOIN:
+    Trigger: [1, Trigger task]
+"TASKS_STARTEPOUT[[]%s]":
+  TASKS_STARTEPOUT:
+    Trigger: [1, Trigger task]
+TASKS_STARTISOOUT:
+  TASKS_STARTISOOUT:
+    Trigger: [1, Trigger task]
+TASKS_EP0RCVOUT:
+  TASKS_EP0RCVOUT:
+    Trigger: [1, Trigger task]
+TASKS_EP0STATUS:
+  TASKS_EP0STATUS:
+    Trigger: [1, Trigger task]
+TASKS_EP0STALL:
+  TASKS_EP0STALL:
+    Trigger: [1, Trigger task]
+TASKS_DPDMDRIVE:
+  TASKS_DPDMDRIVE:
+    Trigger: [1, Trigger task]
+TASKS_DPDMNODRIVE:
+  TASKS_DPDMNODRIVE:
+    Trigger: [1, Trigger task]
+EVENTS_USBRESET:
+  EVENTS_USBRESET:
+    NotGenerated: [0, Event not generated]
+    Generated: [1, Event generated]
+EVENTS_STARTED:
+  EVENTS_STARTED:
+    NotGenerated: [0, Event not generated]
+    Generated: [1, Event generated]
+"EVENTS_ENDEPIN[[]%s]":
+  EVENTS_ENDEPIN:
+    NotGenerated: [0, Event not generated]
+    Generated: [1, Event generated]
+EVENTS_EP0DATADONE:
+  EVENTS_EP0DATADONE:
+    NotGenerated: [0, Event not generated]
+    Generated: [1, Event generated]
+EVENTS_ENDISOIN:
+  EVENTS_ENDISOIN:
+    NotGenerated: [0, Event not generated]
+    Generated: [1, Event generated]
+"EVENTS_ENDEPOUT[[]%s]":
+  EVENTS_ENDEPOUT:
+    NotGenerated: [0, Event not generated]
+    Generated: [1, Event generated]
+EVENTS_ENDISOOUT:
+  EVENTS_ENDISOOUT:
+    NotGenerated: [0, Event not generated]
+    Generated: [1, Event generated]
+EVENTS_SOF:
+  EVENTS_SOF:
+    NotGenerated: [0, Event not generated]
+    Generated: [1, Event generated]
+EVENTS_USBEVENT:
+  EVENTS_USBEVENT:
+    NotGenerated: [0, Event not generated]
+    Generated: [1, Event generated]
+EVENTS_EP0SETUP:
+  EVENTS_EP0SETUP:
+    NotGenerated: [0, Event not generated]
+    Generated: [1, Event generated]
+EVENTS_EPDATA:
+  EVENTS_EPDATA:
+    NotGenerated: [0, Event not generated]
+    Generated: [1, Event generated]
+SHORTS:
+  EP0DATADONE_STARTEPIN0:
+    Disabled: [0, Disable shortcut]
+    Enabled: [1, Enable shortcut]
+  EP0DATADONE_STARTEPOUT0:
+    Disabled: [0, Disable shortcut]
+    Enabled: [1, Enable shortcut]
+  EP0DATADONE_EP0STATUS:
+    Disabled: [0, Disable shortcut]
+    Enabled: [1, Enable shortcut]
+  ENDEPOUT0_EP0STATUS:
+    Disabled: [0, Disable shortcut]
+    Enabled: [1, Enable shortcut]
+  ENDEPOUT0_EP0RCVOUT:
+    Disabled: [0, Disable shortcut]
+    Enabled: [1, Enable shortcut]
+INTEN:
+  USBRESET:
+    Disabled: [0, Disable]
+    Enabled: [1, Enable]
+  STARTED:
+    Disabled: [0, Disable]
+    Enabled: [1, Enable]
+  ENDEPIN0:
+    Disabled: [0, Disable]
+    Enabled: [1, Enable]
+  ENDEPIN1:
+    Disabled: [0, Disable]
+    Enabled: [1, Enable]
+  ENDEPIN2:
+    Disabled: [0, Disable]
+    Enabled: [1, Enable]
+  ENDEPIN3:
+    Disabled: [0, Disable]
+    Enabled: [1, Enable]
+  ENDEPIN4:
+    Disabled: [0, Disable]
+    Enabled: [1, Enable]
+  ENDEPIN5:
+    Disabled: [0, Disable]
+    Enabled: [1, Enable]
+  ENDEPIN6:
+    Disabled: [0, Disable]
+    Enabled: [1, Enable]
+  ENDEPIN7:
+    Disabled: [0, Disable]
+    Enabled: [1, Enable]
+  EP0DATADONE:
+    Disabled: [0, Disable]
+    Enabled: [1, Enable]
+  ENDISOIN:
+    Disabled: [0, Disable]
+    Enabled: [1, Enable]
+  ENDEPOUT0:
+    Disabled: [0, Disable]
+    Enabled: [1, Enable]
+  ENDEPOUT1:
+    Disabled: [0, Disable]
+    Enabled: [1, Enable]
+  ENDEPOUT2:
+    Disabled: [0, Disable]
+    Enabled: [1, Enable]
+  ENDEPOUT3:
+    Disabled: [0, Disable]
+    Enabled: [1, Enable]
+  ENDEPOUT4:
+    Disabled: [0, Disable]
+    Enabled: [1, Enable]
+  ENDEPOUT5:
+    Disabled: [0, Disable]
+    Enabled: [1, Enable]
+  ENDEPOUT6:
+    Disabled: [0, Disable]
+    Enabled: [1, Enable]
+  ENDEPOUT7:
+    Disabled: [0, Disable]
+    Enabled: [1, Enable]
+  ENDISOOUT:
+    Disabled: [0, Disable]
+    Enabled: [1, Enable]
+  SOF:
+    Disabled: [0, Disable]
+    Enabled: [1, Enable]
+  USBEVENT:
+    Disabled: [0, Disable]
+    Enabled: [1, Enable]
+  EP0SETUP:
+    Disabled: [0, Disable]
+    Enabled: [1, Enable]
+  EPDATA:
+    Disabled: [0, Disable]
+    Enabled: [1, Enable]
+INTENSET:
+  USBRESET:
+    _read:
+      Disabled: [0, "Read: Disabled"]
+      Enabled: [1, "Read: Enabled"]
+    _write:
+      Set: [1, Enable]
+  STARTED:
+    _read:
+      Disabled: [0, "Read: Disabled"]
+      Enabled: [1, "Read: Enabled"]
+    _write:
+      Set: [1, Enable]
+  ENDEPIN0:
+    _read:
+      Disabled: [0, "Read: Disabled"]
+      Enabled: [1, "Read: Enabled"]
+    _write:
+      Set: [1, Enable]
+  ENDEPIN1:
+    _read:
+      Disabled: [0, "Read: Disabled"]
+      Enabled: [1, "Read: Enabled"]
+    _write:
+      Set: [1, Enable]
+  ENDEPIN2:
+    _read:
+      Disabled: [0, "Read: Disabled"]
+      Enabled: [1, "Read: Enabled"]
+    _write:
+      Set: [1, Enable]
+  ENDEPIN3:
+    _read:
+      Disabled: [0, "Read: Disabled"]
+      Enabled: [1, "Read: Enabled"]
+    _write:
+      Set: [1, Enable]
+  ENDEPIN4:
+    _read:
+      Disabled: [0, "Read: Disabled"]
+      Enabled: [1, "Read: Enabled"]
+    _write:
+      Set: [1, Enable]
+  ENDEPIN5:
+    _read:
+      Disabled: [0, "Read: Disabled"]
+      Enabled: [1, "Read: Enabled"]
+    _write:
+      Set: [1, Enable]
+  ENDEPIN6:
+    _read:
+      Disabled: [0, "Read: Disabled"]
+      Enabled: [1, "Read: Enabled"]
+    _write:
+      Set: [1, Enable]
+  ENDEPIN7:
+    _read:
+      Disabled: [0, "Read: Disabled"]
+      Enabled: [1, "Read: Enabled"]
+    _write:
+      Set: [1, Enable]
+  EP0DATADONE:
+    _read:
+      Disabled: [0, "Read: Disabled"]
+      Enabled: [1, "Read: Enabled"]
+    _write:
+      Set: [1, Enable]
+  ENDISOIN:
+    _read:
+      Disabled: [0, "Read: Disabled"]
+      Enabled: [1, "Read: Enabled"]
+    _write:
+      Set: [1, Enable]
+  ENDEPOUT0:
+    _read:
+      Disabled: [0, "Read: Disabled"]
+      Enabled: [1, "Read: Enabled"]
+    _write:
+      Set: [1, Enable]
+  ENDEPOUT1:
+    _read:
+      Disabled: [0, "Read: Disabled"]
+      Enabled: [1, "Read: Enabled"]
+    _write:
+      Set: [1, Enable]
+  ENDEPOUT2:
+    _read:
+      Disabled: [0, "Read: Disabled"]
+      Enabled: [1, "Read: Enabled"]
+    _write:
+      Set: [1, Enable]
+  ENDEPOUT3:
+    _read:
+      Disabled: [0, "Read: Disabled"]
+      Enabled: [1, "Read: Enabled"]
+    _write:
+      Set: [1, Enable]
+  ENDEPOUT4:
+    _read:
+      Disabled: [0, "Read: Disabled"]
+      Enabled: [1, "Read: Enabled"]
+    _write:
+      Set: [1, Enable]
+  ENDEPOUT5:
+    _read:
+      Disabled: [0, "Read: Disabled"]
+      Enabled: [1, "Read: Enabled"]
+    _write:
+      Set: [1, Enable]
+  ENDEPOUT6:
+    _read:
+      Disabled: [0, "Read: Disabled"]
+      Enabled: [1, "Read: Enabled"]
+    _write:
+      Set: [1, Enable]
+  ENDEPOUT7:
+    _read:
+      Disabled: [0, "Read: Disabled"]
+      Enabled: [1, "Read: Enabled"]
+    _write:
+      Set: [1, Enable]
+  ENDISOOUT:
+    _read:
+      Disabled: [0, "Read: Disabled"]
+      Enabled: [1, "Read: Enabled"]
+    _write:
+      Set: [1, Enable]
+  SOF:
+    _read:
+      Disabled: [0, "Read: Disabled"]
+      Enabled: [1, "Read: Enabled"]
+    _write:
+      Set: [1, Enable]
+  USBEVENT:
+    _read:
+      Disabled: [0, "Read: Disabled"]
+      Enabled: [1, "Read: Enabled"]
+    _write:
+      Set: [1, Enable]
+  EP0SETUP:
+    _read:
+      Disabled: [0, "Read: Disabled"]
+      Enabled: [1, "Read: Enabled"]
+    _write:
+      Set: [1, Enable]
+  EPDATA:
+    _read:
+      Disabled: [0, "Read: Disabled"]
+      Enabled: [1, "Read: Enabled"]
+    _write:
+      Set: [1, Enable]
+INTENCLR:
+  USBRESET:
+    _read:
+      Disabled: [0, "Read: Disabled"]
+      Enabled: [1, "Read: Enabled"]
+    _write:
+      Clear: [1, Disable]
+  STARTED:
+    _read:
+      Disabled: [0, "Read: Disabled"]
+      Enabled: [1, "Read: Enabled"]
+    _write:
+      Clear: [1, Disable]
+  ENDEPIN0:
+    _read:
+      Disabled: [0, "Read: Disabled"]
+      Enabled: [1, "Read: Enabled"]
+    _write:
+      Clear: [1, Disable]
+  ENDEPIN1:
+    _read:
+      Disabled: [0, "Read: Disabled"]
+      Enabled: [1, "Read: Enabled"]
+    _write:
+      Clear: [1, Disable]
+  ENDEPIN2:
+    _read:
+      Disabled: [0, "Read: Disabled"]
+      Enabled: [1, "Read: Enabled"]
+    _write:
+      Clear: [1, Disable]
+  ENDEPIN3:
+    _read:
+      Disabled: [0, "Read: Disabled"]
+      Enabled: [1, "Read: Enabled"]
+    _write:
+      Clear: [1, Disable]
+  ENDEPIN4:
+    _read:
+      Disabled: [0, "Read: Disabled"]
+      Enabled: [1, "Read: Enabled"]
+    _write:
+      Clear: [1, Disable]
+  ENDEPIN5:
+    _read:
+      Disabled: [0, "Read: Disabled"]
+      Enabled: [1, "Read: Enabled"]
+    _write:
+      Clear: [1, Disable]
+  ENDEPIN6:
+    _read:
+      Disabled: [0, "Read: Disabled"]
+      Enabled: [1, "Read: Enabled"]
+    _write:
+      Clear: [1, Disable]
+  ENDEPIN7:
+    _read:
+      Disabled: [0, "Read: Disabled"]
+      Enabled: [1, "Read: Enabled"]
+    _write:
+      Clear: [1, Disable]
+  EP0DATADONE:
+    _read:
+      Disabled: [0, "Read: Disabled"]
+      Enabled: [1, "Read: Enabled"]
+    _write:
+      Clear: [1, Disable]
+  ENDISOIN:
+    _read:
+      Disabled: [0, "Read: Disabled"]
+      Enabled: [1, "Read: Enabled"]
+    _write:
+      Clear: [1, Disable]
+  ENDEPOUT0:
+    _read:
+      Disabled: [0, "Read: Disabled"]
+      Enabled: [1, "Read: Enabled"]
+    _write:
+      Clear: [1, Disable]
+  ENDEPOUT1:
+    _read:
+      Disabled: [0, "Read: Disabled"]
+      Enabled: [1, "Read: Enabled"]
+    _write:
+      Clear: [1, Disable]
+  ENDEPOUT2:
+    _read:
+      Disabled: [0, "Read: Disabled"]
+      Enabled: [1, "Read: Enabled"]
+    _write:
+      Clear: [1, Disable]
+  ENDEPOUT3:
+    _read:
+      Disabled: [0, "Read: Disabled"]
+      Enabled: [1, "Read: Enabled"]
+    _write:
+      Clear: [1, Disable]
+  ENDEPOUT4:
+    _read:
+      Disabled: [0, "Read: Disabled"]
+      Enabled: [1, "Read: Enabled"]
+    _write:
+      Clear: [1, Disable]
+  ENDEPOUT5:
+    _read:
+      Disabled: [0, "Read: Disabled"]
+      Enabled: [1, "Read: Enabled"]
+    _write:
+      Clear: [1, Disable]
+  ENDEPOUT6:
+    _read:
+      Disabled: [0, "Read: Disabled"]
+      Enabled: [1, "Read: Enabled"]
+    _write:
+      Clear: [1, Disable]
+  ENDEPOUT7:
+    _read:
+      Disabled: [0, "Read: Disabled"]
+      Enabled: [1, "Read: Enabled"]
+    _write:
+      Clear: [1, Disable]
+  ENDISOOUT:
+    _read:
+      Disabled: [0, "Read: Disabled"]
+      Enabled: [1, "Read: Enabled"]
+    _write:
+      Clear: [1, Disable]
+  SOF:
+    _read:
+      Disabled: [0, "Read: Disabled"]
+      Enabled: [1, "Read: Enabled"]
+    _write:
+      Clear: [1, Disable]
+  USBEVENT:
+    _read:
+      Disabled: [0, "Read: Disabled"]
+      Enabled: [1, "Read: Enabled"]
+    _write:
+      Clear: [1, Disable]
+  EP0SETUP:
+    _read:
+      Disabled: [0, "Read: Disabled"]
+      Enabled: [1, "Read: Enabled"]
+    _write:
+      Clear: [1, Disable]
+  EPDATA:
+    _read:
+      Disabled: [0, "Read: Disabled"]
+      Enabled: [1, "Read: Enabled"]
+    _write:
+      Clear: [1, Disable]
+EVENTCAUSE:
+  ISOOUTCRC:
+    NotDetected: [0, No error detected]
+    Detected: [1, Error detected]
+  SUSPEND:
+    NotDetected: [0, Suspend not detected]
+    Detected: [1, Suspend detected]
+  RESUME:
+    NotDetected: [0, Resume not detected]
+    Detected: [1, Resume detected]
+  USBWUALLOWED:
+    NotAllowed: [0, Wake up not allowed]
+    Allowed: [1, Wake up allowed]
+  READY:
+    NotDetected: [0, USBEVENT was not issued due to USBD peripheral ready]
+    Ready: [1, USBD peripheral is ready]
+EPSTATUS:
+  EPIN0:
+    NoData: [0, EasyDMA registers have not been captured for this endpoint]
+    DataDone: [1, EasyDMA registers have been captured for this endpoint]
+  EPIN1:
+    NoData: [0, EasyDMA registers have not been captured for this endpoint]
+    DataDone: [1, EasyDMA registers have been captured for this endpoint]
+  EPIN2:
+    NoData: [0, EasyDMA registers have not been captured for this endpoint]
+    DataDone: [1, EasyDMA registers have been captured for this endpoint]
+  EPIN3:
+    NoData: [0, EasyDMA registers have not been captured for this endpoint]
+    DataDone: [1, EasyDMA registers have been captured for this endpoint]
+  EPIN4:
+    NoData: [0, EasyDMA registers have not been captured for this endpoint]
+    DataDone: [1, EasyDMA registers have been captured for this endpoint]
+  EPIN5:
+    NoData: [0, EasyDMA registers have not been captured for this endpoint]
+    DataDone: [1, EasyDMA registers have been captured for this endpoint]
+  EPIN6:
+    NoData: [0, EasyDMA registers have not been captured for this endpoint]
+    DataDone: [1, EasyDMA registers have been captured for this endpoint]
+  EPIN7:
+    NoData: [0, EasyDMA registers have not been captured for this endpoint]
+    DataDone: [1, EasyDMA registers have been captured for this endpoint]
+  EPIN8:
+    NoData: [0, EasyDMA registers have not been captured for this endpoint]
+    DataDone: [1, EasyDMA registers have been captured for this endpoint]
+  EPOUT0:
+    NoData: [0, EasyDMA registers have not been captured for this endpoint]
+    DataDone: [1, EasyDMA registers have been captured for this endpoint]
+  EPOUT1:
+    NoData: [0, EasyDMA registers have not been captured for this endpoint]
+    DataDone: [1, EasyDMA registers have been captured for this endpoint]
+  EPOUT2:
+    NoData: [0, EasyDMA registers have not been captured for this endpoint]
+    DataDone: [1, EasyDMA registers have been captured for this endpoint]
+  EPOUT3:
+    NoData: [0, EasyDMA registers have not been captured for this endpoint]
+    DataDone: [1, EasyDMA registers have been captured for this endpoint]
+  EPOUT4:
+    NoData: [0, EasyDMA registers have not been captured for this endpoint]
+    DataDone: [1, EasyDMA registers have been captured for this endpoint]
+  EPOUT5:
+    NoData: [0, EasyDMA registers have not been captured for this endpoint]
+    DataDone: [1, EasyDMA registers have been captured for this endpoint]
+  EPOUT6:
+    NoData: [0, EasyDMA registers have not been captured for this endpoint]
+    DataDone: [1, EasyDMA registers have been captured for this endpoint]
+  EPOUT7:
+    NoData: [0, EasyDMA registers have not been captured for this endpoint]
+    DataDone: [1, EasyDMA registers have been captured for this endpoint]
+  EPOUT8:
+    NoData: [0, EasyDMA registers have not been captured for this endpoint]
+    DataDone: [1, EasyDMA registers have been captured for this endpoint]
+EPDATASTATUS:
+  EPIN1:
+    NotDone: [0, No acknowledged data transfer on this endpoint]
+    DataDone: [1, Acknowledged data transfer on this endpoint has occurred]
+  EPIN2:
+    NotDone: [0, No acknowledged data transfer on this endpoint]
+    DataDone: [1, Acknowledged data transfer on this endpoint has occurred]
+  EPIN3:
+    NotDone: [0, No acknowledged data transfer on this endpoint]
+    DataDone: [1, Acknowledged data transfer on this endpoint has occurred]
+  EPIN4:
+    NotDone: [0, No acknowledged data transfer on this endpoint]
+    DataDone: [1, Acknowledged data transfer on this endpoint has occurred]
+  EPIN5:
+    NotDone: [0, No acknowledged data transfer on this endpoint]
+    DataDone: [1, Acknowledged data transfer on this endpoint has occurred]
+  EPIN6:
+    NotDone: [0, No acknowledged data transfer on this endpoint]
+    DataDone: [1, Acknowledged data transfer on this endpoint has occurred]
+  EPIN7:
+    NotDone: [0, No acknowledged data transfer on this endpoint]
+    DataDone: [1, Acknowledged data transfer on this endpoint has occurred]
+  EPOUT1:
+    NotStarted: [0, No acknowledged data transfer on this endpoint]
+    Started: [1, Acknowledged data transfer on this endpoint has occurred]
+  EPOUT2:
+    NotStarted: [0, No acknowledged data transfer on this endpoint]
+    Started: [1, Acknowledged data transfer on this endpoint has occurred]
+  EPOUT3:
+    NotStarted: [0, No acknowledged data transfer on this endpoint]
+    Started: [1, Acknowledged data transfer on this endpoint has occurred]
+  EPOUT4:
+    NotStarted: [0, No acknowledged data transfer on this endpoint]
+    Started: [1, Acknowledged data transfer on this endpoint has occurred]
+  EPOUT5:
+    NotStarted: [0, No acknowledged data transfer on this endpoint]
+    Started: [1, Acknowledged data transfer on this endpoint has occurred]
+  EPOUT6:
+    NotStarted: [0, No acknowledged data transfer on this endpoint]
+    Started: [1, Acknowledged data transfer on this endpoint has occurred]
+  EPOUT7:
+    NotStarted: [0, No acknowledged data transfer on this endpoint]
+    Started: [1, Acknowledged data transfer on this endpoint has occurred]
+ENABLE:
+  ENABLE:
+    Disabled: [0, USB peripheral is disabled]
+    Enabled: [1, USB peripheral is enabled]
+USBPULLUP:
+  CONNECT:
+    Disabled: [0, Pull-up is disconnected]
+    Enabled: [1, "Pull-up is connected to D+"]
+DPDMVALUE:
+  STATE:
+    Resume: [1, "D+ forced low, D- forced high (K state) for a timing preset in hardware (50 us or 5 ms, depending on bus state)"]
+    J: [2, "D+ forced high, D- forced low (J state)"]
+    K: [4, "D+ forced low, D- forced high (K state)"]
+ISOSPLIT:
+  SPLIT:
+    OneDir: [0, Full buffer dedicated to either ISO IN or OUT]
+    HalfIN: [128, "Lower half for IN, upper half for OUT"]
+ISOINCONFIG:
+  RESPONSE:
+    NoResp: [0, Endpoint does not respond in that case]
+    ZeroData: [1, Endpoint responds with a zero-length data packet in that case]
+_clusters:
+  HALTED:
+    "EPIN[[]%s],EPOUT[[]%s]":
+      GETSTATUS:
+        NotHalted: [0, Endpoint is not halted]
+        Halted: [1, Endpoint is halted]
+  SIZE:
+    ISOOUT:
+      ZERO:
+        Normal: [0, "No zero-length data received, use value in SIZE"]
+        ZeroData: [1, "Zero-length data received, ignore value in SIZE"]

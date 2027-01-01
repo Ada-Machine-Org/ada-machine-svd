@@ -1,0 +1,44 @@
+# SPDX-License-Identifier: BSD-3-Clause
+# Made by tools/import_svd.py. Do not edit: corrections go into patches/.
+_add:
+  _clusters:
+    RXD:
+      description: Unspecified
+      addressOffset: 0x538
+      registers:
+        PTR:
+          description: Receive buffer RAM start address.
+          addressOffset: 0x0
+          resetValue: 0x0
+          fields:
+            PTR: {description: "Receive buffer Data RAM start address. When receiving, words containing samples will be written to this address. This address is a word aligned Data RAM address.", bitOffset: 0, bitWidth: 32}
+    TXD:
+      description: Unspecified
+      addressOffset: 0x540
+      registers:
+        PTR:
+          description: Transmit buffer RAM start address.
+          addressOffset: 0x0
+          resetValue: 0x0
+          fields:
+            PTR: {description: "Transmit buffer Data RAM start address. When transmitting, words containing samples will be fetched from this address. This address is a word aligned Data RAM address.", bitOffset: 0, bitWidth: 32}
+    RXTXD:
+      description: Unspecified
+      addressOffset: 0x550
+      registers:
+        MAXCNT:
+          description: Size of RXD and TXD buffers.
+          addressOffset: 0x0
+          resetValue: 0x0
+          fields:
+            MAXCNT: {description: Size of RXD and TXD buffers in number of 32 bit words., bitOffset: 0, bitWidth: 14}
+  ENABLE:
+    description: Enable I2S module.
+    addressOffset: 0x500
+    resetValue: 0x0
+    fields:
+      ENABLE: {description: Enable I2S module., bitOffset: 0, bitWidth: 1}
+ENABLE:
+  ENABLE:
+    Disabled: [0, Disable]
+    Enabled: [1, Enable]

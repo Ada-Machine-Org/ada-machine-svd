@@ -1,0 +1,132 @@
+# SPDX-License-Identifier: BSD-3-Clause
+# Made by tools/import_svd.py. Do not edit: corrections go into patches/.
+_add:
+  _clusters:
+    SAMPLE:
+      description: Unspecified
+      addressOffset: 0x560
+      registers:
+        PTR:
+          description: RAM address pointer to write samples to with EasyDMA
+          addressOffset: 0x0
+          fields:
+            SAMPLEPTR: {description: Address to write PDM samples to over DMA, bitOffset: 0, bitWidth: 32}
+        MAXCNT:
+          description: Number of samples to allocate memory for in EasyDMA mode
+          addressOffset: 0x4
+          fields:
+            BUFFSIZE: {description: Length of DMA RAM allocation in number of samples, bitOffset: 0, bitWidth: 15}
+  TASKS_START:
+    description: Starts continuous PDM transfer
+    addressOffset: 0x0
+    access: write-only
+    fields:
+      TASKS_START: {description: Starts continuous PDM transfer, bitOffset: 0, bitWidth: 1}
+  TASKS_STOP:
+    description: Stops PDM transfer
+    addressOffset: 0x4
+    access: write-only
+    fields:
+      TASKS_STOP: {description: Stops PDM transfer, bitOffset: 0, bitWidth: 1}
+  EVENTS_STARTED:
+    description: PDM transfer has started
+    addressOffset: 0x100
+    fields:
+      EVENTS_STARTED: {description: PDM transfer has started, bitOffset: 0, bitWidth: 1}
+  EVENTS_STOPPED:
+    description: PDM transfer has finished
+    addressOffset: 0x104
+    fields:
+      EVENTS_STOPPED: {description: PDM transfer has finished, bitOffset: 0, bitWidth: 1}
+  EVENTS_END:
+    description: The PDM has written the last sample specified by SAMPLE.MAXCNT (or the last sample after a STOP task has been received) to Data RAM
+    addressOffset: 0x108
+    fields:
+      EVENTS_END: {description: The PDM has written the last sample specified by SAMPLE.MAXCNT (or the last sample after a STOP task has been received) to Data RAM, bitOffset: 0, bitWidth: 1}
+  INTEN:
+    description: Enable or disable interrupt
+    addressOffset: 0x300
+    fields:
+      STARTED: {description: Enable or disable interrupt for event STARTED, bitOffset: 0, bitWidth: 1}
+      STOPPED: {description: Enable or disable interrupt for event STOPPED, bitOffset: 1, bitWidth: 1}
+      END: {description: Enable or disable interrupt for event END, bitOffset: 2, bitWidth: 1}
+  INTENSET:
+    description: Enable interrupt
+    addressOffset: 0x304
+    fields:
+      STARTED: {description: "Write '1' to enable interrupt for event STARTED", bitOffset: 0, bitWidth: 1}
+      STOPPED: {description: "Write '1' to enable interrupt for event STOPPED", bitOffset: 1, bitWidth: 1}
+      END: {description: "Write '1' to enable interrupt for event END", bitOffset: 2, bitWidth: 1}
+  INTENCLR:
+    description: Disable interrupt
+    addressOffset: 0x308
+    fields:
+      STARTED: {description: "Write '1' to disable interrupt for event STARTED", bitOffset: 0, bitWidth: 1}
+      STOPPED: {description: "Write '1' to disable interrupt for event STOPPED", bitOffset: 1, bitWidth: 1}
+      END: {description: "Write '1' to disable interrupt for event END", bitOffset: 2, bitWidth: 1}
+TASKS_START:
+  TASKS_START:
+    Trigger: [1, Trigger task]
+TASKS_STOP:
+  TASKS_STOP:
+    Trigger: [1, Trigger task]
+EVENTS_STARTED:
+  EVENTS_STARTED:
+    NotGenerated: [0, Event not generated]
+    Generated: [1, Event generated]
+EVENTS_STOPPED:
+  EVENTS_STOPPED:
+    NotGenerated: [0, Event not generated]
+    Generated: [1, Event generated]
+EVENTS_END:
+  EVENTS_END:
+    NotGenerated: [0, Event not generated]
+    Generated: [1, Event generated]
+INTEN:
+  STARTED:
+    Disabled: [0, Disable]
+    Enabled: [1, Enable]
+  STOPPED:
+    Disabled: [0, Disable]
+    Enabled: [1, Enable]
+  END:
+    Disabled: [0, Disable]
+    Enabled: [1, Enable]
+INTENSET:
+  STARTED:
+    _read:
+      Disabled: [0, "Read: Disabled"]
+      Enabled: [1, "Read: Enabled"]
+    _write:
+      Set: [1, Enable]
+  STOPPED:
+    _read:
+      Disabled: [0, "Read: Disabled"]
+      Enabled: [1, "Read: Enabled"]
+    _write:
+      Set: [1, Enable]
+  END:
+    _read:
+      Disabled: [0, "Read: Disabled"]
+      Enabled: [1, "Read: Enabled"]
+    _write:
+      Set: [1, Enable]
+INTENCLR:
+  STARTED:
+    _read:
+      Disabled: [0, "Read: Disabled"]
+      Enabled: [1, "Read: Enabled"]
+    _write:
+      Clear: [1, Disable]
+  STOPPED:
+    _read:
+      Disabled: [0, "Read: Disabled"]
+      Enabled: [1, "Read: Enabled"]
+    _write:
+      Clear: [1, Disable]
+  END:
+    _read:
+      Disabled: [0, "Read: Disabled"]
+      Enabled: [1, "Read: Enabled"]
+    _write:
+      Clear: [1, Disable]

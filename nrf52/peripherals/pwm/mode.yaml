@@ -1,0 +1,102 @@
+# SPDX-License-Identifier: BSD-3-Clause
+# Made by tools/import_svd.py. Do not edit: corrections go into patches/.
+_add:
+  _clusters:
+    SEQ[%s]:
+      description: Unspecified
+      addressOffset: 0x520
+      dim: 2
+      dimIncrement: 0x20
+      registers:
+        PTR:
+          description: "Description cluster: Beginning address in RAM of this sequence"
+          addressOffset: 0x0
+          resetValue: 0x0
+          fields:
+            PTR: {description: Beginning address in RAM of this sequence, bitOffset: 0, bitWidth: 32}
+        CNT:
+          description: "Description cluster: Number of values (duty cycles) in this sequence"
+          addressOffset: 0x4
+          resetValue: 0x0
+          fields:
+            CNT: {description: Number of values (duty cycles) in this sequence, bitOffset: 0, bitWidth: 15}
+        REFRESH:
+          description: "Description cluster: Number of additional PWM periods between samples loaded into compare register"
+          addressOffset: 0x8
+          resetValue: 0x1
+          fields:
+            CNT: {description: "Number of additional PWM periods between samples loaded into compare register (load every REFRESH.CNT+1 PWM periods)", bitOffset: 0, bitWidth: 24}
+        ENDDELAY:
+          description: "Description cluster: Time added after the sequence"
+          addressOffset: 0xc
+          resetValue: 0x0
+          fields:
+            CNT: {description: Time added after the sequence in PWM periods, bitOffset: 0, bitWidth: 24}
+    PSEL:
+      description: Unspecified
+      addressOffset: 0x560
+      registers:
+        OUT[%s]:
+          dim: 4
+          dimIncrement: 0x4
+          description: "Description collection: Output pin select for PWM channel n"
+          addressOffset: 0x0
+          resetValue: 0xffffffff
+          fields:
+            PIN: {description: Pin number, bitOffset: 0, bitWidth: 5}
+            PORT: {description: Port number, bitOffset: 5, bitWidth: 1}
+            CONNECT: {description: Connection, bitOffset: 31, bitWidth: 1}
+  MODE:
+    description: Selects operating mode of the wave counter
+    addressOffset: 0x504
+    resetValue: 0x0
+    fields:
+      UPDOWN: {description: Selects up mode or up-and-down mode for the counter, bitOffset: 0, bitWidth: 1}
+  COUNTERTOP:
+    description: Value up to which the pulse generator counter counts
+    addressOffset: 0x508
+    resetValue: 0x3ff
+    fields:
+      COUNTERTOP: {description: "Value up to which the pulse generator counter counts. This register is ignored when DECODER.MODE=WaveForm and only values from RAM are used.", bitOffset: 0, bitWidth: 15}
+  PRESCALER:
+    description: Configuration for PWM_CLK
+    addressOffset: 0x50c
+    resetValue: 0x0
+    fields:
+      PRESCALER: {description: Prescaler of PWM_CLK, bitOffset: 0, bitWidth: 3}
+  LOOP:
+    description: Number of playbacks of a loop
+    addressOffset: 0x514
+    resetValue: 0x0
+    fields:
+      CNT: {description: Number of playbacks of pattern cycles, bitOffset: 0, bitWidth: 16}
+MODE:
+  UPDOWN:
+    Up: [0, "Up counter, edge-aligned PWM duty cycle"]
+    UpAndDown: [1, "Up and down counter, center-aligned PWM duty cycle"]
+PRESCALER:
+  PRESCALER:
+    DIV_1: [0, Divide by 1 (16 MHz)]
+    DIV_2: [1, Divide by 2 (8 MHz)]
+    DIV_4: [2, Divide by 4 (4 MHz)]
+    DIV_8: [3, Divide by 8 (2 MHz)]
+    DIV_16: [4, Divide by 16 (1 MHz)]
+    DIV_32: [5, Divide by 32 (500 kHz)]
+    DIV_64: [6, Divide by 64 (250 kHz)]
+    DIV_128: [7, Divide by 128 (125 kHz)]
+LOOP:
+  CNT:
+    Disabled: [0, Looping disabled (stop at the end of the sequence)]
+_clusters:
+  "SEQ[[]%s]":
+    CNT:
+      CNT:
+        Disabled: [0, "Sequence is disabled, and shall not be started as it is empty"]
+    REFRESH:
+      CNT:
+        Continuous: [0, Update every PWM period]
+  PSEL:
+    "OUT[[]%s]":
+      CONNECT:
+        Disconnected: [1, Disconnect]
+        Connected: [0, Connect]

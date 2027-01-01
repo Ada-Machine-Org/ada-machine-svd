@@ -1,0 +1,685 @@
+# SPDX-License-Identifier: BSD-3-Clause
+# Made by tools/import_svd.py. Do not edit: corrections go into patches/.
+_svd: ../device.svd
+_modify:
+  name: nrf52840
+  series: nrf52
+  version: "1"
+  description: nRF52840 reference description for radio MCU with ARM 32-bit Cortex-M4 Microcontroller
+  cpu: {name: CM4, revision: r0p1, endian: little, mpuPresent: true, fpuPresent: true, nvicPrioBits: 3, vendorSystickConfig: false, deviceNumInterrupts: 112, sauNumRegions: 0}
+_add:
+  FICR: {description: Factory information configuration registers, groupName: FICR, baseAddress: 0x10000000, addressBlock: {offset: 0x0, size: 0x1000, usage: registers}}
+  UICR: {description: User information configuration registers, groupName: UICR, baseAddress: 0x10001000, addressBlock: {offset: 0x0, size: 0x1000, usage: registers}}
+  APPROTECT: {description: Access Port Protection, groupName: APPROTECT, baseAddress: 0x40000000, addressBlock: {offset: 0x0, size: 0x1000, usage: registers}}
+  CLOCK:
+    description: Clock control
+    groupName: CLOCK
+    baseAddress: 0x40000000
+    addressBlock: {offset: 0x0, size: 0x1000, usage: registers}
+    interrupts:
+      CLOCK_POWER: {value: 0}
+  POWER:
+    description: Power control
+    groupName: POWER
+    baseAddress: 0x40000000
+    addressBlock: {offset: 0x0, size: 0x1000, usage: registers}
+    interrupts:
+      CLOCK_POWER: {value: 0}
+  P0: {description: GPIO Port 0, groupName: GPIO, baseAddress: 0x50000000, addressBlock: {offset: 0x0, size: 0x1000, usage: registers}}
+  P1: {description: GPIO Port 1, groupName: GPIO, derivedFrom: P0, baseAddress: 0x50000300}
+  RADIO:
+    description: "2.4 GHz radio"
+    groupName: RADIO
+    baseAddress: 0x40001000
+    addressBlock: {offset: 0x0, size: 0x1000, usage: registers}
+    interrupts:
+      RADIO: {value: 1}
+  UART0:
+    description: Universal Asynchronous Receiver/Transmitter
+    groupName: UART
+    baseAddress: 0x40002000
+    addressBlock: {offset: 0x0, size: 0x1000, usage: registers}
+    interrupts:
+      UART0_UARTE0: {value: 2}
+  UARTE0:
+    description: UART with EasyDMA 0
+    groupName: UARTE
+    baseAddress: 0x40002000
+    addressBlock: {offset: 0x0, size: 0x1000, usage: registers}
+    interrupts:
+      UART0_UARTE0: {value: 2}
+  SPI0:
+    description: Serial Peripheral Interface 0
+    groupName: SPI
+    baseAddress: 0x40003000
+    addressBlock: {offset: 0x0, size: 0x1000, usage: registers}
+    interrupts:
+      SPI0_SPIM0_SPIS0_TWI0_TWIM0_TWIS0: {value: 3}
+  SPIM0:
+    description: Serial Peripheral Interface Master with EasyDMA 0
+    groupName: SPIM
+    baseAddress: 0x40003000
+    addressBlock: {offset: 0x0, size: 0x1000, usage: registers}
+    interrupts:
+      SPI0_SPIM0_SPIS0_TWI0_TWIM0_TWIS0: {value: 3}
+  SPIS0:
+    description: SPI Slave 0
+    groupName: SPIS
+    baseAddress: 0x40003000
+    addressBlock: {offset: 0x0, size: 0x1000, usage: registers}
+    interrupts:
+      SPI0_SPIM0_SPIS0_TWI0_TWIM0_TWIS0: {value: 3}
+  TWI0:
+    description: I2C compatible Two-Wire Interface 0
+    groupName: TWI
+    baseAddress: 0x40003000
+    addressBlock: {offset: 0x0, size: 0x1000, usage: registers}
+    interrupts:
+      SPI0_SPIM0_SPIS0_TWI0_TWIM0_TWIS0: {value: 3}
+  TWIM0:
+    description: I2C compatible Two-Wire Master Interface with EasyDMA 0
+    groupName: TWIM
+    baseAddress: 0x40003000
+    addressBlock: {offset: 0x0, size: 0x1000, usage: registers}
+    interrupts:
+      SPI0_SPIM0_SPIS0_TWI0_TWIM0_TWIS0: {value: 3}
+  TWIS0:
+    description: I2C compatible Two-Wire Slave Interface with EasyDMA 0
+    groupName: TWIS
+    baseAddress: 0x40003000
+    addressBlock: {offset: 0x0, size: 0x1000, usage: registers}
+    interrupts:
+      SPI0_SPIM0_SPIS0_TWI0_TWIM0_TWIS0: {value: 3}
+  SPI1:
+    description: Serial Peripheral Interface 1
+    groupName: SPI
+    derivedFrom: SPI0
+    baseAddress: 0x40004000
+    interrupts:
+      SPI1_SPIM1_SPIS1_TWI1_TWIM1_TWIS1: {value: 4}
+  SPIM1:
+    description: Serial Peripheral Interface Master with EasyDMA 1
+    groupName: SPIM
+    derivedFrom: SPIM0
+    baseAddress: 0x40004000
+    interrupts:
+      SPI1_SPIM1_SPIS1_TWI1_TWIM1_TWIS1: {value: 4}
+  SPIS1:
+    description: SPI Slave 1
+    groupName: SPIS
+    derivedFrom: SPIS0
+    baseAddress: 0x40004000
+    interrupts:
+      SPI1_SPIM1_SPIS1_TWI1_TWIM1_TWIS1: {value: 4}
+  TWI1:
+    description: I2C compatible Two-Wire Interface 1
+    groupName: TWI
+    derivedFrom: TWI0
+    baseAddress: 0x40004000
+    interrupts:
+      SPI1_SPIM1_SPIS1_TWI1_TWIM1_TWIS1: {value: 4}
+  TWIM1:
+    description: I2C compatible Two-Wire Master Interface with EasyDMA 1
+    groupName: TWIM
+    derivedFrom: TWIM0
+    baseAddress: 0x40004000
+    interrupts:
+      SPI1_SPIM1_SPIS1_TWI1_TWIM1_TWIS1: {value: 4}
+  TWIS1:
+    description: I2C compatible Two-Wire Slave Interface with EasyDMA 1
+    groupName: TWIS
+    derivedFrom: TWIS0
+    baseAddress: 0x40004000
+    interrupts:
+      SPI1_SPIM1_SPIS1_TWI1_TWIM1_TWIS1: {value: 4}
+  NFCT:
+    description: NFC-A compatible radio
+    groupName: NFCT
+    baseAddress: 0x40005000
+    addressBlock: {offset: 0x0, size: 0x1000, usage: registers}
+    interrupts:
+      NFCT: {value: 5}
+  GPIOTE:
+    description: GPIO Tasks and Events
+    groupName: GPIOTE
+    baseAddress: 0x40006000
+    addressBlock: {offset: 0x0, size: 0x1000, usage: registers}
+    interrupts:
+      GPIOTE: {value: 6}
+  SAADC:
+    description: Successive approximation register (SAR) analog-to-digital converter
+    groupName: SAADC
+    baseAddress: 0x40007000
+    addressBlock: {offset: 0x0, size: 0x1000, usage: registers}
+    interrupts:
+      SAADC: {value: 7}
+  TIMER0:
+    description: Timer/Counter 0
+    groupName: TIMER
+    baseAddress: 0x40008000
+    addressBlock: {offset: 0x0, size: 0x1000, usage: registers}
+    interrupts:
+      TIMER0: {value: 8}
+  TIMER1:
+    description: Timer/Counter 1
+    groupName: TIMER
+    derivedFrom: TIMER0
+    baseAddress: 0x40009000
+    interrupts:
+      TIMER1: {value: 9}
+  TIMER2:
+    description: Timer/Counter 2
+    groupName: TIMER
+    derivedFrom: TIMER0
+    baseAddress: 0x4000a000
+    interrupts:
+      TIMER2: {value: 10}
+  RTC0:
+    description: Real time counter 0
+    groupName: RTC
+    baseAddress: 0x4000b000
+    addressBlock: {offset: 0x0, size: 0x1000, usage: registers}
+    interrupts:
+      RTC0: {value: 11}
+  TEMP:
+    description: Temperature Sensor
+    groupName: TEMP
+    baseAddress: 0x4000c000
+    addressBlock: {offset: 0x0, size: 0x1000, usage: registers}
+    interrupts:
+      TEMP: {value: 12}
+  RNG:
+    description: Random Number Generator
+    groupName: RNG
+    baseAddress: 0x4000d000
+    addressBlock: {offset: 0x0, size: 0x1000, usage: registers}
+    interrupts:
+      RNG: {value: 13}
+  ECB:
+    description: AES ECB Mode Encryption
+    groupName: ECB
+    baseAddress: 0x4000e000
+    addressBlock: {offset: 0x0, size: 0x1000, usage: registers}
+    interrupts:
+      ECB: {value: 14}
+  AAR:
+    description: Accelerated Address Resolver
+    groupName: AAR
+    baseAddress: 0x4000f000
+    addressBlock: {offset: 0x0, size: 0x1000, usage: registers}
+    interrupts:
+      AAR_CCM: {value: 15}
+  CCM:
+    description: AES CCM mode encryption
+    groupName: CCM
+    baseAddress: 0x4000f000
+    addressBlock: {offset: 0x0, size: 0x1000, usage: registers}
+    interrupts:
+      AAR_CCM: {value: 15}
+  WDT:
+    description: Watchdog Timer
+    groupName: WDT
+    baseAddress: 0x40010000
+    addressBlock: {offset: 0x0, size: 0x1000, usage: registers}
+    interrupts:
+      WDT: {value: 16}
+  RTC1:
+    description: Real time counter 1
+    groupName: RTC
+    derivedFrom: RTC0
+    baseAddress: 0x40011000
+    interrupts:
+      RTC1: {value: 17}
+  QDEC:
+    description: Quadrature Decoder
+    groupName: QDEC
+    baseAddress: 0x40012000
+    addressBlock: {offset: 0x0, size: 0x1000, usage: registers}
+    interrupts:
+      QDEC: {value: 18}
+  COMP:
+    description: Comparator
+    groupName: COMP
+    baseAddress: 0x40013000
+    addressBlock: {offset: 0x0, size: 0x1000, usage: registers}
+    interrupts:
+      COMP_LPCOMP: {value: 19}
+  LPCOMP:
+    description: Low-power comparator
+    groupName: LPCOMP
+    baseAddress: 0x40013000
+    addressBlock: {offset: 0x0, size: 0x1000, usage: registers}
+    interrupts:
+      COMP_LPCOMP: {value: 19}
+  EGU0:
+    description: Event generator unit 0
+    groupName: EGU
+    baseAddress: 0x40014000
+    addressBlock: {offset: 0x0, size: 0x1000, usage: registers}
+    interrupts:
+      EGU0_SWI0: {value: 20}
+  SWI0:
+    description: Software interrupt 0
+    groupName: SWI
+    baseAddress: 0x40014000
+    addressBlock: {offset: 0x0, size: 0x1000, usage: registers}
+    interrupts:
+      EGU0_SWI0: {value: 20}
+  EGU1:
+    description: Event generator unit 1
+    groupName: EGU
+    derivedFrom: EGU0
+    baseAddress: 0x40015000
+    interrupts:
+      EGU1_SWI1: {value: 21}
+  SWI1:
+    description: Software interrupt 1
+    groupName: SWI
+    derivedFrom: SWI0
+    baseAddress: 0x40015000
+    interrupts:
+      EGU1_SWI1: {value: 21}
+  EGU2:
+    description: Event generator unit 2
+    groupName: EGU
+    derivedFrom: EGU0
+    baseAddress: 0x40016000
+    interrupts:
+      EGU2_SWI2: {value: 22}
+  SWI2:
+    description: Software interrupt 2
+    groupName: SWI
+    derivedFrom: SWI0
+    baseAddress: 0x40016000
+    interrupts:
+      EGU2_SWI2: {value: 22}
+  EGU3:
+    description: Event generator unit 3
+    groupName: EGU
+    derivedFrom: EGU0
+    baseAddress: 0x40017000
+    interrupts:
+      EGU3_SWI3: {value: 23}
+  SWI3:
+    description: Software interrupt 3
+    groupName: SWI
+    derivedFrom: SWI0
+    baseAddress: 0x40017000
+    interrupts:
+      EGU3_SWI3: {value: 23}
+  EGU4:
+    description: Event generator unit 4
+    groupName: EGU
+    derivedFrom: EGU0
+    baseAddress: 0x40018000
+    interrupts:
+      EGU4_SWI4: {value: 24}
+  SWI4:
+    description: Software interrupt 4
+    groupName: SWI
+    derivedFrom: SWI0
+    baseAddress: 0x40018000
+    interrupts:
+      EGU4_SWI4: {value: 24}
+  EGU5:
+    description: Event generator unit 5
+    groupName: EGU
+    derivedFrom: EGU0
+    baseAddress: 0x40019000
+    interrupts:
+      EGU5_SWI5: {value: 25}
+  SWI5:
+    description: Software interrupt 5
+    groupName: SWI
+    derivedFrom: SWI0
+    baseAddress: 0x40019000
+    interrupts:
+      EGU5_SWI5: {value: 25}
+  TIMER3:
+    description: Timer/Counter 3
+    groupName: TIMER
+    derivedFrom: TIMER0
+    baseAddress: 0x4001a000
+    interrupts:
+      TIMER3: {value: 26}
+  TIMER4:
+    description: Timer/Counter 4
+    groupName: TIMER
+    derivedFrom: TIMER0
+    baseAddress: 0x4001b000
+    interrupts:
+      TIMER4: {value: 27}
+  PWM0:
+    description: Pulse width modulation unit 0
+    groupName: PWM
+    baseAddress: 0x4001c000
+    addressBlock: {offset: 0x0, size: 0x1000, usage: registers}
+    interrupts:
+      PWM0: {value: 28}
+  PDM:
+    description: Pulse Density Modulation (Digital Microphone) Interface
+    groupName: PDM
+    baseAddress: 0x4001d000
+    addressBlock: {offset: 0x0, size: 0x1000, usage: registers}
+    interrupts:
+      PDM: {value: 29}
+  ACL: {description: Access control lists, groupName: ACL, baseAddress: 0x4001e000, addressBlock: {offset: 0x0, size: 0x1000, usage: registers}}
+  NVMC: {description: Non Volatile Memory Controller, groupName: NVMC, baseAddress: 0x4001e000, addressBlock: {offset: 0x0, size: 0x1000, usage: registers}}
+  PPI: {description: Programmable Peripheral Interconnect, groupName: PPI, baseAddress: 0x4001f000, addressBlock: {offset: 0x0, size: 0x1000, usage: registers}}
+  MWU:
+    description: Memory Watch Unit
+    groupName: MWU
+    baseAddress: 0x40020000
+    addressBlock: {offset: 0x0, size: 0x1000, usage: registers}
+    interrupts:
+      MWU: {value: 32}
+  PWM1:
+    description: Pulse width modulation unit 1
+    groupName: PWM
+    derivedFrom: PWM0
+    baseAddress: 0x40021000
+    interrupts:
+      PWM1: {value: 33}
+  PWM2:
+    description: Pulse width modulation unit 2
+    groupName: PWM
+    derivedFrom: PWM0
+    baseAddress: 0x40022000
+    interrupts:
+      PWM2: {value: 34}
+  SPI2:
+    description: Serial Peripheral Interface 2
+    groupName: SPI
+    derivedFrom: SPI0
+    baseAddress: 0x40023000
+    interrupts:
+      SPI2_SPIM2_SPIS2: {value: 35}
+  SPIM2:
+    description: Serial Peripheral Interface Master with EasyDMA 2
+    groupName: SPIM
+    derivedFrom: SPIM0
+    baseAddress: 0x40023000
+    interrupts:
+      SPI2_SPIM2_SPIS2: {value: 35}
+  SPIS2:
+    description: SPI Slave 2
+    groupName: SPIS
+    derivedFrom: SPIS0
+    baseAddress: 0x40023000
+    interrupts:
+      SPI2_SPIM2_SPIS2: {value: 35}
+  RTC2:
+    description: Real time counter 2
+    groupName: RTC
+    derivedFrom: RTC0
+    baseAddress: 0x40024000
+    interrupts:
+      RTC2: {value: 36}
+  I2S:
+    description: Inter-IC Sound
+    groupName: I2S
+    baseAddress: 0x40025000
+    addressBlock: {offset: 0x0, size: 0x1000, usage: registers}
+    interrupts:
+      I2S: {value: 37}
+  FPU:
+    description: FPU
+    groupName: FPU
+    baseAddress: 0x40026000
+    addressBlock: {offset: 0x0, size: 0x1000, usage: registers}
+    interrupts:
+      FPU: {value: 38}
+  USBD:
+    description: Universal serial bus device
+    groupName: USBD
+    baseAddress: 0x40027000
+    addressBlock: {offset: 0x0, size: 0x1000, usage: registers}
+    interrupts:
+      USBD: {value: 39}
+  UARTE1:
+    description: UART with EasyDMA 1
+    groupName: UARTE
+    derivedFrom: UARTE0
+    baseAddress: 0x40028000
+    interrupts:
+      UARTE1: {value: 40}
+  QSPI:
+    description: External flash interface
+    groupName: QSPI
+    baseAddress: 0x40029000
+    addressBlock: {offset: 0x0, size: 0x1000, usage: registers}
+    interrupts:
+      QSPI: {value: 41}
+  CRYPTOCELL:
+    description: CRYPTOCELL register interface
+    groupName: CRYPTOCELL
+    baseAddress: 0x5002a000
+    addressBlock: {offset: 0x0, size: 0x1000, usage: registers}
+    interrupts:
+      CRYPTOCELL: {value: 42}
+  CC_AES: {description: CRYPTOCELL AES engine, groupName: CC_AES, baseAddress: 0x5002b000, addressBlock: {offset: 0x0, size: 0x1000, usage: registers}}
+  CC_CHACHA: {description: CRYPTOCELL CHACHA engine, groupName: CC_CHACHA, baseAddress: 0x5002b000, addressBlock: {offset: 0x0, size: 0x1000, usage: registers}}
+  CC_CTL: {description: CRYPTOCELL CTL interface, groupName: CC_CTL, baseAddress: 0x5002b000, addressBlock: {offset: 0x0, size: 0x1000, usage: registers}}
+  CC_DIN: {description: CRYPTOCELL Data IN interface, groupName: CC_DIN, baseAddress: 0x5002b000, addressBlock: {offset: 0x0, size: 0x1000, usage: registers}}
+  CC_DOUT: {description: CRYPTOCELL Data OUT interface, groupName: CC_DOUT, baseAddress: 0x5002b000, addressBlock: {offset: 0x0, size: 0x1000, usage: registers}}
+  CC_HASH: {description: CRYPTOCELL HASH engine, groupName: CC_HASH, baseAddress: 0x5002b000, addressBlock: {offset: 0x0, size: 0x1000, usage: registers}}
+  CC_HOST_RGF: {description: CRYPTOCELL HOST register interface, groupName: CC_HOST_RGF, baseAddress: 0x5002b000, addressBlock: {offset: 0x0, size: 0x1000, usage: registers}}
+  CC_MISC: {description: CRYPTOCELL MISC interface, groupName: CC_MISC, baseAddress: 0x5002b000, addressBlock: {offset: 0x0, size: 0x1000, usage: registers}}
+  CC_PKA: {description: CRYPTOCELL PKA engine, groupName: CC_PKA, baseAddress: 0x5002b000, addressBlock: {offset: 0x0, size: 0x1000, usage: registers}}
+  CC_RNG: {description: CRYPTOCELL RNG engine, groupName: CC_RNG, baseAddress: 0x5002b000, addressBlock: {offset: 0x0, size: 0x1000, usage: registers}}
+  CC_RNG_SRAM: {description: CRYPTOCELL RNG SRAM interface, groupName: CC_RNG_SRAM, baseAddress: 0x5002b000, addressBlock: {offset: 0x0, size: 0x1000, usage: registers}}
+  PWM3:
+    description: Pulse width modulation unit 3
+    groupName: PWM
+    derivedFrom: PWM0
+    baseAddress: 0x4002d000
+    interrupts:
+      PWM3: {value: 45}
+  SPIM3:
+    description: Serial Peripheral Interface Master with EasyDMA 3
+    groupName: SPIM
+    derivedFrom: SPIM0
+    baseAddress: 0x4002f000
+    interrupts:
+      SPIM3: {value: 47}
+FICR:
+  _include:
+    - ../peripherals/ficr/codepagesize.yaml
+    - ../peripherals/ficr/er-nrf52833.yaml
+    - ../peripherals/ficr/info-nrf52840.yaml
+UICR:
+  _include:
+    - ../peripherals/uicr/nrfhw.yaml
+    - ../peripherals/uicr/nrffw-nrf52833.yaml
+APPROTECT:
+  _include:
+    - ../peripherals/approtect/disable.yaml
+    - ../peripherals/approtect/forceprotect-nrf52833.yaml
+CLOCK:
+  _include:
+    - ../peripherals/clock/traceconfig.yaml
+    - ../peripherals/clock/tasks_hfclkstart-nrf52840.yaml
+POWER:
+  _include:
+    - ../peripherals/power/ramstatus.yaml
+    - ../peripherals/power/usbregstatus.yaml
+    - ../peripherals/power/tasks_constlat-nrf52840.yaml
+P0:
+  _include:
+    - ../peripherals/gpio/pin_cnf.yaml
+    - ../peripherals/gpio/out-nrf52840.yaml
+RADIO:
+  _include:
+    - ../peripherals/radio/frequency.yaml
+    - ../peripherals/radio/crcpoly.yaml
+    - ../peripherals/radio/packetptr.yaml
+    - ../peripherals/radio/tasks_txen-nrf52840.yaml
+UART0:
+  _include:
+    - ../peripherals/uart/psel.yaml
+    - ../peripherals/uart/tasks_startrx-nrf52840.yaml
+UARTE0:
+  _include:
+    - ../peripherals/uarte/psel.yaml
+    - ../peripherals/uarte/tasks_startrx-nrf52840.yaml
+SPI0:
+  _include:
+    - ../peripherals/spi/psel-nrf52833.yaml
+    - ../peripherals/spi/events_ready-nrf52840.yaml
+SPIM0:
+  _include:
+    - ../peripherals/spim/stallstat.yaml
+    - ../peripherals/spim/tasks_start-nrf52840.yaml
+SPIS0:
+  _include:
+    - ../peripherals/spis/semstat.yaml
+    - ../peripherals/spis/psel-nrf52833.yaml
+    - ../peripherals/spis/tasks_acquire-nrf52840.yaml
+TWI0:
+  _include:
+    - ../peripherals/twi/psel.yaml
+    - ../peripherals/twi/tasks_startrx-nrf52840.yaml
+TWIM0:
+  _include:
+    - ../peripherals/twim/psel.yaml
+    - ../peripherals/twim/tasks_startrx-nrf52840.yaml
+TWIS0:
+  _include:
+    - ../peripherals/twis/config.yaml
+    - ../peripherals/twis/psel.yaml
+    - ../peripherals/twis/tasks_stop-nrf52840.yaml
+NFCT:
+  _include:
+    - ../peripherals/nfct/framedelaymin.yaml
+    - ../peripherals/nfct/sleepstate.yaml
+    - ../peripherals/nfct/tasks_activate-nrf52840.yaml
+GPIOTE:
+  _include:
+    - ../peripherals/gpiote/tasks_out-nrf52840.yaml
+SAADC:
+  _include:
+    - ../peripherals/saadc/ch.yaml
+    - ../peripherals/saadc/tasks_start-nrf52840.yaml
+TIMER0:
+  _include:
+    - ../peripherals/timer/prescaler.yaml
+    - ../peripherals/timer/tasks_start-nrf52840.yaml
+RTC0:
+  _include:
+    - ../peripherals/rtc/tasks_start-nrf52840.yaml
+TEMP:
+  _include:
+    - ../peripherals/temp/a0-nrf52833.yaml
+    - ../peripherals/temp/tasks_start-nrf52840.yaml
+RNG:
+  _include:
+    - ../peripherals/rng/tasks_start-nrf52840.yaml
+ECB:
+  _include:
+    - ../peripherals/ecb/tasks_startecb-nrf52840.yaml
+AAR:
+  _include:
+    - ../peripherals/aar/nirk-nrf52833.yaml
+    - ../peripherals/aar/tasks_start-nrf52840.yaml
+CCM:
+  _include:
+    - ../peripherals/ccm/mode.yaml
+    - ../peripherals/ccm/tasks_ksgen-nrf52840.yaml
+WDT:
+  _include:
+    - ../peripherals/wdt/crv.yaml
+    - ../peripherals/wdt/tasks_start-nrf52840.yaml
+QDEC:
+  _include:
+    - ../peripherals/qdec/ledpre.yaml
+    - ../peripherals/qdec/psel.yaml
+    - ../peripherals/qdec/tasks_start-nrf52840.yaml
+COMP:
+  _include:
+    - ../peripherals/comp/th.yaml
+    - ../peripherals/comp/refsel-nrf52833.yaml
+    - ../peripherals/comp/tasks_start-nrf52840.yaml
+LPCOMP:
+  _include:
+    - ../peripherals/lpcomp/refsel.yaml
+    - ../peripherals/lpcomp/tasks_start-nrf52840.yaml
+EGU0:
+  _include:
+    - ../peripherals/egu/tasks_trigger-nrf52840.yaml
+SWI0:
+  _include:
+    - ../peripherals/swi/unused.yaml
+PWM0:
+  _include:
+    - ../peripherals/pwm/enable.yaml
+    - ../peripherals/pwm/mode.yaml
+    - ../peripherals/pwm/tasks_stop-nrf52840.yaml
+PDM:
+  _include:
+    - ../peripherals/pdm/enable.yaml
+    - ../peripherals/pdm/pdmclkctrl-nrf52833.yaml
+    - ../peripherals/pdm/tasks_start-nrf52840.yaml
+ACL:
+  _include:
+    - ../peripherals/acl/acl.yaml
+NVMC:
+  _include:
+    - ../peripherals/nvmc/ready-nrf52833.yaml
+    - ../peripherals/nvmc/config-nrf52840.yaml
+PPI:
+  _include:
+    - ../peripherals/ppi/tasks_chg-nrf52840.yaml
+MWU:
+  _include:
+    - ../peripherals/mwu/events_region-nrf52840.yaml
+I2S:
+  _include:
+    - ../peripherals/i2s/enable.yaml
+    - ../peripherals/i2s/config.yaml
+    - ../peripherals/i2s/tasks_start-nrf52840.yaml
+FPU:
+  _include:
+    - ../peripherals/fpu/unused.yaml
+USBD:
+  _include:
+    - ../peripherals/usbd/bmrequesttype.yaml
+    - ../peripherals/usbd/tasks_startepin-nrf52840.yaml
+QSPI:
+  _include:
+    - ../peripherals/qspi/tasks_activate.yaml
+CRYPTOCELL:
+  _include:
+    - ../peripherals/cryptocell/enable.yaml
+CC_AES:
+  _include:
+    - ../peripherals/cc_aes/aes_key_0.yaml
+CC_CHACHA:
+  _include:
+    - ../peripherals/cc_chacha/chacha_control.yaml
+CC_CTL:
+  _include:
+    - ../peripherals/cc_ctl/crypto_ctl.yaml
+CC_DIN:
+  _include:
+    - ../peripherals/cc_din/din_buffer.yaml
+CC_DOUT:
+  _include:
+    - ../peripherals/cc_dout/dout_buffer.yaml
+CC_HASH:
+  _include:
+    - ../peripherals/cc_hash/hash_h.yaml
+CC_HOST_RGF:
+  _include:
+    - ../peripherals/cc_host_rgf/irr.yaml
+CC_MISC:
+  _include:
+    - ../peripherals/cc_misc/aes_clk.yaml
+CC_PKA:
+  _include:
+    - ../peripherals/cc_pka/memory_map.yaml
+CC_RNG:
+  _include:
+    - ../peripherals/cc_rng/rng_imr.yaml
+CC_RNG_SRAM:
+  _include:
+    - ../peripherals/cc_rng_sram/sram_data.yaml

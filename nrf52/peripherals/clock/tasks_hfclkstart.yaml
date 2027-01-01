@@ -1,0 +1,193 @@
+# SPDX-License-Identifier: BSD-3-Clause
+# Made by tools/import_svd.py. Do not edit: corrections go into patches/.
+_add:
+  TASKS_HFCLKSTART:
+    description: Start HFCLK crystal oscillator
+    addressOffset: 0x0
+    access: write-only
+    fields:
+      TASKS_HFCLKSTART: {description: Start HFCLK crystal oscillator, bitOffset: 0, bitWidth: 1}
+  TASKS_HFCLKSTOP:
+    description: Stop HFCLK crystal oscillator
+    addressOffset: 0x4
+    access: write-only
+    fields:
+      TASKS_HFCLKSTOP: {description: Stop HFCLK crystal oscillator, bitOffset: 0, bitWidth: 1}
+  TASKS_LFCLKSTART:
+    description: Start LFCLK source
+    addressOffset: 0x8
+    access: write-only
+    fields:
+      TASKS_LFCLKSTART: {description: Start LFCLK source, bitOffset: 0, bitWidth: 1}
+  TASKS_LFCLKSTOP:
+    description: Stop LFCLK source
+    addressOffset: 0xc
+    access: write-only
+    fields:
+      TASKS_LFCLKSTOP: {description: Stop LFCLK source, bitOffset: 0, bitWidth: 1}
+  TASKS_CAL:
+    description: Start calibration of LFRC oscillator
+    addressOffset: 0x10
+    access: write-only
+    fields:
+      TASKS_CAL: {description: Start calibration of LFRC oscillator, bitOffset: 0, bitWidth: 1}
+  EVENTS_HFCLKSTARTED:
+    description: HFCLK oscillator started
+    addressOffset: 0x100
+    fields:
+      EVENTS_HFCLKSTARTED: {description: HFCLK oscillator started, bitOffset: 0, bitWidth: 1}
+  EVENTS_DONE:
+    description: Calibration of LFCLK RC oscillator complete event
+    addressOffset: 0x10c
+    fields:
+      EVENTS_DONE: {description: Calibration of LFCLK RC oscillator complete event, bitOffset: 0, bitWidth: 1}
+  INTENSET:
+    description: Enable interrupt
+    addressOffset: 0x304
+    fields:
+      HFCLKSTARTED: {description: "Write '1' to enable interrupt for event HFCLKSTARTED", bitOffset: 0, bitWidth: 1}
+      LFCLKSTARTED: {description: "Write '1' to enable interrupt for event LFCLKSTARTED", bitOffset: 1, bitWidth: 1}
+      DONE: {description: "Write '1' to enable interrupt for event DONE", bitOffset: 3, bitWidth: 1}
+      CTTO: {description: "Write '1' to enable interrupt for event CTTO", bitOffset: 4, bitWidth: 1}
+  INTENCLR:
+    description: Disable interrupt
+    addressOffset: 0x308
+    fields:
+      HFCLKSTARTED: {description: "Write '1' to disable interrupt for event HFCLKSTARTED", bitOffset: 0, bitWidth: 1}
+      LFCLKSTARTED: {description: "Write '1' to disable interrupt for event LFCLKSTARTED", bitOffset: 1, bitWidth: 1}
+      DONE: {description: "Write '1' to disable interrupt for event DONE", bitOffset: 3, bitWidth: 1}
+      CTTO: {description: "Write '1' to disable interrupt for event CTTO", bitOffset: 4, bitWidth: 1}
+  LFCLKSTAT:
+    description: LFCLK status
+    addressOffset: 0x418
+    access: read-only
+    fields:
+      SRC: {description: Source of LFCLK, bitOffset: 0, bitWidth: 2}
+      STATE: {description: LFCLK state, bitOffset: 16, bitWidth: 1}
+  LFCLKSRCCOPY:
+    description: "Copy of LFCLKSRC register, set when LFCLKSTART task was triggered"
+    addressOffset: 0x41c
+    access: read-only
+    fields:
+      SRC: {description: Clock source, bitOffset: 0, bitWidth: 2}
+  LFCLKSRC:
+    description: Clock source for the LFCLK
+    addressOffset: 0x518
+    fields:
+      SRC: {description: Clock source, bitOffset: 0, bitWidth: 2}
+      BYPASS: {description: Enable or disable bypass of LFCLK crystal oscillator with external clock source, bitOffset: 16, bitWidth: 1}
+      EXTERNAL: {description: Enable or disable external source for LFCLK, bitOffset: 17, bitWidth: 1}
+  TRACECONFIG:
+    description: Clocking options for the Trace Port debug interface
+    addressOffset: 0x55c
+    resetValue: 0x0
+    fields:
+      TRACEPORTSPEED: {description: Speed of Trace Port clock. Note that the TRACECLK pin will output this clock divided by two., bitOffset: 0, bitWidth: 2}
+      TRACEMUX: {description: Pin multiplexing of trace signals., bitOffset: 16, bitWidth: 2}
+TASKS_HFCLKSTART:
+  TASKS_HFCLKSTART:
+    Trigger: [1, Trigger task]
+TASKS_HFCLKSTOP:
+  TASKS_HFCLKSTOP:
+    Trigger: [1, Trigger task]
+TASKS_LFCLKSTART:
+  TASKS_LFCLKSTART:
+    Trigger: [1, Trigger task]
+TASKS_LFCLKSTOP:
+  TASKS_LFCLKSTOP:
+    Trigger: [1, Trigger task]
+TASKS_CAL:
+  TASKS_CAL:
+    Trigger: [1, Trigger task]
+EVENTS_HFCLKSTARTED:
+  EVENTS_HFCLKSTARTED:
+    NotGenerated: [0, Event not generated]
+    Generated: [1, Event generated]
+EVENTS_DONE:
+  EVENTS_DONE:
+    NotGenerated: [0, Event not generated]
+    Generated: [1, Event generated]
+INTENSET:
+  HFCLKSTARTED:
+    _read:
+      Disabled: [0, "Read: Disabled"]
+      Enabled: [1, "Read: Enabled"]
+    _write:
+      Set: [1, Enable]
+  LFCLKSTARTED:
+    _read:
+      Disabled: [0, "Read: Disabled"]
+      Enabled: [1, "Read: Enabled"]
+    _write:
+      Set: [1, Enable]
+  DONE:
+    _read:
+      Disabled: [0, "Read: Disabled"]
+      Enabled: [1, "Read: Enabled"]
+    _write:
+      Set: [1, Enable]
+  CTTO:
+    _read:
+      Disabled: [0, "Read: Disabled"]
+      Enabled: [1, "Read: Enabled"]
+    _write:
+      Set: [1, Enable]
+INTENCLR:
+  HFCLKSTARTED:
+    _read:
+      Disabled: [0, "Read: Disabled"]
+      Enabled: [1, "Read: Enabled"]
+    _write:
+      Clear: [1, Disable]
+  LFCLKSTARTED:
+    _read:
+      Disabled: [0, "Read: Disabled"]
+      Enabled: [1, "Read: Enabled"]
+    _write:
+      Clear: [1, Disable]
+  DONE:
+    _read:
+      Disabled: [0, "Read: Disabled"]
+      Enabled: [1, "Read: Enabled"]
+    _write:
+      Clear: [1, Disable]
+  CTTO:
+    _read:
+      Disabled: [0, "Read: Disabled"]
+      Enabled: [1, "Read: Enabled"]
+    _write:
+      Clear: [1, Disable]
+LFCLKSTAT:
+  SRC:
+    RC: [0, "32.768 kHz RC oscillator"]
+    Xtal: [1, "32.768 kHz crystal oscillator"]
+    Synth: [2, "32.768 kHz synthesized from HFCLK"]
+  STATE:
+    NotRunning: [0, LFCLK not running]
+    Running: [1, LFCLK running]
+LFCLKSRCCOPY:
+  SRC:
+    RC: [0, "32.768 kHz RC oscillator"]
+    Xtal: [1, "32.768 kHz crystal oscillator"]
+    Synth: [2, "32.768 kHz synthesized from HFCLK"]
+LFCLKSRC:
+  SRC:
+    RC: [0, "32.768 kHz RC oscillator"]
+    Xtal: [1, "32.768 kHz crystal oscillator"]
+    Synth: [2, "32.768 kHz synthesized from HFCLK"]
+  BYPASS:
+    Disabled: [0, Disable (use with Xtal or low-swing external source)]
+    Enabled: [1, Enable (use with rail-to-rail external source)]
+  EXTERNAL:
+    Disabled: [0, Disable external source (use with Xtal)]
+    Enabled: [1, Enable use of external source instead of Xtal (SRC needs to be set to Xtal)]
+TRACECONFIG:
+  TRACEPORTSPEED:
+    V32MHz: [0, "32 MHz Trace Port clock (TRACECLK = 16 MHz)"]
+    V16MHz: [1, "16 MHz Trace Port clock (TRACECLK = 8 MHz)"]
+    V8MHz: [2, "8 MHz Trace Port clock (TRACECLK = 4 MHz)"]
+    V4MHz: [3, "4 MHz Trace Port clock (TRACECLK = 2 MHz)"]
+  TRACEMUX:
+    GPIO: [0, GPIOs multiplexed onto all trace-pins]
+    Serial: [1, "SWO multiplexed onto P0.18, GPIO multiplexed onto other trace pins"]
+    Parallel: [2, "TRACECLK and TRACEDATA multiplexed onto P0.20, P0.18, P0.16, P0.15 and P0.14."]

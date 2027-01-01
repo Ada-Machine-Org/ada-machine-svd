@@ -1,0 +1,27 @@
+# SPDX-License-Identifier: BSD-3-Clause
+# Made by tools/import_svd.py. Do not edit: corrections go into patches/.
+_add:
+  SRAM_DATA:
+    description: Read/Write data from RNG SRAM
+    addressOffset: 0xf00
+    resetValue: 0x0
+    fields:
+      SRAM_DATA: {description: "32 bits DMA read/write from/to RNG SRAM. A 'read' or 'write' operation to this register will trigger the DMA address to be automatically incremented.", bitOffset: 0, bitWidth: 32}
+  SRAM_ADDR:
+    description: First address given to RNG SRAM DMA for read/write transactions from/to RNG SRAM.
+    addressOffset: 0xf04
+    access: write-only
+    resetValue: 0x0
+    fields:
+      SRAM_ADDR: {description: RNG SRAM starting address, bitOffset: 0, bitWidth: 15}
+  SRAM_DATA_READY:
+    description: RNG SRAM DMA engine is ready to read/write from/to RNG SRAM.
+    addressOffset: 0xf08
+    access: read-only
+    resetValue: 0x1
+    fields:
+      SRAM_READY: {description: RNG SRAM DMA status., bitOffset: 0, bitWidth: 1}
+SRAM_DATA_READY:
+  SRAM_READY:
+    Busy: [0, DMA is busy]
+    Idle: [1, DMA is idle]

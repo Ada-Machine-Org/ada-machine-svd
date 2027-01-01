@@ -1,0 +1,157 @@
+# SPDX-License-Identifier: BSD-3-Clause
+# Made by tools/import_svd.py. Do not edit: corrections go into patches/.
+_add:
+  _clusters:
+    EVENTS_CH[%s]:
+      description: Peripheral events.
+      addressOffset: 0x118
+      dim: 8
+      dimIncrement: 0x8
+      registers:
+        LIMITH:
+          description: "Description cluster: Last result is equal or above CH[n].LIMIT.HIGH"
+          addressOffset: 0x0
+          fields:
+            LIMITH: {description: "Last result is equal or above CH[n].LIMIT.HIGH", bitOffset: 0, bitWidth: 1}
+        LIMITL:
+          description: "Description cluster: Last result is equal or below CH[n].LIMIT.LOW"
+          addressOffset: 0x4
+          fields:
+            LIMITL: {description: "Last result is equal or below CH[n].LIMIT.LOW", bitOffset: 0, bitWidth: 1}
+    RESULT:
+      description: RESULT EasyDMA channel
+      addressOffset: 0x62c
+      registers:
+        PTR:
+          description: Data pointer
+          addressOffset: 0x0
+          fields:
+            PTR: {description: Data pointer, bitOffset: 0, bitWidth: 32}
+        MAXCNT:
+          description: Maximum number of 16-bit samples to be written to output RAM buffer
+          addressOffset: 0x4
+          fields:
+            MAXCNT: {description: Maximum number of 16-bit samples to be written to output RAM buffer, bitOffset: 0, bitWidth: 15}
+        AMOUNT:
+          description: Number of 16-bit samples written to output RAM buffer since the previous START task
+          addressOffset: 0x8
+          access: read-only
+          fields:
+            AMOUNT: {description: Number of 16-bit samples written to output RAM buffer since the previous START task. This register can be read after an END or STOPPED event., bitOffset: 0, bitWidth: 15}
+  TASKS_START:
+    description: Starts the SAADC and prepares the result buffer in RAM
+    addressOffset: 0x0
+    access: write-only
+    fields:
+      TASKS_START: {description: Starts the SAADC and prepares the result buffer in RAM, bitOffset: 0, bitWidth: 1}
+  TASKS_SAMPLE:
+    description: Takes one SAADC sample
+    addressOffset: 0x4
+    access: write-only
+    fields:
+      TASKS_SAMPLE: {description: Takes one SAADC sample, bitOffset: 0, bitWidth: 1}
+  TASKS_STOP:
+    description: Stops the SAADC and terminates all on-going conversions
+    addressOffset: 0x8
+    access: write-only
+    fields:
+      TASKS_STOP: {description: Stops the SAADC and terminates all on-going conversions, bitOffset: 0, bitWidth: 1}
+  EVENTS_STARTED:
+    description: The SAADC has started
+    addressOffset: 0x100
+    fields:
+      EVENTS_STARTED: {description: The SAADC has started, bitOffset: 0, bitWidth: 1}
+  EVENTS_END:
+    description: The SAADC has filled up the result buffer
+    addressOffset: 0x104
+    fields:
+      EVENTS_END: {description: The SAADC has filled up the result buffer, bitOffset: 0, bitWidth: 1}
+  EVENTS_DONE:
+    description: "A conversion task has been completed. Depending on the configuration, multiple conversions might be needed for a result to be transferred to RAM."
+    addressOffset: 0x108
+    fields:
+      EVENTS_DONE: {description: "A conversion task has been completed. Depending on the configuration, multiple conversions might be needed for a result to be transferred to RAM.", bitOffset: 0, bitWidth: 1}
+  EVENTS_RESULTDONE:
+    description: Result ready for transfer to RAM
+    addressOffset: 0x10c
+    fields:
+      EVENTS_RESULTDONE: {description: Result ready for transfer to RAM, bitOffset: 0, bitWidth: 1}
+  EVENTS_STOPPED:
+    description: The SAADC has stopped
+    addressOffset: 0x114
+    fields:
+      EVENTS_STOPPED: {description: The SAADC has stopped, bitOffset: 0, bitWidth: 1}
+  STATUS:
+    description: Status
+    addressOffset: 0x400
+    access: read-only
+    fields:
+      STATUS: {description: Status, bitOffset: 0, bitWidth: 1}
+  ENABLE:
+    description: Enable or disable SAADC
+    addressOffset: 0x500
+    fields:
+      ENABLE: {description: Enable or disable SAADC, bitOffset: 0, bitWidth: 1}
+  OVERSAMPLE:
+    description: "Oversampling configuration. The RESOLUTION is applied before averaging, thus for high OVERSAMPLE a higher RESOLUTION should be used."
+    addressOffset: 0x5f4
+    fields:
+      OVERSAMPLE: {description: Oversample control, bitOffset: 0, bitWidth: 4}
+TASKS_START:
+  TASKS_START:
+    Trigger: [1, Trigger task]
+TASKS_SAMPLE:
+  TASKS_SAMPLE:
+    Trigger: [1, Trigger task]
+TASKS_STOP:
+  TASKS_STOP:
+    Trigger: [1, Trigger task]
+EVENTS_STARTED:
+  EVENTS_STARTED:
+    NotGenerated: [0, Event not generated]
+    Generated: [1, Event generated]
+EVENTS_END:
+  EVENTS_END:
+    NotGenerated: [0, Event not generated]
+    Generated: [1, Event generated]
+EVENTS_DONE:
+  EVENTS_DONE:
+    NotGenerated: [0, Event not generated]
+    Generated: [1, Event generated]
+EVENTS_RESULTDONE:
+  EVENTS_RESULTDONE:
+    NotGenerated: [0, Event not generated]
+    Generated: [1, Event generated]
+EVENTS_STOPPED:
+  EVENTS_STOPPED:
+    NotGenerated: [0, Event not generated]
+    Generated: [1, Event generated]
+STATUS:
+  STATUS:
+    Ready: [0, SAADC is ready. No on-going conversions.]
+    Busy: [1, SAADC is busy. Conversion in progress.]
+ENABLE:
+  ENABLE:
+    Disabled: [0, Disable SAADC]
+    Enabled: [1, Enable SAADC]
+OVERSAMPLE:
+  OVERSAMPLE:
+    Bypass: [0, Bypass oversampling]
+    Over2x: [1, Oversample 2x]
+    Over4x: [2, Oversample 4x]
+    Over8x: [3, Oversample 8x]
+    Over16x: [4, Oversample 16x]
+    Over32x: [5, Oversample 32x]
+    Over64x: [6, Oversample 64x]
+    Over128x: [7, Oversample 128x]
+    Over256x: [8, Oversample 256x]
+_clusters:
+  "EVENTS_CH[[]%s]":
+    LIMITH:
+      LIMITH:
+        NotGenerated: [0, Event not generated]
+        Generated: [1, Event generated]
+    LIMITL:
+      LIMITL:
+        NotGenerated: [0, Event not generated]
+        Generated: [1, Event generated]

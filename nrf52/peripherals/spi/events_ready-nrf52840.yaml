@@ -1,0 +1,80 @@
+# SPDX-License-Identifier: BSD-3-Clause
+# Made by tools/import_svd.py. Do not edit: corrections go into patches/.
+_add:
+  EVENTS_READY:
+    description: TXD byte sent and RXD byte received
+    addressOffset: 0x108
+    resetValue: 0x0
+    fields:
+      EVENTS_READY: {description: TXD byte sent and RXD byte received, bitOffset: 0, bitWidth: 1}
+  INTENSET:
+    description: Enable interrupt
+    addressOffset: 0x304
+    resetValue: 0x0
+    fields:
+      READY: {description: "Write '1' to enable interrupt for event READY", bitOffset: 2, bitWidth: 1}
+  INTENCLR:
+    description: Disable interrupt
+    addressOffset: 0x308
+    resetValue: 0x0
+    fields:
+      READY: {description: "Write '1' to disable interrupt for event READY", bitOffset: 2, bitWidth: 1}
+  ENABLE:
+    description: Enable SPI
+    addressOffset: 0x500
+    resetValue: 0x0
+    fields:
+      ENABLE: {description: Enable or disable SPI, bitOffset: 0, bitWidth: 4}
+  RXD:
+    description: RXD register. Register is cleared on read and the buffer pointer will be modified if read.
+    addressOffset: 0x518
+    access: read-only
+    resetValue: 0x0
+    fields:
+      RXD: {description: RX data received. Double buffered, bitOffset: 0, bitWidth: 8, readAction: modifyExternal}
+  TXD:
+    description: TXD register
+    addressOffset: 0x51c
+    resetValue: 0x0
+    fields:
+      TXD: {description: TX data to send. Double buffered., bitOffset: 0, bitWidth: 8}
+  CONFIG:
+    description: Configuration register
+    addressOffset: 0x554
+    resetValue: 0x0
+    fields:
+      ORDER: {description: Bit order, bitOffset: 0, bitWidth: 1}
+      CPHA: {description: Serial clock (SCK) phase, bitOffset: 1, bitWidth: 1}
+      CPOL: {description: Serial clock (SCK) polarity, bitOffset: 2, bitWidth: 1}
+EVENTS_READY:
+  EVENTS_READY:
+    NotGenerated: [0, Event not generated]
+    Generated: [1, Event generated]
+INTENSET:
+  READY:
+    _read:
+      Disabled: [0, "Read: Disabled"]
+      Enabled: [1, "Read: Enabled"]
+    _write:
+      Set: [1, Enable]
+INTENCLR:
+  READY:
+    _read:
+      Disabled: [0, "Read: Disabled"]
+      Enabled: [1, "Read: Enabled"]
+    _write:
+      Clear: [1, Disable]
+ENABLE:
+  ENABLE:
+    Disabled: [0, Disable SPI]
+    Enabled: [1, Enable SPI]
+CONFIG:
+  ORDER:
+    MsbFirst: [0, Most significant bit shifted out first]
+    LsbFirst: [1, Least significant bit shifted out first]
+  CPHA:
+    Leading: [0, "Sample on leading edge of clock, shift serial data on trailing edge"]
+    Trailing: [1, "Sample on trailing edge of clock, shift serial data on leading edge"]
+  CPOL:
+    ActiveHigh: [0, Active high]
+    ActiveLow: [1, Active low]

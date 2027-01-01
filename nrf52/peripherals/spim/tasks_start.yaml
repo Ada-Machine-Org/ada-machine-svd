@@ -1,0 +1,199 @@
+# SPDX-License-Identifier: BSD-3-Clause
+# Made by tools/import_svd.py. Do not edit: corrections go into patches/.
+_add:
+  TASKS_START:
+    description: Start SPI transaction
+    addressOffset: 0x10
+    access: write-only
+    fields:
+      TASKS_START: {description: Start SPI transaction, bitOffset: 0, bitWidth: 1}
+  TASKS_STOP:
+    description: Stop SPI transaction
+    addressOffset: 0x14
+    access: write-only
+    fields:
+      TASKS_STOP: {description: Stop SPI transaction, bitOffset: 0, bitWidth: 1}
+  TASKS_SUSPEND:
+    description: Suspend SPI transaction
+    addressOffset: 0x1c
+    access: write-only
+    fields:
+      TASKS_SUSPEND: {description: Suspend SPI transaction, bitOffset: 0, bitWidth: 1}
+  TASKS_RESUME:
+    description: Resume SPI transaction
+    addressOffset: 0x20
+    access: write-only
+    fields:
+      TASKS_RESUME: {description: Resume SPI transaction, bitOffset: 0, bitWidth: 1}
+  EVENTS_STOPPED:
+    description: SPI transaction has stopped
+    addressOffset: 0x104
+    fields:
+      EVENTS_STOPPED: {description: SPI transaction has stopped, bitOffset: 0, bitWidth: 1}
+  EVENTS_ENDRX:
+    description: End of RXD buffer reached
+    addressOffset: 0x110
+    fields:
+      EVENTS_ENDRX: {description: End of RXD buffer reached, bitOffset: 0, bitWidth: 1}
+  EVENTS_END:
+    description: End of RXD buffer and TXD buffer reached
+    addressOffset: 0x118
+    fields:
+      EVENTS_END: {description: End of RXD buffer and TXD buffer reached, bitOffset: 0, bitWidth: 1}
+  EVENTS_ENDTX:
+    description: End of TXD buffer reached
+    addressOffset: 0x120
+    fields:
+      EVENTS_ENDTX: {description: End of TXD buffer reached, bitOffset: 0, bitWidth: 1}
+  EVENTS_STARTED:
+    description: Transaction started
+    addressOffset: 0x14c
+    fields:
+      EVENTS_STARTED: {description: Transaction started, bitOffset: 0, bitWidth: 1}
+  SHORTS:
+    description: Shortcuts between local events and tasks
+    addressOffset: 0x200
+    fields:
+      END_START: {description: Shortcut between event END and task START, bitOffset: 17, bitWidth: 1}
+  INTENSET:
+    description: Enable interrupt
+    addressOffset: 0x304
+    fields:
+      STOPPED: {description: "Write '1' to enable interrupt for event STOPPED", bitOffset: 1, bitWidth: 1}
+      ENDRX: {description: "Write '1' to enable interrupt for event ENDRX", bitOffset: 4, bitWidth: 1}
+      END: {description: "Write '1' to enable interrupt for event END", bitOffset: 6, bitWidth: 1}
+      ENDTX: {description: "Write '1' to enable interrupt for event ENDTX", bitOffset: 8, bitWidth: 1}
+      STARTED: {description: "Write '1' to enable interrupt for event STARTED", bitOffset: 19, bitWidth: 1}
+  INTENCLR:
+    description: Disable interrupt
+    addressOffset: 0x308
+    fields:
+      STOPPED: {description: "Write '1' to disable interrupt for event STOPPED", bitOffset: 1, bitWidth: 1}
+      ENDRX: {description: "Write '1' to disable interrupt for event ENDRX", bitOffset: 4, bitWidth: 1}
+      END: {description: "Write '1' to disable interrupt for event END", bitOffset: 6, bitWidth: 1}
+      ENDTX: {description: "Write '1' to disable interrupt for event ENDTX", bitOffset: 8, bitWidth: 1}
+      STARTED: {description: "Write '1' to disable interrupt for event STARTED", bitOffset: 19, bitWidth: 1}
+  ENABLE:
+    description: Enable SPIM
+    addressOffset: 0x500
+    fields:
+      ENABLE: {description: Enable or disable SPIM, bitOffset: 0, bitWidth: 4}
+  CONFIG:
+    description: Configuration register
+    addressOffset: 0x554
+    fields:
+      ORDER: {description: Bit order, bitOffset: 0, bitWidth: 1}
+      CPHA: {description: Serial clock (SCK) phase, bitOffset: 1, bitWidth: 1}
+      CPOL: {description: Serial clock (SCK) polarity, bitOffset: 2, bitWidth: 1}
+TASKS_START:
+  TASKS_START:
+    Trigger: [1, Trigger task]
+TASKS_STOP:
+  TASKS_STOP:
+    Trigger: [1, Trigger task]
+TASKS_SUSPEND:
+  TASKS_SUSPEND:
+    Trigger: [1, Trigger task]
+TASKS_RESUME:
+  TASKS_RESUME:
+    Trigger: [1, Trigger task]
+EVENTS_STOPPED:
+  EVENTS_STOPPED:
+    NotGenerated: [0, Event not generated]
+    Generated: [1, Event generated]
+EVENTS_ENDRX:
+  EVENTS_ENDRX:
+    NotGenerated: [0, Event not generated]
+    Generated: [1, Event generated]
+EVENTS_END:
+  EVENTS_END:
+    NotGenerated: [0, Event not generated]
+    Generated: [1, Event generated]
+EVENTS_ENDTX:
+  EVENTS_ENDTX:
+    NotGenerated: [0, Event not generated]
+    Generated: [1, Event generated]
+EVENTS_STARTED:
+  EVENTS_STARTED:
+    NotGenerated: [0, Event not generated]
+    Generated: [1, Event generated]
+SHORTS:
+  END_START:
+    Disabled: [0, Disable shortcut]
+    Enabled: [1, Enable shortcut]
+INTENSET:
+  STOPPED:
+    _read:
+      Disabled: [0, "Read: Disabled"]
+      Enabled: [1, "Read: Enabled"]
+    _write:
+      Set: [1, Enable]
+  ENDRX:
+    _read:
+      Disabled: [0, "Read: Disabled"]
+      Enabled: [1, "Read: Enabled"]
+    _write:
+      Set: [1, Enable]
+  END:
+    _read:
+      Disabled: [0, "Read: Disabled"]
+      Enabled: [1, "Read: Enabled"]
+    _write:
+      Set: [1, Enable]
+  ENDTX:
+    _read:
+      Disabled: [0, "Read: Disabled"]
+      Enabled: [1, "Read: Enabled"]
+    _write:
+      Set: [1, Enable]
+  STARTED:
+    _read:
+      Disabled: [0, "Read: Disabled"]
+      Enabled: [1, "Read: Enabled"]
+    _write:
+      Set: [1, Enable]
+INTENCLR:
+  STOPPED:
+    _read:
+      Disabled: [0, "Read: Disabled"]
+      Enabled: [1, "Read: Enabled"]
+    _write:
+      Clear: [1, Disable]
+  ENDRX:
+    _read:
+      Disabled: [0, "Read: Disabled"]
+      Enabled: [1, "Read: Enabled"]
+    _write:
+      Clear: [1, Disable]
+  END:
+    _read:
+      Disabled: [0, "Read: Disabled"]
+      Enabled: [1, "Read: Enabled"]
+    _write:
+      Clear: [1, Disable]
+  ENDTX:
+    _read:
+      Disabled: [0, "Read: Disabled"]
+      Enabled: [1, "Read: Enabled"]
+    _write:
+      Clear: [1, Disable]
+  STARTED:
+    _read:
+      Disabled: [0, "Read: Disabled"]
+      Enabled: [1, "Read: Enabled"]
+    _write:
+      Clear: [1, Disable]
+ENABLE:
+  ENABLE:
+    Disabled: [0, Disable SPIM]
+    Enabled: [7, Enable SPIM]
+CONFIG:
+  ORDER:
+    MsbFirst: [0, Most significant bit shifted out first]
+    LsbFirst: [1, Least significant bit shifted out first]
+  CPHA:
+    Leading: [0, "Sample on leading edge of clock, shift serial data on trailing edge"]
+    Trailing: [1, "Sample on trailing edge of clock, shift serial data on leading edge"]
+  CPOL:
+    ActiveHigh: [0, Active high]
+    ActiveLow: [1, Active low]

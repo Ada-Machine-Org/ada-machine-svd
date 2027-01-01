@@ -1,0 +1,20 @@
+# SPDX-License-Identifier: BSD-3-Clause
+# Made by tools/import_svd.py. Do not edit: corrections go into patches/.
+_add:
+  TRACECONFIG:
+    description: Clocking options for the trace port debug interface
+    addressOffset: 0x55c
+    resetValue: 0x0
+    fields:
+      TRACEPORTSPEED: {description: Speed of trace port clock. Note that the TRACECLK pin will output this clock divided by two., bitOffset: 0, bitWidth: 2}
+      TRACEMUX: {description: Pin multiplexing of trace signals. See pin assignment chapter for more details., bitOffset: 16, bitWidth: 2}
+TRACECONFIG:
+  TRACEPORTSPEED:
+    V32MHz: [0, "32 MHz trace port clock (TRACECLK = 16 MHz)"]
+    V16MHz: [1, "16 MHz trace port clock (TRACECLK = 8 MHz)"]
+    V8MHz: [2, "8 MHz trace port clock (TRACECLK = 4 MHz)"]
+    V4MHz: [3, "4 MHz trace port clock (TRACECLK = 2 MHz)"]
+  TRACEMUX:
+    GPIO: [0, No trace signals routed to pins. All pins can be used as regular GPIOs.]
+    Serial: [1, SWO trace signal routed to pin. Remaining pins can be used as regular GPIOs.]
+    Parallel: [2, "All trace signals (TRACECLK and TRACEDATA[n]) routed to pins."]

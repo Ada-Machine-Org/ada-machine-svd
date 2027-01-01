@@ -1,0 +1,273 @@
+# SPDX-License-Identifier: BSD-3-Clause
+# Made by tools/import_svd.py. Do not edit: corrections go into patches/.
+_add:
+  TASKS_STARTRX:
+    description: Start TWI receive sequence
+    addressOffset: 0x0
+    access: write-only
+    resetValue: 0x0
+    fields:
+      TASKS_STARTRX: {description: Start TWI receive sequence, bitOffset: 0, bitWidth: 1}
+  TASKS_STARTTX:
+    description: Start TWI transmit sequence
+    addressOffset: 0x8
+    access: write-only
+    resetValue: 0x0
+    fields:
+      TASKS_STARTTX: {description: Start TWI transmit sequence, bitOffset: 0, bitWidth: 1}
+  TASKS_STOP:
+    description: Stop TWI transaction
+    addressOffset: 0x14
+    access: write-only
+    resetValue: 0x0
+    fields:
+      TASKS_STOP: {description: Stop TWI transaction, bitOffset: 0, bitWidth: 1}
+  TASKS_SUSPEND:
+    description: Suspend TWI transaction
+    addressOffset: 0x1c
+    access: write-only
+    resetValue: 0x0
+    fields:
+      TASKS_SUSPEND: {description: Suspend TWI transaction, bitOffset: 0, bitWidth: 1}
+  TASKS_RESUME:
+    description: Resume TWI transaction
+    addressOffset: 0x20
+    access: write-only
+    resetValue: 0x0
+    fields:
+      TASKS_RESUME: {description: Resume TWI transaction, bitOffset: 0, bitWidth: 1}
+  EVENTS_STOPPED:
+    description: TWI stopped
+    addressOffset: 0x104
+    resetValue: 0x0
+    fields:
+      EVENTS_STOPPED: {description: TWI stopped, bitOffset: 0, bitWidth: 1}
+  EVENTS_RXDREADY:
+    description: TWI RXD byte received
+    addressOffset: 0x108
+    resetValue: 0x0
+    fields:
+      EVENTS_RXDREADY: {description: TWI RXD byte received, bitOffset: 0, bitWidth: 1}
+  EVENTS_TXDSENT:
+    description: TWI TXD byte sent
+    addressOffset: 0x11c
+    resetValue: 0x0
+    fields:
+      EVENTS_TXDSENT: {description: TWI TXD byte sent, bitOffset: 0, bitWidth: 1}
+  EVENTS_ERROR:
+    description: TWI error
+    addressOffset: 0x124
+    resetValue: 0x0
+    fields:
+      EVENTS_ERROR: {description: TWI error, bitOffset: 0, bitWidth: 1}
+  EVENTS_BB:
+    description: "TWI byte boundary, generated before each byte that is sent or received"
+    addressOffset: 0x138
+    resetValue: 0x0
+    fields:
+      EVENTS_BB: {description: "TWI byte boundary, generated before each byte that is sent or received", bitOffset: 0, bitWidth: 1}
+  EVENTS_SUSPENDED:
+    description: TWI entered the suspended state
+    addressOffset: 0x148
+    resetValue: 0x0
+    fields:
+      EVENTS_SUSPENDED: {description: TWI entered the suspended state, bitOffset: 0, bitWidth: 1}
+  SHORTS:
+    description: Shortcuts between local events and tasks
+    addressOffset: 0x200
+    resetValue: 0x0
+    fields:
+      BB_SUSPEND: {description: Shortcut between event BB and task SUSPEND, bitOffset: 0, bitWidth: 1}
+      BB_STOP: {description: Shortcut between event BB and task STOP, bitOffset: 1, bitWidth: 1}
+  INTENSET:
+    description: Enable interrupt
+    addressOffset: 0x304
+    resetValue: 0x0
+    fields:
+      STOPPED: {description: "Write '1' to enable interrupt for event STOPPED", bitOffset: 1, bitWidth: 1}
+      RXDREADY: {description: "Write '1' to enable interrupt for event RXDREADY", bitOffset: 2, bitWidth: 1}
+      TXDSENT: {description: "Write '1' to enable interrupt for event TXDSENT", bitOffset: 7, bitWidth: 1}
+      ERROR: {description: "Write '1' to enable interrupt for event ERROR", bitOffset: 9, bitWidth: 1}
+      BB: {description: "Write '1' to enable interrupt for event BB", bitOffset: 14, bitWidth: 1}
+      SUSPENDED: {description: "Write '1' to enable interrupt for event SUSPENDED", bitOffset: 18, bitWidth: 1}
+  INTENCLR:
+    description: Disable interrupt
+    addressOffset: 0x308
+    resetValue: 0x0
+    fields:
+      STOPPED: {description: "Write '1' to disable interrupt for event STOPPED", bitOffset: 1, bitWidth: 1}
+      RXDREADY: {description: "Write '1' to disable interrupt for event RXDREADY", bitOffset: 2, bitWidth: 1}
+      TXDSENT: {description: "Write '1' to disable interrupt for event TXDSENT", bitOffset: 7, bitWidth: 1}
+      ERROR: {description: "Write '1' to disable interrupt for event ERROR", bitOffset: 9, bitWidth: 1}
+      BB: {description: "Write '1' to disable interrupt for event BB", bitOffset: 14, bitWidth: 1}
+      SUSPENDED: {description: "Write '1' to disable interrupt for event SUSPENDED", bitOffset: 18, bitWidth: 1}
+  ERRORSRC:
+    description: Error source
+    addressOffset: 0x4c4
+    resetValue: 0x0
+    fields:
+      OVERRUN: {description: Overrun error, bitOffset: 0, bitWidth: 1, modifiedWriteValues: oneToClear}
+      ANACK: {description: "NACK received after sending the address (write '1' to clear)", bitOffset: 1, bitWidth: 1, modifiedWriteValues: oneToClear}
+      DNACK: {description: "NACK received after sending a data byte (write '1' to clear)", bitOffset: 2, bitWidth: 1, modifiedWriteValues: oneToClear}
+  ENABLE:
+    description: Enable TWI
+    addressOffset: 0x500
+    resetValue: 0x0
+    fields:
+      ENABLE: {description: Enable or disable TWI, bitOffset: 0, bitWidth: 4}
+  RXD:
+    description: RXD register. Register is cleared on read and the buffer pointer will be modified if read.
+    addressOffset: 0x518
+    access: read-only
+    resetValue: 0x0
+    fields:
+      RXD: {description: RXD register, bitOffset: 0, bitWidth: 8, readAction: modifyExternal}
+  TXD:
+    description: TXD register
+    addressOffset: 0x51c
+    resetValue: 0x0
+    fields:
+      TXD: {description: TXD register, bitOffset: 0, bitWidth: 8}
+  ADDRESS:
+    description: Address used in the TWI transfer
+    addressOffset: 0x588
+    resetValue: 0x0
+    fields:
+      ADDRESS: {description: Address used in the TWI transfer, bitOffset: 0, bitWidth: 7}
+TASKS_STARTRX:
+  TASKS_STARTRX:
+    Trigger: [1, Trigger task]
+TASKS_STARTTX:
+  TASKS_STARTTX:
+    Trigger: [1, Trigger task]
+TASKS_STOP:
+  TASKS_STOP:
+    Trigger: [1, Trigger task]
+TASKS_SUSPEND:
+  TASKS_SUSPEND:
+    Trigger: [1, Trigger task]
+TASKS_RESUME:
+  TASKS_RESUME:
+    Trigger: [1, Trigger task]
+EVENTS_STOPPED:
+  EVENTS_STOPPED:
+    NotGenerated: [0, Event not generated]
+    Generated: [1, Event generated]
+EVENTS_RXDREADY:
+  EVENTS_RXDREADY:
+    NotGenerated: [0, Event not generated]
+    Generated: [1, Event generated]
+EVENTS_TXDSENT:
+  EVENTS_TXDSENT:
+    NotGenerated: [0, Event not generated]
+    Generated: [1, Event generated]
+EVENTS_ERROR:
+  EVENTS_ERROR:
+    NotGenerated: [0, Event not generated]
+    Generated: [1, Event generated]
+EVENTS_BB:
+  EVENTS_BB:
+    NotGenerated: [0, Event not generated]
+    Generated: [1, Event generated]
+EVENTS_SUSPENDED:
+  EVENTS_SUSPENDED:
+    NotGenerated: [0, Event not generated]
+    Generated: [1, Event generated]
+SHORTS:
+  BB_SUSPEND:
+    Disabled: [0, Disable shortcut]
+    Enabled: [1, Enable shortcut]
+  BB_STOP:
+    Disabled: [0, Disable shortcut]
+    Enabled: [1, Enable shortcut]
+INTENSET:
+  STOPPED:
+    _read:
+      Disabled: [0, "Read: Disabled"]
+      Enabled: [1, "Read: Enabled"]
+    _write:
+      Set: [1, Enable]
+  RXDREADY:
+    _read:
+      Disabled: [0, "Read: Disabled"]
+      Enabled: [1, "Read: Enabled"]
+    _write:
+      Set: [1, Enable]
+  TXDSENT:
+    _read:
+      Disabled: [0, "Read: Disabled"]
+      Enabled: [1, "Read: Enabled"]
+    _write:
+      Set: [1, Enable]
+  ERROR:
+    _read:
+      Disabled: [0, "Read: Disabled"]
+      Enabled: [1, "Read: Enabled"]
+    _write:
+      Set: [1, Enable]
+  BB:
+    _read:
+      Disabled: [0, "Read: Disabled"]
+      Enabled: [1, "Read: Enabled"]
+    _write:
+      Set: [1, Enable]
+  SUSPENDED:
+    _read:
+      Disabled: [0, "Read: Disabled"]
+      Enabled: [1, "Read: Enabled"]
+    _write:
+      Set: [1, Enable]
+INTENCLR:
+  STOPPED:
+    _read:
+      Disabled: [0, "Read: Disabled"]
+      Enabled: [1, "Read: Enabled"]
+    _write:
+      Clear: [1, Disable]
+  RXDREADY:
+    _read:
+      Disabled: [0, "Read: Disabled"]
+      Enabled: [1, "Read: Enabled"]
+    _write:
+      Clear: [1, Disable]
+  TXDSENT:
+    _read:
+      Disabled: [0, "Read: Disabled"]
+      Enabled: [1, "Read: Enabled"]
+    _write:
+      Clear: [1, Disable]
+  ERROR:
+    _read:
+      Disabled: [0, "Read: Disabled"]
+      Enabled: [1, "Read: Enabled"]
+    _write:
+      Clear: [1, Disable]
+  BB:
+    _read:
+      Disabled: [0, "Read: Disabled"]
+      Enabled: [1, "Read: Enabled"]
+    _write:
+      Clear: [1, Disable]
+  SUSPENDED:
+    _read:
+      Disabled: [0, "Read: Disabled"]
+      Enabled: [1, "Read: Enabled"]
+    _write:
+      Clear: [1, Disable]
+ERRORSRC:
+  OVERRUN:
+    _read:
+      NotPresent: [0, "Read: no overrun occured"]
+      Present: [1, "Read: overrun occured"]
+  ANACK:
+    _read:
+      NotPresent: [0, "Read: error not present"]
+      Present: [1, "Read: error present"]
+  DNACK:
+    _read:
+      NotPresent: [0, "Read: error not present"]
+      Present: [1, "Read: error present"]
+ENABLE:
+  ENABLE:
+    Disabled: [0, Disable TWI]
+    Enabled: [5, Enable TWI]

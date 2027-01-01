@@ -1,0 +1,60 @@
+# SPDX-License-Identifier: BSD-3-Clause
+# Made by tools/import_svd.py. Do not edit: corrections go into patches/.
+_add:
+  TASKS_START:
+    description: Start temperature measurement
+    addressOffset: 0x0
+    access: write-only
+    fields:
+      TASKS_START: {description: Start temperature measurement, bitOffset: 0, bitWidth: 1}
+  TASKS_STOP:
+    description: Stop temperature measurement
+    addressOffset: 0x4
+    access: write-only
+    fields:
+      TASKS_STOP: {description: Stop temperature measurement, bitOffset: 0, bitWidth: 1}
+  EVENTS_DATARDY:
+    description: "Temperature measurement complete, data ready"
+    addressOffset: 0x100
+    fields:
+      EVENTS_DATARDY: {description: "Temperature measurement complete, data ready", bitOffset: 0, bitWidth: 1}
+  INTENSET:
+    description: Enable interrupt
+    addressOffset: 0x304
+    fields:
+      DATARDY: {description: "Write '1' to enable interrupt for event DATARDY", bitOffset: 0, bitWidth: 1}
+  INTENCLR:
+    description: Disable interrupt
+    addressOffset: 0x308
+    fields:
+      DATARDY: {description: "Write '1' to disable interrupt for event DATARDY", bitOffset: 0, bitWidth: 1}
+  TEMP:
+    description: Temperature in degC (0.25deg steps)
+    addressOffset: 0x508
+    access: read-only
+    fields:
+      TEMP: {description: Temperature in degC (0.25deg steps), bitOffset: 0, bitWidth: 32}
+TASKS_START:
+  TASKS_START:
+    Trigger: [1, Trigger task]
+TASKS_STOP:
+  TASKS_STOP:
+    Trigger: [1, Trigger task]
+EVENTS_DATARDY:
+  EVENTS_DATARDY:
+    NotGenerated: [0, Event not generated]
+    Generated: [1, Event generated]
+INTENSET:
+  DATARDY:
+    _read:
+      Disabled: [0, "Read: Disabled"]
+      Enabled: [1, "Read: Enabled"]
+    _write:
+      Set: [1, Enable]
+INTENCLR:
+  DATARDY:
+    _read:
+      Disabled: [0, "Read: Disabled"]
+      Enabled: [1, "Read: Enabled"]
+    _write:
+      Clear: [1, Disable]

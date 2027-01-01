@@ -1,0 +1,13 @@
+# SPDX-License-Identifier: BSD-3-Clause
+# source: The name: this SVD is in the directory nrf52832 of nrfx 4.7.1 (commit 5822caf07442), and the others have the
+#   name of their chip. Reading RXD: the SVD of the nRF52840 says that it clears the register and moves the next byte
+#   there. This one has no readAction, so SPARK could take a read for one without effect.
+# status: unverified
+# owner: Ada-Machine-Org
+# devices: nrf52832
+_modify:
+  name: nrf52832
+"SPI0,TWI0,UART0":
+  RXD:
+    _modify:
+      RXD: {readAction: modifyExternal}

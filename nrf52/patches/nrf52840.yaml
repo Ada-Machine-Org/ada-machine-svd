@@ -1,0 +1,28 @@
+# SPDX-License-Identifier: BSD-3-Clause
+# source: The descriptions in the SVD. ICR: "Writing a 1 bit into a field in this register will clear the
+#   corresponding bit"; AUTOCORR_ERR_CLEAR of RNG_ICR is left out: "Cannot be cleared by software!". Reading:
+#   PKA_SRAM_RDATA and SRAM_DATA move the address for the next access ("automatically incremented"), and DOUT_BUFFER is
+#   the end of a FIFO (DOUT_FIFO_EMPTY, and "Next CPU read from the DOUT_BUFFER is the last word").
+# status: unverified
+# owner: Ada-Machine-Org
+# devices: nrf52840
+CC_DOUT:
+  DOUT_BUFFER:
+    _modify:
+      DATA: {readAction: modifyExternal}
+CC_HOST_RGF:
+  ICR:
+    _modify:
+      "*": {modifiedWriteValues: oneToClear}
+CC_PKA:
+  PKA_SRAM_RDATA:
+    _modify:
+      DATA: {readAction: modifyExternal}
+CC_RNG:
+  RNG_ICR:
+    _modify:
+      "EHR_VALID_CLEAR,CRNGT_ERR_CLEAR,VNC_ERR_CLEAR,WATCHDOG_CLEAR,DMA_DONE_CLEAR": {modifiedWriteValues: oneToClear}
+CC_RNG_SRAM:
+  SRAM_DATA:
+    _modify:
+      SRAM_DATA: {readAction: modifyExternal}

@@ -1,0 +1,246 @@
+# SPDX-License-Identifier: BSD-3-Clause
+# Made by tools/import_svd.py. Do not edit: corrections go into patches/.
+_add:
+  _clusters:
+    FRAMESTATUS:
+      description: Unspecified
+      addressOffset: 0x40c
+      registers:
+        RX:
+          description: Result of last incoming frames
+          addressOffset: 0x0
+          fields:
+            CRCERROR: {description: No valid End of Frame detected, bitOffset: 0, bitWidth: 1, modifiedWriteValues: oneToClear}
+            PARITYSTATUS: {description: Parity status of received frame, bitOffset: 2, bitWidth: 1, modifiedWriteValues: oneToClear}
+            OVERRUN: {description: Overrun detected, bitOffset: 3, bitWidth: 1, modifiedWriteValues: oneToClear}
+    TXD:
+      description: Unspecified
+      addressOffset: 0x518
+      registers:
+        FRAMECONFIG:
+          description: Configuration of outgoing frames
+          addressOffset: 0x0
+          resetValue: 0x17
+          fields:
+            PARITY: {description: Adding parity or not in the frame, bitOffset: 0, bitWidth: 1}
+            DISCARDMODE: {description: Discarding unused bits in start or at end of a Frame, bitOffset: 1, bitWidth: 1}
+            SOF: {description: Adding SoF or not in TX frames, bitOffset: 2, bitWidth: 1}
+            CRCMODETX: {description: CRC mode for outgoing frames, bitOffset: 4, bitWidth: 1}
+        AMOUNT:
+          description: Size of outgoing frame
+          addressOffset: 0x4
+          fields:
+            TXDATABITS: {description: Number of bits in the last or first byte read from RAM that shall be included in the frame (excluding parity bit)., bitOffset: 0, bitWidth: 3}
+            TXDATABYTES: {description: "Number of complete bytes that shall be included in the frame, excluding CRC, parity and framing", bitOffset: 3, bitWidth: 9}
+    RXD:
+      description: Unspecified
+      addressOffset: 0x520
+      registers:
+        FRAMECONFIG:
+          description: Configuration of incoming frames
+          addressOffset: 0x0
+          resetValue: 0x15
+          fields:
+            PARITY: {description: Parity expected or not in RX frame, bitOffset: 0, bitWidth: 1}
+            SOF: {description: SoF expected or not in RX frames, bitOffset: 2, bitWidth: 1}
+            CRCMODERX: {description: CRC mode for incoming frames, bitOffset: 4, bitWidth: 1}
+        AMOUNT:
+          description: Size of last incoming frame
+          addressOffset: 0x4
+          access: read-only
+          fields:
+            RXDATABITS: {description: "Number of bits in the last byte in the frame, if less than 8 (including CRC, but excluding parity and SoF/EoF framing).", bitOffset: 0, bitWidth: 3}
+            RXDATABYTES: {description: "Number of complete bytes received in the frame (including CRC, but excluding parity and SoF/EoF framing)", bitOffset: 3, bitWidth: 9}
+  TASKS_ACTIVATE:
+    description: "Activate NFC peripheral for incoming and outgoing frames, change state to activated"
+    addressOffset: 0x0
+    access: write-only
+    fields:
+      TASKS_ACTIVATE: {description: "Activate NFC peripheral for incoming and outgoing frames, change state to activated", bitOffset: 0, bitWidth: 1}
+  TASKS_DISABLE:
+    description: Disable NFC peripheral
+    addressOffset: 0x4
+    access: write-only
+    fields:
+      TASKS_DISABLE: {description: Disable NFC peripheral, bitOffset: 0, bitWidth: 1}
+  TASKS_STARTTX:
+    description: "Start transmission of a outgoing frame, change state to transmit"
+    addressOffset: 0xc
+    access: write-only
+    fields:
+      TASKS_STARTTX: {description: "Start transmission of a outgoing frame, change state to transmit", bitOffset: 0, bitWidth: 1}
+  EVENTS_READY:
+    description: The NFC peripheral is ready to receive and send frames
+    addressOffset: 0x100
+    fields:
+      EVENTS_READY: {description: The NFC peripheral is ready to receive and send frames, bitOffset: 0, bitWidth: 1}
+  EVENTS_RXFRAMEEND:
+    description: "Received data have been checked (CRC, parity) and transferred to RAM, and EasyDMA has ended accessing the RX buffer"
+    addressOffset: 0x118
+    fields:
+      EVENTS_RXFRAMEEND: {description: "Received data have been checked (CRC, parity) and transferred to RAM, and EasyDMA has ended accessing the RX buffer", bitOffset: 0, bitWidth: 1}
+  EVENTS_COLLISION:
+    description: NFC Auto collision resolution error reported.
+    addressOffset: 0x148
+    fields:
+      EVENTS_COLLISION: {description: NFC Auto collision resolution error reported., bitOffset: 0, bitWidth: 1}
+  EVENTS_SELECTED:
+    description: NFC Auto collision resolution successfully completed
+    addressOffset: 0x14c
+    fields:
+      EVENTS_SELECTED: {description: NFC Auto collision resolution successfully completed, bitOffset: 0, bitWidth: 1}
+  SHORTS:
+    description: Shortcuts between local events and tasks
+    addressOffset: 0x200
+    fields:
+      FIELDDETECTED_ACTIVATE: {description: Shortcut between event FIELDDETECTED and task ACTIVATE, bitOffset: 0, bitWidth: 1}
+      FIELDLOST_SENSE: {description: Shortcut between event FIELDLOST and task SENSE, bitOffset: 1, bitWidth: 1}
+  ERRORSTATUS:
+    description: NFC Error Status register
+    addressOffset: 0x404
+    fields:
+      FRAMEDELAYTIMEOUT: {description: No STARTTX task triggered before expiration of the time set in FRAMEDELAYMAX, bitOffset: 0, bitWidth: 1, modifiedWriteValues: oneToClear}
+      NFCFIELDTOOSTRONG: {description: Field level is too high at max load resistance, bitOffset: 2, bitWidth: 1, modifiedWriteValues: oneToClear}
+      NFCFIELDTOOWEAK: {description: Field level is too low at min load resistance, bitOffset: 3, bitWidth: 1, modifiedWriteValues: oneToClear}
+  CURRENTLOADCTRL:
+    description: Current value driven to the NFC Load Control
+    addressOffset: 0x430
+    access: read-only
+    resetValue: 0x0
+    fields:
+      CURRENTLOADCTRL: {description: Current value driven to the NFC Load Control, bitOffset: 0, bitWidth: 6}
+  FIELDPRESENT:
+    description: Indicates the presence or not of a valid field
+    addressOffset: 0x43c
+    access: read-only
+    fields:
+      FIELDPRESENT: {description: Indicates the presence or not of a valid field. Available only in the activated state., bitOffset: 0, bitWidth: 1}
+      LOCKDETECT: {description: Indicates if the low level has locked to the field, bitOffset: 1, bitWidth: 1}
+  FRAMEDELAYMAX:
+    description: Maximum frame delay
+    addressOffset: 0x508
+    resetValue: 0x1000
+    fields:
+      FRAMEDELAYMAX: {description: Maximum frame delay in number of 13.56 MHz clocks, bitOffset: 0, bitWidth: 16}
+  PACKETPTR:
+    description: Packet pointer for TXD and RXD data storage in Data RAM
+    addressOffset: 0x510
+    resetValue: 0x0
+    fields:
+      PTR: {description: Packet pointer for TXD and RXD data storage in Data RAM. This address is a byte aligned RAM address., bitOffset: 0, bitWidth: 32}
+  MAXLEN:
+    description: Size of allocated for TXD and RXD data storage buffer in Data RAM
+    addressOffset: 0x514
+    fields:
+      MAXLEN: {description: Size of allocated for TXD and RXD data storage buffer in Data RAM, bitOffset: 0, bitWidth: 9}
+  SENSRES:
+    description: NFC-A SENS_RES auto-response settings
+    addressOffset: 0x5a0
+    resetValue: 0x1
+    fields:
+      BITFRAMESDD: {description: "Bit frame SDD as defined by the b5:b1 of byte 1 in SENS_RES response in the NFC Forum, NFC Digital Protocol Technical Specification", bitOffset: 0, bitWidth: 5}
+      RFU5: {description: Reserved for future use. Shall be 0., bitOffset: 5, bitWidth: 1}
+      NFCIDSIZE: {description: NFCID1 size. This value is used by the Auto collision resolution engine., bitOffset: 6, bitWidth: 2}
+      PLATFCONFIG: {description: "Tag platform configuration as defined by the b4:b1 of byte 2 in SENS_RES response in the NFC Forum, NFC Digital Protocol Technical Specification", bitOffset: 8, bitWidth: 4}
+      RFU74: {description: Reserved for future use. Shall be 0., bitOffset: 12, bitWidth: 4}
+  SELRES:
+    description: NFC-A SEL_RES auto-response settings
+    addressOffset: 0x5a4
+    fields:
+      RFU10: {description: Reserved for future use. Shall be 0., bitOffset: 0, bitWidth: 2}
+      CASCADE: {description: "Cascade bit (controlled by hardware, write has no effect)", bitOffset: 2, bitWidth: 1}
+      RFU43: {description: Reserved for future use. Shall be 0., bitOffset: 3, bitWidth: 2}
+      PROTOCOL: {description: "Protocol as defined by the b7:b6 of SEL_RES response in the NFC Forum, NFC Digital Protocol Technical Specification", bitOffset: 5, bitWidth: 2}
+      RFU7: {description: Reserved for future use. Shall be 0., bitOffset: 7, bitWidth: 1}
+TASKS_ACTIVATE:
+  TASKS_ACTIVATE:
+    Trigger: [1, Trigger task]
+TASKS_DISABLE:
+  TASKS_DISABLE:
+    Trigger: [1, Trigger task]
+TASKS_STARTTX:
+  TASKS_STARTTX:
+    Trigger: [1, Trigger task]
+EVENTS_READY:
+  EVENTS_READY:
+    NotGenerated: [0, Event not generated]
+    Generated: [1, Event generated]
+EVENTS_RXFRAMEEND:
+  EVENTS_RXFRAMEEND:
+    NotGenerated: [0, Event not generated]
+    Generated: [1, Event generated]
+EVENTS_COLLISION:
+  EVENTS_COLLISION:
+    NotGenerated: [0, Event not generated]
+    Generated: [1, Event generated]
+EVENTS_SELECTED:
+  EVENTS_SELECTED:
+    NotGenerated: [0, Event not generated]
+    Generated: [1, Event generated]
+SHORTS:
+  FIELDDETECTED_ACTIVATE:
+    Disabled: [0, Disable shortcut]
+    Enabled: [1, Enable shortcut]
+  FIELDLOST_SENSE:
+    Disabled: [0, Disable shortcut]
+    Enabled: [1, Enable shortcut]
+FIELDPRESENT:
+  FIELDPRESENT:
+    NoField: [0, No valid field detected]
+    FieldPresent: [1, Valid field detected]
+  LOCKDETECT:
+    NotLocked: [0, Not locked to field]
+    Locked: [1, Locked to field]
+SENSRES:
+  BITFRAMESDD:
+    SDD00000: [0, SDD pattern 00000]
+    SDD00001: [1, SDD pattern 00001]
+    SDD00010: [2, SDD pattern 00010]
+    SDD00100: [4, SDD pattern 00100]
+    SDD01000: [8, SDD pattern 01000]
+    SDD10000: [16, SDD pattern 10000]
+  NFCIDSIZE:
+    NFCID1Single: [0, "NFCID1 size: single (4 bytes)"]
+    NFCID1Double: [1, "NFCID1 size: double (7 bytes)"]
+    NFCID1Triple: [2, "NFCID1 size: triple (10 bytes)"]
+SELRES:
+  CASCADE:
+    Complete: [0, NFCID1 complete]
+    NotComplete: [1, NFCID1 not complete]
+_clusters:
+  FRAMESTATUS:
+    RX:
+      CRCERROR:
+        CRCCorrect: [0, Valid CRC detected]
+        CRCError: [1, CRC received does not match local check]
+      PARITYSTATUS:
+        ParityOK: [0, Frame received with parity OK]
+        ParityError: [1, Frame received with parity error]
+      OVERRUN:
+        NoOverrun: [0, No overrun detected]
+        Overrun: [1, Overrun error]
+  TXD:
+    FRAMECONFIG:
+      PARITY:
+        NoParity: [0, Parity is not added in TX frames]
+        Parity: [1, Parity is added TX frames]
+      DISCARDMODE:
+        DiscardEnd: [0, Unused bits is discarded at end of frame]
+        DiscardStart: [1, Unused bits is discarded at start of frame]
+      SOF:
+        NoSoF: [0, Start of Frame symbol not added]
+        SoF: [1, Start of Frame symbol added]
+      CRCMODETX:
+        NoCRCTX: [0, CRC is not added to the frame]
+        CRC16TX: [1, "16 bit CRC added to the frame based on all the data read from RAM that is used in the frame"]
+  RXD:
+    FRAMECONFIG:
+      PARITY:
+        NoParity: [0, Parity is not expected in RX frames]
+        Parity: [1, Parity is expected in RX frames]
+      SOF:
+        NoSoF: [0, Start of Frame symbol is not expected in RX frames]
+        SoF: [1, Start of Frame symbol is expected in RX frames]
+      CRCMODERX:
+        NoCRCRX: [0, CRC is not expected in RX frames]
+        CRC16RX: [1, "Last 16 bits in RX frame is CRC, CRC is checked and CRCSTATUS updated"]

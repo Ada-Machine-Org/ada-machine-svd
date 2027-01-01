@@ -1,0 +1,89 @@
+# SPDX-License-Identifier: BSD-3-Clause
+# Made by tools/import_svd.py. Do not edit: corrections go into patches/.
+_add:
+  TASKS_STARTECB:
+    description: Start ECB block encrypt
+    addressOffset: 0x0
+    access: write-only
+    resetValue: 0x0
+    fields:
+      TASKS_STARTECB: {description: Start ECB block encrypt, bitOffset: 0, bitWidth: 1}
+  TASKS_STOPECB:
+    description: Abort a possible executing ECB operation
+    addressOffset: 0x4
+    access: write-only
+    resetValue: 0x0
+    fields:
+      TASKS_STOPECB: {description: Abort a possible executing ECB operation, bitOffset: 0, bitWidth: 1}
+  EVENTS_ENDECB:
+    description: ECB block encrypt complete
+    addressOffset: 0x100
+    resetValue: 0x0
+    fields:
+      EVENTS_ENDECB: {description: ECB block encrypt complete, bitOffset: 0, bitWidth: 1}
+  EVENTS_ERRORECB:
+    description: ECB block encrypt aborted because of a STOPECB task or due to an error
+    addressOffset: 0x104
+    resetValue: 0x0
+    fields:
+      EVENTS_ERRORECB: {description: ECB block encrypt aborted because of a STOPECB task or due to an error, bitOffset: 0, bitWidth: 1}
+  INTENSET:
+    description: Enable interrupt
+    addressOffset: 0x304
+    resetValue: 0x0
+    fields:
+      ENDECB: {description: "Write '1' to enable interrupt for event ENDECB", bitOffset: 0, bitWidth: 1}
+      ERRORECB: {description: "Write '1' to enable interrupt for event ERRORECB", bitOffset: 1, bitWidth: 1}
+  INTENCLR:
+    description: Disable interrupt
+    addressOffset: 0x308
+    resetValue: 0x0
+    fields:
+      ENDECB: {description: "Write '1' to disable interrupt for event ENDECB", bitOffset: 0, bitWidth: 1}
+      ERRORECB: {description: "Write '1' to disable interrupt for event ERRORECB", bitOffset: 1, bitWidth: 1}
+  ECBDATAPTR:
+    description: ECB block encrypt memory pointers
+    addressOffset: 0x504
+    resetValue: 0x0
+    fields:
+      ECBDATAPTR: {description: Pointer to the ECB data structure (see Table 1 ECB data structure overview), bitOffset: 0, bitWidth: 32}
+TASKS_STARTECB:
+  TASKS_STARTECB:
+    Trigger: [1, Trigger task]
+TASKS_STOPECB:
+  TASKS_STOPECB:
+    Trigger: [1, Trigger task]
+EVENTS_ENDECB:
+  EVENTS_ENDECB:
+    NotGenerated: [0, Event not generated]
+    Generated: [1, Event generated]
+EVENTS_ERRORECB:
+  EVENTS_ERRORECB:
+    NotGenerated: [0, Event not generated]
+    Generated: [1, Event generated]
+INTENSET:
+  ENDECB:
+    _read:
+      Disabled: [0, "Read: Disabled"]
+      Enabled: [1, "Read: Enabled"]
+    _write:
+      Set: [1, Enable]
+  ERRORECB:
+    _read:
+      Disabled: [0, "Read: Disabled"]
+      Enabled: [1, "Read: Enabled"]
+    _write:
+      Set: [1, Enable]
+INTENCLR:
+  ENDECB:
+    _read:
+      Disabled: [0, "Read: Disabled"]
+      Enabled: [1, "Read: Enabled"]
+    _write:
+      Clear: [1, Disable]
+  ERRORECB:
+    _read:
+      Disabled: [0, "Read: Disabled"]
+      Enabled: [1, "Read: Enabled"]
+    _write:
+      Clear: [1, Disable]

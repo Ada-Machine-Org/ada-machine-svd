@@ -1,0 +1,102 @@
+# SPDX-License-Identifier: BSD-3-Clause
+# Made by tools/import_svd.py. Do not edit: corrections go into patches/.
+_add:
+  DOUT_BUFFER:
+    description: Cryptographic results directly accessible by the CPU.
+    addressOffset: 0xc00
+    access: read-only
+    resetValue: 0x0
+    fields:
+      DATA: {description: This address can be used by the CPU to read data directly from the DOUT buffer., bitOffset: 0, bitWidth: 32}
+  DOUT_DMA_MEM_BUSY:
+    description: Status register for DOUT DMA engine activity when accessing memory.
+    addressOffset: 0xd20
+    access: read-only
+    resetValue: 0x0
+    fields:
+      STATUS: {description: DOUT memory DMA engine status., bitOffset: 0, bitWidth: 1}
+  DST_MEM_ADDR:
+    description: Data destination address in memory.
+    addressOffset: 0xd28
+    access: write-only
+    resetValue: 0x0
+    fields:
+      ADDR: {description: Destination address in memory., bitOffset: 0, bitWidth: 32}
+  DST_MEM_SIZE:
+    description: The number of bytes to be written to memory.
+    addressOffset: 0xd2c
+    access: write-only
+    resetValue: 0x0
+    fields:
+      SIZE: {description: Total number of bytes to write to memory., bitOffset: 0, bitWidth: 30}
+      FIRST: {description: This field is reserved, bitOffset: 30, bitWidth: 1}
+      LAST: {description: This field is reserved, bitOffset: 31, bitWidth: 1}
+  DST_SRAM_ADDR:
+    description: Data destination address in RNG SRAM.
+    addressOffset: 0xd30
+    resetValue: 0x0
+    fields:
+      ADDR: {description: Destination address in RNG SRAM., bitOffset: 0, bitWidth: 32}
+  DST_SRAM_SIZE:
+    description: The number of bytes to be written to RNG SRAM.
+    addressOffset: 0xd34
+    access: write-only
+    resetValue: 0x0
+    fields:
+      SIZE: {description: Total number of bytes to write to RNG SRAM., bitOffset: 0, bitWidth: 32}
+  DOUT_DMA_SRAM_BUSY:
+    description: Status register for DOUT DMA engine activity when accessing RNG SRAM.
+    addressOffset: 0xd38
+    access: read-only
+    resetValue: 0x0
+    fields:
+      STATUS: {description: DOUT RNG SRAM DMA engine status., bitOffset: 0, bitWidth: 1}
+  DOUT_DMA_SRAM_ENDIANNESS:
+    description: Configure the endianness of DOUT DMA transactions towards RNG SRAM.
+    addressOffset: 0xd3c
+    resetValue: 0x0
+    fields:
+      ENDIAN: {description: Endianness of DOUT DMA transactions towards RNG SRAM. The default value is little-endian., bitOffset: 0, bitWidth: 1}
+  DOUT_READ_ALIGN:
+    description: Indication that the next CPU read from the DOUT_BUFFER is the last in the sequence. This is needed only when the data size is NOT modulo 4 (e.g. HASH padding).
+    addressOffset: 0xd44
+    access: write-only
+    resetValue: 0x0
+    fields:
+      LAST: {description: "Next CPU read from the DOUT_BUFFER is the last word, and the remaining read aligned content can be flushed.", bitOffset: 0, bitWidth: 1}
+  DOUT_FIFO_EMPTY:
+    description: Register indicating if DOUT FIFO is empty or if more data will come.
+    addressOffset: 0xd50
+    access: read-only
+    resetValue: 0x1
+    fields:
+      STATUS: {description: DOUT FIFO status, bitOffset: 0, bitWidth: 1}
+  DOUT_SW_RESET:
+    description: Reset the DOUT DMA engine.
+    addressOffset: 0xd58
+    access: write-only
+    resetValue: 0x0
+    fields:
+      RESET: {description: Writing any value to this address resets the DOUT DMA engine. The reset takes 4 CPU clock cycles to complete., bitOffset: 0, bitWidth: 1}
+DOUT_DMA_MEM_BUSY:
+  STATUS:
+    Idle: [0, DOUT memory DMA engine is idle]
+    Busy: [1, DOUT memory DMA engine is busy]
+DOUT_DMA_SRAM_BUSY:
+  STATUS:
+    Idle: [0, DOUT RNG SRAM DMA engine is idle]
+    Busy: [1, DOUT RNG SRAM DMA engine is busy]
+DOUT_DMA_SRAM_ENDIANNESS:
+  ENDIAN:
+    LittleEndian: [0, Use little-endian format for RNG SRAM DMA transactions]
+    BigEndian: [1, Use big-endian format for RNG SRAM DMA transactions]
+DOUT_READ_ALIGN:
+  LAST:
+    Flush: [1, Flush the remaining read aligned content.]
+DOUT_FIFO_EMPTY:
+  STATUS:
+    NotEmpty: [0, "DOUT FIFO is not empty, and more data will come"]
+    Empty: [1, DOUT FIFO is empty]
+DOUT_SW_RESET:
+  RESET:
+    Enable: [1, Reset DOUT DMA engine.]

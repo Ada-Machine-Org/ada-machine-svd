@@ -1,0 +1,58 @@
+# SPDX-License-Identifier: BSD-3-Clause
+# Made by tools/import_svd.py. Do not edit: corrections go into patches/.
+_add:
+  SLEEPSTATE:
+    description: Sleep state during automatic collision resolution
+    addressOffset: 0x420
+    access: read-only
+    resetValue: 0x0
+    fields:
+      SLEEPSTATE: {description: Reflects the sleep state during automatic collision resolution. Set to IDLE by a GOIDLE task. Set to SLEEP_A when a valid SLEEP_REQ frame is received or by a GOSLEEP task., bitOffset: 0, bitWidth: 1}
+  FRAMEDELAYMAX:
+    description: Maximum frame delay
+    addressOffset: 0x508
+    resetValue: 0x1000
+    fields:
+      FRAMEDELAYMAX: {description: Maximum frame delay in number of 13.56 MHz clocks, bitOffset: 0, bitWidth: 20}
+  PACKETPTR:
+    description: Packet pointer for TXD and RXD data storage in Data RAM
+    addressOffset: 0x510
+    resetValue: 0x0
+    fields:
+      PTR: {description: Packet pointer for TXD and RXD data storage in Data RAM. This address is a byte-aligned RAM address., bitOffset: 0, bitWidth: 32}
+  AUTOCOLRESCONFIG:
+    description: Controls the auto collision resolution function. This setting must be done before the NFCT peripheral is activated.
+    addressOffset: 0x59c
+    resetValue: 0x2
+    fields:
+      MODE: {description: Enables/disables auto collision resolution, bitOffset: 0, bitWidth: 1}
+  SENSRES:
+    description: NFC-A SENS_RES auto-response settings
+    addressOffset: 0x5a0
+    resetValue: 0x1
+    fields:
+      BITFRAMESDD: {description: "Bit frame SDD as defined by the b5:b1 of byte 1 in SENS_RES response in the NFC Forum, NFC Digital Protocol Technical Specification", bitOffset: 0, bitWidth: 5}
+      RFU5: {description: Reserved for future use. Shall be 0., bitOffset: 5, bitWidth: 1}
+      NFCIDSIZE: {description: NFCID1 size. This value is used by the auto collision resolution engine., bitOffset: 6, bitWidth: 2}
+      PLATFCONFIG: {description: "Tag platform configuration as defined by the b4:b1 of byte 2 in SENS_RES response in the NFC Forum, NFC Digital Protocol Technical Specification", bitOffset: 8, bitWidth: 4}
+      RFU74: {description: Reserved for future use. Shall be 0., bitOffset: 12, bitWidth: 4}
+SLEEPSTATE:
+  SLEEPSTATE:
+    Idle: [0, State is IDLE.]
+    SleepA: [1, State is SLEEP_A.]
+AUTOCOLRESCONFIG:
+  MODE:
+    Enabled: [0, Auto collision resolution enabled]
+    Disabled: [1, Auto collision resolution disabled]
+SENSRES:
+  BITFRAMESDD:
+    SDD00000: [0, SDD pattern 00000]
+    SDD00001: [1, SDD pattern 00001]
+    SDD00010: [2, SDD pattern 00010]
+    SDD00100: [4, SDD pattern 00100]
+    SDD01000: [8, SDD pattern 01000]
+    SDD10000: [16, SDD pattern 10000]
+  NFCIDSIZE:
+    NFCID1Single: [0, "NFCID1 size: single (4 bytes)"]
+    NFCID1Double: [1, "NFCID1 size: double (7 bytes)"]
+    NFCID1Triple: [2, "NFCID1 size: triple (10 bytes)"]

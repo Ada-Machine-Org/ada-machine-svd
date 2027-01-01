@@ -9,6 +9,7 @@ for those whose vendor publishes no SVD. Register packages in Ada are generated 
 |---|---|---|
 | `avr` | 208 ATmega and ATtiny | 196 from the device files (ATDF) of Microchip, 12 by hand |
 | `cortexm` | the processors Cortex-M0+, M4, M7 and M33 | by hand, after the C headers of Arm |
+| `nrf52` | nRF52832, nRF52833 and nRF52840 | the SVDs in nrfx of Nordic |
 | `rp` | RP2040 and RP2350 | the SVDs in the SDK of Raspberry Pi |
 | `stm32` | STM32F401, F407, F411 and F446 | the SVDs of ST with the corrections of [stm32-rs](https://github.com/stm32-rs/stm32-rs) |
 
@@ -66,7 +67,7 @@ python3 tools/import_avr.py               # avr, from the packs of Microchip
 ```
 
 ```bash
-python3 tools/import_svd.py rp stm32      # families whose vendor has SVDs
+python3 tools/import_svd.py nrf52 rp stm32    # families whose vendor has SVDs
 ```
 
 - **The vendor is wrong:** add a patch. It names its devices, so one file corrects all of them.
@@ -138,6 +139,15 @@ addresses and positions and the access of each register in both directions with 
 [CMSIS_6](https://github.com/ARM-software/CMSIS_6). `cortexm/differences.txt` has the rest. The headers don't know
 the access of a single field, what reading and writing changes, values and reset values: no check compares these.
 
+For the nRF52, CI compares the address of every peripheral, the address, size and access of every register, the
+name, bits and values of every field, and the interrupts in both directions with the C headers of
+[nrfx](https://github.com/NordicSemiconductor/nrfx), and there is no difference. They come from the same source, as
+those of the RPs, and they have no reset values and do not say what a read or a write changes. Nordic has one
+description for all peripherals of a kind: `TIMER0` to `TIMER2` have only the first four `CC` and `RTC0` the first
+three, and `P1` has fewer pins than `P0`. The start-up code of Nordic uses a few addresses without a name or a
+description for the errata. `nrf52/patches` has those that our runtimes need, as registers `ERRATA_*` and the
+peripheral `ROM`; CI only looks whether the addresses are in that code.
+
 A change of a SVD can also break the packages made from it, so CI makes and compiles those of every
 chip.
 
@@ -192,7 +202,7 @@ alr publish --skip-build --for-private-index https://github.com/Ada-Machine-Org/
 
 ## Licence
 
-Apache-2.0, see `LICENSE`, except for the data in `rp`. Sources of the data:
+Apache-2.0, see `LICENSE`, except for the data in `nrf52` and `rp`. Sources of the data:
 
 | Part | From | Licence |
 |---|---|---|
@@ -200,6 +210,7 @@ Apache-2.0, see `LICENSE`, except for the data in `rp`. Sources of the data:
 | `avr/additions` | fragments of the above; addresses, bits and vectors after avr-libc (Modified BSD) | Apache-2.0 |
 | `avr/patches` | what the header of each file names | Apache-2.0 |
 | `cortexm` | CMSIS_6 of Arm, and a few fields from packs of Microchip, versions and SHA-256 in `cortexm/sources.json`. Names and positions of the bits of ACTLR in the Cortex-M33 after the SVD of the RP2350 (BSD-3-Clause) | Apache-2.0 |
+| `nrf52` | nrfx of Nordic, commit and SHA-256 in `nrf52/sources.json` | BSD-3-Clause, see `nrf52/LICENSE` |
 | `rp` | pico-sdk of Raspberry Pi, commit and SHA-256 in `rp/sources.json` | BSD-3-Clause, see `rp/LICENSE` |
 | `stm32` | SVDs of ST, corrected by stm32-rs (MIT or Apache-2.0), commit in `stm32/sources.json` | Apache-2.0 |
 | `schema/CMSIS-SVD.xsd` | Arm, CMSIS 1.3.9 | Apache-2.0 |

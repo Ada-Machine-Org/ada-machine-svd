@@ -1,0 +1,39 @@
+# SPDX-License-Identifier: BSD-3-Clause
+# Made by tools/import_svd.py. Do not edit: corrections go into patches/.
+_add:
+  PIN_CNF[%s]:
+    dim: 32
+    dimIncrement: 0x4
+    description: "Description collection: Configuration of GPIO pins"
+    addressOffset: 0x700
+    resetValue: 0x2
+    fields:
+      DIR: {description: Pin direction. Same physical register as DIR register, bitOffset: 0, bitWidth: 1}
+      INPUT: {description: Connect or disconnect input buffer, bitOffset: 1, bitWidth: 1}
+      PULL: {description: Pull configuration, bitOffset: 2, bitWidth: 2}
+      DRIVE: {description: Drive configuration, bitOffset: 8, bitWidth: 3}
+      SENSE: {description: Pin sensing mechanism, bitOffset: 16, bitWidth: 2}
+"PIN_CNF[[]%s]":
+  DIR:
+    Input: [0, Configure pin as an input pin]
+    Output: [1, Configure pin as an output pin]
+  INPUT:
+    Connect: [0, Connect input buffer]
+    Disconnect: [1, Disconnect input buffer]
+  PULL:
+    Disabled: [0, No pull]
+    Pulldown: [1, Pull down on pin]
+    Pullup: [3, Pull up on pin]
+  DRIVE:
+    S0S1: [0, "Standard '0', standard '1'"]
+    H0S1: [1, "High drive '0', standard '1'"]
+    S0H1: [2, "Standard '0', high drive '1'"]
+    H0H1: [3, "High drive '0', high 'drive '1''"]
+    D0S1: [4, "Disconnect '0' standard '1' (normally used for wired-or connections)"]
+    D0H1: [5, "Disconnect '0', high drive '1' (normally used for wired-or connections)"]
+    S0D1: [6, "Standard '0'. disconnect '1' (normally used for wired-and connections)"]
+    H0D1: [7, "High drive '0', disconnect '1' (normally used for wired-and connections)"]
+  SENSE:
+    Disabled: [0, Disabled]
+    High: [2, Sense for high level]
+    Low: [3, Sense for low level]

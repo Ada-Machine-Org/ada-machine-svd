@@ -1,0 +1,146 @@
+# SPDX-License-Identifier: BSD-3-Clause
+# Made by tools/import_svd.py. Do not edit: corrections go into patches/.
+_add:
+  _clusters:
+    PSEL:
+      description: Unspecified
+      addressOffset: 0x508
+      registers:
+        RTS:
+          description: Pin select for RTS signal
+          addressOffset: 0x0
+          resetValue: 0xffffffff
+          fields:
+            PIN: {description: Pin number, bitOffset: 0, bitWidth: 5}
+            CONNECT: {description: Connection, bitOffset: 31, bitWidth: 1}
+        TXD:
+          description: Pin select for TXD signal
+          addressOffset: 0x4
+          resetValue: 0xffffffff
+          fields:
+            PIN: {description: Pin number, bitOffset: 0, bitWidth: 5}
+            CONNECT: {description: Connection, bitOffset: 31, bitWidth: 1}
+        CTS:
+          description: Pin select for CTS signal
+          addressOffset: 0x8
+          resetValue: 0xffffffff
+          fields:
+            PIN: {description: Pin number, bitOffset: 0, bitWidth: 5}
+            CONNECT: {description: Connection, bitOffset: 31, bitWidth: 1}
+        RXD:
+          description: Pin select for RXD signal
+          addressOffset: 0xc
+          resetValue: 0xffffffff
+          fields:
+            PIN: {description: Pin number, bitOffset: 0, bitWidth: 5}
+            CONNECT: {description: Connection, bitOffset: 31, bitWidth: 1}
+    RXD:
+      description: RXD EasyDMA channel
+      addressOffset: 0x534
+      registers:
+        PTR:
+          description: Data pointer
+          addressOffset: 0x0
+          fields:
+            PTR: {description: Data pointer, bitOffset: 0, bitWidth: 32}
+        MAXCNT:
+          description: Maximum number of bytes in receive buffer
+          addressOffset: 0x4
+          fields:
+            MAXCNT: {description: Maximum number of bytes in receive buffer, bitOffset: 0, bitWidth: 8}
+        AMOUNT:
+          description: Number of bytes transferred in the last transaction
+          addressOffset: 0x8
+          access: read-only
+          fields:
+            AMOUNT: {description: Number of bytes transferred in the last transaction, bitOffset: 0, bitWidth: 8}
+    TXD:
+      description: TXD EasyDMA channel
+      addressOffset: 0x544
+      registers:
+        PTR:
+          description: Data pointer
+          addressOffset: 0x0
+          fields:
+            PTR: {description: Data pointer, bitOffset: 0, bitWidth: 32}
+        MAXCNT:
+          description: Maximum number of bytes in transmit buffer
+          addressOffset: 0x4
+          fields:
+            MAXCNT: {description: Maximum number of bytes in transmit buffer, bitOffset: 0, bitWidth: 8}
+        AMOUNT:
+          description: Number of bytes transferred in the last transaction
+          addressOffset: 0x8
+          access: read-only
+          fields:
+            AMOUNT: {description: Number of bytes transferred in the last transaction, bitOffset: 0, bitWidth: 8}
+  ERRORSRC:
+    description: Error source
+    addressOffset: 0x480
+    fields:
+      OVERRUN: {description: Overrun error, bitOffset: 0, bitWidth: 1, modifiedWriteValues: oneToClear}
+      PARITY: {description: Parity error, bitOffset: 1, bitWidth: 1, modifiedWriteValues: oneToClear}
+      FRAMING: {description: Framing error occurred, bitOffset: 2, bitWidth: 1, modifiedWriteValues: oneToClear}
+      BREAK: {description: Break condition, bitOffset: 3, bitWidth: 1, modifiedWriteValues: oneToClear}
+  BAUDRATE:
+    description: Baud rate. Accuracy depends on the HFCLK source selected.
+    addressOffset: 0x524
+    resetValue: 0x4000000
+    fields:
+      BAUDRATE: {description: Baud rate, bitOffset: 0, bitWidth: 32}
+  CONFIG:
+    description: Configuration of parity and hardware flow control
+    addressOffset: 0x56c
+    fields:
+      HWFC: {description: Hardware flow control, bitOffset: 0, bitWidth: 1}
+      PARITY: {description: Parity, bitOffset: 1, bitWidth: 3}
+ERRORSRC:
+  OVERRUN:
+    _read:
+      NotPresent: [0, "Read: error not present"]
+      Present: [1, "Read: error present"]
+  PARITY:
+    _read:
+      NotPresent: [0, "Read: error not present"]
+      Present: [1, "Read: error present"]
+  FRAMING:
+    _read:
+      NotPresent: [0, "Read: error not present"]
+      Present: [1, "Read: error present"]
+  BREAK:
+    _read:
+      NotPresent: [0, "Read: error not present"]
+      Present: [1, "Read: error present"]
+BAUDRATE:
+  BAUDRATE:
+    Baud1200: [323584, "1200 baud (actual rate: 1205)"]
+    Baud2400: [643072, "2400 baud (actual rate: 2396)"]
+    Baud4800: [1290240, "4800 baud (actual rate: 4808)"]
+    Baud9600: [2576384, "9600 baud (actual rate: 9598)"]
+    Baud14400: [3862528, "14400 baud (actual rate: 14401)"]
+    Baud19200: [5152768, "19200 baud (actual rate: 19208)"]
+    Baud28800: [7716864, "28800 baud (actual rate: 28777)"]
+    Baud31250: [8388608, "31250 baud"]
+    Baud38400: [10289152, "38400 baud (actual rate: 38369)"]
+    Baud56000: [15007744, "56000 baud (actual rate: 55944)"]
+    Baud57600: [15400960, "57600 baud (actual rate: 57554)"]
+    Baud76800: [20615168, "76800 baud (actual rate: 76923)"]
+    Baud115200: [30801920, "115200 baud (actual rate: 115108)"]
+    Baud230400: [61865984, "230400 baud (actual rate: 231884)"]
+    Baud250000: [67108864, "250000 baud"]
+    Baud460800: [121634816, "460800 baud (actual rate: 457143)"]
+    Baud921600: [251658240, "921600 baud (actual rate: 941176)"]
+    Baud1M: [268435456, "1Mega baud"]
+CONFIG:
+  HWFC:
+    Disabled: [0, Disabled]
+    Enabled: [1, Enabled]
+  PARITY:
+    Excluded: [0, Exclude parity bit]
+    Included: [7, Include parity bit]
+_clusters:
+  PSEL:
+    "RTS,TXD,CTS,RXD":
+      CONNECT:
+        Disconnected: [1, Disconnect]
+        Connected: [0, Connect]

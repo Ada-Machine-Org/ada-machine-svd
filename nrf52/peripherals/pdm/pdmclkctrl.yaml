@@ -1,0 +1,75 @@
+# SPDX-License-Identifier: BSD-3-Clause
+# Made by tools/import_svd.py. Do not edit: corrections go into patches/.
+_add:
+  _clusters:
+    PSEL:
+      description: Unspecified
+      addressOffset: 0x540
+      registers:
+        CLK:
+          description: Pin number configuration for PDM CLK signal
+          addressOffset: 0x0
+          resetValue: 0xffffffff
+          fields:
+            PIN: {description: Pin number, bitOffset: 0, bitWidth: 5}
+            CONNECT: {description: Connection, bitOffset: 31, bitWidth: 1}
+        DIN:
+          description: Pin number configuration for PDM DIN signal
+          addressOffset: 0x4
+          resetValue: 0xffffffff
+          fields:
+            PIN: {description: Pin number, bitOffset: 0, bitWidth: 5}
+            CONNECT: {description: Connection, bitOffset: 31, bitWidth: 1}
+  PDMCLKCTRL:
+    description: PDM clock generator control
+    addressOffset: 0x504
+    resetValue: 0x8400000
+    fields:
+      FREQ: {description: PDM_CLK frequency, bitOffset: 0, bitWidth: 32}
+  MODE:
+    description: "Defines the routing of the connected PDM microphones' signals"
+    addressOffset: 0x508
+    resetValue: 0x0
+    fields:
+      OPERATION: {description: Mono or stereo operation, bitOffset: 0, bitWidth: 1}
+      EDGE: {description: Defines on which PDM_CLK edge Left (or mono) is sampled, bitOffset: 1, bitWidth: 1}
+  GAINL:
+    description: Left output gain adjustment
+    addressOffset: 0x518
+    resetValue: 0x28
+    fields:
+      GAINL: {description: "Left output gain adjustment, in 0.5 dB steps, around the default module gain (see electrical parameters) 0x00 -20 dB gain adjust 0x01 -19.5 dB gain adjust (...) 0x27 -0.5 dB gain adjust 0x28 0 dB gain adjust 0x29 +0.5 dB gain adjust (...) 0x4F +19.5 dB gain adjust 0x50 +20 dB gain adjust", bitOffset: 0, bitWidth: 7}
+  GAINR:
+    description: Right output gain adjustment
+    addressOffset: 0x51c
+    resetValue: 0x28
+    fields:
+      GAINR: {description: "Right output gain adjustment, in 0.5 dB steps, around the default module gain (see electrical parameters)", bitOffset: 0, bitWidth: 8}
+PDMCLKCTRL:
+  FREQ:
+    V1000K: [134217728, "PDM_CLK = 32 MHz / 32 = 1.000 MHz"]
+    Default: [138412032, "PDM_CLK = 32 MHz / 31 = 1.032 MHz"]
+    V1067K: [142606336, "PDM_CLK = 32 MHz / 30 = 1.067 MHz"]
+MODE:
+  OPERATION:
+    Stereo: [0, "Sample and store one pair (Left + Right) of 16bit samples per RAM word R=[31:16]; L=[15:0]"]
+    Mono: [1, "Sample and store two successive Left samples (16 bit each) per RAM word L1=[31:16]; L0=[15:0]"]
+  EDGE:
+    LeftFalling: [0, Left (or mono) is sampled on falling edge of PDM_CLK]
+    LeftRising: [1, Left (or mono) is sampled on rising edge of PDM_CLK]
+GAINL:
+  GAINL:
+    MinGain: [0, "-20dB gain adjustment (minimum)"]
+    DefaultGain: [40, "0dB gain adjustment ('2500 RMS' requirement)"]
+    MaxGain: [80, "+20dB gain adjustment (maximum)"]
+GAINR:
+  GAINR:
+    MinGain: [0, "-20dB gain adjustment (minimum)"]
+    DefaultGain: [40, "0dB gain adjustment ('2500 RMS' requirement)"]
+    MaxGain: [80, "+20dB gain adjustment (maximum)"]
+_clusters:
+  PSEL:
+    "CLK,DIN":
+      CONNECT:
+        Disconnected: [1, Disconnect]
+        Connected: [0, Connect]

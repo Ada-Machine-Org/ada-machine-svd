@@ -1,0 +1,74 @@
+# SPDX-License-Identifier: BSD-3-Clause
+# Made by tools/import_svd.py. Do not edit: corrections go into patches/.
+_add:
+  _clusters:
+    PSEL:
+      description: Unspecified
+      addressOffset: 0x508
+      registers:
+        SCL:
+          description: Pin select for SCL signal
+          addressOffset: 0x0
+          resetValue: 0xffffffff
+          fields:
+            PIN: {description: Pin number, bitOffset: 0, bitWidth: 5}
+            CONNECT: {description: Connection, bitOffset: 31, bitWidth: 1}
+        SDA:
+          description: Pin select for SDA signal
+          addressOffset: 0x4
+          resetValue: 0xffffffff
+          fields:
+            PIN: {description: Pin number, bitOffset: 0, bitWidth: 5}
+            CONNECT: {description: Connection, bitOffset: 31, bitWidth: 1}
+    RXD:
+      description: RXD EasyDMA channel
+      addressOffset: 0x534
+      registers:
+        PTR:
+          description: RXD Data pointer
+          addressOffset: 0x0
+          fields:
+            PTR: {description: RXD Data pointer, bitOffset: 0, bitWidth: 32}
+        MAXCNT:
+          description: Maximum number of bytes in RXD buffer
+          addressOffset: 0x4
+          fields:
+            MAXCNT: {description: Maximum number of bytes in RXD buffer, bitOffset: 0, bitWidth: 8}
+        AMOUNT:
+          description: Number of bytes transferred in the last RXD transaction
+          addressOffset: 0x8
+          access: read-only
+          fields:
+            AMOUNT: {description: Number of bytes transferred in the last RXD transaction, bitOffset: 0, bitWidth: 8}
+    TXD:
+      description: TXD EasyDMA channel
+      addressOffset: 0x544
+      registers:
+        PTR:
+          description: TXD Data pointer
+          addressOffset: 0x0
+          fields:
+            PTR: {description: TXD Data pointer, bitOffset: 0, bitWidth: 32}
+        MAXCNT:
+          description: Maximum number of bytes in TXD buffer
+          addressOffset: 0x4
+          fields:
+            MAXCNT: {description: Maximum number of bytes in TXD buffer, bitOffset: 0, bitWidth: 8}
+        AMOUNT:
+          description: Number of bytes transferred in the last TXD transaction
+          addressOffset: 0x8
+          access: read-only
+          fields:
+            AMOUNT: {description: Number of bytes transferred in the last TXD transaction, bitOffset: 0, bitWidth: 8}
+  MATCH:
+    description: Status register indicating which address had a match
+    addressOffset: 0x4d4
+    access: read-only
+    fields:
+      MATCH: {description: "Which of the addresses in {ADDRESS} matched the incoming address", bitOffset: 0, bitWidth: 1}
+_clusters:
+  PSEL:
+    "SCL,SDA":
+      CONNECT:
+        Disconnected: [1, Disconnect]
+        Connected: [0, Connect]

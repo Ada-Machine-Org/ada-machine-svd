@@ -1,0 +1,392 @@
+# SPDX-License-Identifier: BSD-3-Clause
+# Made by tools/import_svd.py. Do not edit: corrections go into patches/.
+_add:
+  _clusters:
+    READ:
+      description: Unspecified
+      addressOffset: 0x504
+      registers:
+        SRC:
+          description: Flash memory source address
+          addressOffset: 0x0
+          resetValue: 0x0
+          fields:
+            SRC: {description: Word-aligned flash memory source address., bitOffset: 0, bitWidth: 32}
+        DST:
+          description: RAM destination address
+          addressOffset: 0x4
+          resetValue: 0x0
+          fields:
+            DST: {description: Word-aligned RAM destination address., bitOffset: 0, bitWidth: 32}
+        CNT:
+          description: Read transfer length
+          addressOffset: 0x8
+          resetValue: 0x0
+          fields:
+            CNT: {description: Read transfer length in number of bytes. The length must be a multiple of 4 bytes., bitOffset: 0, bitWidth: 18}
+    WRITE:
+      description: Unspecified
+      addressOffset: 0x510
+      registers:
+        DST:
+          description: Flash destination address
+          addressOffset: 0x0
+          resetValue: 0x0
+          fields:
+            DST: {description: Word-aligned flash destination address., bitOffset: 0, bitWidth: 32}
+        SRC:
+          description: RAM source address
+          addressOffset: 0x4
+          resetValue: 0x0
+          fields:
+            SRC: {description: Word-aligned RAM source address., bitOffset: 0, bitWidth: 32}
+        CNT:
+          description: Write transfer length
+          addressOffset: 0x8
+          resetValue: 0x0
+          fields:
+            CNT: {description: Write transfer length in number of bytes. The length must be a multiple of 4 bytes., bitOffset: 0, bitWidth: 18}
+    ERASE:
+      description: Unspecified
+      addressOffset: 0x51c
+      registers:
+        PTR:
+          description: Start address of flash block to be erased
+          addressOffset: 0x0
+          resetValue: 0x0
+          fields:
+            PTR: {description: Word-aligned start address of block to be erased., bitOffset: 0, bitWidth: 32}
+        LEN:
+          description: Size of block to be erased.
+          addressOffset: 0x4
+          resetValue: 0x0
+          fields:
+            LEN: {description: LEN, bitOffset: 0, bitWidth: 2}
+    PSEL:
+      description: Unspecified
+      addressOffset: 0x524
+      registers:
+        SCK:
+          description: Pin select for serial clock SCK
+          addressOffset: 0x0
+          resetValue: 0xffffffff
+          fields:
+            PIN: {description: Pin number, bitOffset: 0, bitWidth: 5}
+            PORT: {description: Port number, bitOffset: 5, bitWidth: 1}
+            CONNECT: {description: Connection, bitOffset: 31, bitWidth: 1}
+        CSN:
+          description: Pin select for chip select signal CSN.
+          addressOffset: 0x4
+          resetValue: 0xffffffff
+          fields:
+            PIN: {description: Pin number, bitOffset: 0, bitWidth: 5}
+            PORT: {description: Port number, bitOffset: 5, bitWidth: 1}
+            CONNECT: {description: Connection, bitOffset: 31, bitWidth: 1}
+        IO0:
+          description: Pin select for serial data MOSI/IO0.
+          addressOffset: 0xc
+          resetValue: 0xffffffff
+          fields:
+            PIN: {description: Pin number, bitOffset: 0, bitWidth: 5}
+            PORT: {description: Port number, bitOffset: 5, bitWidth: 1}
+            CONNECT: {description: Connection, bitOffset: 31, bitWidth: 1}
+        IO1:
+          description: Pin select for serial data MISO/IO1.
+          addressOffset: 0x10
+          resetValue: 0xffffffff
+          fields:
+            PIN: {description: Pin number, bitOffset: 0, bitWidth: 5}
+            PORT: {description: Port number, bitOffset: 5, bitWidth: 1}
+            CONNECT: {description: Connection, bitOffset: 31, bitWidth: 1}
+        IO2:
+          description: Pin select for serial data IO2.
+          addressOffset: 0x14
+          resetValue: 0xffffffff
+          fields:
+            PIN: {description: Pin number, bitOffset: 0, bitWidth: 5}
+            PORT: {description: Port number, bitOffset: 5, bitWidth: 1}
+            CONNECT: {description: Connection, bitOffset: 31, bitWidth: 1}
+        IO3:
+          description: Pin select for serial data IO3.
+          addressOffset: 0x18
+          resetValue: 0xffffffff
+          fields:
+            PIN: {description: Pin number, bitOffset: 0, bitWidth: 5}
+            PORT: {description: Port number, bitOffset: 5, bitWidth: 1}
+            CONNECT: {description: Connection, bitOffset: 31, bitWidth: 1}
+  TASKS_ACTIVATE:
+    description: Activate QSPI interface
+    addressOffset: 0x0
+    access: write-only
+    resetValue: 0x0
+    fields:
+      TASKS_ACTIVATE: {description: Activate QSPI interface, bitOffset: 0, bitWidth: 1}
+  TASKS_READSTART:
+    description: Start transfer from external flash memory to internal RAM
+    addressOffset: 0x4
+    access: write-only
+    resetValue: 0x0
+    fields:
+      TASKS_READSTART: {description: Start transfer from external flash memory to internal RAM, bitOffset: 0, bitWidth: 1}
+  TASKS_WRITESTART:
+    description: Start transfer from internal RAM to external flash memory
+    addressOffset: 0x8
+    access: write-only
+    resetValue: 0x0
+    fields:
+      TASKS_WRITESTART: {description: Start transfer from internal RAM to external flash memory, bitOffset: 0, bitWidth: 1}
+  TASKS_ERASESTART:
+    description: Start external flash memory erase operation
+    addressOffset: 0xc
+    access: write-only
+    resetValue: 0x0
+    fields:
+      TASKS_ERASESTART: {description: Start external flash memory erase operation, bitOffset: 0, bitWidth: 1}
+  TASKS_DEACTIVATE:
+    description: Deactivate QSPI interface
+    addressOffset: 0x10
+    access: write-only
+    resetValue: 0x0
+    fields:
+      TASKS_DEACTIVATE: {description: Deactivate QSPI interface, bitOffset: 0, bitWidth: 1}
+  EVENTS_READY:
+    description: QSPI peripheral is ready. This event will be generated as a response to any QSPI task.
+    addressOffset: 0x100
+    resetValue: 0x0
+    fields:
+      EVENTS_READY: {description: QSPI peripheral is ready. This event will be generated as a response to any QSPI task., bitOffset: 0, bitWidth: 1}
+  INTEN:
+    description: Enable or disable interrupt
+    addressOffset: 0x300
+    resetValue: 0x0
+    fields:
+      READY: {description: Enable or disable interrupt for event READY, bitOffset: 0, bitWidth: 1}
+  INTENSET:
+    description: Enable interrupt
+    addressOffset: 0x304
+    resetValue: 0x0
+    fields:
+      READY: {description: "Write '1' to enable interrupt for event READY", bitOffset: 0, bitWidth: 1}
+  INTENCLR:
+    description: Disable interrupt
+    addressOffset: 0x308
+    resetValue: 0x0
+    fields:
+      READY: {description: "Write '1' to disable interrupt for event READY", bitOffset: 0, bitWidth: 1}
+  ENABLE:
+    description: Enable QSPI peripheral and acquire the pins selected in PSELn registers
+    addressOffset: 0x500
+    resetValue: 0x0
+    fields:
+      ENABLE: {description: Enable or disable QSPI, bitOffset: 0, bitWidth: 1}
+  XIPOFFSET:
+    description: Address offset into the external memory for Execute in Place operation.
+    addressOffset: 0x540
+    resetValue: 0x0
+    fields:
+      XIPOFFSET: {description: Address offset into the external memory for Execute in Place operation. Value must be a multiple of 4., bitOffset: 0, bitWidth: 32}
+  IFCONFIG0:
+    description: Interface configuration.
+    addressOffset: 0x544
+    resetValue: 0x0
+    fields:
+      READOC: {description: Configure number of data lines and opcode used for reading., bitOffset: 0, bitWidth: 3}
+      WRITEOC: {description: Configure number of data lines and opcode used for writing., bitOffset: 3, bitWidth: 3}
+      ADDRMODE: {description: Addressing mode., bitOffset: 6, bitWidth: 1}
+      DPMENABLE: {description: Enable deep power-down mode (DPM) feature., bitOffset: 7, bitWidth: 1}
+      PPSIZE: {description: "Page size for commands PP, PP2O, PP4O and PP4IO.", bitOffset: 12, bitWidth: 1}
+  IFCONFIG1:
+    description: Interface configuration.
+    addressOffset: 0x600
+    resetValue: 0x40480
+    fields:
+      SCKDELAY: {description: Minimum amount of time that the CSN pin must stay high before it can go low again. Value is specified in number of 16 MHz periods (62.5 ns)., bitOffset: 0, bitWidth: 8}
+      DPMEN: {description: Enter/exit deep power-down mode (DPM) for external flash memory., bitOffset: 24, bitWidth: 1}
+      SPIMODE: {description: Select SPI mode., bitOffset: 25, bitWidth: 1}
+      SCKFREQ: {description: "SCK frequency is given as 32 MHz / (SCKFREQ + 1).", bitOffset: 28, bitWidth: 4}
+  STATUS:
+    description: Status register.
+    addressOffset: 0x604
+    access: read-only
+    resetValue: 0x0
+    fields:
+      DPM: {description: Deep power-down mode (DPM) status of external flash., bitOffset: 2, bitWidth: 1}
+      READY: {description: Ready status., bitOffset: 3, bitWidth: 1}
+      SREG: {description: Value of external flash device Status Register. When the external flash has two bytes status register this field includes the value of the low byte., bitOffset: 24, bitWidth: 8}
+  DPMDUR:
+    description: Set the duration required to enter/exit deep power-down mode (DPM).
+    addressOffset: 0x614
+    resetValue: 0xffffffff
+    fields:
+      ENTER: {description: "Duration needed by external flash to enter DPM. Duration is given as ENTER * 256 * 62.5 ns.", bitOffset: 0, bitWidth: 16}
+      EXIT: {description: "Duration needed by external flash to exit DPM. Duration is given as EXIT * 256 * 62.5 ns.", bitOffset: 16, bitWidth: 16}
+  ADDRCONF:
+    description: Extended address configuration.
+    addressOffset: 0x624
+    resetValue: 0xb7
+    fields:
+      OPCODE: {description: Opcode that enters the 32-bit addressing mode., bitOffset: 0, bitWidth: 8}
+      BYTE0: {description: Byte 0 following opcode., bitOffset: 8, bitWidth: 8}
+      BYTE1: {description: Byte 1 following byte 0., bitOffset: 16, bitWidth: 8}
+      MODE: {description: Extended addressing mode., bitOffset: 24, bitWidth: 2}
+      WIPWAIT: {description: Wait for write complete before sending command., bitOffset: 26, bitWidth: 1}
+      WREN: {description: Send WREN (write enable opcode 0x06) before instruction., bitOffset: 27, bitWidth: 1}
+  CINSTRCONF:
+    description: Custom instruction configuration register.
+    addressOffset: 0x634
+    resetValue: 0x2000
+    fields:
+      OPCODE: {description: Opcode of Custom instruction., bitOffset: 0, bitWidth: 8}
+      LENGTH: {description: Length of custom instruction in number of bytes., bitOffset: 8, bitWidth: 4}
+      LIO2: {description: Level of the IO2 pin (if connected) during transmission of custom instruction., bitOffset: 12, bitWidth: 1}
+      LIO3: {description: Level of the IO3 pin (if connected) during transmission of custom instruction., bitOffset: 13, bitWidth: 1}
+      WIPWAIT: {description: Wait for write complete before sending command., bitOffset: 14, bitWidth: 1}
+      WREN: {description: Send WREN (write enable opcode 0x06) before instruction., bitOffset: 15, bitWidth: 1}
+      LFEN: {description: "Enable long frame mode. When enabled, a custom instruction transaction has to be ended by writing the LFSTOP field.", bitOffset: 16, bitWidth: 1}
+      LFSTOP: {description: Stop (finalize) long frame transaction, bitOffset: 17, bitWidth: 1}
+  CINSTRDAT0:
+    description: Custom instruction data register 0.
+    addressOffset: 0x638
+    resetValue: 0x0
+    fields:
+      BYTE0: {description: Data byte 0, bitOffset: 0, bitWidth: 8}
+      BYTE1: {description: Data byte 1, bitOffset: 8, bitWidth: 8}
+      BYTE2: {description: Data byte 2, bitOffset: 16, bitWidth: 8}
+      BYTE3: {description: Data byte 3, bitOffset: 24, bitWidth: 8}
+  CINSTRDAT1:
+    description: Custom instruction data register 1.
+    addressOffset: 0x63c
+    resetValue: 0x0
+    fields:
+      BYTE4: {description: Data byte 4, bitOffset: 0, bitWidth: 8}
+      BYTE5: {description: Data byte 5, bitOffset: 8, bitWidth: 8}
+      BYTE6: {description: Data byte 6, bitOffset: 16, bitWidth: 8}
+      BYTE7: {description: Data byte 7, bitOffset: 24, bitWidth: 8}
+  IFTIMING:
+    description: SPI interface timing.
+    addressOffset: 0x640
+    resetValue: 0x200
+    fields:
+      RXDELAY: {description: "Timing related to sampling of the input serial data. The value of RXDELAY specifies the number of 64 MHz cycles (15.625 ns) delay from the the rising edge of the SPI Clock (SCK) until the input serial data is sampled. As en example, if set to 0 the input serial data is sampled on the rising edge of SCK.", bitOffset: 8, bitWidth: 3}
+TASKS_ACTIVATE:
+  TASKS_ACTIVATE:
+    Trigger: [1, Trigger task]
+TASKS_READSTART:
+  TASKS_READSTART:
+    Trigger: [1, Trigger task]
+TASKS_WRITESTART:
+  TASKS_WRITESTART:
+    Trigger: [1, Trigger task]
+TASKS_ERASESTART:
+  TASKS_ERASESTART:
+    Trigger: [1, Trigger task]
+TASKS_DEACTIVATE:
+  TASKS_DEACTIVATE:
+    Trigger: [1, Trigger task]
+EVENTS_READY:
+  EVENTS_READY:
+    NotGenerated: [0, Event not generated]
+    Generated: [1, Event generated]
+INTEN:
+  READY:
+    Disabled: [0, Disable]
+    Enabled: [1, Enable]
+INTENSET:
+  READY:
+    _read:
+      Disabled: [0, "Read: Disabled"]
+      Enabled: [1, "Read: Enabled"]
+    _write:
+      Set: [1, Enable]
+INTENCLR:
+  READY:
+    _read:
+      Disabled: [0, "Read: Disabled"]
+      Enabled: [1, "Read: Enabled"]
+    _write:
+      Clear: [1, Disable]
+ENABLE:
+  ENABLE:
+    Disabled: [0, Disable QSPI]
+    Enabled: [1, Enable QSPI]
+IFCONFIG0:
+  READOC:
+    FASTREAD: [0, Single data line SPI. FAST_READ (opcode 0x0B).]
+    READ2O: [1, Dual data line SPI. READ2O (opcode 0x3B).]
+    READ2IO: [2, Dual data line SPI. READ2IO (opcode 0xBB).]
+    READ4O: [3, Quad data line SPI. READ4O (opcode 0x6B).]
+    READ4IO: [4, Quad data line SPI. READ4IO (opcode 0xEB).]
+  WRITEOC:
+    PP: [0, Single data line SPI. PP (opcode 0x02).]
+    PP2O: [1, Dual data line SPI. PP2O (opcode 0xA2).]
+    PP4O: [2, Quad data line SPI. PP4O (opcode 0x32).]
+    PP4IO: [3, Quad data line SPI. PP4IO (opcode 0x38).]
+  ADDRMODE:
+    V24BIT: [0, "24-bit addressing."]
+    V32BIT: [1, "32-bit addressing."]
+  DPMENABLE:
+    Disable: [0, Disable DPM feature.]
+    Enable: [1, Enable DPM feature.]
+  PPSIZE:
+    V256Bytes: [0, "256 bytes."]
+    V512Bytes: [1, "512 bytes."]
+IFCONFIG1:
+  DPMEN:
+    Exit: [0, Exit DPM.]
+    Enter: [1, Enter DPM.]
+  SPIMODE:
+    MODE0: [0, "Mode 0: Data are captured on the clock rising edge and data is output on a falling edge. Base level of clock is 0 (CPOL=0, CPHA=0)."]
+    MODE3: [1, "Mode 3: Data are captured on the clock falling edge and data is output on a rising edge. Base level of clock is 1 (CPOL=1, CPHA=1)."]
+STATUS:
+  DPM:
+    Disabled: [0, External flash is not in DPM.]
+    Enabled: [1, External flash is in DPM.]
+  READY:
+    READY: [1, "QSPI peripheral is ready. It is allowed to trigger new tasks, writing custom instructions or enter/exit DPM."]
+    BUSY: [0, "QSPI peripheral is busy. It is not allowed to trigger any new tasks, writing custom instructions or enter/exit DPM."]
+ADDRCONF:
+  MODE:
+    NoInstr: [0, Do not send any instruction.]
+    Opcode: [1, Send opcode.]
+    OpByte0: [2, "Send opcode, byte0."]
+    All: [3, "Send opcode, byte0, byte1."]
+  WIPWAIT:
+    Disable: [0, No wait.]
+    Enable: [1, Wait.]
+  WREN:
+    Disable: [0, Do not send WREN.]
+    Enable: [1, Send WREN.]
+CINSTRCONF:
+  LENGTH:
+    V1B: [1, Send opcode only.]
+    V2B: [2, "Send opcode, CINSTRDAT0.BYTE0."]
+    V3B: [3, "Send opcode, CINSTRDAT0.BYTE0 -&gt; CINSTRDAT0.BYTE1."]
+    V4B: [4, "Send opcode, CINSTRDAT0.BYTE0 -&gt; CINSTRDAT0.BYTE2."]
+    V5B: [5, "Send opcode, CINSTRDAT0.BYTE0 -&gt; CINSTRDAT0.BYTE3."]
+    V6B: [6, "Send opcode, CINSTRDAT0.BYTE0 -&gt; CINSTRDAT1.BYTE4."]
+    V7B: [7, "Send opcode, CINSTRDAT0.BYTE0 -&gt; CINSTRDAT1.BYTE5."]
+    V8B: [8, "Send opcode, CINSTRDAT0.BYTE0 -&gt; CINSTRDAT1.BYTE6."]
+    V9B: [9, "Send opcode, CINSTRDAT0.BYTE0 -&gt; CINSTRDAT1.BYTE7."]
+  WIPWAIT:
+    Disable: [0, No wait.]
+    Enable: [1, Wait.]
+  WREN:
+    Disable: [0, Do not send WREN.]
+    Enable: [1, Send WREN.]
+  LFEN:
+    Disable: [0, Long frame mode disabled]
+    Enable: [1, Long frame mode enabled]
+  LFSTOP:
+    Stop: [1, Stop]
+_clusters:
+  ERASE:
+    LEN:
+      LEN:
+        V4KB: [0, Erase 4 kB block (flash command 0x20)]
+        V64KB: [1, Erase 64 kB block (flash command 0xD8)]
+        All: [2, Erase all (flash command 0xC7)]
+  PSEL:
+    "SCK,CSN,IO0,IO1,IO2,IO3":
+      CONNECT:
+        Disconnected: [1, Disconnect]
+        Connected: [0, Connect]

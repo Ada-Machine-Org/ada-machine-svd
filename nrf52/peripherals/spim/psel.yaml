@@ -1,0 +1,115 @@
+# SPDX-License-Identifier: BSD-3-Clause
+# Made by tools/import_svd.py. Do not edit: corrections go into patches/.
+_add:
+  _clusters:
+    PSEL:
+      description: Unspecified
+      addressOffset: 0x508
+      registers:
+        SCK:
+          description: Pin select for SCK
+          addressOffset: 0x0
+          resetValue: 0xffffffff
+          fields:
+            PIN: {description: Pin number, bitOffset: 0, bitWidth: 5}
+            CONNECT: {description: Connection, bitOffset: 31, bitWidth: 1}
+        MOSI:
+          description: Pin select for MOSI signal
+          addressOffset: 0x4
+          resetValue: 0xffffffff
+          fields:
+            PIN: {description: Pin number, bitOffset: 0, bitWidth: 5}
+            CONNECT: {description: Connection, bitOffset: 31, bitWidth: 1}
+        MISO:
+          description: Pin select for MISO signal
+          addressOffset: 0x8
+          resetValue: 0xffffffff
+          fields:
+            PIN: {description: Pin number, bitOffset: 0, bitWidth: 5}
+            CONNECT: {description: Connection, bitOffset: 31, bitWidth: 1}
+    RXD:
+      description: RXD EasyDMA channel
+      addressOffset: 0x534
+      registers:
+        PTR:
+          description: Data pointer
+          addressOffset: 0x0
+          fields:
+            PTR: {description: Data pointer, bitOffset: 0, bitWidth: 32}
+        MAXCNT:
+          description: Maximum number of bytes in receive buffer
+          addressOffset: 0x4
+          fields:
+            MAXCNT: {description: Maximum number of bytes in receive buffer, bitOffset: 0, bitWidth: 8}
+        AMOUNT:
+          description: Number of bytes transferred in the last transaction
+          addressOffset: 0x8
+          access: read-only
+          fields:
+            AMOUNT: {description: Number of bytes transferred in the last transaction, bitOffset: 0, bitWidth: 8}
+        LIST:
+          description: EasyDMA list type
+          addressOffset: 0xc
+          fields:
+            LIST: {description: List type, bitOffset: 0, bitWidth: 3}
+    TXD:
+      description: TXD EasyDMA channel
+      addressOffset: 0x544
+      registers:
+        PTR:
+          description: Data pointer
+          addressOffset: 0x0
+          fields:
+            PTR: {description: Data pointer, bitOffset: 0, bitWidth: 32}
+        MAXCNT:
+          description: Maximum number of bytes in transmit buffer
+          addressOffset: 0x4
+          fields:
+            MAXCNT: {description: Maximum number of bytes in transmit buffer, bitOffset: 0, bitWidth: 8}
+        AMOUNT:
+          description: Number of bytes transferred in the last transaction
+          addressOffset: 0x8
+          access: read-only
+          fields:
+            AMOUNT: {description: Number of bytes transferred in the last transaction, bitOffset: 0, bitWidth: 8}
+        LIST:
+          description: EasyDMA list type
+          addressOffset: 0xc
+          fields:
+            LIST: {description: List type, bitOffset: 0, bitWidth: 3}
+  FREQUENCY:
+    description: SPI frequency. Accuracy depends on the HFCLK source selected.
+    addressOffset: 0x524
+    resetValue: 0x4000000
+    fields:
+      FREQUENCY: {description: SPI master data rate, bitOffset: 0, bitWidth: 32}
+  ORC:
+    description: Over-read character. Character clocked out in case and over-read of the TXD buffer.
+    addressOffset: 0x5c0
+    fields:
+      ORC: {description: Over-read character. Character clocked out in case and over-read of the TXD buffer., bitOffset: 0, bitWidth: 8}
+FREQUENCY:
+  FREQUENCY:
+    K125: [33554432, "125 kbps"]
+    K250: [67108864, "250 kbps"]
+    K500: [134217728, "500 kbps"]
+    M1: [268435456, "1 Mbps"]
+    M2: [536870912, "2 Mbps"]
+    M4: [1073741824, "4 Mbps"]
+    M8: [2147483648, "8 Mbps"]
+_clusters:
+  PSEL:
+    "SCK,MOSI,MISO":
+      CONNECT:
+        Disconnected: [1, Disconnect]
+        Connected: [0, Connect]
+  RXD:
+    LIST:
+      LIST:
+        Disabled: [0, Disable EasyDMA list]
+        ArrayList: [1, Use array list]
+  TXD:
+    LIST:
+      LIST:
+        Disabled: [0, Disable EasyDMA list]
+        ArrayList: [1, Use array list]

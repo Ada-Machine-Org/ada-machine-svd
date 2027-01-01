@@ -1,0 +1,45 @@
+# SPDX-License-Identifier: BSD-3-Clause
+# Made by tools/import_svd.py. Do not edit: corrections go into patches/.
+_add:
+  READY:
+    description: Ready flag
+    addressOffset: 0x400
+    access: read-only
+    resetValue: 0x1
+    fields:
+      READY: {description: NVMC is ready or busy, bitOffset: 0, bitWidth: 1}
+  READYNEXT:
+    description: Ready flag
+    addressOffset: 0x408
+    access: read-only
+    resetValue: 0x1
+    fields:
+      READYNEXT: {description: NVMC can accept a new write operation, bitOffset: 0, bitWidth: 1}
+  ERASEPAGEPARTIALCFG:
+    description: Register for partial erase configuration
+    addressOffset: 0x51c
+    resetValue: 0xa
+    fields:
+      DURATION: {description: Duration of the partial erase in milliseconds, bitOffset: 0, bitWidth: 7}
+  ICACHECNF:
+    description: I-code cache configuration register
+    addressOffset: 0x540
+    resetValue: 0x0
+    fields:
+      CACHEEN: {description: Cache enable, bitOffset: 0, bitWidth: 1}
+      CACHEPROFEN: {description: Cache profiling enable, bitOffset: 8, bitWidth: 1}
+READY:
+  READY:
+    Busy: [0, NVMC is busy (on-going write or erase operation)]
+    Ready: [1, NVMC is ready]
+READYNEXT:
+  READYNEXT:
+    Busy: [0, NVMC cannot accept any write operation]
+    Ready: [1, NVMC is ready]
+ICACHECNF:
+  CACHEEN:
+    Disabled: [0, Disable cache. Invalidates all cache entries.]
+    Enabled: [1, Enable cache]
+  CACHEPROFEN:
+    Disabled: [0, Disable cache profiling]
+    Enabled: [1, Enable cache profiling]

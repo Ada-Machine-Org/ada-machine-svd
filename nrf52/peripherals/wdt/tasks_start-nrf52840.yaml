@@ -1,0 +1,111 @@
+# SPDX-License-Identifier: BSD-3-Clause
+# Made by tools/import_svd.py. Do not edit: corrections go into patches/.
+_add:
+  TASKS_START:
+    description: Start the watchdog
+    addressOffset: 0x0
+    access: write-only
+    resetValue: 0x0
+    fields:
+      TASKS_START: {description: Start the watchdog, bitOffset: 0, bitWidth: 1}
+  EVENTS_TIMEOUT:
+    description: Watchdog timeout
+    addressOffset: 0x100
+    resetValue: 0x0
+    fields:
+      EVENTS_TIMEOUT: {description: Watchdog timeout, bitOffset: 0, bitWidth: 1}
+  INTENSET:
+    description: Enable interrupt
+    addressOffset: 0x304
+    resetValue: 0x0
+    fields:
+      TIMEOUT: {description: "Write '1' to enable interrupt for event TIMEOUT", bitOffset: 0, bitWidth: 1}
+  INTENCLR:
+    description: Disable interrupt
+    addressOffset: 0x308
+    resetValue: 0x0
+    fields:
+      TIMEOUT: {description: "Write '1' to disable interrupt for event TIMEOUT", bitOffset: 0, bitWidth: 1}
+  RUNSTATUS:
+    description: Run status
+    addressOffset: 0x400
+    access: read-only
+    resetValue: 0x0
+    fields:
+      RUNSTATUS: {description: Indicates whether or not the watchdog is running, bitOffset: 0, bitWidth: 1}
+  REQSTATUS:
+    description: Request status
+    addressOffset: 0x404
+    access: read-only
+    resetValue: 0x1
+    fields:
+      RR0: {description: "Request status for RR[0] register", bitOffset: 0, bitWidth: 1}
+      RR1: {description: "Request status for RR[1] register", bitOffset: 1, bitWidth: 1}
+      RR2: {description: "Request status for RR[2] register", bitOffset: 2, bitWidth: 1}
+      RR3: {description: "Request status for RR[3] register", bitOffset: 3, bitWidth: 1}
+      RR4: {description: "Request status for RR[4] register", bitOffset: 4, bitWidth: 1}
+      RR5: {description: "Request status for RR[5] register", bitOffset: 5, bitWidth: 1}
+      RR6: {description: "Request status for RR[6] register", bitOffset: 6, bitWidth: 1}
+      RR7: {description: "Request status for RR[7] register", bitOffset: 7, bitWidth: 1}
+  RR[%s]:
+    dim: 8
+    dimIncrement: 0x4
+    description: "Description collection: Reload request n"
+    addressOffset: 0x600
+    access: write-only
+    resetValue: 0x0
+    fields:
+      RR: {description: Reload request register, bitOffset: 0, bitWidth: 32}
+TASKS_START:
+  TASKS_START:
+    Trigger: [1, Trigger task]
+EVENTS_TIMEOUT:
+  EVENTS_TIMEOUT:
+    NotGenerated: [0, Event not generated]
+    Generated: [1, Event generated]
+INTENSET:
+  TIMEOUT:
+    _read:
+      Disabled: [0, "Read: Disabled"]
+      Enabled: [1, "Read: Enabled"]
+    _write:
+      Set: [1, Enable]
+INTENCLR:
+  TIMEOUT:
+    _read:
+      Disabled: [0, "Read: Disabled"]
+      Enabled: [1, "Read: Enabled"]
+    _write:
+      Clear: [1, Disable]
+RUNSTATUS:
+  RUNSTATUS:
+    NotRunning: [0, Watchdog not running]
+    Running: [1, Watchdog is running]
+REQSTATUS:
+  RR0:
+    DisabledOrRequested: [0, "RR[0] register is not enabled, or is already requesting reload"]
+    EnabledAndUnrequested: [1, "RR[0] register is enabled, and is not yet requesting reload"]
+  RR1:
+    DisabledOrRequested: [0, "RR[1] register is not enabled, or is already requesting reload"]
+    EnabledAndUnrequested: [1, "RR[1] register is enabled, and is not yet requesting reload"]
+  RR2:
+    DisabledOrRequested: [0, "RR[2] register is not enabled, or is already requesting reload"]
+    EnabledAndUnrequested: [1, "RR[2] register is enabled, and is not yet requesting reload"]
+  RR3:
+    DisabledOrRequested: [0, "RR[3] register is not enabled, or is already requesting reload"]
+    EnabledAndUnrequested: [1, "RR[3] register is enabled, and is not yet requesting reload"]
+  RR4:
+    DisabledOrRequested: [0, "RR[4] register is not enabled, or is already requesting reload"]
+    EnabledAndUnrequested: [1, "RR[4] register is enabled, and is not yet requesting reload"]
+  RR5:
+    DisabledOrRequested: [0, "RR[5] register is not enabled, or is already requesting reload"]
+    EnabledAndUnrequested: [1, "RR[5] register is enabled, and is not yet requesting reload"]
+  RR6:
+    DisabledOrRequested: [0, "RR[6] register is not enabled, or is already requesting reload"]
+    EnabledAndUnrequested: [1, "RR[6] register is enabled, and is not yet requesting reload"]
+  RR7:
+    DisabledOrRequested: [0, "RR[7] register is not enabled, or is already requesting reload"]
+    EnabledAndUnrequested: [1, "RR[7] register is enabled, and is not yet requesting reload"]
+"RR[[]%s]":
+  RR:
+    Reload: [1850885685, Value to request a reload of the watchdog timer]

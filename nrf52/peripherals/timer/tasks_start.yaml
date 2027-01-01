@@ -1,0 +1,245 @@
+# SPDX-License-Identifier: BSD-3-Clause
+# Made by tools/import_svd.py. Do not edit: corrections go into patches/.
+_add:
+  TASKS_START:
+    description: Start Timer
+    addressOffset: 0x0
+    access: write-only
+    fields:
+      TASKS_START: {description: Start Timer, bitOffset: 0, bitWidth: 1}
+  TASKS_STOP:
+    description: Stop Timer
+    addressOffset: 0x4
+    access: write-only
+    fields:
+      TASKS_STOP: {description: Stop Timer, bitOffset: 0, bitWidth: 1}
+  TASKS_COUNT:
+    description: Increment Timer (Counter mode only)
+    addressOffset: 0x8
+    access: write-only
+    fields:
+      TASKS_COUNT: {description: Increment Timer (Counter mode only), bitOffset: 0, bitWidth: 1}
+  TASKS_CLEAR:
+    description: Clear time
+    addressOffset: 0xc
+    access: write-only
+    fields:
+      TASKS_CLEAR: {description: Clear time, bitOffset: 0, bitWidth: 1}
+  TASKS_SHUTDOWN:
+    description: "Deprecated register - Shut down timer"
+    addressOffset: 0x10
+    access: write-only
+    fields:
+      TASKS_SHUTDOWN: {description: "Deprecated field - Shut down timer", bitOffset: 0, bitWidth: 1}
+  TASKS_CAPTURE[%s]:
+    dim: 6
+    dimIncrement: 0x4
+    description: "Description collection: Capture Timer value to CC[n] register"
+    addressOffset: 0x40
+    access: write-only
+    fields:
+      TASKS_CAPTURE: {description: "Capture Timer value to CC[n] register", bitOffset: 0, bitWidth: 1}
+  EVENTS_COMPARE[%s]:
+    dim: 6
+    dimIncrement: 0x4
+    description: "Description collection: Compare event on CC[n] match"
+    addressOffset: 0x140
+    fields:
+      EVENTS_COMPARE: {description: "Compare event on CC[n] match", bitOffset: 0, bitWidth: 1}
+  SHORTS:
+    description: Shortcuts between local events and tasks
+    addressOffset: 0x200
+    fields:
+      COMPARE0_CLEAR: {description: "Shortcut between event COMPARE[0] and task CLEAR", bitOffset: 0, bitWidth: 1}
+      COMPARE1_CLEAR: {description: "Shortcut between event COMPARE[1] and task CLEAR", bitOffset: 1, bitWidth: 1}
+      COMPARE2_CLEAR: {description: "Shortcut between event COMPARE[2] and task CLEAR", bitOffset: 2, bitWidth: 1}
+      COMPARE3_CLEAR: {description: "Shortcut between event COMPARE[3] and task CLEAR", bitOffset: 3, bitWidth: 1}
+      COMPARE4_CLEAR: {description: "Shortcut between event COMPARE[4] and task CLEAR", bitOffset: 4, bitWidth: 1}
+      COMPARE5_CLEAR: {description: "Shortcut between event COMPARE[5] and task CLEAR", bitOffset: 5, bitWidth: 1}
+      COMPARE0_STOP: {description: "Shortcut between event COMPARE[0] and task STOP", bitOffset: 8, bitWidth: 1}
+      COMPARE1_STOP: {description: "Shortcut between event COMPARE[1] and task STOP", bitOffset: 9, bitWidth: 1}
+      COMPARE2_STOP: {description: "Shortcut between event COMPARE[2] and task STOP", bitOffset: 10, bitWidth: 1}
+      COMPARE3_STOP: {description: "Shortcut between event COMPARE[3] and task STOP", bitOffset: 11, bitWidth: 1}
+      COMPARE4_STOP: {description: "Shortcut between event COMPARE[4] and task STOP", bitOffset: 12, bitWidth: 1}
+      COMPARE5_STOP: {description: "Shortcut between event COMPARE[5] and task STOP", bitOffset: 13, bitWidth: 1}
+  INTENSET:
+    description: Enable interrupt
+    addressOffset: 0x304
+    fields:
+      COMPARE0: {description: "Write '1' to enable interrupt for event COMPARE[0]", bitOffset: 16, bitWidth: 1}
+      COMPARE1: {description: "Write '1' to enable interrupt for event COMPARE[1]", bitOffset: 17, bitWidth: 1}
+      COMPARE2: {description: "Write '1' to enable interrupt for event COMPARE[2]", bitOffset: 18, bitWidth: 1}
+      COMPARE3: {description: "Write '1' to enable interrupt for event COMPARE[3]", bitOffset: 19, bitWidth: 1}
+      COMPARE4: {description: "Write '1' to enable interrupt for event COMPARE[4]", bitOffset: 20, bitWidth: 1}
+      COMPARE5: {description: "Write '1' to enable interrupt for event COMPARE[5]", bitOffset: 21, bitWidth: 1}
+  INTENCLR:
+    description: Disable interrupt
+    addressOffset: 0x308
+    fields:
+      COMPARE0: {description: "Write '1' to disable interrupt for event COMPARE[0]", bitOffset: 16, bitWidth: 1}
+      COMPARE1: {description: "Write '1' to disable interrupt for event COMPARE[1]", bitOffset: 17, bitWidth: 1}
+      COMPARE2: {description: "Write '1' to disable interrupt for event COMPARE[2]", bitOffset: 18, bitWidth: 1}
+      COMPARE3: {description: "Write '1' to disable interrupt for event COMPARE[3]", bitOffset: 19, bitWidth: 1}
+      COMPARE4: {description: "Write '1' to disable interrupt for event COMPARE[4]", bitOffset: 20, bitWidth: 1}
+      COMPARE5: {description: "Write '1' to disable interrupt for event COMPARE[5]", bitOffset: 21, bitWidth: 1}
+  MODE:
+    description: Timer mode selection
+    addressOffset: 0x504
+    fields:
+      MODE: {description: Timer mode, bitOffset: 0, bitWidth: 2}
+  BITMODE:
+    description: Configure the number of bits used by the TIMER
+    addressOffset: 0x508
+    fields:
+      BITMODE: {description: Timer bit width, bitOffset: 0, bitWidth: 2}
+  CC[%s]:
+    dim: 6
+    dimIncrement: 0x4
+    description: "Description collection: Capture/Compare register n"
+    addressOffset: 0x540
+    fields:
+      CC: {description: Capture/Compare value, bitOffset: 0, bitWidth: 32}
+TASKS_START:
+  TASKS_START:
+    Trigger: [1, Trigger task]
+TASKS_STOP:
+  TASKS_STOP:
+    Trigger: [1, Trigger task]
+TASKS_COUNT:
+  TASKS_COUNT:
+    Trigger: [1, Trigger task]
+TASKS_CLEAR:
+  TASKS_CLEAR:
+    Trigger: [1, Trigger task]
+TASKS_SHUTDOWN:
+  TASKS_SHUTDOWN:
+    Trigger: [1, Trigger task]
+"TASKS_CAPTURE[[]%s]":
+  TASKS_CAPTURE:
+    Trigger: [1, Trigger task]
+"EVENTS_COMPARE[[]%s]":
+  EVENTS_COMPARE:
+    NotGenerated: [0, Event not generated]
+    Generated: [1, Event generated]
+SHORTS:
+  COMPARE0_CLEAR:
+    Disabled: [0, Disable shortcut]
+    Enabled: [1, Enable shortcut]
+  COMPARE1_CLEAR:
+    Disabled: [0, Disable shortcut]
+    Enabled: [1, Enable shortcut]
+  COMPARE2_CLEAR:
+    Disabled: [0, Disable shortcut]
+    Enabled: [1, Enable shortcut]
+  COMPARE3_CLEAR:
+    Disabled: [0, Disable shortcut]
+    Enabled: [1, Enable shortcut]
+  COMPARE4_CLEAR:
+    Disabled: [0, Disable shortcut]
+    Enabled: [1, Enable shortcut]
+  COMPARE5_CLEAR:
+    Disabled: [0, Disable shortcut]
+    Enabled: [1, Enable shortcut]
+  COMPARE0_STOP:
+    Disabled: [0, Disable shortcut]
+    Enabled: [1, Enable shortcut]
+  COMPARE1_STOP:
+    Disabled: [0, Disable shortcut]
+    Enabled: [1, Enable shortcut]
+  COMPARE2_STOP:
+    Disabled: [0, Disable shortcut]
+    Enabled: [1, Enable shortcut]
+  COMPARE3_STOP:
+    Disabled: [0, Disable shortcut]
+    Enabled: [1, Enable shortcut]
+  COMPARE4_STOP:
+    Disabled: [0, Disable shortcut]
+    Enabled: [1, Enable shortcut]
+  COMPARE5_STOP:
+    Disabled: [0, Disable shortcut]
+    Enabled: [1, Enable shortcut]
+INTENSET:
+  COMPARE0:
+    _read:
+      Disabled: [0, "Read: Disabled"]
+      Enabled: [1, "Read: Enabled"]
+    _write:
+      Set: [1, Enable]
+  COMPARE1:
+    _read:
+      Disabled: [0, "Read: Disabled"]
+      Enabled: [1, "Read: Enabled"]
+    _write:
+      Set: [1, Enable]
+  COMPARE2:
+    _read:
+      Disabled: [0, "Read: Disabled"]
+      Enabled: [1, "Read: Enabled"]
+    _write:
+      Set: [1, Enable]
+  COMPARE3:
+    _read:
+      Disabled: [0, "Read: Disabled"]
+      Enabled: [1, "Read: Enabled"]
+    _write:
+      Set: [1, Enable]
+  COMPARE4:
+    _read:
+      Disabled: [0, "Read: Disabled"]
+      Enabled: [1, "Read: Enabled"]
+    _write:
+      Set: [1, Enable]
+  COMPARE5:
+    _read:
+      Disabled: [0, "Read: Disabled"]
+      Enabled: [1, "Read: Enabled"]
+    _write:
+      Set: [1, Enable]
+INTENCLR:
+  COMPARE0:
+    _read:
+      Disabled: [0, "Read: Disabled"]
+      Enabled: [1, "Read: Enabled"]
+    _write:
+      Clear: [1, Disable]
+  COMPARE1:
+    _read:
+      Disabled: [0, "Read: Disabled"]
+      Enabled: [1, "Read: Enabled"]
+    _write:
+      Clear: [1, Disable]
+  COMPARE2:
+    _read:
+      Disabled: [0, "Read: Disabled"]
+      Enabled: [1, "Read: Enabled"]
+    _write:
+      Clear: [1, Disable]
+  COMPARE3:
+    _read:
+      Disabled: [0, "Read: Disabled"]
+      Enabled: [1, "Read: Enabled"]
+    _write:
+      Clear: [1, Disable]
+  COMPARE4:
+    _read:
+      Disabled: [0, "Read: Disabled"]
+      Enabled: [1, "Read: Enabled"]
+    _write:
+      Clear: [1, Disable]
+  COMPARE5:
+    _read:
+      Disabled: [0, "Read: Disabled"]
+      Enabled: [1, "Read: Enabled"]
+    _write:
+      Clear: [1, Disable]
+MODE:
+  MODE:
+    Timer: [0, Select Timer mode]
+    Counter: [1, "Deprecated enumerator - Select Counter mode"]
+    LowPowerCounter: [2, Select Low Power Counter mode]
+BITMODE:
+  BITMODE:
+    V16Bit: [0, "16 bit timer bit width"]
+    V08Bit: [1, "8 bit timer bit width"]
+    V24Bit: [2, "24 bit timer bit width"]
+    V32Bit: [3, "32 bit timer bit width"]

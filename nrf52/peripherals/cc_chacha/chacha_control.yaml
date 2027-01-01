@@ -1,0 +1,152 @@
+# SPDX-License-Identifier: BSD-3-Clause
+# Made by tools/import_svd.py. Do not edit: corrections go into patches/.
+_add:
+  CHACHA_CONTROL:
+    description: Control the CHACHA engine behavior.
+    addressOffset: 0x380
+    resetValue: 0x0
+    fields:
+      CHACHA_OR_SALSA: {description: Run engine in ChaCha or Salsa mode, bitOffset: 0, bitWidth: 1}
+      INIT: {description: Perform initialization for a new message, bitOffset: 1, bitWidth: 1}
+      GEN_KEY_POLY1305: {description: Generate the key to use in Poly1305 message authentication code calculation., bitOffset: 2, bitWidth: 1}
+      KEY_LEN: {description: Key length selection., bitOffset: 3, bitWidth: 1}
+      NUM_OF_ROUNDS: {description: "Set number of permutation rounds, default value is 20.", bitOffset: 4, bitWidth: 2}
+      RESET_BLOCK_CNT: {description: Reset block counter for new messages, bitOffset: 9, bitWidth: 1}
+      USE_IV_96BIT: {description: Use 96 bits Initialization Vector (IV), bitOffset: 10, bitWidth: 1}
+  CHACHA_VERSION:
+    description: CHACHA engine HW version
+    addressOffset: 0x384
+    access: read-only
+    resetValue: 0x1
+    fields:
+      CHACHA_VERSION: {bitOffset: 0, bitWidth: 32}
+  CHACHA_KEY[%s]:
+    dim: 8
+    dimIncrement: 0x4
+    description: "Description collection: CHACHA key value to use. The initial CHACHA_KEY[0] register holds the least significant bits [31:0] of the key value."
+    addressOffset: 0x388
+    access: write-only
+    resetValue: 0x0
+    fields:
+      VALUE: {description: CHACHA key value., bitOffset: 0, bitWidth: 32}
+  CHACHA_IV[%s]:
+    dim: 2
+    dimIncrement: 0x4
+    description: "Description collection: CHACHA Initialization Vector (IV) to use. The IV is also known as the nonce."
+    addressOffset: 0x3a8
+    resetValue: 0x0
+    fields:
+      VALUE: {description: CHACHA IV value., bitOffset: 0, bitWidth: 32}
+  CHACHA_BUSY:
+    description: Status register for CHACHA engine activity.
+    addressOffset: 0x3b0
+    access: read-only
+    resetValue: 0x0
+    fields:
+      STATUS: {description: CHACHA engine status., bitOffset: 0, bitWidth: 1}
+  CHACHA_HW_FLAGS:
+    description: Hardware configuration of the CHACHA engine. Reset value holds the supported features.
+    addressOffset: 0x3b4
+    access: read-only
+    resetValue: 0x1
+    fields:
+      CHACHA_EXISTS: {description: "If this flag is set, the engine include ChaCha support", bitOffset: 0, bitWidth: 1}
+      SALSA_EXISTS: {description: "If this flag is set, the engine include Salsa support", bitOffset: 1, bitWidth: 1}
+      FAST_CHACHA: {description: "If this flag is set, the next matrix calculated when the current one is written to data output path.", bitOffset: 2, bitWidth: 1}
+  CHACHA_BLOCK_CNT_LSB:
+    description: "Store the LSB value of the block counter, in order to support suspend/resume of operation"
+    addressOffset: 0x3b8
+    resetValue: 0x0
+    fields:
+      VALUE: {description: "This register holds the ChaCha block counter bits [31:0] and must be read and written during respectively suspend and resume operations.", bitOffset: 0, bitWidth: 32}
+  CHACHA_BLOCK_CNT_MSB:
+    description: "Store the MSB value of the block counter, in order to support suspend/resume of operation"
+    addressOffset: 0x3bc
+    resetValue: 0x0
+    fields:
+      VALUE: {description: "This register holds the ChaCha block counter bits [63:32] and must be read and written during respectively suspend and resume operations.", bitOffset: 0, bitWidth: 32}
+  CHACHA_SW_RESET:
+    description: Reset the CHACHA engine.
+    addressOffset: 0x3c0
+    access: write-only
+    resetValue: 0x0
+    fields:
+      RESET: {description: Writing any value to this address resets the CHACHA engine. The reset takes 4 CPU clock cycles to complete., bitOffset: 0, bitWidth: 1}
+  CHACHA_POLY1305_KEY[%s]:
+    dim: 8
+    dimIncrement: 0x4
+    description: "Description collection: The auto-generated key to use in Poly1305 MAC calculation. The initial CHACHA_POLY1305_KEY[0] register holds the least significant bits [31:0] of the key value."
+    addressOffset: 0x3c4
+    access: read-only
+    resetValue: 0x0
+    fields:
+      VALUE: {description: Poly1305 key value., bitOffset: 0, bitWidth: 32}
+  CHACHA_ENDIANNESS:
+    description: CHACHA engine data order configuration.
+    addressOffset: 0x3e4
+    resetValue: 0x0
+    fields:
+      CHACHA_DIN_WORD_ORDER: {description: Change the word order of the input data., bitOffset: 0, bitWidth: 1}
+      CHACHA_DIN_BYTE_ORDER: {description: Change the byte order of the input data., bitOffset: 1, bitWidth: 1}
+      CHACHA_CORE_MATRIX_LBE_ORDER: {description: Change the quarter of a matrix order in the engine., bitOffset: 2, bitWidth: 1}
+      CHACHA_DOUT_WORD_ORDER: {description: Change the word order of the output data., bitOffset: 3, bitWidth: 1}
+      CHACHA_DOUT_BYTE_ORDER: {description: Change the byte order of the output data., bitOffset: 4, bitWidth: 1}
+  CHACHA_DEBUG:
+    description: Debug register for the CHACHA engine
+    addressOffset: 0x3e8
+    access: read-only
+    resetValue: 0x0
+    fields:
+      FSM_STATE: {description: Reflects the debug state of the CHACHA FSM., bitOffset: 0, bitWidth: 2}
+CHACHA_CONTROL:
+  CHACHA_OR_SALSA:
+    ChaCha: [0, Run engine in ChaCha mode]
+    Salsa: [1, Run engine in Salsa mode]
+  INIT:
+    Disable: [0, Message already initialized]
+    Enable: [1, Initialize new message]
+  GEN_KEY_POLY1305:
+    Disable: [0, Do not generate Poly1305 key]
+    Enable: [1, Generate Poly1305 key]
+  KEY_LEN:
+    V256Bits: [0, Use 256 bits key length]
+    V128Bits: [1, Use 128 bits key length]
+  NUM_OF_ROUNDS:
+    Default: [0, Use 20 rounds of rotation (default)]
+    V12Rounds: [1, Use 12 rounds of rotation]
+    V8Rounds: [2, Use 8 rounds of rotation]
+  RESET_BLOCK_CNT:
+    Disable: [0, Use current block counter value]
+    Enable: [1, Reset block counter value to zero]
+  USE_IV_96BIT:
+    Disable: [0, Use default size IV of 64 bit]
+    Enable: [1, The IV is 96 bits]
+CHACHA_BUSY:
+  STATUS:
+    Idle: [0, CHACHA engine is idle]
+    Busy: [1, CHACHA engine is busy]
+CHACHA_SW_RESET:
+  RESET:
+    Enable: [1, Reset CHACHA engine.]
+CHACHA_ENDIANNESS:
+  CHACHA_DIN_WORD_ORDER:
+    Default: [0, "Use default word order for 128-bits input, where words are ordered as follows: w0, w1, w2, w3."]
+    Reverse: [1, "Reverses the word order for 128-bits input, where words are re-ordered as follows: w3, w2, w1, w0."]
+  CHACHA_DIN_BYTE_ORDER:
+    Default: [0, "Use default byte order within each input word, where bytes are ordered as follows: B0, B1, B2, B3."]
+    Reverse: [1, "Reverse the byte order within each input word, where bytes are re-ordered as follows: B3, B2, B1, B0."]
+  CHACHA_CORE_MATRIX_LBE_ORDER:
+    Default: [0, "Use default quarter of matrix order, where quarters are ordered as follows: q0, q1, q2, q3. Each quarter represents a 128-bits section of the matrix."]
+    Reverse: [1, "Reverse the order of matrix quarters, where quarters are re-ordered as follows: q3, q2, q1, q0. Each quarter represents a 128-bits section of the matrix."]
+  CHACHA_DOUT_WORD_ORDER:
+    Default: [0, "Uses default word order for 128-bits output, where words are ordered as follows: w0, w1, w2, w3."]
+    Reverse: [1, "Reverse the word order for 128-bits output, where words are re-ordered as follows: w3, w2, w1, w0."]
+  CHACHA_DOUT_BYTE_ORDER:
+    Default: [0, "Use default byte order within each output word, where bytes are ordered as follows: B0, B1, B2, B3."]
+    Reverse: [1, "Reverse the byte order within each output word, where bytes are re-ordered as follows: B3, B2, B1, B0."]
+CHACHA_DEBUG:
+  FSM_STATE:
+    IDLE_STATE: [0, CHACHA FSM is in idle state]
+    INIT_STATE: [1, CHACHA FSM is in init state]
+    ROUNDS_STATE: [2, CHACHA FSM is in rounds state]
+    FINAL_STATE: [3, CHACHA FSM is in final state]
