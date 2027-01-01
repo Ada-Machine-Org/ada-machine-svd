@@ -12,6 +12,7 @@ for those whose vendor publishes no SVD. Register packages in Ada are generated 
 | `nrf52` | nRF52832, nRF52833 and nRF52840 | the SVDs in nrfx of Nordic |
 | `rp` | RP2040 and RP2350 | the SVDs in the SDK of Raspberry Pi |
 | `stm32` | STM32F401, F407, F411 and F446 | the SVDs of ST with the corrections of [stm32-rs](https://github.com/stm32-rs/stm32-rs) |
+| `samd` | 46: SAMD21 (A, B and D), SAMD51, SAME51, SAME53 and SAME54 | the SVDs in the packs of Microchip |
 
 ## What is shared is there once
 
@@ -67,7 +68,7 @@ python3 tools/import_avr.py               # avr, from the packs of Microchip
 ```
 
 ```bash
-python3 tools/import_svd.py nrf52 rp stm32    # families whose vendor has SVDs
+python3 tools/import_svd.py stm32         # every other family, from the SVDs of its vendor
 ```
 
 - **The vendor is wrong:** add a patch. It names its devices, so one file corrects all of them.
@@ -148,6 +149,15 @@ three, and `P1` has fewer pins than `P0`. The start-up code of Nordic uses a few
 description for the errata. `nrf52/patches` has those that our runtimes need, as registers `ERRATA_*` and the
 peripheral `ROM`; CI only looks whether the addresses are in that code.
 
+For the SAMDs, CI compares the fragments with the SVDs in the packs, and every register, field, value, access,
+reset value and interrupt in both directions with the C headers in them. They come from the same source, too, so
+this finds what one of the two has lost, and hardly a mistake in the source. `samd/differences.txt` has what remains.
+The patches add the calibration values of the SAMD21 (`OTP4`) and what is cleared by writing or reading. The headers
+hardly say that, so most of it is from ASF4, the library of Atmel, or from drivers, and some is only general knowledge:
+the header of each patch says what. The core peripherals of the Cortex-M, such as NVIC, SysTick and MPU, are left out:
+they are the same for every vendor, those in the packs have mistakes, and the family
+`cortexm` has them. The SAMD21 C, L and the WLCSP variants (ending in `U`) are not here.
+
 A change of a SVD can also break the packages made from it, so CI makes and compiles those of every
 chip.
 
@@ -213,4 +223,5 @@ Apache-2.0, see `LICENSE`, except for the data in `nrf52` and `rp`. Sources of t
 | `nrf52` | nrfx of Nordic, commit and SHA-256 in `nrf52/sources.json` | BSD-3-Clause, see `nrf52/LICENSE` |
 | `rp` | pico-sdk of Raspberry Pi, commit and SHA-256 in `rp/sources.json` | BSD-3-Clause, see `rp/LICENSE` |
 | `stm32` | SVDs of ST, corrected by stm32-rs (MIT or Apache-2.0), commit in `stm32/sources.json` | Apache-2.0 |
+| `samd` | SAMD21_DFP, SAMD51_DFP, SAME51_DFP, SAME53_DFP and SAME54_DFP of Microchip, versions and SHA-256 in `samd/sources.json`; patches after what the header of each file names | Apache-2.0 |
 | `schema/CMSIS-SVD.xsd` | Arm, CMSIS 1.3.9 | Apache-2.0 |

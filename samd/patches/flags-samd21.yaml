@@ -1,0 +1,15 @@
+# SPDX-License-Identifier: Apache-2.0
+# source: samd21/hri in the ASF4 of Atmel, https://github.com/adafruit/asf4 at
+#   d270f79aa16dd8fd4ae3b6c14544283dcb992e9c, as in flags.yaml: hri_nvmctrl_clear_STATUS_reg and
+#   hri_tcc_clear_STATUS_reg. PRM, LOAD and SB of NVMCTRL follow the hardware.
+# status: unverified
+# owner: Ada-Machine-Org
+# devices: atsamd21*
+NVMCTRL:
+  STATUS:
+    _modify:
+      "PROGE,LOCKE,NVME": {modifiedWriteValues: oneToClear}
+TCC0:
+  STATUS:
+    _modify:
+      WAVEBV: {modifiedWriteValues: oneToClear}

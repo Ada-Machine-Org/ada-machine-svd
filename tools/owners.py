@@ -100,6 +100,11 @@ def unused(rules, used):
             if x and (r.path, r.key.pattern, x) not in used]
 
 
+def fields(registers):
+    """The names of the fields of registers, and of those in clusters"""
+    return {f for x in registers.values() for f in (fields(x['registers']) if x.get('cluster') else x['fields'])}
+
+
 def check(peripherals, rules, used):
     """What is wrong in a device. peripherals: as from fragments.peripherals. Adds what counts of the rules to used"""
     out, names = [], {n for p in peripherals.values() for n in p['interrupts']}
@@ -120,8 +125,6 @@ def check(peripherals, rules, used):
         for p in sorted(have & want) if bit else ():
             x = peripherals[p]
             x = peripherals[x['derivedFrom']] if x['derivedFrom'] else x
-            fields = {f for g in x['registers'].values() for y in (g['registers'].values() if g.get('cluster') else [g])
-                      for f in y['fields']}
-            if not any(re.fullmatch(bit, f) for f in fields):
+            if not any(re.fullmatch(bit, f) for f in fields(x['registers'])):
                 out.append(f'interrupt {n}: {p} has no field {bit} that enables it')
     return out

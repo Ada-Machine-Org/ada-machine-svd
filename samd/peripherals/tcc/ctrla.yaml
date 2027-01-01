@@ -1,0 +1,481 @@
+# SPDX-License-Identifier: Apache-2.0
+# Made by tools/import_svd.py. Do not edit: corrections go into patches/.
+_add:
+  CTRLA:
+    description: Control A
+    addressOffset: 0x0
+    fields:
+      SWRST: {description: Software Reset, bitOffset: 0, bitWidth: 1}
+      ENABLE: {description: Enable, bitOffset: 1, bitWidth: 1}
+      RESOLUTION: {description: Enhanced Resolution, bitOffset: 5, bitWidth: 2}
+      PRESCALER: {description: Prescaler, bitOffset: 8, bitWidth: 3}
+      RUNSTDBY: {description: Run in Standby, bitOffset: 11, bitWidth: 1}
+      PRESCSYNC: {description: Prescaler and Counter Synchronization Selection, bitOffset: 12, bitWidth: 2}
+      ALOCK: {description: Auto Lock, bitOffset: 14, bitWidth: 1}
+      CPTEN0: {description: Capture Channel 0 Enable, bitOffset: 24, bitWidth: 1}
+      CPTEN1: {description: Capture Channel 1 Enable, bitOffset: 25, bitWidth: 1}
+      CPTEN2: {description: Capture Channel 2 Enable, bitOffset: 26, bitWidth: 1}
+      CPTEN3: {description: Capture Channel 3 Enable, bitOffset: 27, bitWidth: 1}
+  CTRLBCLR:
+    description: Control B Clear
+    addressOffset: 0x4
+    size: 8
+    fields:
+      DIR: {description: Counter Direction, bitOffset: 0, bitWidth: 1, modifiedWriteValues: oneToClear}
+      LUPD: {description: Lock Update, bitOffset: 1, bitWidth: 1, modifiedWriteValues: oneToClear}
+      ONESHOT: {description: One-Shot, bitOffset: 2, bitWidth: 1, modifiedWriteValues: oneToClear}
+      IDXCMD: {description: Ramp Index Command, bitOffset: 3, bitWidth: 2, modifiedWriteValues: oneToClear}
+      CMD: {description: TCC Command, bitOffset: 5, bitWidth: 3, modifiedWriteValues: oneToClear}
+  CTRLBSET:
+    description: Control B Set
+    addressOffset: 0x5
+    size: 8
+    fields:
+      DIR: {description: Counter Direction, bitOffset: 0, bitWidth: 1, modifiedWriteValues: oneToSet}
+      LUPD: {description: Lock Update, bitOffset: 1, bitWidth: 1, modifiedWriteValues: oneToSet}
+      ONESHOT: {description: One-Shot, bitOffset: 2, bitWidth: 1, modifiedWriteValues: oneToSet}
+      IDXCMD: {description: Ramp Index Command, bitOffset: 3, bitWidth: 2, modifiedWriteValues: oneToSet}
+      CMD: {description: TCC Command, bitOffset: 5, bitWidth: 3, modifiedWriteValues: oneToSet}
+  SYNCBUSY:
+    description: Synchronization Busy
+    addressOffset: 0x8
+    access: read-only
+    fields:
+      SWRST: {description: Swrst Busy, bitOffset: 0, bitWidth: 1}
+      ENABLE: {description: Enable Busy, bitOffset: 1, bitWidth: 1}
+      CTRLB: {description: Ctrlb Busy, bitOffset: 2, bitWidth: 1}
+      STATUS: {description: Status Busy, bitOffset: 3, bitWidth: 1}
+      COUNT: {description: Count Busy, bitOffset: 4, bitWidth: 1}
+      PATT: {description: Pattern Busy, bitOffset: 5, bitWidth: 1}
+      WAVE: {description: Wave Busy, bitOffset: 6, bitWidth: 1}
+      PER: {description: Period busy, bitOffset: 7, bitWidth: 1}
+      CC0: {description: Compare Channel 0 Busy, bitOffset: 8, bitWidth: 1}
+      CC1: {description: Compare Channel 1 Busy, bitOffset: 9, bitWidth: 1}
+      CC2: {description: Compare Channel 2 Busy, bitOffset: 10, bitWidth: 1}
+      CC3: {description: Compare Channel 3 Busy, bitOffset: 11, bitWidth: 1}
+      PATTB: {description: Pattern Buffer Busy, bitOffset: 16, bitWidth: 1}
+      WAVEB: {description: Wave Buffer Busy, bitOffset: 17, bitWidth: 1}
+      PERB: {description: Period Buffer Busy, bitOffset: 18, bitWidth: 1}
+      CCB0: {description: Compare Channel Buffer 0 Busy, bitOffset: 19, bitWidth: 1}
+      CCB1: {description: Compare Channel Buffer 1 Busy, bitOffset: 20, bitWidth: 1}
+      CCB2: {description: Compare Channel Buffer 2 Busy, bitOffset: 21, bitWidth: 1}
+      CCB3: {description: Compare Channel Buffer 3 Busy, bitOffset: 22, bitWidth: 1}
+  FCTRLA:
+    description: Recoverable Fault A Configuration
+    addressOffset: 0xc
+    fields:
+      SRC: {description: Fault A Source, bitOffset: 0, bitWidth: 2}
+      KEEP: {description: Fault A Keeper, bitOffset: 3, bitWidth: 1}
+      QUAL: {description: Fault A Qualification, bitOffset: 4, bitWidth: 1}
+      BLANK: {description: Fault A Blanking Mode, bitOffset: 5, bitWidth: 2}
+      RESTART: {description: Fault A Restart, bitOffset: 7, bitWidth: 1}
+      HALT: {description: Fault A Halt Mode, bitOffset: 8, bitWidth: 2}
+      CHSEL: {description: Fault A Capture Channel, bitOffset: 10, bitWidth: 2}
+      CAPTURE: {description: Fault A Capture Action, bitOffset: 12, bitWidth: 3}
+      BLANKVAL: {description: Fault A Blanking Time, bitOffset: 16, bitWidth: 8}
+      FILTERVAL: {description: Fault A Filter Value, bitOffset: 24, bitWidth: 4}
+  FCTRLB:
+    description: Recoverable Fault B Configuration
+    addressOffset: 0x10
+    fields:
+      SRC: {description: Fault B Source, bitOffset: 0, bitWidth: 2}
+      KEEP: {description: Fault B Keeper, bitOffset: 3, bitWidth: 1}
+      QUAL: {description: Fault B Qualification, bitOffset: 4, bitWidth: 1}
+      BLANK: {description: Fault B Blanking Mode, bitOffset: 5, bitWidth: 2}
+      RESTART: {description: Fault B Restart, bitOffset: 7, bitWidth: 1}
+      HALT: {description: Fault B Halt Mode, bitOffset: 8, bitWidth: 2}
+      CHSEL: {description: Fault B Capture Channel, bitOffset: 10, bitWidth: 2}
+      CAPTURE: {description: Fault B Capture Action, bitOffset: 12, bitWidth: 3}
+      BLANKVAL: {description: Fault B Blanking Time, bitOffset: 16, bitWidth: 8}
+      FILTERVAL: {description: Fault B Filter Value, bitOffset: 24, bitWidth: 4}
+  EVCTRL:
+    description: Event Control
+    addressOffset: 0x20
+    fields:
+      EVACT0: {description: Timer/counter Input Event0 Action, bitOffset: 0, bitWidth: 3}
+      EVACT1: {description: Timer/counter Input Event1 Action, bitOffset: 3, bitWidth: 3}
+      CNTSEL: {description: Timer/counter Output Event Mode, bitOffset: 6, bitWidth: 2}
+      OVFEO: {description: Overflow/Underflow Output Event Enable, bitOffset: 8, bitWidth: 1}
+      TRGEO: {description: Retrigger Output Event Enable, bitOffset: 9, bitWidth: 1}
+      CNTEO: {description: Timer/counter Output Event Enable, bitOffset: 10, bitWidth: 1}
+      TCINV0: {description: Inverted Event 0 Input Enable, bitOffset: 12, bitWidth: 1}
+      TCINV1: {description: Inverted Event 1 Input Enable, bitOffset: 13, bitWidth: 1}
+      TCEI0: {description: Timer/counter Event 0 Input Enable, bitOffset: 14, bitWidth: 1}
+      TCEI1: {description: Timer/counter Event 1 Input Enable, bitOffset: 15, bitWidth: 1}
+      MCEI0: {description: Match or Capture Channel 0 Event Input Enable, bitOffset: 16, bitWidth: 1}
+      MCEI1: {description: Match or Capture Channel 1 Event Input Enable, bitOffset: 17, bitWidth: 1}
+      MCEI2: {description: Match or Capture Channel 2 Event Input Enable, bitOffset: 18, bitWidth: 1}
+      MCEI3: {description: Match or Capture Channel 3 Event Input Enable, bitOffset: 19, bitWidth: 1}
+      MCEO0: {description: Match or Capture Channel 0 Event Output Enable, bitOffset: 24, bitWidth: 1}
+      MCEO1: {description: Match or Capture Channel 1 Event Output Enable, bitOffset: 25, bitWidth: 1}
+      MCEO2: {description: Match or Capture Channel 2 Event Output Enable, bitOffset: 26, bitWidth: 1}
+      MCEO3: {description: Match or Capture Channel 3 Event Output Enable, bitOffset: 27, bitWidth: 1}
+  INTENCLR:
+    description: Interrupt Enable Clear
+    addressOffset: 0x24
+    fields:
+      OVF: {description: Overflow Interrupt Enable, bitOffset: 0, bitWidth: 1, modifiedWriteValues: oneToClear}
+      TRG: {description: Retrigger Interrupt Enable, bitOffset: 1, bitWidth: 1, modifiedWriteValues: oneToClear}
+      CNT: {description: Counter Interrupt Enable, bitOffset: 2, bitWidth: 1, modifiedWriteValues: oneToClear}
+      ERR: {description: Error Interrupt Enable, bitOffset: 3, bitWidth: 1, modifiedWriteValues: oneToClear}
+      DFS: {description: Non-Recoverable Debug Fault Interrupt Enable, bitOffset: 11, bitWidth: 1, modifiedWriteValues: oneToClear}
+      FAULTA: {description: Recoverable Fault A Interrupt Enable, bitOffset: 12, bitWidth: 1, modifiedWriteValues: oneToClear}
+      FAULTB: {description: Recoverable Fault B Interrupt Enable, bitOffset: 13, bitWidth: 1, modifiedWriteValues: oneToClear}
+      FAULT0: {description: Non-Recoverable Fault 0 Interrupt Enable, bitOffset: 14, bitWidth: 1, modifiedWriteValues: oneToClear}
+      FAULT1: {description: Non-Recoverable Fault 1 Interrupt Enable, bitOffset: 15, bitWidth: 1, modifiedWriteValues: oneToClear}
+      MC0: {description: Match or Capture Channel 0 Interrupt Enable, bitOffset: 16, bitWidth: 1, modifiedWriteValues: oneToClear}
+      MC1: {description: Match or Capture Channel 1 Interrupt Enable, bitOffset: 17, bitWidth: 1, modifiedWriteValues: oneToClear}
+      MC2: {description: Match or Capture Channel 2 Interrupt Enable, bitOffset: 18, bitWidth: 1, modifiedWriteValues: oneToClear}
+      MC3: {description: Match or Capture Channel 3 Interrupt Enable, bitOffset: 19, bitWidth: 1, modifiedWriteValues: oneToClear}
+  INTENSET:
+    description: Interrupt Enable Set
+    addressOffset: 0x28
+    fields:
+      OVF: {description: Overflow Interrupt Enable, bitOffset: 0, bitWidth: 1, modifiedWriteValues: oneToSet}
+      TRG: {description: Retrigger Interrupt Enable, bitOffset: 1, bitWidth: 1, modifiedWriteValues: oneToSet}
+      CNT: {description: Counter Interrupt Enable, bitOffset: 2, bitWidth: 1, modifiedWriteValues: oneToSet}
+      ERR: {description: Error Interrupt Enable, bitOffset: 3, bitWidth: 1, modifiedWriteValues: oneToSet}
+      DFS: {description: Non-Recoverable Debug Fault Interrupt Enable, bitOffset: 11, bitWidth: 1, modifiedWriteValues: oneToSet}
+      FAULTA: {description: Recoverable Fault A Interrupt Enable, bitOffset: 12, bitWidth: 1, modifiedWriteValues: oneToSet}
+      FAULTB: {description: Recoverable Fault B Interrupt Enable, bitOffset: 13, bitWidth: 1, modifiedWriteValues: oneToSet}
+      FAULT0: {description: Non-Recoverable Fault 0 Interrupt Enable, bitOffset: 14, bitWidth: 1, modifiedWriteValues: oneToSet}
+      FAULT1: {description: Non-Recoverable Fault 1 Interrupt Enable, bitOffset: 15, bitWidth: 1, modifiedWriteValues: oneToSet}
+      MC0: {description: Match or Capture Channel 0 Interrupt Enable, bitOffset: 16, bitWidth: 1, modifiedWriteValues: oneToSet}
+      MC1: {description: Match or Capture Channel 1 Interrupt Enable, bitOffset: 17, bitWidth: 1, modifiedWriteValues: oneToSet}
+      MC2: {description: Match or Capture Channel 2 Interrupt Enable, bitOffset: 18, bitWidth: 1, modifiedWriteValues: oneToSet}
+      MC3: {description: Match or Capture Channel 3 Interrupt Enable, bitOffset: 19, bitWidth: 1, modifiedWriteValues: oneToSet}
+  INTFLAG:
+    description: Interrupt Flag Status and Clear
+    addressOffset: 0x2c
+    fields:
+      OVF: {description: Overflow, bitOffset: 0, bitWidth: 1, modifiedWriteValues: oneToClear}
+      TRG: {description: Retrigger, bitOffset: 1, bitWidth: 1, modifiedWriteValues: oneToClear}
+      CNT: {description: Counter, bitOffset: 2, bitWidth: 1, modifiedWriteValues: oneToClear}
+      ERR: {description: Error, bitOffset: 3, bitWidth: 1, modifiedWriteValues: oneToClear}
+      DFS: {description: Non-Recoverable Debug Fault, bitOffset: 11, bitWidth: 1, modifiedWriteValues: oneToClear}
+      FAULTA: {description: Recoverable Fault A, bitOffset: 12, bitWidth: 1, modifiedWriteValues: oneToClear}
+      FAULTB: {description: Recoverable Fault B, bitOffset: 13, bitWidth: 1, modifiedWriteValues: oneToClear}
+      FAULT0: {description: Non-Recoverable Fault 0, bitOffset: 14, bitWidth: 1, modifiedWriteValues: oneToClear}
+      FAULT1: {description: Non-Recoverable Fault 1, bitOffset: 15, bitWidth: 1, modifiedWriteValues: oneToClear}
+      MC0: {description: Match or Capture 0, bitOffset: 16, bitWidth: 1, modifiedWriteValues: oneToClear}
+      MC1: {description: Match or Capture 1, bitOffset: 17, bitWidth: 1, modifiedWriteValues: oneToClear}
+      MC2: {description: Match or Capture 2, bitOffset: 18, bitWidth: 1, modifiedWriteValues: oneToClear}
+      MC3: {description: Match or Capture 3, bitOffset: 19, bitWidth: 1, modifiedWriteValues: oneToClear}
+  STATUS:
+    description: Status
+    addressOffset: 0x30
+    resetValue: 0x1
+    fields:
+      STOP: {description: Stop, bitOffset: 0, bitWidth: 1}
+      IDX: {description: Ramp, bitOffset: 1, bitWidth: 1}
+      DFS: {description: Non-Recoverable Debug Fault State, bitOffset: 3, bitWidth: 1}
+      SLAVE: {description: Slave, bitOffset: 4, bitWidth: 1}
+      PATTBV: {description: Pattern Buffer Valid, bitOffset: 5, bitWidth: 1}
+      WAVEBV: {description: Wave Buffer Valid, bitOffset: 6, bitWidth: 1}
+      PERBV: {description: Period Buffer Valid, bitOffset: 7, bitWidth: 1}
+      FAULTAIN: {description: Recoverable Fault A Input, bitOffset: 8, bitWidth: 1}
+      FAULTBIN: {description: Recoverable Fault B Input, bitOffset: 9, bitWidth: 1}
+      FAULT0IN: {description: Non-Recoverable Fault0 Input, bitOffset: 10, bitWidth: 1}
+      FAULT1IN: {description: Non-Recoverable Fault1 Input, bitOffset: 11, bitWidth: 1}
+      FAULTA: {description: Recoverable Fault A State, bitOffset: 12, bitWidth: 1}
+      FAULTB: {description: Recoverable Fault B State, bitOffset: 13, bitWidth: 1}
+      FAULT0: {description: Non-Recoverable Fault 0 State, bitOffset: 14, bitWidth: 1}
+      FAULT1: {description: Non-Recoverable Fault 1 State, bitOffset: 15, bitWidth: 1}
+      CCBV0: {description: Compare Channel 0 Buffer Valid, bitOffset: 16, bitWidth: 1}
+      CCBV1: {description: Compare Channel 1 Buffer Valid, bitOffset: 17, bitWidth: 1}
+      CCBV2: {description: Compare Channel 2 Buffer Valid, bitOffset: 18, bitWidth: 1}
+      CCBV3: {description: Compare Channel 3 Buffer Valid, bitOffset: 19, bitWidth: 1}
+      CMP0: {description: Compare Channel 0 Value, bitOffset: 24, bitWidth: 1}
+      CMP1: {description: Compare Channel 1 Value, bitOffset: 25, bitWidth: 1}
+      CMP2: {description: Compare Channel 2 Value, bitOffset: 26, bitWidth: 1}
+      CMP3: {description: Compare Channel 3 Value, bitOffset: 27, bitWidth: 1}
+  WAVE:
+    description: Waveform Control
+    addressOffset: 0x3c
+    fields:
+      WAVEGEN: {description: Waveform Generation, bitOffset: 0, bitWidth: 3}
+      RAMP: {description: Ramp Mode, bitOffset: 4, bitWidth: 2}
+      CIPEREN: {description: Circular period Enable, bitOffset: 7, bitWidth: 1}
+      CICCEN0: {description: Circular Channel 0 Enable, bitOffset: 8, bitWidth: 1}
+      CICCEN1: {description: Circular Channel 1 Enable, bitOffset: 9, bitWidth: 1}
+      CICCEN2: {description: Circular Channel 2 Enable, bitOffset: 10, bitWidth: 1}
+      CICCEN3: {description: Circular Channel 3 Enable, bitOffset: 11, bitWidth: 1}
+      POL0: {description: Channel 0 Polarity, bitOffset: 16, bitWidth: 1}
+      POL1: {description: Channel 1 Polarity, bitOffset: 17, bitWidth: 1}
+      POL2: {description: Channel 2 Polarity, bitOffset: 18, bitWidth: 1}
+      POL3: {description: Channel 3 Polarity, bitOffset: 19, bitWidth: 1}
+      SWAP0: {description: Swap DTI Output Pair 0, bitOffset: 24, bitWidth: 1}
+      SWAP1: {description: Swap DTI Output Pair 1, bitOffset: 25, bitWidth: 1}
+      SWAP2: {description: Swap DTI Output Pair 2, bitOffset: 26, bitWidth: 1}
+      SWAP3: {description: Swap DTI Output Pair 3, bitOffset: 27, bitWidth: 1}
+  PER_DITH4_MODE:
+    description: Period
+    alternateRegister: PER
+    addressOffset: 0x40
+    resetValue: 0xffffffff
+    fields:
+      DITHERCY: {description: Dithering Cycle Number, bitOffset: 0, bitWidth: 4}
+      PER: {description: Period Value, bitOffset: 4, bitWidth: 20}
+  PER_DITH5_MODE:
+    description: Period
+    alternateRegister: PER
+    addressOffset: 0x40
+    resetValue: 0xffffffff
+    fields:
+      DITHERCY: {description: Dithering Cycle Number, bitOffset: 0, bitWidth: 5}
+      PER: {description: Period Value, bitOffset: 5, bitWidth: 19}
+  PER_DITH6_MODE:
+    description: Period
+    alternateRegister: PER
+    addressOffset: 0x40
+    resetValue: 0xffffffff
+    fields:
+      DITHERCY: {description: Dithering Cycle Number, bitOffset: 0, bitWidth: 6}
+      PER: {description: Period Value, bitOffset: 6, bitWidth: 18}
+  CC[%s]:
+    dim: 4
+    dimIncrement: 0x4
+    description: Compare and Capture
+    addressOffset: 0x44
+    fields:
+      CC: {description: Channel Compare/Capture Value, bitOffset: 0, bitWidth: 24}
+  CC_DITH4_MODE[%s]:
+    dim: 4
+    dimIncrement: 0x4
+    description: Compare and Capture
+    alternateRegister: CC[%s]
+    addressOffset: 0x44
+    fields:
+      DITHERCY: {description: Dithering Cycle Number, bitOffset: 0, bitWidth: 4}
+      CC: {description: Channel Compare/Capture Value, bitOffset: 4, bitWidth: 20}
+  CC_DITH5_MODE[%s]:
+    dim: 4
+    dimIncrement: 0x4
+    description: Compare and Capture
+    alternateRegister: CC[%s]
+    addressOffset: 0x44
+    fields:
+      DITHERCY: {description: Dithering Cycle Number, bitOffset: 0, bitWidth: 5}
+      CC: {description: Channel Compare/Capture Value, bitOffset: 5, bitWidth: 19}
+  CC_DITH6_MODE[%s]:
+    dim: 4
+    dimIncrement: 0x4
+    description: Compare and Capture
+    alternateRegister: CC[%s]
+    addressOffset: 0x44
+    fields:
+      DITHERCY: {description: Dithering Cycle Number, bitOffset: 0, bitWidth: 6}
+      CC: {description: Channel Compare/Capture Value, bitOffset: 6, bitWidth: 18}
+  PATTB:
+    description: Pattern Buffer
+    addressOffset: 0x64
+    size: 16
+    fields:
+      PGEB0: {description: Pattern Generator 0 Output Enable Buffer, bitOffset: 0, bitWidth: 1}
+      PGEB1: {description: Pattern Generator 1 Output Enable Buffer, bitOffset: 1, bitWidth: 1}
+      PGEB2: {description: Pattern Generator 2 Output Enable Buffer, bitOffset: 2, bitWidth: 1}
+      PGEB3: {description: Pattern Generator 3 Output Enable Buffer, bitOffset: 3, bitWidth: 1}
+      PGEB4: {description: Pattern Generator 4 Output Enable Buffer, bitOffset: 4, bitWidth: 1}
+      PGEB5: {description: Pattern Generator 5 Output Enable Buffer, bitOffset: 5, bitWidth: 1}
+      PGEB6: {description: Pattern Generator 6 Output Enable Buffer, bitOffset: 6, bitWidth: 1}
+      PGEB7: {description: Pattern Generator 7 Output Enable Buffer, bitOffset: 7, bitWidth: 1}
+      PGVB0: {description: Pattern Generator 0 Output Enable, bitOffset: 8, bitWidth: 1}
+      PGVB1: {description: Pattern Generator 1 Output Enable, bitOffset: 9, bitWidth: 1}
+      PGVB2: {description: Pattern Generator 2 Output Enable, bitOffset: 10, bitWidth: 1}
+      PGVB3: {description: Pattern Generator 3 Output Enable, bitOffset: 11, bitWidth: 1}
+      PGVB4: {description: Pattern Generator 4 Output Enable, bitOffset: 12, bitWidth: 1}
+      PGVB5: {description: Pattern Generator 5 Output Enable, bitOffset: 13, bitWidth: 1}
+      PGVB6: {description: Pattern Generator 6 Output Enable, bitOffset: 14, bitWidth: 1}
+      PGVB7: {description: Pattern Generator 7 Output Enable, bitOffset: 15, bitWidth: 1}
+  WAVEB:
+    description: Waveform Control Buffer
+    addressOffset: 0x68
+    fields:
+      WAVEGENB: {description: Waveform Generation Buffer, bitOffset: 0, bitWidth: 3}
+      RAMPB: {description: Ramp Mode Buffer, bitOffset: 4, bitWidth: 2}
+      CIPERENB: {description: Circular Period Enable Buffer, bitOffset: 7, bitWidth: 1}
+      CICCENB0: {description: Circular Channel 0 Enable Buffer, bitOffset: 8, bitWidth: 1}
+      CICCENB1: {description: Circular Channel 1 Enable Buffer, bitOffset: 9, bitWidth: 1}
+      CICCENB2: {description: Circular Channel 2 Enable Buffer, bitOffset: 10, bitWidth: 1}
+      CICCENB3: {description: Circular Channel 3 Enable Buffer, bitOffset: 11, bitWidth: 1}
+      POLB0: {description: Channel 0 Polarity Buffer, bitOffset: 16, bitWidth: 1}
+      POLB1: {description: Channel 1 Polarity Buffer, bitOffset: 17, bitWidth: 1}
+      POLB2: {description: Channel 2 Polarity Buffer, bitOffset: 18, bitWidth: 1}
+      POLB3: {description: Channel 3 Polarity Buffer, bitOffset: 19, bitWidth: 1}
+      SWAPB0: {description: Swap DTI Output Pair 0 Buffer, bitOffset: 24, bitWidth: 1}
+      SWAPB1: {description: Swap DTI Output Pair 1 Buffer, bitOffset: 25, bitWidth: 1}
+      SWAPB2: {description: Swap DTI Output Pair 2 Buffer, bitOffset: 26, bitWidth: 1}
+      SWAPB3: {description: Swap DTI Output Pair 3 Buffer, bitOffset: 27, bitWidth: 1}
+  PERB:
+    description: Period Buffer
+    addressOffset: 0x6c
+    resetValue: 0xffffffff
+    fields:
+      PERB: {description: Period Buffer Value, bitOffset: 0, bitWidth: 24}
+  PERB_DITH4_MODE:
+    description: Period Buffer
+    alternateRegister: PERB
+    addressOffset: 0x6c
+    resetValue: 0xffffffff
+    fields:
+      DITHERCYB: {description: Dithering Buffer Cycle Number, bitOffset: 0, bitWidth: 4}
+      PERB: {description: Period Buffer Value, bitOffset: 4, bitWidth: 20}
+  PERB_DITH5_MODE:
+    description: Period Buffer
+    alternateRegister: PERB
+    addressOffset: 0x6c
+    resetValue: 0xffffffff
+    fields:
+      DITHERCYB: {description: Dithering Buffer Cycle Number, bitOffset: 0, bitWidth: 5}
+      PERB: {description: Period Buffer Value, bitOffset: 5, bitWidth: 19}
+  PERB_DITH6_MODE:
+    description: Period Buffer
+    alternateRegister: PERB
+    addressOffset: 0x6c
+    resetValue: 0xffffffff
+    fields:
+      DITHERCYB: {description: Dithering Buffer Cycle Number, bitOffset: 0, bitWidth: 6}
+      PERB: {description: Period Buffer Value, bitOffset: 6, bitWidth: 18}
+  CCB[%s]:
+    dim: 4
+    dimIncrement: 0x4
+    description: Compare and Capture Buffer
+    addressOffset: 0x70
+    fields:
+      CCB: {description: Channel Compare/Capture Buffer Value, bitOffset: 0, bitWidth: 24}
+  CCB_DITH4_MODE[%s]:
+    dim: 4
+    dimIncrement: 0x4
+    description: Compare and Capture Buffer
+    alternateRegister: CCB[%s]
+    addressOffset: 0x70
+    fields:
+      DITHERCYB: {description: Dithering Buffer Cycle Number, bitOffset: 0, bitWidth: 4}
+      CCB: {description: Channel Compare/Capture Buffer Value, bitOffset: 4, bitWidth: 20}
+  CCB_DITH5_MODE[%s]:
+    dim: 4
+    dimIncrement: 0x4
+    description: Compare and Capture Buffer
+    alternateRegister: CCB[%s]
+    addressOffset: 0x70
+    fields:
+      DITHERCYB: {description: Dithering Buffer Cycle Number, bitOffset: 0, bitWidth: 5}
+      CCB: {description: Channel Compare/Capture Buffer Value, bitOffset: 5, bitWidth: 19}
+  CCB_DITH6_MODE[%s]:
+    dim: 4
+    dimIncrement: 0x4
+    description: Compare and Capture Buffer
+    alternateRegister: CCB[%s]
+    addressOffset: 0x70
+    fields:
+      DITHERCYB: {description: Dithering Buffer Cycle Number, bitOffset: 0, bitWidth: 6}
+      CCB: {description: Channel Compare/Capture Buffer Value, bitOffset: 6, bitWidth: 18}
+CTRLA:
+  RESOLUTION:
+    NONE: [0, Dithering is disabled]
+    DITH4: [1, Dithering is done every 16 PWM frames]
+    DITH5: [2, Dithering is done every 32 PWM frames]
+    DITH6: [3, Dithering is done every 64 PWM frames]
+  PRESCALER:
+    DIV1: [0, No division]
+    DIV2: [1, Divide by 2]
+    DIV4: [2, Divide by 4]
+    DIV8: [3, Divide by 8]
+    DIV16: [4, Divide by 16]
+    DIV64: [5, Divide by 64]
+    DIV256: [6, Divide by 256]
+    DIV1024: [7, Divide by 1024]
+  PRESCSYNC:
+    GCLK: [0, Reload or reset counter on next GCLK]
+    PRESC: [1, Reload or reset counter on next prescaler clock]
+    RESYNC: [2, Reload or reset counter on next GCLK and reset prescaler counter]
+"CTRLBCLR,CTRLBSET":
+  IDXCMD:
+    DISABLE: [0, "Command disabled: Index toggles between cycles A and B"]
+    SET: [1, "Set index: cycle B will be forced in the next cycle"]
+    CLEAR: [2, "Clear index: cycle A will be forced in the next cycle"]
+    HOLD: [3, "Hold index: the next cycle will be the same as the current cycle"]
+  CMD:
+    NONE: [0, No action]
+    RETRIGGER: [1, "Clear start, restart or retrigger"]
+    STOP: [2, Force stop]
+    UPDATE: [3, Force update of double buffered registers]
+    READSYNC: [4, Force COUNT read synchronization]
+"FCTRLA,FCTRLB":
+  SRC:
+    DISABLE: [0, Fault input disabled]
+    ENABLE: [1, "MCEx (x=0,1) event input"]
+    INVERT: [2, "Inverted MCEx (x=0,1) event input"]
+    ALTFAULT: [3, Alternate fault (A or B) state at the end of the previous period]
+  BLANK:
+    NONE: [0, No blanking applied]
+    RISE: [1, Blanking applied from rising edge of the output waveform]
+    FALL: [2, Blanking applied from falling edge of the output waveform]
+    BOTH: [3, Blanking applied from each toggle of the output waveform]
+  HALT:
+    DISABLE: [0, Halt action disabled]
+    HW: [1, Hardware halt action]
+    SW: [2, Software halt action]
+    NR: [3, Non-recoverable fault]
+  CHSEL:
+    CC0: [0, Capture value stored in channel 0]
+    CC1: [1, Capture value stored in channel 1]
+    CC2: [2, Capture value stored in channel 2]
+    CC3: [3, Capture value stored in channel 3]
+  CAPTURE:
+    DISABLE: [0, No capture]
+    CAPT: [1, Capture on fault]
+    CAPTMIN: [2, Minimum capture]
+    CAPTMAX: [3, Maximum capture]
+    LOCMIN: [4, Minimum local detection]
+    LOCMAX: [5, Maximum local detection]
+    DERIV0: [6, Minimum and maximum local detection]
+EVCTRL:
+  EVACT0:
+    "OFF": [0, Event action disabled]
+    RETRIGGER: [1, "Start, restart or re-trigger counter on event"]
+    COUNTEV: [2, Count on event]
+    START: [3, Start counter on event]
+    INC: [4, Increment counter on event]
+    COUNT: [5, Count on active state of asynchronous event]
+    FAULT: [7, Non-recoverable fault]
+  EVACT1:
+    "OFF": [0, Event action disabled]
+    RETRIGGER: [1, Re-trigger counter on event]
+    DIR: [2, Direction control]
+    STOP: [3, Stop counter on event]
+    DEC: [4, Decrement counter on event]
+    PPW: [5, "Period capture value in CC0 register, pulse width capture value in CC1 register"]
+    PWP: [6, "Period capture value in CC1 register, pulse width capture value in CC0 register"]
+    FAULT: [7, Non-recoverable fault]
+  CNTSEL:
+    START: [0, An interrupt/event is generated when a new counter cycle starts]
+    END: [1, An interrupt/event is generated when a counter cycle ends]
+    BETWEEN: [2, "An interrupt/event is generated when a counter cycle ends, except for the first and last cycles"]
+    BOUNDARY: [3, An interrupt/event is generated when a new counter cycle starts or a counter cycle ends]
+WAVE:
+  WAVEGEN:
+    NFRQ: [0, Normal frequency]
+    MFRQ: [1, Match frequency]
+    NPWM: [2, Normal PWM]
+    DSCRITICAL: [4, Dual-slope critical]
+    DSBOTTOM: [5, Dual-slope with interrupt/event condition when COUNT reaches ZERO]
+    DSBOTH: [6, Dual-slope with interrupt/event condition when COUNT reaches ZERO or TOP]
+    DSTOP: [7, Dual-slope with interrupt/event condition when COUNT reaches TOP]
+  RAMP:
+    RAMP1: [0, RAMP1 operation]
+    RAMP2A: [1, Alternative RAMP2 operation]
+    RAMP2: [2, RAMP2 operation]
+WAVEB:
+  WAVEGENB:
+    NFRQ: [0, Normal frequency]
+    MFRQ: [1, Match frequency]
+    NPWM: [2, Normal PWM]
+    DSCRITICAL: [4, Dual-slope critical]
+    DSBOTTOM: [5, Dual-slope with interrupt/event condition when COUNT reaches ZERO]
+    DSBOTH: [6, Dual-slope with interrupt/event condition when COUNT reaches ZERO or TOP]
+    DSTOP: [7, Dual-slope with interrupt/event condition when COUNT reaches TOP]
+  RAMPB:
+    RAMP1: [0, RAMP1 operation]
+    RAMP2A: [1, Alternative RAMP2 operation]
+    RAMP2: [2, RAMP2 operation]

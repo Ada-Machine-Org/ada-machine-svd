@@ -1,0 +1,62 @@
+# SPDX-License-Identifier: Apache-2.0
+# Made by tools/import_svd.py. Do not edit: corrections go into patches/.
+_add:
+  _clusters:
+    CHANNEL[%s]:
+      description: CHANNEL
+      addressOffset: 0x20
+      dim: 32
+      dimIncrement: 0x8
+      registers:
+        CHANNEL:
+          description: Channel n Control
+          addressOffset: 0x0
+          resetValue: 0x8000
+          fields:
+            EVGEN: {description: Event Generator Selection, bitOffset: 0, bitWidth: 7}
+            PATH: {description: Path Selection, bitOffset: 8, bitWidth: 2}
+            EDGSEL: {description: Edge Detection Selection, bitOffset: 10, bitWidth: 2}
+            RUNSTDBY: {description: Run in standby, bitOffset: 14, bitWidth: 1}
+            ONDEMAND: {description: Generic Clock On Demand, bitOffset: 15, bitWidth: 1}
+        CHINTENCLR:
+          description: Channel n Interrupt Enable Clear
+          addressOffset: 0x4
+          size: 8
+          fields:
+            OVR: {description: Channel Overrun Interrupt Disable, bitOffset: 0, bitWidth: 1}
+            EVD: {description: Channel Event Detected Interrupt Disable, bitOffset: 1, bitWidth: 1}
+        CHINTENSET:
+          description: Channel n Interrupt Enable Set
+          addressOffset: 0x5
+          size: 8
+          fields:
+            OVR: {description: Channel Overrun Interrupt Enable, bitOffset: 0, bitWidth: 1}
+            EVD: {description: Channel Event Detected Interrupt Enable, bitOffset: 1, bitWidth: 1}
+        CHINTFLAG:
+          description: Channel n Interrupt Flag Status and Clear
+          addressOffset: 0x6
+          size: 8
+          fields:
+            OVR: {description: Channel Overrun, bitOffset: 0, bitWidth: 1}
+            EVD: {description: Channel Event Detected, bitOffset: 1, bitWidth: 1}
+        CHSTATUS:
+          description: Channel n Status
+          addressOffset: 0x7
+          size: 8
+          access: read-only
+          resetValue: 0x1
+          fields:
+            RDYUSR: {description: Ready User, bitOffset: 0, bitWidth: 1}
+            BUSYCH: {description: Busy Channel, bitOffset: 1, bitWidth: 1}
+_clusters:
+  "CHANNEL[[]%s]":
+    CHANNEL:
+      PATH:
+        SYNCHRONOUS: [0, Synchronous path]
+        RESYNCHRONIZED: [1, Resynchronized path]
+        ASYNCHRONOUS: [2, Asynchronous path]
+      EDGSEL:
+        NO_EVT_OUTPUT: [0, No event output when using the resynchronized or synchronous path]
+        RISING_EDGE: [1, Event detection only on the rising edge of the signal from the event generator when using the resynchronized or synchronous path]
+        FALLING_EDGE: [2, Event detection only on the falling edge of the signal from the event generator when using the resynchronized or synchronous path]
+        BOTH_EDGES: [3, Event detection on rising and falling edges of the signal from the event generator when using the resynchronized or synchronous path]

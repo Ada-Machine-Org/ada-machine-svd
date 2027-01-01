@@ -1,0 +1,105 @@
+# SPDX-License-Identifier: Apache-2.0
+# Made by tools/import_svd.py. Do not edit: corrections go into patches/.
+_add:
+  CTRL:
+    description: Control
+    addressOffset: 0x0
+    size: 8
+    fields:
+      SWRST: {description: Software Reset, bitOffset: 0, bitWidth: 1}
+      ENABLE: {description: Enable, bitOffset: 1, bitWidth: 1}
+      RUNSTDBY: {description: Run in Standby, bitOffset: 6, bitWidth: 1}
+  SEQCTRL[%s]:
+    dim: 2
+    dimIncrement: 0x1
+    description: SEQ Control x
+    addressOffset: 0x4
+    size: 8
+    fields:
+      SEQSEL: {description: Sequential Selection, bitOffset: 0, bitWidth: 4}
+  LUTCTRL[%s]:
+    dim: 4
+    dimIncrement: 0x4
+    description: LUT Control x
+    addressOffset: 0x8
+    fields:
+      ENABLE: {description: LUT Enable, bitOffset: 1, bitWidth: 1}
+      FILTSEL: {description: Filter Selection, bitOffset: 4, bitWidth: 2}
+      EDGESEL: {description: Edge Selection, bitOffset: 7, bitWidth: 1}
+      INSEL0: {description: Input Selection 0, bitOffset: 8, bitWidth: 4}
+      INSEL1: {description: Input Selection 1, bitOffset: 12, bitWidth: 4}
+      INSEL2: {description: Input Selection 2, bitOffset: 16, bitWidth: 4}
+      INVEI: {description: Inverted Event Input Enable, bitOffset: 20, bitWidth: 1}
+      LUTEI: {description: LUT Event Input Enable, bitOffset: 21, bitWidth: 1}
+      LUTEO: {description: LUT Event Output Enable, bitOffset: 22, bitWidth: 1}
+      TRUTH: {description: Truth Value, bitOffset: 24, bitWidth: 8}
+CTRL:
+  SWRST:
+    DISABLE: [0, The peripheral is not reset]
+    ENABLE: [1, The peripheral is reset]
+  ENABLE:
+    DISABLE: [0, The peripheral is disabled]
+    ENABLE: [1, The peripheral is enabled]
+  RUNSTDBY:
+    DISABLE: [0, Generic clock is not required in standby sleep mode]
+    ENABLE: [1, Generic clock is required in standby sleep mode]
+"SEQCTRL[[]%s]":
+  SEQSEL:
+    DISABLE: [0, Sequential logic is disabled]
+    DFF: [1, D flip flop]
+    JK: [2, JK flip flop]
+    LATCH: [3, D latch]
+    RS: [4, RS latch]
+"LUTCTRL[[]%s]":
+  ENABLE:
+    DISABLE: [0, LUT block is disabled]
+    ENABLE: [1, LUT block is enabled]
+  FILTSEL:
+    DISABLE: [0, Filter disabled]
+    SYNCH: [1, Synchronizer enabled]
+    FILTER: [2, Filter enabled]
+  EDGESEL:
+    DISABLE: [0, Edge detector is disabled]
+    ENABLE: [1, Edge detector is enabled]
+  INSEL0:
+    MASK: [0, Masked input]
+    FEEDBACK: [1, Feedback input source]
+    LINK: [2, Linked LUT input source]
+    EVENT: [3, Event input source]
+    IO: [4, I/O pin input source]
+    AC: [5, AC input source]
+    TC: [6, TC input source]
+    ALTTC: [7, Alternate TC input source]
+    TCC: [8, TCC input source]
+    SERCOM: [9, SERCOM input source]
+  INSEL1:
+    MASK: [0, Masked input]
+    FEEDBACK: [1, Feedback input source]
+    LINK: [2, Linked LUT input source]
+    EVENT: [3, Event input source]
+    IO: [4, I/O pin input source]
+    AC: [5, AC input source]
+    TC: [6, TC input source]
+    ALTTC: [7, Alternate TC input source]
+    TCC: [8, TCC input source]
+    SERCOM: [9, SERCOM input source]
+  INSEL2:
+    MASK: [0, Masked input]
+    FEEDBACK: [1, Feedback input source]
+    LINK: [2, Linked LUT input source]
+    EVENT: [3, Event input source]
+    IO: [4, I/O pin input source]
+    AC: [5, AC input source]
+    TC: [6, TC input source]
+    ALTTC: [7, Alternate TC input source]
+    TCC: [8, TCC input source]
+    SERCOM: [9, SERCOM input source]
+  INVEI:
+    DISABLE: [0, Incoming event is not inverted]
+    ENABLE: [1, Incoming event is inverted]
+  LUTEI:
+    DISABLE: [0, LUT incoming event is disabled]
+    ENABLE: [1, LUT incoming event is enabled]
+  LUTEO:
+    DISABLE: [0, LUT event output is disabled]
+    ENABLE: [1, LUT event output is enabled]

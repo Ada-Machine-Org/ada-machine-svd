@@ -1,0 +1,269 @@
+# SPDX-License-Identifier: Apache-2.0
+# Made by tools/import_svd.py. Do not edit: corrections go into patches/.
+_add:
+  CTRLA:
+    description: Control A
+    addressOffset: 0x0
+    size: 16
+    fields:
+      SWRST: {description: Software Reset, bitOffset: 0, bitWidth: 1}
+      ENABLE: {description: Enable, bitOffset: 1, bitWidth: 1}
+      DUALSEL: {description: Dual Mode Trigger Selection, bitOffset: 3, bitWidth: 2}
+      SLAVEEN: {description: Slave Enable, bitOffset: 5, bitWidth: 1}
+      RUNSTDBY: {description: Run in Standby, bitOffset: 6, bitWidth: 1}
+      ONDEMAND: {description: On Demand Control, bitOffset: 7, bitWidth: 1}
+      PRESCALER: {description: Prescaler Configuration, bitOffset: 8, bitWidth: 3}
+      R2R: {description: Rail to Rail Operation Enable, bitOffset: 15, bitWidth: 1}
+  EVCTRL:
+    description: Event Control
+    addressOffset: 0x2
+    size: 8
+    fields:
+      FLUSHEI: {description: Flush Event Input Enable, bitOffset: 0, bitWidth: 1}
+      STARTEI: {description: Start Conversion Event Input Enable, bitOffset: 1, bitWidth: 1}
+      FLUSHINV: {description: Flush Event Invert Enable, bitOffset: 2, bitWidth: 1}
+      STARTINV: {description: Start Conversion Event Invert Enable, bitOffset: 3, bitWidth: 1}
+      RESRDYEO: {description: Result Ready Event Out, bitOffset: 4, bitWidth: 1}
+      WINMONEO: {description: Window Monitor Event Out, bitOffset: 5, bitWidth: 1}
+  DBGCTRL:
+    description: Debug Control
+    addressOffset: 0x3
+    size: 8
+    fields:
+      DBGRUN: {description: Debug Run, bitOffset: 0, bitWidth: 1}
+  INPUTCTRL:
+    description: Input Control
+    addressOffset: 0x4
+    size: 16
+    fields:
+      MUXPOS: {description: Positive Mux Input Selection, bitOffset: 0, bitWidth: 5}
+      DIFFMODE: {description: Differential Mode, bitOffset: 7, bitWidth: 1}
+      MUXNEG: {description: Negative Mux Input Selection, bitOffset: 8, bitWidth: 5}
+      DSEQSTOP: {description: Stop DMA Sequencing, bitOffset: 15, bitWidth: 1}
+  CTRLB:
+    description: Control B
+    addressOffset: 0x6
+    size: 16
+    fields:
+      LEFTADJ: {description: Left-Adjusted Result, bitOffset: 0, bitWidth: 1}
+      FREERUN: {description: Free Running Mode, bitOffset: 1, bitWidth: 1}
+      CORREN: {description: Digital Correction Logic Enable, bitOffset: 2, bitWidth: 1}
+      RESSEL: {description: Conversion Result Resolution, bitOffset: 3, bitWidth: 2}
+      WINMODE: {description: Window Monitor Mode, bitOffset: 8, bitWidth: 3}
+      WINSS: {description: Window Single Sample, bitOffset: 11, bitWidth: 1}
+  REFCTRL:
+    description: Reference Control
+    addressOffset: 0x8
+    size: 8
+    fields:
+      REFSEL: {description: Reference Selection, bitOffset: 0, bitWidth: 4}
+      REFCOMP: {description: Reference Buffer Offset Compensation Enable, bitOffset: 7, bitWidth: 1}
+  AVGCTRL:
+    description: Average Control
+    addressOffset: 0xa
+    size: 8
+    fields:
+      SAMPLENUM: {description: Number of Samples to be Collected, bitOffset: 0, bitWidth: 4}
+      ADJRES: {description: "Adjusting Result / Division Coefficient", bitOffset: 4, bitWidth: 3}
+  SAMPCTRL:
+    description: Sample Time Control
+    addressOffset: 0xb
+    size: 8
+    fields:
+      SAMPLEN: {description: Sampling Time Length, bitOffset: 0, bitWidth: 6}
+      OFFCOMP: {description: Comparator Offset Compensation Enable, bitOffset: 7, bitWidth: 1}
+  WINLT:
+    description: Window Monitor Lower Threshold
+    addressOffset: 0xc
+    size: 16
+    fields:
+      WINLT: {description: Window Lower Threshold, bitOffset: 0, bitWidth: 16}
+  WINUT:
+    description: Window Monitor Upper Threshold
+    addressOffset: 0xe
+    size: 16
+    fields:
+      WINUT: {description: Window Upper Threshold, bitOffset: 0, bitWidth: 16}
+  GAINCORR:
+    description: Gain Correction
+    addressOffset: 0x10
+    size: 16
+    fields:
+      GAINCORR: {description: Gain Correction Value, bitOffset: 0, bitWidth: 12}
+  OFFSETCORR:
+    description: Offset Correction
+    addressOffset: 0x12
+    size: 16
+    fields:
+      OFFSETCORR: {description: Offset Correction Value, bitOffset: 0, bitWidth: 12}
+  SWTRIG:
+    description: Software Trigger
+    addressOffset: 0x14
+    size: 8
+    fields:
+      FLUSH: {description: ADC Conversion Flush, bitOffset: 0, bitWidth: 1}
+      START: {description: Start ADC Conversion, bitOffset: 1, bitWidth: 1}
+  STATUS:
+    description: Status
+    addressOffset: 0x2f
+    size: 8
+    access: read-only
+    fields:
+      ADCBUSY: {description: ADC Busy Status, bitOffset: 0, bitWidth: 1}
+      WCC: {description: Window Comparator Counter, bitOffset: 2, bitWidth: 6}
+  SYNCBUSY:
+    description: Synchronization Busy
+    addressOffset: 0x30
+    access: read-only
+    fields:
+      SWRST: {description: SWRST Synchronization Busy, bitOffset: 0, bitWidth: 1}
+      ENABLE: {description: ENABLE Synchronization Busy, bitOffset: 1, bitWidth: 1}
+      INPUTCTRL: {description: Input Control Synchronization Busy, bitOffset: 2, bitWidth: 1}
+      CTRLB: {description: Control B Synchronization Busy, bitOffset: 3, bitWidth: 1}
+      REFCTRL: {description: Reference Control Synchronization Busy, bitOffset: 4, bitWidth: 1}
+      AVGCTRL: {description: Average Control Synchronization Busy, bitOffset: 5, bitWidth: 1}
+      SAMPCTRL: {description: Sampling Time Control Synchronization Busy, bitOffset: 6, bitWidth: 1}
+      WINLT: {description: Window Monitor Lower Threshold Synchronization Busy, bitOffset: 7, bitWidth: 1}
+      WINUT: {description: Window Monitor Upper Threshold Synchronization Busy, bitOffset: 8, bitWidth: 1}
+      GAINCORR: {description: Gain Correction Synchronization Busy, bitOffset: 9, bitWidth: 1}
+      OFFSETCORR: {description: Offset Correction Synchronization Busy, bitOffset: 10, bitWidth: 1}
+      SWTRIG: {description: Software Trigger Synchronization Busy, bitOffset: 11, bitWidth: 1}
+  DSEQDATA:
+    description: DMA Sequencial Data
+    addressOffset: 0x34
+    access: write-only
+    fields:
+      DATA: {description: DMA Sequential Data, bitOffset: 0, bitWidth: 32}
+  DSEQCTRL:
+    description: DMA Sequential Control
+    addressOffset: 0x38
+    fields:
+      INPUTCTRL: {description: Input Control, bitOffset: 0, bitWidth: 1}
+      CTRLB: {description: Control B, bitOffset: 1, bitWidth: 1}
+      REFCTRL: {description: Reference Control, bitOffset: 2, bitWidth: 1}
+      AVGCTRL: {description: Average Control, bitOffset: 3, bitWidth: 1}
+      SAMPCTRL: {description: Sampling Time Control, bitOffset: 4, bitWidth: 1}
+      WINLT: {description: Window Monitor Lower Threshold, bitOffset: 5, bitWidth: 1}
+      WINUT: {description: Window Monitor Upper Threshold, bitOffset: 6, bitWidth: 1}
+      GAINCORR: {description: Gain Correction, bitOffset: 7, bitWidth: 1}
+      OFFSETCORR: {description: Offset Correction, bitOffset: 8, bitWidth: 1}
+      AUTOSTART: {description: ADC Auto-Start Conversion, bitOffset: 31, bitWidth: 1}
+  DSEQSTAT:
+    description: DMA Sequencial Status
+    addressOffset: 0x3c
+    access: read-only
+    fields:
+      INPUTCTRL: {description: Input Control, bitOffset: 0, bitWidth: 1}
+      CTRLB: {description: Control B, bitOffset: 1, bitWidth: 1}
+      REFCTRL: {description: Reference Control, bitOffset: 2, bitWidth: 1}
+      AVGCTRL: {description: Average Control, bitOffset: 3, bitWidth: 1}
+      SAMPCTRL: {description: Sampling Time Control, bitOffset: 4, bitWidth: 1}
+      WINLT: {description: Window Monitor Lower Threshold, bitOffset: 5, bitWidth: 1}
+      WINUT: {description: Window Monitor Upper Threshold, bitOffset: 6, bitWidth: 1}
+      GAINCORR: {description: Gain Correction, bitOffset: 7, bitWidth: 1}
+      OFFSETCORR: {description: Offset Correction, bitOffset: 8, bitWidth: 1}
+      BUSY: {description: DMA Sequencing Busy, bitOffset: 31, bitWidth: 1}
+  RESULT:
+    description: Result Conversion Value
+    addressOffset: 0x40
+    size: 16
+    access: read-only
+    fields:
+      RESULT: {description: Result Conversion Value, bitOffset: 0, bitWidth: 16}
+  RESS:
+    description: Last Sample Result
+    addressOffset: 0x44
+    size: 16
+    access: read-only
+    fields:
+      RESS: {description: Last ADC conversion result, bitOffset: 0, bitWidth: 16}
+  CALIB:
+    description: Calibration
+    addressOffset: 0x48
+    size: 16
+    fields:
+      BIASCOMP: {description: Bias Comparator Scaling, bitOffset: 0, bitWidth: 3}
+      BIASR2R: {description: Bias R2R Ampli scaling, bitOffset: 4, bitWidth: 3}
+      BIASREFBUF: {description: Bias Reference Buffer Scaling, bitOffset: 8, bitWidth: 3}
+CTRLA:
+  DUALSEL:
+    BOTH: [0, Start event or software trigger will start a conversion on both ADCs]
+    INTERLEAVE: [1, START event or software trigger will alternatingly start a conversion on ADC0 and ADC1]
+  PRESCALER:
+    DIV2: [0, Peripheral clock divided by 2]
+    DIV4: [1, Peripheral clock divided by 4]
+    DIV8: [2, Peripheral clock divided by 8]
+    DIV16: [3, Peripheral clock divided by 16]
+    DIV32: [4, Peripheral clock divided by 32]
+    DIV64: [5, Peripheral clock divided by 64]
+    DIV128: [6, Peripheral clock divided by 128]
+    DIV256: [7, Peripheral clock divided by 256]
+INPUTCTRL:
+  MUXPOS:
+    AIN0: [0, ADC AIN0 Pin]
+    AIN1: [1, ADC AIN1 Pin]
+    AIN2: [2, ADC AIN2 Pin]
+    AIN3: [3, ADC AIN3 Pin]
+    AIN4: [4, ADC AIN4 Pin]
+    AIN5: [5, ADC AIN5 Pin]
+    AIN6: [6, ADC AIN6 Pin]
+    AIN7: [7, ADC AIN7 Pin]
+    AIN8: [8, ADC AIN8 Pin]
+    AIN9: [9, ADC AIN9 Pin]
+    AIN10: [10, ADC AIN10 Pin]
+    AIN11: [11, ADC AIN11 Pin]
+    AIN12: [12, ADC AIN12 Pin]
+    AIN13: [13, ADC AIN13 Pin]
+    AIN14: [14, ADC AIN14 Pin]
+    AIN15: [15, ADC AIN15 Pin]
+    SCALEDCOREVCC: [24, "1/4 Scaled Core Supply"]
+    SCALEDVBAT: [25, "1/4 Scaled VBAT Supply"]
+    SCALEDIOVCC: [26, "1/4 Scaled I/O Supply"]
+    BANDGAP: [27, Bandgap Voltage]
+    PTAT: [28, Temperature Sensor TSENSP]
+    CTAT: [29, Temperature Sensor TSENSC]
+    DAC: [30, DAC Output]
+    PTC: [31, PTC output (only on ADC0)]
+  MUXNEG:
+    AIN0: [0, ADC AIN0 Pin]
+    AIN1: [1, ADC AIN1 Pin]
+    AIN2: [2, ADC AIN2 Pin]
+    AIN3: [3, ADC AIN3 Pin]
+    AIN4: [4, ADC AIN4 Pin]
+    AIN5: [5, ADC AIN5 Pin]
+    AIN6: [6, ADC AIN6 Pin]
+    AIN7: [7, ADC AIN7 Pin]
+    GND: [24, Internal Ground]
+CTRLB:
+  RESSEL:
+    RESSEL_12BIT: [0, "12-bit result"]
+    RESSEL_16BIT: [1, For averaging mode output]
+    RESSEL_10BIT: [2, "10-bit result"]
+    RESSEL_8BIT: [3, "8-bit result"]
+  WINMODE:
+    DISABLE: [0, No window mode (default)]
+    MODE1: [1, "RESULT > WINLT"]
+    MODE2: [2, "RESULT < WINUT"]
+    MODE3: [3, "WINLT < RESULT < WINUT"]
+    MODE4: [4, "!(WINLT < RESULT < WINUT)"]
+REFCTRL:
+  REFSEL:
+    INTREF: [0, Internal Bandgap Reference]
+    INTVCC0: [2, "1/2 VDDANA"]
+    INTVCC1: [3, VDDANA]
+    AREFA: [4, External Reference A]
+    AREFB: [5, External Reference B]
+    AREFC: [6, External Reference C (only on ADC1)]
+AVGCTRL:
+  SAMPLENUM:
+    SAMPLENUM_1: [0, "1 sample"]
+    SAMPLENUM_2: [1, "2 samples"]
+    SAMPLENUM_4: [2, "4 samples"]
+    SAMPLENUM_8: [3, "8 samples"]
+    SAMPLENUM_16: [4, "16 samples"]
+    SAMPLENUM_32: [5, "32 samples"]
+    SAMPLENUM_64: [6, "64 samples"]
+    SAMPLENUM_128: [7, "128 samples"]
+    SAMPLENUM_256: [8, "256 samples"]
+    SAMPLENUM_512: [9, "512 samples"]
+    SAMPLENUM_1024: [10, "1024 samples"]

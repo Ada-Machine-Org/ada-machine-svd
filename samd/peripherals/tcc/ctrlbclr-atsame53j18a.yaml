@@ -1,0 +1,96 @@
+# SPDX-License-Identifier: Apache-2.0
+# Made by tools/import_svd.py. Do not edit: corrections go into patches/.
+_add:
+  CTRLBCLR:
+    description: Control B Clear
+    addressOffset: 0x4
+    size: 8
+    fields:
+      DIR: {description: Counter Direction, bitOffset: 0, bitWidth: 1}
+      LUPD: {description: Lock Update, bitOffset: 1, bitWidth: 1}
+      ONESHOT: {description: One-Shot, bitOffset: 2, bitWidth: 1}
+      IDXCMD: {description: Ramp Index Command, bitOffset: 3, bitWidth: 2}
+      CMD: {description: TCC Command, bitOffset: 5, bitWidth: 3}
+  CTRLBSET:
+    description: Control B Set
+    addressOffset: 0x5
+    size: 8
+    fields:
+      DIR: {description: Counter Direction, bitOffset: 0, bitWidth: 1}
+      LUPD: {description: Lock Update, bitOffset: 1, bitWidth: 1}
+      ONESHOT: {description: One-Shot, bitOffset: 2, bitWidth: 1}
+      IDXCMD: {description: Ramp Index Command, bitOffset: 3, bitWidth: 2}
+      CMD: {description: TCC Command, bitOffset: 5, bitWidth: 3}
+  INTENCLR:
+    description: Interrupt Enable Clear
+    addressOffset: 0x24
+    fields:
+      OVF: {description: Overflow Interrupt Enable, bitOffset: 0, bitWidth: 1}
+      TRG: {description: Retrigger Interrupt Enable, bitOffset: 1, bitWidth: 1}
+      CNT: {description: Counter Interrupt Enable, bitOffset: 2, bitWidth: 1}
+      ERR: {description: Error Interrupt Enable, bitOffset: 3, bitWidth: 1}
+      UFS: {description: Non-Recoverable Update Fault Interrupt Enable, bitOffset: 10, bitWidth: 1}
+      DFS: {description: Non-Recoverable Debug Fault Interrupt Enable, bitOffset: 11, bitWidth: 1}
+      FAULTA: {description: Recoverable Fault A Interrupt Enable, bitOffset: 12, bitWidth: 1}
+      FAULTB: {description: Recoverable Fault B Interrupt Enable, bitOffset: 13, bitWidth: 1}
+      FAULT0: {description: Non-Recoverable Fault 0 Interrupt Enable, bitOffset: 14, bitWidth: 1}
+      FAULT1: {description: Non-Recoverable Fault 1 Interrupt Enable, bitOffset: 15, bitWidth: 1}
+      MC0: {description: Match or Capture Channel 0 Interrupt Enable, bitOffset: 16, bitWidth: 1}
+      MC1: {description: Match or Capture Channel 1 Interrupt Enable, bitOffset: 17, bitWidth: 1}
+      MC2: {description: Match or Capture Channel 2 Interrupt Enable, bitOffset: 18, bitWidth: 1}
+      MC3: {description: Match or Capture Channel 3 Interrupt Enable, bitOffset: 19, bitWidth: 1}
+      MC4: {description: Match or Capture Channel 4 Interrupt Enable, bitOffset: 20, bitWidth: 1}
+      MC5: {description: Match or Capture Channel 5 Interrupt Enable, bitOffset: 21, bitWidth: 1}
+  INTENSET:
+    description: Interrupt Enable Set
+    addressOffset: 0x28
+    fields:
+      OVF: {description: Overflow Interrupt Enable, bitOffset: 0, bitWidth: 1}
+      TRG: {description: Retrigger Interrupt Enable, bitOffset: 1, bitWidth: 1}
+      CNT: {description: Counter Interrupt Enable, bitOffset: 2, bitWidth: 1}
+      ERR: {description: Error Interrupt Enable, bitOffset: 3, bitWidth: 1}
+      UFS: {description: Non-Recoverable Update Fault Interrupt Enable, bitOffset: 10, bitWidth: 1}
+      DFS: {description: Non-Recoverable Debug Fault Interrupt Enable, bitOffset: 11, bitWidth: 1}
+      FAULTA: {description: Recoverable Fault A Interrupt Enable, bitOffset: 12, bitWidth: 1}
+      FAULTB: {description: Recoverable Fault B Interrupt Enable, bitOffset: 13, bitWidth: 1}
+      FAULT0: {description: Non-Recoverable Fault 0 Interrupt Enable, bitOffset: 14, bitWidth: 1}
+      FAULT1: {description: Non-Recoverable Fault 1 Interrupt Enable, bitOffset: 15, bitWidth: 1}
+      MC0: {description: Match or Capture Channel 0 Interrupt Enable, bitOffset: 16, bitWidth: 1}
+      MC1: {description: Match or Capture Channel 1 Interrupt Enable, bitOffset: 17, bitWidth: 1}
+      MC2: {description: Match or Capture Channel 2 Interrupt Enable, bitOffset: 18, bitWidth: 1}
+      MC3: {description: Match or Capture Channel 3 Interrupt Enable, bitOffset: 19, bitWidth: 1}
+      MC4: {description: Match or Capture Channel 4 Interrupt Enable, bitOffset: 20, bitWidth: 1}
+      MC5: {description: Match or Capture Channel 5 Interrupt Enable, bitOffset: 21, bitWidth: 1}
+  INTFLAG:
+    description: Interrupt Flag Status and Clear
+    addressOffset: 0x2c
+    fields:
+      OVF: {description: Overflow, bitOffset: 0, bitWidth: 1}
+      TRG: {description: Retrigger, bitOffset: 1, bitWidth: 1}
+      CNT: {description: Counter, bitOffset: 2, bitWidth: 1}
+      ERR: {description: Error, bitOffset: 3, bitWidth: 1}
+      UFS: {description: Non-Recoverable Update Fault, bitOffset: 10, bitWidth: 1}
+      DFS: {description: Non-Recoverable Debug Fault, bitOffset: 11, bitWidth: 1}
+      FAULTA: {description: Recoverable Fault A, bitOffset: 12, bitWidth: 1}
+      FAULTB: {description: Recoverable Fault B, bitOffset: 13, bitWidth: 1}
+      FAULT0: {description: Non-Recoverable Fault 0, bitOffset: 14, bitWidth: 1}
+      FAULT1: {description: Non-Recoverable Fault 1, bitOffset: 15, bitWidth: 1}
+      MC0: {description: Match or Capture 0, bitOffset: 16, bitWidth: 1}
+      MC1: {description: Match or Capture 1, bitOffset: 17, bitWidth: 1}
+      MC2: {description: Match or Capture 2, bitOffset: 18, bitWidth: 1}
+      MC3: {description: Match or Capture 3, bitOffset: 19, bitWidth: 1}
+      MC4: {description: Match or Capture 4, bitOffset: 20, bitWidth: 1}
+      MC5: {description: Match or Capture 5, bitOffset: 21, bitWidth: 1}
+"CTRLBCLR,CTRLBSET":
+  IDXCMD:
+    DISABLE: [0, "Command disabled: Index toggles between cycles A and B"]
+    SET: [1, "Set index: cycle B will be forced in the next cycle"]
+    CLEAR: [2, "Clear index: cycle A will be forced in the next cycle"]
+    HOLD: [3, "Hold index: the next cycle will be the same as the current cycle"]
+  CMD:
+    NONE: [0, No action]
+    RETRIGGER: [1, "Clear start, restart or retrigger"]
+    STOP: [2, Force stop]
+    UPDATE: [3, Force update or double buffered registers]
+    READSYNC: [4, Force COUNT read synchronization]
+    DMAOS: [5, One-shot DMA trigger]

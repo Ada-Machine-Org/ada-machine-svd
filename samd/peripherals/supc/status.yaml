@@ -1,0 +1,105 @@
+# SPDX-License-Identifier: Apache-2.0
+# Made by tools/import_svd.py. Do not edit: corrections go into patches/.
+_add:
+  STATUS:
+    description: Power and Clocks Status
+    addressOffset: 0xc
+    access: read-only
+    fields:
+      BOD33RDY: {description: BOD33 Ready, bitOffset: 0, bitWidth: 1}
+      BOD33DET: {description: BOD33 Detection, bitOffset: 1, bitWidth: 1}
+      B33SRDY: {description: BOD33 Synchronization Ready, bitOffset: 2, bitWidth: 1}
+      VREGRDY: {description: Voltage Regulator Ready, bitOffset: 8, bitWidth: 1}
+      VCORERDY: {description: VDDCORE Ready, bitOffset: 10, bitWidth: 1}
+  BOD33:
+    description: BOD33 Control
+    addressOffset: 0x10
+    fields:
+      ENABLE: {description: Enable, bitOffset: 1, bitWidth: 1}
+      ACTION: {description: Action when Threshold Crossed, bitOffset: 2, bitWidth: 2}
+      STDBYCFG: {description: Configuration in Standby mode, bitOffset: 4, bitWidth: 1}
+      RUNSTDBY: {description: Run in Standby mode, bitOffset: 5, bitWidth: 1}
+      RUNHIB: {description: Run in Hibernate mode, bitOffset: 6, bitWidth: 1}
+      RUNBKUP: {description: Run in Backup mode, bitOffset: 7, bitWidth: 1}
+      HYST: {description: Hysteresis value, bitOffset: 8, bitWidth: 4}
+      PSEL: {description: Prescaler Select, bitOffset: 12, bitWidth: 3}
+      LEVEL: {description: Threshold Level for VDD, bitOffset: 16, bitWidth: 8}
+      VBATLEVEL: {description: Threshold Level in battery backup sleep mode for VBAT, bitOffset: 24, bitWidth: 8}
+  VREG:
+    description: VREG Control
+    addressOffset: 0x18
+    resetValue: 0x2
+    fields:
+      ENABLE: {description: Enable, bitOffset: 1, bitWidth: 1}
+      SEL: {description: Voltage Regulator Selection, bitOffset: 2, bitWidth: 1}
+      RUNBKUP: {description: Run in Backup mode, bitOffset: 7, bitWidth: 1}
+      VSEN: {description: Voltage Scaling Enable, bitOffset: 16, bitWidth: 1}
+      VSPER: {description: Voltage Scaling Period, bitOffset: 24, bitWidth: 3}
+  VREF:
+    description: VREF Control
+    addressOffset: 0x1c
+    fields:
+      TSEN: {description: Temperature Sensor Output Enable, bitOffset: 1, bitWidth: 1}
+      VREFOE: {description: Voltage Reference Output Enable, bitOffset: 2, bitWidth: 1}
+      TSSEL: {description: Temperature Sensor Selection, bitOffset: 3, bitWidth: 1}
+      RUNSTDBY: {description: Run during Standby, bitOffset: 6, bitWidth: 1}
+      ONDEMAND: {description: On Demand Contrl, bitOffset: 7, bitWidth: 1}
+      SEL: {description: Voltage Reference Selection, bitOffset: 16, bitWidth: 4}
+  BBPS:
+    description: Battery Backup Power Switch
+    addressOffset: 0x20
+    fields:
+      CONF: {description: Battery Backup Configuration, bitOffset: 0, bitWidth: 1}
+      WAKEEN: {description: Wake Enable, bitOffset: 2, bitWidth: 1}
+  BKOUT:
+    description: Backup Output Control
+    addressOffset: 0x24
+    fields:
+      ENOUT0: {description: Enable OUT0, bitOffset: 0, bitWidth: 1}
+      ENOUT1: {description: Enable OUT1, bitOffset: 1, bitWidth: 1}
+      CLROUT0: {description: Clear OUT0, bitOffset: 8, bitWidth: 1}
+      CLROUT1: {description: Clear OUT1, bitOffset: 9, bitWidth: 1}
+      SETOUT0: {description: Set OUT0, bitOffset: 16, bitWidth: 1}
+      SETOUT1: {description: Set OUT1, bitOffset: 17, bitWidth: 1}
+      RTCTGLOUT0: {description: RTC Toggle OUT0, bitOffset: 24, bitWidth: 1}
+      RTCTGLOUT1: {description: RTC Toggle OUT1, bitOffset: 25, bitWidth: 1}
+  BKIN:
+    description: Backup Input Control
+    addressOffset: 0x28
+    access: read-only
+    fields:
+      BKIN0: {description: Backup Input 0, bitOffset: 0, bitWidth: 1}
+      BKIN1: {description: Backup Input 1, bitOffset: 1, bitWidth: 1}
+BOD33:
+  ACTION:
+    NONE: [0, No action]
+    RESET: [1, The BOD33 generates a reset]
+    INT: [2, The BOD33 generates an interrupt]
+    BKUP: [3, The BOD33 puts the device in backup sleep mode]
+  PSEL:
+    NODIV: [0, Not divided]
+    DIV4: [1, Divide clock by 4]
+    DIV8: [2, Divide clock by 8]
+    DIV16: [3, Divide clock by 16]
+    DIV32: [4, Divide clock by 32]
+    DIV64: [5, Divide clock by 64]
+    DIV128: [6, Divide clock by 128]
+    DIV256: [7, Divide clock by 256]
+VREG:
+  SEL:
+    LDO: [0, LDO selection]
+    BUCK: [1, Buck selection]
+VREF:
+  SEL:
+    SEL_1V0: [0, "1.0V voltage reference typical value"]
+    SEL_1V1: [1, "1.1V voltage reference typical value"]
+    SEL_1V2: [2, "1.2V voltage reference typical value"]
+    SEL_1V25: [3, "1.25V voltage reference typical value"]
+    SEL_2V0: [4, "2.0V voltage reference typical value"]
+    SEL_2V2: [5, "2.2V voltage reference typical value"]
+    SEL_2V4: [6, "2.4V voltage reference typical value"]
+    SEL_2V5: [7, "2.5V voltage reference typical value"]
+BBPS:
+  CONF:
+    BOD33: [0, The power switch is handled by the BOD33]
+    FORCED: [1, "In Backup Domain, the backup domain is always supplied by battery backup power"]

@@ -1,0 +1,13 @@
+# SPDX-License-Identifier: Apache-2.0
+# source: TCC_CCBUF_DITH4 in component/tcc.h of the packs of Microchip has the two fields exchanged as well. In DITH5
+#   and DITH6 of the same register, and in DITH4 of CC, which it is the buffer of, the cycles are at bit 0 and the
+#   value is above them. svd/devices/include/atsamx5x.yml in https://github.com/atsamd-rs/atsamd at
+#   2fdcbab27b5882cc1c26af08e28ca429a93a734b corrects it, too.
+# status: unverified
+# owner: Ada-Machine-Org
+# devices: atsamd51* atsame5*
+TCC0:
+  "CCBUF_DITH4_MODE*":
+    _modify:
+      DITHERBUF: {bitOffset: 0, bitWidth: 4}
+      CCBUF: {bitOffset: 4, bitWidth: 20}

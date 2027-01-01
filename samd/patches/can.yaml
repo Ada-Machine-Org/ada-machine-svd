@@ -1,0 +1,22 @@
+# SPDX-License-Identifier: Apache-2.0
+# source: Reading: asf/sam/include/same70b/component/mcan.h in https://github.com/zephyrproject-rtos/hal_atmel at
+#   3a32570e1d0ca660905d02b2ec91ff23201f58b7, for the same controller, the M_CAN of Bosch, in another chip of
+#   Microchip: "cleared on read" for CEL, RESI, RBRS, RFDF and PXE, "set to 111 on read" for LEC and DLEC. IR:
+#   drivers/can/can_mcan.c in https://github.com/zephyrproject-rtos/zephyr at
+#   6ca1ee107bf289064886aa2d860a6130a0674969 writes the flags that it has seen. NDAT:
+#   peripheral/can_u2003/templates/plib_can.c.ftl in https://github.com/Microchip-MPLAB-Harmony/csp at
+#   03284436a8f9761392c44ee44f0f0130f003ef61 writes a 1 for the buffer that it has read.
+# status: unverified
+# owner: Ada-Machine-Org
+# devices: atsame51* atsame54*
+CAN0:
+  ECR:
+    _modify:
+      CEL: {readAction: clear}
+  PSR:
+    _modify:
+      "LEC,DLEC": {readAction: set}
+      "RESI,RBRS,RFDF,PXE": {readAction: clear}
+  "IR,NDAT[12]":
+    _modify:
+      "*": {modifiedWriteValues: oneToClear}

@@ -155,6 +155,11 @@ def matches(have, pattern):
     return [n for p in str(pattern).split(',') for n in fnmatch.filter(have, p.strip())]
 
 
+def texts(x):
+    """An element without the spaces between those in it"""
+    return None if x is None else [(c.tag, c.text) for c in x]
+
+
 class Family:
     def __init__(self, path):
         self.path, self.name = path, os.path.basename(path)
@@ -199,7 +204,7 @@ class Family:
         #  svdtools leaves out <vendorExtensions>
         more = root.find('vendorExtensions')
         for p in self.patches[dev]:
-            before = fragments.peripherals(root)
+            before, cpu = fragments.peripherals(root), root.find('cpu')
             self.deleted(p, before)
             self.modified(p, before)
             with tempfile.TemporaryDirectory() as t:
@@ -207,7 +212,7 @@ class Family:
                 with open(f'{t}/patch.yaml', 'w', encoding='utf-8') as f:
                     f.write(f'_svd: in.svd\n_include: [{p}]\n')
                 root = svdtools_patch(f'{t}/patch.yaml')
-            if fragments.peripherals(root) == before:
+            if fragments.peripherals(root) == before and texts(root.find('cpu')) == texts(cpu):
                 raise Failed(f'{p}: changes nothing in {dev}')
         if more is not None:
             root.append(more)
@@ -320,6 +325,19 @@ def elements(things, offset='addressOffset'):
     return out
 
 
+def inside(name, cluster):
+    """The registers of a cluster, also those of clusters in it, with their place in the peripheral"""
+    out, mine = {}, elements(cluster['registers'])
+    for n, r in mine.items():
+        r = {**r, 'addressOffset': cluster['addressOffset'] + r['addressOffset']}
+        if r.get('cluster'):
+            out.update(inside(f'{name}.{n}', r))
+        else:
+            other = r['alternateRegister']
+            out[f'{name}.{n}'] = {**r, 'alternateRegister': f'{name}.{other}' if other in mine else other}
+    return out
+
+
 def plausible(path, rules, used):
     """What the schema can't say: fields inside their register and not over another"""
     out, root = [], fragments.read(path)
@@ -358,15 +376,10 @@ def plausible(path, rules, used):
             if not c.get('cluster'):
                 plain[n] = c
                 continue
-            mine = elements(c['registers'])
-            inside = {f'{n}.{m}': {**r, 'addressOffset': c['addressOffset'] + r['addressOffset'],
-                                   'alternateRegister': f'{n}.{r["alternateRegister"]}'
-                                   if r['alternateRegister'] in mine else r['alternateRegister']}
-                      for m, r in mine.items()}
             if c['dimIncrement'] is None and starts.count(c['addressOffset']) > 1:
-                views.append((c['addressOffset'], inside))
+                views.append((c['addressOffset'], inside(n, c)))
             else:
-                plain.update(inside)
+                plain.update(inside(n, c))
         together = [{**plain, **v} for _, v in views] + [{**v, **w} for i, (a, v) in enumerate(views)
                                                          for b, w in views[:i] if a != b]
         for registers in together or [plain]:

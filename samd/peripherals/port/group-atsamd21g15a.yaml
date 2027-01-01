@@ -1,0 +1,116 @@
+# SPDX-License-Identifier: Apache-2.0
+# Made by tools/import_svd.py. Do not edit: corrections go into patches/.
+_add:
+  _clusters:
+    GROUP[%s]:
+      description: GROUP
+      addressOffset: 0x0
+      dim: 2
+      dimIncrement: 0x80
+      registers:
+        DIR:
+          description: Data Direction
+          addressOffset: 0x0
+          fields:
+            DIR: {description: Port Data Direction, bitOffset: 0, bitWidth: 32}
+        DIRCLR:
+          description: Data Direction Clear
+          addressOffset: 0x4
+          fields:
+            DIRCLR: {description: Port Data Direction Clear, bitOffset: 0, bitWidth: 32}
+        DIRSET:
+          description: Data Direction Set
+          addressOffset: 0x8
+          fields:
+            DIRSET: {description: Port Data Direction Set, bitOffset: 0, bitWidth: 32}
+        DIRTGL:
+          description: Data Direction Toggle
+          addressOffset: 0xc
+          fields:
+            DIRTGL: {description: Port Data Direction Toggle, bitOffset: 0, bitWidth: 32}
+        OUT:
+          description: Data Output Value
+          addressOffset: 0x10
+          fields:
+            OUT: {description: Port Data Output Value, bitOffset: 0, bitWidth: 32}
+        OUTCLR:
+          description: Data Output Value Clear
+          addressOffset: 0x14
+          fields:
+            OUTCLR: {description: Port Data Output Value Clear, bitOffset: 0, bitWidth: 32}
+        OUTSET:
+          description: Data Output Value Set
+          addressOffset: 0x18
+          fields:
+            OUTSET: {description: Port Data Output Value Set, bitOffset: 0, bitWidth: 32}
+        OUTTGL:
+          description: Data Output Value Toggle
+          addressOffset: 0x1c
+          fields:
+            OUTTGL: {description: Port Data Output Value Toggle, bitOffset: 0, bitWidth: 32}
+        IN:
+          description: Data Input Value
+          addressOffset: 0x20
+          access: read-only
+          fields:
+            IN: {description: Port Data Input Value, bitOffset: 0, bitWidth: 32}
+        CTRL:
+          description: Control
+          addressOffset: 0x24
+          fields:
+            SAMPLING: {description: Input Sampling Mode, bitOffset: 0, bitWidth: 32}
+        WRCONFIG:
+          description: Write Configuration
+          addressOffset: 0x28
+          access: write-only
+          fields:
+            PINMASK: {description: Pin Mask for Multiple Pin Configuration, bitOffset: 0, bitWidth: 16}
+            PMUXEN: {description: Peripheral Multiplexer Enable, bitOffset: 16, bitWidth: 1}
+            INEN: {description: Input Enable, bitOffset: 17, bitWidth: 1}
+            PULLEN: {description: Pull Enable, bitOffset: 18, bitWidth: 1}
+            DRVSTR: {description: Output Driver Strength Selection, bitOffset: 22, bitWidth: 1}
+            PMUX: {description: Peripheral Multiplexing, bitOffset: 24, bitWidth: 4}
+            WRPMUX: {description: Write PMUX, bitOffset: 28, bitWidth: 1}
+            WRPINCFG: {description: Write PINCFG, bitOffset: 30, bitWidth: 1}
+            HWSEL: {description: Half-Word Select, bitOffset: 31, bitWidth: 1}
+        PMUX[%s]:
+          dim: 16
+          dimIncrement: 0x1
+          description: Peripheral Multiplexing n
+          addressOffset: 0x30
+          size: 8
+          fields:
+            PMUXE: {description: Peripheral Multiplexing Even, bitOffset: 0, bitWidth: 4}
+            PMUXO: {description: Peripheral Multiplexing Odd, bitOffset: 4, bitWidth: 4}
+        PINCFG[%s]:
+          dim: 32
+          dimIncrement: 0x1
+          description: Pin Configuration n
+          addressOffset: 0x40
+          size: 8
+          fields:
+            PMUXEN: {description: Peripheral Multiplexer Enable, bitOffset: 0, bitWidth: 1}
+            INEN: {description: Input Enable, bitOffset: 1, bitWidth: 1}
+            PULLEN: {description: Pull Enable, bitOffset: 2, bitWidth: 1}
+            DRVSTR: {description: Output Driver Strength Selection, bitOffset: 6, bitWidth: 1}
+_clusters:
+  "GROUP[[]%s]":
+    "PMUX[[]%s]":
+      PMUXE:
+        A: [0, Peripheral function A selected]
+        B: [1, Peripheral function B selected]
+        C: [2, Peripheral function C selected]
+        D: [3, Peripheral function D selected]
+        E: [4, Peripheral function E selected]
+        F: [5, Peripheral function F selected]
+        G: [6, Peripheral function G selected]
+        H: [7, Peripheral function H selected]
+      PMUXO:
+        A: [0, Peripheral function A selected]
+        B: [1, Peripheral function B selected]
+        C: [2, Peripheral function C selected]
+        D: [3, Peripheral function D selected]
+        E: [4, Peripheral function E selected]
+        F: [5, Peripheral function F selected]
+        G: [6, Peripheral function G selected]
+        H: [7, Peripheral function H selected]

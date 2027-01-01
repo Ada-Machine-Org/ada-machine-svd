@@ -1,0 +1,49 @@
+# SPDX-License-Identifier: Apache-2.0
+# source: component/nvmctrl.h in the packs of Microchip for ECCERR: "No Error Detected Since Last Read".
+#   samd51/hpl/trng/hpl_trng.c in the ASF4 of Atmel, https://github.com/adafruit/asf4 at
+#   d270f79aa16dd8fd4ae3b6c14544283dcb992e9c: it waits for DATARDY, reads DATA, and never clears the flag. BDPR of
+#   SDHC: sdhci_read_block_pio in drivers/mmc/host/sdhci.c of Linux reads a whole block from it, at
+#   4282ca8931bb8199f569bb2bb46752b22b6b31f4. General knowledge is that reading RXDATA of QSPI and I2S and RHR of
+#   PCC takes the data, too, that INDATA of AES moves DATABUFPTR, and that RXERRCNT of SERCOM and OVRE of PCC are
+#   cleared. The flags of ICM.ISR are here because no register clears them, so that only a read can. URAD is not,
+#   SWRST clears it.
+# status: unverified
+# owner: Ada-Machine-Org
+# devices: atsamd51* atsame5*
+NVMCTRL:
+  ECCERR:
+    _modify:
+      "TYPE[HL]": {readAction: clear}
+TRNG:
+  DATA:
+    _modify:
+      DATA: {readAction: modifyExternal}
+"QSPI,I2S":
+  RXDATA:
+    _modify:
+      DATA: {readAction: modifyExternal}
+PCC:
+  RHR:
+    _modify:
+      RDATA: {readAction: modifyExternal}
+  ISR:
+    _modify:
+      OVRE: {readAction: clear}
+AES:
+  INDATA:
+    _modify:
+      INDATA: {readAction: modifyExternal}
+ICM:
+  ISR:
+    _modify:
+      "RHC,RDM,RBE,RWC,REC,RSU": {readAction: clear}
+SDHC0:
+  BDPR:
+    _modify:
+      BUFDATA: {readAction: modifyExternal}
+SERCOM0:
+  _clusters:
+    "USART_*":
+      RXERRCNT:
+        _modify:
+          RXERRCNT: {readAction: clear}

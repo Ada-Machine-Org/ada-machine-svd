@@ -1,0 +1,57 @@
+# SPDX-License-Identifier: Apache-2.0
+# Made by tools/import_svd.py. Do not edit: corrections go into patches/.
+_add:
+  POSITION:
+    description: MTB Position
+    addressOffset: 0x0
+    fields:
+      WRAP: {description: Pointer Value Wraps, bitOffset: 2, bitWidth: 1}
+      POINTER: {description: Trace Packet Location Pointer, bitOffset: 3, bitWidth: 29}
+  MASTER:
+    description: MTB Master
+    addressOffset: 0x4
+    fields:
+      MASK: {description: Maximum Value of the Trace Buffer in SRAM, bitOffset: 0, bitWidth: 5}
+      TSTARTEN: {description: Trace Start Input Enable, bitOffset: 5, bitWidth: 1}
+      TSTOPEN: {description: Trace Stop Input Enable, bitOffset: 6, bitWidth: 1}
+      SFRWPRIV: {description: Special Function Register Write Privilege, bitOffset: 7, bitWidth: 1}
+      RAMPRIV: {description: SRAM Privilege, bitOffset: 8, bitWidth: 1}
+      HALTREQ: {description: Halt Request, bitOffset: 9, bitWidth: 1}
+      EN: {description: Main Trace Enable, bitOffset: 31, bitWidth: 1}
+  FLOW:
+    description: MTB Flow
+    addressOffset: 0x8
+    fields:
+      AUTOSTOP: {description: Auto Stop Tracing, bitOffset: 0, bitWidth: 1}
+      AUTOHALT: {description: Auto Halt Request, bitOffset: 1, bitWidth: 1}
+      WATERMARK: {description: Watermark value, bitOffset: 3, bitWidth: 29}
+  BASE: {description: MTB Base, addressOffset: 0xc, access: read-only}
+  ITCTRL: {description: MTB Integration Mode Control, addressOffset: 0xf00}
+  CLAIMSET:
+    description: MTB Claim Set
+    addressOffset: 0xfa0
+    fields:
+      CLAIMSET: {bitOffset: 0, bitWidth: 32, modifiedWriteValues: oneToSet}
+  CLAIMCLR:
+    description: MTB Claim Clear
+    addressOffset: 0xfa4
+    fields:
+      CLAIMCLR: {bitOffset: 0, bitWidth: 32, modifiedWriteValues: oneToClear}
+  LOCKACCESS: {description: MTB Lock Access, addressOffset: 0xfb0}
+  LOCKSTATUS: {description: MTB Lock Status, addressOffset: 0xfb4, access: read-only}
+  AUTHSTATUS: {description: MTB Authentication Status, addressOffset: 0xfb8, access: read-only}
+  DEVARCH: {description: MTB Device Architecture, addressOffset: 0xfbc, access: read-only}
+  DEVID: {description: MTB Device Configuration, addressOffset: 0xfc8, access: read-only}
+  DEVTYPE: {description: MTB Device Type, addressOffset: 0xfcc, access: read-only}
+  PID4: {description: CoreSight, addressOffset: 0xfd0, access: read-only}
+  PID5: {description: CoreSight, addressOffset: 0xfd4, access: read-only}
+  PID6: {description: CoreSight, addressOffset: 0xfd8, access: read-only}
+  PID7: {description: CoreSight, addressOffset: 0xfdc, access: read-only}
+  PID0: {description: CoreSight, addressOffset: 0xfe0, access: read-only}
+  PID1: {description: CoreSight, addressOffset: 0xfe4, access: read-only}
+  PID2: {description: CoreSight, addressOffset: 0xfe8, access: read-only}
+  PID3: {description: CoreSight, addressOffset: 0xfec, access: read-only}
+  CID0: {description: CoreSight, addressOffset: 0xff0, access: read-only}
+  CID1: {description: CoreSight, addressOffset: 0xff4, access: read-only}
+  CID2: {description: CoreSight, addressOffset: 0xff8, access: read-only}
+  CID3: {description: CoreSight, addressOffset: 0xffc, access: read-only}

@@ -1,0 +1,90 @@
+# SPDX-License-Identifier: Apache-2.0
+# Made by tools/import_svd.py. Do not edit: corrections go into patches/.
+_add:
+  CRCCTRL:
+    description: CRC Control
+    addressOffset: 0x2
+    size: 16
+    fields:
+      CRCBEATSIZE: {description: CRC Beat Size, bitOffset: 0, bitWidth: 2}
+      CRCPOLY: {description: CRC Polynomial Type, bitOffset: 2, bitWidth: 2}
+      CRCSRC: {description: CRC Input Source, bitOffset: 8, bitWidth: 6}
+  CHCTRLB:
+    description: Channel Control B
+    addressOffset: 0x44
+    fields:
+      EVACT: {description: Event Input Action, bitOffset: 0, bitWidth: 3}
+      EVIE: {description: Channel Event Input Enable, bitOffset: 3, bitWidth: 1}
+      EVOE: {description: Channel Event Output Enable, bitOffset: 4, bitWidth: 1}
+      LVL: {description: Channel Arbitration Level, bitOffset: 5, bitWidth: 2}
+      TRIGSRC: {description: Trigger Source, bitOffset: 8, bitWidth: 6}
+      TRIGACT: {description: Trigger Action, bitOffset: 22, bitWidth: 2}
+      CMD: {description: Software Command, bitOffset: 24, bitWidth: 2}
+  CHINTENCLR:
+    description: Channel Interrupt Enable Clear
+    addressOffset: 0x4c
+    size: 8
+    fields:
+      TERR: {description: Channel Transfer Error Interrupt Enable, bitOffset: 0, bitWidth: 1, modifiedWriteValues: oneToClear}
+      TCMPL: {description: Channel Transfer Complete Interrupt Enable, bitOffset: 1, bitWidth: 1, modifiedWriteValues: oneToClear}
+      SUSP: {description: Channel Suspend Interrupt Enable, bitOffset: 2, bitWidth: 1, modifiedWriteValues: oneToClear}
+  CHINTENSET:
+    description: Channel Interrupt Enable Set
+    addressOffset: 0x4d
+    size: 8
+    fields:
+      TERR: {description: Channel Transfer Error Interrupt Enable, bitOffset: 0, bitWidth: 1, modifiedWriteValues: oneToSet}
+      TCMPL: {description: Channel Transfer Complete Interrupt Enable, bitOffset: 1, bitWidth: 1, modifiedWriteValues: oneToSet}
+      SUSP: {description: Channel Suspend Interrupt Enable, bitOffset: 2, bitWidth: 1, modifiedWriteValues: oneToSet}
+  CHINTFLAG:
+    description: Channel Interrupt Flag Status and Clear
+    addressOffset: 0x4e
+    size: 8
+    fields:
+      TERR: {description: Channel Transfer Error, bitOffset: 0, bitWidth: 1, modifiedWriteValues: oneToClear}
+      TCMPL: {description: Channel Transfer Complete, bitOffset: 1, bitWidth: 1, modifiedWriteValues: oneToClear}
+      SUSP: {description: Channel Suspend, bitOffset: 2, bitWidth: 1, modifiedWriteValues: oneToClear}
+  CHSTATUS:
+    description: Channel Status
+    addressOffset: 0x4f
+    size: 8
+    access: read-only
+    fields:
+      PEND: {description: Channel Pending, bitOffset: 0, bitWidth: 1}
+      BUSY: {description: Channel Busy, bitOffset: 1, bitWidth: 1}
+      FERR: {description: Channel Fetch Error, bitOffset: 2, bitWidth: 1}
+CRCCTRL:
+  CRCBEATSIZE:
+    BYTE: [0, "8-bit bus transfer"]
+    HWORD: [1, "16-bit bus transfer"]
+    WORD: [2, "32-bit bus transfer"]
+  CRCPOLY:
+    CRC16: [0, CRC-16 (CRC-CCITT)]
+    CRC32: [1, CRC32 (IEEE 802.3)]
+  CRCSRC:
+    NOACT: [0, No action]
+    IO: [1, I/O interface]
+CHCTRLB:
+  EVACT:
+    NOACT: [0, No action]
+    TRIG: [1, Transfer and periodic transfer trigger]
+    CTRIG: [2, Conditional transfer trigger]
+    CBLOCK: [3, Conditional block transfer]
+    SUSPEND: [4, Channel suspend operation]
+    RESUME: [5, Channel resume operation]
+    SSKIP: [6, Skip next block suspend action]
+  LVL:
+    LVL0: [0, Channel Priority Level 0]
+    LVL1: [1, Channel Priority Level 1]
+    LVL2: [2, Channel Priority Level 2]
+    LVL3: [3, Channel Priority Level 3]
+  TRIGSRC:
+    DISABLE: [0, Only software/event triggers]
+  TRIGACT:
+    BLOCK: [0, One trigger required for each block transfer]
+    BEAT: [2, One trigger required for each beat transfer]
+    TRANSACTION: [3, One trigger required for each transaction]
+  CMD:
+    NOACT: [0, No action]
+    SUSPEND: [1, Channel suspend operation]
+    RESUME: [2, Channel resume operation]

@@ -1,0 +1,130 @@
+# SPDX-License-Identifier: Apache-2.0
+# Made by tools/import_svd.py. Do not edit: corrections go into patches/.
+_add:
+  _clusters:
+    CHANNEL[%s]:
+      description: CHANNEL
+      addressOffset: 0x40
+      dim: 32
+      dimIncrement: 0x10
+      registers:
+        CHCTRLA:
+          description: Channel n Control A
+          addressOffset: 0x0
+          fields:
+            SWRST: {description: Channel Software Reset, bitOffset: 0, bitWidth: 1}
+            ENABLE: {description: Channel Enable, bitOffset: 1, bitWidth: 1}
+            RUNSTDBY: {description: Channel Run in Standby, bitOffset: 6, bitWidth: 1}
+            TRIGSRC: {description: Trigger Source, bitOffset: 8, bitWidth: 7}
+            TRIGACT: {description: Trigger Action, bitOffset: 20, bitWidth: 2}
+            BURSTLEN: {description: Burst Length, bitOffset: 24, bitWidth: 4}
+            THRESHOLD: {description: FIFO Threshold, bitOffset: 28, bitWidth: 2}
+        CHCTRLB:
+          description: Channel n Control B
+          addressOffset: 0x4
+          size: 8
+          fields:
+            CMD: {description: Software Command, bitOffset: 0, bitWidth: 2}
+        CHPRILVL:
+          description: Channel n Priority Level
+          addressOffset: 0x5
+          size: 8
+          fields:
+            PRILVL: {description: Channel Priority Level, bitOffset: 0, bitWidth: 2}
+        CHEVCTRL:
+          description: Channel n Event Control
+          addressOffset: 0x6
+          size: 8
+          fields:
+            EVACT: {description: Channel Event Input Action, bitOffset: 0, bitWidth: 3}
+            EVOMODE: {description: Channel Event Output Mode, bitOffset: 4, bitWidth: 2}
+            EVIE: {description: Channel Event Input Enable, bitOffset: 6, bitWidth: 1}
+            EVOE: {description: Channel Event Output Enable, bitOffset: 7, bitWidth: 1}
+        CHINTENCLR:
+          description: Channel n Interrupt Enable Clear
+          addressOffset: 0xc
+          size: 8
+          fields:
+            TERR: {description: Channel Transfer Error Interrupt Enable, bitOffset: 0, bitWidth: 1}
+            TCMPL: {description: Channel Transfer Complete Interrupt Enable, bitOffset: 1, bitWidth: 1}
+            SUSP: {description: Channel Suspend Interrupt Enable, bitOffset: 2, bitWidth: 1}
+        CHINTENSET:
+          description: Channel n Interrupt Enable Set
+          addressOffset: 0xd
+          size: 8
+          fields:
+            TERR: {description: Channel Transfer Error Interrupt Enable, bitOffset: 0, bitWidth: 1}
+            TCMPL: {description: Channel Transfer Complete Interrupt Enable, bitOffset: 1, bitWidth: 1}
+            SUSP: {description: Channel Suspend Interrupt Enable, bitOffset: 2, bitWidth: 1}
+        CHINTFLAG:
+          description: Channel n Interrupt Flag Status and Clear
+          addressOffset: 0xe
+          size: 8
+          fields:
+            TERR: {description: Channel Transfer Error, bitOffset: 0, bitWidth: 1}
+            TCMPL: {description: Channel Transfer Complete, bitOffset: 1, bitWidth: 1}
+            SUSP: {description: Channel Suspend, bitOffset: 2, bitWidth: 1}
+        CHSTATUS:
+          description: Channel n Status
+          addressOffset: 0xf
+          size: 8
+          fields:
+            PEND: {description: Channel Pending, bitOffset: 0, bitWidth: 1}
+            BUSY: {description: Channel Busy, bitOffset: 1, bitWidth: 1}
+            FERR: {description: Channel Fetch Error, bitOffset: 2, bitWidth: 1}
+            CRCERR: {description: Channel CRC Error, bitOffset: 3, bitWidth: 1}
+_clusters:
+  "CHANNEL[[]%s]":
+    CHCTRLA:
+      TRIGSRC:
+        DISABLE: [0, Only software/event triggers]
+      TRIGACT:
+        BLOCK: [0, One trigger required for each block transfer]
+        BURST: [2, One trigger required for each burst transfer]
+        TRANSACTION: [3, One trigger required for each transaction]
+      BURSTLEN:
+        SINGLE: [0, Single-beat burst length]
+        BURSTLEN_2BEAT: [1, "2-beats burst length"]
+        BURSTLEN_3BEAT: [2, "3-beats burst length"]
+        BURSTLEN_4BEAT: [3, "4-beats burst length"]
+        BURSTLEN_5BEAT: [4, "5-beats burst length"]
+        BURSTLEN_6BEAT: [5, "6-beats burst length"]
+        BURSTLEN_7BEAT: [6, "7-beats burst length"]
+        BURSTLEN_8BEAT: [7, "8-beats burst length"]
+        BURSTLEN_9BEAT: [8, "9-beats burst length"]
+        BURSTLEN_10BEAT: [9, "10-beats burst length"]
+        BURSTLEN_11BEAT: [10, "11-beats burst length"]
+        BURSTLEN_12BEAT: [11, "12-beats burst length"]
+        BURSTLEN_13BEAT: [12, "13-beats burst length"]
+        BURSTLEN_14BEAT: [13, "14-beats burst length"]
+        BURSTLEN_15BEAT: [14, "15-beats burst length"]
+        BURSTLEN_16BEAT: [15, "16-beats burst length"]
+      THRESHOLD:
+        THRESHOLD_1BEAT: [0, Destination write starts after each beat source address read]
+        THRESHOLD_2BEATS: [1, Destination write starts after 2-beats source address read]
+        THRESHOLD_4BEATS: [2, Destination write starts after 4-beats source address read]
+        THRESHOLD_8BEATS: [3, Destination write starts after 8-beats source address read]
+    CHCTRLB:
+      CMD:
+        NOACT: [0, No action]
+        SUSPEND: [1, Channel suspend operation]
+        RESUME: [2, Channel resume operation]
+    CHPRILVL:
+      PRILVL:
+        LVL0: [0, Channel Priority Level 0 (Lowest Level)]
+        LVL1: [1, Channel Priority Level 1]
+        LVL2: [2, Channel Priority Level 2]
+        LVL3: [3, Channel Priority Level 3 (Highest Level)]
+    CHEVCTRL:
+      EVACT:
+        NOACT: [0, No action]
+        TRIG: [1, Transfer and periodic transfer trigger]
+        CTRIG: [2, Conditional transfer trigger]
+        CBLOCK: [3, Conditional block transfer]
+        SUSPEND: [4, Channel suspend operation]
+        RESUME: [5, Channel resume operation]
+        SSKIP: [6, Skip next block suspend action]
+        INCPRI: [7, Increase priority]
+      EVOMODE:
+        DEFAULT: [0, Block event output selection. Refer to BTCTRL.EVOSEL for available selections.]
+        TRIGACT: [1, Ongoing trigger action]

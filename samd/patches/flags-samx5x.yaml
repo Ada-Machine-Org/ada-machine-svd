@@ -1,0 +1,39 @@
+# SPDX-License-Identifier: Apache-2.0
+# source: samd51/hri in the ASF4 of Atmel, https://github.com/adafruit/asf4 at
+#   d270f79aa16dd8fd4ae3b6c14544283dcb992e9c, as in flags.yaml: hri_freqm_clear_STATUS_reg,
+#   hri_pdec_clear_STATUS_reg, hri_tc_clear_STATUS_reg and so on, and hri_icm_set_IMR_reg and hri_pcc_set_IMR_reg,
+#   which write ones to IER. Bits that follow the hardware are not here.
+# status: unverified
+# owner: Ada-Machine-Org
+# devices: atsamd51* atsame5*
+FREQM:
+  STATUS:
+    _modify:
+      OVF: {modifiedWriteValues: oneToClear}
+SERCOM0:
+  _clusters:
+    "I2CS,SPI[MS]":
+      STATUS:
+        _modify:
+          LENERR: {modifiedWriteValues: oneToClear}
+TC0:
+  _clusters:
+    "COUNT*":
+      STATUS:
+        _modify:
+          "*BUFV*": {modifiedWriteValues: oneToClear}
+TCC0:
+  STATUS:
+    _modify:
+      UFS: {modifiedWriteValues: oneToClear}
+PDEC:
+  STATUS:
+    _modify:
+      "*ERR,*BUFV*": {modifiedWriteValues: oneToClear}
+"ICM,PCC":
+  IER:
+    _modify:
+      "*": {modifiedWriteValues: oneToSet}
+  IDR:
+    _modify:
+      "*": {modifiedWriteValues: oneToClear}

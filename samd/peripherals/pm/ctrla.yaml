@@ -1,0 +1,74 @@
+# SPDX-License-Identifier: Apache-2.0
+# Made by tools/import_svd.py. Do not edit: corrections go into patches/.
+_add:
+  CTRLA:
+    description: Control A
+    addressOffset: 0x0
+    size: 8
+    fields:
+      IORET: {description: I/O Retention, bitOffset: 2, bitWidth: 1}
+  SLEEPCFG:
+    description: Sleep Configuration
+    addressOffset: 0x1
+    size: 8
+    resetValue: 0x2
+    fields:
+      SLEEPMODE: {description: Sleep Mode, bitOffset: 0, bitWidth: 3}
+  STDBYCFG:
+    description: Standby Configuration
+    addressOffset: 0x8
+    size: 8
+    fields:
+      RAMCFG: {description: Ram Configuration, bitOffset: 0, bitWidth: 2}
+      FASTWKUP: {description: Fast Wakeup, bitOffset: 4, bitWidth: 2}
+  HIBCFG:
+    description: Hibernate Configuration
+    addressOffset: 0x9
+    size: 8
+    fields:
+      RAMCFG: {description: Ram Configuration, bitOffset: 0, bitWidth: 2}
+      BRAMCFG: {description: Backup Ram Configuration, bitOffset: 2, bitWidth: 2}
+  BKUPCFG:
+    description: Backup Configuration
+    addressOffset: 0xa
+    size: 8
+    fields:
+      BRAMCFG: {description: Ram Configuration, bitOffset: 0, bitWidth: 2}
+  PWSAKDLY:
+    description: Power Switch Acknowledge Delay
+    addressOffset: 0x12
+    size: 8
+    fields:
+      DLYVAL: {description: Delay Value, bitOffset: 0, bitWidth: 7}
+      IGNACK: {description: Ignore Acknowledge, bitOffset: 7, bitWidth: 1}
+SLEEPCFG:
+  SLEEPMODE:
+    IDLE: [2, "CPU, AHBx, and APBx clocks are OFF"]
+    STANDBY: [4, All Clocks are OFF]
+    HIBERNATE: [5, Backup domain is ON as well as some PDRAMs]
+    BACKUP: [6, Only Backup domain is powered ON]
+    "OFF": [7, All power domains are powered OFF]
+STDBYCFG:
+  RAMCFG:
+    RET: [0, All the system RAM is retained]
+    PARTIAL: [1, Only the first 32Kbytes of the system RAM is retained]
+    "OFF": [2, All the system RAM is turned OFF]
+  FASTWKUP:
+    "NO": [0, Fast Wakeup is disabled]
+    NVM: [1, Fast Wakeup is enabled on NVM]
+    MAINVREG: [2, Fast Wakeup is enabled on the main voltage regulator (MAINVREG)]
+    BOTH: [3, Fast Wakeup is enabled on both NVM and MAINVREG]
+HIBCFG:
+  RAMCFG:
+    RET: [0, All the system RAM is retained]
+    PARTIAL: [1, Only the first 32Kbytes of the system RAM is retained]
+    "OFF": [2, All the system RAM is turned OFF]
+  BRAMCFG:
+    RET: [0, All the backup RAM is retained]
+    PARTIAL: [1, Only the first 4Kbytes of the backup RAM is retained]
+    "OFF": [2, All the backup RAM is turned OFF]
+BKUPCFG:
+  BRAMCFG:
+    RET: [0, All the backup RAM is retained]
+    PARTIAL: [1, Only the first 4Kbytes of the backup RAM is retained]
+    "OFF": [2, All the backup RAM is turned OFF]

@@ -1,0 +1,159 @@
+# SPDX-License-Identifier: Apache-2.0
+# Made by tools/import_svd.py. Do not edit: corrections go into patches/.
+_add:
+  CTRLA:
+    description: Control A
+    addressOffset: 0x0
+    fields:
+      SWRST: {description: Software Reset, bitOffset: 0, bitWidth: 1}
+      ENABLE: {description: Enable, bitOffset: 1, bitWidth: 1}
+      MODE: {description: Operation Mode, bitOffset: 2, bitWidth: 2}
+      RUNSTDBY: {description: Run in Standby, bitOffset: 6, bitWidth: 1}
+      CONF: {description: PDEC Configuration, bitOffset: 8, bitWidth: 3}
+      ALOCK: {description: Auto Lock, bitOffset: 11, bitWidth: 1}
+      SWAP: {description: PDEC Phase A and B Swap, bitOffset: 14, bitWidth: 1}
+      PEREN: {description: Period Enable, bitOffset: 15, bitWidth: 1}
+      PINEN0: {description: PDEC Input From Pin 0 Enable, bitOffset: 16, bitWidth: 1}
+      PINEN1: {description: PDEC Input From Pin 1 Enable, bitOffset: 17, bitWidth: 1}
+      PINEN2: {description: PDEC Input From Pin 2 Enable, bitOffset: 18, bitWidth: 1}
+      PINVEN0: {description: IO Pin 0 Invert Enable, bitOffset: 20, bitWidth: 1}
+      PINVEN1: {description: IO Pin 1 Invert Enable, bitOffset: 21, bitWidth: 1}
+      PINVEN2: {description: IO Pin 2 Invert Enable, bitOffset: 22, bitWidth: 1}
+      ANGULAR: {description: Angular Counter Length, bitOffset: 24, bitWidth: 3}
+      MAXCMP: {description: Maximum Consecutive Missing Pulses, bitOffset: 28, bitWidth: 4}
+  EVCTRL:
+    description: Event Control
+    addressOffset: 0x6
+    size: 16
+    fields:
+      EVACT: {description: Event Action, bitOffset: 0, bitWidth: 2}
+      EVINV: {description: Inverted Event Input Enable, bitOffset: 2, bitWidth: 3}
+      EVEI: {description: Event Input Enable, bitOffset: 5, bitWidth: 3}
+      OVFEO: {description: Overflow/Underflow Output Event Enable, bitOffset: 8, bitWidth: 1}
+      ERREO: {description: Error Output Event Enable, bitOffset: 9, bitWidth: 1}
+      DIREO: {description: Direction Output Event Enable, bitOffset: 10, bitWidth: 1}
+      VLCEO: {description: Velocity Output Event Enable, bitOffset: 11, bitWidth: 1}
+      MCEO0: {description: Match Channel 0 Event Output Enable, bitOffset: 12, bitWidth: 1}
+      MCEO1: {description: Match Channel 1 Event Output Enable, bitOffset: 13, bitWidth: 1}
+  STATUS:
+    description: Status
+    addressOffset: 0xc
+    size: 16
+    resetValue: 0x40
+    fields:
+      QERR: {description: Quadrature Error Flag, bitOffset: 0, bitWidth: 1}
+      IDXERR: {description: Index Error Flag, bitOffset: 1, bitWidth: 1}
+      MPERR: {description: Missing Pulse Error flag, bitOffset: 2, bitWidth: 1}
+      WINERR: {description: Window Error Flag, bitOffset: 4, bitWidth: 1}
+      HERR: {description: Hall Error Flag, bitOffset: 5, bitWidth: 1}
+      STOP: {description: Stop, bitOffset: 6, bitWidth: 1}
+      DIR: {description: Direction Status Flag, bitOffset: 7, bitWidth: 1}
+      PRESCBUFV: {description: Prescaler Buffer Valid, bitOffset: 8, bitWidth: 1}
+      FILTERBUFV: {description: Filter Buffer Valid, bitOffset: 9, bitWidth: 1}
+      CCBUFV0: {description: Compare Channel 0 Buffer Valid, bitOffset: 12, bitWidth: 1}
+      CCBUFV1: {description: Compare Channel 1 Buffer Valid, bitOffset: 13, bitWidth: 1}
+  DBGCTRL:
+    description: Debug Control
+    addressOffset: 0xf
+    size: 8
+    fields:
+      DBGRUN: {description: Debug Run Mode, bitOffset: 0, bitWidth: 1}
+  SYNCBUSY:
+    description: Synchronization Status
+    addressOffset: 0x10
+    access: read-only
+    fields:
+      SWRST: {description: Software Reset Synchronization Busy, bitOffset: 0, bitWidth: 1}
+      ENABLE: {description: Enable Synchronization Busy, bitOffset: 1, bitWidth: 1}
+      CTRLB: {description: Control B Synchronization Busy, bitOffset: 2, bitWidth: 1}
+      STATUS: {description: Status Synchronization Busy, bitOffset: 3, bitWidth: 1}
+      PRESC: {description: Prescaler Synchronization Busy, bitOffset: 4, bitWidth: 1}
+      FILTER: {description: Filter Synchronization Busy, bitOffset: 5, bitWidth: 1}
+      COUNT: {description: Count Synchronization Busy, bitOffset: 6, bitWidth: 1}
+      CC0: {description: Compare Channel 0 Synchronization Busy, bitOffset: 7, bitWidth: 1}
+      CC1: {description: Compare Channel 1 Synchronization Busy, bitOffset: 8, bitWidth: 1}
+  PRESC:
+    description: Prescaler Value
+    addressOffset: 0x14
+    size: 8
+    fields:
+      PRESC: {description: Prescaler Value, bitOffset: 0, bitWidth: 4}
+  FILTER:
+    description: Filter Value
+    addressOffset: 0x15
+    size: 8
+    fields:
+      FILTER: {description: Filter Value, bitOffset: 0, bitWidth: 8}
+  PRESCBUF:
+    description: Prescaler Buffer Value
+    addressOffset: 0x18
+    size: 8
+    fields:
+      PRESCBUF: {description: Prescaler Buffer Value, bitOffset: 0, bitWidth: 4}
+  FILTERBUF:
+    description: Filter Buffer Value
+    addressOffset: 0x19
+    size: 8
+    fields:
+      FILTERBUF: {description: Filter Buffer Value, bitOffset: 0, bitWidth: 8}
+  COUNT:
+    description: Counter Value
+    addressOffset: 0x1c
+    fields:
+      COUNT: {description: Counter Value, bitOffset: 0, bitWidth: 16}
+  CC[%s]:
+    dim: 2
+    dimIncrement: 0x4
+    description: Channel n Compare Value
+    addressOffset: 0x20
+    fields:
+      CC: {description: Channel Compare Value, bitOffset: 0, bitWidth: 16}
+  CCBUF[%s]:
+    dim: 2
+    dimIncrement: 0x4
+    description: Channel Compare Buffer Value
+    addressOffset: 0x30
+    fields:
+      CCBUF: {description: Channel Compare Buffer Value, bitOffset: 0, bitWidth: 16}
+CTRLA:
+  MODE:
+    QDEC: [0, QDEC operating mode]
+    HALL: [1, HALL operating mode]
+    COUNTER: [2, COUNTER operating mode]
+  CONF:
+    X4: [0, Quadrature decoder direction]
+    X4S: [1, Secure Quadrature decoder direction]
+    X2: [2, Decoder direction]
+    X2S: [3, Secure decoder direction]
+    AUTOC: [4, Auto correction mode]
+EVCTRL:
+  EVACT:
+    "OFF": [0, Event action disabled]
+    RETRIGGER: [1, "Start, restart or retrigger on event"]
+    COUNT: [2, Count on event]
+PRESC:
+  PRESC:
+    DIV1: [0, No division]
+    DIV2: [1, Divide by 2]
+    DIV4: [2, Divide by 4]
+    DIV8: [3, Divide by 8]
+    DIV16: [4, Divide by 16]
+    DIV32: [5, Divide by 32]
+    DIV64: [6, Divide by 64]
+    DIV128: [7, Divide by 128]
+    DIV256: [8, Divide by 256]
+    DIV512: [9, Divide by 512]
+    DIV1024: [10, Divide by 1024]
+PRESCBUF:
+  PRESCBUF:
+    DIV1: [0, No division]
+    DIV2: [1, Divide by 2]
+    DIV4: [2, Divide by 4]
+    DIV8: [3, Divide by 8]
+    DIV16: [4, Divide by 16]
+    DIV32: [5, Divide by 32]
+    DIV64: [6, Divide by 64]
+    DIV128: [7, Divide by 128]
+    DIV256: [8, Divide by 256]
+    DIV512: [9, Divide by 512]
+    DIV1024: [10, Divide by 1024]

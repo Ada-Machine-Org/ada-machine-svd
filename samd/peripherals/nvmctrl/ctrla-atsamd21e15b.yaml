@@ -1,0 +1,46 @@
+# SPDX-License-Identifier: Apache-2.0
+# Made by tools/import_svd.py. Do not edit: corrections go into patches/.
+_add:
+  CTRLA:
+    description: Control A
+    addressOffset: 0x0
+    size: 16
+    fields:
+      CMD: {description: Command, bitOffset: 0, bitWidth: 7}
+      CMDEX: {description: Command Execution, bitOffset: 8, bitWidth: 8}
+  PARAM:
+    description: NVM Parameter
+    addressOffset: 0x8
+    fields:
+      NVMP: {description: NVM Pages, bitOffset: 0, bitWidth: 16}
+      PSZ: {description: Page Size, bitOffset: 16, bitWidth: 3}
+      RWWEEP: {description: RWW EEPROM Pages, bitOffset: 20, bitWidth: 12}
+CTRLA:
+  CMD:
+    ER: [2, "Erase Row - Erases the row addressed by the ADDR register."]
+    WP: [4, "Write Page - Writes the contents of the page buffer to the page addressed by the ADDR register."]
+    EAR: [5, "Erase Auxiliary Row - Erases the auxiliary row addressed by the ADDR register. This command can be given only when the security bit is not set and only to the user configuration row."]
+    WAP: [6, "Write Auxiliary Page - Writes the contents of the page buffer to the page addressed by the ADDR register. This command can be given only when the security bit is not set and only to the user configuration row."]
+    SF: [10, Security Flow Command]
+    WL: [15, Write lockbits]
+    RWWEEER: [26, "RWW EEPROM area Erase Row - Erases the row addressed by the ADDR register."]
+    RWWEEWP: [28, "RWW EEPROM Write Page - Writes the contents of the page buffer to the page addressed by the ADDR register."]
+    LR: [64, "Lock Region - Locks the region containing the address location in the ADDR register."]
+    UR: [65, "Unlock Region - Unlocks the region containing the address location in the ADDR register."]
+    SPRM: [66, Sets the power reduction mode.]
+    CPRM: [67, Clears the power reduction mode.]
+    PBC: [68, "Page Buffer Clear - Clears the page buffer."]
+    SSB: [69, "Set Security Bit - Sets the security bit by writing 0x00 to the first byte in the lockbit row."]
+    INVALL: [70, Invalidate all cache lines.]
+  CMDEX:
+    KEY: [165, Execution Key]
+PARAM:
+  PSZ:
+    PSZ_8: [0, "8 bytes"]
+    PSZ_16: [1, "16 bytes"]
+    PSZ_32: [2, "32 bytes"]
+    PSZ_64: [3, "64 bytes"]
+    PSZ_128: [4, "128 bytes"]
+    PSZ_256: [5, "256 bytes"]
+    PSZ_512: [6, "512 bytes"]
+    PSZ_1024: [7, "1024 bytes"]

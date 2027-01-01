@@ -1,6 +1,8 @@
 # SPDX-License-Identifier: Apache-2.0
 """What the import of every vendor needs: downloads, and the files of a family."""
+import collections
 import concurrent.futures
+import fnmatch
 import hashlib
 import json
 import os
@@ -102,6 +104,25 @@ def differs(path, files, devices, originals):
         return out + [f'{dev}{d}' for a, b in pairs for d in difference(a, b)]
     with concurrent.futures.ThreadPoolExecutor(os.cpu_count()) as pool:
         return [x for l in pool.map(same, devices) for x in l]
+
+
+def report(path, found, devices):
+    """Compare differences from the headers of a vendor, (text, device), with the known ones in a file. There, a
+    device may be a pattern. Prints what is new and what no longer exists, and returns whether there is something"""
+    known = set()
+    with open(path, encoding='utf-8') as f:
+        for l in f:
+            if l.strip() and l[0] != '#':
+                what, _, chips = l.strip().rpartition(': ')
+                known |= {(what, d) for c in chips.split() for d in fnmatch.filter(devices, c) or [c]}
+    for before, what in ('', found - known), ('no longer: ', known - found):
+        chips = collections.defaultdict(list)
+        for l, dev in sorted(what):
+            chips[l].append(dev)
+        for l, devs in chips.items():
+            print(f'{before}{l}: {" ".join(devs)}')
+    print(f'{len(found)} differences, {len(found - known)} of them new', file=sys.stderr)
+    return bool(found ^ known)
 
 
 def store(family, devices, licence, tool, check, originals={}):

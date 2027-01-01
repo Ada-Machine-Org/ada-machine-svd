@@ -1,0 +1,85 @@
+# SPDX-License-Identifier: Apache-2.0
+# Made by tools/import_svd.py. Do not edit: corrections go into patches/.
+_add:
+  CTRLA:
+    description: Control
+    addressOffset: 0x0
+    size: 8
+    fields:
+      ENABLE: {description: Enable, bitOffset: 1, bitWidth: 1}
+      WEN: {description: Watchdog Timer Window Mode Enable, bitOffset: 2, bitWidth: 1}
+      ALWAYSON: {description: Always-On, bitOffset: 7, bitWidth: 1}
+  CONFIG:
+    description: Configuration
+    addressOffset: 0x1
+    size: 8
+    resetValue: 0xbb
+    fields:
+      PER: {description: Time-Out Period, bitOffset: 0, bitWidth: 4}
+      WINDOW: {description: Window Mode Time-Out Period, bitOffset: 4, bitWidth: 4}
+  EWCTRL:
+    description: Early Warning Interrupt Control
+    addressOffset: 0x2
+    size: 8
+    resetValue: 0xb
+    fields:
+      EWOFFSET: {description: Early Warning Interrupt Time Offset, bitOffset: 0, bitWidth: 4}
+  SYNCBUSY:
+    description: Synchronization Busy
+    addressOffset: 0x8
+    access: read-only
+    fields:
+      ENABLE: {description: Enable Synchronization Busy, bitOffset: 1, bitWidth: 1}
+      WEN: {description: Window Enable Synchronization Busy, bitOffset: 2, bitWidth: 1}
+      ALWAYSON: {description: Always-On Synchronization Busy, bitOffset: 3, bitWidth: 1}
+      CLEAR: {description: Clear Synchronization Busy, bitOffset: 4, bitWidth: 1}
+  CLEAR:
+    description: Clear
+    addressOffset: 0xc
+    size: 8
+    access: write-only
+    fields:
+      CLEAR: {description: Watchdog Clear, bitOffset: 0, bitWidth: 8}
+CONFIG:
+  PER:
+    CYC8: [0, "8 clock cycles"]
+    CYC16: [1, "16 clock cycles"]
+    CYC32: [2, "32 clock cycles"]
+    CYC64: [3, "64 clock cycles"]
+    CYC128: [4, "128 clock cycles"]
+    CYC256: [5, "256 clock cycles"]
+    CYC512: [6, "512 clock cycles"]
+    CYC1024: [7, "1024 clock cycles"]
+    CYC2048: [8, "2048 clock cycles"]
+    CYC4096: [9, "4096 clock cycles"]
+    CYC8192: [10, "8192 clock cycles"]
+    CYC16384: [11, "16384 clock cycles"]
+  WINDOW:
+    CYC8: [0, "8 clock cycles"]
+    CYC16: [1, "16 clock cycles"]
+    CYC32: [2, "32 clock cycles"]
+    CYC64: [3, "64 clock cycles"]
+    CYC128: [4, "128 clock cycles"]
+    CYC256: [5, "256 clock cycles"]
+    CYC512: [6, "512 clock cycles"]
+    CYC1024: [7, "1024 clock cycles"]
+    CYC2048: [8, "2048 clock cycles"]
+    CYC4096: [9, "4096 clock cycles"]
+    CYC8192: [10, "8192 clock cycles"]
+    CYC16384: [11, "16384 clock cycles"]
+EWCTRL:
+  EWOFFSET:
+    CYC8: [0, "8 clock cycles"]
+    CYC16: [1, "16 clock cycles"]
+    CYC32: [2, "32 clock cycles"]
+    CYC64: [3, "64 clock cycles"]
+    CYC128: [4, "128 clock cycles"]
+    CYC256: [5, "256 clock cycles"]
+    CYC512: [6, "512 clock cycles"]
+    CYC1024: [7, "1024 clock cycles"]
+    CYC2048: [8, "2048 clock cycles"]
+    CYC4096: [9, "4096 clock cycles"]
+    CYC8192: [10, "8192 clock cycles"]
+CLEAR:
+  CLEAR:
+    KEY: [165, Clear Key]

@@ -1,0 +1,595 @@
+# SPDX-License-Identifier: Apache-2.0
+# Made by tools/import_svd.py. Do not edit: corrections go into patches/.
+_add:
+  _clusters:
+    COUNT8:
+      description: "8-bit Counter Mode"
+      addressOffset: 0x0
+      registers:
+        CTRLA:
+          description: Control A
+          addressOffset: 0x0
+          fields:
+            SWRST: {description: Software Reset, bitOffset: 0, bitWidth: 1}
+            ENABLE: {description: Enable, bitOffset: 1, bitWidth: 1}
+            MODE: {description: Timer Counter Mode, bitOffset: 2, bitWidth: 2}
+            PRESCSYNC: {description: Prescaler and Counter Synchronization, bitOffset: 4, bitWidth: 2}
+            RUNSTDBY: {description: Run during Standby, bitOffset: 6, bitWidth: 1}
+            ONDEMAND: {description: Clock On Demand, bitOffset: 7, bitWidth: 1}
+            PRESCALER: {description: Prescaler, bitOffset: 8, bitWidth: 3}
+            ALOCK: {description: Auto Lock, bitOffset: 11, bitWidth: 1}
+            CAPTEN0: {description: Capture Channel 0 Enable, bitOffset: 16, bitWidth: 1}
+            CAPTEN1: {description: Capture Channel 1 Enable, bitOffset: 17, bitWidth: 1}
+            COPEN0: {description: Capture On Pin 0 Enable, bitOffset: 20, bitWidth: 1}
+            COPEN1: {description: Capture On Pin 1 Enable, bitOffset: 21, bitWidth: 1}
+            CAPTMODE0: {description: Capture Mode Channel 0, bitOffset: 24, bitWidth: 2}
+            CAPTMODE1: {description: Capture mode Channel 1, bitOffset: 27, bitWidth: 2}
+        CTRLBCLR:
+          description: Control B Clear
+          addressOffset: 0x4
+          size: 8
+          fields:
+            DIR: {description: Counter Direction, bitOffset: 0, bitWidth: 1, modifiedWriteValues: oneToClear}
+            LUPD: {description: Lock Update, bitOffset: 1, bitWidth: 1, modifiedWriteValues: oneToClear}
+            ONESHOT: {description: One-Shot on Counter, bitOffset: 2, bitWidth: 1, modifiedWriteValues: oneToClear}
+            CMD: {description: Command, bitOffset: 5, bitWidth: 3, modifiedWriteValues: oneToClear}
+        CTRLBSET:
+          description: Control B Set
+          addressOffset: 0x5
+          size: 8
+          fields:
+            DIR: {description: Counter Direction, bitOffset: 0, bitWidth: 1, modifiedWriteValues: oneToSet}
+            LUPD: {description: Lock Update, bitOffset: 1, bitWidth: 1, modifiedWriteValues: oneToSet}
+            ONESHOT: {description: One-Shot on Counter, bitOffset: 2, bitWidth: 1, modifiedWriteValues: oneToSet}
+            CMD: {description: Command, bitOffset: 5, bitWidth: 3, modifiedWriteValues: oneToSet}
+        EVCTRL:
+          description: Event Control
+          addressOffset: 0x6
+          size: 16
+          fields:
+            EVACT: {description: Event Action, bitOffset: 0, bitWidth: 3}
+            TCINV: {description: TC Event Input Polarity, bitOffset: 4, bitWidth: 1}
+            TCEI: {description: TC Event Enable, bitOffset: 5, bitWidth: 1}
+            OVFEO: {description: Event Output Enable, bitOffset: 8, bitWidth: 1}
+            MCEO0: {description: MC Event Output Enable 0, bitOffset: 12, bitWidth: 1}
+            MCEO1: {description: MC Event Output Enable 1, bitOffset: 13, bitWidth: 1}
+        INTENCLR:
+          description: Interrupt Enable Clear
+          addressOffset: 0x8
+          size: 8
+          fields:
+            OVF: {description: OVF Interrupt Disable, bitOffset: 0, bitWidth: 1, modifiedWriteValues: oneToClear}
+            ERR: {description: ERR Interrupt Disable, bitOffset: 1, bitWidth: 1, modifiedWriteValues: oneToClear}
+            MC0: {description: MC Interrupt Disable 0, bitOffset: 4, bitWidth: 1, modifiedWriteValues: oneToClear}
+            MC1: {description: MC Interrupt Disable 1, bitOffset: 5, bitWidth: 1, modifiedWriteValues: oneToClear}
+        INTENSET:
+          description: Interrupt Enable Set
+          addressOffset: 0x9
+          size: 8
+          fields:
+            OVF: {description: OVF Interrupt Enable, bitOffset: 0, bitWidth: 1, modifiedWriteValues: oneToSet}
+            ERR: {description: ERR Interrupt Enable, bitOffset: 1, bitWidth: 1, modifiedWriteValues: oneToSet}
+            MC0: {description: MC Interrupt Enable 0, bitOffset: 4, bitWidth: 1, modifiedWriteValues: oneToSet}
+            MC1: {description: MC Interrupt Enable 1, bitOffset: 5, bitWidth: 1, modifiedWriteValues: oneToSet}
+        INTFLAG:
+          description: Interrupt Flag Status and Clear
+          addressOffset: 0xa
+          size: 8
+          fields:
+            OVF: {description: OVF Interrupt Flag, bitOffset: 0, bitWidth: 1, modifiedWriteValues: oneToClear}
+            ERR: {description: ERR Interrupt Flag, bitOffset: 1, bitWidth: 1, modifiedWriteValues: oneToClear}
+            MC0: {description: MC Interrupt Flag 0, bitOffset: 4, bitWidth: 1, modifiedWriteValues: oneToClear}
+            MC1: {description: MC Interrupt Flag 1, bitOffset: 5, bitWidth: 1, modifiedWriteValues: oneToClear}
+        STATUS:
+          description: Status
+          addressOffset: 0xb
+          size: 8
+          resetValue: 0x1
+          fields:
+            STOP: {description: Stop Status Flag, bitOffset: 0, bitWidth: 1}
+            SLAVE: {description: Slave Status Flag, bitOffset: 1, bitWidth: 1}
+            PERBUFV: {description: Synchronization Busy Status, bitOffset: 3, bitWidth: 1}
+            CCBUFV0: {description: Compare channel buffer 0 valid, bitOffset: 4, bitWidth: 1}
+            CCBUFV1: {description: Compare channel buffer 1 valid, bitOffset: 5, bitWidth: 1}
+        WAVE:
+          description: Waveform Generation Control
+          addressOffset: 0xc
+          size: 8
+          fields:
+            WAVEGEN: {description: Waveform Generation Mode, bitOffset: 0, bitWidth: 2}
+        DRVCTRL:
+          description: Control C
+          addressOffset: 0xd
+          size: 8
+          fields:
+            INVEN0: {description: Output Waveform Invert Enable 0, bitOffset: 0, bitWidth: 1}
+            INVEN1: {description: Output Waveform Invert Enable 1, bitOffset: 1, bitWidth: 1}
+        DBGCTRL:
+          description: Debug Control
+          addressOffset: 0xf
+          size: 8
+          fields:
+            DBGRUN: {description: Run During Debug, bitOffset: 0, bitWidth: 1}
+        SYNCBUSY:
+          description: Synchronization Status
+          addressOffset: 0x10
+          access: read-only
+          fields:
+            SWRST: {description: swrst, bitOffset: 0, bitWidth: 1}
+            ENABLE: {description: enable, bitOffset: 1, bitWidth: 1}
+            CTRLB: {description: CTRLB, bitOffset: 2, bitWidth: 1}
+            STATUS: {description: STATUS, bitOffset: 3, bitWidth: 1}
+            COUNT: {description: Counter, bitOffset: 4, bitWidth: 1}
+            PER: {description: Period, bitOffset: 5, bitWidth: 1}
+            CC0: {description: Compare Channel 0, bitOffset: 6, bitWidth: 1}
+            CC1: {description: Compare Channel 1, bitOffset: 7, bitWidth: 1}
+        COUNT:
+          description: COUNT8 Count
+          addressOffset: 0x14
+          size: 8
+          fields:
+            COUNT: {description: Counter Value, bitOffset: 0, bitWidth: 8}
+        PER:
+          description: COUNT8 Period
+          addressOffset: 0x1b
+          size: 8
+          resetValue: 0xff
+          fields:
+            PER: {description: Period Value, bitOffset: 0, bitWidth: 8}
+        CC[%s]:
+          dim: 2
+          dimIncrement: 0x1
+          description: COUNT8 Compare and Capture
+          addressOffset: 0x1c
+          size: 8
+          fields:
+            CC: {description: Counter/Compare Value, bitOffset: 0, bitWidth: 8}
+        PERBUF:
+          description: COUNT8 Period Buffer
+          addressOffset: 0x2f
+          size: 8
+          resetValue: 0xff
+          fields:
+            PERBUF: {description: Period Buffer Value, bitOffset: 0, bitWidth: 8}
+        CCBUF[%s]:
+          dim: 2
+          dimIncrement: 0x1
+          description: COUNT8 Compare and Capture Buffer
+          addressOffset: 0x30
+          size: 8
+          fields:
+            CCBUF: {description: Counter/Compare Buffer Value, bitOffset: 0, bitWidth: 8}
+    COUNT16:
+      description: "16-bit Counter Mode"
+      addressOffset: 0x0
+      registers:
+        CTRLA:
+          description: Control A
+          addressOffset: 0x0
+          fields:
+            SWRST: {description: Software Reset, bitOffset: 0, bitWidth: 1}
+            ENABLE: {description: Enable, bitOffset: 1, bitWidth: 1}
+            MODE: {description: Timer Counter Mode, bitOffset: 2, bitWidth: 2}
+            PRESCSYNC: {description: Prescaler and Counter Synchronization, bitOffset: 4, bitWidth: 2}
+            RUNSTDBY: {description: Run during Standby, bitOffset: 6, bitWidth: 1}
+            ONDEMAND: {description: Clock On Demand, bitOffset: 7, bitWidth: 1}
+            PRESCALER: {description: Prescaler, bitOffset: 8, bitWidth: 3}
+            ALOCK: {description: Auto Lock, bitOffset: 11, bitWidth: 1}
+            CAPTEN0: {description: Capture Channel 0 Enable, bitOffset: 16, bitWidth: 1}
+            CAPTEN1: {description: Capture Channel 1 Enable, bitOffset: 17, bitWidth: 1}
+            COPEN0: {description: Capture On Pin 0 Enable, bitOffset: 20, bitWidth: 1}
+            COPEN1: {description: Capture On Pin 1 Enable, bitOffset: 21, bitWidth: 1}
+            CAPTMODE0: {description: Capture Mode Channel 0, bitOffset: 24, bitWidth: 2}
+            CAPTMODE1: {description: Capture mode Channel 1, bitOffset: 27, bitWidth: 2}
+        CTRLBCLR:
+          description: Control B Clear
+          addressOffset: 0x4
+          size: 8
+          fields:
+            DIR: {description: Counter Direction, bitOffset: 0, bitWidth: 1, modifiedWriteValues: oneToClear}
+            LUPD: {description: Lock Update, bitOffset: 1, bitWidth: 1, modifiedWriteValues: oneToClear}
+            ONESHOT: {description: One-Shot on Counter, bitOffset: 2, bitWidth: 1, modifiedWriteValues: oneToClear}
+            CMD: {description: Command, bitOffset: 5, bitWidth: 3, modifiedWriteValues: oneToClear}
+        CTRLBSET:
+          description: Control B Set
+          addressOffset: 0x5
+          size: 8
+          fields:
+            DIR: {description: Counter Direction, bitOffset: 0, bitWidth: 1, modifiedWriteValues: oneToSet}
+            LUPD: {description: Lock Update, bitOffset: 1, bitWidth: 1, modifiedWriteValues: oneToSet}
+            ONESHOT: {description: One-Shot on Counter, bitOffset: 2, bitWidth: 1, modifiedWriteValues: oneToSet}
+            CMD: {description: Command, bitOffset: 5, bitWidth: 3, modifiedWriteValues: oneToSet}
+        EVCTRL:
+          description: Event Control
+          addressOffset: 0x6
+          size: 16
+          fields:
+            EVACT: {description: Event Action, bitOffset: 0, bitWidth: 3}
+            TCINV: {description: TC Event Input Polarity, bitOffset: 4, bitWidth: 1}
+            TCEI: {description: TC Event Enable, bitOffset: 5, bitWidth: 1}
+            OVFEO: {description: Event Output Enable, bitOffset: 8, bitWidth: 1}
+            MCEO0: {description: MC Event Output Enable 0, bitOffset: 12, bitWidth: 1}
+            MCEO1: {description: MC Event Output Enable 1, bitOffset: 13, bitWidth: 1}
+        INTENCLR:
+          description: Interrupt Enable Clear
+          addressOffset: 0x8
+          size: 8
+          fields:
+            OVF: {description: OVF Interrupt Disable, bitOffset: 0, bitWidth: 1, modifiedWriteValues: oneToClear}
+            ERR: {description: ERR Interrupt Disable, bitOffset: 1, bitWidth: 1, modifiedWriteValues: oneToClear}
+            MC0: {description: MC Interrupt Disable 0, bitOffset: 4, bitWidth: 1, modifiedWriteValues: oneToClear}
+            MC1: {description: MC Interrupt Disable 1, bitOffset: 5, bitWidth: 1, modifiedWriteValues: oneToClear}
+        INTENSET:
+          description: Interrupt Enable Set
+          addressOffset: 0x9
+          size: 8
+          fields:
+            OVF: {description: OVF Interrupt Enable, bitOffset: 0, bitWidth: 1, modifiedWriteValues: oneToSet}
+            ERR: {description: ERR Interrupt Enable, bitOffset: 1, bitWidth: 1, modifiedWriteValues: oneToSet}
+            MC0: {description: MC Interrupt Enable 0, bitOffset: 4, bitWidth: 1, modifiedWriteValues: oneToSet}
+            MC1: {description: MC Interrupt Enable 1, bitOffset: 5, bitWidth: 1, modifiedWriteValues: oneToSet}
+        INTFLAG:
+          description: Interrupt Flag Status and Clear
+          addressOffset: 0xa
+          size: 8
+          fields:
+            OVF: {description: OVF Interrupt Flag, bitOffset: 0, bitWidth: 1, modifiedWriteValues: oneToClear}
+            ERR: {description: ERR Interrupt Flag, bitOffset: 1, bitWidth: 1, modifiedWriteValues: oneToClear}
+            MC0: {description: MC Interrupt Flag 0, bitOffset: 4, bitWidth: 1, modifiedWriteValues: oneToClear}
+            MC1: {description: MC Interrupt Flag 1, bitOffset: 5, bitWidth: 1, modifiedWriteValues: oneToClear}
+        STATUS:
+          description: Status
+          addressOffset: 0xb
+          size: 8
+          resetValue: 0x1
+          fields:
+            STOP: {description: Stop Status Flag, bitOffset: 0, bitWidth: 1}
+            SLAVE: {description: Slave Status Flag, bitOffset: 1, bitWidth: 1}
+            PERBUFV: {description: Synchronization Busy Status, bitOffset: 3, bitWidth: 1}
+            CCBUFV0: {description: Compare channel buffer 0 valid, bitOffset: 4, bitWidth: 1}
+            CCBUFV1: {description: Compare channel buffer 1 valid, bitOffset: 5, bitWidth: 1}
+        WAVE:
+          description: Waveform Generation Control
+          addressOffset: 0xc
+          size: 8
+          fields:
+            WAVEGEN: {description: Waveform Generation Mode, bitOffset: 0, bitWidth: 2}
+        DRVCTRL:
+          description: Control C
+          addressOffset: 0xd
+          size: 8
+          fields:
+            INVEN0: {description: Output Waveform Invert Enable 0, bitOffset: 0, bitWidth: 1}
+            INVEN1: {description: Output Waveform Invert Enable 1, bitOffset: 1, bitWidth: 1}
+        DBGCTRL:
+          description: Debug Control
+          addressOffset: 0xf
+          size: 8
+          fields:
+            DBGRUN: {description: Run During Debug, bitOffset: 0, bitWidth: 1}
+        SYNCBUSY:
+          description: Synchronization Status
+          addressOffset: 0x10
+          access: read-only
+          fields:
+            SWRST: {description: swrst, bitOffset: 0, bitWidth: 1}
+            ENABLE: {description: enable, bitOffset: 1, bitWidth: 1}
+            CTRLB: {description: CTRLB, bitOffset: 2, bitWidth: 1}
+            STATUS: {description: STATUS, bitOffset: 3, bitWidth: 1}
+            COUNT: {description: Counter, bitOffset: 4, bitWidth: 1}
+            PER: {description: Period, bitOffset: 5, bitWidth: 1}
+            CC0: {description: Compare Channel 0, bitOffset: 6, bitWidth: 1}
+            CC1: {description: Compare Channel 1, bitOffset: 7, bitWidth: 1}
+        COUNT:
+          description: COUNT16 Count
+          addressOffset: 0x14
+          size: 16
+          fields:
+            COUNT: {description: Counter Value, bitOffset: 0, bitWidth: 16}
+        CC[%s]:
+          dim: 2
+          dimIncrement: 0x2
+          description: COUNT16 Compare and Capture
+          addressOffset: 0x1c
+          size: 16
+          fields:
+            CC: {description: Counter/Compare Value, bitOffset: 0, bitWidth: 16}
+        CCBUF[%s]:
+          dim: 2
+          dimIncrement: 0x2
+          description: COUNT16 Compare and Capture Buffer
+          addressOffset: 0x30
+          size: 16
+          fields:
+            CCBUF: {description: Counter/Compare Buffer Value, bitOffset: 0, bitWidth: 16}
+    COUNT32:
+      description: "32-bit Counter Mode"
+      addressOffset: 0x0
+      registers:
+        CTRLA:
+          description: Control A
+          addressOffset: 0x0
+          fields:
+            SWRST: {description: Software Reset, bitOffset: 0, bitWidth: 1}
+            ENABLE: {description: Enable, bitOffset: 1, bitWidth: 1}
+            MODE: {description: Timer Counter Mode, bitOffset: 2, bitWidth: 2}
+            PRESCSYNC: {description: Prescaler and Counter Synchronization, bitOffset: 4, bitWidth: 2}
+            RUNSTDBY: {description: Run during Standby, bitOffset: 6, bitWidth: 1}
+            ONDEMAND: {description: Clock On Demand, bitOffset: 7, bitWidth: 1}
+            PRESCALER: {description: Prescaler, bitOffset: 8, bitWidth: 3}
+            ALOCK: {description: Auto Lock, bitOffset: 11, bitWidth: 1}
+            CAPTEN0: {description: Capture Channel 0 Enable, bitOffset: 16, bitWidth: 1}
+            CAPTEN1: {description: Capture Channel 1 Enable, bitOffset: 17, bitWidth: 1}
+            COPEN0: {description: Capture On Pin 0 Enable, bitOffset: 20, bitWidth: 1}
+            COPEN1: {description: Capture On Pin 1 Enable, bitOffset: 21, bitWidth: 1}
+            CAPTMODE0: {description: Capture Mode Channel 0, bitOffset: 24, bitWidth: 2}
+            CAPTMODE1: {description: Capture mode Channel 1, bitOffset: 27, bitWidth: 2}
+        CTRLBCLR:
+          description: Control B Clear
+          addressOffset: 0x4
+          size: 8
+          fields:
+            DIR: {description: Counter Direction, bitOffset: 0, bitWidth: 1, modifiedWriteValues: oneToClear}
+            LUPD: {description: Lock Update, bitOffset: 1, bitWidth: 1, modifiedWriteValues: oneToClear}
+            ONESHOT: {description: One-Shot on Counter, bitOffset: 2, bitWidth: 1, modifiedWriteValues: oneToClear}
+            CMD: {description: Command, bitOffset: 5, bitWidth: 3, modifiedWriteValues: oneToClear}
+        CTRLBSET:
+          description: Control B Set
+          addressOffset: 0x5
+          size: 8
+          fields:
+            DIR: {description: Counter Direction, bitOffset: 0, bitWidth: 1, modifiedWriteValues: oneToSet}
+            LUPD: {description: Lock Update, bitOffset: 1, bitWidth: 1, modifiedWriteValues: oneToSet}
+            ONESHOT: {description: One-Shot on Counter, bitOffset: 2, bitWidth: 1, modifiedWriteValues: oneToSet}
+            CMD: {description: Command, bitOffset: 5, bitWidth: 3, modifiedWriteValues: oneToSet}
+        EVCTRL:
+          description: Event Control
+          addressOffset: 0x6
+          size: 16
+          fields:
+            EVACT: {description: Event Action, bitOffset: 0, bitWidth: 3}
+            TCINV: {description: TC Event Input Polarity, bitOffset: 4, bitWidth: 1}
+            TCEI: {description: TC Event Enable, bitOffset: 5, bitWidth: 1}
+            OVFEO: {description: Event Output Enable, bitOffset: 8, bitWidth: 1}
+            MCEO0: {description: MC Event Output Enable 0, bitOffset: 12, bitWidth: 1}
+            MCEO1: {description: MC Event Output Enable 1, bitOffset: 13, bitWidth: 1}
+        INTENCLR:
+          description: Interrupt Enable Clear
+          addressOffset: 0x8
+          size: 8
+          fields:
+            OVF: {description: OVF Interrupt Disable, bitOffset: 0, bitWidth: 1, modifiedWriteValues: oneToClear}
+            ERR: {description: ERR Interrupt Disable, bitOffset: 1, bitWidth: 1, modifiedWriteValues: oneToClear}
+            MC0: {description: MC Interrupt Disable 0, bitOffset: 4, bitWidth: 1, modifiedWriteValues: oneToClear}
+            MC1: {description: MC Interrupt Disable 1, bitOffset: 5, bitWidth: 1, modifiedWriteValues: oneToClear}
+        INTENSET:
+          description: Interrupt Enable Set
+          addressOffset: 0x9
+          size: 8
+          fields:
+            OVF: {description: OVF Interrupt Enable, bitOffset: 0, bitWidth: 1, modifiedWriteValues: oneToSet}
+            ERR: {description: ERR Interrupt Enable, bitOffset: 1, bitWidth: 1, modifiedWriteValues: oneToSet}
+            MC0: {description: MC Interrupt Enable 0, bitOffset: 4, bitWidth: 1, modifiedWriteValues: oneToSet}
+            MC1: {description: MC Interrupt Enable 1, bitOffset: 5, bitWidth: 1, modifiedWriteValues: oneToSet}
+        INTFLAG:
+          description: Interrupt Flag Status and Clear
+          addressOffset: 0xa
+          size: 8
+          fields:
+            OVF: {description: OVF Interrupt Flag, bitOffset: 0, bitWidth: 1, modifiedWriteValues: oneToClear}
+            ERR: {description: ERR Interrupt Flag, bitOffset: 1, bitWidth: 1, modifiedWriteValues: oneToClear}
+            MC0: {description: MC Interrupt Flag 0, bitOffset: 4, bitWidth: 1, modifiedWriteValues: oneToClear}
+            MC1: {description: MC Interrupt Flag 1, bitOffset: 5, bitWidth: 1, modifiedWriteValues: oneToClear}
+        STATUS:
+          description: Status
+          addressOffset: 0xb
+          size: 8
+          resetValue: 0x1
+          fields:
+            STOP: {description: Stop Status Flag, bitOffset: 0, bitWidth: 1}
+            SLAVE: {description: Slave Status Flag, bitOffset: 1, bitWidth: 1}
+            PERBUFV: {description: Synchronization Busy Status, bitOffset: 3, bitWidth: 1}
+            CCBUFV0: {description: Compare channel buffer 0 valid, bitOffset: 4, bitWidth: 1}
+            CCBUFV1: {description: Compare channel buffer 1 valid, bitOffset: 5, bitWidth: 1}
+        WAVE:
+          description: Waveform Generation Control
+          addressOffset: 0xc
+          size: 8
+          fields:
+            WAVEGEN: {description: Waveform Generation Mode, bitOffset: 0, bitWidth: 2}
+        DRVCTRL:
+          description: Control C
+          addressOffset: 0xd
+          size: 8
+          fields:
+            INVEN0: {description: Output Waveform Invert Enable 0, bitOffset: 0, bitWidth: 1}
+            INVEN1: {description: Output Waveform Invert Enable 1, bitOffset: 1, bitWidth: 1}
+        DBGCTRL:
+          description: Debug Control
+          addressOffset: 0xf
+          size: 8
+          fields:
+            DBGRUN: {description: Run During Debug, bitOffset: 0, bitWidth: 1}
+        SYNCBUSY:
+          description: Synchronization Status
+          addressOffset: 0x10
+          access: read-only
+          fields:
+            SWRST: {description: swrst, bitOffset: 0, bitWidth: 1}
+            ENABLE: {description: enable, bitOffset: 1, bitWidth: 1}
+            CTRLB: {description: CTRLB, bitOffset: 2, bitWidth: 1}
+            STATUS: {description: STATUS, bitOffset: 3, bitWidth: 1}
+            COUNT: {description: Counter, bitOffset: 4, bitWidth: 1}
+            PER: {description: Period, bitOffset: 5, bitWidth: 1}
+            CC0: {description: Compare Channel 0, bitOffset: 6, bitWidth: 1}
+            CC1: {description: Compare Channel 1, bitOffset: 7, bitWidth: 1}
+        COUNT:
+          description: COUNT32 Count
+          addressOffset: 0x14
+          fields:
+            COUNT: {description: Counter Value, bitOffset: 0, bitWidth: 32}
+        CC[%s]:
+          dim: 2
+          dimIncrement: 0x4
+          description: COUNT32 Compare and Capture
+          addressOffset: 0x1c
+          fields:
+            CC: {description: Counter/Compare Value, bitOffset: 0, bitWidth: 32}
+        CCBUF[%s]:
+          dim: 2
+          dimIncrement: 0x4
+          description: COUNT32 Compare and Capture Buffer
+          addressOffset: 0x30
+          fields:
+            CCBUF: {description: Counter/Compare Buffer Value, bitOffset: 0, bitWidth: 32}
+_clusters:
+  COUNT8:
+    CTRLA:
+      MODE:
+        COUNT16: [0, Counter in 16-bit mode]
+        COUNT8: [1, Counter in 8-bit mode]
+        COUNT32: [2, Counter in 32-bit mode]
+      PRESCSYNC:
+        GCLK: [0, Reload or reset the counter on next generic clock]
+        PRESC: [1, Reload or reset the counter on next prescaler clock]
+        RESYNC: [2, Reload or reset the counter on next generic clock and reset the prescaler counter]
+      PRESCALER:
+        DIV1: [0, "Prescaler: GCLK_TC"]
+        DIV2: [1, "Prescaler: GCLK_TC/2"]
+        DIV4: [2, "Prescaler: GCLK_TC/4"]
+        DIV8: [3, "Prescaler: GCLK_TC/8"]
+        DIV16: [4, "Prescaler: GCLK_TC/16"]
+        DIV64: [5, "Prescaler: GCLK_TC/64"]
+        DIV256: [6, "Prescaler: GCLK_TC/256"]
+        DIV1024: [7, "Prescaler: GCLK_TC/1024"]
+      CAPTMODE0:
+        DEFAULT: [0, Default capture]
+        CAPTMIN: [1, Minimum capture]
+        CAPTMAX: [2, Maximum capture]
+      CAPTMODE1:
+        DEFAULT: [0, Default capture]
+        CAPTMIN: [1, Minimum capture]
+        CAPTMAX: [2, Maximum capture]
+    "CTRLBCLR,CTRLBSET":
+      CMD:
+        NONE: [0, No action]
+        RETRIGGER: [1, "Force a start, restart or retrigger"]
+        STOP: [2, Force a stop]
+        UPDATE: [3, Force update of double-buffered register]
+        READSYNC: [4, Force a read synchronization of COUNT]
+    EVCTRL:
+      EVACT:
+        "OFF": [0, Event action disabled]
+        RETRIGGER: [1, "Start, restart or retrigger TC on event"]
+        COUNT: [2, Count on event]
+        START: [3, Start TC on event]
+        STAMP: [4, Time stamp capture]
+        PPW: [5, "Period catured in CC0, pulse width in CC1"]
+        PWP: [6, "Period catured in CC1, pulse width in CC0"]
+        PW: [7, Pulse width capture]
+    WAVE:
+      WAVEGEN:
+        NFRQ: [0, Normal frequency]
+        MFRQ: [1, Match frequency]
+        NPWM: [2, Normal PWM]
+        MPWM: [3, Match PWM]
+  COUNT16:
+    CTRLA:
+      MODE:
+        COUNT16: [0, Counter in 16-bit mode]
+        COUNT8: [1, Counter in 8-bit mode]
+        COUNT32: [2, Counter in 32-bit mode]
+      PRESCSYNC:
+        GCLK: [0, Reload or reset the counter on next generic clock]
+        PRESC: [1, Reload or reset the counter on next prescaler clock]
+        RESYNC: [2, Reload or reset the counter on next generic clock and reset the prescaler counter]
+      PRESCALER:
+        DIV1: [0, "Prescaler: GCLK_TC"]
+        DIV2: [1, "Prescaler: GCLK_TC/2"]
+        DIV4: [2, "Prescaler: GCLK_TC/4"]
+        DIV8: [3, "Prescaler: GCLK_TC/8"]
+        DIV16: [4, "Prescaler: GCLK_TC/16"]
+        DIV64: [5, "Prescaler: GCLK_TC/64"]
+        DIV256: [6, "Prescaler: GCLK_TC/256"]
+        DIV1024: [7, "Prescaler: GCLK_TC/1024"]
+      CAPTMODE0:
+        DEFAULT: [0, Default capture]
+        CAPTMIN: [1, Minimum capture]
+        CAPTMAX: [2, Maximum capture]
+      CAPTMODE1:
+        DEFAULT: [0, Default capture]
+        CAPTMIN: [1, Minimum capture]
+        CAPTMAX: [2, Maximum capture]
+    "CTRLBCLR,CTRLBSET":
+      CMD:
+        NONE: [0, No action]
+        RETRIGGER: [1, "Force a start, restart or retrigger"]
+        STOP: [2, Force a stop]
+        UPDATE: [3, Force update of double-buffered register]
+        READSYNC: [4, Force a read synchronization of COUNT]
+    EVCTRL:
+      EVACT:
+        "OFF": [0, Event action disabled]
+        RETRIGGER: [1, "Start, restart or retrigger TC on event"]
+        COUNT: [2, Count on event]
+        START: [3, Start TC on event]
+        STAMP: [4, Time stamp capture]
+        PPW: [5, "Period catured in CC0, pulse width in CC1"]
+        PWP: [6, "Period catured in CC1, pulse width in CC0"]
+        PW: [7, Pulse width capture]
+    WAVE:
+      WAVEGEN:
+        NFRQ: [0, Normal frequency]
+        MFRQ: [1, Match frequency]
+        NPWM: [2, Normal PWM]
+        MPWM: [3, Match PWM]
+  COUNT32:
+    CTRLA:
+      MODE:
+        COUNT16: [0, Counter in 16-bit mode]
+        COUNT8: [1, Counter in 8-bit mode]
+        COUNT32: [2, Counter in 32-bit mode]
+      PRESCSYNC:
+        GCLK: [0, Reload or reset the counter on next generic clock]
+        PRESC: [1, Reload or reset the counter on next prescaler clock]
+        RESYNC: [2, Reload or reset the counter on next generic clock and reset the prescaler counter]
+      PRESCALER:
+        DIV1: [0, "Prescaler: GCLK_TC"]
+        DIV2: [1, "Prescaler: GCLK_TC/2"]
+        DIV4: [2, "Prescaler: GCLK_TC/4"]
+        DIV8: [3, "Prescaler: GCLK_TC/8"]
+        DIV16: [4, "Prescaler: GCLK_TC/16"]
+        DIV64: [5, "Prescaler: GCLK_TC/64"]
+        DIV256: [6, "Prescaler: GCLK_TC/256"]
+        DIV1024: [7, "Prescaler: GCLK_TC/1024"]
+      CAPTMODE0:
+        DEFAULT: [0, Default capture]
+        CAPTMIN: [1, Minimum capture]
+        CAPTMAX: [2, Maximum capture]
+      CAPTMODE1:
+        DEFAULT: [0, Default capture]
+        CAPTMIN: [1, Minimum capture]
+        CAPTMAX: [2, Maximum capture]
+    "CTRLBCLR,CTRLBSET":
+      CMD:
+        NONE: [0, No action]
+        RETRIGGER: [1, "Force a start, restart or retrigger"]
+        STOP: [2, Force a stop]
+        UPDATE: [3, Force update of double-buffered register]
+        READSYNC: [4, Force a read synchronization of COUNT]
+    EVCTRL:
+      EVACT:
+        "OFF": [0, Event action disabled]
+        RETRIGGER: [1, "Start, restart or retrigger TC on event"]
+        COUNT: [2, Count on event]
+        START: [3, Start TC on event]
+        STAMP: [4, Time stamp capture]
+        PPW: [5, "Period catured in CC0, pulse width in CC1"]
+        PWP: [6, "Period catured in CC1, pulse width in CC0"]
+        PW: [7, Pulse width capture]
+    WAVE:
+      WAVEGEN:
+        NFRQ: [0, Normal frequency]
+        MFRQ: [1, Match frequency]
+        NPWM: [2, Normal PWM]
+        MPWM: [3, Match PWM]

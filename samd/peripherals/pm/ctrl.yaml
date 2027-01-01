@@ -1,0 +1,146 @@
+# SPDX-License-Identifier: Apache-2.0
+# Made by tools/import_svd.py. Do not edit: corrections go into patches/.
+_add:
+  CTRL: {description: Control, addressOffset: 0x0, size: 8}
+  SLEEP:
+    description: Sleep Mode
+    addressOffset: 0x1
+    size: 8
+    fields:
+      IDLE: {description: Idle Mode Configuration, bitOffset: 0, bitWidth: 2}
+  CPUSEL:
+    description: CPU Clock Select
+    addressOffset: 0x8
+    size: 8
+    fields:
+      CPUDIV: {description: CPU Prescaler Selection, bitOffset: 0, bitWidth: 3}
+  APBASEL:
+    description: APBA Clock Select
+    addressOffset: 0x9
+    size: 8
+    fields:
+      APBADIV: {description: APBA Prescaler Selection, bitOffset: 0, bitWidth: 3}
+  APBBSEL:
+    description: APBB Clock Select
+    addressOffset: 0xa
+    size: 8
+    fields:
+      APBBDIV: {description: APBB Prescaler Selection, bitOffset: 0, bitWidth: 3}
+  APBCSEL:
+    description: APBC Clock Select
+    addressOffset: 0xb
+    size: 8
+    fields:
+      APBCDIV: {description: APBC Prescaler Selection, bitOffset: 0, bitWidth: 3}
+  AHBMASK:
+    description: AHB Mask
+    addressOffset: 0x14
+    resetValue: 0x7f
+    fields:
+      HPB0: {description: HPB0 AHB Clock Mask, bitOffset: 0, bitWidth: 1}
+      HPB1: {description: HPB1 AHB Clock Mask, bitOffset: 1, bitWidth: 1}
+      HPB2: {description: HPB2 AHB Clock Mask, bitOffset: 2, bitWidth: 1}
+      DSU: {description: DSU AHB Clock Mask, bitOffset: 3, bitWidth: 1}
+      NVMCTRL: {description: NVMCTRL AHB Clock Mask, bitOffset: 4, bitWidth: 1}
+      DMAC: {description: DMAC AHB Clock Mask, bitOffset: 5, bitWidth: 1}
+      USB: {description: USB AHB Clock Mask, bitOffset: 6, bitWidth: 1}
+  APBAMASK:
+    description: APBA Mask
+    addressOffset: 0x18
+    resetValue: 0x7f
+    fields:
+      PAC0: {description: PAC0 APB Clock Enable, bitOffset: 0, bitWidth: 1}
+      PM: {description: PM APB Clock Enable, bitOffset: 1, bitWidth: 1}
+      SYSCTRL: {description: SYSCTRL APB Clock Enable, bitOffset: 2, bitWidth: 1}
+      GCLK: {description: GCLK APB Clock Enable, bitOffset: 3, bitWidth: 1}
+      WDT: {description: WDT APB Clock Enable, bitOffset: 4, bitWidth: 1}
+      RTC: {description: RTC APB Clock Enable, bitOffset: 5, bitWidth: 1}
+      EIC: {description: EIC APB Clock Enable, bitOffset: 6, bitWidth: 1}
+  APBBMASK:
+    description: APBB Mask
+    addressOffset: 0x1c
+    resetValue: 0x7f
+    fields:
+      PAC1: {description: PAC1 APB Clock Enable, bitOffset: 0, bitWidth: 1}
+      DSU: {description: DSU APB Clock Enable, bitOffset: 1, bitWidth: 1}
+      NVMCTRL: {description: NVMCTRL APB Clock Enable, bitOffset: 2, bitWidth: 1}
+      PORT: {description: PORT APB Clock Enable, bitOffset: 3, bitWidth: 1}
+      DMAC: {description: DMAC APB Clock Enable, bitOffset: 4, bitWidth: 1}
+      USB: {description: USB APB Clock Enable, bitOffset: 5, bitWidth: 1}
+      HMATRIX: {description: HMATRIX APB Clock Enable, bitOffset: 6, bitWidth: 1}
+  INTENCLR:
+    description: Interrupt Enable Clear
+    addressOffset: 0x34
+    size: 8
+    fields:
+      CKRDY: {description: Clock Ready Interrupt Enable, bitOffset: 0, bitWidth: 1, modifiedWriteValues: oneToClear}
+  INTENSET:
+    description: Interrupt Enable Set
+    addressOffset: 0x35
+    size: 8
+    fields:
+      CKRDY: {description: Clock Ready Interrupt Enable, bitOffset: 0, bitWidth: 1, modifiedWriteValues: oneToSet}
+  INTFLAG:
+    description: Interrupt Flag Status and Clear
+    addressOffset: 0x36
+    size: 8
+    fields:
+      CKRDY: {description: Clock Ready, bitOffset: 0, bitWidth: 1, modifiedWriteValues: oneToClear}
+  RCAUSE:
+    description: Reset Cause
+    addressOffset: 0x38
+    size: 8
+    access: read-only
+    resetValue: 0x1
+    fields:
+      POR: {description: Power On Reset, bitOffset: 0, bitWidth: 1}
+      BOD12: {description: Brown Out 12 Detector Reset, bitOffset: 1, bitWidth: 1}
+      BOD33: {description: Brown Out 33 Detector Reset, bitOffset: 2, bitWidth: 1}
+      EXT: {description: External Reset, bitOffset: 4, bitWidth: 1}
+      WDT: {description: Watchdog Reset, bitOffset: 5, bitWidth: 1}
+      SYST: {description: System Reset Request, bitOffset: 6, bitWidth: 1}
+SLEEP:
+  IDLE:
+    CPU: [0, The CPU clock domain is stopped]
+    AHB: [1, The CPU and AHB clock domains are stopped]
+    APB: [2, "The CPU, AHB and APB clock domains are stopped"]
+CPUSEL:
+  CPUDIV:
+    DIV1: [0, Divide by 1]
+    DIV2: [1, Divide by 2]
+    DIV4: [2, Divide by 4]
+    DIV8: [3, Divide by 8]
+    DIV16: [4, Divide by 16]
+    DIV32: [5, Divide by 32]
+    DIV64: [6, Divide by 64]
+    DIV128: [7, Divide by 128]
+APBASEL:
+  APBADIV:
+    DIV1: [0, Divide by 1]
+    DIV2: [1, Divide by 2]
+    DIV4: [2, Divide by 4]
+    DIV8: [3, Divide by 8]
+    DIV16: [4, Divide by 16]
+    DIV32: [5, Divide by 32]
+    DIV64: [6, Divide by 64]
+    DIV128: [7, Divide by 128]
+APBBSEL:
+  APBBDIV:
+    DIV1: [0, Divide by 1]
+    DIV2: [1, Divide by 2]
+    DIV4: [2, Divide by 4]
+    DIV8: [3, Divide by 8]
+    DIV16: [4, Divide by 16]
+    DIV32: [5, Divide by 32]
+    DIV64: [6, Divide by 64]
+    DIV128: [7, Divide by 128]
+APBCSEL:
+  APBCDIV:
+    DIV1: [0, Divide by 1]
+    DIV2: [1, Divide by 2]
+    DIV4: [2, Divide by 4]
+    DIV8: [3, Divide by 8]
+    DIV16: [4, Divide by 16]
+    DIV32: [5, Divide by 32]
+    DIV64: [6, Divide by 64]
+    DIV128: [7, Divide by 128]

@@ -1,0 +1,75 @@
+# SPDX-License-Identifier: Apache-2.0
+# Made by tools/import_svd.py. Do not edit: corrections go into patches/.
+_add:
+  MR:
+    description: Mode Register
+    addressOffset: 0x0
+    fields:
+      PCEN: {description: Parallel Capture Enable, bitOffset: 0, bitWidth: 1}
+      DSIZE: {description: Data size, bitOffset: 4, bitWidth: 2}
+      SCALE: {description: Scale data, bitOffset: 8, bitWidth: 1}
+      ALWYS: {description: Always Sampling, bitOffset: 9, bitWidth: 1}
+      HALFS: {description: Half Sampling, bitOffset: 10, bitWidth: 1}
+      FRSTS: {description: First sample, bitOffset: 11, bitWidth: 1}
+      ISIZE: {description: Input Data Size, bitOffset: 16, bitWidth: 3}
+      CID: {description: Clear If Disabled, bitOffset: 30, bitWidth: 2}
+  IER:
+    description: Interrupt Enable Register
+    addressOffset: 0x4
+    access: write-only
+    fields:
+      DRDY: {description: Data Ready Interrupt Enable, bitOffset: 0, bitWidth: 1}
+      OVRE: {description: Overrun Error Interrupt Enable, bitOffset: 1, bitWidth: 1}
+  IDR:
+    description: Interrupt Disable Register
+    addressOffset: 0x8
+    access: write-only
+    fields:
+      DRDY: {description: Data Ready Interrupt Disable, bitOffset: 0, bitWidth: 1}
+      OVRE: {description: Overrun Error Interrupt Disable, bitOffset: 1, bitWidth: 1}
+  IMR:
+    description: Interrupt Mask Register
+    addressOffset: 0xc
+    access: read-only
+    fields:
+      DRDY: {description: Data Ready Interrupt Mask, bitOffset: 0, bitWidth: 1}
+      OVRE: {description: Overrun Error Interrupt Mask, bitOffset: 1, bitWidth: 1}
+  ISR:
+    description: Interrupt Status Register
+    addressOffset: 0x10
+    access: read-only
+    fields:
+      DRDY: {description: Data Ready Interrupt Status, bitOffset: 0, bitWidth: 1}
+      OVRE: {description: Overrun Error Interrupt Status, bitOffset: 1, bitWidth: 1}
+  RHR:
+    description: Reception Holding Register
+    addressOffset: 0x14
+    access: read-only
+    fields:
+      RDATA: {description: Reception Data, bitOffset: 0, bitWidth: 32}
+  WPMR:
+    description: Write Protection Mode Register
+    addressOffset: 0xe0
+    fields:
+      WPEN: {description: Write Protection Enable, bitOffset: 0, bitWidth: 1}
+      WPKEY: {description: Write Protection Key, bitOffset: 8, bitWidth: 24}
+  WPSR:
+    description: Write Protection Status Register
+    addressOffset: 0xe4
+    access: read-only
+    fields:
+      WPVS: {description: Write Protection Violation Source, bitOffset: 0, bitWidth: 1}
+      WPVSRC: {description: Write Protection Violation Status, bitOffset: 8, bitWidth: 16}
+MR:
+  DSIZE:
+    DSIZE_1DATA: [0, "1 data is read in the PCC_RHR"]
+    DSIZE_2DATA: [1, "2 data is read in the PCC_RHR"]
+    DSIZE_4DATA: [2, "4 data are read in the PCC_RHR (only for 8 bits data size, ISIZE = 0)"]
+  ISIZE:
+    ISIZE_8BITS: [0, Input data bus size is 8 bits]
+    ISIZE_10BITS: [1, Input data bus size is 10 bits]
+    ISIZE_12BITS: [2, Input data bus size is 12 bits]
+    ISIZE_14BITS: [3, Input data bus size is 14 bits]
+WPMR:
+  WPKEY:
+    PASSWD: [5260099, Write Protection Key]

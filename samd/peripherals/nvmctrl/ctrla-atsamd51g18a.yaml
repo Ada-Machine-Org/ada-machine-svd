@@ -1,0 +1,184 @@
+# SPDX-License-Identifier: Apache-2.0
+# Made by tools/import_svd.py. Do not edit: corrections go into patches/.
+_add:
+  CTRLA:
+    description: Control A
+    addressOffset: 0x0
+    size: 16
+    resetValue: 0x4
+    fields:
+      AUTOWS: {description: Auto Wait State Enable, bitOffset: 2, bitWidth: 1}
+      SUSPEN: {description: Suspend Enable, bitOffset: 3, bitWidth: 1}
+      WMODE: {description: Write Mode, bitOffset: 4, bitWidth: 2}
+      PRM: {description: Power Reduction Mode during Sleep, bitOffset: 6, bitWidth: 2}
+      RWS: {description: NVM Read Wait States, bitOffset: 8, bitWidth: 4}
+      AHBNS0: {description: "Force AHB0 access to NONSEQ, burst transfers are continuously rearbitrated", bitOffset: 12, bitWidth: 1}
+      AHBNS1: {description: "Force AHB1 access to NONSEQ, burst transfers are continuously rearbitrated", bitOffset: 13, bitWidth: 1}
+      CACHEDIS0: {description: AHB0 Cache Disable, bitOffset: 14, bitWidth: 1}
+      CACHEDIS1: {description: AHB1 Cache Disable, bitOffset: 15, bitWidth: 1}
+  CTRLB:
+    description: Control B
+    addressOffset: 0x4
+    size: 16
+    access: write-only
+    fields:
+      CMD: {description: Command, bitOffset: 0, bitWidth: 7}
+      CMDEX: {description: Command Execution, bitOffset: 8, bitWidth: 8}
+  PARAM:
+    description: NVM Parameter
+    addressOffset: 0x8
+    access: read-only
+    resetValue: 0x60000
+    fields:
+      NVMP: {description: NVM Pages, bitOffset: 0, bitWidth: 16}
+      PSZ: {description: Page Size, bitOffset: 16, bitWidth: 3}
+      SEE: {description: SmartEEPROM Supported, bitOffset: 31, bitWidth: 1}
+  STATUS:
+    description: Status
+    addressOffset: 0x12
+    size: 16
+    access: read-only
+    fields:
+      READY: {description: Ready to accept a command, bitOffset: 0, bitWidth: 1}
+      PRM: {description: Power Reduction Mode, bitOffset: 1, bitWidth: 1}
+      LOAD: {description: NVM Page Buffer Active Loading, bitOffset: 2, bitWidth: 1}
+      SUSP: {description: NVM Write Or Erase Operation Is Suspended, bitOffset: 3, bitWidth: 1}
+      AFIRST: {description: BANKA First, bitOffset: 4, bitWidth: 1}
+      BPDIS: {description: Boot Loader Protection Disable, bitOffset: 5, bitWidth: 1}
+      BOOTPROT: {description: Boot Loader Protection Size, bitOffset: 8, bitWidth: 4}
+  ADDR:
+    description: Address
+    addressOffset: 0x14
+    fields:
+      ADDR: {description: NVM Address, bitOffset: 0, bitWidth: 24}
+  RUNLOCK:
+    description: Lock Section
+    addressOffset: 0x18
+    access: read-only
+    fields:
+      RUNLOCK: {description: Region Un-Lock Bits, bitOffset: 0, bitWidth: 32}
+  PBLDATA[%s]:
+    dim: 2
+    dimIncrement: 0x4
+    description: Page Buffer Load Data x
+    addressOffset: 0x1c
+    access: read-only
+    resetValue: 0xffffffff
+    fields:
+      DATA: {description: Page Buffer Data, bitOffset: 0, bitWidth: 32}
+  ECCERR:
+    description: ECC Error Status Register
+    addressOffset: 0x24
+    access: read-only
+    fields:
+      ADDR: {description: Error Address, bitOffset: 0, bitWidth: 24}
+      TYPEL: {description: Low Double-Word Error Type, bitOffset: 28, bitWidth: 2}
+      TYPEH: {description: High Double-Word Error Type, bitOffset: 30, bitWidth: 2}
+  DBGCTRL:
+    description: Debug Control
+    addressOffset: 0x28
+    size: 8
+    fields:
+      ECCDIS: {description: Debugger ECC Read Disable, bitOffset: 0, bitWidth: 1}
+      ECCELOG: {description: Debugger ECC Error Tracking Mode, bitOffset: 1, bitWidth: 1}
+  SEECFG:
+    description: SmartEEPROM Configuration Register
+    addressOffset: 0x2a
+    size: 8
+    fields:
+      WMODE: {description: Write Mode, bitOffset: 0, bitWidth: 1}
+      APRDIS: {description: Automatic Page Reallocation Disable, bitOffset: 1, bitWidth: 1}
+  SEESTAT:
+    description: SmartEEPROM Status Register
+    addressOffset: 0x2c
+    access: read-only
+    fields:
+      ASEES: {description: Active SmartEEPROM Sector, bitOffset: 0, bitWidth: 1}
+      LOAD: {description: Page Buffer Loaded, bitOffset: 1, bitWidth: 1}
+      BUSY: {description: Busy, bitOffset: 2, bitWidth: 1}
+      LOCK: {description: SmartEEPROM Write Access Is Locked, bitOffset: 3, bitWidth: 1}
+      RLOCK: {description: SmartEEPROM Write Access To Register Address Space Is Locked, bitOffset: 4, bitWidth: 1}
+      SBLK: {description: Blocks Number In a Sector, bitOffset: 8, bitWidth: 4}
+      PSZ: {description: SmartEEPROM Page Size, bitOffset: 16, bitWidth: 3}
+CTRLA:
+  WMODE:
+    MAN: [0, Manual Write]
+    ADW: [1, Automatic Double Word Write]
+    AQW: [2, Automatic Quad Word]
+    AP: [3, Automatic Page Write]
+  PRM:
+    SEMIAUTO: [0, NVM block enters low-power mode when entering standby mode. NVM block enters low-power mode when SPRM command is issued. NVM block exits low-power mode upon first access.]
+    FULLAUTO: [1, NVM block enters low-power mode when entering standby mode. NVM block enters low-power mode when SPRM command is issued. NVM block exits low-power mode when system is not in standby mode.]
+    MANUAL: [3, NVM block does not enter low-power mode when entering standby mode. NVM block enters low-power mode when SPRM command is issued. NVM block exits low-power mode upon first access.]
+CTRLB:
+  CMD:
+    EP: [0, "Erase Page - Only supported in the USER and AUX pages."]
+    EB: [1, "Erase Block - Erases the block addressed by the ADDR register, not supported in the user page"]
+    WP: [3, "Write Page - Writes the contents of the page buffer to the page addressed by the ADDR register, not supported in the user page"]
+    WQW: [4, "Write Quad Word - Writes a 128-bit word at the location addressed by the ADDR register."]
+    SWRST: [16, "Software Reset - Power-Cycle the NVM memory and replay the device automatic calibration procedure and resets the module configuration registers"]
+    LR: [17, "Lock Region - Locks the region containing the address location in the ADDR register."]
+    UR: [18, "Unlock Region - Unlocks the region containing the address location in the ADDR register."]
+    SPRM: [19, Sets the power reduction mode.]
+    CPRM: [20, Clears the power reduction mode.]
+    PBC: [21, "Page Buffer Clear - Clears the page buffer."]
+    SSB: [22, Set Security Bit]
+    BKSWRST: [23, "Bank swap and system reset, if SMEE is used also reallocate SMEE data into the opposite BANK"]
+    CELCK: [24, "Chip Erase Lock - DSU.CE command is not available"]
+    CEULCK: [25, "Chip Erase Unlock - DSU.CE command is available"]
+    SBPDIS: [26, "Sets STATUS.BPDIS, Boot loader protection is discarded until CBPDIS is issued or next start-up sequence"]
+    CBPDIS: [27, "Clears STATUS.BPDIS, Boot loader protection is not discarded"]
+    ASEES0: [48, "Activate SmartEEPROM Sector 0, deactivate Sector 1"]
+    ASEES1: [49, "Activate SmartEEPROM Sector 1, deactivate Sector 0"]
+    SEERALOC: [50, Starts SmartEEPROM sector reallocation algorithm]
+    SEEFLUSH: [51, Flush SMEE data when in buffered mode]
+    LSEE: [52, Lock access to SmartEEPROM data from any mean]
+    USEE: [53, Unlock access to SmartEEPROM data]
+    LSEER: [54, Lock access to the SmartEEPROM Register Address Space (above 64KB)]
+    USEER: [55, Unlock access to the SmartEEPROM Register Address Space (above 64KB)]
+  CMDEX:
+    KEY: [165, Execution Key]
+PARAM:
+  PSZ:
+    PSZ_8: [0, "8 bytes"]
+    PSZ_16: [1, "16 bytes"]
+    PSZ_32: [2, "32 bytes"]
+    PSZ_64: [3, "64 bytes"]
+    PSZ_128: [4, "128 bytes"]
+    PSZ_256: [5, "256 bytes"]
+    PSZ_512: [6, "512 bytes"]
+    PSZ_1024: [7, "1024 bytes"]
+  SEE:
+    SMARTEEPROM: [1, SmartEEPROM is supported]
+    NOSMARTEEPROM: [0, No SmartEEPROM support]
+STATUS:
+  BOOTPROT:
+    BOOTPROT_0: [15, "0 kbytes"]
+    BOOTPROT_8: [14, "8 kbytes"]
+    BOOTPROT_16: [13, "16 kbytes"]
+    BOOTPROT_24: [12, "24 kbytes"]
+    BOOTPROT_32: [11, "32 kbytes"]
+    BOOTPROT_40: [10, "40 kbytes"]
+    BOOTPROT_48: [9, "48 kbytes"]
+    BOOTPROT_56: [8, "56 kbytes"]
+    BOOTPROT_64: [7, "64 kbytes"]
+    BOOTPROT_72: [6, "72 kbytes"]
+    BOOTPROT_80: [5, "80 kbytes"]
+    BOOTPROT_88: [4, "88 kbytes"]
+    BOOTPROT_96: [3, "96 kbytes"]
+    BOOTPROT_104: [2, "104 kbytes"]
+    BOOTPROT_112: [1, "112 kbytes"]
+    BOOTPROT_120: [0, "120 kbytes"]
+ECCERR:
+  TYPEL:
+    None: [0, No Error Detected Since Last Read]
+    Single: [1, At Least One Single Error Detected Since last Read]
+    Dual: [2, At Least One Dual Error Detected Since Last Read]
+  TYPEH:
+    None: [0, No Error Detected Since Last Read]
+    Single: [1, At Least One Single Error Detected Since last Read]
+    Dual: [2, At Least One Dual Error Detected Since Last Read]
+SEECFG:
+  WMODE:
+    UNBUFFERED: [0, A NVM write command is issued after each write in the pagebuffer]
+    BUFFERED: [1, A NVM write command is issued when a write to a new page is requested]

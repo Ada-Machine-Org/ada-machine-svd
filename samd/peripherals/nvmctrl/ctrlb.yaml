@@ -1,0 +1,68 @@
+# SPDX-License-Identifier: Apache-2.0
+# Made by tools/import_svd.py. Do not edit: corrections go into patches/.
+_add:
+  CTRLB:
+    description: Control B
+    addressOffset: 0x4
+    fields:
+      RWS: {description: NVM Read Wait States, bitOffset: 1, bitWidth: 4}
+      MANW: {description: Manual Write, bitOffset: 7, bitWidth: 1}
+      SLEEPPRM: {description: Power Reduction Mode during Sleep, bitOffset: 8, bitWidth: 2}
+      READMODE: {description: NVMCTRL Read Mode, bitOffset: 16, bitWidth: 2}
+      CACHEDIS: {description: Cache Disable, bitOffset: 18, bitWidth: 1}
+  INTENCLR:
+    description: Interrupt Enable Clear
+    addressOffset: 0xc
+    size: 8
+    fields:
+      READY: {description: NVM Ready Interrupt Enable, bitOffset: 0, bitWidth: 1, modifiedWriteValues: oneToClear}
+      ERROR: {description: Error Interrupt Enable, bitOffset: 1, bitWidth: 1, modifiedWriteValues: oneToClear}
+  INTENSET:
+    description: Interrupt Enable Set
+    addressOffset: 0x10
+    size: 8
+    fields:
+      READY: {description: NVM Ready Interrupt Enable, bitOffset: 0, bitWidth: 1, modifiedWriteValues: oneToSet}
+      ERROR: {description: Error Interrupt Enable, bitOffset: 1, bitWidth: 1, modifiedWriteValues: oneToSet}
+  INTFLAG:
+    description: Interrupt Flag Status and Clear
+    addressOffset: 0x14
+    size: 8
+    fields:
+      READY: {description: NVM Ready, bitOffset: 0, bitWidth: 1, modifiedWriteValues: oneToClear}
+      ERROR: {description: Error, bitOffset: 1, bitWidth: 1, modifiedWriteValues: oneToClear}
+  STATUS:
+    description: Status
+    addressOffset: 0x18
+    size: 16
+    fields:
+      PRM: {description: Power Reduction Mode, bitOffset: 0, bitWidth: 1}
+      LOAD: {description: NVM Page Buffer Active Loading, bitOffset: 1, bitWidth: 1}
+      PROGE: {description: Programming Error Status, bitOffset: 2, bitWidth: 1}
+      LOCKE: {description: Lock Error Status, bitOffset: 3, bitWidth: 1}
+      NVME: {description: NVM Error, bitOffset: 4, bitWidth: 1}
+      SB: {description: Security Bit Status, bitOffset: 8, bitWidth: 1}
+  ADDR:
+    description: Address
+    addressOffset: 0x1c
+    fields:
+      ADDR: {description: NVM Address, bitOffset: 0, bitWidth: 22}
+  LOCK:
+    description: Lock Section
+    addressOffset: 0x20
+    size: 16
+    fields:
+      LOCK: {description: Region Lock Bits, bitOffset: 0, bitWidth: 16}
+CTRLB:
+  RWS:
+    SINGLE: [0, Single Auto Wait State]
+    HALF: [1, Half Auto Wait State]
+    DUAL: [2, Dual Auto Wait State]
+  SLEEPPRM:
+    WAKEONACCESS: [0, NVM block enters low-power mode when entering sleep.NVM block exits low-power mode upon first access.]
+    WAKEUPINSTANT: [1, NVM block enters low-power mode when entering sleep.NVM block exits low-power mode when exiting sleep.]
+    DISABLED: [3, Auto power reduction disabled.]
+  READMODE:
+    NO_MISS_PENALTY: [0, The NVM Controller (cache system) does not insert wait states on a cache miss. Gives the best system performance.]
+    LOW_POWER: [1, "Reduces power consumption of the cache system, but inserts a wait state each time there is a cache miss. This mode may not be relevant if CPU performance is required, as the application will be stalled and may lead to increase run time."]
+    DETERMINISTIC: [2, "The cache system ensures that a cache hit or miss takes the same amount of time, determined by the number of programmed flash wait states. This mode can be used for real-time applications that require deterministic execution timings."]

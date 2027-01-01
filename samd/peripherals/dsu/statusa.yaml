@@ -1,0 +1,102 @@
+# SPDX-License-Identifier: Apache-2.0
+# Made by tools/import_svd.py. Do not edit: corrections go into patches/.
+_add:
+  STATUSA:
+    description: Status A
+    addressOffset: 0x1
+    size: 8
+    fields:
+      DONE: {description: Done, bitOffset: 0, bitWidth: 1}
+      CRSTEXT: {description: CPU Reset Phase Extension, bitOffset: 1, bitWidth: 1}
+      BERR: {description: Bus Error, bitOffset: 2, bitWidth: 1}
+      FAIL: {description: Failure, bitOffset: 3, bitWidth: 1}
+      PERR: {description: Protection Error, bitOffset: 4, bitWidth: 1}
+  LENGTH:
+    description: Length
+    addressOffset: 0x8
+    fields:
+      LENGTH: {description: Length, bitOffset: 2, bitWidth: 30}
+  DATA:
+    description: Data
+    addressOffset: 0xc
+    fields:
+      DATA: {description: Data, bitOffset: 0, bitWidth: 32}
+  DCC[%s]:
+    dim: 2
+    dimIncrement: 0x4
+    description: Debug Communication Channel n
+    addressOffset: 0x10
+    fields:
+      DATA: {description: Data, bitOffset: 0, bitWidth: 32}
+  END:
+    description: CoreSight ROM Table End
+    addressOffset: 0x1008
+    access: read-only
+    fields:
+      END: {description: End Marker, bitOffset: 0, bitWidth: 32}
+  MEMTYPE:
+    description: CoreSight ROM Table Memory Type
+    addressOffset: 0x1fcc
+    access: read-only
+    fields:
+      SMEMP: {description: System Memory Present, bitOffset: 0, bitWidth: 1}
+  PID0:
+    description: Peripheral Identification 0
+    addressOffset: 0x1fe0
+    access: read-only
+    resetValue: 0xd0
+    fields:
+      PARTNBL: {description: Part Number Low, bitOffset: 0, bitWidth: 8}
+  PID1:
+    description: Peripheral Identification 1
+    addressOffset: 0x1fe4
+    access: read-only
+    resetValue: 0xfc
+    fields:
+      PARTNBH: {description: Part Number High, bitOffset: 0, bitWidth: 4}
+      JEPIDCL: {description: Low part of the JEP-106 Identity Code, bitOffset: 4, bitWidth: 4}
+  PID2:
+    description: Peripheral Identification 2
+    addressOffset: 0x1fe8
+    access: read-only
+    resetValue: 0x9
+    fields:
+      JEPIDCH: {description: JEP-106 Identity Code High, bitOffset: 0, bitWidth: 3}
+      JEPU: {description: JEP-106 Identity Code is used, bitOffset: 3, bitWidth: 1}
+      REVISION: {description: Revision Number, bitOffset: 4, bitWidth: 4}
+  PID3:
+    description: Peripheral Identification 3
+    addressOffset: 0x1fec
+    access: read-only
+    fields:
+      CUSMOD: {description: ARM CUSMOD, bitOffset: 0, bitWidth: 4}
+      REVAND: {description: Revision Number, bitOffset: 4, bitWidth: 4}
+  CID0:
+    description: Component Identification 0
+    addressOffset: 0x1ff0
+    access: read-only
+    resetValue: 0xd
+    fields:
+      PREAMBLEB0: {description: Preamble Byte 0, bitOffset: 0, bitWidth: 8}
+  CID1:
+    description: Component Identification 1
+    addressOffset: 0x1ff4
+    access: read-only
+    resetValue: 0x10
+    fields:
+      PREAMBLE: {description: Preamble, bitOffset: 0, bitWidth: 4}
+      CCLASS: {description: Component Class, bitOffset: 4, bitWidth: 4}
+  CID2:
+    description: Component Identification 2
+    addressOffset: 0x1ff8
+    access: read-only
+    resetValue: 0x5
+    fields:
+      PREAMBLEB2: {description: Preamble Byte 2, bitOffset: 0, bitWidth: 8}
+  CID3:
+    description: Component Identification 3
+    addressOffset: 0x1ffc
+    access: read-only
+    resetValue: 0xb1
+    fields:
+      PREAMBLEB3: {description: Preamble Byte 3, bitOffset: 0, bitWidth: 8}

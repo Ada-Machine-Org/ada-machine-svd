@@ -1,0 +1,199 @@
+# SPDX-License-Identifier: Apache-2.0
+# Made by tools/import_svd.py. Do not edit: corrections go into patches/.
+_add:
+  CTRLA:
+    description: Control A
+    addressOffset: 0x0
+    size: 8
+    fields:
+      SWRST: {description: Software Reset, bitOffset: 0, bitWidth: 1}
+      ENABLE: {description: Enable, bitOffset: 1, bitWidth: 1}
+      CKEN0: {description: Clock Unit 0 Enable, bitOffset: 2, bitWidth: 1}
+      CKEN1: {description: Clock Unit 1 Enable, bitOffset: 3, bitWidth: 1}
+      TXEN: {description: Tx Serializer Enable, bitOffset: 4, bitWidth: 1}
+      RXEN: {description: Rx Serializer Enable, bitOffset: 5, bitWidth: 1}
+  CLKCTRL[%s]:
+    dim: 2
+    dimIncrement: 0x4
+    description: Clock Unit n Control
+    addressOffset: 0x4
+    fields:
+      SLOTSIZE: {description: Slot Size, bitOffset: 0, bitWidth: 2}
+      NBSLOTS: {description: Number of Slots in Frame, bitOffset: 2, bitWidth: 3}
+      FSWIDTH: {description: Frame Sync Width, bitOffset: 5, bitWidth: 2}
+      BITDELAY: {description: Data Delay from Frame Sync, bitOffset: 7, bitWidth: 1}
+      FSSEL: {description: Frame Sync Select, bitOffset: 8, bitWidth: 1}
+      FSINV: {description: Frame Sync Invert, bitOffset: 9, bitWidth: 1}
+      FSOUTINV: {description: Frame Sync Output Invert, bitOffset: 10, bitWidth: 1}
+      SCKSEL: {description: Serial Clock Select, bitOffset: 11, bitWidth: 1}
+      SCKOUTINV: {description: Serial Clock Output Invert, bitOffset: 12, bitWidth: 1}
+      MCKSEL: {description: Master Clock Select, bitOffset: 13, bitWidth: 1}
+      MCKEN: {description: Master Clock Enable, bitOffset: 14, bitWidth: 1}
+      MCKOUTINV: {description: Master Clock Output Invert, bitOffset: 15, bitWidth: 1}
+      MCKDIV: {description: Master Clock Division Factor, bitOffset: 16, bitWidth: 6}
+      MCKOUTDIV: {description: Master Clock Output Division Factor, bitOffset: 24, bitWidth: 6}
+  SYNCBUSY:
+    description: Synchronization Status
+    addressOffset: 0x18
+    size: 16
+    access: read-only
+    fields:
+      SWRST: {description: Software Reset Synchronization Status, bitOffset: 0, bitWidth: 1}
+      ENABLE: {description: Enable Synchronization Status, bitOffset: 1, bitWidth: 1}
+      CKEN0: {description: Clock Unit 0 Enable Synchronization Status, bitOffset: 2, bitWidth: 1}
+      CKEN1: {description: Clock Unit 1 Enable Synchronization Status, bitOffset: 3, bitWidth: 1}
+      TXEN: {description: Tx Serializer Enable Synchronization Status, bitOffset: 4, bitWidth: 1}
+      RXEN: {description: Rx Serializer Enable Synchronization Status, bitOffset: 5, bitWidth: 1}
+      TXDATA: {description: Tx Data Synchronization Status, bitOffset: 8, bitWidth: 1}
+      RXDATA: {description: Rx Data Synchronization Status, bitOffset: 9, bitWidth: 1}
+  TXCTRL:
+    description: Tx Serializer Control
+    addressOffset: 0x20
+    fields:
+      TXDEFAULT: {description: Line Default Line when Slot Disabled, bitOffset: 2, bitWidth: 2}
+      TXSAME: {description: Transmit Data when Underrun, bitOffset: 4, bitWidth: 1}
+      SLOTADJ: {description: Data Slot Formatting Adjust, bitOffset: 7, bitWidth: 1}
+      DATASIZE: {description: Data Word Size, bitOffset: 8, bitWidth: 3}
+      WORDADJ: {description: Data Word Formatting Adjust, bitOffset: 12, bitWidth: 1}
+      EXTEND: {description: Data Formatting Bit Extension, bitOffset: 13, bitWidth: 2}
+      BITREV: {description: Data Formatting Bit Reverse, bitOffset: 15, bitWidth: 1}
+      SLOTDIS0: {description: Slot 0 Disabled for this Serializer, bitOffset: 16, bitWidth: 1}
+      SLOTDIS1: {description: Slot 1 Disabled for this Serializer, bitOffset: 17, bitWidth: 1}
+      SLOTDIS2: {description: Slot 2 Disabled for this Serializer, bitOffset: 18, bitWidth: 1}
+      SLOTDIS3: {description: Slot 3 Disabled for this Serializer, bitOffset: 19, bitWidth: 1}
+      SLOTDIS4: {description: Slot 4 Disabled for this Serializer, bitOffset: 20, bitWidth: 1}
+      SLOTDIS5: {description: Slot 5 Disabled for this Serializer, bitOffset: 21, bitWidth: 1}
+      SLOTDIS6: {description: Slot 6 Disabled for this Serializer, bitOffset: 22, bitWidth: 1}
+      SLOTDIS7: {description: Slot 7 Disabled for this Serializer, bitOffset: 23, bitWidth: 1}
+      MONO: {description: Mono Mode, bitOffset: 24, bitWidth: 1}
+      DMA: {description: Single or Multiple DMA Channels, bitOffset: 25, bitWidth: 1}
+  RXCTRL:
+    description: Rx Serializer Control
+    addressOffset: 0x24
+    fields:
+      SERMODE: {description: Serializer Mode, bitOffset: 0, bitWidth: 2}
+      CLKSEL: {description: Clock Unit Selection, bitOffset: 5, bitWidth: 1}
+      SLOTADJ: {description: Data Slot Formatting Adjust, bitOffset: 7, bitWidth: 1}
+      DATASIZE: {description: Data Word Size, bitOffset: 8, bitWidth: 3}
+      WORDADJ: {description: Data Word Formatting Adjust, bitOffset: 12, bitWidth: 1}
+      EXTEND: {description: Data Formatting Bit Extension, bitOffset: 13, bitWidth: 2}
+      BITREV: {description: Data Formatting Bit Reverse, bitOffset: 15, bitWidth: 1}
+      SLOTDIS0: {description: Slot 0 Disabled for this Serializer, bitOffset: 16, bitWidth: 1}
+      SLOTDIS1: {description: Slot 1 Disabled for this Serializer, bitOffset: 17, bitWidth: 1}
+      SLOTDIS2: {description: Slot 2 Disabled for this Serializer, bitOffset: 18, bitWidth: 1}
+      SLOTDIS3: {description: Slot 3 Disabled for this Serializer, bitOffset: 19, bitWidth: 1}
+      SLOTDIS4: {description: Slot 4 Disabled for this Serializer, bitOffset: 20, bitWidth: 1}
+      SLOTDIS5: {description: Slot 5 Disabled for this Serializer, bitOffset: 21, bitWidth: 1}
+      SLOTDIS6: {description: Slot 6 Disabled for this Serializer, bitOffset: 22, bitWidth: 1}
+      SLOTDIS7: {description: Slot 7 Disabled for this Serializer, bitOffset: 23, bitWidth: 1}
+      MONO: {description: Mono Mode, bitOffset: 24, bitWidth: 1}
+      DMA: {description: Single or Multiple DMA Channels, bitOffset: 25, bitWidth: 1}
+      RXLOOP: {description: Loop-back Test Mode, bitOffset: 26, bitWidth: 1}
+  TXDATA:
+    description: Tx Data
+    addressOffset: 0x30
+    access: write-only
+    fields:
+      DATA: {description: Sample Data, bitOffset: 0, bitWidth: 32}
+  RXDATA:
+    description: Rx Data
+    addressOffset: 0x34
+    access: read-only
+    fields:
+      DATA: {description: Sample Data, bitOffset: 0, bitWidth: 32}
+"CLKCTRL[[]%s]":
+  SLOTSIZE:
+    SLOTSIZE_8: [0, "8-bit Slot for Clock Unit n"]
+    SLOTSIZE_16: [1, "16-bit Slot for Clock Unit n"]
+    SLOTSIZE_24: [2, "24-bit Slot for Clock Unit n"]
+    SLOTSIZE_32: [3, "32-bit Slot for Clock Unit n"]
+  FSWIDTH:
+    SLOT: [0, Frame Sync Pulse is 1 Slot wide (default for I2S protocol)]
+    HALF: [1, Frame Sync Pulse is half a Frame wide]
+    BIT: [2, Frame Sync Pulse is 1 Bit wide]
+    BURST: [3, "Clock Unit n operates in Burst mode, with a 1-bit wide Frame Sync pulse per Data sample, only when Data transfer is requested"]
+  BITDELAY:
+    LJ: [0, Left Justified (0 Bit Delay)]
+    I2S: [1, I2S (1 Bit Delay)]
+  FSSEL:
+    SCKDIV: [0, Divided Serial Clock n is used as Frame Sync n source]
+    FSPIN: [1, FSn input pin is used as Frame Sync n source]
+  SCKSEL:
+    MCKDIV: [0, Divided Master Clock n is used as Serial Clock n source]
+    SCKPIN: [1, SCKn input pin is used as Serial Clock n source]
+  MCKSEL:
+    GCLK: [0, GCLK_I2S_n is used as Master Clock n source]
+    MCKPIN: [1, MCKn input pin is used as Master Clock n source]
+TXCTRL:
+  TXDEFAULT:
+    ZERO: [0, Output Default Value is 0]
+    ONE: [1, Output Default Value is 1]
+    HIZ: [3, Output Default Value is high impedance]
+  TXSAME:
+    ZERO: [0, Zero data transmitted in case of underrun]
+    SAME: [1, Last data transmitted in case of underrun]
+  SLOTADJ:
+    RIGHT: [0, Data is right adjusted in slot]
+    LEFT: [1, Data is left adjusted in slot]
+  DATASIZE:
+    DATASIZE_32: [0, "32 bits"]
+    DATASIZE_24: [1, "24 bits"]
+    DATASIZE_20: [2, "20 bits"]
+    DATASIZE_18: [3, "18 bits"]
+    DATASIZE_16: [4, "16 bits"]
+    DATASIZE_16C: [5, "16 bits compact stereo"]
+    DATASIZE_8: [6, "8 bits"]
+    DATASIZE_8C: [7, "8 bits compact stereo"]
+  WORDADJ:
+    RIGHT: [0, Data is right adjusted in word]
+    LEFT: [1, Data is left adjusted in word]
+  EXTEND:
+    ZERO: [0, Extend with zeroes]
+    ONE: [1, Extend with ones]
+    MSBIT: [2, Extend with Most Significant Bit]
+    LSBIT: [3, Extend with Least Significant Bit]
+  BITREV:
+    MSBIT: [0, Transfer Data Most Significant Bit (MSB) first (default for I2S protocol)]
+    LSBIT: [1, Transfer Data Least Significant Bit (LSB) first]
+  MONO:
+    STEREO: [0, Normal mode]
+    MONO: [1, Left channel data is duplicated to right channel]
+  DMA:
+    SINGLE: [0, Single DMA channel]
+    MULTIPLE: [1, One DMA channel per data channel]
+RXCTRL:
+  SERMODE:
+    RX: [0, Receive]
+    PDM2: [2, Receive one PDM data on each serial clock edge]
+  CLKSEL:
+    CLK0: [0, Use Clock Unit 0]
+    CLK1: [1, Use Clock Unit 1]
+  SLOTADJ:
+    RIGHT: [0, Data is right adjusted in slot]
+    LEFT: [1, Data is left adjusted in slot]
+  DATASIZE:
+    DATASIZE_32: [0, "32 bits"]
+    DATASIZE_24: [1, "24 bits"]
+    DATASIZE_20: [2, "20 bits"]
+    DATASIZE_18: [3, "18 bits"]
+    DATASIZE_16: [4, "16 bits"]
+    DATASIZE_16C: [5, "16 bits compact stereo"]
+    DATASIZE_8: [6, "8 bits"]
+    DATASIZE_8C: [7, "8 bits compact stereo"]
+  WORDADJ:
+    RIGHT: [0, Data is right adjusted in word]
+    LEFT: [1, Data is left adjusted in word]
+  EXTEND:
+    ZERO: [0, Extend with zeroes]
+    ONE: [1, Extend with ones]
+    MSBIT: [2, Extend with Most Significant Bit]
+    LSBIT: [3, Extend with Least Significant Bit]
+  BITREV:
+    MSBIT: [0, Transfer Data Most Significant Bit (MSB) first (default for I2S protocol)]
+    LSBIT: [1, Transfer Data Least Significant Bit (LSB) first]
+  MONO:
+    STEREO: [0, Normal mode]
+    MONO: [1, Left channel data is duplicated to right channel]
+  DMA:
+    SINGLE: [0, Single DMA channel]
+    MULTIPLE: [1, One DMA channel per data channel]

@@ -1,0 +1,255 @@
+# SPDX-License-Identifier: Apache-2.0
+# Made by tools/import_svd.py. Do not edit: corrections go into patches/.
+_svd: ../device.svd
+_modify:
+  name: ATSAMD21E18A
+  series: SAMD21
+  version: "0"
+  description: Microchip ATSAMD21E18A Microcontroller
+  cpu: {name: "CM0+", revision: r0p0, endian: little, mpuPresent: false, fpuPresent: false, vtorPresent: true, nvicPrioBits: 2, vendorSystickConfig: false, deviceNumInterrupts: 28}
+_add:
+  AC:
+    description: Analog Comparators
+    groupName: AC
+    baseAddress: 0x42004400
+    addressBlock: {offset: 0x0, size: 0x22, usage: registers}
+    interrupts:
+      AC: {description: Analog Comparators, value: 24}
+  ADC:
+    description: Analog Digital Converter
+    groupName: ADC
+    baseAddress: 0x42004000
+    addressBlock: {offset: 0x0, size: 0x2b, usage: registers}
+    interrupts:
+      ADC: {description: Analog-to-Digital Converter, value: 23}
+  DAC:
+    description: Digital Analog Converter
+    groupName: DAC
+    baseAddress: 0x42004800
+    addressBlock: {offset: 0x0, size: 0xe, usage: registers}
+    interrupts:
+      DAC: {description: Digital-to-Analog Converter, value: 25}
+  DMAC:
+    description: Direct Memory Access Controller
+    groupName: DMAC
+    baseAddress: 0x41004800
+    addressBlock: {offset: 0x0, size: 0x50, usage: registers}
+    interrupts:
+      DMAC: {description: Direct Memory Controller, value: 6}
+  DSU: {description: Device Service Unit, groupName: DSU, baseAddress: 0x41002000, addressBlock: {offset: 0x0, size: 0x2000, usage: registers}}
+  EIC:
+    description: External Interrupt Controller
+    groupName: EIC
+    baseAddress: 0x40001800
+    addressBlock: {offset: 0x0, size: 0x20, usage: registers}
+    interrupts:
+      EIC: {description: External Interrupt Controller, value: 4}
+  EVSYS:
+    description: Event System Interface
+    groupName: EVSYS
+    baseAddress: 0x42000400
+    addressBlock: {offset: 0x0, size: 0x1c, usage: registers}
+    interrupts:
+      EVSYS: {description: Event Systems, value: 8}
+  GCLK: {description: Generic Clock Generator, groupName: GCLK, baseAddress: 0x40000c00, addressBlock: {offset: 0x0, size: 0xc, usage: registers}}
+  SBMATRIX: {description: HSB Matrix, groupName: HMATRIXB, baseAddress: 0x41007000, addressBlock: {offset: 0x0, size: 0x150, usage: registers}}
+  I2S:
+    description: Inter-IC Sound Interface
+    groupName: I2S
+    baseAddress: 0x42005000
+    addressBlock: {offset: 0x0, size: 0x38, usage: registers}
+    interrupts:
+      I2S: {description: Inter-IC Sound Controller, value: 27}
+  MTB: {description: "Cortex-M0+ Micro-Trace Buffer", groupName: MTB, baseAddress: 0x41006000, addressBlock: {offset: 0x0, size: 0x1000, usage: registers}}
+  NVMCTRL:
+    description: Non-Volatile Memory Controller
+    groupName: NVMCTRL
+    baseAddress: 0x41004000
+    addressBlock: {offset: 0x0, size: 0x22, usage: registers}
+    interrupts:
+      NVMCTRL: {description: Non-Volatile Memory Controller, value: 5}
+  PAC0: {description: Peripheral Access Controller, groupName: PAC, baseAddress: 0x40000000, addressBlock: {offset: 0x0, size: 0x8, usage: registers}}
+  PAC1: {groupName: PAC, derivedFrom: PAC0, baseAddress: 0x41000000}
+  PAC2: {groupName: PAC, derivedFrom: PAC0, baseAddress: 0x42000000}
+  PM:
+    description: Power Manager
+    groupName: PM
+    baseAddress: 0x40000400
+    addressBlock: {offset: 0x0, size: 0x39, usage: registers}
+    interrupts:
+      PM: {description: Power Manager, value: 0}
+  PORT: {description: Port Module, groupName: PORT, baseAddress: 0x41004400, addressBlock: {offset: 0x0, size: 0x80, usage: registers}}
+  PORT_IOBUS: {groupName: PORT, derivedFrom: PORT, baseAddress: 0x60000000}
+  RTC:
+    description: Real-Time Counter
+    groupName: RTC
+    baseAddress: 0x40001400
+    addressBlock: {offset: 0x0, size: 0x1d, usage: registers}
+    interrupts:
+      RTC: {description: Real Time Counter, value: 3}
+  SERCOM0:
+    description: Serial Communication Interface
+    groupName: SERCOM
+    baseAddress: 0x42000800
+    addressBlock: {offset: 0x0, size: 0x31, usage: registers}
+    interrupts:
+      SERCOM0: {description: Serial Communication Interface 0, value: 9}
+  SERCOM1:
+    groupName: SERCOM
+    derivedFrom: SERCOM0
+    baseAddress: 0x42000c00
+    interrupts:
+      SERCOM1: {description: Serial Communication Interface 1, value: 10}
+  SERCOM2:
+    groupName: SERCOM
+    derivedFrom: SERCOM0
+    baseAddress: 0x42001000
+    interrupts:
+      SERCOM2: {description: Serial Communication Interface 2, value: 11}
+  SERCOM3:
+    groupName: SERCOM
+    derivedFrom: SERCOM0
+    baseAddress: 0x42001400
+    interrupts:
+      SERCOM3: {description: Serial Communication Interface 3, value: 12}
+  SYSCTRL:
+    description: System Control
+    groupName: SYSCTRL
+    baseAddress: 0x40000800
+    addressBlock: {offset: 0x0, size: 0x51, usage: registers}
+    interrupts:
+      SYSCTRL: {description: System Controller, value: 1}
+  TC3:
+    description: Basic Timer Counter
+    groupName: TC
+    baseAddress: 0x42002c00
+    addressBlock: {offset: 0x0, size: 0x20, usage: registers}
+    interrupts:
+      TC3: {description: Timer/Counter 3, value: 18}
+  TC4:
+    groupName: TC
+    derivedFrom: TC3
+    baseAddress: 0x42003000
+    interrupts:
+      TC4: {description: Timer/Counter 4, value: 19}
+  TC5:
+    groupName: TC
+    derivedFrom: TC3
+    baseAddress: 0x42003400
+    interrupts:
+      TC5: {description: Timer/Counter 5, value: 20}
+  TCC0:
+    description: Timer Counter Control
+    groupName: TCC
+    baseAddress: 0x42002000
+    addressBlock: {offset: 0x0, size: 0x80, usage: registers}
+    interrupts:
+      TCC0: {description: Timer/Counter for Control Applications 0, value: 15}
+  TCC1:
+    groupName: TCC
+    derivedFrom: TCC0
+    baseAddress: 0x42002400
+    interrupts:
+      TCC1: {description: Timer/Counter for Control Applications 1, value: 16}
+  TCC2:
+    groupName: TCC
+    derivedFrom: TCC0
+    baseAddress: 0x42002800
+    interrupts:
+      TCC2: {description: Timer/Counter for Control Applications 2, value: 17}
+  USB:
+    description: Universal Serial Bus
+    groupName: USB
+    baseAddress: 0x41005000
+    addressBlock: {offset: 0x0, size: 0x200, usage: registers}
+    interrupts:
+      USB: {description: Universal Serial Bus, value: 7}
+  WDT:
+    description: Watchdog Timer
+    groupName: WDT
+    baseAddress: 0x40001000
+    addressBlock: {offset: 0x0, size: 0x9, usage: registers}
+    interrupts:
+      WDT: {description: Watchdog Timer, value: 2}
+AC:
+  _include:
+    - ../peripherals/ac/ctrla.yaml
+    - ../peripherals/ac/ctrlb.yaml
+    - ../peripherals/ac/intenclr.yaml
+ADC:
+  _include:
+    - ../peripherals/adc/ctrla.yaml
+DAC:
+  _include:
+    - ../peripherals/dac/ctrla.yaml
+DMAC:
+  _include:
+    - ../peripherals/dmac/ctrl.yaml
+    - ../peripherals/dmac/crcctrl.yaml
+    - ../peripherals/dmac/crcdatain.yaml
+DSU:
+  _include:
+    - ../peripherals/dsu/ctrl.yaml
+    - ../peripherals/dsu/statusa.yaml
+    - ../peripherals/dsu/entry0.yaml
+    - ../peripherals/dsu/did-atsamd21e18a.yaml
+EIC:
+  _include:
+    - ../peripherals/eic/ctrl.yaml
+EVSYS:
+  _include:
+    - ../peripherals/evsys/ctrl.yaml
+    - ../peripherals/evsys/user.yaml
+GCLK:
+  _include:
+    - ../peripherals/gclk/ctrl.yaml
+    - ../peripherals/gclk/genctrl.yaml
+SBMATRIX:
+  _include:
+    - ../peripherals/hmatrixb/prs.yaml
+    - ../peripherals/hmatrixb/sfr.yaml
+I2S:
+  _include:
+    - ../peripherals/i2s/ctrla.yaml
+    - ../peripherals/i2s/intenclr.yaml
+MTB:
+  _include:
+    - ../peripherals/mtb/position.yaml
+NVMCTRL:
+  _include:
+    - ../peripherals/nvmctrl/ctrla.yaml
+    - ../peripherals/nvmctrl/ctrlb.yaml
+PAC0:
+  _include:
+    - ../peripherals/pac/wpclr.yaml
+PM:
+  _include:
+    - ../peripherals/pm/ctrl.yaml
+    - ../peripherals/pm/apbcmask.yaml
+PORT:
+  _include:
+    - ../peripherals/port/group.yaml
+RTC:
+  _include:
+    - ../peripherals/rtc/mode0.yaml
+SERCOM0:
+  _include:
+    - ../peripherals/sercom/i2cm.yaml
+SYSCTRL:
+  _include:
+    - ../peripherals/sysctrl/intenclr.yaml
+TC3:
+  _include:
+    - ../peripherals/tc/count8.yaml
+TCC0:
+  _include:
+    - ../peripherals/tcc/ctrla.yaml
+    - ../peripherals/tcc/wexctrl.yaml
+USB:
+  _include:
+    - ../peripherals/usb/device.yaml
+    - ../peripherals/usb/host.yaml
+WDT:
+  _include:
+    - ../peripherals/wdt/ctrl.yaml
+    - ../peripherals/wdt/intenclr.yaml

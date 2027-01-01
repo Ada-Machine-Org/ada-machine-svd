@@ -1,0 +1,63 @@
+# SPDX-License-Identifier: Apache-2.0
+# Made by tools/import_svd.py. Do not edit: corrections go into patches/.
+_add:
+  WRCTRL:
+    description: Write control
+    addressOffset: 0x0
+    fields:
+      PERID: {description: Peripheral identifier, bitOffset: 0, bitWidth: 16}
+      KEY: {description: Peripheral access control key, bitOffset: 16, bitWidth: 8}
+  EVCTRL:
+    description: Event control
+    addressOffset: 0x4
+    size: 8
+    fields:
+      ERREO: {description: Peripheral acess error event output, bitOffset: 0, bitWidth: 1}
+  STATUSA:
+    description: "Peripheral write protection status - Bridge A"
+    addressOffset: 0x34
+    access: read-only
+    resetValue: 0x10000
+    fields:
+      PAC: {description: PAC APB Protect Enable, bitOffset: 0, bitWidth: 1}
+      PM: {description: PM APB Protect Enable, bitOffset: 1, bitWidth: 1}
+      MCLK: {description: MCLK APB Protect Enable, bitOffset: 2, bitWidth: 1}
+      RSTC: {description: RSTC APB Protect Enable, bitOffset: 3, bitWidth: 1}
+      OSCCTRL: {description: OSCCTRL APB Protect Enable, bitOffset: 4, bitWidth: 1}
+      OSC32KCTRL: {description: OSC32KCTRL APB Protect Enable, bitOffset: 5, bitWidth: 1}
+      SUPC: {description: SUPC APB Protect Enable, bitOffset: 6, bitWidth: 1}
+      GCLK: {description: GCLK APB Protect Enable, bitOffset: 7, bitWidth: 1}
+      WDT: {description: WDT APB Protect Enable, bitOffset: 8, bitWidth: 1}
+      RTC: {description: RTC APB Protect Enable, bitOffset: 9, bitWidth: 1}
+      EIC: {description: EIC APB Protect Enable, bitOffset: 10, bitWidth: 1}
+      FREQM: {description: FREQM APB Protect Enable, bitOffset: 11, bitWidth: 1}
+      SERCOM0: {description: SERCOM0 APB Protect Enable, bitOffset: 12, bitWidth: 1}
+      SERCOM1: {description: SERCOM1 APB Protect Enable, bitOffset: 13, bitWidth: 1}
+      TC0: {description: TC0 APB Protect Enable, bitOffset: 14, bitWidth: 1}
+      TC1: {description: TC1 APB Protect Enable, bitOffset: 15, bitWidth: 1}
+  STATUSB:
+    description: "Peripheral write protection status - Bridge B"
+    addressOffset: 0x38
+    access: read-only
+    resetValue: 0x2
+    fields:
+      USB: {description: USB APB Protect Enable, bitOffset: 0, bitWidth: 1}
+      DSU: {description: DSU APB Protect Enable, bitOffset: 1, bitWidth: 1}
+      NVMCTRL: {description: NVMCTRL APB Protect Enable, bitOffset: 2, bitWidth: 1}
+      CMCC: {description: CMCC APB Protect Enable, bitOffset: 3, bitWidth: 1}
+      PORT: {description: PORT APB Protect Enable, bitOffset: 4, bitWidth: 1}
+      DMAC: {description: DMAC APB Protect Enable, bitOffset: 5, bitWidth: 1}
+      EVSYS: {description: EVSYS APB Protect Enable, bitOffset: 7, bitWidth: 1}
+      SERCOM2: {description: SERCOM2 APB Protect Enable, bitOffset: 9, bitWidth: 1}
+      SERCOM3: {description: SERCOM3 APB Protect Enable, bitOffset: 10, bitWidth: 1}
+      TCC0: {description: TCC0 APB Protect Enable, bitOffset: 11, bitWidth: 1}
+      TCC1: {description: TCC1 APB Protect Enable, bitOffset: 12, bitWidth: 1}
+      TC2: {description: TC2 APB Protect Enable, bitOffset: 13, bitWidth: 1}
+      TC3: {description: TC3 APB Protect Enable, bitOffset: 14, bitWidth: 1}
+      RAMECC: {description: RAMECC APB Protect Enable, bitOffset: 16, bitWidth: 1}
+WRCTRL:
+  KEY:
+    "OFF": [0, No action]
+    CLR: [1, Clear protection]
+    SET: [2, Set protection]
+    SETLCK: [3, Set and lock protection]

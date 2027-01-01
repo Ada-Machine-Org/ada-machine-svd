@@ -1,0 +1,44 @@
+# SPDX-License-Identifier: Apache-2.0
+# source: samd21[abd]/include/component/fuses.h and samd21g18a.h in the SAMD21_DFP 3.9.287 of Microchip:
+#   FUSES_OTP4_WORD_0 to 2 at OTP4_FUSES_REGS. The SVDs have none of the calibration values.
+#   They are different in each chip, so there is no reset value.
+# status: unverified
+# owner: Ada-Machine-Org
+# devices: atsamd21*
+_add:
+  OTP4:
+    description: Calibration values of the factory
+    groupName: OTP4
+    baseAddress: 0x00806020
+    addressBlock: {offset: 0x0, size: 0xC, usage: registers}
+    registers:
+      WORD_0:
+        description: OTP4 Page Word 0
+        addressOffset: 0x0
+        size: 32
+        access: read-only
+        resetMask: 0x0
+        fields:
+          ADC_LINEARITY_0: {description: "ADC Linearity bits 4:0", bitOffset: 27, bitWidth: 5}
+      WORD_1:
+        description: OTP4 Page Word 1
+        addressOffset: 0x4
+        size: 32
+        access: read-only
+        resetMask: 0x0
+        fields:
+          ADC_LINEARITY_1: {description: "ADC Linearity bits 7:5", bitOffset: 0, bitWidth: 3}
+          ADC_BIASCAL: {description: ADC Bias Calibration, bitOffset: 3, bitWidth: 3}
+          OSC32K_CAL: {description: OSC32K Calibration, bitOffset: 6, bitWidth: 7}
+          USB_TRANSN: {description: USB pad Transn calibration, bitOffset: 13, bitWidth: 5}
+          USB_TRANSP: {description: USB pad Transp calibration, bitOffset: 18, bitWidth: 5}
+          USB_TRIM: {description: USB pad Trim calibration, bitOffset: 23, bitWidth: 3}
+          DFLL48M_COARSE_CAL: {description: DFLL48M Coarse Calibration, bitOffset: 26, bitWidth: 6}
+      WORD_2:
+        description: OTP4 Page Word 2
+        addressOffset: 0x8
+        size: 32
+        access: read-only
+        resetMask: 0x0
+        fields:
+          DFLL48M_FINE_CAL: {description: DFLL48M Fine Calibration, bitOffset: 0, bitWidth: 10}

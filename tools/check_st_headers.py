@@ -20,7 +20,6 @@ code is 1 if one is not in stm32/differences.txt, or if one there no longer exis
 import bisect
 import collections
 import functools
-import os
 import re
 import sys
 
@@ -312,34 +311,17 @@ def compare(dev, cmsis, directory):
     return list(dict.fromkeys(out)), counts
 
 
-def report(found, path, counted):
-    """Print the differences that are not in the file, and those in it that are gone. found: (difference, device)"""
-    known = set()
-    if os.path.exists(path):
-        with open(path, encoding='utf-8') as f:
-            for l in f:
-                if l.strip() and l[0] != '#':
-                    what, _, chips = l.strip().rpartition(': ')
-                    known |= {(what, c) for c in chips.split()}
-    for before, what in ('', found - known), ('no longer: ', known - found):
-        chips = collections.defaultdict(list)
-        for l, dev in sorted(what):
-            chips[l].append(dev)
-        for l, devs in chips.items():
-            print(f'{before}{l}: {" ".join(devs)}')
-    print(f'{counted} that both know: {len(found)} differences, {len(found - known)} of them new', file=sys.stderr)
-    return bool(found ^ known)
-
-
 def main():
     if len(sys.argv) != 3:
         sys.exit(__doc__)
     found, counts = set(), collections.Counter()
-    for dev in sorted(svd.Family(f'{svd.ROOT}/stm32').devices):
+    devices = sorted(svd.Family(f'{svd.ROOT}/stm32').devices)
+    for dev in devices:
         out, more = compare(dev, *sys.argv[1:])
         found |= {(x, dev) for x in out}
         counts.update(more)
-    return report(found, KNOWN, f'{counts["registers"]} registers, {counts["with fields"]} with fields')
+    print(f'{counts["registers"]} registers, {counts["with fields"]} with fields that both know', file=sys.stderr)
+    return vendor.report(KNOWN, found, devices)
 
 
 if __name__ == '__main__':

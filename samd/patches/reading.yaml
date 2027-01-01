@@ -1,0 +1,33 @@
+# SPDX-License-Identifier: Apache-2.0
+# source: samd21/hpl/sercom/hpl_sercom.c and samd51/hpl/sercom/hpl_sercom.c in the ASF4 of Atmel,
+#   https://github.com/adafruit/asf4 at d270f79aa16dd8fd4ae3b6c14544283dcb992e9c: the handlers of the interrupts
+#   only read DATA, and never clear RXC. That the same goes for RESRDY of the ADC and that reading CC clears the
+#   flag of a capture, and reading DCC clears DCCD of the DSU, is general knowledge about these chips. The SVDs had
+#   no readAction, so SPARK could take a read for one without effect.
+# status: unverified
+# owner: Ada-Machine-Org
+# devices: atsam*
+SERCOM0:
+  _clusters:
+    "I2C[MS],SPI[MS],USART_*":
+      DATA:
+        _modify:
+          DATA: {readAction: modifyExternal}
+"ADC,ADC0":
+  RESULT:
+    _modify:
+      RESULT: {readAction: modifyExternal}
+DSU:
+  "DCC*":
+    _modify:
+      DATA: {readAction: modifyExternal}
+"TC0,TC3":
+  _clusters:
+    "COUNT*":
+      "CC[[]*":
+        _modify:
+          CC: {readAction: modifyExternal}
+TCC0:
+  "CC[[]*,CC_DITH*":
+    _modify:
+      "*": {readAction: modifyExternal}

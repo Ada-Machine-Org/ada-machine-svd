@@ -1,0 +1,379 @@
+# SPDX-License-Identifier: Apache-2.0
+# Made by tools/import_svd.py. Do not edit: corrections go into patches/.
+_add:
+  _clusters:
+    MODE0:
+      description: "32-bit Counter with Single 32-bit Compare"
+      addressOffset: 0x0
+      registers:
+        CTRL:
+          description: MODE0 Control
+          addressOffset: 0x0
+          size: 16
+          fields:
+            SWRST: {description: Software Reset, bitOffset: 0, bitWidth: 1}
+            ENABLE: {description: Enable, bitOffset: 1, bitWidth: 1}
+            MODE: {description: Operating Mode, bitOffset: 2, bitWidth: 2}
+            MATCHCLR: {description: Clear on Match, bitOffset: 7, bitWidth: 1}
+            PRESCALER: {description: Prescaler, bitOffset: 8, bitWidth: 4}
+        READREQ:
+          description: Read Request
+          addressOffset: 0x2
+          size: 16
+          resetValue: 0x10
+          fields:
+            ADDR: {description: Address, bitOffset: 0, bitWidth: 6}
+            RCONT: {description: Read Continuously, bitOffset: 14, bitWidth: 1}
+            RREQ: {description: Read Request, bitOffset: 15, bitWidth: 1}
+        EVCTRL:
+          description: MODE0 Event Control
+          addressOffset: 0x4
+          size: 16
+          fields:
+            PEREO0: {description: Periodic Interval 0 Event Output Enable, bitOffset: 0, bitWidth: 1}
+            PEREO1: {description: Periodic Interval 1 Event Output Enable, bitOffset: 1, bitWidth: 1}
+            PEREO2: {description: Periodic Interval 2 Event Output Enable, bitOffset: 2, bitWidth: 1}
+            PEREO3: {description: Periodic Interval 3 Event Output Enable, bitOffset: 3, bitWidth: 1}
+            PEREO4: {description: Periodic Interval 4 Event Output Enable, bitOffset: 4, bitWidth: 1}
+            PEREO5: {description: Periodic Interval 5 Event Output Enable, bitOffset: 5, bitWidth: 1}
+            PEREO6: {description: Periodic Interval 6 Event Output Enable, bitOffset: 6, bitWidth: 1}
+            PEREO7: {description: Periodic Interval 7 Event Output Enable, bitOffset: 7, bitWidth: 1}
+            CMPEO0: {description: Compare 0 Event Output Enable, bitOffset: 8, bitWidth: 1}
+            OVFEO: {description: Overflow Event Output Enable, bitOffset: 15, bitWidth: 1}
+        INTENCLR:
+          description: MODE0 Interrupt Enable Clear
+          addressOffset: 0x6
+          size: 8
+          fields:
+            CMP0: {description: Compare 0 Interrupt Enable, bitOffset: 0, bitWidth: 1, modifiedWriteValues: oneToClear}
+            SYNCRDY: {description: Synchronization Ready Interrupt Enable, bitOffset: 6, bitWidth: 1, modifiedWriteValues: oneToClear}
+            OVF: {description: Overflow Interrupt Enable, bitOffset: 7, bitWidth: 1, modifiedWriteValues: oneToClear}
+        INTENSET:
+          description: MODE0 Interrupt Enable Set
+          addressOffset: 0x7
+          size: 8
+          fields:
+            CMP0: {description: Compare 0 Interrupt Enable, bitOffset: 0, bitWidth: 1, modifiedWriteValues: oneToSet}
+            SYNCRDY: {description: Synchronization Ready Interrupt Enable, bitOffset: 6, bitWidth: 1, modifiedWriteValues: oneToSet}
+            OVF: {description: Overflow Interrupt Enable, bitOffset: 7, bitWidth: 1, modifiedWriteValues: oneToSet}
+        INTFLAG:
+          description: MODE0 Interrupt Flag Status and Clear
+          addressOffset: 0x8
+          size: 8
+          fields:
+            CMP0: {description: Compare 0, bitOffset: 0, bitWidth: 1, modifiedWriteValues: oneToClear}
+            SYNCRDY: {description: Synchronization Ready, bitOffset: 6, bitWidth: 1, modifiedWriteValues: oneToClear}
+            OVF: {description: Overflow, bitOffset: 7, bitWidth: 1, modifiedWriteValues: oneToClear}
+        STATUS:
+          description: Status
+          addressOffset: 0xa
+          size: 8
+          fields:
+            SYNCBUSY: {description: Synchronization Busy, bitOffset: 7, bitWidth: 1}
+        DBGCTRL:
+          description: Debug Control
+          addressOffset: 0xb
+          size: 8
+          fields:
+            DBGRUN: {description: Run During Debug, bitOffset: 0, bitWidth: 1}
+        FREQCORR:
+          description: Frequency Correction
+          addressOffset: 0xc
+          size: 8
+          fields:
+            VALUE: {description: Correction Value, bitOffset: 0, bitWidth: 7}
+            SIGN: {description: Correction Sign, bitOffset: 7, bitWidth: 1}
+        COUNT:
+          description: MODE0 Counter Value
+          addressOffset: 0x10
+          fields:
+            COUNT: {description: Counter Value, bitOffset: 0, bitWidth: 32}
+        COMP:
+          description: MODE0 Compare n Value
+          addressOffset: 0x18
+          fields:
+            COMP: {description: Compare Value, bitOffset: 0, bitWidth: 32}
+    MODE1:
+      description: "16-bit Counter with Two 16-bit Compares"
+      addressOffset: 0x0
+      registers:
+        CTRL:
+          description: MODE1 Control
+          addressOffset: 0x0
+          size: 16
+          fields:
+            SWRST: {description: Software Reset, bitOffset: 0, bitWidth: 1}
+            ENABLE: {description: Enable, bitOffset: 1, bitWidth: 1}
+            MODE: {description: Operating Mode, bitOffset: 2, bitWidth: 2}
+            PRESCALER: {description: Prescaler, bitOffset: 8, bitWidth: 4}
+        READREQ:
+          description: Read Request
+          addressOffset: 0x2
+          size: 16
+          resetValue: 0x10
+          fields:
+            ADDR: {description: Address, bitOffset: 0, bitWidth: 6}
+            RCONT: {description: Read Continuously, bitOffset: 14, bitWidth: 1}
+            RREQ: {description: Read Request, bitOffset: 15, bitWidth: 1}
+        EVCTRL:
+          description: MODE1 Event Control
+          addressOffset: 0x4
+          size: 16
+          fields:
+            PEREO0: {description: Periodic Interval 0 Event Output Enable, bitOffset: 0, bitWidth: 1}
+            PEREO1: {description: Periodic Interval 1 Event Output Enable, bitOffset: 1, bitWidth: 1}
+            PEREO2: {description: Periodic Interval 2 Event Output Enable, bitOffset: 2, bitWidth: 1}
+            PEREO3: {description: Periodic Interval 3 Event Output Enable, bitOffset: 3, bitWidth: 1}
+            PEREO4: {description: Periodic Interval 4 Event Output Enable, bitOffset: 4, bitWidth: 1}
+            PEREO5: {description: Periodic Interval 5 Event Output Enable, bitOffset: 5, bitWidth: 1}
+            PEREO6: {description: Periodic Interval 6 Event Output Enable, bitOffset: 6, bitWidth: 1}
+            PEREO7: {description: Periodic Interval 7 Event Output Enable, bitOffset: 7, bitWidth: 1}
+            CMPEO0: {description: Compare 0 Event Output Enable, bitOffset: 8, bitWidth: 1}
+            CMPEO1: {description: Compare 1 Event Output Enable, bitOffset: 9, bitWidth: 1}
+            OVFEO: {description: Overflow Event Output Enable, bitOffset: 15, bitWidth: 1}
+        INTENCLR:
+          description: MODE1 Interrupt Enable Clear
+          addressOffset: 0x6
+          size: 8
+          fields:
+            CMP0: {description: Compare 0 Interrupt Enable, bitOffset: 0, bitWidth: 1, modifiedWriteValues: oneToClear}
+            CMP1: {description: Compare 1 Interrupt Enable, bitOffset: 1, bitWidth: 1, modifiedWriteValues: oneToClear}
+            SYNCRDY: {description: Synchronization Ready Interrupt Enable, bitOffset: 6, bitWidth: 1, modifiedWriteValues: oneToClear}
+            OVF: {description: Overflow Interrupt Enable, bitOffset: 7, bitWidth: 1, modifiedWriteValues: oneToClear}
+        INTENSET:
+          description: MODE1 Interrupt Enable Set
+          addressOffset: 0x7
+          size: 8
+          fields:
+            CMP0: {description: Compare 0 Interrupt Enable, bitOffset: 0, bitWidth: 1, modifiedWriteValues: oneToSet}
+            CMP1: {description: Compare 1 Interrupt Enable, bitOffset: 1, bitWidth: 1, modifiedWriteValues: oneToSet}
+            SYNCRDY: {description: Synchronization Ready Interrupt Enable, bitOffset: 6, bitWidth: 1, modifiedWriteValues: oneToSet}
+            OVF: {description: Overflow Interrupt Enable, bitOffset: 7, bitWidth: 1, modifiedWriteValues: oneToSet}
+        INTFLAG:
+          description: MODE1 Interrupt Flag Status and Clear
+          addressOffset: 0x8
+          size: 8
+          fields:
+            CMP0: {description: Compare 0, bitOffset: 0, bitWidth: 1, modifiedWriteValues: oneToClear}
+            CMP1: {description: Compare 1, bitOffset: 1, bitWidth: 1, modifiedWriteValues: oneToClear}
+            SYNCRDY: {description: Synchronization Ready, bitOffset: 6, bitWidth: 1, modifiedWriteValues: oneToClear}
+            OVF: {description: Overflow, bitOffset: 7, bitWidth: 1, modifiedWriteValues: oneToClear}
+        STATUS:
+          description: Status
+          addressOffset: 0xa
+          size: 8
+          fields:
+            SYNCBUSY: {description: Synchronization Busy, bitOffset: 7, bitWidth: 1}
+        DBGCTRL:
+          description: Debug Control
+          addressOffset: 0xb
+          size: 8
+          fields:
+            DBGRUN: {description: Run During Debug, bitOffset: 0, bitWidth: 1}
+        FREQCORR:
+          description: Frequency Correction
+          addressOffset: 0xc
+          size: 8
+          fields:
+            VALUE: {description: Correction Value, bitOffset: 0, bitWidth: 7}
+            SIGN: {description: Correction Sign, bitOffset: 7, bitWidth: 1}
+        COUNT:
+          description: MODE1 Counter Value
+          addressOffset: 0x10
+          size: 16
+          fields:
+            COUNT: {description: Counter Value, bitOffset: 0, bitWidth: 16}
+        PER:
+          description: MODE1 Counter Period
+          addressOffset: 0x14
+          size: 16
+          fields:
+            PER: {description: Counter Period, bitOffset: 0, bitWidth: 16}
+        COMP[%s]:
+          dim: 2
+          dimIncrement: 0x2
+          description: MODE1 Compare n Value
+          addressOffset: 0x18
+          size: 16
+          fields:
+            COMP: {description: Compare Value, bitOffset: 0, bitWidth: 16}
+    MODE2:
+      description: Clock/Calendar with Alarm
+      addressOffset: 0x0
+      registers:
+        CTRL:
+          description: MODE2 Control
+          addressOffset: 0x0
+          size: 16
+          fields:
+            SWRST: {description: Software Reset, bitOffset: 0, bitWidth: 1}
+            ENABLE: {description: Enable, bitOffset: 1, bitWidth: 1}
+            MODE: {description: Operating Mode, bitOffset: 2, bitWidth: 2}
+            CLKREP: {description: Clock Representation, bitOffset: 6, bitWidth: 1}
+            MATCHCLR: {description: Clear on Match, bitOffset: 7, bitWidth: 1}
+            PRESCALER: {description: Prescaler, bitOffset: 8, bitWidth: 4}
+        READREQ:
+          description: Read Request
+          addressOffset: 0x2
+          size: 16
+          resetValue: 0x10
+          fields:
+            ADDR: {description: Address, bitOffset: 0, bitWidth: 6}
+            RCONT: {description: Read Continuously, bitOffset: 14, bitWidth: 1}
+            RREQ: {description: Read Request, bitOffset: 15, bitWidth: 1}
+        EVCTRL:
+          description: MODE2 Event Control
+          addressOffset: 0x4
+          size: 16
+          fields:
+            PEREO0: {description: Periodic Interval 0 Event Output Enable, bitOffset: 0, bitWidth: 1}
+            PEREO1: {description: Periodic Interval 1 Event Output Enable, bitOffset: 1, bitWidth: 1}
+            PEREO2: {description: Periodic Interval 2 Event Output Enable, bitOffset: 2, bitWidth: 1}
+            PEREO3: {description: Periodic Interval 3 Event Output Enable, bitOffset: 3, bitWidth: 1}
+            PEREO4: {description: Periodic Interval 4 Event Output Enable, bitOffset: 4, bitWidth: 1}
+            PEREO5: {description: Periodic Interval 5 Event Output Enable, bitOffset: 5, bitWidth: 1}
+            PEREO6: {description: Periodic Interval 6 Event Output Enable, bitOffset: 6, bitWidth: 1}
+            PEREO7: {description: Periodic Interval 7 Event Output Enable, bitOffset: 7, bitWidth: 1}
+            ALARMEO0: {description: Alarm 0 Event Output Enable, bitOffset: 8, bitWidth: 1}
+            OVFEO: {description: Overflow Event Output Enable, bitOffset: 15, bitWidth: 1}
+        INTENCLR:
+          description: MODE2 Interrupt Enable Clear
+          addressOffset: 0x6
+          size: 8
+          fields:
+            ALARM0: {description: Alarm 0 Interrupt Enable, bitOffset: 0, bitWidth: 1, modifiedWriteValues: oneToClear}
+            SYNCRDY: {description: Synchronization Ready Interrupt Enable, bitOffset: 6, bitWidth: 1, modifiedWriteValues: oneToClear}
+            OVF: {description: Overflow Interrupt Enable, bitOffset: 7, bitWidth: 1, modifiedWriteValues: oneToClear}
+        INTENSET:
+          description: MODE2 Interrupt Enable Set
+          addressOffset: 0x7
+          size: 8
+          fields:
+            ALARM0: {description: Alarm 0 Interrupt Enable, bitOffset: 0, bitWidth: 1, modifiedWriteValues: oneToSet}
+            SYNCRDY: {description: Synchronization Ready Interrupt Enable, bitOffset: 6, bitWidth: 1, modifiedWriteValues: oneToSet}
+            OVF: {description: Overflow Interrupt Enable, bitOffset: 7, bitWidth: 1, modifiedWriteValues: oneToSet}
+        INTFLAG:
+          description: MODE2 Interrupt Flag Status and Clear
+          addressOffset: 0x8
+          size: 8
+          fields:
+            ALARM0: {description: Alarm 0, bitOffset: 0, bitWidth: 1, modifiedWriteValues: oneToClear}
+            SYNCRDY: {description: Synchronization Ready, bitOffset: 6, bitWidth: 1, modifiedWriteValues: oneToClear}
+            OVF: {description: Overflow, bitOffset: 7, bitWidth: 1, modifiedWriteValues: oneToClear}
+        STATUS:
+          description: Status
+          addressOffset: 0xa
+          size: 8
+          fields:
+            SYNCBUSY: {description: Synchronization Busy, bitOffset: 7, bitWidth: 1}
+        DBGCTRL:
+          description: Debug Control
+          addressOffset: 0xb
+          size: 8
+          fields:
+            DBGRUN: {description: Run During Debug, bitOffset: 0, bitWidth: 1}
+        FREQCORR:
+          description: Frequency Correction
+          addressOffset: 0xc
+          size: 8
+          fields:
+            VALUE: {description: Correction Value, bitOffset: 0, bitWidth: 7}
+            SIGN: {description: Correction Sign, bitOffset: 7, bitWidth: 1}
+        CLOCK:
+          description: MODE2 Clock Value
+          addressOffset: 0x10
+          fields:
+            SECOND: {description: Second, bitOffset: 0, bitWidth: 6}
+            MINUTE: {description: Minute, bitOffset: 6, bitWidth: 6}
+            HOUR: {description: Hour, bitOffset: 12, bitWidth: 5}
+            DAY: {description: Day, bitOffset: 17, bitWidth: 5}
+            MONTH: {description: Month, bitOffset: 22, bitWidth: 4}
+            YEAR: {description: Year, bitOffset: 26, bitWidth: 6}
+        ALARM:
+          description: MODE2_ALARM Alarm n Value
+          addressOffset: 0x18
+          fields:
+            SECOND: {description: Second, bitOffset: 0, bitWidth: 6}
+            MINUTE: {description: Minute, bitOffset: 6, bitWidth: 6}
+            HOUR: {description: Hour, bitOffset: 12, bitWidth: 5}
+            DAY: {description: Day, bitOffset: 17, bitWidth: 5}
+            MONTH: {description: Month, bitOffset: 22, bitWidth: 4}
+            YEAR: {description: Year, bitOffset: 26, bitWidth: 6}
+        MASK:
+          description: MODE2_ALARM Alarm n Mask
+          addressOffset: 0x1c
+          size: 8
+          fields:
+            SEL: {description: Alarm Mask Selection, bitOffset: 0, bitWidth: 3}
+_clusters:
+  MODE0:
+    CTRL:
+      MODE:
+        COUNT32: [0, "Mode 0: 32-bit Counter"]
+        COUNT16: [1, "Mode 1: 16-bit Counter"]
+        CLOCK: [2, "Mode 2: Clock/Calendar"]
+      PRESCALER:
+        DIV1: [0, "CLK_RTC_CNT = GCLK_RTC/1"]
+        DIV2: [1, "CLK_RTC_CNT = GCLK_RTC/2"]
+        DIV4: [2, "CLK_RTC_CNT = GCLK_RTC/4"]
+        DIV8: [3, "CLK_RTC_CNT = GCLK_RTC/8"]
+        DIV16: [4, "CLK_RTC_CNT = GCLK_RTC/16"]
+        DIV32: [5, "CLK_RTC_CNT = GCLK_RTC/32"]
+        DIV64: [6, "CLK_RTC_CNT = GCLK_RTC/64"]
+        DIV128: [7, "CLK_RTC_CNT = GCLK_RTC/128"]
+        DIV256: [8, "CLK_RTC_CNT = GCLK_RTC/256"]
+        DIV512: [9, "CLK_RTC_CNT = GCLK_RTC/512"]
+        DIV1024: [10, "CLK_RTC_CNT = GCLK_RTC/1024"]
+  MODE1:
+    CTRL:
+      MODE:
+        COUNT32: [0, "Mode 0: 32-bit Counter"]
+        COUNT16: [1, "Mode 1: 16-bit Counter"]
+        CLOCK: [2, "Mode 2: Clock/Calendar"]
+      PRESCALER:
+        DIV1: [0, "CLK_RTC_CNT = GCLK_RTC/1"]
+        DIV2: [1, "CLK_RTC_CNT = GCLK_RTC/2"]
+        DIV4: [2, "CLK_RTC_CNT = GCLK_RTC/4"]
+        DIV8: [3, "CLK_RTC_CNT = GCLK_RTC/8"]
+        DIV16: [4, "CLK_RTC_CNT = GCLK_RTC/16"]
+        DIV32: [5, "CLK_RTC_CNT = GCLK_RTC/32"]
+        DIV64: [6, "CLK_RTC_CNT = GCLK_RTC/64"]
+        DIV128: [7, "CLK_RTC_CNT = GCLK_RTC/128"]
+        DIV256: [8, "CLK_RTC_CNT = GCLK_RTC/256"]
+        DIV512: [9, "CLK_RTC_CNT = GCLK_RTC/512"]
+        DIV1024: [10, "CLK_RTC_CNT = GCLK_RTC/1024"]
+  MODE2:
+    CTRL:
+      MODE:
+        COUNT32: [0, "Mode 0: 32-bit Counter"]
+        COUNT16: [1, "Mode 1: 16-bit Counter"]
+        CLOCK: [2, "Mode 2: Clock/Calendar"]
+      PRESCALER:
+        DIV1: [0, "CLK_RTC_CNT = GCLK_RTC/1"]
+        DIV2: [1, "CLK_RTC_CNT = GCLK_RTC/2"]
+        DIV4: [2, "CLK_RTC_CNT = GCLK_RTC/4"]
+        DIV8: [3, "CLK_RTC_CNT = GCLK_RTC/8"]
+        DIV16: [4, "CLK_RTC_CNT = GCLK_RTC/16"]
+        DIV32: [5, "CLK_RTC_CNT = GCLK_RTC/32"]
+        DIV64: [6, "CLK_RTC_CNT = GCLK_RTC/64"]
+        DIV128: [7, "CLK_RTC_CNT = GCLK_RTC/128"]
+        DIV256: [8, "CLK_RTC_CNT = GCLK_RTC/256"]
+        DIV512: [9, "CLK_RTC_CNT = GCLK_RTC/512"]
+        DIV1024: [10, "CLK_RTC_CNT = GCLK_RTC/1024"]
+    CLOCK:
+      HOUR:
+        AM: [0, AM when CLKREP in 12-hour]
+        PM: [16, PM when CLKREP in 12-hour]
+    ALARM:
+      HOUR:
+        AM: [0, Morning hour]
+        PM: [16, Afternoon hour]
+    MASK:
+      SEL:
+        "OFF": [0, Alarm Disabled]
+        SS: [1, Match seconds only]
+        MMSS: [2, Match seconds and minutes only]
+        HHMMSS: [3, "Match seconds, minutes, and hours only"]
+        DDHHMMSS: [4, "Match seconds, minutes, hours, and days only"]
+        MMDDHHMMSS: [5, "Match seconds, minutes, hours, days, and months only"]
+        YYMMDDHHMMSS: [6, "Match seconds, minutes, hours, days, months, and years"]

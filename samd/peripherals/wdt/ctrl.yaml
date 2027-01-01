@@ -1,0 +1,84 @@
+# SPDX-License-Identifier: Apache-2.0
+# Made by tools/import_svd.py. Do not edit: corrections go into patches/.
+_add:
+  CTRL:
+    description: Control
+    addressOffset: 0x0
+    size: 8
+    fields:
+      ENABLE: {description: Enable, bitOffset: 1, bitWidth: 1}
+      WEN: {description: Watchdog Timer Window Mode Enable, bitOffset: 2, bitWidth: 1}
+      ALWAYSON: {description: Always-On, bitOffset: 7, bitWidth: 1}
+  CONFIG:
+    description: Configuration
+    addressOffset: 0x1
+    size: 8
+    resetValue: 0xbb
+    fields:
+      PER: {description: Time-Out Period, bitOffset: 0, bitWidth: 4}
+      WINDOW: {description: Window Mode Time-Out Period, bitOffset: 4, bitWidth: 4}
+  EWCTRL:
+    description: Early Warning Interrupt Control
+    addressOffset: 0x2
+    size: 8
+    resetValue: 0xb
+    fields:
+      EWOFFSET: {description: Early Warning Interrupt Time Offset, bitOffset: 0, bitWidth: 4}
+  STATUS:
+    description: Status
+    addressOffset: 0x7
+    size: 8
+    access: read-only
+    fields:
+      SYNCBUSY: {description: Synchronization Busy, bitOffset: 7, bitWidth: 1}
+  CLEAR:
+    description: Clear
+    addressOffset: 0x8
+    size: 8
+    access: write-only
+    fields:
+      CLEAR: {description: Watchdog Clear, bitOffset: 0, bitWidth: 8}
+CONFIG:
+  PER:
+    PER_8: [0, "8 clock cycles"]
+    PER_16: [1, "16 clock cycles"]
+    PER_32: [2, "32 clock cycles"]
+    PER_64: [3, "64 clock cycles"]
+    PER_128: [4, "128 clock cycles"]
+    PER_256: [5, "256 clock cycles"]
+    PER_512: [6, "512 clock cycles"]
+    PER_1K: [7, "1024 clock cycles"]
+    PER_2K: [8, "2048 clock cycles"]
+    PER_4K: [9, "4096 clock cycles"]
+    PER_8K: [10, "8192 clock cycles"]
+    PER_16K: [11, "16384 clock cycles"]
+  WINDOW:
+    WINDOW_8: [0, "8 clock cycles"]
+    WINDOW_16: [1, "16 clock cycles"]
+    WINDOW_32: [2, "32 clock cycles"]
+    WINDOW_64: [3, "64 clock cycles"]
+    WINDOW_128: [4, "128 clock cycles"]
+    WINDOW_256: [5, "256 clock cycles"]
+    WINDOW_512: [6, "512 clock cycles"]
+    WINDOW_1K: [7, "1024 clock cycles"]
+    WINDOW_2K: [8, "2048 clock cycles"]
+    WINDOW_4K: [9, "4096 clock cycles"]
+    WINDOW_8K: [10, "8192 clock cycles"]
+    WINDOW_16K: [11, "16384 clock cycles"]
+EWCTRL:
+  EWOFFSET:
+    EWOFFSET_8: [0, "8 clock cycles"]
+    EWOFFSET_16: [1, "16 clock cycles"]
+    EWOFFSET_32: [2, "32 clock cycles"]
+    EWOFFSET_64: [3, "64 clock cycles"]
+    EWOFFSET_128: [4, "128 clock cycles"]
+    EWOFFSET_256: [5, "256 clock cycles"]
+    EWOFFSET_512: [6, "512 clock cycles"]
+    EWOFFSET_1K: [7, "1024 clock cycles"]
+    EWOFFSET_2K: [8, "2048 clock cycles"]
+    EWOFFSET_4K: [9, "4096 clock cycles"]
+    EWOFFSET_8K: [10, "8192 clock cycles"]
+    EWOFFSET_16K: [11, "16384 clock cycles"]
+CLEAR:
+  CLEAR:
+    KEY: [165, Clear Key]

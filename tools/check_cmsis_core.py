@@ -162,8 +162,8 @@ def main():
         out, more = compare(e['device'], vendor.download(e), f'{sys.argv[1]}/{e["device"]}.svd')
         found |= set(zip(out, itertools.repeat(e['device'])))
         counts.update(more)
-    return check_st_headers.report(found, f'{FAMILY}/differences.txt',
-                                   f'{counts["registers"]} registers and {counts["fields"]} fields')
+    print(f'{counts["registers"]} registers and {counts["fields"]} fields that both know', file=sys.stderr)
+    return vendor.report(f'{FAMILY}/differences.txt', found, [e['device'] for e in entries])
 
 
 if __name__ == '__main__':

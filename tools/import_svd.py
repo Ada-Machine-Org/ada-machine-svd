@@ -6,7 +6,8 @@
 
 Downloads the files in FAMILY/sources.json into .cache/, checks their SHA-256, and
 writes FAMILY/peripherals/ and FAMILY/devices/. For the STM32, that is the
-repository of stm32-rs, which has the SVDs of ST and corrections of them. With --check, writes nothing. It
+repository of stm32-rs, which has the SVDs of ST and corrections of them, and for the
+SAMDs the packs of Microchip, which are zips. With --check, writes nothing. It
 says whether the files are what the vendor gives, and whether svdtools makes
 exactly the registers, fields, values and interrupts of the vendor from them.
 FAMILY/patches/ is made by hand and stays as it is. A family without SVDs of a
@@ -26,9 +27,19 @@ fragments:
 - The name of a value begins with a letter: V8K for 8K.
 - A peripheral has a groupName. If there is none, it is the name without the
   number at its end, and that of a derived peripheral is that of the other one.
+- The peripherals in "without" of sources.json are left out. The core peripherals of a
+  Cortex-M are the same for every vendor, and a family of their own describes them.
+- From the packs of Microchip: modifiedWriteValues of a register is at its fields, and if it
+  has none, at one for the whole register. A reset value that the register has anyway is left out.
+  So is useEnumeratedValues, which only some packs have, and there for every field whose
+  values have names, and what svdtools has no place for: version, prependToName, headerStructName
+  and alternateCluster. Clusters that begin at the same address are always views of it.
+  The name of a field has no _ at its end, and a value is PSZ_8 if its name was 8, for PSZ: so
+  the newer ones of the packs have it.
 """
 import argparse
 import copy
+import fnmatch
 import io
 import os
 import re
@@ -162,6 +173,60 @@ def stm32_rs(entry):
         return {d: svd.svdtools_patch(f'{t}/devices/{d}.yaml') for d in entry['devices']}
 
 
+def microchip(root):
+    """Leave out what the fragments have no place for"""
+    for x in list(root.iter()):
+        for c in list(x):
+            if c.tag in ('prependToName', 'headerStructName', 'alternateCluster') or \
+                    c.tag == 'version' and x.tag == 'peripheral' or \
+                    c.tag == 'description' and not c.text and x.tag != 'cluster' or \
+                    c.tag == 'writeConstraint' and c.find('useEnumeratedValues') is not None or \
+                    c.tag == 'resetValue' and x.tag == 'register' and \
+                    int(c.text, 0) == int(root.findtext('resetValue'), 0):
+                x.remove(c)
+    for f in root.iter('field'):
+        name = f.find('name')
+        name.text = name.text.rstrip('_')
+        for v in f.iterfind('enumeratedValues/enumeratedValue/name'):
+            if v.text[0].isdigit():
+                v.text = f'{name.text}_{v.text}'
+    for c in root.iter('cluster'):
+        if not c.findtext('description'):           # The schema wants one
+            c.find('description').text = c.findtext('name').replace('[%s]', '')
+    for r in root.iter('register'):
+        how = r.find('modifiedWriteValues')
+        if how is None:
+            continue
+        r.remove(how)
+        fields = r.findall('fields/field')
+        if not fields:
+            f = fragments.ET.SubElement(fragments.ET.SubElement(r, 'fields'), 'field')
+            for tag, text in (('name', r.findtext('name')), ('bitOffset', '0'),
+                              ('bitWidth', r.findtext('size') or root.findtext('size'))):
+                fragments.ET.SubElement(f, tag).text = text
+            fields = [f]
+        for f in fields:
+            if f.find('modifiedWriteValues') is None:
+                f.append(copy.deepcopy(how))
+    return root
+
+
+def pack(entry):
+    """device -> SVD in a pack of Microchip"""
+    with zipfile.ZipFile(io.BytesIO(vendor.download(entry))) as z:
+        names = [n for p in entry['svd'] for n in fnmatch.filter(z.namelist(), p)]
+        return {os.path.basename(n)[:-4].lower(): microchip(fragments.read(z.open(n))) for n in names}
+
+
+def leave_out(names, devices):
+    for n in names:
+        found = [(r, p) for r in devices.values() for p in r.iter('peripheral') if p.findtext('name') == n]
+        if not found:
+            raise fragments.SvdError(f'no device has {n} to leave out')
+        for r, p in found:
+            r.find('peripherals').remove(p)
+
+
 def main():
     a = argparse.ArgumentParser(description=__doc__.split('\n')[0])
     a.add_argument('--check', action='store_true')
@@ -170,12 +235,15 @@ def main():
     bad = 0
     for family in a.family:
         sources = vendor.sources(family)
-        if not sources.keys() & {'svd', 'stm32-rs'}:
+        if not sources.keys() & {'svd', 'packs', 'stm32-rs'}:
             print(f'{family}: by hand, nothing to import')
             continue
         found = {e['device']: fragments.read(io.BytesIO(vendor.download(e))) for e in sources.get('svd', ())}
         if 'stm32-rs' in sources:
             found.update(stm32_rs(sources['stm32-rs']))
+        for e in sources.get('packs', ()):
+            found.update(pack(e))
+        leave_out(sources.get('without', ()), found)
         found = {d: convert(r) for d, r in found.items()}
         devices = {d: resolve(copy.deepcopy(r)) for d, r in found.items()}
         bad |= vendor.store(family, devices, sources['licence'], 'import_svd.py', a.check, found)

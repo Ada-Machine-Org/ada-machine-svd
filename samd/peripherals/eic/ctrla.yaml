@@ -1,0 +1,182 @@
+# SPDX-License-Identifier: Apache-2.0
+# Made by tools/import_svd.py. Do not edit: corrections go into patches/.
+_add:
+  CTRLA:
+    description: Control A
+    addressOffset: 0x0
+    size: 8
+    fields:
+      SWRST: {description: Software Reset, bitOffset: 0, bitWidth: 1}
+      ENABLE: {description: Enable, bitOffset: 1, bitWidth: 1}
+      CKSEL: {description: Clock Selection, bitOffset: 4, bitWidth: 1}
+  NMICTRL:
+    description: Non-Maskable Interrupt Control
+    addressOffset: 0x1
+    size: 8
+    fields:
+      NMISENSE: {description: Non-Maskable Interrupt Sense Configuration, bitOffset: 0, bitWidth: 3}
+      NMIFILTEN: {description: Non-Maskable Interrupt Filter Enable, bitOffset: 3, bitWidth: 1}
+      NMIASYNCH: {description: Asynchronous Edge Detection Mode, bitOffset: 4, bitWidth: 1}
+  SYNCBUSY:
+    description: Synchronization Busy
+    addressOffset: 0x4
+    access: read-only
+    fields:
+      SWRST: {description: Software Reset Synchronization Busy Status, bitOffset: 0, bitWidth: 1}
+      ENABLE: {description: Enable Synchronization Busy Status, bitOffset: 1, bitWidth: 1}
+  EVCTRL:
+    description: Event Control
+    addressOffset: 0x8
+    fields:
+      EXTINTEO: {description: External Interrupt Event Output Enable, bitOffset: 0, bitWidth: 16}
+  ASYNCH:
+    description: External Interrupt Asynchronous Mode
+    addressOffset: 0x18
+    fields:
+      ASYNCH: {description: Asynchronous Edge Detection Mode, bitOffset: 0, bitWidth: 16}
+  CONFIG[%s]:
+    dim: 2
+    dimIncrement: 0x4
+    description: External Interrupt Sense Configuration
+    addressOffset: 0x1c
+    fields:
+      SENSE0: {description: Input Sense Configuration 0, bitOffset: 0, bitWidth: 3}
+      FILTEN0: {description: Filter Enable 0, bitOffset: 3, bitWidth: 1}
+      SENSE1: {description: Input Sense Configuration 1, bitOffset: 4, bitWidth: 3}
+      FILTEN1: {description: Filter Enable 1, bitOffset: 7, bitWidth: 1}
+      SENSE2: {description: Input Sense Configuration 2, bitOffset: 8, bitWidth: 3}
+      FILTEN2: {description: Filter Enable 2, bitOffset: 11, bitWidth: 1}
+      SENSE3: {description: Input Sense Configuration 3, bitOffset: 12, bitWidth: 3}
+      FILTEN3: {description: Filter Enable 3, bitOffset: 15, bitWidth: 1}
+      SENSE4: {description: Input Sense Configuration 4, bitOffset: 16, bitWidth: 3}
+      FILTEN4: {description: Filter Enable 4, bitOffset: 19, bitWidth: 1}
+      SENSE5: {description: Input Sense Configuration 5, bitOffset: 20, bitWidth: 3}
+      FILTEN5: {description: Filter Enable 5, bitOffset: 23, bitWidth: 1}
+      SENSE6: {description: Input Sense Configuration 6, bitOffset: 24, bitWidth: 3}
+      FILTEN6: {description: Filter Enable 6, bitOffset: 27, bitWidth: 1}
+      SENSE7: {description: Input Sense Configuration 7, bitOffset: 28, bitWidth: 3}
+      FILTEN7: {description: Filter Enable 7, bitOffset: 31, bitWidth: 1}
+  DEBOUNCEN:
+    description: Debouncer Enable
+    addressOffset: 0x30
+    fields:
+      DEBOUNCEN: {description: Debouncer Enable, bitOffset: 0, bitWidth: 16}
+  DPRESCALER:
+    description: Debouncer Prescaler
+    addressOffset: 0x34
+    fields:
+      PRESCALER0: {description: Debouncer Prescaler, bitOffset: 0, bitWidth: 3}
+      STATES0: {description: Debouncer number of states, bitOffset: 3, bitWidth: 1}
+      PRESCALER1: {description: Debouncer Prescaler, bitOffset: 4, bitWidth: 3}
+      STATES1: {description: Debouncer number of states, bitOffset: 7, bitWidth: 1}
+      TICKON: {description: Pin Sampler frequency selection, bitOffset: 16, bitWidth: 1}
+  PINSTATE:
+    description: Pin State
+    addressOffset: 0x38
+    access: read-only
+    fields:
+      PINSTATE: {description: Pin State, bitOffset: 0, bitWidth: 16}
+CTRLA:
+  CKSEL:
+    CLK_GCLK: [0, Clocked by GCLK]
+    CLK_ULP32K: [1, Clocked by ULP32K]
+NMICTRL:
+  NMISENSE:
+    NONE: [0, No detection]
+    RISE: [1, Rising-edge detection]
+    FALL: [2, Falling-edge detection]
+    BOTH: [3, Both-edges detection]
+    HIGH: [4, High-level detection]
+    LOW: [5, Low-level detection]
+  NMIASYNCH:
+    SYNC: [0, Edge detection is clock synchronously operated]
+    ASYNC: [1, Edge detection is clock asynchronously operated]
+ASYNCH:
+  ASYNCH:
+    SYNC: [0, Edge detection is clock synchronously operated]
+    ASYNC: [1, Edge detection is clock asynchronously operated]
+"CONFIG[[]%s]":
+  SENSE0:
+    NONE: [0, No detection]
+    RISE: [1, Rising edge detection]
+    FALL: [2, Falling edge detection]
+    BOTH: [3, Both edges detection]
+    HIGH: [4, High level detection]
+    LOW: [5, Low level detection]
+  SENSE1:
+    NONE: [0, No detection]
+    RISE: [1, Rising edge detection]
+    FALL: [2, Falling edge detection]
+    BOTH: [3, Both edges detection]
+    HIGH: [4, High level detection]
+    LOW: [5, Low level detection]
+  SENSE2:
+    NONE: [0, No detection]
+    RISE: [1, Rising edge detection]
+    FALL: [2, Falling edge detection]
+    BOTH: [3, Both edges detection]
+    HIGH: [4, High level detection]
+    LOW: [5, Low level detection]
+  SENSE3:
+    NONE: [0, No detection]
+    RISE: [1, Rising edge detection]
+    FALL: [2, Falling edge detection]
+    BOTH: [3, Both edges detection]
+    HIGH: [4, High level detection]
+    LOW: [5, Low level detection]
+  SENSE4:
+    NONE: [0, No detection]
+    RISE: [1, Rising edge detection]
+    FALL: [2, Falling edge detection]
+    BOTH: [3, Both edges detection]
+    HIGH: [4, High level detection]
+    LOW: [5, Low level detection]
+  SENSE5:
+    NONE: [0, No detection]
+    RISE: [1, Rising edge detection]
+    FALL: [2, Falling edge detection]
+    BOTH: [3, Both edges detection]
+    HIGH: [4, High level detection]
+    LOW: [5, Low level detection]
+  SENSE6:
+    NONE: [0, No detection]
+    RISE: [1, Rising edge detection]
+    FALL: [2, Falling edge detection]
+    BOTH: [3, Both edges detection]
+    HIGH: [4, High level detection]
+    LOW: [5, Low level detection]
+  SENSE7:
+    NONE: [0, No detection]
+    RISE: [1, Rising edge detection]
+    FALL: [2, Falling edge detection]
+    BOTH: [3, Both edges detection]
+    HIGH: [4, High level detection]
+    LOW: [5, Low level detection]
+DPRESCALER:
+  PRESCALER0:
+    DIV2: [0, EIC clock divided by 2]
+    DIV4: [1, EIC clock divided by 4]
+    DIV8: [2, EIC clock divided by 8]
+    DIV16: [3, EIC clock divided by 16]
+    DIV32: [4, EIC clock divided by 32]
+    DIV64: [5, EIC clock divided by 64]
+    DIV128: [6, EIC clock divided by 128]
+    DIV256: [7, EIC clock divided by 256]
+  STATES0:
+    LFREQ3: [0, "3 low frequency samples"]
+    LFREQ7: [1, "7 low frequency samples"]
+  PRESCALER1:
+    DIV2: [0, EIC clock divided by 2]
+    DIV4: [1, EIC clock divided by 4]
+    DIV8: [2, EIC clock divided by 8]
+    DIV16: [3, EIC clock divided by 16]
+    DIV32: [4, EIC clock divided by 32]
+    DIV64: [5, EIC clock divided by 64]
+    DIV128: [6, EIC clock divided by 128]
+    DIV256: [7, EIC clock divided by 256]
+  STATES1:
+    LFREQ3: [0, "3 low frequency samples"]
+    LFREQ7: [1, "7 low frequency samples"]
+  TICKON:
+    CLK_GCLK_EIC: [0, Clocked by GCLK]
+    CLK_LFREQ: [1, Clocked by Low Frequency Clock]

@@ -1,0 +1,71 @@
+# SPDX-License-Identifier: Apache-2.0
+# Made by tools/import_svd.py. Do not edit: corrections go into patches/.
+_add:
+  STATUS:
+    description: Power and Clocks Status
+    addressOffset: 0xc
+    access: read-only
+    fields:
+      XOSC32KRDY: {description: XOSC32K Ready, bitOffset: 0, bitWidth: 1}
+      XOSC32KFAIL: {description: XOSC32K Clock Failure Detector, bitOffset: 2, bitWidth: 1}
+      XOSC32KSW: {description: XOSC32K Clock switch, bitOffset: 3, bitWidth: 1}
+  RTCCTRL:
+    description: RTC Clock Selection
+    addressOffset: 0x10
+    size: 8
+    fields:
+      RTCSEL: {description: RTC Clock Selection, bitOffset: 0, bitWidth: 3}
+  XOSC32K:
+    description: "32kHz External Crystal Oscillator (XOSC32K) Control"
+    addressOffset: 0x14
+    size: 16
+    resetValue: 0x2080
+    fields:
+      ENABLE: {description: Oscillator Enable, bitOffset: 1, bitWidth: 1}
+      XTALEN: {description: Crystal Oscillator Enable, bitOffset: 2, bitWidth: 1}
+      EN32K: {description: "32kHz Output Enable", bitOffset: 3, bitWidth: 1}
+      EN1K: {description: "1kHz Output Enable", bitOffset: 4, bitWidth: 1}
+      RUNSTDBY: {description: Run in Standby, bitOffset: 6, bitWidth: 1}
+      ONDEMAND: {description: On Demand Control, bitOffset: 7, bitWidth: 1}
+      STARTUP: {description: Oscillator Start-Up Time, bitOffset: 8, bitWidth: 3}
+      WRTLOCK: {description: Write Lock, bitOffset: 12, bitWidth: 1}
+      CGM: {description: Control Gain Mode, bitOffset: 13, bitWidth: 2}
+  CFDCTRL:
+    description: Clock Failure Detector Control
+    addressOffset: 0x16
+    size: 8
+    fields:
+      CFDEN: {description: Clock Failure Detector Enable, bitOffset: 0, bitWidth: 1}
+      SWBACK: {description: Clock Switch Back, bitOffset: 1, bitWidth: 1}
+      CFDPRESC: {description: Clock Failure Detector Prescaler, bitOffset: 2, bitWidth: 1}
+  EVCTRL:
+    description: Event Control
+    addressOffset: 0x17
+    size: 8
+    fields:
+      CFDEO: {description: Clock Failure Detector Event Output Enable, bitOffset: 0, bitWidth: 1}
+  OSCULP32K:
+    description: "32kHz Ultra Low Power Internal Oscillator (OSCULP32K) Control"
+    addressOffset: 0x1c
+    fields:
+      EN32K: {description: Enable Out 32k, bitOffset: 1, bitWidth: 1}
+      EN1K: {description: Enable Out 1k, bitOffset: 2, bitWidth: 1}
+      WRTLOCK: {description: Write Lock, bitOffset: 15, bitWidth: 1}
+RTCCTRL:
+  RTCSEL:
+    ULP1K: [0, "1.024kHz from 32kHz internal ULP oscillator"]
+    ULP32K: [1, "32.768kHz from 32kHz internal ULP oscillator"]
+    XOSC1K: [4, "1.024kHz from 32.768kHz internal oscillator"]
+    XOSC32K: [5, "32.768kHz from 32.768kHz external crystal oscillator"]
+XOSC32K:
+  STARTUP:
+    CYCLE2048: [0, "62.6 ms"]
+    CYCLE4096: [1, "125 ms"]
+    CYCLE16384: [2, "500 ms"]
+    CYCLE32768: [3, "1000 ms"]
+    CYCLE65536: [4, "2000 ms"]
+    CYCLE131072: [5, "4000 ms"]
+    CYCLE262144: [6, "8000 ms"]
+  CGM:
+    XT: [1, Standard mode]
+    HS: [2, High Speed mode]

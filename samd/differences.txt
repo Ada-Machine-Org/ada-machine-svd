@@ -1,0 +1,34 @@
+# Where the SVDs of the SAMDs differ from the C headers in the packs of Microchip, and why.
+# Made with tools/check_sam_headers.py, which fails if there is another one.
+
+# Corrected in patches/, and wrong or less exact in the headers as well
+GCLK.SYNCBUSY.GENCTRL0: only in the SVD: atsamd51* atsame5*
+GCLK.SYNCBUSY.GENCTRL1: only in the SVD: atsamd51* atsame5*
+GCLK.SYNCBUSY.GENCTRL2: only in the SVD: atsamd51* atsame5*
+GCLK.SYNCBUSY.GENCTRL3: only in the SVD: atsamd51* atsame5*
+GCLK.SYNCBUSY.GENCTRL4: only in the SVD: atsamd51* atsame5*
+GCLK.SYNCBUSY.GENCTRL5: only in the SVD: atsamd51* atsame5*
+GCLK.SYNCBUSY.GENCTRL6: only in the SVD: atsamd51* atsame5*
+GCLK.SYNCBUSY.GENCTRL7: only in the SVD: atsamd51* atsame5*
+GCLK.SYNCBUSY.GENCTRL8: only in the SVD: atsamd51* atsame5*
+GCLK.SYNCBUSY.GENCTRL9: only in the SVD: atsamd51* atsame5*
+GCLK.SYNCBUSY.GENCTRL10: only in the SVD: atsamd51* atsame5*
+GCLK.SYNCBUSY.GENCTRL11: only in the SVD: atsamd51* atsame5*
+TCC0.CCBUF DITH4.CCBUF: 0xfffff0, in the header 0xf: atsamd51* atsame5*
+TCC0.CCBUF DITH4.DITHERBUF: 0xf, in the header 0xfffff0: atsamd51* atsame5*
+
+# The header says that they can only be written as a whole, and has no mask. The import makes a field for that
+MTB.CLAIMCLR.CLAIMCLR: only in the SVD: atsamd21*
+MTB.CLAIMSET.CLAIMSET: only in the SVD: atsamd21*
+
+# The headers are for all chips of a series. Those with fewer pins have fewer groups, and some have only one SDHC
+PORT.GROUP1: only in the header: atsamd21e*
+PORT.GROUP2: only in the header: atsamd51[gj]* atsame51[gj]* atsame53j*
+PORT.GROUP3: only in the header: atsamd51[gjn]* atsame54n*
+SDHC0.SISR.INTSSL: 0x1, in the header 0x3: atsamd51[gj]* atsame53j*
+
+# Rows of the flash for settings and calibration, which are in the headers as if they were peripherals
+AUX3_FUSES: only in the header: atsamd21*b atsamd21*d
+SW0_FUSES: only in the header: atsamd51* atsame5*
+TEMP_LOG_FUSES: only in the header: atsam*
+USER_FUSES: only in the header: atsam*

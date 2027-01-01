@@ -1,0 +1,214 @@
+# SPDX-License-Identifier: Apache-2.0
+# Made by tools/import_svd.py. Do not edit: corrections go into patches/.
+_add:
+  _clusters:
+    DPLL[%s]:
+      description: DPLL
+      addressOffset: 0x30
+      dim: 2
+      dimIncrement: 0x14
+      registers:
+        DPLLCTRLA:
+          description: DPLL Control A
+          addressOffset: 0x0
+          size: 8
+          resetValue: 0x80
+          fields:
+            ENABLE: {description: DPLL Enable, bitOffset: 1, bitWidth: 1}
+            RUNSTDBY: {description: Run in Standby, bitOffset: 6, bitWidth: 1}
+            ONDEMAND: {description: On Demand Control, bitOffset: 7, bitWidth: 1}
+        DPLLRATIO:
+          description: DPLL Ratio Control
+          addressOffset: 0x4
+          fields:
+            LDR: {description: Loop Divider Ratio, bitOffset: 0, bitWidth: 13}
+            LDRFRAC: {description: Loop Divider Ratio Fractional Part, bitOffset: 16, bitWidth: 5}
+        DPLLCTRLB:
+          description: DPLL Control B
+          addressOffset: 0x8
+          resetValue: 0x20
+          fields:
+            FILTER: {description: Proportional Integral Filter Selection, bitOffset: 0, bitWidth: 4}
+            WUF: {description: Wake Up Fast, bitOffset: 4, bitWidth: 1}
+            REFCLK: {description: Reference Clock Selection, bitOffset: 5, bitWidth: 3}
+            LTIME: {description: Lock Time, bitOffset: 8, bitWidth: 3}
+            LBYPASS: {description: Lock Bypass, bitOffset: 11, bitWidth: 1}
+            DCOFILTER: {description: Sigma-Delta DCO Filter Selection, bitOffset: 12, bitWidth: 3}
+            DCOEN: {description: DCO Filter Enable, bitOffset: 15, bitWidth: 1}
+            DIV: {description: Clock Divider, bitOffset: 16, bitWidth: 11}
+        DPLLSYNCBUSY:
+          description: DPLL Synchronization Busy
+          addressOffset: 0xc
+          access: read-only
+          fields:
+            ENABLE: {description: DPLL Enable Synchronization Status, bitOffset: 1, bitWidth: 1}
+            DPLLRATIO: {description: DPLL Loop Divider Ratio Synchronization Status, bitOffset: 2, bitWidth: 1}
+        DPLLSTATUS:
+          description: DPLL Status
+          addressOffset: 0x10
+          access: read-only
+          fields:
+            LOCK: {description: DPLL Lock Status, bitOffset: 0, bitWidth: 1}
+            CLKRDY: {description: DPLL Clock Ready, bitOffset: 1, bitWidth: 1}
+  EVCTRL:
+    description: Event Control
+    addressOffset: 0x0
+    size: 8
+    fields:
+      CFDEO0: {description: Clock 0 Failure Detector Event Output Enable, bitOffset: 0, bitWidth: 1}
+      CFDEO1: {description: Clock 1 Failure Detector Event Output Enable, bitOffset: 1, bitWidth: 1}
+  STATUS:
+    description: Status
+    addressOffset: 0x10
+    access: read-only
+    fields:
+      XOSCRDY0: {description: XOSC 0 Ready, bitOffset: 0, bitWidth: 1}
+      XOSCRDY1: {description: XOSC 1 Ready, bitOffset: 1, bitWidth: 1}
+      XOSCFAIL0: {description: XOSC 0 Clock Failure Detector, bitOffset: 2, bitWidth: 1}
+      XOSCFAIL1: {description: XOSC 1 Clock Failure Detector, bitOffset: 3, bitWidth: 1}
+      XOSCCKSW0: {description: XOSC 0 Clock Switch, bitOffset: 4, bitWidth: 1}
+      XOSCCKSW1: {description: XOSC 1 Clock Switch, bitOffset: 5, bitWidth: 1}
+      DFLLRDY: {description: DFLL Ready, bitOffset: 8, bitWidth: 1}
+      DFLLOOB: {description: DFLL Out Of Bounds, bitOffset: 9, bitWidth: 1}
+      DFLLLCKF: {description: DFLL Lock Fine, bitOffset: 10, bitWidth: 1}
+      DFLLLCKC: {description: DFLL Lock Coarse, bitOffset: 11, bitWidth: 1}
+      DFLLRCS: {description: DFLL Reference Clock Stopped, bitOffset: 12, bitWidth: 1}
+      DPLL0LCKR: {description: DPLL0 Lock Rise, bitOffset: 16, bitWidth: 1}
+      DPLL0LCKF: {description: DPLL0 Lock Fall, bitOffset: 17, bitWidth: 1}
+      DPLL0TO: {description: DPLL0 Timeout, bitOffset: 18, bitWidth: 1}
+      DPLL0LDRTO: {description: DPLL0 Loop Divider Ratio Update Complete, bitOffset: 19, bitWidth: 1}
+      DPLL1LCKR: {description: DPLL1 Lock Rise, bitOffset: 24, bitWidth: 1}
+      DPLL1LCKF: {description: DPLL1 Lock Fall, bitOffset: 25, bitWidth: 1}
+      DPLL1TO: {description: DPLL1 Timeout, bitOffset: 26, bitWidth: 1}
+      DPLL1LDRTO: {description: DPLL1 Loop Divider Ratio Update Complete, bitOffset: 27, bitWidth: 1}
+  XOSCCTRL[%s]:
+    dim: 2
+    dimIncrement: 0x4
+    description: External Multipurpose Crystal Oscillator Control
+    addressOffset: 0x14
+    resetValue: 0x80
+    fields:
+      ENABLE: {description: Oscillator Enable, bitOffset: 1, bitWidth: 1}
+      XTALEN: {description: Crystal Oscillator Enable, bitOffset: 2, bitWidth: 1}
+      RUNSTDBY: {description: Run in Standby, bitOffset: 6, bitWidth: 1}
+      ONDEMAND: {description: On Demand Control, bitOffset: 7, bitWidth: 1}
+      LOWBUFGAIN: {description: Low Buffer Gain Enable, bitOffset: 8, bitWidth: 1}
+      IPTAT: {description: Oscillator Current Reference, bitOffset: 9, bitWidth: 2}
+      IMULT: {description: Oscillator Current Multiplier, bitOffset: 11, bitWidth: 4}
+      ENALC: {description: Automatic Loop Control Enable, bitOffset: 15, bitWidth: 1}
+      CFDEN: {description: Clock Failure Detector Enable, bitOffset: 16, bitWidth: 1}
+      SWBEN: {description: Xosc Clock Switch Enable, bitOffset: 17, bitWidth: 1}
+      STARTUP: {description: Start-Up Time, bitOffset: 20, bitWidth: 4}
+      CFDPRESC: {description: Clock Failure Detector Prescaler, bitOffset: 24, bitWidth: 4}
+  DFLLCTRLA:
+    description: DFLL48M Control A
+    addressOffset: 0x1c
+    size: 8
+    resetValue: 0x82
+    fields:
+      ENABLE: {description: DFLL Enable, bitOffset: 1, bitWidth: 1}
+      RUNSTDBY: {description: Run in Standby, bitOffset: 6, bitWidth: 1}
+      ONDEMAND: {description: On Demand Control, bitOffset: 7, bitWidth: 1}
+  DFLLCTRLB:
+    description: DFLL48M Control B
+    addressOffset: 0x20
+    size: 8
+    fields:
+      MODE: {description: Operating Mode Selection, bitOffset: 0, bitWidth: 1}
+      STABLE: {description: Stable DFLL Frequency, bitOffset: 1, bitWidth: 1}
+      LLAW: {description: Lose Lock After Wake, bitOffset: 2, bitWidth: 1}
+      USBCRM: {description: USB Clock Recovery Mode, bitOffset: 3, bitWidth: 1}
+      CCDIS: {description: Chill Cycle Disable, bitOffset: 4, bitWidth: 1}
+      QLDIS: {description: Quick Lock Disable, bitOffset: 5, bitWidth: 1}
+      BPLCKC: {description: Bypass Coarse Lock, bitOffset: 6, bitWidth: 1}
+      WAITLOCK: {description: Wait Lock, bitOffset: 7, bitWidth: 1}
+  DFLLVAL:
+    description: DFLL48M Value
+    addressOffset: 0x24
+    fields:
+      FINE: {description: Fine Value, bitOffset: 0, bitWidth: 8}
+      COARSE: {description: Coarse Value, bitOffset: 10, bitWidth: 6}
+      DIFF: {description: Multiplication Ratio Difference, bitOffset: 16, bitWidth: 16}
+  DFLLMUL:
+    description: DFLL48M Multiplier
+    addressOffset: 0x28
+    fields:
+      MUL: {description: DFLL Multiply Factor, bitOffset: 0, bitWidth: 16}
+      FSTEP: {description: Fine Maximum Step, bitOffset: 16, bitWidth: 8}
+      CSTEP: {description: Coarse Maximum Step, bitOffset: 26, bitWidth: 6}
+  DFLLSYNC:
+    description: DFLL48M Synchronization
+    addressOffset: 0x2c
+    size: 8
+    fields:
+      ENABLE: {description: ENABLE Synchronization Busy, bitOffset: 1, bitWidth: 1}
+      DFLLCTRLB: {description: DFLLCTRLB Synchronization Busy, bitOffset: 2, bitWidth: 1}
+      DFLLVAL: {description: DFLLVAL Synchronization Busy, bitOffset: 3, bitWidth: 1}
+      DFLLMUL: {description: DFLLMUL Synchronization Busy, bitOffset: 4, bitWidth: 1}
+"XOSCCTRL[[]%s]":
+  STARTUP:
+    CYCLE1: [0, "31 us"]
+    CYCLE2: [1, "61 us"]
+    CYCLE4: [2, "122 us"]
+    CYCLE8: [3, "244 us"]
+    CYCLE16: [4, "488 us"]
+    CYCLE32: [5, "977 us"]
+    CYCLE64: [6, "1953 us"]
+    CYCLE128: [7, "3906 us"]
+    CYCLE256: [8, "7813 us"]
+    CYCLE512: [9, "15625 us"]
+    CYCLE1024: [10, "31250 us"]
+    CYCLE2048: [11, "62500 us"]
+    CYCLE4096: [12, "125000 us"]
+    CYCLE8192: [13, "250000 us"]
+    CYCLE16384: [14, "500000 us"]
+    CYCLE32768: [15, "1000000 us"]
+  CFDPRESC:
+    DIV1: [0, "48 MHz"]
+    DIV2: [1, "24 MHz"]
+    DIV4: [2, "12 MHz"]
+    DIV8: [3, "6 MHz"]
+    DIV16: [4, "3 MHz"]
+    DIV32: [5, "1.5 MHz"]
+    DIV64: [6, "0.75 MHz"]
+    DIV128: [7, "0.3125 MHz"]
+_clusters:
+  "DPLL[[]%s]":
+    DPLLCTRLB:
+      FILTER:
+        FILTER1: [0, "Bandwidth = 92.7Khz and Damping Factor = 0.76"]
+        FILTER2: [1, "Bandwidth = 131Khz and Damping Factor = 1.08"]
+        FILTER3: [2, "Bandwidth = 46.4Khz and Damping Factor = 0.38"]
+        FILTER4: [3, "Bandwidth = 65.6Khz and Damping Factor = 0.54"]
+        FILTER5: [4, "Bandwidth = 131Khz and Damping Factor = 0.56"]
+        FILTER6: [5, "Bandwidth = 185Khz and Damping Factor = 0.79"]
+        FILTER7: [6, "Bandwidth = 65.6Khz and Damping Factor = 0.28"]
+        FILTER8: [7, "Bandwidth = 92.7Khz and Damping Factor = 0.39"]
+        FILTER9: [8, "Bandwidth = 46.4Khz and Damping Factor = 1.49"]
+        FILTER10: [9, "Bandwidth = 65.6Khz and Damping Factor = 2.11"]
+        FILTER11: [10, "Bandwidth = 23.2Khz and Damping Factor = 0.75"]
+        FILTER12: [11, "Bandwidth = 32.8Khz and Damping Factor = 1.06"]
+        FILTER13: [12, "Bandwidth = 65.6Khz and Damping Factor = 1.07"]
+        FILTER14: [13, "Bandwidth = 92.7Khz and Damping Factor = 1.51"]
+        FILTER15: [14, "Bandwidth = 32.8Khz and Damping Factor = 0.53"]
+        FILTER16: [15, "Bandwidth = 46.4Khz and Damping Factor = 0.75"]
+      REFCLK:
+        GCLK: [0, Dedicated GCLK clock reference]
+        XOSC32: [1, XOSC32K clock reference]
+        XOSC0: [2, XOSC0 clock reference]
+        XOSC1: [3, XOSC1 clock reference]
+      LTIME:
+        DEFAULT: [0, No time-out. Automatic lock]
+        LTIME_800US: [4, Time-out if no lock within 800us]
+        LTIME_900US: [5, Time-out if no lock within 900us]
+        LTIME_1MS: [6, Time-out if no lock within 1ms]
+        LTIME_1P1MS: [7, Time-out if no lock within 1.1ms]
+      DCOFILTER:
+        FILTER1: [0, "Capacitor(pF) = 0.5 and Bandwidth Fn (MHz) = 3.21"]
+        FILTER2: [1, "Capacitor(pF) = 1 and Bandwidth Fn (MHz) = 1.6"]
+        FILTER3: [2, "Capacitor(pF) = 1.5 and Bandwidth Fn (MHz) = 1.1"]
+        FILTER4: [3, "Capacitor(pF) = 2 and Bandwidth Fn (MHz) = 0.8"]
+        FILTER5: [4, "Capacitor(pF) = 2.5 and Bandwidth Fn (MHz) = 0.64"]
+        FILTER6: [5, "Capacitor(pF) = 3 and Bandwidth Fn (MHz) = 0.55"]
+        FILTER7: [6, "Capacitor(pF) = 3.5 and Bandwidth Fn (MHz) = 0.45"]
+        FILTER8: [7, "Capacitor(pF) = 4 and Bandwidth Fn (MHz) = 0.4"]

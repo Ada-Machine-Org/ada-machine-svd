@@ -1,0 +1,789 @@
+# SPDX-License-Identifier: Apache-2.0
+# Made by tools/import_svd.py. Do not edit: corrections go into patches/.
+_add:
+  _clusters:
+    SA[%s]:
+      description: SA
+      addressOffset: 0x88
+      dim: 4
+      dimIncrement: 0x8
+      registers:
+        SAB:
+          description: "Specific Address Bottom [31:0] Register"
+          addressOffset: 0x0
+          fields:
+            ADDR: {description: Specific Address 1, bitOffset: 0, bitWidth: 32}
+        SAT:
+          description: "Specific Address Top [47:32] Register"
+          addressOffset: 0x4
+          fields:
+            ADDR: {description: Specific Address 1, bitOffset: 0, bitWidth: 16}
+  NCR:
+    description: Network Control Register
+    addressOffset: 0x0
+    fields:
+      LBL: {description: Loop Back Local, bitOffset: 1, bitWidth: 1}
+      RXEN: {description: Receive Enable, bitOffset: 2, bitWidth: 1}
+      TXEN: {description: Transmit Enable, bitOffset: 3, bitWidth: 1}
+      MPE: {description: Management Port Enable, bitOffset: 4, bitWidth: 1}
+      CLRSTAT: {description: Clear Statistics Registers, bitOffset: 5, bitWidth: 1}
+      INCSTAT: {description: Increment Statistics Registers, bitOffset: 6, bitWidth: 1}
+      WESTAT: {description: Write Enable for Statistics Registers, bitOffset: 7, bitWidth: 1}
+      BP: {description: Back pressure, bitOffset: 8, bitWidth: 1}
+      TSTART: {description: Start Transmission, bitOffset: 9, bitWidth: 1}
+      THALT: {description: Transmit Halt, bitOffset: 10, bitWidth: 1}
+      TXPF: {description: Transmit Pause Frame, bitOffset: 11, bitWidth: 1}
+      TXZQPF: {description: Transmit Zero Quantum Pause Frame, bitOffset: 12, bitWidth: 1}
+      SRTSM: {description: Store Receive Time Stamp to Memory, bitOffset: 15, bitWidth: 1}
+      ENPBPR: {description: Enable PFC Priority-based Pause Reception, bitOffset: 16, bitWidth: 1}
+      TXPBPF: {description: Transmit PFC Priority-based Pause Frame, bitOffset: 17, bitWidth: 1}
+      FNP: {description: Flush Next Packet, bitOffset: 18, bitWidth: 1}
+      LPI: {description: Low Power Idle Enable, bitOffset: 19, bitWidth: 1}
+  NCFGR:
+    description: Network Configuration Register
+    addressOffset: 0x4
+    resetValue: 0x80000
+    fields:
+      SPD: {description: Speed, bitOffset: 0, bitWidth: 1}
+      FD: {description: Full Duplex, bitOffset: 1, bitWidth: 1}
+      DNVLAN: {description: Discard Non-VLAN FRAMES, bitOffset: 2, bitWidth: 1}
+      JFRAME: {description: Jumbo Frame Size, bitOffset: 3, bitWidth: 1}
+      CAF: {description: Copy All Frames, bitOffset: 4, bitWidth: 1}
+      NBC: {description: No Broadcast, bitOffset: 5, bitWidth: 1}
+      MTIHEN: {description: Multicast Hash Enable, bitOffset: 6, bitWidth: 1}
+      UNIHEN: {description: Unicast Hash Enable, bitOffset: 7, bitWidth: 1}
+      MAXFS: {description: "1536 Maximum Frame Size", bitOffset: 8, bitWidth: 1}
+      RTY: {description: Retry Test, bitOffset: 12, bitWidth: 1}
+      PEN: {description: Pause Enable, bitOffset: 13, bitWidth: 1}
+      RXBUFO: {description: Receive Buffer Offset, bitOffset: 14, bitWidth: 2}
+      LFERD: {description: Length Field Error Frame Discard, bitOffset: 16, bitWidth: 1}
+      RFCS: {description: Remove FCS, bitOffset: 17, bitWidth: 1}
+      CLK: {description: MDC CLock Division, bitOffset: 18, bitWidth: 3}
+      DBW: {description: Data Bus Width, bitOffset: 21, bitWidth: 2}
+      DCPF: {description: Disable Copy of Pause Frames, bitOffset: 23, bitWidth: 1}
+      RXCOEN: {description: Receive Checksum Offload Enable, bitOffset: 24, bitWidth: 1}
+      EFRHD: {description: Enable Frames Received in Half Duplex, bitOffset: 25, bitWidth: 1}
+      IRXFCS: {description: Ignore RX FCS, bitOffset: 26, bitWidth: 1}
+      IPGSEN: {description: IP Stretch Enable, bitOffset: 28, bitWidth: 1}
+      RXBP: {description: Receive Bad Preamble, bitOffset: 29, bitWidth: 1}
+      IRXER: {description: Ignore IPG GRXER, bitOffset: 30, bitWidth: 1}
+  NSR:
+    description: Network Status Register
+    addressOffset: 0x8
+    access: read-only
+    resetValue: 0x4
+    fields:
+      MDIO: {description: MDIO Input Status, bitOffset: 1, bitWidth: 1}
+      IDLE: {description: PHY Management Logic Idle, bitOffset: 2, bitWidth: 1}
+  UR:
+    description: User Register
+    addressOffset: 0xc
+    fields:
+      MII: {description: MII Mode, bitOffset: 0, bitWidth: 1}
+  DCFGR:
+    description: DMA Configuration Register
+    addressOffset: 0x10
+    resetValue: 0x20704
+    fields:
+      FBLDO: {description: "Fixed Burst Length for DMA Data Operations:", bitOffset: 0, bitWidth: 5}
+      ESMA: {description: Endian Swap Mode Enable for Management Descriptor Accesses, bitOffset: 6, bitWidth: 1}
+      ESPA: {description: Endian Swap Mode Enable for Packet Data Accesses, bitOffset: 7, bitWidth: 1}
+      RXBMS: {description: Receiver Packet Buffer Memory Size Select, bitOffset: 8, bitWidth: 2}
+      TXPBMS: {description: Transmitter Packet Buffer Memory Size Select, bitOffset: 10, bitWidth: 1}
+      TXCOEN: {description: Transmitter Checksum Generation Offload Enable, bitOffset: 11, bitWidth: 1}
+      DRBS: {description: DMA Receive Buffer Size, bitOffset: 16, bitWidth: 8}
+      DDRP: {description: DMA Discard Receive Packets, bitOffset: 24, bitWidth: 1}
+  TSR:
+    description: Transmit Status Register
+    addressOffset: 0x14
+    fields:
+      UBR: {description: Used Bit Read, bitOffset: 0, bitWidth: 1}
+      COL: {description: Collision Occurred, bitOffset: 1, bitWidth: 1}
+      RLE: {description: Retry Limit Exceeded, bitOffset: 2, bitWidth: 1}
+      TXGO: {description: Transmit Go, bitOffset: 3, bitWidth: 1}
+      TFC: {description: Transmit Frame Corruption Due to AHB Error, bitOffset: 4, bitWidth: 1}
+      TXCOMP: {description: Transmit Complete, bitOffset: 5, bitWidth: 1}
+      UND: {description: Transmit Underrun, bitOffset: 6, bitWidth: 1}
+      HRESP: {description: HRESP Not OK, bitOffset: 8, bitWidth: 1}
+  RBQB:
+    description: Receive Buffer Queue Base Address
+    addressOffset: 0x18
+    fields:
+      ADDR: {description: Receive Buffer Queue Base Address, bitOffset: 2, bitWidth: 30}
+  TBQB:
+    description: Transmit Buffer Queue Base Address
+    addressOffset: 0x1c
+    fields:
+      ADDR: {description: Transmit Buffer Queue Base Address, bitOffset: 2, bitWidth: 30}
+  RSR:
+    description: Receive Status Register
+    addressOffset: 0x20
+    fields:
+      BNA: {description: Buffer Not Available, bitOffset: 0, bitWidth: 1}
+      REC: {description: Frame Received, bitOffset: 1, bitWidth: 1}
+      RXOVR: {description: Receive Overrun, bitOffset: 2, bitWidth: 1}
+      HNO: {description: HRESP Not OK, bitOffset: 3, bitWidth: 1}
+  ISR:
+    description: Interrupt Status Register
+    addressOffset: 0x24
+    fields:
+      MFS: {description: Management Frame Sent, bitOffset: 0, bitWidth: 1}
+      RCOMP: {description: Receive Complete, bitOffset: 1, bitWidth: 1}
+      RXUBR: {description: RX Used Bit Read, bitOffset: 2, bitWidth: 1}
+      TXUBR: {description: TX Used Bit Read, bitOffset: 3, bitWidth: 1}
+      TUR: {description: Transmit Underrun, bitOffset: 4, bitWidth: 1}
+      RLEX: {description: Retry Limit Exceeded, bitOffset: 5, bitWidth: 1}
+      TFC: {description: Transmit Frame Corruption Due to AHB Error, bitOffset: 6, bitWidth: 1}
+      TCOMP: {description: Transmit Complete, bitOffset: 7, bitWidth: 1}
+      ROVR: {description: Receive Overrun, bitOffset: 10, bitWidth: 1}
+      HRESP: {description: HRESP Not OK, bitOffset: 11, bitWidth: 1}
+      PFNZ: {description: Pause Frame with Non-zero Pause Quantum Received, bitOffset: 12, bitWidth: 1}
+      PTZ: {description: Pause Time Zero, bitOffset: 13, bitWidth: 1}
+      PFTR: {description: Pause Frame Transmitted, bitOffset: 14, bitWidth: 1}
+      DRQFR: {description: PTP Delay Request Frame Received, bitOffset: 18, bitWidth: 1}
+      SFR: {description: PTP Sync Frame Received, bitOffset: 19, bitWidth: 1}
+      DRQFT: {description: PTP Delay Request Frame Transmitted, bitOffset: 20, bitWidth: 1}
+      SFT: {description: PTP Sync Frame Transmitted, bitOffset: 21, bitWidth: 1}
+      PDRQFR: {description: PDelay Request Frame Received, bitOffset: 22, bitWidth: 1}
+      PDRSFR: {description: PDelay Response Frame Received, bitOffset: 23, bitWidth: 1}
+      PDRQFT: {description: PDelay Request Frame Transmitted, bitOffset: 24, bitWidth: 1}
+      PDRSFT: {description: PDelay Response Frame Transmitted, bitOffset: 25, bitWidth: 1}
+      SRI: {description: TSU Seconds Register Increment, bitOffset: 26, bitWidth: 1}
+      RXLPISBC: {description: Enable RX LPI Indication, bitOffset: 27, bitWidth: 1}
+      WOL: {description: Wake On LAN, bitOffset: 28, bitWidth: 1}
+      TSUCMP: {description: Tsu timer comparison, bitOffset: 29, bitWidth: 1}
+  IER:
+    description: Interrupt Enable Register
+    addressOffset: 0x28
+    access: write-only
+    fields:
+      MFS: {description: Management Frame Sent, bitOffset: 0, bitWidth: 1}
+      RCOMP: {description: Receive Complete, bitOffset: 1, bitWidth: 1}
+      RXUBR: {description: RX Used Bit Read, bitOffset: 2, bitWidth: 1}
+      TXUBR: {description: TX Used Bit Read, bitOffset: 3, bitWidth: 1}
+      TUR: {description: Transmit Underrun, bitOffset: 4, bitWidth: 1}
+      RLEX: {description: Retry Limit Exceeded or Late Collision, bitOffset: 5, bitWidth: 1}
+      TFC: {description: Transmit Frame Corruption Due to AHB Error, bitOffset: 6, bitWidth: 1}
+      TCOMP: {description: Transmit Complete, bitOffset: 7, bitWidth: 1}
+      ROVR: {description: Receive Overrun, bitOffset: 10, bitWidth: 1}
+      HRESP: {description: HRESP Not OK, bitOffset: 11, bitWidth: 1}
+      PFNZ: {description: Pause Frame with Non-zero Pause Quantum Received, bitOffset: 12, bitWidth: 1}
+      PTZ: {description: Pause Time Zero, bitOffset: 13, bitWidth: 1}
+      PFTR: {description: Pause Frame Transmitted, bitOffset: 14, bitWidth: 1}
+      EXINT: {description: External Interrupt, bitOffset: 15, bitWidth: 1}
+      DRQFR: {description: PTP Delay Request Frame Received, bitOffset: 18, bitWidth: 1}
+      SFR: {description: PTP Sync Frame Received, bitOffset: 19, bitWidth: 1}
+      DRQFT: {description: PTP Delay Request Frame Transmitted, bitOffset: 20, bitWidth: 1}
+      SFT: {description: PTP Sync Frame Transmitted, bitOffset: 21, bitWidth: 1}
+      PDRQFR: {description: PDelay Request Frame Received, bitOffset: 22, bitWidth: 1}
+      PDRSFR: {description: PDelay Response Frame Received, bitOffset: 23, bitWidth: 1}
+      PDRQFT: {description: PDelay Request Frame Transmitted, bitOffset: 24, bitWidth: 1}
+      PDRSFT: {description: PDelay Response Frame Transmitted, bitOffset: 25, bitWidth: 1}
+      SRI: {description: TSU Seconds Register Increment, bitOffset: 26, bitWidth: 1}
+      RXLPISBC: {description: Enable RX LPI Indication, bitOffset: 27, bitWidth: 1}
+      WOL: {description: Wake On LAN, bitOffset: 28, bitWidth: 1}
+      TSUCMP: {description: Tsu timer comparison, bitOffset: 29, bitWidth: 1}
+  IDR:
+    description: Interrupt Disable Register
+    addressOffset: 0x2c
+    access: write-only
+    fields:
+      MFS: {description: Management Frame Sent, bitOffset: 0, bitWidth: 1}
+      RCOMP: {description: Receive Complete, bitOffset: 1, bitWidth: 1}
+      RXUBR: {description: RX Used Bit Read, bitOffset: 2, bitWidth: 1}
+      TXUBR: {description: TX Used Bit Read, bitOffset: 3, bitWidth: 1}
+      TUR: {description: Transmit Underrun, bitOffset: 4, bitWidth: 1}
+      RLEX: {description: Retry Limit Exceeded or Late Collision, bitOffset: 5, bitWidth: 1}
+      TFC: {description: Transmit Frame Corruption Due to AHB Error, bitOffset: 6, bitWidth: 1}
+      TCOMP: {description: Transmit Complete, bitOffset: 7, bitWidth: 1}
+      ROVR: {description: Receive Overrun, bitOffset: 10, bitWidth: 1}
+      HRESP: {description: HRESP Not OK, bitOffset: 11, bitWidth: 1}
+      PFNZ: {description: Pause Frame with Non-zero Pause Quantum Received, bitOffset: 12, bitWidth: 1}
+      PTZ: {description: Pause Time Zero, bitOffset: 13, bitWidth: 1}
+      PFTR: {description: Pause Frame Transmitted, bitOffset: 14, bitWidth: 1}
+      EXINT: {description: External Interrupt, bitOffset: 15, bitWidth: 1}
+      DRQFR: {description: PTP Delay Request Frame Received, bitOffset: 18, bitWidth: 1}
+      SFR: {description: PTP Sync Frame Received, bitOffset: 19, bitWidth: 1}
+      DRQFT: {description: PTP Delay Request Frame Transmitted, bitOffset: 20, bitWidth: 1}
+      SFT: {description: PTP Sync Frame Transmitted, bitOffset: 21, bitWidth: 1}
+      PDRQFR: {description: PDelay Request Frame Received, bitOffset: 22, bitWidth: 1}
+      PDRSFR: {description: PDelay Response Frame Received, bitOffset: 23, bitWidth: 1}
+      PDRQFT: {description: PDelay Request Frame Transmitted, bitOffset: 24, bitWidth: 1}
+      PDRSFT: {description: PDelay Response Frame Transmitted, bitOffset: 25, bitWidth: 1}
+      SRI: {description: TSU Seconds Register Increment, bitOffset: 26, bitWidth: 1}
+      RXLPISBC: {description: Enable RX LPI Indication, bitOffset: 27, bitWidth: 1}
+      WOL: {description: Wake On LAN, bitOffset: 28, bitWidth: 1}
+      TSUCMP: {description: Tsu timer comparison, bitOffset: 29, bitWidth: 1}
+  IMR:
+    description: Interrupt Mask Register
+    addressOffset: 0x30
+    access: read-only
+    resetValue: 0x3fffffff
+    fields:
+      MFS: {description: Management Frame Sent, bitOffset: 0, bitWidth: 1}
+      RCOMP: {description: Receive Complete, bitOffset: 1, bitWidth: 1}
+      RXUBR: {description: RX Used Bit Read, bitOffset: 2, bitWidth: 1}
+      TXUBR: {description: TX Used Bit Read, bitOffset: 3, bitWidth: 1}
+      TUR: {description: Transmit Underrun, bitOffset: 4, bitWidth: 1}
+      RLEX: {description: Retry Limit Exceeded, bitOffset: 5, bitWidth: 1}
+      TFC: {description: Transmit Frame Corruption Due to AHB Error, bitOffset: 6, bitWidth: 1}
+      TCOMP: {description: Transmit Complete, bitOffset: 7, bitWidth: 1}
+      ROVR: {description: Receive Overrun, bitOffset: 10, bitWidth: 1}
+      HRESP: {description: HRESP Not OK, bitOffset: 11, bitWidth: 1}
+      PFNZ: {description: Pause Frame with Non-zero Pause Quantum Received, bitOffset: 12, bitWidth: 1}
+      PTZ: {description: Pause Time Zero, bitOffset: 13, bitWidth: 1}
+      PFTR: {description: Pause Frame Transmitted, bitOffset: 14, bitWidth: 1}
+      EXINT: {description: External Interrupt, bitOffset: 15, bitWidth: 1}
+      DRQFR: {description: PTP Delay Request Frame Received, bitOffset: 18, bitWidth: 1}
+      SFR: {description: PTP Sync Frame Received, bitOffset: 19, bitWidth: 1}
+      DRQFT: {description: PTP Delay Request Frame Transmitted, bitOffset: 20, bitWidth: 1}
+      SFT: {description: PTP Sync Frame Transmitted, bitOffset: 21, bitWidth: 1}
+      PDRQFR: {description: PDelay Request Frame Received, bitOffset: 22, bitWidth: 1}
+      PDRSFR: {description: PDelay Response Frame Received, bitOffset: 23, bitWidth: 1}
+      PDRQFT: {description: PDelay Request Frame Transmitted, bitOffset: 24, bitWidth: 1}
+      PDRSFT: {description: PDelay Response Frame Transmitted, bitOffset: 25, bitWidth: 1}
+      SRI: {description: TSU Seconds Register Increment, bitOffset: 26, bitWidth: 1}
+      RXLPISBC: {description: Enable RX LPI Indication, bitOffset: 27, bitWidth: 1}
+      WOL: {description: Wake On Lan, bitOffset: 28, bitWidth: 1}
+      TSUCMP: {description: Tsu timer comparison, bitOffset: 29, bitWidth: 1}
+  MAN:
+    description: PHY Maintenance Register
+    addressOffset: 0x34
+    fields:
+      DATA: {description: PHY Data, bitOffset: 0, bitWidth: 16}
+      WTN: {description: Write Ten, bitOffset: 16, bitWidth: 2}
+      REGA: {description: Register Address, bitOffset: 18, bitWidth: 5}
+      PHYA: {description: PHY Address, bitOffset: 23, bitWidth: 5}
+      OP: {description: Operation, bitOffset: 28, bitWidth: 2}
+      CLTTO: {description: Clause 22 Operation, bitOffset: 30, bitWidth: 1}
+      WZO: {description: Write ZERO, bitOffset: 31, bitWidth: 1}
+  RPQ:
+    description: Received Pause Quantum Register
+    addressOffset: 0x38
+    access: read-only
+    fields:
+      RPQ: {description: Received Pause Quantum, bitOffset: 0, bitWidth: 16}
+  TPQ:
+    description: Transmit Pause Quantum Register
+    addressOffset: 0x3c
+    resetValue: 0xffff
+    fields:
+      TPQ: {description: Transmit Pause Quantum, bitOffset: 0, bitWidth: 16}
+  TPSF:
+    description: TX partial store and forward Register
+    addressOffset: 0x40
+    resetValue: 0x3ff
+    fields:
+      TPB1ADR: {description: TX packet buffer address, bitOffset: 0, bitWidth: 10}
+      ENTXP: {description: Enable TX partial store and forward operation, bitOffset: 31, bitWidth: 1}
+  RPSF:
+    description: RX partial store and forward Register
+    addressOffset: 0x44
+    resetValue: 0x3ff
+    fields:
+      RPB1ADR: {description: RX packet buffer address, bitOffset: 0, bitWidth: 10}
+      ENRXP: {description: Enable RX partial store and forward operation, bitOffset: 31, bitWidth: 1}
+  RJFML:
+    description: RX Jumbo Frame Max Length Register
+    addressOffset: 0x48
+    resetValue: 0x3fff
+    fields:
+      FML: {description: Frame Max Length, bitOffset: 0, bitWidth: 14}
+  HRB:
+    description: "Hash Register Bottom [31:0]"
+    addressOffset: 0x80
+    fields:
+      ADDR: {description: Hash Address, bitOffset: 0, bitWidth: 32}
+  HRT:
+    description: "Hash Register Top [63:32]"
+    addressOffset: 0x84
+    fields:
+      ADDR: {description: Hash Address, bitOffset: 0, bitWidth: 32}
+  TIDM[%s]:
+    dim: 4
+    dimIncrement: 0x4
+    description: Type ID Match n Register
+    addressOffset: 0xa8
+    fields:
+      TID: {description: Type ID Match n, bitOffset: 0, bitWidth: 16}
+      ENID: {description: Enable Copying of TID n Matched Frames, bitOffset: 31, bitWidth: 1}
+  WOL:
+    description: Wake on LAN
+    addressOffset: 0xb8
+    fields:
+      IP: {description: IP address, bitOffset: 0, bitWidth: 16}
+      MAG: {description: Event enable, bitOffset: 16, bitWidth: 1}
+      ARP: {description: LAN ARP req, bitOffset: 17, bitWidth: 1}
+      SA1: {description: WOL specific address reg 1, bitOffset: 18, bitWidth: 1}
+      MTI: {description: WOL LAN multicast, bitOffset: 19, bitWidth: 1}
+  IPGS:
+    description: IPG Stretch Register
+    addressOffset: 0xbc
+    fields:
+      FL: {description: Frame Length, bitOffset: 0, bitWidth: 16}
+  SVLAN:
+    description: Stacked VLAN Register
+    addressOffset: 0xc0
+    fields:
+      VLAN_TYPE: {description: User Defined VLAN_TYPE Field, bitOffset: 0, bitWidth: 16}
+      ESVLAN: {description: Enable Stacked VLAN Processing Mode, bitOffset: 31, bitWidth: 1}
+  TPFCP:
+    description: Transmit PFC Pause Register
+    addressOffset: 0xc4
+    fields:
+      PEV: {description: Priority Enable Vector, bitOffset: 0, bitWidth: 8}
+      PQ: {description: Pause Quantum, bitOffset: 8, bitWidth: 8}
+  SAMB1:
+    description: "Specific Address 1 Mask Bottom [31:0] Register"
+    addressOffset: 0xc8
+    fields:
+      ADDR: {description: Specific Address 1 Mask, bitOffset: 0, bitWidth: 32}
+  SAMT1:
+    description: "Specific Address 1 Mask Top [47:32] Register"
+    addressOffset: 0xcc
+    fields:
+      ADDR: {description: Specific Address 1 Mask, bitOffset: 0, bitWidth: 16}
+  NSC:
+    description: Tsu timer comparison nanoseconds Register
+    addressOffset: 0xdc
+    fields:
+      NANOSEC: {description: "1588 Timer Nanosecond comparison value", bitOffset: 0, bitWidth: 21}
+  SCL:
+    description: Tsu timer second comparison Register
+    addressOffset: 0xe0
+    fields:
+      SEC: {description: "1588 Timer Second comparison value", bitOffset: 0, bitWidth: 32}
+  SCH:
+    description: Tsu timer second comparison Register
+    addressOffset: 0xe4
+    fields:
+      SEC: {description: "1588 Timer Second comparison value", bitOffset: 0, bitWidth: 16}
+  EFTSH:
+    description: PTP Event Frame Transmitted Seconds High Register
+    addressOffset: 0xe8
+    access: read-only
+    fields:
+      RUD: {description: Register Update, bitOffset: 0, bitWidth: 16}
+  EFRSH:
+    description: PTP Event Frame Received Seconds High Register
+    addressOffset: 0xec
+    access: read-only
+    fields:
+      RUD: {description: Register Update, bitOffset: 0, bitWidth: 16}
+  PEFTSH:
+    description: PTP Peer Event Frame Transmitted Seconds High Register
+    addressOffset: 0xf0
+    access: read-only
+    fields:
+      RUD: {description: Register Update, bitOffset: 0, bitWidth: 16}
+  PEFRSH:
+    description: PTP Peer Event Frame Received Seconds High Register
+    addressOffset: 0xf4
+    access: read-only
+    fields:
+      RUD: {description: Register Update, bitOffset: 0, bitWidth: 16}
+  OTLO:
+    description: "Octets Transmitted [31:0] Register"
+    addressOffset: 0x100
+    access: read-only
+    fields:
+      TXO: {description: Transmitted Octets, bitOffset: 0, bitWidth: 32}
+  OTHI:
+    description: "Octets Transmitted [47:32] Register"
+    addressOffset: 0x104
+    access: read-only
+    fields:
+      TXO: {description: Transmitted Octets, bitOffset: 0, bitWidth: 16}
+  FT:
+    description: Frames Transmitted Register
+    addressOffset: 0x108
+    access: read-only
+    fields:
+      FTX: {description: Frames Transmitted without Error, bitOffset: 0, bitWidth: 32}
+  BCFT:
+    description: Broadcast Frames Transmitted Register
+    addressOffset: 0x10c
+    access: read-only
+    fields:
+      BFTX: {description: Broadcast Frames Transmitted without Error, bitOffset: 0, bitWidth: 32}
+  MFT:
+    description: Multicast Frames Transmitted Register
+    addressOffset: 0x110
+    access: read-only
+    fields:
+      MFTX: {description: Multicast Frames Transmitted without Error, bitOffset: 0, bitWidth: 32}
+  PFT:
+    description: Pause Frames Transmitted Register
+    addressOffset: 0x114
+    access: read-only
+    fields:
+      PFTX: {description: Pause Frames Transmitted Register, bitOffset: 0, bitWidth: 16}
+  BFT64:
+    description: "64 Byte Frames Transmitted Register"
+    addressOffset: 0x118
+    access: read-only
+    fields:
+      NFTX: {description: "64 Byte Frames Transmitted without Error", bitOffset: 0, bitWidth: 32}
+  TBFT127:
+    description: "65 to 127 Byte Frames Transmitted Register"
+    addressOffset: 0x11c
+    access: read-only
+    fields:
+      NFTX: {description: "65 to 127 Byte Frames Transmitted without Error", bitOffset: 0, bitWidth: 32}
+  TBFT255:
+    description: "128 to 255 Byte Frames Transmitted Register"
+    addressOffset: 0x120
+    access: read-only
+    fields:
+      NFTX: {description: "128 to 255 Byte Frames Transmitted without Error", bitOffset: 0, bitWidth: 32}
+  TBFT511:
+    description: "256 to 511 Byte Frames Transmitted Register"
+    addressOffset: 0x124
+    access: read-only
+    fields:
+      NFTX: {description: "256 to 511 Byte Frames Transmitted without Error", bitOffset: 0, bitWidth: 32}
+  TBFT1023:
+    description: "512 to 1023 Byte Frames Transmitted Register"
+    addressOffset: 0x128
+    access: read-only
+    fields:
+      NFTX: {description: "512 to 1023 Byte Frames Transmitted without Error", bitOffset: 0, bitWidth: 32}
+  TBFT1518:
+    description: "1024 to 1518 Byte Frames Transmitted Register"
+    addressOffset: 0x12c
+    access: read-only
+    fields:
+      NFTX: {description: "1024 to 1518 Byte Frames Transmitted without Error", bitOffset: 0, bitWidth: 32}
+  GTBFT1518:
+    description: Greater Than 1518 Byte Frames Transmitted Register
+    addressOffset: 0x130
+    access: read-only
+    fields:
+      NFTX: {description: Greater than 1518 Byte Frames Transmitted without Error, bitOffset: 0, bitWidth: 32}
+  TUR:
+    description: Transmit Underruns Register
+    addressOffset: 0x134
+    access: read-only
+    fields:
+      TXUNR: {description: Transmit Underruns, bitOffset: 0, bitWidth: 10}
+  SCF:
+    description: Single Collision Frames Register
+    addressOffset: 0x138
+    access: read-only
+    fields:
+      SCOL: {description: Single Collision, bitOffset: 0, bitWidth: 18}
+  MCF:
+    description: Multiple Collision Frames Register
+    addressOffset: 0x13c
+    access: read-only
+    fields:
+      MCOL: {description: Multiple Collision, bitOffset: 0, bitWidth: 18}
+  EC:
+    description: Excessive Collisions Register
+    addressOffset: 0x140
+    access: read-only
+    fields:
+      XCOL: {description: Excessive Collisions, bitOffset: 0, bitWidth: 10}
+  LC:
+    description: Late Collisions Register
+    addressOffset: 0x144
+    access: read-only
+    fields:
+      LCOL: {description: Late Collisions, bitOffset: 0, bitWidth: 10}
+  DTF:
+    description: Deferred Transmission Frames Register
+    addressOffset: 0x148
+    access: read-only
+    fields:
+      DEFT: {description: Deferred Transmission, bitOffset: 0, bitWidth: 18}
+  CSE:
+    description: Carrier Sense Errors Register
+    addressOffset: 0x14c
+    access: read-only
+    fields:
+      CSR: {description: Carrier Sense Error, bitOffset: 0, bitWidth: 10}
+  ORLO:
+    description: "Octets Received [31:0] Received"
+    addressOffset: 0x150
+    access: read-only
+    fields:
+      RXO: {description: Received Octets, bitOffset: 0, bitWidth: 32}
+  ORHI:
+    description: "Octets Received [47:32] Received"
+    addressOffset: 0x154
+    access: read-only
+    fields:
+      RXO: {description: Received Octets, bitOffset: 0, bitWidth: 16}
+  FR:
+    description: Frames Received Register
+    addressOffset: 0x158
+    access: read-only
+    fields:
+      FRX: {description: Frames Received without Error, bitOffset: 0, bitWidth: 32}
+  BCFR:
+    description: Broadcast Frames Received Register
+    addressOffset: 0x15c
+    access: read-only
+    fields:
+      BFRX: {description: Broadcast Frames Received without Error, bitOffset: 0, bitWidth: 32}
+  MFR:
+    description: Multicast Frames Received Register
+    addressOffset: 0x160
+    access: read-only
+    fields:
+      MFRX: {description: Multicast Frames Received without Error, bitOffset: 0, bitWidth: 32}
+  PFR:
+    description: Pause Frames Received Register
+    addressOffset: 0x164
+    access: read-only
+    fields:
+      PFRX: {description: Pause Frames Received Register, bitOffset: 0, bitWidth: 16}
+  BFR64:
+    description: "64 Byte Frames Received Register"
+    addressOffset: 0x168
+    access: read-only
+    fields:
+      NFRX: {description: "64 Byte Frames Received without Error", bitOffset: 0, bitWidth: 32}
+  TBFR127:
+    description: "65 to 127 Byte Frames Received Register"
+    addressOffset: 0x16c
+    access: read-only
+    fields:
+      NFRX: {description: "65 to 127 Byte Frames Received without Error", bitOffset: 0, bitWidth: 32}
+  TBFR255:
+    description: "128 to 255 Byte Frames Received Register"
+    addressOffset: 0x170
+    access: read-only
+    fields:
+      NFRX: {description: "128 to 255 Byte Frames Received without Error", bitOffset: 0, bitWidth: 32}
+  TBFR511:
+    description: "256 to 511Byte Frames Received Register"
+    addressOffset: 0x174
+    access: read-only
+    fields:
+      NFRX: {description: "256 to 511 Byte Frames Received without Error", bitOffset: 0, bitWidth: 32}
+  TBFR1023:
+    description: "512 to 1023 Byte Frames Received Register"
+    addressOffset: 0x178
+    access: read-only
+    fields:
+      NFRX: {description: "512 to 1023 Byte Frames Received without Error", bitOffset: 0, bitWidth: 32}
+  TBFR1518:
+    description: "1024 to 1518 Byte Frames Received Register"
+    addressOffset: 0x17c
+    access: read-only
+    fields:
+      NFRX: {description: "1024 to 1518 Byte Frames Received without Error", bitOffset: 0, bitWidth: 32}
+  TMXBFR:
+    description: "1519 to Maximum Byte Frames Received Register"
+    addressOffset: 0x180
+    access: read-only
+    fields:
+      NFRX: {description: "1519 to Maximum Byte Frames Received without Error", bitOffset: 0, bitWidth: 32}
+  UFR:
+    description: Undersize Frames Received Register
+    addressOffset: 0x184
+    access: read-only
+    fields:
+      UFRX: {description: Undersize Frames Received, bitOffset: 0, bitWidth: 10}
+  OFR:
+    description: Oversize Frames Received Register
+    addressOffset: 0x188
+    access: read-only
+    fields:
+      OFRX: {description: Oversized Frames Received, bitOffset: 0, bitWidth: 10}
+  JR:
+    description: Jabbers Received Register
+    addressOffset: 0x18c
+    access: read-only
+    fields:
+      JRX: {description: Jabbers Received, bitOffset: 0, bitWidth: 10}
+  FCSE:
+    description: Frame Check Sequence Errors Register
+    addressOffset: 0x190
+    access: read-only
+    fields:
+      FCKR: {description: Frame Check Sequence Errors, bitOffset: 0, bitWidth: 10}
+  LFFE:
+    description: Length Field Frame Errors Register
+    addressOffset: 0x194
+    access: read-only
+    fields:
+      LFER: {description: Length Field Frame Errors, bitOffset: 0, bitWidth: 10}
+  RSE:
+    description: Receive Symbol Errors Register
+    addressOffset: 0x198
+    access: read-only
+    fields:
+      RXSE: {description: Receive Symbol Errors, bitOffset: 0, bitWidth: 10}
+  AE:
+    description: Alignment Errors Register
+    addressOffset: 0x19c
+    access: read-only
+    fields:
+      AER: {description: Alignment Errors, bitOffset: 0, bitWidth: 10}
+  RRE:
+    description: Receive Resource Errors Register
+    addressOffset: 0x1a0
+    access: read-only
+    fields:
+      RXRER: {description: Receive Resource Errors, bitOffset: 0, bitWidth: 18}
+  ROE:
+    description: Receive Overrun Register
+    addressOffset: 0x1a4
+    access: read-only
+    fields:
+      RXOVR: {description: Receive Overruns, bitOffset: 0, bitWidth: 10}
+  IHCE:
+    description: IP Header Checksum Errors Register
+    addressOffset: 0x1a8
+    access: read-only
+    fields:
+      HCKER: {description: IP Header Checksum Errors, bitOffset: 0, bitWidth: 8}
+  TCE:
+    description: TCP Checksum Errors Register
+    addressOffset: 0x1ac
+    access: read-only
+    fields:
+      TCKER: {description: TCP Checksum Errors, bitOffset: 0, bitWidth: 8}
+  UCE:
+    description: UDP Checksum Errors Register
+    addressOffset: 0x1b0
+    access: read-only
+    fields:
+      UCKER: {description: UDP Checksum Errors, bitOffset: 0, bitWidth: 8}
+  TISUBN:
+    description: "1588 Timer Increment [15:0] Sub-Nanoseconds Register"
+    addressOffset: 0x1bc
+    fields:
+      LSBTIR: {description: Lower Significant Bits of Timer Increment, bitOffset: 0, bitWidth: 16}
+  TSH:
+    description: "1588 Timer Seconds High [15:0] Register"
+    addressOffset: 0x1c0
+    fields:
+      TCS: {description: Timer Count in Seconds, bitOffset: 0, bitWidth: 16}
+  TSSSL:
+    description: "1588 Timer Sync Strobe Seconds [31:0] Register"
+    addressOffset: 0x1c8
+    fields:
+      VTS: {description: Value of Timer Seconds Register Capture, bitOffset: 0, bitWidth: 32}
+  TSSN:
+    description: "1588 Timer Sync Strobe Nanoseconds Register"
+    addressOffset: 0x1cc
+    fields:
+      VTN: {description: Value Timer Nanoseconds Register Capture, bitOffset: 0, bitWidth: 30}
+  TSL:
+    description: "1588 Timer Seconds [31:0] Register"
+    addressOffset: 0x1d0
+    fields:
+      TCS: {description: Timer Count in Seconds, bitOffset: 0, bitWidth: 32}
+  TN:
+    description: "1588 Timer Nanoseconds Register"
+    addressOffset: 0x1d4
+    fields:
+      TNS: {description: Timer Count in Nanoseconds, bitOffset: 0, bitWidth: 30}
+  TA:
+    description: "1588 Timer Adjust Register"
+    addressOffset: 0x1d8
+    access: write-only
+    fields:
+      ITDT: {description: Increment/Decrement, bitOffset: 0, bitWidth: 30}
+      ADJ: {description: Adjust 1588 Timer, bitOffset: 31, bitWidth: 1}
+  TI:
+    description: "1588 Timer Increment Register"
+    addressOffset: 0x1dc
+    fields:
+      CNS: {description: Count Nanoseconds, bitOffset: 0, bitWidth: 8}
+      ACNS: {description: Alternative Count Nanoseconds, bitOffset: 8, bitWidth: 8}
+      NIT: {description: Number of Increments, bitOffset: 16, bitWidth: 8}
+  EFTSL:
+    description: PTP Event Frame Transmitted Seconds Low Register
+    addressOffset: 0x1e0
+    access: read-only
+    fields:
+      RUD: {description: Register Update, bitOffset: 0, bitWidth: 32}
+  EFTN:
+    description: PTP Event Frame Transmitted Nanoseconds
+    addressOffset: 0x1e4
+    access: read-only
+    fields:
+      RUD: {description: Register Update, bitOffset: 0, bitWidth: 30}
+  EFRSL:
+    description: PTP Event Frame Received Seconds Low Register
+    addressOffset: 0x1e8
+    access: read-only
+    fields:
+      RUD: {description: Register Update, bitOffset: 0, bitWidth: 32}
+  EFRN:
+    description: PTP Event Frame Received Nanoseconds
+    addressOffset: 0x1ec
+    access: read-only
+    fields:
+      RUD: {description: Register Update, bitOffset: 0, bitWidth: 30}
+  PEFTSL:
+    description: PTP Peer Event Frame Transmitted Seconds Low Register
+    addressOffset: 0x1f0
+    access: read-only
+    fields:
+      RUD: {description: Register Update, bitOffset: 0, bitWidth: 32}
+  PEFTN:
+    description: PTP Peer Event Frame Transmitted Nanoseconds
+    addressOffset: 0x1f4
+    access: read-only
+    fields:
+      RUD: {description: Register Update, bitOffset: 0, bitWidth: 30}
+  PEFRSL:
+    description: PTP Peer Event Frame Received Seconds Low Register
+    addressOffset: 0x1f8
+    access: read-only
+    fields:
+      RUD: {description: Register Update, bitOffset: 0, bitWidth: 32}
+  PEFRN:
+    description: PTP Peer Event Frame Received Nanoseconds
+    addressOffset: 0x1fc
+    access: read-only
+    fields:
+      RUD: {description: Register Update, bitOffset: 0, bitWidth: 30}
+  RLPITR:
+    description: Receive LPI transition Register
+    addressOffset: 0x270
+    access: read-only
+    fields:
+      RLPITR: {description: Count number of times transition from rx normal idle to low power idle, bitOffset: 0, bitWidth: 16}
+  RLPITI:
+    description: Receive LPI Time Register
+    addressOffset: 0x274
+    access: read-only
+    fields:
+      RLPITI: {description: Increment once over 16 ahb clock when LPI indication bit 20 is set in rx mode, bitOffset: 0, bitWidth: 24}
+  TLPITR:
+    description: Receive LPI transition Register
+    addressOffset: 0x278
+    access: read-only
+    fields:
+      TLPITR: {description: Count number of times enable LPI tx bit 20 goes from low to high, bitOffset: 0, bitWidth: 16}
+  TLPITI:
+    description: Receive LPI Time Register
+    addressOffset: 0x27c
+    access: read-only
+    fields:
+      TLPITI: {description: Increment once over 16 ahb clock when LPI indication bit 20 is set in tx mode, bitOffset: 0, bitWidth: 24}
+NCFGR:
+  CLK:
+    MCK8: [0, MCK divided by 8]
+    MCK16: [1, MCK divided by 16]
+    MCK32: [2, MCK divided by 32]
+    MCK48: [3, MCK divided by 48]
+    MCK64: [4, MCK divided by 64]
+    MCK96: [5, MCK divided by 96]
+DCFGR:
+  FBLDO:
+    SINGLE: [1, "00001: Always use SINGLE AHB bursts"]
+    INCR4: [4, "001xx: Attempt to use INCR4 AHB bursts (Default)"]
+    INCR8: [8, "01xxx: Attempt to use INCR8 AHB bursts"]
+    INCR16: [16, "1xxxx: Attempt to use INCR16 AHB bursts"]
+  RXBMS:
+    EIGHTH: [0, RECEIVE_BUFFER_SIZE/8 Kbyte Memory Size]
+    QUARTER: [1, RECEIVE_BUFFER_SIZE/4 Kbytes Memory Size]
+    HALF: [2, RECEIVE_BUFFER_SIZE/2 Kbytes Memory Size]
+    FULL: [3, RECEIVE_BUFFER_SIZE Kbytes Memory Size]

@@ -1,0 +1,36 @@
+# SPDX-License-Identifier: Apache-2.0
+# source: ISR: drivers/ethernet/eth_sam_gmac.c in https://github.com/zephyrproject-rtos/zephyr at
+#   6ca1ee107bf289064886aa2d860a6130a0674969, also for the SAM0, as the SAME54: "Interrupt Status Register is
+#   cleared on read". The low-power registers: "cleared on read" in asf/sam/include/same70b/component/gmac.h in
+#   https://github.com/zephyrproject-rtos/hal_atmel at 3a32570e1d0ca660905d02b2ec91ff23201f58b7, for the same
+#   controller in another chip of Microchip. The others: drivers/net/ethernet/cadence/macb_main.c of Linux, at
+#   4282ca8931bb8199f569bb2bb46752b22b6b31f4, adds what it reads from the statistics to its own sums, and writes TSR
+#   and RSR back to clear them. TXGO of TSR follows the hardware. IER and IDR change IMR.
+# status: unverified
+# owner: Ada-Machine-Org
+# devices: atsame53* atsame54*
+GMAC:
+  ISR:
+    _modify:
+      "*": {readAction: clear}
+  "OTLO,OTHI,FT,BCFT,MFT,PFT,BFT64,TBFT*,GTBFT1518,TUR,SCF,MCF,EC,LC,DTF,CSE":
+    _modify:
+      "*": {readAction: clear}
+  "ORLO,ORHI,FR,BCFR,MFR,PFR,BFR64,TBFR*,TMXBFR,UFR,OFR,JR,FCSE,LFFE,RSE,AE,RRE,ROE,IHCE,TCE,UCE":
+    _modify:
+      "*": {readAction: clear}
+  "[RT]LPIT[RI]":
+    _modify:
+      "*": {readAction: clear}
+  TSR:
+    _modify:
+      "UBR,COL,RLE,TFC,TXCOMP,UND,HRESP": {modifiedWriteValues: oneToClear}
+  RSR:
+    _modify:
+      "*": {modifiedWriteValues: oneToClear}
+  IER:
+    _modify:
+      "*": {modifiedWriteValues: oneToSet}
+  IDR:
+    _modify:
+      "*": {modifiedWriteValues: oneToClear}

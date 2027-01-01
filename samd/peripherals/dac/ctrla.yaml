@@ -1,0 +1,77 @@
+# SPDX-License-Identifier: Apache-2.0
+# Made by tools/import_svd.py. Do not edit: corrections go into patches/.
+_add:
+  CTRLA:
+    description: Control A
+    addressOffset: 0x0
+    size: 8
+    fields:
+      SWRST: {description: Software Reset, bitOffset: 0, bitWidth: 1}
+      ENABLE: {description: Enable, bitOffset: 1, bitWidth: 1}
+      RUNSTDBY: {description: Run in Standby, bitOffset: 2, bitWidth: 1}
+  CTRLB:
+    description: Control B
+    addressOffset: 0x1
+    size: 8
+    fields:
+      EOEN: {description: External Output Enable, bitOffset: 0, bitWidth: 1}
+      IOEN: {description: Internal Output Enable, bitOffset: 1, bitWidth: 1}
+      LEFTADJ: {description: Left Adjusted Data, bitOffset: 2, bitWidth: 1}
+      VPD: {description: Voltage Pump Disable, bitOffset: 3, bitWidth: 1}
+      BDWP: {description: Bypass DATABUF Write Protection, bitOffset: 4, bitWidth: 1}
+      REFSEL: {description: Reference Selection, bitOffset: 6, bitWidth: 2}
+  EVCTRL:
+    description: Event Control
+    addressOffset: 0x2
+    size: 8
+    fields:
+      STARTEI: {description: Start Conversion Event Input, bitOffset: 0, bitWidth: 1}
+      EMPTYEO: {description: Data Buffer Empty Event Output, bitOffset: 1, bitWidth: 1}
+  INTENCLR:
+    description: Interrupt Enable Clear
+    addressOffset: 0x4
+    size: 8
+    fields:
+      UNDERRUN: {description: Underrun Interrupt Enable, bitOffset: 0, bitWidth: 1, modifiedWriteValues: oneToClear}
+      EMPTY: {description: Data Buffer Empty Interrupt Enable, bitOffset: 1, bitWidth: 1, modifiedWriteValues: oneToClear}
+      SYNCRDY: {description: Synchronization Ready Interrupt Enable, bitOffset: 2, bitWidth: 1, modifiedWriteValues: oneToClear}
+  INTENSET:
+    description: Interrupt Enable Set
+    addressOffset: 0x5
+    size: 8
+    fields:
+      UNDERRUN: {description: Underrun Interrupt Enable, bitOffset: 0, bitWidth: 1, modifiedWriteValues: oneToSet}
+      EMPTY: {description: Data Buffer Empty Interrupt Enable, bitOffset: 1, bitWidth: 1, modifiedWriteValues: oneToSet}
+      SYNCRDY: {description: Synchronization Ready Interrupt Enable, bitOffset: 2, bitWidth: 1, modifiedWriteValues: oneToSet}
+  INTFLAG:
+    description: Interrupt Flag Status and Clear
+    addressOffset: 0x6
+    size: 8
+    fields:
+      UNDERRUN: {description: Underrun, bitOffset: 0, bitWidth: 1, modifiedWriteValues: oneToClear}
+      EMPTY: {description: Data Buffer Empty, bitOffset: 1, bitWidth: 1, modifiedWriteValues: oneToClear}
+      SYNCRDY: {description: Synchronization Ready, bitOffset: 2, bitWidth: 1, modifiedWriteValues: oneToClear}
+  STATUS:
+    description: Status
+    addressOffset: 0x7
+    size: 8
+    access: read-only
+    fields:
+      SYNCBUSY: {description: Synchronization Busy Status, bitOffset: 7, bitWidth: 1}
+  DATA:
+    description: Data
+    addressOffset: 0x8
+    size: 16
+    fields:
+      DATA: {description: Data value to be converted, bitOffset: 0, bitWidth: 16}
+  DATABUF:
+    description: Data Buffer
+    addressOffset: 0xc
+    size: 16
+    fields:
+      DATABUF: {description: Data Buffer, bitOffset: 0, bitWidth: 16}
+CTRLB:
+  REFSEL:
+    INT1V: [0, Internal 1.0V reference]
+    AVCC: [1, AVCC]
+    VREFP: [2, External reference]

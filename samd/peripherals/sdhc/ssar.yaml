@@ -1,0 +1,1160 @@
+# SPDX-License-Identifier: Apache-2.0
+# Made by tools/import_svd.py. Do not edit: corrections go into patches/.
+_add:
+  SSAR:
+    description: "SDMA System Address / Argument 2"
+    addressOffset: 0x0
+    fields:
+      ADDR: {description: SDMA System Address, bitOffset: 0, bitWidth: 32}
+  SSAR_CMD23_MODE:
+    description: "SDMA System Address / Argument 2"
+    alternateRegister: SSAR
+    addressOffset: 0x0
+    fields:
+      ARG2: {description: Argument 2, bitOffset: 0, bitWidth: 32}
+  BSR:
+    description: Block Size
+    addressOffset: 0x4
+    size: 16
+    fields:
+      BLOCKSIZE: {description: Transfer Block Size, bitOffset: 0, bitWidth: 10}
+      BOUNDARY: {description: SDMA Buffer Boundary, bitOffset: 12, bitWidth: 3}
+  BCR:
+    description: Block Count
+    addressOffset: 0x6
+    size: 16
+    fields:
+      BCNT: {description: Blocks Count for Current Transfer, bitOffset: 0, bitWidth: 16}
+  ARG1R:
+    description: Argument 1
+    addressOffset: 0x8
+    fields:
+      ARG: {description: Argument 1, bitOffset: 0, bitWidth: 32}
+  TMR:
+    description: Transfer Mode
+    addressOffset: 0xc
+    size: 16
+    fields:
+      DMAEN: {description: DMA Enable, bitOffset: 0, bitWidth: 1}
+      BCEN: {description: Block Count Enable, bitOffset: 1, bitWidth: 1}
+      ACMDEN: {description: Auto Command Enable, bitOffset: 2, bitWidth: 2}
+      DTDSEL: {description: Data Transfer Direction Selection, bitOffset: 4, bitWidth: 1}
+      MSBSEL: {description: Multi/Single Block Selection, bitOffset: 5, bitWidth: 1}
+  CR:
+    description: Command
+    addressOffset: 0xe
+    size: 16
+    fields:
+      RESPTYP: {description: Response Type, bitOffset: 0, bitWidth: 2}
+      CMDCCEN: {description: Command CRC Check Enable, bitOffset: 3, bitWidth: 1}
+      CMDICEN: {description: Command Index Check Enable, bitOffset: 4, bitWidth: 1}
+      DPSEL: {description: Data Present Select, bitOffset: 5, bitWidth: 1}
+      CMDTYP: {description: Command Type, bitOffset: 6, bitWidth: 2}
+      CMDIDX: {description: Command Index, bitOffset: 8, bitWidth: 6}
+  RR[%s]:
+    dim: 4
+    dimIncrement: 0x4
+    description: Response
+    addressOffset: 0x10
+    access: read-only
+    fields:
+      CMDRESP: {description: Command Response, bitOffset: 0, bitWidth: 32}
+  BDPR:
+    description: Buffer Data Port
+    addressOffset: 0x20
+    fields:
+      BUFDATA: {description: Buffer Data, bitOffset: 0, bitWidth: 32}
+  PSR:
+    description: Present State
+    addressOffset: 0x24
+    access: read-only
+    resetValue: 0xf80000
+    fields:
+      CMDINHC: {description: Command Inhibit (CMD), bitOffset: 0, bitWidth: 1}
+      CMDINHD: {description: Command Inhibit (DAT), bitOffset: 1, bitWidth: 1}
+      DLACT: {description: DAT Line Active, bitOffset: 2, bitWidth: 1}
+      RTREQ: {description: Re-Tuning Request, bitOffset: 3, bitWidth: 1}
+      WTACT: {description: Write Transfer Active, bitOffset: 8, bitWidth: 1}
+      RTACT: {description: Read Transfer Active, bitOffset: 9, bitWidth: 1}
+      BUFWREN: {description: Buffer Write Enable, bitOffset: 10, bitWidth: 1}
+      BUFRDEN: {description: Buffer Read Enable, bitOffset: 11, bitWidth: 1}
+      CARDINS: {description: Card Inserted, bitOffset: 16, bitWidth: 1}
+      CARDSS: {description: Card State Stable, bitOffset: 17, bitWidth: 1}
+      CARDDPL: {description: Card Detect Pin Level, bitOffset: 18, bitWidth: 1}
+      WRPPL: {description: Write Protect Pin Level, bitOffset: 19, bitWidth: 1}
+      DATLL: {description: "DAT[3:0] Line Level", bitOffset: 20, bitWidth: 4}
+      CMDLL: {description: CMD Line Level, bitOffset: 24, bitWidth: 1}
+  HC1R:
+    description: Host Control 1
+    addressOffset: 0x28
+    size: 8
+    fields:
+      LEDCTRL: {description: LED Control, bitOffset: 0, bitWidth: 1}
+      DW: {description: Data Width, bitOffset: 1, bitWidth: 1}
+      HSEN: {description: High Speed Enable, bitOffset: 2, bitWidth: 1}
+      DMASEL: {description: DMA Select, bitOffset: 3, bitWidth: 2}
+      CARDDTL: {description: Card Detect Test Level, bitOffset: 6, bitWidth: 1}
+      CARDDSEL: {description: Card Detect Signal Selection, bitOffset: 7, bitWidth: 1}
+  HC1R_EMMC_MODE:
+    description: Host Control 1
+    alternateRegister: HC1R
+    addressOffset: 0x28
+    size: 8
+    fields:
+      DW: {description: Data Width, bitOffset: 1, bitWidth: 1}
+      HSEN: {description: High Speed Enable, bitOffset: 2, bitWidth: 1}
+      DMASEL: {description: DMA Select, bitOffset: 3, bitWidth: 2}
+  PCR:
+    description: Power Control
+    addressOffset: 0x29
+    size: 8
+    resetValue: 0xe
+    fields:
+      SDBPWR: {description: SD Bus Power, bitOffset: 0, bitWidth: 1}
+      SDBVSEL: {description: SD Bus Voltage Select, bitOffset: 1, bitWidth: 3}
+  BGCR:
+    description: Block Gap Control
+    addressOffset: 0x2a
+    size: 8
+    fields:
+      STPBGR: {description: Stop at Block Gap Request, bitOffset: 0, bitWidth: 1}
+      CONTR: {description: Continue Request, bitOffset: 1, bitWidth: 1}
+      RWCTRL: {description: Read Wait Control, bitOffset: 2, bitWidth: 1}
+      INTBG: {description: Interrupt at Block Gap, bitOffset: 3, bitWidth: 1}
+  BGCR_EMMC_MODE:
+    description: Block Gap Control
+    alternateRegister: BGCR
+    addressOffset: 0x2a
+    size: 8
+    fields:
+      STPBGR: {description: Stop at Block Gap Request, bitOffset: 0, bitWidth: 1}
+      CONTR: {description: Continue Request, bitOffset: 1, bitWidth: 1}
+  WCR:
+    description: Wakeup Control
+    addressOffset: 0x2b
+    size: 8
+    fields:
+      WKENCINT: {description: Wakeup Event Enable on Card Interrupt, bitOffset: 0, bitWidth: 1}
+      WKENCINS: {description: Wakeup Event Enable on Card Insertion, bitOffset: 1, bitWidth: 1}
+      WKENCREM: {description: Wakeup Event Enable on Card Removal, bitOffset: 2, bitWidth: 1}
+  CCR:
+    description: Clock Control
+    addressOffset: 0x2c
+    size: 16
+    fields:
+      INTCLKEN: {description: Internal Clock Enable, bitOffset: 0, bitWidth: 1}
+      INTCLKS: {description: Internal Clock Stable, bitOffset: 1, bitWidth: 1}
+      SDCLKEN: {description: SD Clock Enable, bitOffset: 2, bitWidth: 1}
+      CLKGSEL: {description: Clock Generator Select, bitOffset: 5, bitWidth: 1}
+      USDCLKFSEL: {description: Upper Bits of SDCLK Frequency Select, bitOffset: 6, bitWidth: 2}
+      SDCLKFSEL: {description: SDCLK Frequency Select, bitOffset: 8, bitWidth: 8}
+  TCR:
+    description: Timeout Control
+    addressOffset: 0x2e
+    size: 8
+    fields:
+      DTCVAL: {description: Data Timeout Counter Value, bitOffset: 0, bitWidth: 4}
+  SRR:
+    description: Software Reset
+    addressOffset: 0x2f
+    size: 8
+    fields:
+      SWRSTALL: {description: Software Reset For All, bitOffset: 0, bitWidth: 1}
+      SWRSTCMD: {description: Software Reset For CMD Line, bitOffset: 1, bitWidth: 1}
+      SWRSTDAT: {description: Software Reset For DAT Line, bitOffset: 2, bitWidth: 1}
+  NISTR:
+    description: Normal Interrupt Status
+    addressOffset: 0x30
+    size: 16
+    fields:
+      CMDC: {description: Command Complete, bitOffset: 0, bitWidth: 1}
+      TRFC: {description: Transfer Complete, bitOffset: 1, bitWidth: 1}
+      BLKGE: {description: Block Gap Event, bitOffset: 2, bitWidth: 1}
+      DMAINT: {description: DMA Interrupt, bitOffset: 3, bitWidth: 1}
+      BWRRDY: {description: Buffer Write Ready, bitOffset: 4, bitWidth: 1}
+      BRDRDY: {description: Buffer Read Ready, bitOffset: 5, bitWidth: 1}
+      CINS: {description: Card Insertion, bitOffset: 6, bitWidth: 1}
+      CREM: {description: Card Removal, bitOffset: 7, bitWidth: 1}
+      CINT: {description: Card Interrupt, bitOffset: 8, bitWidth: 1}
+      ERRINT: {description: Error Interrupt, bitOffset: 15, bitWidth: 1}
+  NISTR_EMMC_MODE:
+    description: Normal Interrupt Status
+    alternateRegister: NISTR
+    addressOffset: 0x30
+    size: 16
+    fields:
+      CMDC: {description: Command Complete, bitOffset: 0, bitWidth: 1}
+      TRFC: {description: Transfer Complete, bitOffset: 1, bitWidth: 1}
+      BLKGE: {description: Block Gap Event, bitOffset: 2, bitWidth: 1}
+      DMAINT: {description: DMA Interrupt, bitOffset: 3, bitWidth: 1}
+      BWRRDY: {description: Buffer Write Ready, bitOffset: 4, bitWidth: 1}
+      BRDRDY: {description: Buffer Read Ready, bitOffset: 5, bitWidth: 1}
+      BOOTAR: {description: Boot Acknowledge Received, bitOffset: 14, bitWidth: 1}
+      ERRINT: {description: Error Interrupt, bitOffset: 15, bitWidth: 1}
+  EISTR:
+    description: Error Interrupt Status
+    addressOffset: 0x32
+    size: 16
+    fields:
+      CMDTEO: {description: Command Timeout Error, bitOffset: 0, bitWidth: 1}
+      CMDCRC: {description: Command CRC Error, bitOffset: 1, bitWidth: 1}
+      CMDEND: {description: Command End Bit Error, bitOffset: 2, bitWidth: 1}
+      CMDIDX: {description: Command Index Error, bitOffset: 3, bitWidth: 1}
+      DATTEO: {description: Data Timeout Error, bitOffset: 4, bitWidth: 1}
+      DATCRC: {description: Data CRC Error, bitOffset: 5, bitWidth: 1}
+      DATEND: {description: Data End Bit Error, bitOffset: 6, bitWidth: 1}
+      CURLIM: {description: Current Limit Error, bitOffset: 7, bitWidth: 1}
+      ACMD: {description: Auto CMD Error, bitOffset: 8, bitWidth: 1}
+      ADMA: {description: ADMA Error, bitOffset: 9, bitWidth: 1}
+  EISTR_EMMC_MODE:
+    description: Error Interrupt Status
+    alternateRegister: EISTR
+    addressOffset: 0x32
+    size: 16
+    fields:
+      CMDTEO: {description: Command Timeout Error, bitOffset: 0, bitWidth: 1}
+      CMDCRC: {description: Command CRC Error, bitOffset: 1, bitWidth: 1}
+      CMDEND: {description: Command End Bit Error, bitOffset: 2, bitWidth: 1}
+      CMDIDX: {description: Command Index Error, bitOffset: 3, bitWidth: 1}
+      DATTEO: {description: Data Timeout Error, bitOffset: 4, bitWidth: 1}
+      DATCRC: {description: Data CRC Error, bitOffset: 5, bitWidth: 1}
+      DATEND: {description: Data End Bit Error, bitOffset: 6, bitWidth: 1}
+      CURLIM: {description: Current Limit Error, bitOffset: 7, bitWidth: 1}
+      ACMD: {description: Auto CMD Error, bitOffset: 8, bitWidth: 1}
+      ADMA: {description: ADMA Error, bitOffset: 9, bitWidth: 1}
+      BOOTAE: {description: Boot Acknowledge Error, bitOffset: 12, bitWidth: 1}
+  NISTER:
+    description: Normal Interrupt Status Enable
+    addressOffset: 0x34
+    size: 16
+    fields:
+      CMDC: {description: Command Complete Status Enable, bitOffset: 0, bitWidth: 1}
+      TRFC: {description: Transfer Complete Status Enable, bitOffset: 1, bitWidth: 1}
+      BLKGE: {description: Block Gap Event Status Enable, bitOffset: 2, bitWidth: 1}
+      DMAINT: {description: DMA Interrupt Status Enable, bitOffset: 3, bitWidth: 1}
+      BWRRDY: {description: Buffer Write Ready Status Enable, bitOffset: 4, bitWidth: 1}
+      BRDRDY: {description: Buffer Read Ready Status Enable, bitOffset: 5, bitWidth: 1}
+      CINS: {description: Card Insertion Status Enable, bitOffset: 6, bitWidth: 1}
+      CREM: {description: Card Removal Status Enable, bitOffset: 7, bitWidth: 1}
+      CINT: {description: Card Interrupt Status Enable, bitOffset: 8, bitWidth: 1}
+  NISTER_EMMC_MODE:
+    description: Normal Interrupt Status Enable
+    alternateRegister: NISTER
+    addressOffset: 0x34
+    size: 16
+    fields:
+      CMDC: {description: Command Complete Status Enable, bitOffset: 0, bitWidth: 1}
+      TRFC: {description: Transfer Complete Status Enable, bitOffset: 1, bitWidth: 1}
+      BLKGE: {description: Block Gap Event Status Enable, bitOffset: 2, bitWidth: 1}
+      DMAINT: {description: DMA Interrupt Status Enable, bitOffset: 3, bitWidth: 1}
+      BWRRDY: {description: Buffer Write Ready Status Enable, bitOffset: 4, bitWidth: 1}
+      BRDRDY: {description: Buffer Read Ready Status Enable, bitOffset: 5, bitWidth: 1}
+      BOOTAR: {description: Boot Acknowledge Received Status Enable, bitOffset: 14, bitWidth: 1}
+  EISTER:
+    description: Error Interrupt Status Enable
+    addressOffset: 0x36
+    size: 16
+    fields:
+      CMDTEO: {description: Command Timeout Error Status Enable, bitOffset: 0, bitWidth: 1}
+      CMDCRC: {description: Command CRC Error Status Enable, bitOffset: 1, bitWidth: 1}
+      CMDEND: {description: Command End Bit Error Status Enable, bitOffset: 2, bitWidth: 1}
+      CMDIDX: {description: Command Index Error Status Enable, bitOffset: 3, bitWidth: 1}
+      DATTEO: {description: Data Timeout Error Status Enable, bitOffset: 4, bitWidth: 1}
+      DATCRC: {description: Data CRC Error Status Enable, bitOffset: 5, bitWidth: 1}
+      DATEND: {description: Data End Bit Error Status Enable, bitOffset: 6, bitWidth: 1}
+      CURLIM: {description: Current Limit Error Status Enable, bitOffset: 7, bitWidth: 1}
+      ACMD: {description: Auto CMD Error Status Enable, bitOffset: 8, bitWidth: 1}
+      ADMA: {description: ADMA Error Status Enable, bitOffset: 9, bitWidth: 1}
+  EISTER_EMMC_MODE:
+    description: Error Interrupt Status Enable
+    alternateRegister: EISTER
+    addressOffset: 0x36
+    size: 16
+    fields:
+      CMDTEO: {description: Command Timeout Error Status Enable, bitOffset: 0, bitWidth: 1}
+      CMDCRC: {description: Command CRC Error Status Enable, bitOffset: 1, bitWidth: 1}
+      CMDEND: {description: Command End Bit Error Status Enable, bitOffset: 2, bitWidth: 1}
+      CMDIDX: {description: Command Index Error Status Enable, bitOffset: 3, bitWidth: 1}
+      DATTEO: {description: Data Timeout Error Status Enable, bitOffset: 4, bitWidth: 1}
+      DATCRC: {description: Data CRC Error Status Enable, bitOffset: 5, bitWidth: 1}
+      DATEND: {description: Data End Bit Error Status Enable, bitOffset: 6, bitWidth: 1}
+      CURLIM: {description: Current Limit Error Status Enable, bitOffset: 7, bitWidth: 1}
+      ACMD: {description: Auto CMD Error Status Enable, bitOffset: 8, bitWidth: 1}
+      ADMA: {description: ADMA Error Status Enable, bitOffset: 9, bitWidth: 1}
+      BOOTAE: {description: Boot Acknowledge Error Status Enable, bitOffset: 12, bitWidth: 1}
+  NISIER:
+    description: Normal Interrupt Signal Enable
+    addressOffset: 0x38
+    size: 16
+    fields:
+      CMDC: {description: Command Complete Signal Enable, bitOffset: 0, bitWidth: 1}
+      TRFC: {description: Transfer Complete Signal Enable, bitOffset: 1, bitWidth: 1}
+      BLKGE: {description: Block Gap Event Signal Enable, bitOffset: 2, bitWidth: 1}
+      DMAINT: {description: DMA Interrupt Signal Enable, bitOffset: 3, bitWidth: 1}
+      BWRRDY: {description: Buffer Write Ready Signal Enable, bitOffset: 4, bitWidth: 1}
+      BRDRDY: {description: Buffer Read Ready Signal Enable, bitOffset: 5, bitWidth: 1}
+      CINS: {description: Card Insertion Signal Enable, bitOffset: 6, bitWidth: 1}
+      CREM: {description: Card Removal Signal Enable, bitOffset: 7, bitWidth: 1}
+      CINT: {description: Card Interrupt Signal Enable, bitOffset: 8, bitWidth: 1}
+  NISIER_EMMC_MODE:
+    description: Normal Interrupt Signal Enable
+    alternateRegister: NISIER
+    addressOffset: 0x38
+    size: 16
+    fields:
+      CMDC: {description: Command Complete Signal Enable, bitOffset: 0, bitWidth: 1}
+      TRFC: {description: Transfer Complete Signal Enable, bitOffset: 1, bitWidth: 1}
+      BLKGE: {description: Block Gap Event Signal Enable, bitOffset: 2, bitWidth: 1}
+      DMAINT: {description: DMA Interrupt Signal Enable, bitOffset: 3, bitWidth: 1}
+      BWRRDY: {description: Buffer Write Ready Signal Enable, bitOffset: 4, bitWidth: 1}
+      BRDRDY: {description: Buffer Read Ready Signal Enable, bitOffset: 5, bitWidth: 1}
+      BOOTAR: {description: Boot Acknowledge Received Signal Enable, bitOffset: 14, bitWidth: 1}
+  EISIER:
+    description: Error Interrupt Signal Enable
+    addressOffset: 0x3a
+    size: 16
+    fields:
+      CMDTEO: {description: Command Timeout Error Signal Enable, bitOffset: 0, bitWidth: 1}
+      CMDCRC: {description: Command CRC Error Signal Enable, bitOffset: 1, bitWidth: 1}
+      CMDEND: {description: Command End Bit Error Signal Enable, bitOffset: 2, bitWidth: 1}
+      CMDIDX: {description: Command Index Error Signal Enable, bitOffset: 3, bitWidth: 1}
+      DATTEO: {description: Data Timeout Error Signal Enable, bitOffset: 4, bitWidth: 1}
+      DATCRC: {description: Data CRC Error Signal Enable, bitOffset: 5, bitWidth: 1}
+      DATEND: {description: Data End Bit Error Signal Enable, bitOffset: 6, bitWidth: 1}
+      CURLIM: {description: Current Limit Error Signal Enable, bitOffset: 7, bitWidth: 1}
+      ACMD: {description: Auto CMD Error Signal Enable, bitOffset: 8, bitWidth: 1}
+      ADMA: {description: ADMA Error Signal Enable, bitOffset: 9, bitWidth: 1}
+  EISIER_EMMC_MODE:
+    description: Error Interrupt Signal Enable
+    alternateRegister: EISIER
+    addressOffset: 0x3a
+    size: 16
+    fields:
+      CMDTEO: {description: Command Timeout Error Signal Enable, bitOffset: 0, bitWidth: 1}
+      CMDCRC: {description: Command CRC Error Signal Enable, bitOffset: 1, bitWidth: 1}
+      CMDEND: {description: Command End Bit Error Signal Enable, bitOffset: 2, bitWidth: 1}
+      CMDIDX: {description: Command Index Error Signal Enable, bitOffset: 3, bitWidth: 1}
+      DATTEO: {description: Data Timeout Error Signal Enable, bitOffset: 4, bitWidth: 1}
+      DATCRC: {description: Data CRC Error Signal Enable, bitOffset: 5, bitWidth: 1}
+      DATEND: {description: Data End Bit Error Signal Enable, bitOffset: 6, bitWidth: 1}
+      CURLIM: {description: Current Limit Error Signal Enable, bitOffset: 7, bitWidth: 1}
+      ACMD: {description: Auto CMD Error Signal Enable, bitOffset: 8, bitWidth: 1}
+      ADMA: {description: ADMA Error Signal Enable, bitOffset: 9, bitWidth: 1}
+      BOOTAE: {description: Boot Acknowledge Error Signal Enable, bitOffset: 12, bitWidth: 1}
+  ACESR:
+    description: Auto CMD Error Status
+    addressOffset: 0x3c
+    size: 16
+    access: read-only
+    fields:
+      ACMD12NE: {description: Auto CMD12 Not Executed, bitOffset: 0, bitWidth: 1}
+      ACMDTEO: {description: Auto CMD Timeout Error, bitOffset: 1, bitWidth: 1}
+      ACMDCRC: {description: Auto CMD CRC Error, bitOffset: 2, bitWidth: 1}
+      ACMDEND: {description: Auto CMD End Bit Error, bitOffset: 3, bitWidth: 1}
+      ACMDIDX: {description: Auto CMD Index Error, bitOffset: 4, bitWidth: 1}
+      CMDNI: {description: Command not Issued By Auto CMD12 Error, bitOffset: 7, bitWidth: 1}
+  HC2R:
+    description: Host Control 2
+    addressOffset: 0x3e
+    size: 16
+    fields:
+      UHSMS: {description: UHS Mode Select, bitOffset: 0, bitWidth: 3}
+      VS18EN: {description: "1.8V Signaling Enable", bitOffset: 3, bitWidth: 1}
+      DRVSEL: {description: Driver Strength Select, bitOffset: 4, bitWidth: 2}
+      EXTUN: {description: Execute Tuning, bitOffset: 6, bitWidth: 1}
+      SLCKSEL: {description: Sampling Clock Select, bitOffset: 7, bitWidth: 1}
+      ASINTEN: {description: Asynchronous Interrupt Enable, bitOffset: 14, bitWidth: 1}
+      PVALEN: {description: Preset Value Enable, bitOffset: 15, bitWidth: 1}
+  HC2R_EMMC_MODE:
+    description: Host Control 2
+    alternateRegister: HC2R
+    addressOffset: 0x3e
+    size: 16
+    fields:
+      HS200EN: {description: HS200 Mode Enable, bitOffset: 0, bitWidth: 4}
+      DRVSEL: {description: Driver Strength Select, bitOffset: 4, bitWidth: 2}
+      EXTUN: {description: Execute Tuning, bitOffset: 6, bitWidth: 1}
+      SLCKSEL: {description: Sampling Clock Select, bitOffset: 7, bitWidth: 1}
+      PVALEN: {description: Preset Value Enable, bitOffset: 15, bitWidth: 1}
+  CA0R:
+    description: Capabilities 0
+    addressOffset: 0x40
+    access: read-only
+    resetValue: 0x27e80080
+    fields:
+      TEOCLKF: {description: Timeout Clock Frequency, bitOffset: 0, bitWidth: 6}
+      TEOCLKU: {description: Timeout Clock Unit, bitOffset: 7, bitWidth: 1}
+      BASECLKF: {description: Base Clock Frequency, bitOffset: 8, bitWidth: 8}
+      MAXBLKL: {description: Max Block Length, bitOffset: 16, bitWidth: 2}
+      ED8SUP: {description: "8-bit Support for Embedded Device", bitOffset: 18, bitWidth: 1}
+      ADMA2SUP: {description: ADMA2 Support, bitOffset: 19, bitWidth: 1}
+      HSSUP: {description: High Speed Support, bitOffset: 21, bitWidth: 1}
+      SDMASUP: {description: SDMA Support, bitOffset: 22, bitWidth: 1}
+      SRSUP: {description: Suspend/Resume Support, bitOffset: 23, bitWidth: 1}
+      V33VSUP: {description: Voltage Support 3.3V, bitOffset: 24, bitWidth: 1}
+      V30VSUP: {description: Voltage Support 3.0V, bitOffset: 25, bitWidth: 1}
+      V18VSUP: {description: Voltage Support 1.8V, bitOffset: 26, bitWidth: 1}
+      SB64SUP: {description: "64-Bit System Bus Support", bitOffset: 28, bitWidth: 1}
+      ASINTSUP: {description: Asynchronous Interrupt Support, bitOffset: 29, bitWidth: 1}
+      SLTYPE: {description: Slot Type, bitOffset: 30, bitWidth: 2}
+  CA1R:
+    description: Capabilities 1
+    addressOffset: 0x44
+    access: read-only
+    resetValue: 0x70
+    fields:
+      SDR50SUP: {description: SDR50 Support, bitOffset: 0, bitWidth: 1}
+      SDR104SUP: {description: SDR104 Support, bitOffset: 1, bitWidth: 1}
+      DDR50SUP: {description: DDR50 Support, bitOffset: 2, bitWidth: 1}
+      DRVASUP: {description: Driver Type A Support, bitOffset: 4, bitWidth: 1}
+      DRVCSUP: {description: Driver Type C Support, bitOffset: 5, bitWidth: 1}
+      DRVDSUP: {description: Driver Type D Support, bitOffset: 6, bitWidth: 1}
+      TCNTRT: {description: Timer Count for Re-Tuning, bitOffset: 8, bitWidth: 4}
+      TSDR50: {description: Use Tuning for SDR50, bitOffset: 13, bitWidth: 1}
+      CLKMULT: {description: Clock Multiplier, bitOffset: 16, bitWidth: 8}
+  MCCAR:
+    description: Maximum Current Capabilities
+    addressOffset: 0x48
+    access: read-only
+    fields:
+      MAXCUR33V: {description: Maximum Current for 3.3V, bitOffset: 0, bitWidth: 8}
+      MAXCUR30V: {description: Maximum Current for 3.0V, bitOffset: 8, bitWidth: 8}
+      MAXCUR18V: {description: Maximum Current for 1.8V, bitOffset: 16, bitWidth: 8}
+  FERACES:
+    description: Force Event for Auto CMD Error Status
+    addressOffset: 0x50
+    size: 16
+    access: write-only
+    fields:
+      ACMD12NE: {description: Force Event for Auto CMD12 Not Executed, bitOffset: 0, bitWidth: 1}
+      ACMDTEO: {description: Force Event for Auto CMD Timeout Error, bitOffset: 1, bitWidth: 1}
+      ACMDCRC: {description: Force Event for Auto CMD CRC Error, bitOffset: 2, bitWidth: 1}
+      ACMDEND: {description: Force Event for Auto CMD End Bit Error, bitOffset: 3, bitWidth: 1}
+      ACMDIDX: {description: Force Event for Auto CMD Index Error, bitOffset: 4, bitWidth: 1}
+      CMDNI: {description: Force Event for Command Not Issued By Auto CMD12 Error, bitOffset: 7, bitWidth: 1}
+  FEREIS:
+    description: Force Event for Error Interrupt Status
+    addressOffset: 0x52
+    size: 16
+    access: write-only
+    fields:
+      CMDTEO: {description: Force Event for Command Timeout Error, bitOffset: 0, bitWidth: 1}
+      CMDCRC: {description: Force Event for Command CRC Error, bitOffset: 1, bitWidth: 1}
+      CMDEND: {description: Force Event for Command End Bit Error, bitOffset: 2, bitWidth: 1}
+      CMDIDX: {description: Force Event for Command Index Error, bitOffset: 3, bitWidth: 1}
+      DATTEO: {description: Force Event for Data Timeout Error, bitOffset: 4, bitWidth: 1}
+      DATCRC: {description: Force Event for Data CRC Error, bitOffset: 5, bitWidth: 1}
+      DATEND: {description: Force Event for Data End Bit Error, bitOffset: 6, bitWidth: 1}
+      CURLIM: {description: Force Event for Current Limit Error, bitOffset: 7, bitWidth: 1}
+      ACMD: {description: Force Event for Auto CMD Error, bitOffset: 8, bitWidth: 1}
+      ADMA: {description: Force Event for ADMA Error, bitOffset: 9, bitWidth: 1}
+      BOOTAE: {description: Force Event for Boot Acknowledge Error, bitOffset: 12, bitWidth: 1}
+  AESR:
+    description: ADMA Error Status
+    addressOffset: 0x54
+    size: 8
+    access: read-only
+    fields:
+      ERRST: {description: ADMA Error State, bitOffset: 0, bitWidth: 2}
+      LMIS: {description: ADMA Length Mismatch Error, bitOffset: 2, bitWidth: 1}
+  ASAR[%s]:
+    dim: 1
+    dimIncrement: 0x4
+    description: ADMA System Address
+    addressOffset: 0x58
+    fields:
+      ADMASA: {description: ADMA System Address, bitOffset: 0, bitWidth: 32}
+  PVR[%s]:
+    dim: 8
+    dimIncrement: 0x2
+    description: Preset Value n
+    addressOffset: 0x60
+    size: 16
+    fields:
+      SDCLKFSEL: {description: SDCLK Frequency Select Value for Initialization, bitOffset: 0, bitWidth: 10}
+      CLKGSEL: {description: Clock Generator Select Value for Initialization, bitOffset: 10, bitWidth: 1}
+      DRVSEL: {description: Driver Strength Select Value for Initialization, bitOffset: 14, bitWidth: 2}
+  HCVR:
+    description: Host Controller Version
+    addressOffset: 0xfe
+    size: 16
+    access: read-only
+    resetValue: 0x1802
+    fields:
+      SVER: {description: Spec Version, bitOffset: 0, bitWidth: 8}
+      VVER: {description: Vendor Version, bitOffset: 8, bitWidth: 8}
+  APSR:
+    description: Additional Present State Register
+    addressOffset: 0x200
+    access: read-only
+    resetValue: 0xf
+    fields:
+      HDATLL: {description: High Line Level, bitOffset: 0, bitWidth: 4}
+  MC1R:
+    description: MMC Control 1
+    addressOffset: 0x204
+    size: 8
+    fields:
+      CMDTYP: {description: e.MMC Command Type, bitOffset: 0, bitWidth: 2}
+      DDR: {description: e.MMC HSDDR Mode, bitOffset: 3, bitWidth: 1}
+      OPD: {description: e.MMC Open Drain Mode, bitOffset: 4, bitWidth: 1}
+      BOOTA: {description: e.MMC Boot Acknowledge Enable, bitOffset: 5, bitWidth: 1}
+      RSTN: {description: e.MMC Reset Signal, bitOffset: 6, bitWidth: 1}
+      FCD: {description: e.MMC Force Card Detect, bitOffset: 7, bitWidth: 1}
+  MC2R:
+    description: MMC Control 2
+    addressOffset: 0x205
+    size: 8
+    access: write-only
+    fields:
+      SRESP: {description: e.MMC Abort Wait IRQ, bitOffset: 0, bitWidth: 1}
+      ABOOT: {description: e.MMC Abort Boot, bitOffset: 1, bitWidth: 1}
+  ACR:
+    description: AHB Control
+    addressOffset: 0x208
+    fields:
+      BMAX: {description: AHB Maximum Burst, bitOffset: 0, bitWidth: 2}
+  CC2R:
+    description: Clock Control 2
+    addressOffset: 0x20c
+    fields:
+      FSDCLKD: {description: Force SDCK Disabled, bitOffset: 0, bitWidth: 1}
+  CACR:
+    description: Capabilities Control
+    addressOffset: 0x230
+    fields:
+      CAPWREN: {description: Capabilities Registers Write Enable (Required to write the correct frequencies in the Capabilities Registers), bitOffset: 0, bitWidth: 1}
+      KEY: {description: Key (0x46), bitOffset: 8, bitWidth: 8}
+  DBGR:
+    description: Debug
+    addressOffset: 0x234
+    size: 8
+    fields:
+      NIDBG: {description: Non-intrusive debug enable, bitOffset: 0, bitWidth: 1}
+BSR:
+  BOUNDARY:
+    BOUNDARY_4K: [0, "4k bytes"]
+    BOUNDARY_8K: [1, "8k bytes"]
+    BOUNDARY_16K: [2, "16k bytes"]
+    BOUNDARY_32K: [3, "32k bytes"]
+    BOUNDARY_64K: [4, "64k bytes"]
+    BOUNDARY_128K: [5, "128k bytes"]
+    BOUNDARY_256K: [6, "256k bytes"]
+    BOUNDARY_512K: [7, "512k bytes"]
+TMR:
+  DMAEN:
+    DISABLE: [0, No data transfer or Non DMA data transfer]
+    ENABLE: [1, DMA data transfer]
+  BCEN:
+    DISABLE: [0, Disable]
+    ENABLE: [1, Enable]
+  ACMDEN:
+    DISABLED: [0, Auto Command Disabled]
+    CMD12: [1, Auto CMD12 Enable]
+    CMD23: [2, Auto CMD23 Enable]
+  DTDSEL:
+    WRITE: [0, Write (Host to Card)]
+    READ: [1, Read (Card to Host)]
+  MSBSEL:
+    SINGLE: [0, Single Block]
+    MULTIPLE: [1, Multiple Block]
+CR:
+  RESPTYP:
+    NONE: [0, No response]
+    RESPTYP_136_BIT: [1, "136-bit response"]
+    RESPTYP_48_BIT: [2, "48-bit response"]
+    RESPTYP_48_BIT_BUSY: [3, "48-bit response check busy after response"]
+  CMDCCEN:
+    DISABLE: [0, Disable]
+    ENABLE: [1, Enable]
+  CMDICEN:
+    DISABLE: [0, Disable]
+    ENABLE: [1, Enable]
+  DPSEL:
+    NO_DATA: [0, No Data Present]
+    DATA: [1, Data Present]
+  CMDTYP:
+    NORMAL: [0, Other commands]
+    SUSPEND: [1, CMD52 for writing Bus Suspend in CCCR]
+    RESUME: [2, CMD52 for writing Function Select in CCCR]
+    ABORT: [3, "CMD12, CMD52 for writing I/O Abort in CCCR"]
+PSR:
+  CMDINHC:
+    CAN: [0, Can issue command using only CMD line]
+    CANNOT: [1, Cannot issue command]
+  CMDINHD:
+    CAN: [0, Can issue command which uses the DAT line]
+    CANNOT: [1, Cannot issue command which uses the DAT line]
+  DLACT:
+    INACTIVE: [0, DAT Line Inactive]
+    ACTIVE: [1, DAT Line Active]
+  RTREQ:
+    OK: [0, Fixed or well-tuned sampling clock]
+    REQUIRED: [1, Sampling clock needs re-tuning]
+  WTACT:
+    "NO": [0, No valid data]
+    "YES": [1, Transferring data]
+  RTACT:
+    "NO": [0, No valid data]
+    "YES": [1, Transferring data]
+  BUFWREN:
+    DISABLE: [0, Write disable]
+    ENABLE: [1, Write enable]
+  BUFRDEN:
+    DISABLE: [0, Read disable]
+    ENABLE: [1, Read enable]
+  CARDINS:
+    "NO": [0, Reset or Debouncing or No Card]
+    "YES": [1, Card inserted]
+  CARDSS:
+    "NO": [0, Reset or Debouncing]
+    "YES": [1, No Card or Insered]
+  CARDDPL:
+    "NO": [0, "No card present (SDCD#=1)"]
+    "YES": [1, "Card present (SDCD#=0)"]
+  WRPPL:
+    PROTECTED: [0, "Write protected (SDWP#=0)"]
+    ENABLED: [1, "Write enabled (SDWP#=1)"]
+HC1R:
+  LEDCTRL:
+    "OFF": [0, LED off]
+    "ON": [1, LED on]
+  DW:
+    DW_1BIT: [0, "1-bit mode"]
+    DW_4BIT: [1, "4-bit mode"]
+  HSEN:
+    NORMAL: [0, Normal Speed mode]
+    HIGH: [1, High Speed mode]
+  DMASEL:
+    SDMA: [0, SDMA is selected]
+    DMASEL_32BIT: [2, "32-bit Address ADMA2 is selected"]
+  CARDDTL:
+    "NO": [0, No Card]
+    "YES": [1, Card Inserted]
+  CARDDSEL:
+    NORMAL: [0, "SDCD# is selected (for normal use)"]
+    TEST: [1, The Card Select Test Level is selected (for test purpose)]
+HC1R_EMMC_MODE:
+  DW:
+    DW_1BIT: [0, "1-bit mode"]
+    DW_4BIT: [1, "4-bit mode"]
+  HSEN:
+    NORMAL: [0, Normal Speed mode]
+    HIGH: [1, High Speed mode]
+  DMASEL:
+    SDMA: [0, SDMA is selected]
+    DMASEL_32BIT: [2, "32-bit Address ADMA2 is selected"]
+PCR:
+  SDBPWR:
+    "OFF": [0, Power off]
+    "ON": [1, Power on]
+  SDBVSEL:
+    SDBVSEL_1V8: [5, "1.8V (Typ.)"]
+    SDBVSEL_3V0: [6, "3.0V (Typ.)"]
+    SDBVSEL_3V3: [7, "3.3V (Typ.)"]
+BGCR:
+  STPBGR:
+    TRANSFER: [0, Transfer]
+    STOP: [1, Stop]
+  CONTR:
+    GO_ON: [0, Not affected]
+    RESTART: [1, Restart]
+  RWCTRL:
+    DISABLE: [0, Disable Read Wait Control]
+    ENABLE: [1, Enable Read Wait Control]
+  INTBG:
+    DISABLED: [0, Disabled]
+    ENABLED: [1, Enabled]
+BGCR_EMMC_MODE:
+  STPBGR:
+    TRANSFER: [0, Transfer]
+    STOP: [1, Stop]
+  CONTR:
+    GO_ON: [0, Not affected]
+    RESTART: [1, Restart]
+WCR:
+  WKENCINT:
+    DISABLE: [0, Disable]
+    ENABLE: [1, Enable]
+  WKENCINS:
+    DISABLE: [0, Disable]
+    ENABLE: [1, Enable]
+  WKENCREM:
+    DISABLE: [0, Disable]
+    ENABLE: [1, Enable]
+CCR:
+  INTCLKEN:
+    "OFF": [0, Stop]
+    "ON": [1, Oscillate]
+  INTCLKS:
+    NOT_READY: [0, Not Ready]
+    READY: [1, Ready]
+  SDCLKEN:
+    DISABLE: [0, Disable]
+    ENABLE: [1, Enable]
+  CLKGSEL:
+    DIV: [0, Divided Clock Mode]
+    PROG: [1, Programmable Clock Mode]
+SRR:
+  SWRSTALL:
+    WORK: [0, Work]
+    RESET: [1, Reset]
+  SWRSTCMD:
+    WORK: [0, Work]
+    RESET: [1, Reset]
+  SWRSTDAT:
+    WORK: [0, Work]
+    RESET: [1, Reset]
+NISTR:
+  CMDC:
+    "NO": [0, No command complete]
+    "YES": [1, Command complete]
+  TRFC:
+    "NO": [0, Not complete]
+    "YES": [1, Command execution is completed]
+  BLKGE:
+    "NO": [0, No Block Gap Event]
+    STOP: [1, Transaction stopped at block gap]
+  DMAINT:
+    "NO": [0, No DMA Interrupt]
+    "YES": [1, DMA Interrupt is generated]
+  BWRRDY:
+    "NO": [0, Not ready to write buffer]
+    "YES": [1, Ready to write buffer]
+  BRDRDY:
+    "NO": [0, Not ready to read buffer]
+    "YES": [1, Ready to read buffer]
+  CINS:
+    "NO": [0, Card state stable or Debouncing]
+    "YES": [1, Card inserted]
+  CREM:
+    "NO": [0, Card state stable or Debouncing]
+    "YES": [1, Card Removed]
+  CINT:
+    "NO": [0, No Card Interrupt]
+    "YES": [1, Generate Card Interrupt]
+  ERRINT:
+    "NO": [0, No Error]
+    "YES": [1, Error]
+NISTR_EMMC_MODE:
+  CMDC:
+    "NO": [0, No command complete]
+    "YES": [1, Command complete]
+  TRFC:
+    "NO": [0, Not complete]
+    "YES": [1, Command execution is completed]
+  BLKGE:
+    "NO": [0, No Block Gap Event]
+    STOP: [1, Transaction stopped at block gap]
+  DMAINT:
+    "NO": [0, No DMA Interrupt]
+    "YES": [1, DMA Interrupt is generated]
+  BWRRDY:
+    "NO": [0, Not ready to write buffer]
+    "YES": [1, Ready to write buffer]
+  BRDRDY:
+    "NO": [0, Not ready to read buffer]
+    "YES": [1, Ready to read buffer]
+  ERRINT:
+    "NO": [0, No Error]
+    "YES": [1, Error]
+EISTR:
+  CMDTEO:
+    "NO": [0, No Error]
+    "YES": [1, Timeout]
+  CMDCRC:
+    "NO": [0, No Error]
+    "YES": [1, CRC Error Generated]
+  CMDEND:
+    "NO": [0, No error]
+    "YES": [1, End Bit Error Generated]
+  CMDIDX:
+    "NO": [0, No Error]
+    "YES": [1, Error]
+  DATTEO:
+    "NO": [0, No Error]
+    "YES": [1, Timeout]
+  DATCRC:
+    "NO": [0, No Error]
+    "YES": [1, Error]
+  DATEND:
+    "NO": [0, No Error]
+    "YES": [1, Error]
+  CURLIM:
+    "NO": [0, No Error]
+    "YES": [1, Power Fail]
+  ACMD:
+    "NO": [0, No Error]
+    "YES": [1, Error]
+  ADMA:
+    "NO": [0, No Error]
+    "YES": [1, Error]
+EISTR_EMMC_MODE:
+  CMDTEO:
+    "NO": [0, No Error]
+    "YES": [1, Timeout]
+  CMDCRC:
+    "NO": [0, No Error]
+    "YES": [1, CRC Error Generated]
+  CMDEND:
+    "NO": [0, No error]
+    "YES": [1, End Bit Error Generated]
+  CMDIDX:
+    "NO": [0, No Error]
+    "YES": [1, Error]
+  DATTEO:
+    "NO": [0, No Error]
+    "YES": [1, Timeout]
+  DATCRC:
+    "NO": [0, No Error]
+    "YES": [1, Error]
+  DATEND:
+    "NO": [0, No Error]
+    "YES": [1, Error]
+  CURLIM:
+    "NO": [0, No Error]
+    "YES": [1, Power Fail]
+  ACMD:
+    "NO": [0, No Error]
+    "YES": [1, Error]
+  ADMA:
+    "NO": [0, No Error]
+    "YES": [1, Error]
+  BOOTAE:
+    FIFONOTEMPTY: [0, FIFO contains at least one byte]
+    FIFOEMPTY: [1, FIFO is empty]
+"NISTER,NISIER":
+  CMDC:
+    MASKED: [0, Masked]
+    ENABLED: [1, Enabled]
+  TRFC:
+    MASKED: [0, Masked]
+    ENABLED: [1, Enabled]
+  BLKGE:
+    MASKED: [0, Masked]
+    ENABLED: [1, Enabled]
+  DMAINT:
+    MASKED: [0, Masked]
+    ENABLED: [1, Enabled]
+  BWRRDY:
+    MASKED: [0, Masked]
+    ENABLED: [1, Enabled]
+  BRDRDY:
+    MASKED: [0, Masked]
+    ENABLED: [1, Enabled]
+  CINS:
+    MASKED: [0, Masked]
+    ENABLED: [1, Enabled]
+  CREM:
+    MASKED: [0, Masked]
+    ENABLED: [1, Enabled]
+  CINT:
+    MASKED: [0, Masked]
+    ENABLED: [1, Enabled]
+"NISTER_EMMC_MODE,NISIER_EMMC_MODE":
+  CMDC:
+    MASKED: [0, Masked]
+    ENABLED: [1, Enabled]
+  TRFC:
+    MASKED: [0, Masked]
+    ENABLED: [1, Enabled]
+  BLKGE:
+    MASKED: [0, Masked]
+    ENABLED: [1, Enabled]
+  DMAINT:
+    MASKED: [0, Masked]
+    ENABLED: [1, Enabled]
+  BWRRDY:
+    MASKED: [0, Masked]
+    ENABLED: [1, Enabled]
+  BRDRDY:
+    MASKED: [0, Masked]
+    ENABLED: [1, Enabled]
+"EISTER,EISTER_EMMC_MODE,EISIER,EISIER_EMMC_MODE":
+  CMDTEO:
+    MASKED: [0, Masked]
+    ENABLED: [1, Enabled]
+  CMDCRC:
+    MASKED: [0, Masked]
+    ENABLED: [1, Enabled]
+  CMDEND:
+    MASKED: [0, Masked]
+    ENABLED: [1, Enabled]
+  CMDIDX:
+    MASKED: [0, Masked]
+    ENABLED: [1, Enabled]
+  DATTEO:
+    MASKED: [0, Masked]
+    ENABLED: [1, Enabled]
+  DATCRC:
+    MASKED: [0, Masked]
+    ENABLED: [1, Enabled]
+  DATEND:
+    MASKED: [0, Masked]
+    ENABLED: [1, Enabled]
+  CURLIM:
+    MASKED: [0, Masked]
+    ENABLED: [1, Enabled]
+  ACMD:
+    MASKED: [0, Masked]
+    ENABLED: [1, Enabled]
+  ADMA:
+    MASKED: [0, Masked]
+    ENABLED: [1, Enabled]
+ACESR:
+  ACMD12NE:
+    EXEC: [0, Executed]
+    NOT_EXEC: [1, Not executed]
+  ACMDTEO:
+    "NO": [0, No error]
+    "YES": [1, Timeout]
+  ACMDCRC:
+    "NO": [0, No error]
+    "YES": [1, CRC Error Generated]
+  ACMDEND:
+    "NO": [0, No error]
+    "YES": [1, End Bit Error Generated]
+  ACMDIDX:
+    "NO": [0, No error]
+    "YES": [1, Error]
+  CMDNI:
+    OK: [0, No error]
+    NOT_ISSUED: [1, Not Issued]
+HC2R:
+  UHSMS:
+    SDR12: [0, SDR12]
+    SDR25: [1, SDR25]
+    SDR50: [2, SDR50]
+    SDR104: [3, SDR104]
+    DDR50: [4, DDR50]
+  VS18EN:
+    S33V: [0, "3.3V Signaling"]
+    S18V: [1, "1.8V Signaling"]
+  DRVSEL:
+    B: [0, Driver Type B is Selected (Default)]
+    A: [1, Driver Type A is Selected]
+    C: [2, Driver Type C is Selected]
+    D: [3, Driver Type D is Selected]
+  EXTUN:
+    "NO": [0, Not Tuned or Tuning Completed]
+    REQUESTED: [1, Execute Tuning]
+  SLCKSEL:
+    FIXED: [0, Fixed clock is used to sample data]
+    TUNED: [1, Tuned clock is used to sample data]
+  ASINTEN:
+    DISABLED: [0, Disabled]
+    ENABLED: [1, Enabled]
+  PVALEN:
+    HOST: [0, SDCLK and Driver Strength are controlled by Host Controller]
+    AUTO: [1, Automatic Selection by Preset Value is Enabled]
+HC2R_EMMC_MODE:
+  HS200EN:
+    SDR12: [0, SDR12]
+    SDR25: [1, SDR25]
+    SDR50: [2, SDR50]
+    SDR104: [3, SDR104]
+    DDR50: [4, DDR50]
+  DRVSEL:
+    B: [0, Driver Type B is Selected (Default)]
+    A: [1, Driver Type A is Selected]
+    C: [2, Driver Type C is Selected]
+    D: [3, Driver Type D is Selected]
+  EXTUN:
+    "NO": [0, Not Tuned or Tuning Completed]
+    REQUESTED: [1, Execute Tuning]
+  SLCKSEL:
+    FIXED: [0, Fixed clock is used to sample data]
+    TUNED: [1, Tuned clock is used to sample data]
+  PVALEN:
+    HOST: [0, SDCLK and Driver Strength are controlled by Host Controller]
+    AUTO: [1, Automatic Selection by Preset Value is Enabled]
+CA0R:
+  TEOCLKF:
+    OTHER: [0, Get information via another method]
+  TEOCLKU:
+    KHZ: [0, KHz]
+    MHZ: [1, MHz]
+  BASECLKF:
+    OTHER: [0, Get information via another method]
+  MAXBLKL:
+    MAXBLKL_512: [0, "512 bytes"]
+  ED8SUP:
+    "NO": [0, "8-bit Bus Width not Supported"]
+    "YES": [1, "8-bit Bus Width Supported"]
+  ADMA2SUP:
+    "NO": [0, ADMA2 not Supported]
+    "YES": [1, ADMA2 Supported]
+  HSSUP:
+    "NO": [0, High Speed not Supported]
+    "YES": [1, High Speed Supported]
+  SDMASUP:
+    "NO": [0, SDMA not Supported]
+    "YES": [1, SDMA Supported]
+  SRSUP:
+    "NO": [0, Suspend/Resume not Supported]
+    "YES": [1, Suspend/Resume Supported]
+  V33VSUP:
+    "NO": [0, "3.3V Not Supported"]
+    "YES": [1, "3.3V Supported"]
+  V30VSUP:
+    "NO": [0, "3.0V Not Supported"]
+    "YES": [1, "3.0V Supported"]
+  V18VSUP:
+    "NO": [0, "1.8V Not Supported"]
+    "YES": [1, "1.8V Supported"]
+  SB64SUP:
+    "NO": [0, "32-bit Address Descriptors and System Bus"]
+    "YES": [1, "64-bit Address Descriptors and System Bus"]
+  ASINTSUP:
+    "NO": [0, Asynchronous Interrupt not Supported]
+    "YES": [1, Asynchronous Interrupt supported]
+  SLTYPE:
+    REMOVABLE: [0, Removable Card Slot]
+    EMBEDDED: [1, Embedded Slot for One Device]
+CA1R:
+  SDR50SUP:
+    "NO": [0, SDR50 is Not Supported]
+    "YES": [1, SDR50 is Supported]
+  SDR104SUP:
+    "NO": [0, SDR104 is Not Supported]
+    "YES": [1, SDR104 is Supported]
+  DDR50SUP:
+    "NO": [0, DDR50 is Not Supported]
+    "YES": [1, DDR50 is Supported]
+  DRVASUP:
+    "NO": [0, Driver Type A is Not Supported]
+    "YES": [1, Driver Type A is Supported]
+  DRVCSUP:
+    "NO": [0, Driver Type C is Not Supported]
+    "YES": [1, Driver Type C is Supported]
+  DRVDSUP:
+    "NO": [0, Driver Type D is Not Supported]
+    "YES": [1, Driver Type D is Supported]
+  TCNTRT:
+    DISABLED: [0, Re-Tuning Timer disabled]
+    TCNTRT_1S: [1, "1 second"]
+    TCNTRT_2S: [2, "2 seconds"]
+    TCNTRT_4S: [3, "4 seconds"]
+    TCNTRT_8S: [4, "8 seconds"]
+    TCNTRT_16S: [5, "16 seconds"]
+    TCNTRT_32S: [6, "32 seconds"]
+    TCNTRT_64S: [7, "64 seconds"]
+    TCNTRT_128S: [8, "128 seconds"]
+    TCNTRT_256S: [9, "256 seconds"]
+    TCNTRT_512S: [10, "512 seconds"]
+    TCNTRT_1024S: [11, "1024 seconds"]
+    OTHER: [15, Get information from other source]
+  TSDR50:
+    "NO": [0, SDR50 does not require tuning]
+    "YES": [1, SDR50 requires tuning]
+  CLKMULT:
+    "NO": [0, Clock Multiplier is Not Supported]
+MCCAR:
+  MAXCUR33V:
+    OTHER: [0, Get information via another method]
+    MAXCUR33V_4MA: [1, "4mA"]
+    MAXCUR33V_8MA: [2, "8mA"]
+    MAXCUR33V_12MA: [3, "12mA"]
+  MAXCUR30V:
+    OTHER: [0, Get information via another method]
+    MAXCUR30V_4MA: [1, "4mA"]
+    MAXCUR30V_8MA: [2, "8mA"]
+    MAXCUR30V_12MA: [3, "12mA"]
+  MAXCUR18V:
+    OTHER: [0, Get information via another method]
+    MAXCUR18V_4MA: [1, "4mA"]
+    MAXCUR18V_8MA: [2, "8mA"]
+    MAXCUR18V_12MA: [3, "12mA"]
+FERACES:
+  ACMD12NE:
+    "NO": [0, No Interrupt]
+    "YES": [1, Interrupt is generated]
+  ACMDTEO:
+    "NO": [0, No Interrupt]
+    "YES": [1, Interrupt is generated]
+  ACMDCRC:
+    "NO": [0, No Interrupt]
+    "YES": [1, Interrupt is generated]
+  ACMDEND:
+    "NO": [0, No Interrupt]
+    "YES": [1, Interrupt is generated]
+  ACMDIDX:
+    "NO": [0, No Interrupt]
+    "YES": [1, Interrupt is generated]
+  CMDNI:
+    "NO": [0, No Interrupt]
+    "YES": [1, Interrupt is generated]
+FEREIS:
+  CMDTEO:
+    "NO": [0, No Interrupt]
+    "YES": [1, Interrupt is generated]
+  CMDCRC:
+    "NO": [0, No Interrupt]
+    "YES": [1, Interrupt is generated]
+  CMDEND:
+    "NO": [0, No Interrupt]
+    "YES": [1, Interrupt is generated]
+  CMDIDX:
+    "NO": [0, No Interrupt]
+    "YES": [1, Interrupt is generated]
+  DATTEO:
+    "NO": [0, No Interrupt]
+    "YES": [1, Interrupt is generated]
+  DATCRC:
+    "NO": [0, No Interrupt]
+    "YES": [1, Interrupt is generated]
+  DATEND:
+    "NO": [0, No Interrupt]
+    "YES": [1, Interrupt is generated]
+  CURLIM:
+    "NO": [0, No Interrupt]
+    "YES": [1, Interrupt is generated]
+  ACMD:
+    "NO": [0, No Interrupt]
+    "YES": [1, Interrupt is generated]
+  ADMA:
+    "NO": [0, No Interrupt]
+    "YES": [1, Interrupt is generated]
+  BOOTAE:
+    "NO": [0, No Interrupt]
+    "YES": [1, Interrupt is generated]
+AESR:
+  ERRST:
+    STOP: [0, ST_STOP (Stop DMA)]
+    FDS: [1, ST_FDS (Fetch Descriptor)]
+    TFR: [3, ST_TFR (Transfer Data)]
+  LMIS:
+    "NO": [0, No Error]
+    "YES": [1, Error]
+"PVR[[]%s]":
+  CLKGSEL:
+    DIV: [0, Host Controller Ver2.00 Compatible Clock Generator (Divider)]
+    PROG: [1, Programmable Clock Generator]
+  DRVSEL:
+    B: [0, Driver Type B is Selected]
+    A: [1, Driver Type A is Selected]
+    C: [2, Driver Type C is Selected]
+    D: [3, Driver Type D is Selected]
+MC1R:
+  CMDTYP:
+    NORMAL: [0, Not a MMC specific command]
+    WAITIRQ: [1, Wait IRQ Command]
+    STREAM: [2, Stream Command]
+    BOOT: [3, Boot Command]
+ACR:
+  BMAX:
+    INCR16: [0, ""]
+    INCR8: [1, ""]
+    INCR4: [2, ""]
+    SINGLE: [3, ""]
+CC2R:
+  FSDCLKD:
+    NOEFFECT: [0, No effect]
+    DISABLE: [1, SDCLK can be stopped at any time after DATA transfer.SDCLK enable forcing for 8 SDCLK cycles is disabled]
+CACR:
+  KEY:
+    KEY: [70, Key]
+DBGR:
+  NIDBG:
+    IDBG: [0, Debugging is intrusive (reads of BDPR from debugger are considered and increment the internal buffer pointer)]
+    NIDBG: [1, Debugging is not intrusive (reads of BDPR from debugger are discarded and do not increment the internal buffer pointer)]

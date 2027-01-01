@@ -1,0 +1,58 @@
+# SPDX-License-Identifier: Apache-2.0
+# Made by tools/import_svd.py. Do not edit: corrections go into patches/.
+_add:
+  CTRLBCLR:
+    description: Control B Clear
+    addressOffset: 0x4
+    size: 8
+    fields:
+      LUPD: {description: Lock Update, bitOffset: 1, bitWidth: 1, modifiedWriteValues: oneToClear}
+      CMD: {description: Command, bitOffset: 5, bitWidth: 3, modifiedWriteValues: oneToClear}
+  CTRLBSET:
+    description: Control B Set
+    addressOffset: 0x5
+    size: 8
+    fields:
+      LUPD: {description: Lock Update, bitOffset: 1, bitWidth: 1, modifiedWriteValues: oneToSet}
+      CMD: {description: Command, bitOffset: 5, bitWidth: 3, modifiedWriteValues: oneToSet}
+  INTENCLR:
+    description: Interrupt Enable Clear
+    addressOffset: 0x8
+    size: 8
+    fields:
+      OVF: {description: Overflow/Underflow Interrupt Disable, bitOffset: 0, bitWidth: 1, modifiedWriteValues: oneToClear}
+      ERR: {description: Error Interrupt Disable, bitOffset: 1, bitWidth: 1, modifiedWriteValues: oneToClear}
+      DIR: {description: Direction Interrupt Disable, bitOffset: 2, bitWidth: 1, modifiedWriteValues: oneToClear}
+      VLC: {description: Velocity Interrupt Disable, bitOffset: 3, bitWidth: 1, modifiedWriteValues: oneToClear}
+      MC0: {description: Channel 0 Compare Match Disable, bitOffset: 4, bitWidth: 1, modifiedWriteValues: oneToClear}
+      MC1: {description: Channel 1 Compare Match Disable, bitOffset: 5, bitWidth: 1, modifiedWriteValues: oneToClear}
+  INTENSET:
+    description: Interrupt Enable Set
+    addressOffset: 0x9
+    size: 8
+    fields:
+      OVF: {description: Overflow/Underflow Interrupt Enable, bitOffset: 0, bitWidth: 1, modifiedWriteValues: oneToSet}
+      ERR: {description: Error Interrupt Enable, bitOffset: 1, bitWidth: 1, modifiedWriteValues: oneToSet}
+      DIR: {description: Direction Interrupt Enable, bitOffset: 2, bitWidth: 1, modifiedWriteValues: oneToSet}
+      VLC: {description: Velocity Interrupt Enable, bitOffset: 3, bitWidth: 1, modifiedWriteValues: oneToSet}
+      MC0: {description: Channel 0 Compare Match Enable, bitOffset: 4, bitWidth: 1, modifiedWriteValues: oneToSet}
+      MC1: {description: Channel 1 Compare Match Enable, bitOffset: 5, bitWidth: 1, modifiedWriteValues: oneToSet}
+  INTFLAG:
+    description: Interrupt Flag Status and Clear
+    addressOffset: 0xa
+    size: 8
+    fields:
+      OVF: {description: Overflow/Underflow, bitOffset: 0, bitWidth: 1, modifiedWriteValues: oneToClear}
+      ERR: {description: Error, bitOffset: 1, bitWidth: 1, modifiedWriteValues: oneToClear}
+      DIR: {description: Direction Change, bitOffset: 2, bitWidth: 1, modifiedWriteValues: oneToClear}
+      VLC: {description: Velocity, bitOffset: 3, bitWidth: 1, modifiedWriteValues: oneToClear}
+      MC0: {description: Channel 0 Compare Match, bitOffset: 4, bitWidth: 1, modifiedWriteValues: oneToClear}
+      MC1: {description: Channel 1 Compare Match, bitOffset: 5, bitWidth: 1, modifiedWriteValues: oneToClear}
+"CTRLBCLR,CTRLBSET":
+  CMD:
+    NONE: [0, No action]
+    RETRIGGER: [1, Force a counter restart or retrigger]
+    UPDATE: [2, Force update of double buffered registers]
+    READSYNC: [3, Force a read synchronization of COUNT]
+    START: [4, Start QDEC/HALL]
+    STOP: [5, Stop QDEC/HALL]

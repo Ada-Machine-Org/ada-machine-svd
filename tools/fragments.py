@@ -35,7 +35,7 @@ ELEMENTS = {
     'addressBlock': 'offset size usage',
     'interrupt': 'name description value',
     'registers': 'register cluster',
-    'cluster': 'name description addressOffset register dim dimIncrement dimIndex',
+    'cluster': 'name description addressOffset register cluster dim dimIncrement dimIndex',
     'register': 'name displayName description alternateRegister addressOffset size access resetValue resetMask fields '
                 'modifiedWriteValues readAction writeConstraint dim dimIncrement dimIndex',
     'fields': 'field',
@@ -157,6 +157,24 @@ def complete(root):
                     fail(x, f'{tag} {c.findtext("name")} is there twice')
 
 
+def parts_of(x, where, root):
+    """The registers and clusters in a peripheral or a cluster, which has the same again in "registers\""""
+    out = {}
+    for c in x if x is not None else ():
+        if c.tag == 'cluster':
+            part = {'cluster': True, 'description': c.findtext('description'),
+                    'addressOffset': number(c.findtext('addressOffset')), **dims(c),
+                    'registers': parts_of(c, f'{where}.{c.findtext("name")}', root)}
+        elif c.tag == 'register':
+            part = register(c, root)
+        else:
+            continue
+        if c.findtext('name') in out:
+            raise SvdError(f'{where}.{c.findtext("name")} twice')
+        out[c.findtext('name')] = part
+    return out
+
+
 def peripherals(root):
     """name -> everything about it. "registers" is None if it is derived, and empty if there are none"""
     out = {}
@@ -164,23 +182,13 @@ def peripherals(root):
         name = p.findtext('name')
         if name in out:
             raise SvdError(f'peripheral {name} twice')
-        regs, parts = p.find('registers'), {}
-        for x in regs if regs is not None else ():
-            if x.tag == 'cluster':
-                part = {'cluster': True, 'description': x.findtext('description'),
-                        'addressOffset': number(x.findtext('addressOffset')), **dims(x),
-                        'registers': {r.findtext('name'): register(r, root) for r in x.findall('register')}}
-            else:
-                part = register(x, root)
-            if x.findtext('name') in parts:
-                raise SvdError(f'{name}.{x.findtext("name")} twice')
-            parts[x.findtext('name')] = part
         block = p.find('addressBlock')
         out[name] = {'description': p.findtext('description'), 'groupName': p.findtext('groupName'),
                      'derivedFrom': p.get('derivedFrom'), 'baseAddress': number(p.findtext('baseAddress')),
                      'block': None if block is None else (number(block.findtext('offset')),
                                                           number(block.findtext('size'))),
-                     'interrupts': interrupts(p), 'registers': None if p.get('derivedFrom') else parts}
+                     'interrupts': interrupts(p),
+                     'registers': None if p.get('derivedFrom') else parts_of(p.find('registers'), name, root)}
     return out
 
 
@@ -253,10 +261,14 @@ def add_values(registers, pad):
     return out
 
 
+def sorts(parts):
+    """The registers and the clusters of parts"""
+    return [{n: x for n, x in parts.items() if bool(x.get('cluster')) == kind} for kind in (False, True)]
+
+
 def add_parts(parts, irqs, size, pad=''):
     """The lines that add registers, clusters and interrupts to a peripheral. size: what most registers have"""
-    registers = {n: r for n, r in parts.items() if not r.get('cluster')}
-    clusters = {n: c for n, c in parts.items() if c.get('cluster')}
+    registers, clusters = sorts(parts)
     out = [f'{pad}_add:']
     if irqs:
         out.append(f'{pad}  _interrupts:')
@@ -268,12 +280,15 @@ def add_parts(parts, irqs, size, pad=''):
             out += [f'{pad}    {n}:', f'{pad}      description: {text(c["description"])}',
                     f'{pad}      addressOffset: {c["addressOffset"]:#x}',
                     *(f'{pad}      {k}: {v}' for k, v in array(c).items() if v), f'{pad}      registers:']
-            for m, r in c['registers'].items():
+            for m, r in sorts(c['registers'])[0].items():
                 out += add_register(m, r, pad + ' ' * 8, size)
     for n, r in registers.items():
         out += add_register(n, r, pad + '  ', size)
     out += add_values(registers, pad)
-    lists = [(n, add_values(c['registers'], pad + '    ')) for n, c in clusters.items()]
+    #  svdtools adds the clusters in a cluster only when it is there
+    below = {n: sorts(c['registers']) for n, c in clusters.items()}
+    lists = [(n, add_values(r, pad + '    ') + (add_parts(c, {}, size, pad + '    ') if c else []))
+             for n, (r, c) in below.items()]
     if any(v for _, v in lists):
         out.append(f'{pad}_clusters:')
         for n, v in lists:

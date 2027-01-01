@@ -1,0 +1,100 @@
+# SPDX-License-Identifier: Apache-2.0
+# Made by tools/import_svd.py. Do not edit: corrections go into patches/.
+_add:
+  TYPE:
+    description: Cache Type Register
+    addressOffset: 0x0
+    access: read-only
+    resetValue: 0x12d2
+    fields:
+      GCLK: {description: dynamic Clock Gating supported, bitOffset: 1, bitWidth: 1}
+      RRP: {description: Round Robin Policy supported, bitOffset: 4, bitWidth: 1}
+      WAYNUM: {description: Number of Way, bitOffset: 5, bitWidth: 2}
+      LCKDOWN: {description: Lock Down supported, bitOffset: 7, bitWidth: 1}
+      CSIZE: {description: Cache Size, bitOffset: 8, bitWidth: 3}
+      CLSIZE: {description: Cache Line Size, bitOffset: 11, bitWidth: 3}
+  CFG:
+    description: Cache Configuration Register
+    addressOffset: 0x4
+    resetValue: 0x20
+    fields:
+      ICDIS: {description: Instruction Cache Disable, bitOffset: 1, bitWidth: 1}
+      DCDIS: {description: Data Cache Disable, bitOffset: 2, bitWidth: 1}
+      CSIZESW: {description: Cache size configured by software, bitOffset: 4, bitWidth: 3}
+  CTRL:
+    description: Cache Control Register
+    addressOffset: 0x8
+    access: write-only
+    fields:
+      CEN: {description: Cache Controller Enable, bitOffset: 0, bitWidth: 1}
+  SR:
+    description: Cache Status Register
+    addressOffset: 0xc
+    access: read-only
+    fields:
+      CSTS: {description: Cache Controller Status, bitOffset: 0, bitWidth: 1}
+  LCKWAY:
+    description: Cache Lock per Way Register
+    addressOffset: 0x10
+    fields:
+      LCKWAY: {description: Lockdown way Register, bitOffset: 0, bitWidth: 4}
+  MAINT0:
+    description: Cache Maintenance Register 0
+    addressOffset: 0x20
+    access: write-only
+    fields:
+      INVALL: {description: Cache Controller invalidate All, bitOffset: 0, bitWidth: 1}
+  MAINT1:
+    description: Cache Maintenance Register 1
+    addressOffset: 0x24
+    access: write-only
+    fields:
+      INDEX: {description: Invalidate Index, bitOffset: 4, bitWidth: 8}
+      WAY: {description: Invalidate Way, bitOffset: 28, bitWidth: 4}
+  MCFG:
+    description: Cache Monitor Configuration Register
+    addressOffset: 0x28
+    fields:
+      MODE: {description: Cache Controller Monitor Counter Mode, bitOffset: 0, bitWidth: 2}
+  MEN:
+    description: Cache Monitor Enable Register
+    addressOffset: 0x2c
+    fields:
+      MENABLE: {description: Cache Controller Monitor Enable, bitOffset: 0, bitWidth: 1}
+  MCTRL:
+    description: Cache Monitor Control Register
+    addressOffset: 0x30
+    access: write-only
+    fields:
+      SWRST: {description: Cache Controller Software Reset, bitOffset: 0, bitWidth: 1}
+  MSR:
+    description: Cache Monitor Status Register
+    addressOffset: 0x34
+    access: read-only
+    fields:
+      EVENT_CNT: {description: Monitor Event Counter, bitOffset: 0, bitWidth: 32}
+TYPE:
+  WAYNUM:
+    ARCH4WAY: [2, "4-WAY set associative"]
+  CSIZE:
+    CSIZE_1KB: [0, Cache Size is 1 KB]
+    CSIZE_2KB: [1, Cache Size is 2 KB]
+    CSIZE_4KB: [2, Cache Size is 4 KB]
+  CLSIZE:
+    CLSIZE_16B: [2, Cache Line Size is 16 bytes]
+CFG:
+  CSIZESW:
+    CONF_CSIZE_1KB: [0, The Cache Size is configured to 1KB]
+    CONF_CSIZE_2KB: [1, The Cache Size is configured to 2KB]
+    CONF_CSIZE_4KB: [2, The Cache Size is configured to 4KB]
+MAINT1:
+  WAY:
+    WAY0: [0, Way 0 is selection for index invalidation]
+    WAY1: [1, Way 1 is selection for index invalidation]
+    WAY2: [2, Way 2 is selection for index invalidation]
+    WAY3: [3, Way 3 is selection for index invalidation]
+MCFG:
+  MODE:
+    CYCLE_COUNT: [0, Cycle counter]
+    IHIT_COUNT: [1, Instruction hit counter]
+    DHIT_COUNT: [2, Data hit counter]

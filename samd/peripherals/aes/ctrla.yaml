@@ -1,0 +1,118 @@
+# SPDX-License-Identifier: Apache-2.0
+# Made by tools/import_svd.py. Do not edit: corrections go into patches/.
+_add:
+  CTRLA:
+    description: Control A
+    addressOffset: 0x0
+    fields:
+      SWRST: {description: Software Reset, bitOffset: 0, bitWidth: 1}
+      ENABLE: {description: Enable, bitOffset: 1, bitWidth: 1}
+      AESMODE: {description: AES Modes of operation, bitOffset: 2, bitWidth: 3}
+      CFBS: {description: Cipher Feedback Block Size, bitOffset: 5, bitWidth: 3}
+      KEYSIZE: {description: Encryption Key Size, bitOffset: 8, bitWidth: 2}
+      CIPHER: {description: Cipher Mode, bitOffset: 10, bitWidth: 1}
+      STARTMODE: {description: Start Mode Select, bitOffset: 11, bitWidth: 1}
+      LOD: {description: Last Output Data Mode, bitOffset: 12, bitWidth: 1}
+      KEYGEN: {description: Last Key Generation, bitOffset: 13, bitWidth: 1}
+      XORKEY: {description: XOR Key Operation, bitOffset: 14, bitWidth: 1}
+      CTYPE: {description: Counter Measure Type, bitOffset: 16, bitWidth: 4}
+  CTRLB:
+    description: Control B
+    addressOffset: 0x4
+    size: 8
+    fields:
+      START: {description: Start Encryption/Decryption, bitOffset: 0, bitWidth: 1}
+      NEWMSG: {description: New message, bitOffset: 1, bitWidth: 1}
+      EOM: {description: End of message, bitOffset: 2, bitWidth: 1}
+      GFMUL: {description: GF Multiplication, bitOffset: 3, bitWidth: 1}
+  DATABUFPTR:
+    description: Data buffer pointer
+    addressOffset: 0x8
+    size: 8
+    fields:
+      INDATAPTR: {description: Input Data Pointer, bitOffset: 0, bitWidth: 2}
+  DBGCTRL:
+    description: Debug control
+    addressOffset: 0x9
+    size: 8
+    fields:
+      DBGRUN: {description: Debug Run, bitOffset: 0, bitWidth: 1}
+  KEYWORD[%s]:
+    dim: 8
+    dimIncrement: 0x4
+    description: Keyword n
+    addressOffset: 0xc
+    access: write-only
+    fields:
+      KEYWORD: {description: Key Word Value, bitOffset: 0, bitWidth: 32}
+  INDATA:
+    description: Indata
+    addressOffset: 0x38
+    fields:
+      INDATA: {description: Data Value, bitOffset: 0, bitWidth: 32}
+  INTVECTV[%s]:
+    dim: 4
+    dimIncrement: 0x4
+    description: Initialisation Vector n
+    addressOffset: 0x3c
+    access: write-only
+    fields:
+      INTVECTV: {description: Initialization Vector Value, bitOffset: 0, bitWidth: 32}
+  HASHKEY[%s]:
+    dim: 4
+    dimIncrement: 0x4
+    description: Hash key n
+    addressOffset: 0x5c
+    fields:
+      HASHKEY: {description: Hash Key Value, bitOffset: 0, bitWidth: 32}
+  GHASH[%s]:
+    dim: 4
+    dimIncrement: 0x4
+    description: Galois Hash n
+    addressOffset: 0x6c
+    fields:
+      GHASH: {description: Galois Hash Value, bitOffset: 0, bitWidth: 32}
+  CIPLEN:
+    description: Cipher Length
+    addressOffset: 0x80
+    fields:
+      CIPLEN: {description: Cipher Length, bitOffset: 0, bitWidth: 32}
+  RANDSEED:
+    description: Random Seed
+    addressOffset: 0x84
+    fields:
+      RANDSEED: {description: Random Seed, bitOffset: 0, bitWidth: 32}
+CTRLA:
+  AESMODE:
+    ECB: [0, Electronic code book mode]
+    CBC: [1, Cipher block chaining mode]
+    OFB: [2, Output feedback mode]
+    CFB: [3, Cipher feedback mode]
+    COUNTER: [4, Counter mode]
+    CCM: [5, CCM mode]
+    GCM: [6, Galois counter mode]
+  CFBS:
+    CFBS_128BIT: [0, "128-bit Input data block for Encryption/Decryption in Cipher Feedback mode"]
+    CFBS_64BIT: [1, "64-bit Input data block for Encryption/Decryption in Cipher Feedback mode"]
+    CFBS_32BIT: [2, "32-bit Input data block for Encryption/Decryption in Cipher Feedback mode"]
+    CFBS_16BIT: [3, "16-bit Input data block for Encryption/Decryption in Cipher Feedback mode"]
+    CFBS_8BIT: [4, "8-bit Input data block for Encryption/Decryption in Cipher Feedback mode"]
+  KEYSIZE:
+    KEYSIZE_128BIT: [0, "128-bit Key for Encryption / Decryption"]
+    KEYSIZE_192BIT: [1, "192-bit Key for Encryption / Decryption"]
+    KEYSIZE_256BIT: [2, "256-bit Key for Encryption / Decryption"]
+  CIPHER:
+    DEC: [0, Decryption]
+    ENC: [1, Encryption]
+  STARTMODE:
+    MANUAL: [0, "Start Encryption / Decryption in Manual mode"]
+    AUTO: [1, "Start Encryption / Decryption in Auto mode"]
+  LOD:
+    NONE: [0, No effect]
+    LAST: [1, Start encryption in Last Output Data mode]
+  KEYGEN:
+    NONE: [0, No effect]
+    LAST: [1, Start Computation of the last NK words of the expanded key]
+  XORKEY:
+    NONE: [0, No effect]
+    XOR: [1, The user keyword gets XORed with the previous keyword register content.]

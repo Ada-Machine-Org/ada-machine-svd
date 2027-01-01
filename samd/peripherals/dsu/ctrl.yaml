@@ -1,0 +1,38 @@
+# SPDX-License-Identifier: Apache-2.0
+# Made by tools/import_svd.py. Do not edit: corrections go into patches/.
+_add:
+  CTRL:
+    description: Control
+    addressOffset: 0x0
+    size: 8
+    access: write-only
+    fields:
+      SWRST: {description: Software Reset, bitOffset: 0, bitWidth: 1}
+      CRC: {description: "32-bit Cyclic Redundancy Check", bitOffset: 2, bitWidth: 1}
+      MBIST: {description: Memory Built-In Self-Test, bitOffset: 3, bitWidth: 1}
+      CE: {description: Chip Erase, bitOffset: 4, bitWidth: 1}
+  STATUSB:
+    description: Status B
+    addressOffset: 0x2
+    size: 8
+    access: read-only
+    resetValue: 0x10
+    fields:
+      PROT: {description: Protected, bitOffset: 0, bitWidth: 1}
+      DBGPRES: {description: Debugger Present, bitOffset: 1, bitWidth: 1}
+      DCCD0: {description: Debug Communication Channel 0 Dirty, bitOffset: 2, bitWidth: 1}
+      DCCD1: {description: Debug Communication Channel 1 Dirty, bitOffset: 3, bitWidth: 1}
+      HPE: {description: Hot-Plugging Enable, bitOffset: 4, bitWidth: 1}
+  ADDR:
+    description: Address
+    addressOffset: 0x4
+    fields:
+      ADDR: {description: Address, bitOffset: 2, bitWidth: 30}
+  ENTRY1: {description: CoreSight ROM Table Entry 1, addressOffset: 0x1004, access: read-only, resetValue: 0x3002}
+  PID4:
+    description: Peripheral Identification 4
+    addressOffset: 0x1fd0
+    access: read-only
+    fields:
+      JEPCC: {description: JEP-106 Continuation Code, bitOffset: 0, bitWidth: 4}
+      FKBC: {description: "4KB Count", bitOffset: 4, bitWidth: 4}

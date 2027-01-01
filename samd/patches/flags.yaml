@@ -1,0 +1,72 @@
+# SPDX-License-Identifier: Apache-2.0
+# source: component/port.h in the packs of Microchip for PORT ("Data Direction Clear", "Set", "Toggle"). For the
+#   others, samd21/hri and samd51/hri in the ASF4 of Atmel, https://github.com/adafruit/asf4 at
+#   d270f79aa16dd8fd4ae3b6c14544283dcb992e9c: hri_*_clear_STATUS_reg and the like write a mask of ones, where those
+#   of an ordinary register read it first. They do so for all bits of a register, so RXNACK, CLKHOLD, CTS, DIR, SR,
+#   HS, BUSSTATE and CRCZERO, which the hardware keeps up to date, are not here. The SVDs had no modifiedWriteValues
+#   for them.
+# status: unverified
+# owner: Ada-Machine-Org
+# devices: atsam*
+PORT:
+  _clusters:
+    "GROUP*":
+      "DIRCLR,OUTCLR":
+        _modify:
+          "*": {modifiedWriteValues: oneToClear}
+      "DIRSET,OUTSET":
+        _modify:
+          "*": {modifiedWriteValues: oneToSet}
+      "DIRTGL,OUTTGL":
+        _modify:
+          "*": {modifiedWriteValues: oneToToggle}
+DSU:
+  STATUSA:
+    _modify:
+      "*": {modifiedWriteValues: oneToClear}
+DMAC:
+  CRCSTATUS:
+    _modify:
+      CRCBUSY: {modifiedWriteValues: oneToClear}
+USB:
+  _clusters:
+    DEVICE:
+      _clusters:
+        "DEVICE_ENDPOINT*":
+          EPSTATUSCLR:
+            _modify:
+              "*": {modifiedWriteValues: oneToClear}
+          EPSTATUSSET:
+            _modify:
+              "*": {modifiedWriteValues: oneToSet}
+    HOST:
+      _clusters:
+        "HOST_PIPE*":
+          PSTATUSCLR:
+            _modify:
+              "*": {modifiedWriteValues: oneToClear}
+          PSTATUSSET:
+            _modify:
+              "*": {modifiedWriteValues: oneToSet}
+SERCOM0:
+  _clusters:
+    I2CM:
+      STATUS:
+        _modify:
+          "BUSERR,ARBLOST,LOWTOUT,MEXTTOUT,SEXTTOUT,LENERR": {modifiedWriteValues: oneToClear}
+    I2CS:
+      STATUS:
+        _modify:
+          "BUSERR,COLL,LOWTOUT,SEXTTOUT": {modifiedWriteValues: oneToClear}
+    "SPI[MS]":
+      STATUS:
+        _modify:
+          BUFOVF: {modifiedWriteValues: oneToClear}
+    "USART_*":
+      STATUS:
+        _modify:
+          "PERR,FERR,BUFOVF,ISF,COLL": {modifiedWriteValues: oneToClear}
+TCC0:
+  STATUS:
+    _modify:
+      "DFS,FAULT[01AB],PATTB*V,PERB*V,CCB*V[0-9]": {modifiedWriteValues: oneToClear}

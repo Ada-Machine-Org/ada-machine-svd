@@ -1,0 +1,514 @@
+# SPDX-License-Identifier: Apache-2.0
+# Made by tools/import_svd.py. Do not edit: corrections go into patches/.
+_add:
+  _clusters:
+    DEVICE:
+      description: USB is Device
+      addressOffset: 0x0
+      registers:
+        CTRLA:
+          description: Control A
+          addressOffset: 0x0
+          size: 8
+          fields:
+            SWRST: {description: Software Reset, bitOffset: 0, bitWidth: 1}
+            ENABLE: {description: Enable, bitOffset: 1, bitWidth: 1}
+            RUNSTDBY: {description: Run in Standby Mode, bitOffset: 2, bitWidth: 1}
+            MODE: {description: Operating Mode, bitOffset: 7, bitWidth: 1}
+        SYNCBUSY:
+          description: Synchronization Busy
+          addressOffset: 0x2
+          size: 8
+          access: read-only
+          fields:
+            SWRST: {description: Software Reset Synchronization Busy, bitOffset: 0, bitWidth: 1}
+            ENABLE: {description: Enable Synchronization Busy, bitOffset: 1, bitWidth: 1}
+        QOSCTRL:
+          description: USB Quality Of Service
+          addressOffset: 0x3
+          size: 8
+          resetValue: 0xf
+          fields:
+            CQOS: {description: Configuration Quality of Service, bitOffset: 0, bitWidth: 2}
+            DQOS: {description: Data Quality of Service, bitOffset: 2, bitWidth: 2}
+        CTRLB:
+          description: DEVICE Control B
+          addressOffset: 0x8
+          size: 16
+          resetValue: 0x1
+          fields:
+            DETACH: {description: Detach, bitOffset: 0, bitWidth: 1}
+            UPRSM: {description: Upstream Resume, bitOffset: 1, bitWidth: 1}
+            SPDCONF: {description: Speed Configuration, bitOffset: 2, bitWidth: 2}
+            NREPLY: {description: No Reply, bitOffset: 4, bitWidth: 1}
+            GNAK: {description: Global NAK, bitOffset: 9, bitWidth: 1}
+            LPMHDSK: {description: Link Power Management Handshake, bitOffset: 10, bitWidth: 2}
+        DADD:
+          description: DEVICE Device Address
+          addressOffset: 0xa
+          size: 8
+          fields:
+            DADD: {description: Device Address, bitOffset: 0, bitWidth: 7}
+            ADDEN: {description: Device Address Enable, bitOffset: 7, bitWidth: 1}
+        STATUS:
+          description: DEVICE Status
+          addressOffset: 0xc
+          size: 8
+          access: read-only
+          resetValue: 0x40
+          fields:
+            SPEED: {description: Speed Status, bitOffset: 2, bitWidth: 2}
+            LINESTATE: {description: USB Line State Status, bitOffset: 6, bitWidth: 2}
+        FSMSTATUS:
+          description: Finite State Machine Status
+          addressOffset: 0xd
+          size: 8
+          access: read-only
+          resetValue: 0x1
+          fields:
+            FSMSTATE: {description: Fine State Machine Status, bitOffset: 0, bitWidth: 7}
+        FNUM:
+          description: DEVICE Device Frame Number
+          addressOffset: 0x10
+          size: 16
+          access: read-only
+          fields:
+            FNUM: {description: Frame Number, bitOffset: 3, bitWidth: 11}
+            FNCERR: {description: Frame Number CRC Error, bitOffset: 15, bitWidth: 1}
+        INTENCLR:
+          description: DEVICE Device Interrupt Enable Clear
+          addressOffset: 0x14
+          size: 16
+          fields:
+            SUSPEND: {description: Suspend Interrupt Enable, bitOffset: 0, bitWidth: 1, modifiedWriteValues: oneToClear}
+            SOF: {description: Start Of Frame Interrupt Enable, bitOffset: 2, bitWidth: 1, modifiedWriteValues: oneToClear}
+            EORST: {description: End of Reset Interrupt Enable, bitOffset: 3, bitWidth: 1, modifiedWriteValues: oneToClear}
+            WAKEUP: {description: Wake Up Interrupt Enable, bitOffset: 4, bitWidth: 1, modifiedWriteValues: oneToClear}
+            EORSM: {description: End Of Resume Interrupt Enable, bitOffset: 5, bitWidth: 1, modifiedWriteValues: oneToClear}
+            UPRSM: {description: Upstream Resume Interrupt Enable, bitOffset: 6, bitWidth: 1, modifiedWriteValues: oneToClear}
+            RAMACER: {description: Ram Access Interrupt Enable, bitOffset: 7, bitWidth: 1, modifiedWriteValues: oneToClear}
+            LPMNYET: {description: Link Power Management Not Yet Interrupt Enable, bitOffset: 8, bitWidth: 1, modifiedWriteValues: oneToClear}
+            LPMSUSP: {description: Link Power Management Suspend Interrupt Enable, bitOffset: 9, bitWidth: 1, modifiedWriteValues: oneToClear}
+        INTENSET:
+          description: DEVICE Device Interrupt Enable Set
+          addressOffset: 0x18
+          size: 16
+          fields:
+            SUSPEND: {description: Suspend Interrupt Enable, bitOffset: 0, bitWidth: 1, modifiedWriteValues: oneToSet}
+            SOF: {description: Start Of Frame Interrupt Enable, bitOffset: 2, bitWidth: 1, modifiedWriteValues: oneToSet}
+            EORST: {description: End of Reset Interrupt Enable, bitOffset: 3, bitWidth: 1, modifiedWriteValues: oneToSet}
+            WAKEUP: {description: Wake Up Interrupt Enable, bitOffset: 4, bitWidth: 1, modifiedWriteValues: oneToSet}
+            EORSM: {description: End Of Resume Interrupt Enable, bitOffset: 5, bitWidth: 1, modifiedWriteValues: oneToSet}
+            UPRSM: {description: Upstream Resume Interrupt Enable, bitOffset: 6, bitWidth: 1, modifiedWriteValues: oneToSet}
+            RAMACER: {description: Ram Access Interrupt Enable, bitOffset: 7, bitWidth: 1, modifiedWriteValues: oneToSet}
+            LPMNYET: {description: Link Power Management Not Yet Interrupt Enable, bitOffset: 8, bitWidth: 1, modifiedWriteValues: oneToSet}
+            LPMSUSP: {description: Link Power Management Suspend Interrupt Enable, bitOffset: 9, bitWidth: 1, modifiedWriteValues: oneToSet}
+        INTFLAG:
+          description: DEVICE Device Interrupt Flag
+          addressOffset: 0x1c
+          size: 16
+          fields:
+            SUSPEND: {description: Suspend, bitOffset: 0, bitWidth: 1, modifiedWriteValues: oneToClear}
+            SOF: {description: Start Of Frame, bitOffset: 2, bitWidth: 1, modifiedWriteValues: oneToClear}
+            EORST: {description: End of Reset, bitOffset: 3, bitWidth: 1, modifiedWriteValues: oneToClear}
+            WAKEUP: {description: Wake Up, bitOffset: 4, bitWidth: 1, modifiedWriteValues: oneToClear}
+            EORSM: {description: End Of Resume, bitOffset: 5, bitWidth: 1, modifiedWriteValues: oneToClear}
+            UPRSM: {description: Upstream Resume, bitOffset: 6, bitWidth: 1, modifiedWriteValues: oneToClear}
+            RAMACER: {description: Ram Access, bitOffset: 7, bitWidth: 1, modifiedWriteValues: oneToClear}
+            LPMNYET: {description: Link Power Management Not Yet, bitOffset: 8, bitWidth: 1, modifiedWriteValues: oneToClear}
+            LPMSUSP: {description: Link Power Management Suspend, bitOffset: 9, bitWidth: 1, modifiedWriteValues: oneToClear}
+        EPINTSMRY:
+          description: DEVICE End Point Interrupt Summary
+          addressOffset: 0x20
+          size: 16
+          access: read-only
+          fields:
+            EPINT0: {description: End Point 0 Interrupt, bitOffset: 0, bitWidth: 1}
+            EPINT1: {description: End Point 1 Interrupt, bitOffset: 1, bitWidth: 1}
+            EPINT2: {description: End Point 2 Interrupt, bitOffset: 2, bitWidth: 1}
+            EPINT3: {description: End Point 3 Interrupt, bitOffset: 3, bitWidth: 1}
+            EPINT4: {description: End Point 4 Interrupt, bitOffset: 4, bitWidth: 1}
+            EPINT5: {description: End Point 5 Interrupt, bitOffset: 5, bitWidth: 1}
+            EPINT6: {description: End Point 6 Interrupt, bitOffset: 6, bitWidth: 1}
+            EPINT7: {description: End Point 7 Interrupt, bitOffset: 7, bitWidth: 1}
+        DESCADD:
+          description: Descriptor Address
+          addressOffset: 0x24
+          fields:
+            DESCADD: {description: Descriptor Address Value, bitOffset: 0, bitWidth: 32}
+        PADCAL:
+          description: USB PAD Calibration
+          addressOffset: 0x28
+          size: 16
+          fields:
+            TRANSP: {description: USB Pad Transp calibration, bitOffset: 0, bitWidth: 5}
+            TRANSN: {description: USB Pad Transn calibration, bitOffset: 6, bitWidth: 5}
+            TRIM: {description: USB Pad Trim calibration, bitOffset: 12, bitWidth: 3}
+    HOST:
+      description: USB is Host
+      addressOffset: 0x0
+      registers:
+        CTRLA:
+          description: Control A
+          addressOffset: 0x0
+          size: 8
+          fields:
+            SWRST: {description: Software Reset, bitOffset: 0, bitWidth: 1}
+            ENABLE: {description: Enable, bitOffset: 1, bitWidth: 1}
+            RUNSTDBY: {description: Run in Standby Mode, bitOffset: 2, bitWidth: 1}
+            MODE: {description: Operating Mode, bitOffset: 7, bitWidth: 1}
+        SYNCBUSY:
+          description: Synchronization Busy
+          addressOffset: 0x2
+          size: 8
+          access: read-only
+          fields:
+            SWRST: {description: Software Reset Synchronization Busy, bitOffset: 0, bitWidth: 1}
+            ENABLE: {description: Enable Synchronization Busy, bitOffset: 1, bitWidth: 1}
+        QOSCTRL:
+          description: USB Quality Of Service
+          addressOffset: 0x3
+          size: 8
+          resetValue: 0xf
+          fields:
+            CQOS: {description: Configuration Quality of Service, bitOffset: 0, bitWidth: 2}
+            DQOS: {description: Data Quality of Service, bitOffset: 2, bitWidth: 2}
+        CTRLB:
+          description: HOST Control B
+          addressOffset: 0x8
+          size: 16
+          fields:
+            RESUME: {description: Send USB Resume, bitOffset: 1, bitWidth: 1}
+            SPDCONF: {description: Speed Configuration for Host, bitOffset: 2, bitWidth: 2}
+            AUTORESUME: {description: Auto Resume Enable, bitOffset: 4, bitWidth: 1}
+            SOFE: {description: Start of Frame Generation Enable, bitOffset: 8, bitWidth: 1}
+            BUSRESET: {description: Send USB Reset, bitOffset: 9, bitWidth: 1}
+            VBUSOK: {description: VBUS is OK, bitOffset: 10, bitWidth: 1}
+            L1RESUME: {description: Send L1 Resume, bitOffset: 11, bitWidth: 1}
+        HSOFC:
+          description: HOST Host Start Of Frame Control
+          addressOffset: 0xa
+          size: 8
+          fields:
+            FLENC: {description: Frame Length Control, bitOffset: 0, bitWidth: 4}
+            FLENCE: {description: Frame Length Control Enable, bitOffset: 7, bitWidth: 1}
+        STATUS:
+          description: HOST Status
+          addressOffset: 0xc
+          size: 8
+          fields:
+            SPEED: {description: Speed Status, bitOffset: 2, bitWidth: 2}
+            LINESTATE: {description: USB Line State Status, bitOffset: 6, bitWidth: 2}
+        FSMSTATUS:
+          description: Finite State Machine Status
+          addressOffset: 0xd
+          size: 8
+          access: read-only
+          resetValue: 0x1
+          fields:
+            FSMSTATE: {description: Fine State Machine Status, bitOffset: 0, bitWidth: 7}
+        FNUM:
+          description: HOST Host Frame Number
+          addressOffset: 0x10
+          size: 16
+          fields:
+            FNUM: {description: Frame Number, bitOffset: 3, bitWidth: 11}
+        FLENHIGH:
+          description: HOST Host Frame Length
+          addressOffset: 0x12
+          size: 8
+          access: read-only
+          fields:
+            FLENHIGH: {description: Frame Length, bitOffset: 0, bitWidth: 8}
+        INTENCLR:
+          description: HOST Host Interrupt Enable Clear
+          addressOffset: 0x14
+          size: 16
+          fields:
+            HSOF: {description: Host Start Of Frame Interrupt Disable, bitOffset: 2, bitWidth: 1, modifiedWriteValues: oneToClear}
+            RST: {description: BUS Reset Interrupt Disable, bitOffset: 3, bitWidth: 1, modifiedWriteValues: oneToClear}
+            WAKEUP: {description: Wake Up Interrupt Disable, bitOffset: 4, bitWidth: 1, modifiedWriteValues: oneToClear}
+            DNRSM: {description: DownStream to Device Interrupt Disable, bitOffset: 5, bitWidth: 1, modifiedWriteValues: oneToClear}
+            UPRSM: {description: Upstream Resume from Device Interrupt Disable, bitOffset: 6, bitWidth: 1, modifiedWriteValues: oneToClear}
+            RAMACER: {description: Ram Access Interrupt Disable, bitOffset: 7, bitWidth: 1, modifiedWriteValues: oneToClear}
+            DCONN: {description: Device Connection Interrupt Disable, bitOffset: 8, bitWidth: 1, modifiedWriteValues: oneToClear}
+            DDISC: {description: Device Disconnection Interrupt Disable, bitOffset: 9, bitWidth: 1, modifiedWriteValues: oneToClear}
+        INTENSET:
+          description: HOST Host Interrupt Enable Set
+          addressOffset: 0x18
+          size: 16
+          fields:
+            HSOF: {description: Host Start Of Frame Interrupt Enable, bitOffset: 2, bitWidth: 1, modifiedWriteValues: oneToSet}
+            RST: {description: Bus Reset Interrupt Enable, bitOffset: 3, bitWidth: 1, modifiedWriteValues: oneToSet}
+            WAKEUP: {description: Wake Up Interrupt Enable, bitOffset: 4, bitWidth: 1, modifiedWriteValues: oneToSet}
+            DNRSM: {description: DownStream to the Device Interrupt Enable, bitOffset: 5, bitWidth: 1, modifiedWriteValues: oneToSet}
+            UPRSM: {description: Upstream Resume fromthe device Interrupt Enable, bitOffset: 6, bitWidth: 1, modifiedWriteValues: oneToSet}
+            RAMACER: {description: Ram Access Interrupt Enable, bitOffset: 7, bitWidth: 1, modifiedWriteValues: oneToSet}
+            DCONN: {description: Link Power Management Interrupt Enable, bitOffset: 8, bitWidth: 1, modifiedWriteValues: oneToSet}
+            DDISC: {description: Device Disconnection Interrupt Enable, bitOffset: 9, bitWidth: 1, modifiedWriteValues: oneToSet}
+        INTFLAG:
+          description: HOST Host Interrupt Flag
+          addressOffset: 0x1c
+          size: 16
+          fields:
+            HSOF: {description: Host Start Of Frame, bitOffset: 2, bitWidth: 1, modifiedWriteValues: oneToClear}
+            RST: {description: Bus Reset, bitOffset: 3, bitWidth: 1, modifiedWriteValues: oneToClear}
+            WAKEUP: {description: Wake Up, bitOffset: 4, bitWidth: 1, modifiedWriteValues: oneToClear}
+            DNRSM: {description: Downstream, bitOffset: 5, bitWidth: 1, modifiedWriteValues: oneToClear}
+            UPRSM: {description: Upstream Resume from the Device, bitOffset: 6, bitWidth: 1, modifiedWriteValues: oneToClear}
+            RAMACER: {description: Ram Access, bitOffset: 7, bitWidth: 1, modifiedWriteValues: oneToClear}
+            DCONN: {description: Device Connection, bitOffset: 8, bitWidth: 1, modifiedWriteValues: oneToClear}
+            DDISC: {description: Device Disconnection, bitOffset: 9, bitWidth: 1, modifiedWriteValues: oneToClear}
+        PINTSMRY:
+          description: HOST Pipe Interrupt Summary
+          addressOffset: 0x20
+          size: 16
+          access: read-only
+          fields:
+            EPINT0: {description: Pipe 0 Interrupt, bitOffset: 0, bitWidth: 1}
+            EPINT1: {description: Pipe 1 Interrupt, bitOffset: 1, bitWidth: 1}
+            EPINT2: {description: Pipe 2 Interrupt, bitOffset: 2, bitWidth: 1}
+            EPINT3: {description: Pipe 3 Interrupt, bitOffset: 3, bitWidth: 1}
+            EPINT4: {description: Pipe 4 Interrupt, bitOffset: 4, bitWidth: 1}
+            EPINT5: {description: Pipe 5 Interrupt, bitOffset: 5, bitWidth: 1}
+            EPINT6: {description: Pipe 6 Interrupt, bitOffset: 6, bitWidth: 1}
+            EPINT7: {description: Pipe 7 Interrupt, bitOffset: 7, bitWidth: 1}
+        DESCADD:
+          description: Descriptor Address
+          addressOffset: 0x24
+          fields:
+            DESCADD: {description: Descriptor Address Value, bitOffset: 0, bitWidth: 32}
+        PADCAL:
+          description: USB PAD Calibration
+          addressOffset: 0x28
+          size: 16
+          fields:
+            TRANSP: {description: USB Pad Transp calibration, bitOffset: 0, bitWidth: 5}
+            TRANSN: {description: USB Pad Transn calibration, bitOffset: 6, bitWidth: 5}
+            TRIM: {description: USB Pad Trim calibration, bitOffset: 12, bitWidth: 3}
+_clusters:
+  DEVICE:
+    CTRLA:
+      MODE:
+        DEVICE: [0, Device Mode]
+        HOST: [1, Host Mode]
+    CTRLB:
+      SPDCONF:
+        FS: [0, "FS : Full Speed"]
+        LS: [1, "LS : Low Speed"]
+      LPMHDSK:
+        "NO": [0, No handshake. LPM is not supported]
+        ACK: [1, ACK]
+        NYET: [2, NYET]
+    STATUS:
+      SPEED:
+        FS: [0, Full-speed mode]
+        LS: [1, Low-speed mode]
+      LINESTATE:
+        SE0RESET: [0, SE0/RESET]
+        FSJLSK: [1, FS-J or LS-K State]
+        FSKLSJ: [2, FS-K or LS-J State]
+    FSMSTATUS:
+      FSMSTATE:
+        "OFF": [1, "OFF (L3). It corresponds to the powered-off, disconnected, and disabled state"]
+        "ON": [2, ON (L0). It corresponds to the Idle and Active states]
+        SUSPEND: [4, SUSPEND (L2)]
+        SLEEP: [8, SLEEP (L1)]
+        DNRESUME: [16, DNRESUME. Down Stream Resume.]
+        UPRESUME: [32, UPRESUME. Up Stream Resume.]
+        RESET: [64, RESET. USB lines Reset.]
+    _add:
+      _clusters:
+        DEVICE_ENDPOINT[%s]:
+          description: DEVICE_ENDPOINT
+          addressOffset: 0x100
+          dim: 8
+          dimIncrement: 0x20
+          registers:
+            EPCFG:
+              description: DEVICE_ENDPOINT End Point Configuration
+              addressOffset: 0x0
+              size: 8
+              fields:
+                EPTYPE0: {description: End Point Type0, bitOffset: 0, bitWidth: 3}
+                EPTYPE1: {description: End Point Type1, bitOffset: 4, bitWidth: 3}
+            EPSTATUSCLR:
+              description: DEVICE_ENDPOINT End Point Pipe Status Clear
+              addressOffset: 0x4
+              size: 8
+              access: write-only
+              fields:
+                DTGLOUT: {description: Data Toggle OUT Clear, bitOffset: 0, bitWidth: 1}
+                DTGLIN: {description: Data Toggle IN Clear, bitOffset: 1, bitWidth: 1}
+                CURBK: {description: Current Bank Clear, bitOffset: 2, bitWidth: 1}
+                STALLRQ0: {description: Stall 0 Request Clear, bitOffset: 4, bitWidth: 1}
+                STALLRQ1: {description: Stall 1 Request Clear, bitOffset: 5, bitWidth: 1}
+                BK0RDY: {description: Bank 0 Ready Clear, bitOffset: 6, bitWidth: 1}
+                BK1RDY: {description: Bank 1 Ready Clear, bitOffset: 7, bitWidth: 1}
+            EPSTATUSSET:
+              description: DEVICE_ENDPOINT End Point Pipe Status Set
+              addressOffset: 0x5
+              size: 8
+              access: write-only
+              fields:
+                DTGLOUT: {description: Data Toggle OUT Set, bitOffset: 0, bitWidth: 1}
+                DTGLIN: {description: Data Toggle IN Set, bitOffset: 1, bitWidth: 1}
+                CURBK: {description: Current Bank Set, bitOffset: 2, bitWidth: 1}
+                STALLRQ0: {description: Stall 0 Request Set, bitOffset: 4, bitWidth: 1}
+                STALLRQ1: {description: Stall 1 Request Set, bitOffset: 5, bitWidth: 1}
+                BK0RDY: {description: Bank 0 Ready Set, bitOffset: 6, bitWidth: 1}
+                BK1RDY: {description: Bank 1 Ready Set, bitOffset: 7, bitWidth: 1}
+            EPSTATUS:
+              description: DEVICE_ENDPOINT End Point Pipe Status
+              addressOffset: 0x6
+              size: 8
+              access: read-only
+              fields:
+                DTGLOUT: {description: Data Toggle Out, bitOffset: 0, bitWidth: 1}
+                DTGLIN: {description: Data Toggle In, bitOffset: 1, bitWidth: 1}
+                CURBK: {description: Current Bank, bitOffset: 2, bitWidth: 1}
+                STALLRQ0: {description: Stall 0 Request, bitOffset: 4, bitWidth: 1}
+                STALLRQ1: {description: Stall 1 Request, bitOffset: 5, bitWidth: 1}
+                BK0RDY: {description: Bank 0 ready, bitOffset: 6, bitWidth: 1}
+                BK1RDY: {description: Bank 1 ready, bitOffset: 7, bitWidth: 1}
+            EPINTFLAG:
+              description: DEVICE_ENDPOINT End Point Interrupt Flag
+              addressOffset: 0x7
+              size: 8
+              fields:
+                TRCPT0: {description: Transfer Complete 0, bitOffset: 0, bitWidth: 1, modifiedWriteValues: oneToClear}
+                TRCPT1: {description: Transfer Complete 1, bitOffset: 1, bitWidth: 1, modifiedWriteValues: oneToClear}
+                TRFAIL0: {description: Error Flow 0, bitOffset: 2, bitWidth: 1, modifiedWriteValues: oneToClear}
+                TRFAIL1: {description: Error Flow 1, bitOffset: 3, bitWidth: 1, modifiedWriteValues: oneToClear}
+                RXSTP: {description: Received Setup, bitOffset: 4, bitWidth: 1, modifiedWriteValues: oneToClear}
+                STALL0: {description: Stall 0 In/out, bitOffset: 5, bitWidth: 1, modifiedWriteValues: oneToClear}
+                STALL1: {description: Stall 1 In/out, bitOffset: 6, bitWidth: 1, modifiedWriteValues: oneToClear}
+            EPINTENCLR:
+              description: DEVICE_ENDPOINT End Point Interrupt Clear Flag
+              addressOffset: 0x8
+              size: 8
+              fields:
+                TRCPT0: {description: Transfer Complete 0 Interrupt Disable, bitOffset: 0, bitWidth: 1, modifiedWriteValues: oneToClear}
+                TRCPT1: {description: Transfer Complete 1 Interrupt Disable, bitOffset: 1, bitWidth: 1, modifiedWriteValues: oneToClear}
+                TRFAIL0: {description: Error Flow 0 Interrupt Disable, bitOffset: 2, bitWidth: 1, modifiedWriteValues: oneToClear}
+                TRFAIL1: {description: Error Flow 1 Interrupt Disable, bitOffset: 3, bitWidth: 1, modifiedWriteValues: oneToClear}
+                RXSTP: {description: Received Setup Interrupt Disable, bitOffset: 4, bitWidth: 1, modifiedWriteValues: oneToClear}
+                STALL0: {description: Stall 0 In/Out Interrupt Disable, bitOffset: 5, bitWidth: 1, modifiedWriteValues: oneToClear}
+                STALL1: {description: Stall 1 In/Out Interrupt Disable, bitOffset: 6, bitWidth: 1, modifiedWriteValues: oneToClear}
+            EPINTENSET:
+              description: DEVICE_ENDPOINT End Point Interrupt Set Flag
+              addressOffset: 0x9
+              size: 8
+              fields:
+                TRCPT0: {description: Transfer Complete 0 Interrupt Enable, bitOffset: 0, bitWidth: 1, modifiedWriteValues: oneToSet}
+                TRCPT1: {description: Transfer Complete 1 Interrupt Enable, bitOffset: 1, bitWidth: 1, modifiedWriteValues: oneToSet}
+                TRFAIL0: {description: Error Flow 0 Interrupt Enable, bitOffset: 2, bitWidth: 1, modifiedWriteValues: oneToSet}
+                TRFAIL1: {description: Error Flow 1 Interrupt Enable, bitOffset: 3, bitWidth: 1, modifiedWriteValues: oneToSet}
+                RXSTP: {description: Received Setup Interrupt Enable, bitOffset: 4, bitWidth: 1, modifiedWriteValues: oneToSet}
+                STALL0: {description: Stall 0 In/out Interrupt enable, bitOffset: 5, bitWidth: 1, modifiedWriteValues: oneToSet}
+                STALL1: {description: Stall 1 In/out Interrupt enable, bitOffset: 6, bitWidth: 1, modifiedWriteValues: oneToSet}
+  HOST:
+    CTRLA:
+      MODE:
+        DEVICE: [0, Device Mode]
+        HOST: [1, Host Mode]
+    CTRLB:
+      SPDCONF:
+        NORMAL: [0, Low and Full Speed capable]
+    FSMSTATUS:
+      FSMSTATE:
+        "OFF": [1, "OFF (L3). It corresponds to the powered-off, disconnected, and disabled state"]
+        "ON": [2, ON (L0). It corresponds to the Idle and Active states]
+        SUSPEND: [4, SUSPEND (L2)]
+        SLEEP: [8, SLEEP (L1)]
+        DNRESUME: [16, DNRESUME. Down Stream Resume.]
+        UPRESUME: [32, UPRESUME. Up Stream Resume.]
+        RESET: [64, RESET. USB lines Reset.]
+    _add:
+      _clusters:
+        HOST_PIPE[%s]:
+          description: HOST_PIPE
+          addressOffset: 0x100
+          dim: 8
+          dimIncrement: 0x20
+          registers:
+            PCFG:
+              description: HOST_PIPE End Point Configuration
+              addressOffset: 0x0
+              size: 8
+              fields:
+                PTOKEN: {description: Pipe Token, bitOffset: 0, bitWidth: 2}
+                BK: {description: Pipe Bank, bitOffset: 2, bitWidth: 1}
+                PTYPE: {description: Pipe Type, bitOffset: 3, bitWidth: 3}
+            BINTERVAL:
+              description: HOST_PIPE Bus Access Period of Pipe
+              addressOffset: 0x3
+              size: 8
+              fields:
+                BITINTERVAL: {description: Bit Interval, bitOffset: 0, bitWidth: 8}
+            PSTATUSCLR:
+              description: HOST_PIPE End Point Pipe Status Clear
+              addressOffset: 0x4
+              size: 8
+              access: write-only
+              fields:
+                DTGL: {description: Data Toggle clear, bitOffset: 0, bitWidth: 1}
+                CURBK: {description: Curren Bank clear, bitOffset: 2, bitWidth: 1}
+                PFREEZE: {description: Pipe Freeze Clear, bitOffset: 4, bitWidth: 1}
+                BK0RDY: {description: Bank 0 Ready Clear, bitOffset: 6, bitWidth: 1}
+                BK1RDY: {description: Bank 1 Ready Clear, bitOffset: 7, bitWidth: 1}
+            PSTATUSSET:
+              description: HOST_PIPE End Point Pipe Status Set
+              addressOffset: 0x5
+              size: 8
+              access: write-only
+              fields:
+                DTGL: {description: Data Toggle Set, bitOffset: 0, bitWidth: 1}
+                CURBK: {description: Current Bank Set, bitOffset: 2, bitWidth: 1}
+                PFREEZE: {description: Pipe Freeze Set, bitOffset: 4, bitWidth: 1}
+                BK0RDY: {description: Bank 0 Ready Set, bitOffset: 6, bitWidth: 1}
+                BK1RDY: {description: Bank 1 Ready Set, bitOffset: 7, bitWidth: 1}
+            PSTATUS:
+              description: HOST_PIPE End Point Pipe Status
+              addressOffset: 0x6
+              size: 8
+              access: read-only
+              fields:
+                DTGL: {description: Data Toggle, bitOffset: 0, bitWidth: 1}
+                CURBK: {description: Current Bank, bitOffset: 2, bitWidth: 1}
+                PFREEZE: {description: Pipe Freeze, bitOffset: 4, bitWidth: 1}
+                BK0RDY: {description: Bank 0 ready, bitOffset: 6, bitWidth: 1}
+                BK1RDY: {description: Bank 1 ready, bitOffset: 7, bitWidth: 1}
+            PINTFLAG:
+              description: HOST_PIPE Pipe Interrupt Flag
+              addressOffset: 0x7
+              size: 8
+              fields:
+                TRCPT0: {description: Transfer Complete 0 Interrupt Flag, bitOffset: 0, bitWidth: 1, modifiedWriteValues: oneToClear}
+                TRCPT1: {description: Transfer Complete 1 Interrupt Flag, bitOffset: 1, bitWidth: 1, modifiedWriteValues: oneToClear}
+                TRFAIL: {description: Error Flow Interrupt Flag, bitOffset: 2, bitWidth: 1, modifiedWriteValues: oneToClear}
+                PERR: {description: Pipe Error Interrupt Flag, bitOffset: 3, bitWidth: 1, modifiedWriteValues: oneToClear}
+                TXSTP: {description: Transmit Setup Interrupt Flag, bitOffset: 4, bitWidth: 1, modifiedWriteValues: oneToClear}
+                STALL: {description: Stall Interrupt Flag, bitOffset: 5, bitWidth: 1, modifiedWriteValues: oneToClear}
+            PINTENCLR:
+              description: HOST_PIPE Pipe Interrupt Flag Clear
+              addressOffset: 0x8
+              size: 8
+              fields:
+                TRCPT0: {description: Transfer Complete 0 Disable, bitOffset: 0, bitWidth: 1, modifiedWriteValues: oneToClear}
+                TRCPT1: {description: Transfer Complete 1 Disable, bitOffset: 1, bitWidth: 1, modifiedWriteValues: oneToClear}
+                TRFAIL: {description: Error Flow Interrupt Disable, bitOffset: 2, bitWidth: 1, modifiedWriteValues: oneToClear}
+                PERR: {description: Pipe Error Interrupt Disable, bitOffset: 3, bitWidth: 1, modifiedWriteValues: oneToClear}
+                TXSTP: {description: Transmit Setup Interrupt Disable, bitOffset: 4, bitWidth: 1, modifiedWriteValues: oneToClear}
+                STALL: {description: Stall Inetrrupt Disable, bitOffset: 5, bitWidth: 1, modifiedWriteValues: oneToClear}
+            PINTENSET:
+              description: HOST_PIPE Pipe Interrupt Flag Set
+              addressOffset: 0x9
+              size: 8
+              fields:
+                TRCPT0: {description: Transfer Complete 0 Interrupt Enable, bitOffset: 0, bitWidth: 1, modifiedWriteValues: oneToSet}
+                TRCPT1: {description: Transfer Complete 1 Interrupt Enable, bitOffset: 1, bitWidth: 1, modifiedWriteValues: oneToSet}
+                TRFAIL: {description: Error Flow Interrupt Enable, bitOffset: 2, bitWidth: 1, modifiedWriteValues: oneToSet}
+                PERR: {description: Pipe Error Interrupt Enable, bitOffset: 3, bitWidth: 1, modifiedWriteValues: oneToSet}
+                TXSTP: {description: Transmit Setup Interrupt Enable, bitOffset: 4, bitWidth: 1, modifiedWriteValues: oneToSet}
+                STALL: {description: Stall Interrupt Enable, bitOffset: 5, bitWidth: 1, modifiedWriteValues: oneToSet}

@@ -1,0 +1,135 @@
+# SPDX-License-Identifier: Apache-2.0
+# Made by tools/import_svd.py. Do not edit: corrections go into patches/.
+_add:
+  CTRLA:
+    description: Control A
+    addressOffset: 0x0
+    size: 8
+    fields:
+      SWRST: {description: Software Reset, bitOffset: 0, bitWidth: 1}
+      ENABLE: {description: Enable DAC Controller, bitOffset: 1, bitWidth: 1}
+  CTRLB:
+    description: Control B
+    addressOffset: 0x1
+    size: 8
+    resetValue: 0x2
+    fields:
+      DIFF: {description: Differential mode enable, bitOffset: 0, bitWidth: 1}
+      REFSEL: {description: Reference Selection for DAC0/1, bitOffset: 1, bitWidth: 2}
+  EVCTRL:
+    description: Event Control
+    addressOffset: 0x2
+    size: 8
+    fields:
+      STARTEI0: {description: Start Conversion Event Input DAC 0, bitOffset: 0, bitWidth: 1}
+      STARTEI1: {description: Start Conversion Event Input DAC 1, bitOffset: 1, bitWidth: 1}
+      EMPTYEO0: {description: Data Buffer Empty Event Output DAC 0, bitOffset: 2, bitWidth: 1}
+      EMPTYEO1: {description: Data Buffer Empty Event Output DAC 1, bitOffset: 3, bitWidth: 1}
+      INVEI0: {description: Enable Invertion of DAC 0 input event, bitOffset: 4, bitWidth: 1}
+      INVEI1: {description: Enable Invertion of DAC 1 input event, bitOffset: 5, bitWidth: 1}
+      RESRDYEO0: {description: Result Ready Event Output 0, bitOffset: 6, bitWidth: 1}
+      RESRDYEO1: {description: Result Ready Event Output 1, bitOffset: 7, bitWidth: 1}
+  STATUS:
+    description: Status
+    addressOffset: 0x7
+    size: 8
+    access: read-only
+    fields:
+      READY0: {description: DAC 0 Startup Ready, bitOffset: 0, bitWidth: 1}
+      READY1: {description: DAC 1 Startup Ready, bitOffset: 1, bitWidth: 1}
+      EOC0: {description: DAC 0 End of Conversion, bitOffset: 2, bitWidth: 1}
+      EOC1: {description: DAC 1 End of Conversion, bitOffset: 3, bitWidth: 1}
+  SYNCBUSY:
+    description: Synchronization Busy
+    addressOffset: 0x8
+    access: read-only
+    fields:
+      SWRST: {description: Software Reset, bitOffset: 0, bitWidth: 1}
+      ENABLE: {description: DAC Enable Status, bitOffset: 1, bitWidth: 1}
+      DATA0: {description: Data DAC 0, bitOffset: 2, bitWidth: 1}
+      DATA1: {description: Data DAC 1, bitOffset: 3, bitWidth: 1}
+      DATABUF0: {description: Data Buffer DAC 0, bitOffset: 4, bitWidth: 1}
+      DATABUF1: {description: Data Buffer DAC 1, bitOffset: 5, bitWidth: 1}
+  DACCTRL[%s]:
+    dim: 2
+    dimIncrement: 0x2
+    description: DAC n Control
+    addressOffset: 0xc
+    size: 16
+    fields:
+      LEFTADJ: {description: Left Adjusted Data, bitOffset: 0, bitWidth: 1}
+      ENABLE: {description: Enable DAC0, bitOffset: 1, bitWidth: 1}
+      CCTRL: {description: Current Control, bitOffset: 2, bitWidth: 2}
+      FEXT: {description: Standalone Filter, bitOffset: 5, bitWidth: 1}
+      RUNSTDBY: {description: Run in Standby, bitOffset: 6, bitWidth: 1}
+      DITHER: {description: Dithering Mode, bitOffset: 7, bitWidth: 1}
+      REFRESH: {description: Refresh period, bitOffset: 8, bitWidth: 4}
+      OSR: {description: Sampling Rate, bitOffset: 13, bitWidth: 3}
+  DATA[%s]:
+    dim: 2
+    dimIncrement: 0x2
+    description: DAC n Data
+    addressOffset: 0x10
+    size: 16
+    access: write-only
+    fields:
+      DATA: {description: DAC0 Data, bitOffset: 0, bitWidth: 16}
+  DATABUF[%s]:
+    dim: 2
+    dimIncrement: 0x2
+    description: DAC n Data Buffer
+    addressOffset: 0x14
+    size: 16
+    access: write-only
+    fields:
+      DATABUF: {description: DAC0 Data Buffer, bitOffset: 0, bitWidth: 16}
+  DBGCTRL:
+    description: Debug Control
+    addressOffset: 0x18
+    size: 8
+    fields:
+      DBGRUN: {description: Debug Run, bitOffset: 0, bitWidth: 1}
+  RESULT[%s]:
+    dim: 2
+    dimIncrement: 0x2
+    description: Filter Result
+    addressOffset: 0x1c
+    size: 16
+    access: read-only
+    fields:
+      RESULT: {description: Filter Result, bitOffset: 0, bitWidth: 16}
+CTRLB:
+  REFSEL:
+    VREFPU: [0, External reference unbuffered]
+    VDDANA: [1, Analog supply]
+    VREFPB: [2, External reference buffered]
+    INTREF: [3, Internal bandgap reference]
+"DACCTRL[[]%s]":
+  CCTRL:
+    CC100K: [0, "100kSPS"]
+    CC1M: [1, "500kSPS"]
+    CC12M: [2, "1MSPS"]
+  REFRESH:
+    REFRESH_0: [0, Do not Refresh]
+    REFRESH_1: [1, Refresh every 30 us]
+    REFRESH_2: [2, Refresh every 60 us]
+    REFRESH_3: [3, Refresh every 90 us]
+    REFRESH_4: [4, Refresh every 120 us]
+    REFRESH_5: [5, Refresh every 150 us]
+    REFRESH_6: [6, Refresh every 180 us]
+    REFRESH_7: [7, Refresh every 210 us]
+    REFRESH_8: [8, Refresh every 240 us]
+    REFRESH_9: [9, Refresh every 270 us]
+    REFRESH_10: [10, Refresh every 300 us]
+    REFRESH_11: [11, Refresh every 330 us]
+    REFRESH_12: [12, Refresh every 360 us]
+    REFRESH_13: [13, Refresh every 390 us]
+    REFRESH_14: [14, Refresh every 420 us]
+    REFRESH_15: [15, Refresh every 450 us]
+  OSR:
+    OSR_1: [0, No Over Sampling]
+    OSR_2: [1, "2x Over Sampling Ratio"]
+    OSR_4: [2, "4x Over Sampling Ratio"]
+    OSR_8: [3, "8x Over Sampling Ratio"]
+    OSR_16: [4, "16x Over Sampling Ratio"]
+    OSR_32: [5, "32x Over Sampling Ratio"]

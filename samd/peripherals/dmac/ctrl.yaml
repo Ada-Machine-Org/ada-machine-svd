@@ -1,0 +1,151 @@
+# SPDX-License-Identifier: Apache-2.0
+# Made by tools/import_svd.py. Do not edit: corrections go into patches/.
+_add:
+  CTRL:
+    description: Control
+    addressOffset: 0x0
+    size: 16
+    fields:
+      SWRST: {description: Software Reset, bitOffset: 0, bitWidth: 1}
+      DMAENABLE: {description: DMA Enable, bitOffset: 1, bitWidth: 1}
+      CRCENABLE: {description: CRC Enable, bitOffset: 2, bitWidth: 1}
+      LVLEN0: {description: Priority Level 0 Enable, bitOffset: 8, bitWidth: 1}
+      LVLEN1: {description: Priority Level 1 Enable, bitOffset: 9, bitWidth: 1}
+      LVLEN2: {description: Priority Level 2 Enable, bitOffset: 10, bitWidth: 1}
+      LVLEN3: {description: Priority Level 3 Enable, bitOffset: 11, bitWidth: 1}
+  CRCSTATUS:
+    description: CRC Status
+    addressOffset: 0xc
+    size: 8
+    fields:
+      CRCBUSY: {description: CRC Module Busy, bitOffset: 0, bitWidth: 1}
+      CRCZERO: {description: CRC Zero, bitOffset: 1, bitWidth: 1}
+  QOSCTRL:
+    description: QOS Control
+    addressOffset: 0xe
+    size: 8
+    resetValue: 0x15
+    fields:
+      WRBQOS: {description: Write-Back Quality of Service, bitOffset: 0, bitWidth: 2}
+      FQOS: {description: Fetch Quality of Service, bitOffset: 2, bitWidth: 2}
+      DQOS: {description: Data Transfer Quality of Service, bitOffset: 4, bitWidth: 2}
+  SWTRIGCTRL:
+    description: Software Trigger Control
+    addressOffset: 0x10
+    fields:
+      SWTRIG0: {description: Channel 0 Software Trigger, bitOffset: 0, bitWidth: 1}
+      SWTRIG1: {description: Channel 1 Software Trigger, bitOffset: 1, bitWidth: 1}
+      SWTRIG2: {description: Channel 2 Software Trigger, bitOffset: 2, bitWidth: 1}
+      SWTRIG3: {description: Channel 3 Software Trigger, bitOffset: 3, bitWidth: 1}
+      SWTRIG4: {description: Channel 4 Software Trigger, bitOffset: 4, bitWidth: 1}
+      SWTRIG5: {description: Channel 5 Software Trigger, bitOffset: 5, bitWidth: 1}
+      SWTRIG6: {description: Channel 6 Software Trigger, bitOffset: 6, bitWidth: 1}
+      SWTRIG7: {description: Channel 7 Software Trigger, bitOffset: 7, bitWidth: 1}
+      SWTRIG8: {description: Channel 8 Software Trigger, bitOffset: 8, bitWidth: 1}
+      SWTRIG9: {description: Channel 9 Software Trigger, bitOffset: 9, bitWidth: 1}
+      SWTRIG10: {description: Channel 10 Software Trigger, bitOffset: 10, bitWidth: 1}
+      SWTRIG11: {description: Channel 11 Software Trigger, bitOffset: 11, bitWidth: 1}
+  PRICTRL0:
+    description: Priority Control 0
+    addressOffset: 0x14
+    fields:
+      LVLPRI0: {description: Level 0 Channel Priority Number, bitOffset: 0, bitWidth: 4}
+      RRLVLEN0: {description: Level 0 Round-Robin Scheduling Enable, bitOffset: 7, bitWidth: 1}
+      LVLPRI1: {description: Level 1 Channel Priority Number, bitOffset: 8, bitWidth: 4}
+      RRLVLEN1: {description: Level 1 Round-Robin Scheduling Enable, bitOffset: 15, bitWidth: 1}
+      LVLPRI2: {description: Level 2 Channel Priority Number, bitOffset: 16, bitWidth: 4}
+      RRLVLEN2: {description: Level 2 Round-Robin Scheduling Enable, bitOffset: 23, bitWidth: 1}
+      LVLPRI3: {description: Level 3 Channel Priority Number, bitOffset: 24, bitWidth: 4}
+      RRLVLEN3: {description: Level 3 Round-Robin Scheduling Enable, bitOffset: 31, bitWidth: 1}
+  INTPEND:
+    description: Interrupt Pending
+    addressOffset: 0x20
+    size: 16
+    fields:
+      ID: {description: Channel ID, bitOffset: 0, bitWidth: 4}
+      TERR: {description: Transfer Error, bitOffset: 8, bitWidth: 1}
+      TCMPL: {description: Transfer Complete, bitOffset: 9, bitWidth: 1}
+      SUSP: {description: Channel Suspend, bitOffset: 10, bitWidth: 1}
+      FERR: {description: Fetch Error, bitOffset: 13, bitWidth: 1}
+      BUSY: {description: Busy, bitOffset: 14, bitWidth: 1}
+      PEND: {description: Pending, bitOffset: 15, bitWidth: 1}
+  INTSTATUS:
+    description: Interrupt Status
+    addressOffset: 0x24
+    access: read-only
+    fields:
+      CHINT0: {description: Channel 0 Pending Interrupt, bitOffset: 0, bitWidth: 1}
+      CHINT1: {description: Channel 1 Pending Interrupt, bitOffset: 1, bitWidth: 1}
+      CHINT2: {description: Channel 2 Pending Interrupt, bitOffset: 2, bitWidth: 1}
+      CHINT3: {description: Channel 3 Pending Interrupt, bitOffset: 3, bitWidth: 1}
+      CHINT4: {description: Channel 4 Pending Interrupt, bitOffset: 4, bitWidth: 1}
+      CHINT5: {description: Channel 5 Pending Interrupt, bitOffset: 5, bitWidth: 1}
+      CHINT6: {description: Channel 6 Pending Interrupt, bitOffset: 6, bitWidth: 1}
+      CHINT7: {description: Channel 7 Pending Interrupt, bitOffset: 7, bitWidth: 1}
+      CHINT8: {description: Channel 8 Pending Interrupt, bitOffset: 8, bitWidth: 1}
+      CHINT9: {description: Channel 9 Pending Interrupt, bitOffset: 9, bitWidth: 1}
+      CHINT10: {description: Channel 10 Pending Interrupt, bitOffset: 10, bitWidth: 1}
+      CHINT11: {description: Channel 11 Pending Interrupt, bitOffset: 11, bitWidth: 1}
+  BUSYCH:
+    description: Busy Channels
+    addressOffset: 0x28
+    access: read-only
+    fields:
+      BUSYCH0: {description: Busy Channel 0, bitOffset: 0, bitWidth: 1}
+      BUSYCH1: {description: Busy Channel 1, bitOffset: 1, bitWidth: 1}
+      BUSYCH2: {description: Busy Channel 2, bitOffset: 2, bitWidth: 1}
+      BUSYCH3: {description: Busy Channel 3, bitOffset: 3, bitWidth: 1}
+      BUSYCH4: {description: Busy Channel 4, bitOffset: 4, bitWidth: 1}
+      BUSYCH5: {description: Busy Channel 5, bitOffset: 5, bitWidth: 1}
+      BUSYCH6: {description: Busy Channel 6, bitOffset: 6, bitWidth: 1}
+      BUSYCH7: {description: Busy Channel 7, bitOffset: 7, bitWidth: 1}
+      BUSYCH8: {description: Busy Channel 8, bitOffset: 8, bitWidth: 1}
+      BUSYCH9: {description: Busy Channel 9, bitOffset: 9, bitWidth: 1}
+      BUSYCH10: {description: Busy Channel 10, bitOffset: 10, bitWidth: 1}
+      BUSYCH11: {description: Busy Channel 11, bitOffset: 11, bitWidth: 1}
+  PENDCH:
+    description: Pending Channels
+    addressOffset: 0x2c
+    access: read-only
+    fields:
+      PENDCH0: {description: Pending Channel 0, bitOffset: 0, bitWidth: 1}
+      PENDCH1: {description: Pending Channel 1, bitOffset: 1, bitWidth: 1}
+      PENDCH2: {description: Pending Channel 2, bitOffset: 2, bitWidth: 1}
+      PENDCH3: {description: Pending Channel 3, bitOffset: 3, bitWidth: 1}
+      PENDCH4: {description: Pending Channel 4, bitOffset: 4, bitWidth: 1}
+      PENDCH5: {description: Pending Channel 5, bitOffset: 5, bitWidth: 1}
+      PENDCH6: {description: Pending Channel 6, bitOffset: 6, bitWidth: 1}
+      PENDCH7: {description: Pending Channel 7, bitOffset: 7, bitWidth: 1}
+      PENDCH8: {description: Pending Channel 8, bitOffset: 8, bitWidth: 1}
+      PENDCH9: {description: Pending Channel 9, bitOffset: 9, bitWidth: 1}
+      PENDCH10: {description: Pending Channel 10, bitOffset: 10, bitWidth: 1}
+      PENDCH11: {description: Pending Channel 11, bitOffset: 11, bitWidth: 1}
+  CHID:
+    description: Channel ID
+    addressOffset: 0x3f
+    size: 8
+    fields:
+      ID: {description: Channel ID, bitOffset: 0, bitWidth: 4}
+  CHCTRLA:
+    description: Channel Control A
+    addressOffset: 0x40
+    size: 8
+    fields:
+      SWRST: {description: Channel Software Reset, bitOffset: 0, bitWidth: 1}
+      ENABLE: {description: Channel Enable, bitOffset: 1, bitWidth: 1}
+QOSCTRL:
+  WRBQOS:
+    DISABLE: [0, Background (no sensitive operation)]
+    LOW: [1, Sensitive Bandwidth]
+    MEDIUM: [2, Sensitive Latency]
+    HIGH: [3, Critical Latency]
+  FQOS:
+    DISABLE: [0, Background (no sensitive operation)]
+    LOW: [1, Sensitive Bandwidth]
+    MEDIUM: [2, Sensitive Latency]
+    HIGH: [3, Critical Latency]
+  DQOS:
+    DISABLE: [0, Background (no sensitive operation)]
+    LOW: [1, Sensitive Bandwidth]
+    MEDIUM: [2, Sensitive Latency]
+    HIGH: [3, Critical Latency]

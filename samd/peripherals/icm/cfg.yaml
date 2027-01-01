@@ -1,0 +1,118 @@
+# SPDX-License-Identifier: Apache-2.0
+# Made by tools/import_svd.py. Do not edit: corrections go into patches/.
+_add:
+  CFG:
+    description: Configuration
+    addressOffset: 0x0
+    fields:
+      WBDIS: {description: Write Back Disable, bitOffset: 0, bitWidth: 1}
+      EOMDIS: {description: End of Monitoring Disable, bitOffset: 1, bitWidth: 1}
+      SLBDIS: {description: Secondary List Branching Disable, bitOffset: 2, bitWidth: 1}
+      BBC: {description: Bus Burden Control, bitOffset: 4, bitWidth: 4}
+      ASCD: {description: Automatic Switch To Compare Digest, bitOffset: 8, bitWidth: 1}
+      DUALBUFF: {description: Dual Input Buffer, bitOffset: 9, bitWidth: 1}
+      UIHASH: {description: User Initial Hash Value, bitOffset: 12, bitWidth: 1}
+      UALGO: {description: User SHA Algorithm, bitOffset: 13, bitWidth: 3}
+  CTRL:
+    description: Control
+    addressOffset: 0x4
+    access: write-only
+    fields:
+      ENABLE: {description: ICM Enable, bitOffset: 0, bitWidth: 1}
+      DISABLE: {description: ICM Disable Register, bitOffset: 1, bitWidth: 1}
+      SWRST: {description: Software Reset, bitOffset: 2, bitWidth: 1}
+      REHASH: {description: Recompute Internal Hash, bitOffset: 4, bitWidth: 4}
+      RMDIS: {description: Region Monitoring Disable, bitOffset: 8, bitWidth: 4}
+      RMEN: {description: Region Monitoring Enable, bitOffset: 12, bitWidth: 4}
+  SR:
+    description: Status
+    addressOffset: 0x8
+    access: read-only
+    fields:
+      ENABLE: {description: ICM Controller Enable Register, bitOffset: 0, bitWidth: 1}
+      RAWRMDIS: {description: RAW Region Monitoring Disabled Status, bitOffset: 8, bitWidth: 4}
+      RMDIS: {description: Region Monitoring Disabled Status, bitOffset: 12, bitWidth: 4}
+  IER:
+    description: Interrupt Enable
+    addressOffset: 0x10
+    access: write-only
+    fields:
+      RHC: {description: Region Hash Completed Interrupt Enable, bitOffset: 0, bitWidth: 4}
+      RDM: {description: Region Digest Mismatch Interrupt Enable, bitOffset: 4, bitWidth: 4}
+      RBE: {description: Region Bus Error Interrupt Enable, bitOffset: 8, bitWidth: 4}
+      RWC: {description: Region Wrap Condition detected Interrupt Enable, bitOffset: 12, bitWidth: 4}
+      REC: {description: Region End bit Condition Detected Interrupt Enable, bitOffset: 16, bitWidth: 4}
+      RSU: {description: Region Status Updated Interrupt Disable, bitOffset: 20, bitWidth: 4}
+      URAD: {description: Undefined Register Access Detection Interrupt Enable, bitOffset: 24, bitWidth: 1}
+  IDR:
+    description: Interrupt Disable
+    addressOffset: 0x14
+    access: write-only
+    fields:
+      RHC: {description: Region Hash Completed Interrupt Disable, bitOffset: 0, bitWidth: 4}
+      RDM: {description: Region Digest Mismatch Interrupt Disable, bitOffset: 4, bitWidth: 4}
+      RBE: {description: Region Bus Error Interrupt Disable, bitOffset: 8, bitWidth: 4}
+      RWC: {description: Region Wrap Condition Detected Interrupt Disable, bitOffset: 12, bitWidth: 4}
+      REC: {description: Region End bit Condition detected Interrupt Disable, bitOffset: 16, bitWidth: 4}
+      RSU: {description: Region Status Updated Interrupt Disable, bitOffset: 20, bitWidth: 4}
+      URAD: {description: Undefined Register Access Detection Interrupt Disable, bitOffset: 24, bitWidth: 1}
+  IMR:
+    description: Interrupt Mask
+    addressOffset: 0x18
+    access: read-only
+    fields:
+      RHC: {description: Region Hash Completed Interrupt Mask, bitOffset: 0, bitWidth: 4}
+      RDM: {description: Region Digest Mismatch Interrupt Mask, bitOffset: 4, bitWidth: 4}
+      RBE: {description: Region Bus Error Interrupt Mask, bitOffset: 8, bitWidth: 4}
+      RWC: {description: Region Wrap Condition Detected Interrupt Mask, bitOffset: 12, bitWidth: 4}
+      REC: {description: Region End bit Condition Detected Interrupt Mask, bitOffset: 16, bitWidth: 4}
+      RSU: {description: Region Status Updated Interrupt Mask, bitOffset: 20, bitWidth: 4}
+      URAD: {description: Undefined Register Access Detection Interrupt Mask, bitOffset: 24, bitWidth: 1}
+  ISR:
+    description: Interrupt Status
+    addressOffset: 0x1c
+    access: read-only
+    fields:
+      RHC: {description: Region Hash Completed, bitOffset: 0, bitWidth: 4}
+      RDM: {description: Region Digest Mismatch, bitOffset: 4, bitWidth: 4}
+      RBE: {description: Region Bus Error, bitOffset: 8, bitWidth: 4}
+      RWC: {description: Region Wrap Condition Detected, bitOffset: 12, bitWidth: 4}
+      REC: {description: Region End bit Condition Detected, bitOffset: 16, bitWidth: 4}
+      RSU: {description: Region Status Updated Detected, bitOffset: 20, bitWidth: 4}
+      URAD: {description: Undefined Register Access Detection Status, bitOffset: 24, bitWidth: 1}
+  UASR:
+    description: Undefined Access Status
+    addressOffset: 0x20
+    access: read-only
+    fields:
+      URAT: {description: Undefined Register Access Trace, bitOffset: 0, bitWidth: 3}
+  DSCR:
+    description: Region Descriptor Area Start Address
+    addressOffset: 0x30
+    fields:
+      DASA: {description: Descriptor Area Start Address, bitOffset: 6, bitWidth: 26}
+  HASH:
+    description: Region Hash Area Start Address
+    addressOffset: 0x34
+    fields:
+      HASA: {description: Hash Area Start Address, bitOffset: 7, bitWidth: 25}
+  UIHVAL[%s]:
+    dim: 8
+    dimIncrement: 0x4
+    description: User Initial Hash Value n
+    addressOffset: 0x38
+    access: write-only
+    fields:
+      VAL: {description: Initial Hash Value, bitOffset: 0, bitWidth: 32}
+CFG:
+  UALGO:
+    SHA1: [0, SHA1 Algorithm]
+    SHA256: [1, SHA256 Algorithm]
+    SHA224: [4, SHA224 Algorithm]
+UASR:
+  URAT:
+    UNSPEC_STRUCT_MEMBER: [0, Unspecified structure member set to one detected when the descriptor is loaded]
+    CFG_MODIFIED: [1, CFG modified during active monitoring]
+    DSCR_MODIFIED: [2, DSCR modified during active monitoring]
+    HASH_MODIFIED: [3, HASH modified during active monitoring]
+    READ_ACCESS: [4, Write-only register read access]

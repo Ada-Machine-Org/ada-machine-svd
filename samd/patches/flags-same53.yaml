@@ -1,0 +1,102 @@
+# SPDX-License-Identifier: Apache-2.0
+# source: ATSAME54N20A.svd in the SAME54_DFP 3.12.283 of Microchip, the same chip with CAN as well. The SVDs in the
+#   older SAME53_DFP 3.10.248 have the same registers, but no modifiedWriteValues at all.
+# status: unverified
+# owner: Ada-Machine-Org
+# devices: atsame53*
+PAC:
+  "INTENCLR,INTFLAG*":
+    _modify:
+      "*": {modifiedWriteValues: oneToClear}
+  INTENSET:
+    _modify:
+      "*": {modifiedWriteValues: oneToSet}
+"PM,MCLK,OSCCTRL,OSC32KCTRL,SUPC,WDT,FREQM,NVMCTRL,RAMECC,AC,AES,TRNG,QSPI,ADC0,DAC,I2S":
+  "INTENCLR,INTFLAG":
+    _modify:
+      "*": {modifiedWriteValues: oneToClear}
+  INTENSET:
+    _modify:
+      "*": {modifiedWriteValues: oneToSet}
+EIC:
+  "NMIFLAG,INTENCLR,INTFLAG":
+    _modify:
+      "*": {modifiedWriteValues: oneToClear}
+  INTENSET:
+    _modify:
+      "*": {modifiedWriteValues: oneToSet}
+"TCC0,PDEC":
+  "CTRLBCLR,INTENCLR,INTFLAG":
+    _modify:
+      "*": {modifiedWriteValues: oneToClear}
+  "CTRLBSET,INTENSET":
+    _modify:
+      "*": {modifiedWriteValues: oneToSet}
+RTC:
+  _clusters:
+    "MODE*":
+      "INTENCLR,INTFLAG":
+        _modify:
+          "*": {modifiedWriteValues: oneToClear}
+      INTENSET:
+        _modify:
+          "*": {modifiedWriteValues: oneToSet}
+SERCOM0:
+  _clusters:
+    "I2C[MS],SPI[MS],USART_*":
+      "INTENCLR,INTFLAG":
+        _modify:
+          "*": {modifiedWriteValues: oneToClear}
+      INTENSET:
+        _modify:
+          "*": {modifiedWriteValues: oneToSet}
+TC0:
+  _clusters:
+    "COUNT*":
+      "CTRLBCLR,INTENCLR,INTFLAG":
+        _modify:
+          "*": {modifiedWriteValues: oneToClear}
+      "CTRLBSET,INTENSET":
+        _modify:
+          "*": {modifiedWriteValues: oneToSet}
+"DMAC,EVSYS":
+  _clusters:
+    "CHANNEL*":
+      "CHINTENCLR,CHINTFLAG":
+        _modify:
+          "*": {modifiedWriteValues: oneToClear}
+      CHINTENSET:
+        _modify:
+          "*": {modifiedWriteValues: oneToSet}
+USB:
+  _clusters:
+    DEVICE:
+      "INTENCLR,INTFLAG":
+        _modify:
+          "*": {modifiedWriteValues: oneToClear}
+      INTENSET:
+        _modify:
+          "*": {modifiedWriteValues: oneToSet}
+      _clusters:
+        "DEVICE_ENDPOINT*":
+          "EPINTENCLR,EPINTFLAG":
+            _modify:
+              "*": {modifiedWriteValues: oneToClear}
+          EPINTENSET:
+            _modify:
+              "*": {modifiedWriteValues: oneToSet}
+    HOST:
+      "INTENCLR,INTFLAG":
+        _modify:
+          "*": {modifiedWriteValues: oneToClear}
+      INTENSET:
+        _modify:
+          "*": {modifiedWriteValues: oneToSet}
+      _clusters:
+        "HOST_PIPE*":
+          "PINTENCLR,PINTFLAG":
+            _modify:
+              "*": {modifiedWriteValues: oneToClear}
+          PINTENSET:
+            _modify:
+              "*": {modifiedWriteValues: oneToSet}

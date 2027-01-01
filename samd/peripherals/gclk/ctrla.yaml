@@ -1,0 +1,81 @@
+# SPDX-License-Identifier: Apache-2.0
+# Made by tools/import_svd.py. Do not edit: corrections go into patches/.
+_add:
+  CTRLA:
+    description: Control
+    addressOffset: 0x0
+    size: 8
+    fields:
+      SWRST: {description: Software Reset, bitOffset: 0, bitWidth: 1}
+  SYNCBUSY:
+    description: Synchronization Busy
+    addressOffset: 0x4
+    access: read-only
+    fields:
+      SWRST: {description: Software Reset Synchroniation Busy bit, bitOffset: 0, bitWidth: 1}
+      GENCTRL: {description: Generic Clock Generator Control n Synchronization Busy bits, bitOffset: 2, bitWidth: 12}
+  GENCTRL[%s]:
+    dim: 12
+    dimIncrement: 0x4
+    description: Generic Clock Generator Control
+    addressOffset: 0x20
+    fields:
+      SRC: {description: Source Select, bitOffset: 0, bitWidth: 4}
+      GENEN: {description: Generic Clock Generator Enable, bitOffset: 8, bitWidth: 1}
+      IDC: {description: Improve Duty Cycle, bitOffset: 9, bitWidth: 1}
+      OOV: {description: Output Off Value, bitOffset: 10, bitWidth: 1}
+      OE: {description: Output Enable, bitOffset: 11, bitWidth: 1}
+      DIVSEL: {description: Divide Selection, bitOffset: 12, bitWidth: 1}
+      RUNSTDBY: {description: Run in Standby, bitOffset: 13, bitWidth: 1}
+      DIV: {description: Division Factor, bitOffset: 16, bitWidth: 16}
+  PCHCTRL[%s]:
+    dim: 48
+    dimIncrement: 0x4
+    description: Peripheral Clock Control
+    addressOffset: 0x80
+    fields:
+      GEN: {description: Generic Clock Generator, bitOffset: 0, bitWidth: 4}
+      CHEN: {description: Channel Enable, bitOffset: 6, bitWidth: 1}
+      WRTLOCK: {description: Write Lock, bitOffset: 7, bitWidth: 1}
+SYNCBUSY:
+  GENCTRL:
+    GCLK0: [1, Generic clock generator 0]
+    GCLK1: [2, Generic clock generator 1]
+    GCLK2: [4, Generic clock generator 2]
+    GCLK3: [8, Generic clock generator 3]
+    GCLK4: [16, Generic clock generator 4]
+    GCLK5: [32, Generic clock generator 5]
+    GCLK6: [64, Generic clock generator 6]
+    GCLK7: [128, Generic clock generator 7]
+    GCLK8: [256, Generic clock generator 8]
+    GCLK9: [512, Generic clock generator 9]
+    GCLK10: [1024, Generic clock generator 10]
+    GCLK11: [2048, Generic clock generator 11]
+"GENCTRL[[]%s]":
+  SRC:
+    XOSC0: [0, XOSC0 oscillator output]
+    XOSC1: [1, XOSC1 oscillator output]
+    GCLKIN: [2, Generator input pad]
+    GCLKGEN1: [3, Generic clock generator 1 output]
+    OSCULP32K: [4, OSCULP32K oscillator output]
+    XOSC32K: [5, XOSC32K oscillator output]
+    DFLL: [6, DFLL output]
+    DPLL0: [7, DPLL0 output]
+    DPLL1: [8, DPLL1 output]
+  DIVSEL:
+    DIV1: [0, Divide input directly by divider factor]
+    DIV2: [1, "Divide input by 2^(divider factor+ 1)"]
+"PCHCTRL[[]%s]":
+  GEN:
+    GCLK0: [0, Generic clock generator 0]
+    GCLK1: [1, Generic clock generator 1]
+    GCLK2: [2, Generic clock generator 2]
+    GCLK3: [3, Generic clock generator 3]
+    GCLK4: [4, Generic clock generator 4]
+    GCLK5: [5, Generic clock generator 5]
+    GCLK6: [6, Generic clock generator 6]
+    GCLK7: [7, Generic clock generator 7]
+    GCLK8: [8, Generic clock generator 8]
+    GCLK9: [9, Generic clock generator 9]
+    GCLK10: [10, Generic clock generator 10]
+    GCLK11: [11, Generic clock generator 11]

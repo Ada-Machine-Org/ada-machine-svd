@@ -1,0 +1,811 @@
+# SPDX-License-Identifier: Apache-2.0
+# Made by tools/import_svd.py. Do not edit: corrections go into patches/.
+_add:
+  CREL:
+    description: Core Release
+    addressOffset: 0x0
+    access: read-only
+    resetValue: 0x32100000
+    fields:
+      SUBSTEP: {description: Sub-step of Core Release, bitOffset: 20, bitWidth: 4}
+      STEP: {description: Step of Core Release, bitOffset: 24, bitWidth: 4}
+      REL: {description: Core Release, bitOffset: 28, bitWidth: 4}
+  ENDN:
+    description: Endian
+    addressOffset: 0x4
+    access: read-only
+    resetValue: 0x87654321
+    fields:
+      ETV: {description: Endianness Test Value, bitOffset: 0, bitWidth: 32}
+  MRCFG:
+    description: Message RAM Configuration
+    addressOffset: 0x8
+    resetValue: 0x2
+    fields:
+      QOS: {description: Quality of Service, bitOffset: 0, bitWidth: 2}
+  DBTP:
+    description: Fast Bit Timing and Prescaler
+    addressOffset: 0xc
+    resetValue: 0xa33
+    fields:
+      DSJW: {description: Data (Re)Synchronization Jump Width, bitOffset: 0, bitWidth: 4}
+      DTSEG2: {description: Data time segment after sample point, bitOffset: 4, bitWidth: 4}
+      DTSEG1: {description: Data time segment before sample point, bitOffset: 8, bitWidth: 5}
+      DBRP: {description: Data Baud Rate Prescaler, bitOffset: 16, bitWidth: 5}
+      TDC: {description: Tranceiver Delay Compensation, bitOffset: 23, bitWidth: 1}
+  TEST:
+    description: Test
+    addressOffset: 0x10
+    fields:
+      LBCK: {description: Loop Back Mode, bitOffset: 4, bitWidth: 1}
+      TX: {description: Control of Transmit Pin, bitOffset: 5, bitWidth: 2}
+      RX: {description: Receive Pin, bitOffset: 7, bitWidth: 1}
+  RWD:
+    description: RAM Watchdog
+    addressOffset: 0x14
+    fields:
+      WDC: {description: Watchdog Configuration, bitOffset: 0, bitWidth: 8}
+      WDV: {description: Watchdog Value, bitOffset: 8, bitWidth: 8}
+  CCCR:
+    description: CC Control
+    addressOffset: 0x18
+    resetValue: 0x1
+    fields:
+      INIT: {description: Initialization, bitOffset: 0, bitWidth: 1}
+      CCE: {description: Configuration Change Enable, bitOffset: 1, bitWidth: 1}
+      ASM: {description: ASM Restricted Operation Mode, bitOffset: 2, bitWidth: 1}
+      CSA: {description: Clock Stop Acknowledge, bitOffset: 3, bitWidth: 1}
+      CSR: {description: Clock Stop Request, bitOffset: 4, bitWidth: 1}
+      MON: {description: Bus Monitoring Mode, bitOffset: 5, bitWidth: 1}
+      DAR: {description: Disable Automatic Retransmission, bitOffset: 6, bitWidth: 1}
+      TEST: {description: Test Mode Enable, bitOffset: 7, bitWidth: 1}
+      FDOE: {description: FD Operation Enable, bitOffset: 8, bitWidth: 1}
+      BRSE: {description: Bit Rate Switch Enable, bitOffset: 9, bitWidth: 1}
+      PXHD: {description: Protocol Exception Handling Disable, bitOffset: 12, bitWidth: 1}
+      EFBI: {description: Edge Filtering during Bus Integration, bitOffset: 13, bitWidth: 1}
+      TXP: {description: Transmit Pause, bitOffset: 14, bitWidth: 1}
+  NBTP:
+    description: Nominal Bit Timing and Prescaler
+    addressOffset: 0x1c
+    resetValue: 0x6000a03
+    fields:
+      NTSEG2: {description: Nominal Time segment after sample point, bitOffset: 0, bitWidth: 7}
+      NTSEG1: {description: Nominal Time segment before sample point, bitOffset: 8, bitWidth: 8}
+      NBRP: {description: Nominal Baud Rate Prescaler, bitOffset: 16, bitWidth: 9}
+      NSJW: {description: Nominal (Re)Synchronization Jump Width, bitOffset: 25, bitWidth: 7}
+  TSCC:
+    description: Timestamp Counter Configuration
+    addressOffset: 0x20
+    fields:
+      TSS: {description: Timestamp Select, bitOffset: 0, bitWidth: 2}
+      TCP: {description: Timestamp Counter Prescaler, bitOffset: 16, bitWidth: 4}
+  TSCV:
+    description: Timestamp Counter Value
+    addressOffset: 0x24
+    access: read-only
+    fields:
+      TSC: {description: Timestamp Counter, bitOffset: 0, bitWidth: 16}
+  TOCC:
+    description: Timeout Counter Configuration
+    addressOffset: 0x28
+    resetValue: 0xffff0000
+    fields:
+      ETOC: {description: Enable Timeout Counter, bitOffset: 0, bitWidth: 1}
+      TOS: {description: Timeout Select, bitOffset: 1, bitWidth: 2}
+      TOP: {description: Timeout Period, bitOffset: 16, bitWidth: 16}
+  TOCV:
+    description: Timeout Counter Value
+    addressOffset: 0x2c
+    resetValue: 0xffff
+    fields:
+      TOC: {description: Timeout Counter, bitOffset: 0, bitWidth: 16}
+  ECR:
+    description: Error Counter
+    addressOffset: 0x40
+    access: read-only
+    fields:
+      TEC: {description: Transmit Error Counter, bitOffset: 0, bitWidth: 8}
+      REC: {description: Receive Error Counter, bitOffset: 8, bitWidth: 7}
+      RP: {description: Receive Error Passive, bitOffset: 15, bitWidth: 1}
+      CEL: {description: CAN Error Logging, bitOffset: 16, bitWidth: 8}
+  PSR:
+    description: Protocol Status
+    addressOffset: 0x44
+    access: read-only
+    resetValue: 0x707
+    fields:
+      LEC: {description: Last Error Code, bitOffset: 0, bitWidth: 3}
+      ACT: {description: Activity, bitOffset: 3, bitWidth: 2}
+      EP: {description: Error Passive, bitOffset: 5, bitWidth: 1}
+      EW: {description: Warning Status, bitOffset: 6, bitWidth: 1}
+      BO: {description: Bus_Off Status, bitOffset: 7, bitWidth: 1}
+      DLEC: {description: Data Phase Last Error Code, bitOffset: 8, bitWidth: 3}
+      RESI: {description: ESI flag of last received CAN FD Message, bitOffset: 11, bitWidth: 1}
+      RBRS: {description: BRS flag of last received CAN FD Message, bitOffset: 12, bitWidth: 1}
+      RFDF: {description: Received a CAN FD Message, bitOffset: 13, bitWidth: 1}
+      PXE: {description: Protocol Exception Event, bitOffset: 14, bitWidth: 1}
+      TDCV: {description: Transmitter Delay Compensation Value, bitOffset: 16, bitWidth: 7}
+  TDCR:
+    description: Extended ID Filter Configuration
+    addressOffset: 0x48
+    fields:
+      TDCF: {description: Transmitter Delay Compensation Filter Length, bitOffset: 0, bitWidth: 7}
+      TDCO: {description: Transmitter Delay Compensation Offset, bitOffset: 8, bitWidth: 7}
+  IR:
+    description: Interrupt
+    addressOffset: 0x50
+    fields:
+      RF0N: {description: Rx FIFO 0 New Message, bitOffset: 0, bitWidth: 1}
+      RF0W: {description: Rx FIFO 0 Watermark Reached, bitOffset: 1, bitWidth: 1}
+      RF0F: {description: Rx FIFO 0 Full, bitOffset: 2, bitWidth: 1}
+      RF0L: {description: Rx FIFO 0 Message Lost, bitOffset: 3, bitWidth: 1}
+      RF1N: {description: Rx FIFO 1 New Message, bitOffset: 4, bitWidth: 1}
+      RF1W: {description: Rx FIFO 1 Watermark Reached, bitOffset: 5, bitWidth: 1}
+      RF1F: {description: Rx FIFO 1 FIFO Full, bitOffset: 6, bitWidth: 1}
+      RF1L: {description: Rx FIFO 1 Message Lost, bitOffset: 7, bitWidth: 1}
+      HPM: {description: High Priority Message, bitOffset: 8, bitWidth: 1}
+      TC: {description: Timestamp Completed, bitOffset: 9, bitWidth: 1}
+      TCF: {description: Transmission Cancellation Finished, bitOffset: 10, bitWidth: 1}
+      TFE: {description: Tx FIFO Empty, bitOffset: 11, bitWidth: 1}
+      TEFN: {description: Tx Event FIFO New Entry, bitOffset: 12, bitWidth: 1}
+      TEFW: {description: Tx Event FIFO Watermark Reached, bitOffset: 13, bitWidth: 1}
+      TEFF: {description: Tx Event FIFO Full, bitOffset: 14, bitWidth: 1}
+      TEFL: {description: Tx Event FIFO Element Lost, bitOffset: 15, bitWidth: 1}
+      TSW: {description: Timestamp Wraparound, bitOffset: 16, bitWidth: 1}
+      MRAF: {description: Message RAM Access Failure, bitOffset: 17, bitWidth: 1}
+      TOO: {description: Timeout Occurred, bitOffset: 18, bitWidth: 1}
+      DRX: {description: Message stored to Dedicated Rx Buffer, bitOffset: 19, bitWidth: 1}
+      BEC: {description: Bit Error Corrected, bitOffset: 20, bitWidth: 1}
+      BEU: {description: Bit Error Uncorrected, bitOffset: 21, bitWidth: 1}
+      ELO: {description: Error Logging Overflow, bitOffset: 22, bitWidth: 1}
+      EP: {description: Error Passive, bitOffset: 23, bitWidth: 1}
+      EW: {description: Warning Status, bitOffset: 24, bitWidth: 1}
+      BO: {description: Bus_Off Status, bitOffset: 25, bitWidth: 1}
+      WDI: {description: Watchdog Interrupt, bitOffset: 26, bitWidth: 1}
+      PEA: {description: Protocol Error in Arbitration Phase, bitOffset: 27, bitWidth: 1}
+      PED: {description: Protocol Error in Data Phase, bitOffset: 28, bitWidth: 1}
+      ARA: {description: Access to Reserved Address, bitOffset: 29, bitWidth: 1}
+  IE:
+    description: Interrupt Enable
+    addressOffset: 0x54
+    fields:
+      RF0NE: {description: Rx FIFO 0 New Message Interrupt Enable, bitOffset: 0, bitWidth: 1}
+      RF0WE: {description: Rx FIFO 0 Watermark Reached Interrupt Enable, bitOffset: 1, bitWidth: 1}
+      RF0FE: {description: Rx FIFO 0 Full Interrupt Enable, bitOffset: 2, bitWidth: 1}
+      RF0LE: {description: Rx FIFO 0 Message Lost Interrupt Enable, bitOffset: 3, bitWidth: 1}
+      RF1NE: {description: Rx FIFO 1 New Message Interrupt Enable, bitOffset: 4, bitWidth: 1}
+      RF1WE: {description: Rx FIFO 1 Watermark Reached Interrupt Enable, bitOffset: 5, bitWidth: 1}
+      RF1FE: {description: Rx FIFO 1 FIFO Full Interrupt Enable, bitOffset: 6, bitWidth: 1}
+      RF1LE: {description: Rx FIFO 1 Message Lost Interrupt Enable, bitOffset: 7, bitWidth: 1}
+      HPME: {description: High Priority Message Interrupt Enable, bitOffset: 8, bitWidth: 1}
+      TCE: {description: Timestamp Completed Interrupt Enable, bitOffset: 9, bitWidth: 1}
+      TCFE: {description: Transmission Cancellation Finished Interrupt Enable, bitOffset: 10, bitWidth: 1}
+      TFEE: {description: Tx FIFO Empty Interrupt Enable, bitOffset: 11, bitWidth: 1}
+      TEFNE: {description: Tx Event FIFO New Entry Interrupt Enable, bitOffset: 12, bitWidth: 1}
+      TEFWE: {description: Tx Event FIFO Watermark Reached Interrupt Enable, bitOffset: 13, bitWidth: 1}
+      TEFFE: {description: Tx Event FIFO Full Interrupt Enable, bitOffset: 14, bitWidth: 1}
+      TEFLE: {description: Tx Event FIFO Element Lost Interrupt Enable, bitOffset: 15, bitWidth: 1}
+      TSWE: {description: Timestamp Wraparound Interrupt Enable, bitOffset: 16, bitWidth: 1}
+      MRAFE: {description: Message RAM Access Failure Interrupt Enable, bitOffset: 17, bitWidth: 1}
+      TOOE: {description: Timeout Occurred Interrupt Enable, bitOffset: 18, bitWidth: 1}
+      DRXE: {description: Message stored to Dedicated Rx Buffer Interrupt Enable, bitOffset: 19, bitWidth: 1}
+      BECE: {description: Bit Error Corrected Interrupt Enable, bitOffset: 20, bitWidth: 1}
+      BEUE: {description: Bit Error Uncorrected Interrupt Enable, bitOffset: 21, bitWidth: 1}
+      ELOE: {description: Error Logging Overflow Interrupt Enable, bitOffset: 22, bitWidth: 1}
+      EPE: {description: Error Passive Interrupt Enable, bitOffset: 23, bitWidth: 1}
+      EWE: {description: Warning Status Interrupt Enable, bitOffset: 24, bitWidth: 1}
+      BOE: {description: Bus_Off Status Interrupt Enable, bitOffset: 25, bitWidth: 1}
+      WDIE: {description: Watchdog Interrupt Interrupt Enable, bitOffset: 26, bitWidth: 1}
+      PEAE: {description: Protocol Error in Arbitration Phase Enable, bitOffset: 27, bitWidth: 1}
+      PEDE: {description: Protocol Error in Data Phase Enable, bitOffset: 28, bitWidth: 1}
+      ARAE: {description: Access to Reserved Address Enable, bitOffset: 29, bitWidth: 1}
+  ILS:
+    description: Interrupt Line Select
+    addressOffset: 0x58
+    fields:
+      RF0NL: {description: Rx FIFO 0 New Message Interrupt Line, bitOffset: 0, bitWidth: 1}
+      RF0WL: {description: Rx FIFO 0 Watermark Reached Interrupt Line, bitOffset: 1, bitWidth: 1}
+      RF0FL: {description: Rx FIFO 0 Full Interrupt Line, bitOffset: 2, bitWidth: 1}
+      RF0LL: {description: Rx FIFO 0 Message Lost Interrupt Line, bitOffset: 3, bitWidth: 1}
+      RF1NL: {description: Rx FIFO 1 New Message Interrupt Line, bitOffset: 4, bitWidth: 1}
+      RF1WL: {description: Rx FIFO 1 Watermark Reached Interrupt Line, bitOffset: 5, bitWidth: 1}
+      RF1FL: {description: Rx FIFO 1 FIFO Full Interrupt Line, bitOffset: 6, bitWidth: 1}
+      RF1LL: {description: Rx FIFO 1 Message Lost Interrupt Line, bitOffset: 7, bitWidth: 1}
+      HPML: {description: High Priority Message Interrupt Line, bitOffset: 8, bitWidth: 1}
+      TCL: {description: Timestamp Completed Interrupt Line, bitOffset: 9, bitWidth: 1}
+      TCFL: {description: Transmission Cancellation Finished Interrupt Line, bitOffset: 10, bitWidth: 1}
+      TFEL: {description: Tx FIFO Empty Interrupt Line, bitOffset: 11, bitWidth: 1}
+      TEFNL: {description: Tx Event FIFO New Entry Interrupt Line, bitOffset: 12, bitWidth: 1}
+      TEFWL: {description: Tx Event FIFO Watermark Reached Interrupt Line, bitOffset: 13, bitWidth: 1}
+      TEFFL: {description: Tx Event FIFO Full Interrupt Line, bitOffset: 14, bitWidth: 1}
+      TEFLL: {description: Tx Event FIFO Element Lost Interrupt Line, bitOffset: 15, bitWidth: 1}
+      TSWL: {description: Timestamp Wraparound Interrupt Line, bitOffset: 16, bitWidth: 1}
+      MRAFL: {description: Message RAM Access Failure Interrupt Line, bitOffset: 17, bitWidth: 1}
+      TOOL: {description: Timeout Occurred Interrupt Line, bitOffset: 18, bitWidth: 1}
+      DRXL: {description: Message stored to Dedicated Rx Buffer Interrupt Line, bitOffset: 19, bitWidth: 1}
+      BECL: {description: Bit Error Corrected Interrupt Line, bitOffset: 20, bitWidth: 1}
+      BEUL: {description: Bit Error Uncorrected Interrupt Line, bitOffset: 21, bitWidth: 1}
+      ELOL: {description: Error Logging Overflow Interrupt Line, bitOffset: 22, bitWidth: 1}
+      EPL: {description: Error Passive Interrupt Line, bitOffset: 23, bitWidth: 1}
+      EWL: {description: Warning Status Interrupt Line, bitOffset: 24, bitWidth: 1}
+      BOL: {description: Bus_Off Status Interrupt Line, bitOffset: 25, bitWidth: 1}
+      WDIL: {description: Watchdog Interrupt Interrupt Line, bitOffset: 26, bitWidth: 1}
+      PEAL: {description: Protocol Error in Arbitration Phase Line, bitOffset: 27, bitWidth: 1}
+      PEDL: {description: Protocol Error in Data Phase Line, bitOffset: 28, bitWidth: 1}
+      ARAL: {description: Access to Reserved Address Line, bitOffset: 29, bitWidth: 1}
+  ILE:
+    description: Interrupt Line Enable
+    addressOffset: 0x5c
+    fields:
+      EINT0: {description: Enable Interrupt Line 0, bitOffset: 0, bitWidth: 1}
+      EINT1: {description: Enable Interrupt Line 1, bitOffset: 1, bitWidth: 1}
+  GFC:
+    description: Global Filter Configuration
+    addressOffset: 0x80
+    fields:
+      RRFE: {description: Reject Remote Frames Extended, bitOffset: 0, bitWidth: 1}
+      RRFS: {description: Reject Remote Frames Standard, bitOffset: 1, bitWidth: 1}
+      ANFE: {description: Accept Non-matching Frames Extended, bitOffset: 2, bitWidth: 2}
+      ANFS: {description: Accept Non-matching Frames Standard, bitOffset: 4, bitWidth: 2}
+  SIDFC:
+    description: Standard ID Filter Configuration
+    addressOffset: 0x84
+    fields:
+      FLSSA: {description: Filter List Standard Start Address, bitOffset: 0, bitWidth: 16}
+      LSS: {description: List Size Standard, bitOffset: 16, bitWidth: 8}
+  XIDFC:
+    description: Extended ID Filter Configuration
+    addressOffset: 0x88
+    fields:
+      FLESA: {description: Filter List Extended Start Address, bitOffset: 0, bitWidth: 16}
+      LSE: {description: List Size Extended, bitOffset: 16, bitWidth: 7}
+  XIDAM:
+    description: Extended ID AND Mask
+    addressOffset: 0x90
+    resetValue: 0x1fffffff
+    fields:
+      EIDM: {description: Extended ID Mask, bitOffset: 0, bitWidth: 29}
+  HPMS:
+    description: High Priority Message Status
+    addressOffset: 0x94
+    access: read-only
+    fields:
+      BIDX: {description: Buffer Index, bitOffset: 0, bitWidth: 6}
+      MSI: {description: Message Storage Indicator, bitOffset: 6, bitWidth: 2}
+      FIDX: {description: Filter Index, bitOffset: 8, bitWidth: 7}
+      FLST: {description: Filter List, bitOffset: 15, bitWidth: 1}
+  NDAT1:
+    description: New Data 1
+    addressOffset: 0x98
+    fields:
+      ND0: {description: New Data 0, bitOffset: 0, bitWidth: 1}
+      ND1: {description: New Data 1, bitOffset: 1, bitWidth: 1}
+      ND2: {description: New Data 2, bitOffset: 2, bitWidth: 1}
+      ND3: {description: New Data 3, bitOffset: 3, bitWidth: 1}
+      ND4: {description: New Data 4, bitOffset: 4, bitWidth: 1}
+      ND5: {description: New Data 5, bitOffset: 5, bitWidth: 1}
+      ND6: {description: New Data 6, bitOffset: 6, bitWidth: 1}
+      ND7: {description: New Data 7, bitOffset: 7, bitWidth: 1}
+      ND8: {description: New Data 8, bitOffset: 8, bitWidth: 1}
+      ND9: {description: New Data 9, bitOffset: 9, bitWidth: 1}
+      ND10: {description: New Data 10, bitOffset: 10, bitWidth: 1}
+      ND11: {description: New Data 11, bitOffset: 11, bitWidth: 1}
+      ND12: {description: New Data 12, bitOffset: 12, bitWidth: 1}
+      ND13: {description: New Data 13, bitOffset: 13, bitWidth: 1}
+      ND14: {description: New Data 14, bitOffset: 14, bitWidth: 1}
+      ND15: {description: New Data 15, bitOffset: 15, bitWidth: 1}
+      ND16: {description: New Data 16, bitOffset: 16, bitWidth: 1}
+      ND17: {description: New Data 17, bitOffset: 17, bitWidth: 1}
+      ND18: {description: New Data 18, bitOffset: 18, bitWidth: 1}
+      ND19: {description: New Data 19, bitOffset: 19, bitWidth: 1}
+      ND20: {description: New Data 20, bitOffset: 20, bitWidth: 1}
+      ND21: {description: New Data 21, bitOffset: 21, bitWidth: 1}
+      ND22: {description: New Data 22, bitOffset: 22, bitWidth: 1}
+      ND23: {description: New Data 23, bitOffset: 23, bitWidth: 1}
+      ND24: {description: New Data 24, bitOffset: 24, bitWidth: 1}
+      ND25: {description: New Data 25, bitOffset: 25, bitWidth: 1}
+      ND26: {description: New Data 26, bitOffset: 26, bitWidth: 1}
+      ND27: {description: New Data 27, bitOffset: 27, bitWidth: 1}
+      ND28: {description: New Data 28, bitOffset: 28, bitWidth: 1}
+      ND29: {description: New Data 29, bitOffset: 29, bitWidth: 1}
+      ND30: {description: New Data 30, bitOffset: 30, bitWidth: 1}
+      ND31: {description: New Data 31, bitOffset: 31, bitWidth: 1}
+  NDAT2:
+    description: New Data 2
+    addressOffset: 0x9c
+    fields:
+      ND32: {description: New Data 32, bitOffset: 0, bitWidth: 1}
+      ND33: {description: New Data 33, bitOffset: 1, bitWidth: 1}
+      ND34: {description: New Data 34, bitOffset: 2, bitWidth: 1}
+      ND35: {description: New Data 35, bitOffset: 3, bitWidth: 1}
+      ND36: {description: New Data 36, bitOffset: 4, bitWidth: 1}
+      ND37: {description: New Data 37, bitOffset: 5, bitWidth: 1}
+      ND38: {description: New Data 38, bitOffset: 6, bitWidth: 1}
+      ND39: {description: New Data 39, bitOffset: 7, bitWidth: 1}
+      ND40: {description: New Data 40, bitOffset: 8, bitWidth: 1}
+      ND41: {description: New Data 41, bitOffset: 9, bitWidth: 1}
+      ND42: {description: New Data 42, bitOffset: 10, bitWidth: 1}
+      ND43: {description: New Data 43, bitOffset: 11, bitWidth: 1}
+      ND44: {description: New Data 44, bitOffset: 12, bitWidth: 1}
+      ND45: {description: New Data 45, bitOffset: 13, bitWidth: 1}
+      ND46: {description: New Data 46, bitOffset: 14, bitWidth: 1}
+      ND47: {description: New Data 47, bitOffset: 15, bitWidth: 1}
+      ND48: {description: New Data 48, bitOffset: 16, bitWidth: 1}
+      ND49: {description: New Data 49, bitOffset: 17, bitWidth: 1}
+      ND50: {description: New Data 50, bitOffset: 18, bitWidth: 1}
+      ND51: {description: New Data 51, bitOffset: 19, bitWidth: 1}
+      ND52: {description: New Data 52, bitOffset: 20, bitWidth: 1}
+      ND53: {description: New Data 53, bitOffset: 21, bitWidth: 1}
+      ND54: {description: New Data 54, bitOffset: 22, bitWidth: 1}
+      ND55: {description: New Data 55, bitOffset: 23, bitWidth: 1}
+      ND56: {description: New Data 56, bitOffset: 24, bitWidth: 1}
+      ND57: {description: New Data 57, bitOffset: 25, bitWidth: 1}
+      ND58: {description: New Data 58, bitOffset: 26, bitWidth: 1}
+      ND59: {description: New Data 59, bitOffset: 27, bitWidth: 1}
+      ND60: {description: New Data 60, bitOffset: 28, bitWidth: 1}
+      ND61: {description: New Data 61, bitOffset: 29, bitWidth: 1}
+      ND62: {description: New Data 62, bitOffset: 30, bitWidth: 1}
+      ND63: {description: New Data 63, bitOffset: 31, bitWidth: 1}
+  RXF0C:
+    description: Rx FIFO 0 Configuration
+    addressOffset: 0xa0
+    fields:
+      F0SA: {description: Rx FIFO 0 Start Address, bitOffset: 0, bitWidth: 16}
+      F0S: {description: Rx FIFO 0 Size, bitOffset: 16, bitWidth: 7}
+      F0WM: {description: Rx FIFO 0 Watermark, bitOffset: 24, bitWidth: 7}
+      F0OM: {description: FIFO 0 Operation Mode, bitOffset: 31, bitWidth: 1}
+  RXF0S:
+    description: Rx FIFO 0 Status
+    addressOffset: 0xa4
+    access: read-only
+    fields:
+      F0FL: {description: Rx FIFO 0 Fill Level, bitOffset: 0, bitWidth: 7}
+      F0GI: {description: Rx FIFO 0 Get Index, bitOffset: 8, bitWidth: 6}
+      F0PI: {description: Rx FIFO 0 Put Index, bitOffset: 16, bitWidth: 6}
+      F0F: {description: Rx FIFO 0 Full, bitOffset: 24, bitWidth: 1}
+      RF0L: {description: Rx FIFO 0 Message Lost, bitOffset: 25, bitWidth: 1}
+  RXF0A:
+    description: Rx FIFO 0 Acknowledge
+    addressOffset: 0xa8
+    fields:
+      F0AI: {description: Rx FIFO 0 Acknowledge Index, bitOffset: 0, bitWidth: 6}
+  RXBC:
+    description: Rx Buffer Configuration
+    addressOffset: 0xac
+    fields:
+      RBSA: {description: Rx Buffer Start Address, bitOffset: 0, bitWidth: 16}
+  RXF1C:
+    description: Rx FIFO 1 Configuration
+    addressOffset: 0xb0
+    fields:
+      F1SA: {description: Rx FIFO 1 Start Address, bitOffset: 0, bitWidth: 16}
+      F1S: {description: Rx FIFO 1 Size, bitOffset: 16, bitWidth: 7}
+      F1WM: {description: Rx FIFO 1 Watermark, bitOffset: 24, bitWidth: 7}
+      F1OM: {description: FIFO 1 Operation Mode, bitOffset: 31, bitWidth: 1}
+  RXF1S:
+    description: Rx FIFO 1 Status
+    addressOffset: 0xb4
+    access: read-only
+    fields:
+      F1FL: {description: Rx FIFO 1 Fill Level, bitOffset: 0, bitWidth: 7}
+      F1GI: {description: Rx FIFO 1 Get Index, bitOffset: 8, bitWidth: 6}
+      F1PI: {description: Rx FIFO 1 Put Index, bitOffset: 16, bitWidth: 6}
+      F1F: {description: Rx FIFO 1 Full, bitOffset: 24, bitWidth: 1}
+      RF1L: {description: Rx FIFO 1 Message Lost, bitOffset: 25, bitWidth: 1}
+      DMS: {description: Debug Message Status, bitOffset: 30, bitWidth: 2}
+  RXF1A:
+    description: Rx FIFO 1 Acknowledge
+    addressOffset: 0xb8
+    fields:
+      F1AI: {description: Rx FIFO 1 Acknowledge Index, bitOffset: 0, bitWidth: 6}
+  RXESC:
+    description: "Rx Buffer / FIFO Element Size Configuration"
+    addressOffset: 0xbc
+    fields:
+      F0DS: {description: Rx FIFO 0 Data Field Size, bitOffset: 0, bitWidth: 3}
+      F1DS: {description: Rx FIFO 1 Data Field Size, bitOffset: 4, bitWidth: 3}
+      RBDS: {description: Rx Buffer Data Field Size, bitOffset: 8, bitWidth: 3}
+  TXBC:
+    description: Tx Buffer Configuration
+    addressOffset: 0xc0
+    fields:
+      TBSA: {description: Tx Buffers Start Address, bitOffset: 0, bitWidth: 16}
+      NDTB: {description: Number of Dedicated Transmit Buffers, bitOffset: 16, bitWidth: 6}
+      TFQS: {description: Transmit FIFO/Queue Size, bitOffset: 24, bitWidth: 6}
+      TFQM: {description: Tx FIFO/Queue Mode, bitOffset: 30, bitWidth: 1}
+  TXFQS:
+    description: "Tx FIFO / Queue Status"
+    addressOffset: 0xc4
+    access: read-only
+    fields:
+      TFFL: {description: Tx FIFO Free Level, bitOffset: 0, bitWidth: 6}
+      TFGI: {description: Tx FIFO Get Index, bitOffset: 8, bitWidth: 5}
+      TFQPI: {description: Tx FIFO/Queue Put Index, bitOffset: 16, bitWidth: 5}
+      TFQF: {description: Tx FIFO/Queue Full, bitOffset: 21, bitWidth: 1}
+  TXESC:
+    description: Tx Buffer Element Size Configuration
+    addressOffset: 0xc8
+    fields:
+      TBDS: {description: Tx Buffer Data Field Size, bitOffset: 0, bitWidth: 3}
+  TXBRP:
+    description: Tx Buffer Request Pending
+    addressOffset: 0xcc
+    access: read-only
+    fields:
+      TRP0: {description: Transmission Request Pending 0, bitOffset: 0, bitWidth: 1}
+      TRP1: {description: Transmission Request Pending 1, bitOffset: 1, bitWidth: 1}
+      TRP2: {description: Transmission Request Pending 2, bitOffset: 2, bitWidth: 1}
+      TRP3: {description: Transmission Request Pending 3, bitOffset: 3, bitWidth: 1}
+      TRP4: {description: Transmission Request Pending 4, bitOffset: 4, bitWidth: 1}
+      TRP5: {description: Transmission Request Pending 5, bitOffset: 5, bitWidth: 1}
+      TRP6: {description: Transmission Request Pending 6, bitOffset: 6, bitWidth: 1}
+      TRP7: {description: Transmission Request Pending 7, bitOffset: 7, bitWidth: 1}
+      TRP8: {description: Transmission Request Pending 8, bitOffset: 8, bitWidth: 1}
+      TRP9: {description: Transmission Request Pending 9, bitOffset: 9, bitWidth: 1}
+      TRP10: {description: Transmission Request Pending 10, bitOffset: 10, bitWidth: 1}
+      TRP11: {description: Transmission Request Pending 11, bitOffset: 11, bitWidth: 1}
+      TRP12: {description: Transmission Request Pending 12, bitOffset: 12, bitWidth: 1}
+      TRP13: {description: Transmission Request Pending 13, bitOffset: 13, bitWidth: 1}
+      TRP14: {description: Transmission Request Pending 14, bitOffset: 14, bitWidth: 1}
+      TRP15: {description: Transmission Request Pending 15, bitOffset: 15, bitWidth: 1}
+      TRP16: {description: Transmission Request Pending 16, bitOffset: 16, bitWidth: 1}
+      TRP17: {description: Transmission Request Pending 17, bitOffset: 17, bitWidth: 1}
+      TRP18: {description: Transmission Request Pending 18, bitOffset: 18, bitWidth: 1}
+      TRP19: {description: Transmission Request Pending 19, bitOffset: 19, bitWidth: 1}
+      TRP20: {description: Transmission Request Pending 20, bitOffset: 20, bitWidth: 1}
+      TRP21: {description: Transmission Request Pending 21, bitOffset: 21, bitWidth: 1}
+      TRP22: {description: Transmission Request Pending 22, bitOffset: 22, bitWidth: 1}
+      TRP23: {description: Transmission Request Pending 23, bitOffset: 23, bitWidth: 1}
+      TRP24: {description: Transmission Request Pending 24, bitOffset: 24, bitWidth: 1}
+      TRP25: {description: Transmission Request Pending 25, bitOffset: 25, bitWidth: 1}
+      TRP26: {description: Transmission Request Pending 26, bitOffset: 26, bitWidth: 1}
+      TRP27: {description: Transmission Request Pending 27, bitOffset: 27, bitWidth: 1}
+      TRP28: {description: Transmission Request Pending 28, bitOffset: 28, bitWidth: 1}
+      TRP29: {description: Transmission Request Pending 29, bitOffset: 29, bitWidth: 1}
+      TRP30: {description: Transmission Request Pending 30, bitOffset: 30, bitWidth: 1}
+      TRP31: {description: Transmission Request Pending 31, bitOffset: 31, bitWidth: 1}
+  TXBAR:
+    description: Tx Buffer Add Request
+    addressOffset: 0xd0
+    fields:
+      AR0: {description: Add Request 0, bitOffset: 0, bitWidth: 1}
+      AR1: {description: Add Request 1, bitOffset: 1, bitWidth: 1}
+      AR2: {description: Add Request 2, bitOffset: 2, bitWidth: 1}
+      AR3: {description: Add Request 3, bitOffset: 3, bitWidth: 1}
+      AR4: {description: Add Request 4, bitOffset: 4, bitWidth: 1}
+      AR5: {description: Add Request 5, bitOffset: 5, bitWidth: 1}
+      AR6: {description: Add Request 6, bitOffset: 6, bitWidth: 1}
+      AR7: {description: Add Request 7, bitOffset: 7, bitWidth: 1}
+      AR8: {description: Add Request 8, bitOffset: 8, bitWidth: 1}
+      AR9: {description: Add Request 9, bitOffset: 9, bitWidth: 1}
+      AR10: {description: Add Request 10, bitOffset: 10, bitWidth: 1}
+      AR11: {description: Add Request 11, bitOffset: 11, bitWidth: 1}
+      AR12: {description: Add Request 12, bitOffset: 12, bitWidth: 1}
+      AR13: {description: Add Request 13, bitOffset: 13, bitWidth: 1}
+      AR14: {description: Add Request 14, bitOffset: 14, bitWidth: 1}
+      AR15: {description: Add Request 15, bitOffset: 15, bitWidth: 1}
+      AR16: {description: Add Request 16, bitOffset: 16, bitWidth: 1}
+      AR17: {description: Add Request 17, bitOffset: 17, bitWidth: 1}
+      AR18: {description: Add Request 18, bitOffset: 18, bitWidth: 1}
+      AR19: {description: Add Request 19, bitOffset: 19, bitWidth: 1}
+      AR20: {description: Add Request 20, bitOffset: 20, bitWidth: 1}
+      AR21: {description: Add Request 21, bitOffset: 21, bitWidth: 1}
+      AR22: {description: Add Request 22, bitOffset: 22, bitWidth: 1}
+      AR23: {description: Add Request 23, bitOffset: 23, bitWidth: 1}
+      AR24: {description: Add Request 24, bitOffset: 24, bitWidth: 1}
+      AR25: {description: Add Request 25, bitOffset: 25, bitWidth: 1}
+      AR26: {description: Add Request 26, bitOffset: 26, bitWidth: 1}
+      AR27: {description: Add Request 27, bitOffset: 27, bitWidth: 1}
+      AR28: {description: Add Request 28, bitOffset: 28, bitWidth: 1}
+      AR29: {description: Add Request 29, bitOffset: 29, bitWidth: 1}
+      AR30: {description: Add Request 30, bitOffset: 30, bitWidth: 1}
+      AR31: {description: Add Request 31, bitOffset: 31, bitWidth: 1}
+  TXBCR:
+    description: Tx Buffer Cancellation Request
+    addressOffset: 0xd4
+    fields:
+      CR0: {description: Cancellation Request 0, bitOffset: 0, bitWidth: 1}
+      CR1: {description: Cancellation Request 1, bitOffset: 1, bitWidth: 1}
+      CR2: {description: Cancellation Request 2, bitOffset: 2, bitWidth: 1}
+      CR3: {description: Cancellation Request 3, bitOffset: 3, bitWidth: 1}
+      CR4: {description: Cancellation Request 4, bitOffset: 4, bitWidth: 1}
+      CR5: {description: Cancellation Request 5, bitOffset: 5, bitWidth: 1}
+      CR6: {description: Cancellation Request 6, bitOffset: 6, bitWidth: 1}
+      CR7: {description: Cancellation Request 7, bitOffset: 7, bitWidth: 1}
+      CR8: {description: Cancellation Request 8, bitOffset: 8, bitWidth: 1}
+      CR9: {description: Cancellation Request 9, bitOffset: 9, bitWidth: 1}
+      CR10: {description: Cancellation Request 10, bitOffset: 10, bitWidth: 1}
+      CR11: {description: Cancellation Request 11, bitOffset: 11, bitWidth: 1}
+      CR12: {description: Cancellation Request 12, bitOffset: 12, bitWidth: 1}
+      CR13: {description: Cancellation Request 13, bitOffset: 13, bitWidth: 1}
+      CR14: {description: Cancellation Request 14, bitOffset: 14, bitWidth: 1}
+      CR15: {description: Cancellation Request 15, bitOffset: 15, bitWidth: 1}
+      CR16: {description: Cancellation Request 16, bitOffset: 16, bitWidth: 1}
+      CR17: {description: Cancellation Request 17, bitOffset: 17, bitWidth: 1}
+      CR18: {description: Cancellation Request 18, bitOffset: 18, bitWidth: 1}
+      CR19: {description: Cancellation Request 19, bitOffset: 19, bitWidth: 1}
+      CR20: {description: Cancellation Request 20, bitOffset: 20, bitWidth: 1}
+      CR21: {description: Cancellation Request 21, bitOffset: 21, bitWidth: 1}
+      CR22: {description: Cancellation Request 22, bitOffset: 22, bitWidth: 1}
+      CR23: {description: Cancellation Request 23, bitOffset: 23, bitWidth: 1}
+      CR24: {description: Cancellation Request 24, bitOffset: 24, bitWidth: 1}
+      CR25: {description: Cancellation Request 25, bitOffset: 25, bitWidth: 1}
+      CR26: {description: Cancellation Request 26, bitOffset: 26, bitWidth: 1}
+      CR27: {description: Cancellation Request 27, bitOffset: 27, bitWidth: 1}
+      CR28: {description: Cancellation Request 28, bitOffset: 28, bitWidth: 1}
+      CR29: {description: Cancellation Request 29, bitOffset: 29, bitWidth: 1}
+      CR30: {description: Cancellation Request 30, bitOffset: 30, bitWidth: 1}
+      CR31: {description: Cancellation Request 31, bitOffset: 31, bitWidth: 1}
+  TXBTO:
+    description: Tx Buffer Transmission Occurred
+    addressOffset: 0xd8
+    access: read-only
+    fields:
+      TO0: {description: Transmission Occurred 0, bitOffset: 0, bitWidth: 1}
+      TO1: {description: Transmission Occurred 1, bitOffset: 1, bitWidth: 1}
+      TO2: {description: Transmission Occurred 2, bitOffset: 2, bitWidth: 1}
+      TO3: {description: Transmission Occurred 3, bitOffset: 3, bitWidth: 1}
+      TO4: {description: Transmission Occurred 4, bitOffset: 4, bitWidth: 1}
+      TO5: {description: Transmission Occurred 5, bitOffset: 5, bitWidth: 1}
+      TO6: {description: Transmission Occurred 6, bitOffset: 6, bitWidth: 1}
+      TO7: {description: Transmission Occurred 7, bitOffset: 7, bitWidth: 1}
+      TO8: {description: Transmission Occurred 8, bitOffset: 8, bitWidth: 1}
+      TO9: {description: Transmission Occurred 9, bitOffset: 9, bitWidth: 1}
+      TO10: {description: Transmission Occurred 10, bitOffset: 10, bitWidth: 1}
+      TO11: {description: Transmission Occurred 11, bitOffset: 11, bitWidth: 1}
+      TO12: {description: Transmission Occurred 12, bitOffset: 12, bitWidth: 1}
+      TO13: {description: Transmission Occurred 13, bitOffset: 13, bitWidth: 1}
+      TO14: {description: Transmission Occurred 14, bitOffset: 14, bitWidth: 1}
+      TO15: {description: Transmission Occurred 15, bitOffset: 15, bitWidth: 1}
+      TO16: {description: Transmission Occurred 16, bitOffset: 16, bitWidth: 1}
+      TO17: {description: Transmission Occurred 17, bitOffset: 17, bitWidth: 1}
+      TO18: {description: Transmission Occurred 18, bitOffset: 18, bitWidth: 1}
+      TO19: {description: Transmission Occurred 19, bitOffset: 19, bitWidth: 1}
+      TO20: {description: Transmission Occurred 20, bitOffset: 20, bitWidth: 1}
+      TO21: {description: Transmission Occurred 21, bitOffset: 21, bitWidth: 1}
+      TO22: {description: Transmission Occurred 22, bitOffset: 22, bitWidth: 1}
+      TO23: {description: Transmission Occurred 23, bitOffset: 23, bitWidth: 1}
+      TO24: {description: Transmission Occurred 24, bitOffset: 24, bitWidth: 1}
+      TO25: {description: Transmission Occurred 25, bitOffset: 25, bitWidth: 1}
+      TO26: {description: Transmission Occurred 26, bitOffset: 26, bitWidth: 1}
+      TO27: {description: Transmission Occurred 27, bitOffset: 27, bitWidth: 1}
+      TO28: {description: Transmission Occurred 28, bitOffset: 28, bitWidth: 1}
+      TO29: {description: Transmission Occurred 29, bitOffset: 29, bitWidth: 1}
+      TO30: {description: Transmission Occurred 30, bitOffset: 30, bitWidth: 1}
+      TO31: {description: Transmission Occurred 31, bitOffset: 31, bitWidth: 1}
+  TXBCF:
+    description: Tx Buffer Cancellation Finished
+    addressOffset: 0xdc
+    access: read-only
+    fields:
+      CF0: {description: Tx Buffer Cancellation Finished 0, bitOffset: 0, bitWidth: 1}
+      CF1: {description: Tx Buffer Cancellation Finished 1, bitOffset: 1, bitWidth: 1}
+      CF2: {description: Tx Buffer Cancellation Finished 2, bitOffset: 2, bitWidth: 1}
+      CF3: {description: Tx Buffer Cancellation Finished 3, bitOffset: 3, bitWidth: 1}
+      CF4: {description: Tx Buffer Cancellation Finished 4, bitOffset: 4, bitWidth: 1}
+      CF5: {description: Tx Buffer Cancellation Finished 5, bitOffset: 5, bitWidth: 1}
+      CF6: {description: Tx Buffer Cancellation Finished 6, bitOffset: 6, bitWidth: 1}
+      CF7: {description: Tx Buffer Cancellation Finished 7, bitOffset: 7, bitWidth: 1}
+      CF8: {description: Tx Buffer Cancellation Finished 8, bitOffset: 8, bitWidth: 1}
+      CF9: {description: Tx Buffer Cancellation Finished 9, bitOffset: 9, bitWidth: 1}
+      CF10: {description: Tx Buffer Cancellation Finished 10, bitOffset: 10, bitWidth: 1}
+      CF11: {description: Tx Buffer Cancellation Finished 11, bitOffset: 11, bitWidth: 1}
+      CF12: {description: Tx Buffer Cancellation Finished 12, bitOffset: 12, bitWidth: 1}
+      CF13: {description: Tx Buffer Cancellation Finished 13, bitOffset: 13, bitWidth: 1}
+      CF14: {description: Tx Buffer Cancellation Finished 14, bitOffset: 14, bitWidth: 1}
+      CF15: {description: Tx Buffer Cancellation Finished 15, bitOffset: 15, bitWidth: 1}
+      CF16: {description: Tx Buffer Cancellation Finished 16, bitOffset: 16, bitWidth: 1}
+      CF17: {description: Tx Buffer Cancellation Finished 17, bitOffset: 17, bitWidth: 1}
+      CF18: {description: Tx Buffer Cancellation Finished 18, bitOffset: 18, bitWidth: 1}
+      CF19: {description: Tx Buffer Cancellation Finished 19, bitOffset: 19, bitWidth: 1}
+      CF20: {description: Tx Buffer Cancellation Finished 20, bitOffset: 20, bitWidth: 1}
+      CF21: {description: Tx Buffer Cancellation Finished 21, bitOffset: 21, bitWidth: 1}
+      CF22: {description: Tx Buffer Cancellation Finished 22, bitOffset: 22, bitWidth: 1}
+      CF23: {description: Tx Buffer Cancellation Finished 23, bitOffset: 23, bitWidth: 1}
+      CF24: {description: Tx Buffer Cancellation Finished 24, bitOffset: 24, bitWidth: 1}
+      CF25: {description: Tx Buffer Cancellation Finished 25, bitOffset: 25, bitWidth: 1}
+      CF26: {description: Tx Buffer Cancellation Finished 26, bitOffset: 26, bitWidth: 1}
+      CF27: {description: Tx Buffer Cancellation Finished 27, bitOffset: 27, bitWidth: 1}
+      CF28: {description: Tx Buffer Cancellation Finished 28, bitOffset: 28, bitWidth: 1}
+      CF29: {description: Tx Buffer Cancellation Finished 29, bitOffset: 29, bitWidth: 1}
+      CF30: {description: Tx Buffer Cancellation Finished 30, bitOffset: 30, bitWidth: 1}
+      CF31: {description: Tx Buffer Cancellation Finished 31, bitOffset: 31, bitWidth: 1}
+  TXBTIE:
+    description: Tx Buffer Transmission Interrupt Enable
+    addressOffset: 0xe0
+    fields:
+      TIE0: {description: Transmission Interrupt Enable 0, bitOffset: 0, bitWidth: 1}
+      TIE1: {description: Transmission Interrupt Enable 1, bitOffset: 1, bitWidth: 1}
+      TIE2: {description: Transmission Interrupt Enable 2, bitOffset: 2, bitWidth: 1}
+      TIE3: {description: Transmission Interrupt Enable 3, bitOffset: 3, bitWidth: 1}
+      TIE4: {description: Transmission Interrupt Enable 4, bitOffset: 4, bitWidth: 1}
+      TIE5: {description: Transmission Interrupt Enable 5, bitOffset: 5, bitWidth: 1}
+      TIE6: {description: Transmission Interrupt Enable 6, bitOffset: 6, bitWidth: 1}
+      TIE7: {description: Transmission Interrupt Enable 7, bitOffset: 7, bitWidth: 1}
+      TIE8: {description: Transmission Interrupt Enable 8, bitOffset: 8, bitWidth: 1}
+      TIE9: {description: Transmission Interrupt Enable 9, bitOffset: 9, bitWidth: 1}
+      TIE10: {description: Transmission Interrupt Enable 10, bitOffset: 10, bitWidth: 1}
+      TIE11: {description: Transmission Interrupt Enable 11, bitOffset: 11, bitWidth: 1}
+      TIE12: {description: Transmission Interrupt Enable 12, bitOffset: 12, bitWidth: 1}
+      TIE13: {description: Transmission Interrupt Enable 13, bitOffset: 13, bitWidth: 1}
+      TIE14: {description: Transmission Interrupt Enable 14, bitOffset: 14, bitWidth: 1}
+      TIE15: {description: Transmission Interrupt Enable 15, bitOffset: 15, bitWidth: 1}
+      TIE16: {description: Transmission Interrupt Enable 16, bitOffset: 16, bitWidth: 1}
+      TIE17: {description: Transmission Interrupt Enable 17, bitOffset: 17, bitWidth: 1}
+      TIE18: {description: Transmission Interrupt Enable 18, bitOffset: 18, bitWidth: 1}
+      TIE19: {description: Transmission Interrupt Enable 19, bitOffset: 19, bitWidth: 1}
+      TIE20: {description: Transmission Interrupt Enable 20, bitOffset: 20, bitWidth: 1}
+      TIE21: {description: Transmission Interrupt Enable 21, bitOffset: 21, bitWidth: 1}
+      TIE22: {description: Transmission Interrupt Enable 22, bitOffset: 22, bitWidth: 1}
+      TIE23: {description: Transmission Interrupt Enable 23, bitOffset: 23, bitWidth: 1}
+      TIE24: {description: Transmission Interrupt Enable 24, bitOffset: 24, bitWidth: 1}
+      TIE25: {description: Transmission Interrupt Enable 25, bitOffset: 25, bitWidth: 1}
+      TIE26: {description: Transmission Interrupt Enable 26, bitOffset: 26, bitWidth: 1}
+      TIE27: {description: Transmission Interrupt Enable 27, bitOffset: 27, bitWidth: 1}
+      TIE28: {description: Transmission Interrupt Enable 28, bitOffset: 28, bitWidth: 1}
+      TIE29: {description: Transmission Interrupt Enable 29, bitOffset: 29, bitWidth: 1}
+      TIE30: {description: Transmission Interrupt Enable 30, bitOffset: 30, bitWidth: 1}
+      TIE31: {description: Transmission Interrupt Enable 31, bitOffset: 31, bitWidth: 1}
+  TXBCIE:
+    description: Tx Buffer Cancellation Finished Interrupt Enable
+    addressOffset: 0xe4
+    fields:
+      CFIE0: {description: Cancellation Finished Interrupt Enable 0, bitOffset: 0, bitWidth: 1}
+      CFIE1: {description: Cancellation Finished Interrupt Enable 1, bitOffset: 1, bitWidth: 1}
+      CFIE2: {description: Cancellation Finished Interrupt Enable 2, bitOffset: 2, bitWidth: 1}
+      CFIE3: {description: Cancellation Finished Interrupt Enable 3, bitOffset: 3, bitWidth: 1}
+      CFIE4: {description: Cancellation Finished Interrupt Enable 4, bitOffset: 4, bitWidth: 1}
+      CFIE5: {description: Cancellation Finished Interrupt Enable 5, bitOffset: 5, bitWidth: 1}
+      CFIE6: {description: Cancellation Finished Interrupt Enable 6, bitOffset: 6, bitWidth: 1}
+      CFIE7: {description: Cancellation Finished Interrupt Enable 7, bitOffset: 7, bitWidth: 1}
+      CFIE8: {description: Cancellation Finished Interrupt Enable 8, bitOffset: 8, bitWidth: 1}
+      CFIE9: {description: Cancellation Finished Interrupt Enable 9, bitOffset: 9, bitWidth: 1}
+      CFIE10: {description: Cancellation Finished Interrupt Enable 10, bitOffset: 10, bitWidth: 1}
+      CFIE11: {description: Cancellation Finished Interrupt Enable 11, bitOffset: 11, bitWidth: 1}
+      CFIE12: {description: Cancellation Finished Interrupt Enable 12, bitOffset: 12, bitWidth: 1}
+      CFIE13: {description: Cancellation Finished Interrupt Enable 13, bitOffset: 13, bitWidth: 1}
+      CFIE14: {description: Cancellation Finished Interrupt Enable 14, bitOffset: 14, bitWidth: 1}
+      CFIE15: {description: Cancellation Finished Interrupt Enable 15, bitOffset: 15, bitWidth: 1}
+      CFIE16: {description: Cancellation Finished Interrupt Enable 16, bitOffset: 16, bitWidth: 1}
+      CFIE17: {description: Cancellation Finished Interrupt Enable 17, bitOffset: 17, bitWidth: 1}
+      CFIE18: {description: Cancellation Finished Interrupt Enable 18, bitOffset: 18, bitWidth: 1}
+      CFIE19: {description: Cancellation Finished Interrupt Enable 19, bitOffset: 19, bitWidth: 1}
+      CFIE20: {description: Cancellation Finished Interrupt Enable 20, bitOffset: 20, bitWidth: 1}
+      CFIE21: {description: Cancellation Finished Interrupt Enable 21, bitOffset: 21, bitWidth: 1}
+      CFIE22: {description: Cancellation Finished Interrupt Enable 22, bitOffset: 22, bitWidth: 1}
+      CFIE23: {description: Cancellation Finished Interrupt Enable 23, bitOffset: 23, bitWidth: 1}
+      CFIE24: {description: Cancellation Finished Interrupt Enable 24, bitOffset: 24, bitWidth: 1}
+      CFIE25: {description: Cancellation Finished Interrupt Enable 25, bitOffset: 25, bitWidth: 1}
+      CFIE26: {description: Cancellation Finished Interrupt Enable 26, bitOffset: 26, bitWidth: 1}
+      CFIE27: {description: Cancellation Finished Interrupt Enable 27, bitOffset: 27, bitWidth: 1}
+      CFIE28: {description: Cancellation Finished Interrupt Enable 28, bitOffset: 28, bitWidth: 1}
+      CFIE29: {description: Cancellation Finished Interrupt Enable 29, bitOffset: 29, bitWidth: 1}
+      CFIE30: {description: Cancellation Finished Interrupt Enable 30, bitOffset: 30, bitWidth: 1}
+      CFIE31: {description: Cancellation Finished Interrupt Enable 31, bitOffset: 31, bitWidth: 1}
+  TXEFC:
+    description: Tx Event FIFO Configuration
+    addressOffset: 0xf0
+    fields:
+      EFSA: {description: Event FIFO Start Address, bitOffset: 0, bitWidth: 16}
+      EFS: {description: Event FIFO Size, bitOffset: 16, bitWidth: 6}
+      EFWM: {description: Event FIFO Watermark, bitOffset: 24, bitWidth: 6}
+  TXEFS:
+    description: Tx Event FIFO Status
+    addressOffset: 0xf4
+    access: read-only
+    fields:
+      EFFL: {description: Event FIFO Fill Level, bitOffset: 0, bitWidth: 6}
+      EFGI: {description: Event FIFO Get Index, bitOffset: 8, bitWidth: 5}
+      EFPI: {description: Event FIFO Put Index, bitOffset: 16, bitWidth: 5}
+      EFF: {description: Event FIFO Full, bitOffset: 24, bitWidth: 1}
+      TEFL: {description: Tx Event FIFO Element Lost, bitOffset: 25, bitWidth: 1}
+  TXEFA:
+    description: Tx Event FIFO Acknowledge
+    addressOffset: 0xf8
+    fields:
+      EFAI: {description: Event FIFO Acknowledge Index, bitOffset: 0, bitWidth: 5}
+MRCFG:
+  QOS:
+    DISABLE: [0, Background (no sensitive operation)]
+    LOW: [1, Sensitive Bandwidth]
+    MEDIUM: [2, Sensitive Latency]
+    HIGH: [3, Critical Latency]
+TEST:
+  TX:
+    CORE: [0, TX controlled by CAN core]
+    SAMPLE: [1, TX monitoring sample point]
+    DOMINANT: [2, Dominant (0) level at pin CAN_TX]
+    RECESSIVE: [3, Recessive (1) level at pin CAN_TX]
+TSCC:
+  TSS:
+    ZERO: [0, Timestamp counter value always 0x0000]
+    INC: [1, Timestamp counter value incremented by TCP]
+TOCC:
+  TOS:
+    CONT: [0, Continuout operation]
+    TXEF: [1, Timeout controlled by TX Event FIFO]
+    RXF0: [2, Timeout controlled by Rx FIFO 0]
+    RXF1: [3, Timeout controlled by Rx FIFO 1]
+PSR:
+  LEC:
+    NONE: [0, No Error]
+    STUFF: [1, Stuff Error]
+    FORM: [2, Form Error]
+    ACK: [3, Ack Error]
+    BIT1: [4, Bit1 Error]
+    BIT0: [5, Bit0 Error]
+    CRC: [6, CRC Error]
+    NC: [7, No Change]
+  ACT:
+    SYNC: [0, Node is synchronizing on CAN communication]
+    IDLE: [1, Node is neither receiver nor transmitter]
+    RX: [2, Node is operating as receiver]
+    TX: [3, Node is operating as transmitter]
+  DLEC:
+    NONE: [0, No Error]
+    STUFF: [1, Stuff Error]
+    FORM: [2, Form Error]
+    ACK: [3, Ack Error]
+    BIT1: [4, Bit1 Error]
+    BIT0: [5, Bit0 Error]
+    CRC: [6, CRC Error]
+    NC: [7, No Change]
+GFC:
+  ANFE:
+    RXF0: [0, Accept in Rx FIFO 0]
+    RXF1: [1, Accept in Rx FIFO 1]
+    REJECT: [2, Reject]
+  ANFS:
+    RXF0: [0, Accept in Rx FIFO 0]
+    RXF1: [1, Accept in Rx FIFO 1]
+    REJECT: [2, Reject]
+HPMS:
+  MSI:
+    NONE: [0, No FIFO selected]
+    LOST: [1, FIFO message lost]
+    FIFO0: [2, Message stored in FIFO 0]
+    FIFO1: [3, Message stored in FIFO 1]
+RXF1S:
+  DMS:
+    IDLE: [0, Idle state]
+    DBGA: [1, Debug message A received]
+    DBGB: [2, Debug message A/B received]
+    DBGC: [3, "Debug message A/B/C received, DMA request set"]
+RXESC:
+  F0DS:
+    DATA8: [0, "8 byte data field"]
+    DATA12: [1, "12 byte data field"]
+    DATA16: [2, "16 byte data field"]
+    DATA20: [3, "20 byte data field"]
+    DATA24: [4, "24 byte data field"]
+    DATA32: [5, "32 byte data field"]
+    DATA48: [6, "48 byte data field"]
+    DATA64: [7, "64 byte data field"]
+  F1DS:
+    DATA8: [0, "8 byte data field"]
+    DATA12: [1, "12 byte data field"]
+    DATA16: [2, "16 byte data field"]
+    DATA20: [3, "20 byte data field"]
+    DATA24: [4, "24 byte data field"]
+    DATA32: [5, "32 byte data field"]
+    DATA48: [6, "48 byte data field"]
+    DATA64: [7, "64 byte data field"]
+  RBDS:
+    DATA8: [0, "8 byte data field"]
+    DATA12: [1, "12 byte data field"]
+    DATA16: [2, "16 byte data field"]
+    DATA20: [3, "20 byte data field"]
+    DATA24: [4, "24 byte data field"]
+    DATA32: [5, "32 byte data field"]
+    DATA48: [6, "48 byte data field"]
+    DATA64: [7, "64 byte data field"]
+TXESC:
+  TBDS:
+    DATA8: [0, "8 byte data field"]
+    DATA12: [1, "12 byte data field"]
+    DATA16: [2, "16 byte data field"]
+    DATA20: [3, "20 byte data field"]
+    DATA24: [4, "24 byte data field"]
+    DATA32: [5, "32 byte data field"]
+    DATA48: [6, "48 byte data field"]
+    DATA64: [7, "64 byte data field"]

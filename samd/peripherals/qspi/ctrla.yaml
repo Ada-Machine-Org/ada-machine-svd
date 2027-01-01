@@ -1,0 +1,131 @@
+# SPDX-License-Identifier: Apache-2.0
+# Made by tools/import_svd.py. Do not edit: corrections go into patches/.
+_add:
+  CTRLA:
+    description: Control A
+    addressOffset: 0x0
+    fields:
+      SWRST: {description: Software Reset, bitOffset: 0, bitWidth: 1}
+      ENABLE: {description: Enable, bitOffset: 1, bitWidth: 1}
+      LASTXFER: {description: Last Transfer, bitOffset: 24, bitWidth: 1}
+  CTRLB:
+    description: Control B
+    addressOffset: 0x4
+    fields:
+      MODE: {description: Serial Memory Mode, bitOffset: 0, bitWidth: 1}
+      LOOPEN: {description: Local Loopback Enable, bitOffset: 1, bitWidth: 1}
+      WDRBT: {description: Wait Data Read Before Transfer, bitOffset: 2, bitWidth: 1}
+      SMEMREG: {description: Serial Memory reg, bitOffset: 3, bitWidth: 1}
+      CSMODE: {description: Chip Select Mode, bitOffset: 4, bitWidth: 2}
+      DATALEN: {description: Data Length, bitOffset: 8, bitWidth: 4}
+      DLYBCT: {description: Delay Between Consecutive Transfers, bitOffset: 16, bitWidth: 8}
+      DLYCS: {description: Minimum Inactive CS Delay, bitOffset: 24, bitWidth: 8}
+  BAUD:
+    description: Baud Rate
+    addressOffset: 0x8
+    fields:
+      CPOL: {description: Clock Polarity, bitOffset: 0, bitWidth: 1}
+      CPHA: {description: Clock Phase, bitOffset: 1, bitWidth: 1}
+      BAUD: {description: Serial Clock Baud Rate, bitOffset: 8, bitWidth: 8}
+      DLYBS: {description: Delay Before SCK, bitOffset: 16, bitWidth: 8}
+  RXDATA:
+    description: Receive Data
+    addressOffset: 0xc
+    access: read-only
+    fields:
+      DATA: {description: Receive Data, bitOffset: 0, bitWidth: 16}
+  TXDATA:
+    description: Transmit Data
+    addressOffset: 0x10
+    access: write-only
+    fields:
+      DATA: {description: Transmit Data, bitOffset: 0, bitWidth: 16}
+  STATUS:
+    description: Status Register
+    addressOffset: 0x20
+    access: read-only
+    resetValue: 0x200
+    fields:
+      ENABLE: {description: Enable, bitOffset: 1, bitWidth: 1}
+      CSSTATUS: {description: Chip Select, bitOffset: 9, bitWidth: 1}
+  INSTRADDR:
+    description: Instruction Address
+    addressOffset: 0x30
+    fields:
+      ADDR: {description: Instruction Address, bitOffset: 0, bitWidth: 32}
+  INSTRCTRL:
+    description: Instruction Code
+    addressOffset: 0x34
+    fields:
+      INSTR: {description: Instruction Code, bitOffset: 0, bitWidth: 8}
+      OPTCODE: {description: Option Code, bitOffset: 16, bitWidth: 8}
+  INSTRFRAME:
+    description: Instruction Frame
+    addressOffset: 0x38
+    fields:
+      WIDTH: {description: "Instruction Code, Address, Option Code and Data Width", bitOffset: 0, bitWidth: 3}
+      INSTREN: {description: Instruction Enable, bitOffset: 4, bitWidth: 1}
+      ADDREN: {description: Address Enable, bitOffset: 5, bitWidth: 1}
+      OPTCODEEN: {description: Option Enable, bitOffset: 6, bitWidth: 1}
+      DATAEN: {description: Data Enable, bitOffset: 7, bitWidth: 1}
+      OPTCODELEN: {description: Option Code Length, bitOffset: 8, bitWidth: 2}
+      ADDRLEN: {description: Address Length, bitOffset: 10, bitWidth: 1}
+      TFRTYPE: {description: Data Transfer Type, bitOffset: 12, bitWidth: 2}
+      CRMODE: {description: Continuous Read Mode, bitOffset: 14, bitWidth: 1}
+      DDREN: {description: Double Data Rate Enable, bitOffset: 15, bitWidth: 1}
+      DUMMYLEN: {description: Dummy Cycles Length, bitOffset: 16, bitWidth: 5}
+  SCRAMBCTRL:
+    description: Scrambling Mode
+    addressOffset: 0x40
+    fields:
+      ENABLE: {description: Scrambling/Unscrambling Enable, bitOffset: 0, bitWidth: 1}
+      RANDOMDIS: {description: Scrambling/Unscrambling Random Value Disable, bitOffset: 1, bitWidth: 1}
+  SCRAMBKEY:
+    description: Scrambling Key
+    addressOffset: 0x44
+    access: write-only
+    fields:
+      KEY: {description: Scrambling User Key, bitOffset: 0, bitWidth: 32}
+CTRLB:
+  MODE:
+    SPI: [0, SPI operating mode]
+    MEMORY: [1, Serial Memory operating mode]
+  LOOPEN:
+    DISABLED: [0, Local Loopback is disabled]
+    ENABLED: [1, Local Loopback is enabled]
+  CSMODE:
+    NORELOAD: [0, The chip select is deasserted if TD has not been reloaded before the end of the current transfer.]
+    LASTXFER: [1, The chip select is deasserted when the bit LASTXFER is written at 1 and the character written in TD has been transferred.]
+    SYSTEMATICALLY: [2, The chip select is deasserted systematically after each transfer.]
+  DATALEN:
+    DATALEN_8BITS: [0, "8-bits transfer"]
+    DATALEN_9BITS: [1, "9 bits transfer"]
+    DATALEN_10BITS: [2, "10-bits transfer"]
+    DATALEN_11BITS: [3, "11-bits transfer"]
+    DATALEN_12BITS: [4, "12-bits transfer"]
+    DATALEN_13BITS: [5, "13-bits transfer"]
+    DATALEN_14BITS: [6, "14-bits transfer"]
+    DATALEN_15BITS: [7, "15-bits transfer"]
+    DATALEN_16BITS: [8, "16-bits transfer"]
+INSTRFRAME:
+  WIDTH:
+    SINGLE_BIT_SPI: [0, "Instruction: Single-bit SPI / Address-Option: Single-bit SPI / Data: Single-bit SPI"]
+    DUAL_OUTPUT: [1, "Instruction: Single-bit SPI / Address-Option: Single-bit SPI / Data: Dual SPI"]
+    QUAD_OUTPUT: [2, "Instruction: Single-bit SPI / Address-Option: Single-bit SPI / Data: Quad SPI"]
+    DUAL_IO: [3, "Instruction: Single-bit SPI / Address-Option: Dual SPI / Data: Dual SPI"]
+    QUAD_IO: [4, "Instruction: Single-bit SPI / Address-Option: Quad SPI / Data: Quad SPI"]
+    DUAL_CMD: [5, "Instruction: Dual SPI / Address-Option: Dual SPI / Data: Dual SPI"]
+    QUAD_CMD: [6, "Instruction: Quad SPI / Address-Option: Quad SPI / Data: Quad SPI"]
+  OPTCODELEN:
+    OPTCODELEN_1BIT: [0, "1-bit length option code"]
+    OPTCODELEN_2BITS: [1, "2-bits length option code"]
+    OPTCODELEN_4BITS: [2, "4-bits length option code"]
+    OPTCODELEN_8BITS: [3, "8-bits length option code"]
+  ADDRLEN:
+    ADDRLEN_24BITS: [0, "24-bits address length"]
+    ADDRLEN_32BITS: [1, "32-bits address length"]
+  TFRTYPE:
+    READ: [0, Read transfer from the serial memory.Scrambling is not performed.Read at random location (fetch) in the serial flash memory is not possible.]
+    READMEMORY: [1, "Read data transfer from the serial memory.If enabled, scrambling is performed.Read at random location (fetch) in the serial flash memory is possible."]
+    WRITE: [2, Write transfer into the serial memory.Scrambling is not performed.]
+    WRITEMEMORY: [3, "Write data transfer into the serial memory.If enabled, scrambling is performed."]
