@@ -54,6 +54,11 @@ package SVD is
       Reset             : Word := 0;
       Count             : Positive :=
         1;     --  More than 1: an array without gaps
+      Array_Name        : Text;
+      --  NAME, if this is one element of an array NAME[%s] that has gaps, or
+      --  only this element
+      Element           : Natural := 0;      --  Its place there
+      Elements          : Positive := 1;
       Fields            : Field_Vectors.Vector;
    end record;
 

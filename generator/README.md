@@ -15,7 +15,8 @@ bin/svdgen pac atmega328p.svd ATmega328P src
 | Mode | Makes |
 |---|---|
 | `pac` | all registers of a microcontroller: a package, a child of it for each kind of peripheral, and the numbers of the interrupts, for each peripheral and for the chip |
-| `private` | one package with a few registers as words, and masks for their fields. For a runtime, which must not depend on other crates |
+| `private` | one package with a few registers as words, and masks for their fields. For a runtime, which must not depend on other crates: see [below](#registers-for-a-runtime) |
+| `header` | the same addresses and masks as `#define`, for assembler and C |
 | `remote` | types and addresses for a chip behind I2C or SPI, without objects. Records have the byte order that the SVD names in `<cpu><endian>` |
 
 With `--check` it writes nothing, and fails if a file would change. It also names files of an earlier
@@ -65,6 +66,51 @@ of 24, 40, 48 or 56 bits do not compile.
 GNATprove warns for each object that its address is "imprecisely supported": it can't see that
 no other object is at the same place. The packages do not hide that.
 
+## Registers for a runtime
+
+A runtime needs only a few registers, and has them in packages of its own. `svdgen private` writes such a
+package, `svdgen header` a file that assembler and C can include:
+
+```bash
+bin/svdgen private --part-of=Hardware stm32f407.svd System.STM32_Clocks.Registers src 'RCC.CR{HSEON,HSERDY}' 'RCC.CFGR{SW.PLL}'
+```
+
+```bash
+bin/svdgen header rp2040.svd chip_registers.h src 'SIO.CPUID{}'
+```
+
+The first one makes the variables `RCC_CR` and `RCC_CFGR`, the masks `RCC_CR_HSEON` and `RCC_CR_HSERDY`, and
+`RCC_CFGR_SW_PLL`, the value `PLL` of the field `SW`, already at its place. A field that does not begin at bit
+0 and has more than one bit also gets a number `..._Shift`. Each ITEM is one register:
+
+| ITEM | Is |
+|---|---|
+| `RCC.CR` | the register with all its fields |
+| `RCC.CR{}` | without fields |
+| `RCC.CR{HSEON,SW.PLL}` | with these fields, and this value of a field |
+| `RESETS.RESET{*}` | `RESETS_RESET_All`: the bits of all fields together |
+| `NVIC.ISER` | an array, if it is one in the SVD |
+| `DMA.CR[2]` | one element of it, also where the array has gaps |
+| `UICR.PSELRESET0..PSELRESET1` | registers in a row as an array, with the fields that all of them have |
+| `RESETS.RESET+0x2000` | another address of the same register, for chips that set or clear single bits there |
+| `Ready=RCC.CR{On=HSEON}` | other names |
+| `TIMER\|TIMER0.INTE` | the first of them that there is; also for registers and fields |
+| `&PLIC.PRIORITY` | only the address, as a named number. A package with nothing else is `Pure` |
+| `RCC.CR@stm32f446{ODEN}` | only on this chip; with several, `@stm32f446/stm32f411`. Also for a field |
+
+`--also=SVD`, as often as needed, names further chips for which the file must be right. Address and size of
+a register and the bits of a field have to be the same on all chips that have them, or svdgen stops. Then
+say with `@` what is meant. A comment tells where a register, a field or a value is missing, and where an array is shorter: the
+type is for the longest one. So one unit can serve a family. Two things with the same name are a mistake;
+give one of them another.
+
+`--part-of=STATE` makes the variables constituents of an abstract state of the parent, which names them
+in its `Refined_State`. `--file=NAME` is for units with the short names that the sources of a GNAT
+runtime have.
+
+The variables are `Volatile_Full_Access`. All have the same properties for SPARK, whatever the SVD
+says: hardware may change them, and writing has an effect. Reading has one only if the SVD says so.
+
 ## Tests
 
 ```bash
@@ -81,6 +127,12 @@ packages:
 ```bash
 bin/svdgen pac tests/cases.svd Cases tests/cases
 ```
+
+```bash
+sh tests/words.sh build/tests --update
+```
+
+The second one is for `private` and `header`, with the files in `tests/words`.
 
 ## Licence
 

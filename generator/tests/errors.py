@@ -53,6 +53,38 @@ cases = [
     ('<?xml version', '<?xml', 'bad.svd: '),
     (good[good.index('<peripherals>'):], '<peripherals/></device>', 'bad.svd: has no registers'),
 ]
+#  What can be wrong with an ITEM, with a second chip
+items = [
+    ('Z', '"Z" is not PERIPHERAL.REGISTER'),
+    ('Z.Q{F}', 'there is no field Z.Q.F'),
+    ('Z.Q{', '"Z.Q{": something is missing at {'),
+    ('Z.Q{A', 'the } is missing'),
+    ('Z.', 'a name is missing'),
+    ('Z.X|', 'a name is missing'),
+    ('BASES.R0..', 'something is missing at ..'),
+    ('=Z.Q', 'something is missing at ='),
+    ('Z.Q{*}', 'there is no field Z.Q.*'),
+    ('VALUES.CONTROL@cases/nobody', 'there is no device nobody'),
+    ('Z.Q+4z', '"4z" is not a number'),
+    ('Z.Q[0]', 'Z.Q[0]: there are 1 of it in CASES'),
+    ('BASES.MANY[4]', 'BASES.MANY[4]: there are 4 of it in CASES'),
+    ('BASES.MANY[0', 'the index is wrong'),
+    ('BASES.R1..R0', 'BASES.R1..R0 is no range in CASES'),
+    ('BASES.R0..SA', 'BASES.R0..SA has a gap in CASES at offset 16#8#'),
+    ('VALUES.MIXED{MODE.NONE}', 'there is no field VALUES.MIXED.MODE.NONE'),
+    ('VALUES.MIXED{MORE}', 'there is no field VALUES.MIXED.MORE'),
+    ('VALUES|VALUE.MIXED{MODE}', 'VALUES|VALUE.MIXED.MODE is not the same in OTHER'),
+    ('VALUES|VALUE.MIXED{MODE.FAST}', 'VALUES|VALUE.MIXED.MODE.FAST is not the same in OTHER'),
+    ('VALUES|VALUE.FLAGS', 'VALUES|VALUE.FLAGS has another address or size in OTHER'),
+    ('VALUE.FLAGS@cases', 'there is no register VALUE.FLAGS'),
+    ('BASES.GAPS', 'BASES.GAPS has gaps in OTHER'),
+    ('BASES.GAPS[3]', 'there are 3 of it in OTHER'),
+    ('BASES.R0..R1', 'BASES.R0..R1 are other registers in OTHER'),
+    ('BASES.R0..R1@cases{G}', 'there is no field BASES.R0..R1.G'),
+    ('BASES.R0..R1@cases{F.A}', 'there is no field BASES.R0..R1.F.A'),
+    ('VALUE.TWINS', 'has two fields X in OTHER'),
+    ('VALUE.TWINS{Y.A}', 'has two numbers in OTHER'),
+    ('VALUES.MIXED@cases{MODE.SLOW,MODE_SLOW=MODE}', 'two things are called VALUES_MIXED_MODE_SLOW')]
 bad = 0
 with tempfile.TemporaryDirectory() as d:
     path = pathlib.Path(d, 'bad.svd')
@@ -74,8 +106,10 @@ with tempfile.TemporaryDirectory() as d:
         path.write_text(good.replace(old, new))
         expect(new or 'without ' + old, run('pac'), message)
     path.write_text(good)
-    expect('no register', run('private', 'Z.X'), 'bad.svd: there is no register Z.X')
-    expect('no word', run('private', 'Z.Q', 'TIM0.COUNT'), 'bad.svd: TIM0.COUNT is not a word')
+    expect('no register', run('private', 'Z.X'), 'Cases: there is no register Z.X')
+    expect('no word', run('private', 'Z.Q', 'TIM0.COUNT'), 'TIM0.COUNT is not a word')
+    for item, message in items:
+        expect(item, run('private', f'--also={here}/other.svd', item), message)
     expect('several', run('remote'), 'several times')
     expect('good', run('pac'), None)
     old = pathlib.Path(d, 'out/cases-old.ads')
@@ -83,5 +117,6 @@ with tempfile.TemporaryDirectory() as d:
     expect('a file too many', run('pac', '--check'), 'cases-old.ads is not made any more')
     path.unlink()
     expect('no file', run('pac'), 'bad.svd')
-print(f'{len(cases) + 6 - bad} of {len(cases) + 6} mistakes are found')
+total = len(cases) + len(items) + 6
+print(f'{total - bad} of {total} mistakes are found')
 sys.exit(bool(bad))

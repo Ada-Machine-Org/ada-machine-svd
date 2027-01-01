@@ -5,7 +5,7 @@
 --  ordinary record: a copy of a register is not volatile.
 
 with Ada.Containers.Indefinite_Ordered_Maps;
-with Ada.Containers.Indefinite_Vectors;
+with Selection;
 with SVD;
 
 package Generator is
@@ -14,8 +14,7 @@ package Generator is
      Ada.Containers.Indefinite_Ordered_Maps (String, String);
    --  Name of the file -> contents
 
-   package Name_Vectors is new
-     Ada.Containers.Indefinite_Vectors (Positive, String);
+   package Name_Vectors renames Selection.Name_Vectors;
 
    Generator_Error : exception;
 
@@ -29,11 +28,19 @@ package Generator is
    --  driver takes any of them with "with package U is new Root.UART.Instance (<>)"
 
    function Private_Registers
-     (D : SVD.Device; Unit : String; Registers : Name_Vectors.Vector)
-      return File_Maps.Map;
+     (Devices : Selection.Device_Vectors.Vector;
+      Unit    : String;
+      State   : String;
+      Wanted  : Name_Vectors.Vector) return File_Maps.Map;
    --  One package with some registers as words, and masks for their fields: for a
-   --  runtime, which must not depend on other crates. Registers has
-   --  PERIPHERAL.REGISTER
+   --  runtime, which must not depend on other crates. See Selection for Wanted.
+   --  State, if not empty, is the abstract state that the registers are part of
+
+   function Header
+     (Devices : Selection.Device_Vectors.Vector;
+      Name    : String;
+      Wanted  : Name_Vectors.Vector) return File_Maps.Map;
+   --  The same numbers for the C preprocessor, which assembler files use
 
    function Remote_Registers
      (D : SVD.Device; Root : String) return File_Maps.Map;

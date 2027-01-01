@@ -165,7 +165,8 @@ alr with stm32_pac --use=../stm32_pac-2027.1.1
 The package is `STM32_PAC` for all of the family, with a child for each kind of peripheral.
 Link the program with `-Wl,--gc-sections`, or it has functions for all types of the packages that it uses.
 
-A runtime should not depend on a crate. It takes the SVDs and `svdgen private`, and keeps the result.
+A runtime should not depend on a crate. It takes the SVDs with `svdgen private` and
+`svdgen header`, and keeps the result: see [generator/README.md](generator/README.md#registers-for-a-runtime).
 
 To make a release, start the workflow `release` on `main`. It runs all checks, makes the files, and uses the
 crates with Alire. Only with `publish` it also makes the tag and the release; without, the files are an

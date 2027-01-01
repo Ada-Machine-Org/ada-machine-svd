@@ -1,0 +1,27 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- SPDX-License-Identifier: Apache-2.0
+     A relative of the chip in cases.svd, for "private" and "header" with several chips -->
+<device schemaVersion="1.3" xmlns:xs="http://www.w3.org/2001/XMLSchema-instance" xs:noNamespaceSchemaLocation="CMSIS-SVD.xsd">
+  <vendor>None</vendor><name>OTHER</name><version>1.0</version><description>No real chip</description>
+  <addressUnitBits>8</addressUnitBits><width>32</width><size>32</size><access>read-write</access><resetValue>0</resetValue>
+  <peripherals>
+    <peripheral><name>BASES</name><description>Here the array has one element</description><baseAddress>0x40000000</baseAddress><registers>
+      <register><dim>1</dim><dimIncrement>4</dimIncrement><name>MANY[%s]</name><addressOffset>0x30</addressOffset></register>
+      <register><dim>3</dim><dimIncrement>8</dimIncrement><name>GAPS[%s]</name><description>Number %s</description><addressOffset>0x100</addressOffset></register>
+      <register><name>R0</name><addressOffset>0</addressOffset></register>
+      <register><name>BETWEEN</name><addressOffset>4</addressOffset></register>
+      <register><name>R1</name><addressOffset>8</addressOffset></register></registers></peripheral>
+    <peripheral><name>VALUE</name><description>With another name</description><baseAddress>0x40002000</baseAddress><registers>
+      <register><name>MIXED</name><addressOffset>0x400</addressOffset><fields>
+        <field><name>MODE</name><bitRange>[2:0]</bitRange><enumeratedValues>
+          <enumeratedValue><name>SLOW</name><value>2</value></enumeratedValue><enumeratedValue><name>FAST</name><value>4</value></enumeratedValue></enumeratedValues></field>
+        <field><name>MORE</name><description>Only here</description><bitRange>[31:30]</bitRange></field></fields></register>
+      <register><name>CONTROL</name><description>Read only here, which the package must not believe</description><addressOffset>0x14</addressOffset><access>read-only</access><fields>
+        <field><name>Busy</name><bitRange>[0:0]</bitRange></field></fields></register>
+      <register><name>TWINS</name><addressOffset>0x20</addressOffset><fields>
+        <field><name>X</name><bitRange>[1:0]</bitRange></field><field><name>X</name><bitRange>[3:2]</bitRange></field>
+        <field><name>Y</name><bitRange>[9:8]</bitRange><enumeratedValues>
+          <enumeratedValue><name>A</name><value>0</value></enumeratedValue><enumeratedValue><name>A</name><value>1</value></enumeratedValue></enumeratedValues></field></fields></register>
+      <register><name>FLAGS</name><description>Somewhere else</description><addressOffset>0x18</addressOffset></register></registers></peripheral>
+  </peripherals>
+</device>

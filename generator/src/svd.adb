@@ -1001,8 +1001,13 @@ package body SVD is
                   R.Count := C.Count;
                   To.Registers.Append (R);
                else
+                  if C.Is_Array then
+                     R.Array_Name := +(Prefix & Fill (Name_Of (N), ""));
+                     R.Elements := C.Count;
+                  end if;
                   for I in 0 .. C.Count - 1 loop
                      R.Name := +(Prefix & Name_Of_Copy (N, I));
+                     R.Element := I;
                      R.Description := +Text_Of_Copy (N, I);
                      To.Registers.Append (R);
                      R.Offset := R.Offset + C.Increment;

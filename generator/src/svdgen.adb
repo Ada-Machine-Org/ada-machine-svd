@@ -8,6 +8,7 @@ with Ada.Strings.Unbounded; use Ada.Strings.Unbounded;
 with Ada.Text_IO;           use Ada.Text_IO;
 with Generator;
 with Output;
+with Selection;
 with SVD;
 
 procedure Svdgen is
@@ -20,7 +21,10 @@ procedure Svdgen is
       Put_Line (Standard_Error, "svdgen remote  [--check] SVD PACKAGE DIR");
       Put_Line
         (Standard_Error,
-         "svdgen private [--check] SVD PACKAGE DIR PERIPHERAL.REGISTER...");
+         "svdgen private [--check] [OPTION...] SVD PACKAGE DIR ITEM...");
+      Put_Line
+        (Standard_Error,
+         "svdgen header  [--check] [--also=SVD...] SVD FILE DIR ITEM...");
       Put_Line (Standard_Error, "");
       Put_Line
         (Standard_Error,
@@ -33,6 +37,22 @@ procedure Svdgen is
       Put_Line
         (Standard_Error,
          "  private  one package with a few registers as words, for a runtime");
+      Put_Line
+        (Standard_Error,
+         "  header   the same numbers for the C preprocessor and assembler");
+      Put_Line
+        (Standard_Error,
+         "An ITEM is PERIPHERAL.REGISTER or more; the README has the rest.");
+      Put_Line (Standard_Error, "Options of private and header:");
+      Put_Line
+        (Standard_Error,
+         "  --also=SVD       a chip that must have the same registers");
+      Put_Line
+        (Standard_Error,
+         "  --part-of=STATE  the abstract state that the registers belong to");
+      Put_Line
+        (Standard_Error,
+         "  --file=NAME      of the package, if not as GNAT calls it");
       Put_Line
         (Standard_Error,
          "--check writes nothing, and fails if a file would change.");
@@ -56,22 +76,46 @@ procedure Svdgen is
       return Result;
    end Is_Generated;
 
-   Path  : Unbounded_String;           --  Of the SVD
-   Names : Generator.Name_Vectors.Vector;
-   Check : Boolean := False;
-   Files : Generator.File_Maps.Map;
-   Same  : Boolean := True;
+   function Option (S, Name : String) return Boolean
+   is (Ada.Strings.Fixed.Head (S, Name'Length) = Name);
+
+   Path    : Unbounded_String;           --  Of the SVD
+   State   : Unbounded_String;
+   Name_It : Unbounded_String;
+   Names   : Generator.Name_Vectors.Vector;
+   More    : Generator.Name_Vectors.Vector;
+   Check   : Boolean := False;
+   Wrong   : Boolean := False;
+   Files   : Generator.File_Maps.Map;
+   Same    : Boolean := True;
 begin
    for I in 1 .. Argument_Count loop
-      if Argument (I) = "--check" then
-         Check := True;
-      else
-         Names.Append (Argument (I));
-      end if;
+      declare
+         A : constant String := Argument (I);
+         V : constant String :=
+           A (Ada.Strings.Fixed.Index (A, "=") + 1 .. A'Last);
+      begin
+         if A = "--check" then
+            Check := True;
+         elsif Option (A, "--also=") then
+            More.Append (V);
+         elsif Option (A, "--part-of=") then
+            State := To_Unbounded_String (V);
+         elsif Option (A, "--file=") then
+            Name_It := To_Unbounded_String (V);
+         elsif Option (A, "--") then
+            Wrong := True;
+         else
+            Names.Append (A);
+         end if;
+      end;
    end loop;
-   if Names.Last_Index < 4
-     or else Names (1) not in "pac" | "remote" | "private"
-     or else (Names (1) = "private") /= (Names.Last_Index > 4)
+   if Wrong
+     or else Names.Last_Index < 4
+     or else Names (1) not in "pac" | "remote" | "private" | "header"
+     or else (Names (1) in "private" | "header") /= (Names.Last_Index > 4)
+     or else (Names (1) in "pac" | "remote" and then not More.Is_Empty)
+     or else (Names (1) /= "private" and then State & Name_It /= "")
    then
       Usage;
       return;
@@ -82,10 +126,29 @@ begin
       Mode   : constant String := Names (1);
       Root   : constant String := Names (3);
       Target : constant String := Names (4);
+      All_Of : Selection.Device_Vectors.Vector := [D];
    begin
-      if Mode = "private" then
+      if Mode in "private" | "header" then
          Names.Delete_First (4);
-         Files := Generator.Private_Registers (D, Root, Names);
+         for N of More loop
+            Path := To_Unbounded_String (N);
+            All_Of.Append (SVD.Read (N));
+         end loop;
+         Path := To_Unbounded_String (Root);
+         Files :=
+           (if Mode = "header"
+            then Generator.Header (All_Of, Root, Names)
+            else
+              Generator.Private_Registers
+                (All_Of, Root, To_String (State), Names));
+         if Name_It /= "" then
+            declare
+               Text : constant String := Files.First_Element;
+            begin
+               Files.Clear;
+               Files.Insert (To_String (Name_It), Text);
+            end;
+         end if;
       elsif Mode = "remote" then
          Files := Generator.Remote_Registers (D, Root);
       else
@@ -108,7 +171,7 @@ begin
          end;
       end loop;
       --  What an earlier run made, and this one does not
-      if Ada.Directories.Exists (Target) then
+      if Mode in "pac" | "remote" and then Ada.Directories.Exists (Target) then
          declare
             use Ada.Directories;
             Stem  : constant String := Generator.File_Name (Root);
@@ -142,7 +205,13 @@ begin
       Set_Exit_Status (Failure);
    end if;
 exception
-   when X : SVD.SVD_Error | Generator.Generator_Error | Output.Format_Error =>
+   when
+     X :
+       SVD.SVD_Error
+       | Generator.Generator_Error
+       | Selection.Selection_Error
+       | Output.Format_Error
+   =>
       Put_Line
         (Standard_Error,
          To_String (Path) & ": " & Ada.Exceptions.Exception_Message (X));
