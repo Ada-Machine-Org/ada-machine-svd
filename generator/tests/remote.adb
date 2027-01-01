@@ -15,11 +15,15 @@ procedure Remote is
      Ada.Unchecked_Conversion (Bytes_1, CTRL_MEAS_Register);
    function To_Pressure is new
      Ada.Unchecked_Conversion (Bytes_3, PRESS_Register);
+   function To_Temperature is new
+     Ada.Unchecked_Conversion (Bytes_3, TEMP_Register);
    function To_Humidity is new
      Ada.Unchecked_Conversion (Bytes_2, HUM_Register);
 begin
    if To_Pressure ([16#12#, 16#34#, 16#56#]).VALUE /= 16#1_2345# then
       raise Program_Error with "pressure";
+   elsif To_Temperature ([16#65#, 16#43#, 16#21#]).VALUE /= 16#6_5432# then
+      raise Program_Error with "temperature";
    elsif To_Mode ([2#101_010_01#]) /= (MODE => 1, OSRS_P => 2, OSRS_T => 5)
    then
       raise Program_Error with "mode";

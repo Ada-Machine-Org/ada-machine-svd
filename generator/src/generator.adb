@@ -28,6 +28,11 @@ package body Generator is
       --  the same in two types, but not as another name
       Types        :
         Text_Maps.Map;      --  What a type of a field has -> its name
+      Definitions  : Text_Maps.Map;
+      --  What a record or an enumeration is -> the first type that is this
+      Numbered     : Text_Maps.Map;
+      --  Its name without numbers, and what it is -> the first type like this
+      Subtypes     : Text_Maps.Map;      --  A subtype -> its type
       Widths       : Number_Sets.Set;    --  Which Bits_N of the root it needs
       Decls        : Source;             --  The types
       Record_There : Boolean := False;   --  A record is among them
@@ -58,6 +63,24 @@ package body Generator is
             F.Values (I).Number = SVD.Word (I - F.Values.First_Index)));
    --  Every value has a name. Otherwise hardware may give one without, and an
    --  enumeration would be invalid
+
+   function Without_Numbers (Name : String) return String;
+   --  MODER#_Field for MODER15_Field
+
+   function Type_Of (Name : String; S : Scope) return String
+   is (if S.Subtypes.Contains (Name) then S.Subtypes (Name) else Name);
+
+   procedure Share
+     (Name, Key : String; S : in out Scope; Shared : out Boolean);
+   --  If there is a type with the same Key whose name differs only in numbers, Name
+   --  is a subtype of it: then one procedure is for all channels or pins
+
+   procedure Declare_Type
+     (Name, Definition, Representation, Key : String; S : in out Scope);
+   --  A record or an enumeration: what comes after "type Name is" and after
+   --  "for Name use". Key is equal for equal ones, also in their comments. If there
+   --  is one that Share does not take, Name is derived from it: a type of its own,
+   --  but without the same text again
 
    function Declare_Field_Type
      (F : SVD.Field; Register : String; S : in out Scope) return String;
@@ -341,6 +364,67 @@ package body Generator is
            (if R.Reset = 0 then "" else "Reset value " & Hex (R.Reset) & "."));
    end Remark;
 
+   ---------------------
+   -- Without_Numbers --
+   ---------------------
+
+   function Without_Numbers (Name : String) return String is
+      Result : Unbounded_String;
+   begin
+      for I in Name'Range loop
+         if Name (I) not in '0' .. '9' then
+            Append (Result, Name (I));
+         elsif I = Name'First or else Name (I - 1) not in '0' .. '9' then
+            Append (Result, '#');
+         end if;
+      end loop;
+      return To_String (Result);
+   end Without_Numbers;
+
+   -----------
+   -- Share --
+   -----------
+
+   procedure Share
+     (Name, Key : String; S : in out Scope; Shared : out Boolean)
+   is
+      Whole : constant String := Without_Numbers (Name) & " " & Key;
+   begin
+      Shared := S.Numbered.Contains (Whole);
+      if Shared then
+         S.Subtypes.Insert (Name, S.Numbered (Whole));
+         Put
+           (S.Decls,
+            "   subtype " & Name & " is " & S.Numbered (Whole) & ";");
+      else
+         S.Numbered.Insert (Whole, Name);
+      end if;
+   end Share;
+
+   ------------------
+   -- Declare_Type --
+   ------------------
+
+   procedure Declare_Type
+     (Name, Definition, Representation, Key : String; S : in out Scope)
+   is
+      Shared : Boolean;
+   begin
+      Share (Name, Key, S, Shared);
+      if not Shared then
+         if S.Definitions.Contains (Key) then
+            Put
+              (S.Decls,
+               "   type " & Name & " is new " & S.Definitions (Key) & ";");
+         else
+            S.Definitions.Insert (Key, Name);
+            Put (S.Decls, "   type " & Name & " is " & Definition & ";");
+            Put (S.Decls, "   for " & Name & " use " & Representation & ";");
+         end if;
+      end if;
+      Put (S.Decls, "");
+   end Declare_Type;
+
    ------------------------
    -- Declare_Field_Type --
    ------------------------
@@ -373,6 +457,7 @@ package body Generator is
          Stem  : constant String := Name (Name'First .. Name'Last - 6);
          Codes : Unbounded_String;
          Mine  : Sets.Set;
+         List  : Source;
       begin
          S.Types.Insert (To_String (Key), Name);
          if Is_Enumeration (F) then
@@ -382,13 +467,11 @@ package body Generator is
                     Unique (Identifier (To_String (V.Name)), Mine, S.Used);
                begin
                   Put
-                    (S.Decls,
-                     (if Length (Codes) = 0
-                      then "   type " & Name & " is" & ASCII.LF & "     ("
-                      else "      ")
+                    (List,
+                     (if Length (Codes) = 0 then "(" else "      ")
                      & Literal
                      & (if V = F.Values.Last_Element then "" else ","));
-                  Comment (S.Decls, To_String (V.Description), 6);
+                  Comment (List, To_String (V.Description), 6);
                   Append
                     (Codes,
                      (if Length (Codes) = 0 then "" else ", ")
@@ -397,22 +480,36 @@ package body Generator is
                      & V.Number'Image);
                end;
             end loop;
-            Put (S.Decls, "     ) with Size => " & Image (Width) & ";");
             S.Codes.Union (Mine);
-            Put
-              (S.Decls,
-               "   for " & Name & " use (" & To_String (Codes) & ");");
-            Put (S.Decls, "");
+            Declare_Type
+              (Name,
+               Raw (List) & "     ) with Size => " & Image (Width),
+               "(" & To_String (Codes) & ")",
+               Raw (List) & To_String (Codes),
+               S);
          else
-            Put
-              (S.Decls,
-               "   type "
-               & Name
-               & " is mod 2 ** "
-               & Image (Width)
-               & " with Size => "
-               & Image (Width)
-               & ";");
+            declare
+               Key    : Unbounded_String := To_Unbounded_String (Width'Image);
+               Shared : Boolean;
+            begin
+               for V of F.Values loop
+                  Append
+                    (Key,
+                     "|" & V.Name & V.Number'Image & " " & V.Description);
+               end loop;
+               Share (Name, To_String (Key), S, Shared);
+               if not Shared then
+                  Put
+                    (S.Decls,
+                     "   type "
+                     & Name
+                     & " is mod 2 ** "
+                     & Image (Width)
+                     & " with Size => "
+                     & Image (Width)
+                     & ";");
+               end if;
+            end;
             for V of F.Values loop
                Put
                  (S.Decls,
@@ -445,21 +542,52 @@ package body Generator is
       Components : Sets.Set;
       Kinds      : Name_Vectors.Vector;          --  The types of the fields
       Rec, Rep   : Source;
+      Key        : Source;                       --  Rec, without subtypes
       Next       : Natural := 0;
 
       procedure Component
-        (Name, Type_Name, Default, Text : String; Low, High : Natural);
+        (Name, Type_Name, Text : String;
+         Low, High             : Natural;
+         Enumeration           : Boolean := False);
+
+      function Reset (Low, High : Natural) return SVD.Word
+      is (if High - Low = 63
+          then R.Reset
+          else (R.Reset / 2 ** Low) mod 2 ** (High - Low + 1));
 
       procedure Component
-        (Name, Type_Name, Default, Text : String; Low, High : Natural)
+        (Name, Type_Name, Text : String;
+         Low, High             : Natural;
+         Enumeration           : Boolean := False)
       is
+         Start : constant SVD.Word := Reset (Low, High);
+
+         procedure Declare_In (To : in out Source; Type_Name : String);
+
+         procedure Declare_In (To : in out Source; Type_Name : String) is
+         begin
+            Put
+              (To,
+               "      "
+               & Name
+               & " : "
+               & Type_Name
+               & " := "
+               & (if Type_Name = "Boolean"
+                  then (if Start = 0 then "False" else "True")
+                  elsif Enumeration
+                  then Type_Name & "'Enum_Val (" & Hex (Start) & ")"
+                  else Hex (Start))
+               & ";");
+            Comment (To, Text, 6);
+         end Declare_In;
+
          --  With the highest bit first, bit 0 is the highest one
          First : constant Natural :=
            (if O = Big_Endian then R.Size - 1 - High else Low);
       begin
-         Put
-           (Rec, "      " & Name & " : " & Type_Name & " := " & Default & ";");
-         Comment (Rec, Text, 6);
+         Declare_In (Rec, Type_Name);
+         Declare_In (Key, Type_Of (Type_Name, S));
          Put
            (Rep,
             "      "
@@ -473,11 +601,6 @@ package body Generator is
 
       procedure Gap (Low, High : Natural);
 
-      function Reset (Low, High : Natural) return SVD.Word
-      is (if High - Low = 63
-          then R.Reset
-          else (R.Reset / 2 ** Low) mod 2 ** (High - Low + 1));
-
       procedure Gap (Low, High : Natural) is
       begin
          Component
@@ -485,7 +608,6 @@ package body Generator is
             (if Low = High
              then "Bits_1"
              else "Bits_" & Image (High - Low + 1)),
-            Hex (Reset (Low, High)),
             "",
             Low,
             High);
@@ -510,7 +632,6 @@ package body Generator is
                 else "Value"),
                Components),
             Bits (R.Size, S),
-            Hex (R.Reset),
             (if Is_Whole (R) then Remark (R.Fields (1), R.Kind) else ""),
             0,
             R.Size - 1);
@@ -525,7 +646,6 @@ package body Generator is
             declare
                F     : SVD.Field renames R.Fields (I);
                Kind  : constant String := Kinds (I);
-               Start : constant SVD.Word := Reset (F.Low, F.High);
                Field : constant String :=
                  Unique (Identifier (To_String (F.Name)), Components);
             begin
@@ -535,14 +655,10 @@ package body Generator is
                Component
                  (Field,
                   Kind,
-                  (if Kind = "Boolean"
-                   then (if Start = 0 then "False" else "True")
-                   elsif Is_Enumeration (F)
-                   then Kind & "'Enum_Val (" & Hex (Start) & ")"
-                   else Hex (Start)),
                   Remark (F, R.Kind),
                   F.Low,
-                  F.High);
+                  F.High,
+                  Is_Enumeration (F));
                Next := F.High + 1;
             end;
          end loop;
@@ -551,11 +667,12 @@ package body Generator is
          Gap (Next, R.Size - 1);
       end if;
       S.Record_There := True;
-      Put (S.Decls, "   type " & Name & " is record");
-      Put (S.Decls, Raw (Rec) & "   end record");
-      Put
-        (S.Decls,
-         "     with Object_Size => "
+      Declare_Type
+        (Name,
+         "record"
+         & ASCII.LF
+         & Raw (Rec)
+         & "   end record with Object_Size => "
          & Image (R.Size)
          & ", Size => "
          & Image (R.Size)
@@ -566,11 +683,10 @@ package body Generator is
                 & " Scalar_Storage_Order => System.Low_Order_First",
               when Big_Endian    =>
                 ", Bit_Order => System.High_Order_First,"
-                & " Scalar_Storage_Order => System.High_Order_First")
-         & ";");
-      Put (S.Decls, "   for " & Name & " use record");
-      Put (S.Decls, Raw (Rep) & "   end record;");
-      Put (S.Decls, "");
+                & " Scalar_Storage_Order => System.High_Order_First"),
+         "record" & ASCII.LF & Raw (Rep) & "   end record",
+         Raw (Key) & Raw (Rep),
+         S);
       return Name;
    end Declare_Register_Type;
 
@@ -906,27 +1022,43 @@ package body Generator is
                              and then R.Size in 8 | 16 | 32 | 64
                            then "Volatile_Full_Access"
                            else "Volatile");
+
+                        function Of_Kind (Name : String) return String
+                        is ("new " & Name & " with " & Full);
+
+                        function Of_Element (Name : String) return String
+                        is ("array (0 .. "
+                            & Image (R.Count - 1)
+                            & ") of "
+                            & Name
+                            & " with Component_Size => "
+                            & Image (R.Size));
+
+                        procedure Add (Name, Definition, Key : String);
+
+                        procedure Add (Name, Definition, Key : String) is
+                           Shared : Boolean;
+                        begin
+                           Share (Name, Key, S, Shared);
+                           if not Shared then
+                              Put
+                                (S.Decls,
+                                 "   type "
+                                 & Name
+                                 & " is "
+                                 & Definition
+                                 & ";");
+                           end if;
+                        end Add;
                      begin
-                        Put
-                          (S.Decls,
-                           "   type "
-                           & Element
-                           & " is new "
-                           & Kind
-                           & " with "
-                           & Full
-                           & ";");
-                        Put
-                          (S.Decls,
-                           "   type "
-                           & Many
-                           & " is array (0 .. "
-                           & Image (R.Count - 1)
-                           & ") of "
-                           & Element
-                           & " with Component_Size => "
-                           & Image (R.Size)
-                           & ";");
+                        Add
+                          (Element,
+                           Of_Kind (Kind),
+                           Of_Kind (Type_Of (Kind, S)));
+                        Add
+                          (Many,
+                           Of_Element (Element),
+                           Of_Element (Type_Of (Element, S)));
                         Put (S.Decls, "");
                         Declare_Object
                           (Objects, R, Label, Many, Address, Everywhere, 1);

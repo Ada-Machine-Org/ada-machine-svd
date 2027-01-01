@@ -53,6 +53,13 @@ of 24, 40, 48 or 56 bits do not compile.
   every runtime. The child `Interrupts` has all interrupts of the chip with the names of the manufacturer.
   A peripheral without registers has no package, so its interrupts are only there.
   An interrupt is not inherited with `derivedFrom`, and one that several peripherals share must be in each of them.
+- **Registers and fields of the same kind share one type.** If two equal types of a package have names that differ only
+  in numbers, the second one is a subtype: `subtype CHANNEL7_CHCTRLA_Register is CHANNEL0_CHCTRLA_Register;`. So one
+  procedure is for all channels of a DMA controller, or for all pins of a port. See [below](#one-procedure-for-all-channels).
+- **Other equal types are derived:** `type CR2_Register is new CR1_Register;`. Each is a type of its own, so a value of
+  one is not taken for the other by mistake. To assign one to the other, convert it.
+  Types are equal if they have the same components with the same types, values after a reset and comments, or the same
+  values with the same names.
 - **A field is an enumeration only if all its values have names.** Otherwise it is a number with
   constants: hardware may return a value without a name, and that must not be invalid.
   A value with bits that don't matter, such as `0b1xx`, gives a constant for the lowest one.
@@ -66,6 +73,34 @@ of 24, 40, 48 or 56 bits do not compile.
 
 GNATprove warns for each object that its address is "imprecisely supported": it can't see that
 no other object is at the same place. The packages do not hide that.
+
+### One procedure for all channels
+
+A register is volatile, and SPARK does not allow it as a parameter of a type that is not. So the parameter is a value,
+and the caller reads and writes the register:
+
+```ada
+procedure Enable (Value : in out CHANNEL0_CHCTRLA_Register) is
+begin
+   Value.ENABLE := True;
+end Enable;
+```
+
+```ada
+Value : CHANNEL7_CHCTRLA_Register := CHANNEL7_CHCTRLA;
+...
+Enable (Value);
+CHANNEL7_CHCTRLA := Value;
+```
+
+An element of an array has a volatile type, so it can be the parameter. Arrays that differ only in the number of their
+name have the same type of element, and if they are equally long, they are of one type:
+
+```ada
+procedure Pull (Pin : in out GROUP0_PINCFG_Element);
+...
+Pull (GROUP1_PINCFG (4));
+```
 
 ## Registers for a runtime
 
@@ -122,7 +157,8 @@ This makes the packages of each chip, compiles them with all warnings as errors,
 the SVD, which `tests/check_pac.py` reads without the code of the generator: name, address, size, reset
 value and access of every register, bits, names and access of every field, and the interrupts of the chip and
 of each peripheral. It does not compare the names of values. `tests/cases.svd` has what few chips need, with the packages that must
-come out, and `tests/errors.py` puts mistakes into it. After a change that is meant to change the
+come out. `tests/twins.adb` uses equal types of one package, and `tests/errors.py` puts mistakes into the
+SVD. After a change that is meant to change the
 packages:
 
 ```bash

@@ -13,11 +13,9 @@ is
    type F_Field is (A, B, C, D) with Size => 2;
    for F_Field use (A => 0, B => 1, C => 2, D => 3);
 
-   type OTHER_NOTATION_Field is (A, B, C, D) with Size => 2;
-   for OTHER_NOTATION_Field use (A => 0, B => 1, C => 2, D => 3);
+   type OTHER_NOTATION_Field is new F_Field;
 
-   type THIRD_NOTATION_Field is (A, B, C, D) with Size => 2;
-   for THIRD_NOTATION_Field use (A => 0, B => 1, C => 2, D => 3);
+   type THIRD_NOTATION_Field is new F_Field;
 
    type R0_Register is record
       F              : F_Field := F_Field'Enum_Val (16#0#);
@@ -43,11 +41,9 @@ is
    type R1_Register_F_Field is (K, L, M, N) with Size => 2;
    for R1_Register_F_Field use (K => 0, L => 1, M => 2, N => 3);
 
-   type G_Field is (K, L, M, N) with Size => 2;
-   for G_Field use (K => 0, L => 1, M => 2, N => 3);
+   type G_Field is new R1_Register_F_Field;
 
-   type H_Field is (K, L, M, N) with Size => 2;
-   for H_Field use (K => 0, L => 1, M => 2, N => 3);
+   type H_Field is new R1_Register_F_Field;
 
    type R1_Register is record
       F          : R1_Register_F_Field := R1_Register_F_Field'Enum_Val (16#0#);
@@ -99,215 +95,17 @@ is
        Reserved_24 at 0 range 24 .. 31;
      end record;
 
-   type SB_Register is record
-      PIN0        : Bits_2 := 16#0#;
-      --  Of pin 0
-      PIN1        : Bits_2 := 16#0#;
-      --  Of pin 1
-      PIN2        : Bits_2 := 16#0#;
-      --  Of pin 2
-      PIN3        : Bits_2 := 16#0#;
-      --  Of pin 3
-      Reserved_8  : Bits_8 := 16#0#;
-      POUT0       : Bits_2 := 16#0#;
-      --  Of pin 0
-      POUT1       : Bits_2 := 16#0#;
-      --  Of pin 1
-      POUT2       : Bits_2 := 16#0#;
-      --  Of pin 2
-      POUT3       : Bits_2 := 16#0#;
-      --  Of pin 3
-      Reserved_24 : Bits_8 := 16#0#;
-   end record
-   with Object_Size => 32, Size => 32, Bit_Order => System.Low_Order_First;
-   for SB_Register use
-     record
-       PIN0        at 0 range 0 .. 1;
-       PIN1        at 0 range 2 .. 3;
-       PIN2        at 0 range 4 .. 5;
-       PIN3        at 0 range 6 .. 7;
-       Reserved_8  at 0 range 8 .. 15;
-       POUT0       at 0 range 16 .. 17;
-       POUT1       at 0 range 18 .. 19;
-       POUT2       at 0 range 20 .. 21;
-       POUT3       at 0 range 22 .. 23;
-       Reserved_24 at 0 range 24 .. 31;
-     end record;
+   type SB_Register is new SA_Register;
 
-   type U0_Register is record
-      PIN0        : Bits_2 := 16#0#;
-      --  Of pin 0
-      PIN1        : Bits_2 := 16#0#;
-      --  Of pin 1
-      PIN2        : Bits_2 := 16#0#;
-      --  Of pin 2
-      PIN3        : Bits_2 := 16#0#;
-      --  Of pin 3
-      Reserved_8  : Bits_8 := 16#0#;
-      POUT0       : Bits_2 := 16#0#;
-      --  Of pin 0
-      POUT1       : Bits_2 := 16#0#;
-      --  Of pin 1
-      POUT2       : Bits_2 := 16#0#;
-      --  Of pin 2
-      POUT3       : Bits_2 := 16#0#;
-      --  Of pin 3
-      Reserved_24 : Bits_8 := 16#0#;
-   end record
-   with Object_Size => 32, Size => 32, Bit_Order => System.Low_Order_First;
-   for U0_Register use
-     record
-       PIN0        at 0 range 0 .. 1;
-       PIN1        at 0 range 2 .. 3;
-       PIN2        at 0 range 4 .. 5;
-       PIN3        at 0 range 6 .. 7;
-       Reserved_8  at 0 range 8 .. 15;
-       POUT0       at 0 range 16 .. 17;
-       POUT1       at 0 range 18 .. 19;
-       POUT2       at 0 range 20 .. 21;
-       POUT3       at 0 range 22 .. 23;
-       Reserved_24 at 0 range 24 .. 31;
-     end record;
+   type U0_Register is new SA_Register;
 
-   type U1_Register is record
-      PIN0        : Bits_2 := 16#0#;
-      --  Of pin 0
-      PIN1        : Bits_2 := 16#0#;
-      --  Of pin 1
-      PIN2        : Bits_2 := 16#0#;
-      --  Of pin 2
-      PIN3        : Bits_2 := 16#0#;
-      --  Of pin 3
-      Reserved_8  : Bits_8 := 16#0#;
-      POUT0       : Bits_2 := 16#0#;
-      --  Of pin 0
-      POUT1       : Bits_2 := 16#0#;
-      --  Of pin 1
-      POUT2       : Bits_2 := 16#0#;
-      --  Of pin 2
-      POUT3       : Bits_2 := 16#0#;
-      --  Of pin 3
-      Reserved_24 : Bits_8 := 16#0#;
-   end record
-   with Object_Size => 32, Size => 32, Bit_Order => System.Low_Order_First;
-   for U1_Register use
-     record
-       PIN0        at 0 range 0 .. 1;
-       PIN1        at 0 range 2 .. 3;
-       PIN2        at 0 range 4 .. 5;
-       PIN3        at 0 range 6 .. 7;
-       Reserved_8  at 0 range 8 .. 15;
-       POUT0       at 0 range 16 .. 17;
-       POUT1       at 0 range 18 .. 19;
-       POUT2       at 0 range 20 .. 21;
-       POUT3       at 0 range 22 .. 23;
-       Reserved_24 at 0 range 24 .. 31;
-     end record;
+   subtype U1_Register is U0_Register;
 
-   type TA_Register is record
-      PIN0        : Bits_2 := 16#0#;
-      --  Of pin 0
-      PIN1        : Bits_2 := 16#0#;
-      --  Of pin 1
-      PIN2        : Bits_2 := 16#0#;
-      --  Of pin 2
-      PIN3        : Bits_2 := 16#0#;
-      --  Of pin 3
-      Reserved_8  : Bits_8 := 16#0#;
-      POUT0       : Bits_2 := 16#0#;
-      --  Of pin 0
-      POUT1       : Bits_2 := 16#0#;
-      --  Of pin 1
-      POUT2       : Bits_2 := 16#0#;
-      --  Of pin 2
-      POUT3       : Bits_2 := 16#0#;
-      --  Of pin 3
-      Reserved_24 : Bits_8 := 16#0#;
-   end record
-   with Object_Size => 32, Size => 32, Bit_Order => System.Low_Order_First;
-   for TA_Register use
-     record
-       PIN0        at 0 range 0 .. 1;
-       PIN1        at 0 range 2 .. 3;
-       PIN2        at 0 range 4 .. 5;
-       PIN3        at 0 range 6 .. 7;
-       Reserved_8  at 0 range 8 .. 15;
-       POUT0       at 0 range 16 .. 17;
-       POUT1       at 0 range 18 .. 19;
-       POUT2       at 0 range 20 .. 21;
-       POUT3       at 0 range 22 .. 23;
-       Reserved_24 at 0 range 24 .. 31;
-     end record;
+   type TA_Register is new SA_Register;
 
-   type TB_Register is record
-      PIN0        : Bits_2 := 16#0#;
-      --  Of pin 0
-      PIN1        : Bits_2 := 16#0#;
-      --  Of pin 1
-      PIN2        : Bits_2 := 16#0#;
-      --  Of pin 2
-      PIN3        : Bits_2 := 16#0#;
-      --  Of pin 3
-      Reserved_8  : Bits_8 := 16#0#;
-      POUT0       : Bits_2 := 16#0#;
-      --  Of pin 0
-      POUT1       : Bits_2 := 16#0#;
-      --  Of pin 1
-      POUT2       : Bits_2 := 16#0#;
-      --  Of pin 2
-      POUT3       : Bits_2 := 16#0#;
-      --  Of pin 3
-      Reserved_24 : Bits_8 := 16#0#;
-   end record
-   with Object_Size => 32, Size => 32, Bit_Order => System.Low_Order_First;
-   for TB_Register use
-     record
-       PIN0        at 0 range 0 .. 1;
-       PIN1        at 0 range 2 .. 3;
-       PIN2        at 0 range 4 .. 5;
-       PIN3        at 0 range 6 .. 7;
-       Reserved_8  at 0 range 8 .. 15;
-       POUT0       at 0 range 16 .. 17;
-       POUT1       at 0 range 18 .. 19;
-       POUT2       at 0 range 20 .. 21;
-       POUT3       at 0 range 22 .. 23;
-       Reserved_24 at 0 range 24 .. 31;
-     end record;
+   type TB_Register is new SA_Register;
 
-   type ONE_Register is record
-      PIN0        : Bits_2 := 16#0#;
-      --  Of pin 0
-      PIN1        : Bits_2 := 16#0#;
-      --  Of pin 1
-      PIN2        : Bits_2 := 16#0#;
-      --  Of pin 2
-      PIN3        : Bits_2 := 16#0#;
-      --  Of pin 3
-      Reserved_8  : Bits_8 := 16#0#;
-      POUT0       : Bits_2 := 16#0#;
-      --  Of pin 0
-      POUT1       : Bits_2 := 16#0#;
-      --  Of pin 1
-      POUT2       : Bits_2 := 16#0#;
-      --  Of pin 2
-      POUT3       : Bits_2 := 16#0#;
-      --  Of pin 3
-      Reserved_24 : Bits_8 := 16#0#;
-   end record
-   with Object_Size => 32, Size => 32, Bit_Order => System.Low_Order_First;
-   for ONE_Register use
-     record
-       PIN0        at 0 range 0 .. 1;
-       PIN1        at 0 range 2 .. 3;
-       PIN2        at 0 range 4 .. 5;
-       PIN3        at 0 range 6 .. 7;
-       Reserved_8  at 0 range 8 .. 15;
-       POUT0       at 0 range 16 .. 17;
-       POUT1       at 0 range 18 .. 19;
-       POUT2       at 0 range 20 .. 21;
-       POUT3       at 0 range 22 .. 23;
-       Reserved_24 at 0 range 24 .. 31;
-     end record;
+   type ONE_Register is new SA_Register;
 
    type MANY_Element is new Bits_32 with Volatile_Full_Access;
    type MANY_Array is array (0 .. 3) of MANY_Element with Component_Size => 32;

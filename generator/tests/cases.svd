@@ -106,6 +106,25 @@
         <field><name>TYPE</name><bitRange>[0:0]</bitRange><enumeratedValues><enumeratedValue><name>REAL</name><value>0</value></enumeratedValue><enumeratedValue><name>INTEGER</name><value>1</value></enumeratedValue></enumeratedValues></field></fields></register></registers></peripheral>
     <peripheral derivedFrom="PAIR0"><name>PAIR1</name><baseAddress>0x4000C100</baseAddress>
       <interrupt><name>PAIR1_10</name><value>19</value></interrupt></peripheral>
+    <peripheral><name>TWINS</name><description>Types that are equal, and some that are only nearly</description><baseAddress>0x4000D000</baseAddress>
+      <registers><register><name>FIRST</name><addressOffset>0</addressOffset><resetValue>1</resetValue><fields>
+          <field><name>MODE</name><description>How</description><bitRange>[0:0]</bitRange><enumeratedValues><enumeratedValue><name>OFF</name><description>Off</description><value>0</value></enumeratedValue><enumeratedValue><name>ON</name><description>On</description><value>1</value></enumeratedValue></enumeratedValues></field></fields></register>
+        <register derivedFrom="FIRST"><name>EQUAL</name><addressOffset>4</addressOffset></register>
+        <register derivedFrom="FIRST"><dim>2</dim><dimIncrement>4</dimIncrement><name>SEVERAL[%s]</name><addressOffset>8</addressOffset></register>
+        <register derivedFrom="FIRST"><name>OTHER_RESET</name><addressOffset>0x10</addressOffset><resetValue>0</resetValue></register>
+        <register><name>OTHER_FIELD</name><addressOffset>0x14</addressOffset><resetValue>1</resetValue><fields>
+          <field><name>SPEED</name><description>How</description><bitRange>[0:0]</bitRange><enumeratedValues><enumeratedValue><name>OFF</name><description>Off</description><value>0</value></enumeratedValue><enumeratedValue><name>ON</name><description>On</description><value>1</value></enumeratedValue></enumeratedValues></field></fields></register>
+        <register><name>OTHER_TEXT</name><addressOffset>0x18</addressOffset><resetValue>1</resetValue><fields>
+          <field><name>CLOCK</name><description>How</description><bitRange>[0:0]</bitRange><enumeratedValues><enumeratedValue><name>OFF</name><description>Stands still</description><value>0</value></enumeratedValue><enumeratedValue><name>ON</name><description>On</description><value>1</value></enumeratedValue></enumeratedValues></field></fields></register>
+        <register><dim>2</dim><dimIncrement>4</dimIncrement><name>CHANNEL%s_CTRL</name><description>Of a channel: the number makes no difference</description><addressOffset>0x20</addressOffset><resetValue>0x12</resetValue><fields>
+          <field><dim>2</dim><dimIncrement>1</dimIncrement><name>PIN%s</name><bitRange>[0:0]</bitRange><enumeratedValues><enumeratedValue><name>LOW</name><value>0</value></enumeratedValue><enumeratedValue><name>HIGH</name><value>1</value></enumeratedValue></enumeratedValues></field>
+          <field><dim>2</dim><dimIncrement>2</dimIncrement><name>SOURCE%s</name><bitRange>[3:2]</bitRange><enumeratedValues><enumeratedValue><name>NONE</name><value>0</value></enumeratedValue><enumeratedValue><name>CLOCK</name><value>1</value></enumeratedValue></enumeratedValues></field></fields></register>
+        <register derivedFrom="CHANNEL%s_CTRL"><name>CHANNEL2_CTRL</name><addressOffset>0x2C</addressOffset><resetValue>0</resetValue></register>
+        <register derivedFrom="CHANNEL%s_CTRL"><dim>2</dim><dimIncrement>4</dimIncrement><name>COPY%s</name><addressOffset>0x30</addressOffset></register>
+        <register derivedFrom="FIRST"><dim>2</dim><dimIncrement>4</dimIncrement><name>GROUP0_PINS[%s]</name><addressOffset>0x40</addressOffset></register>
+        <register derivedFrom="FIRST"><dim>2</dim><dimIncrement>4</dimIncrement><name>GROUP1_PINS[%s]</name><addressOffset>0x48</addressOffset></register>
+        <register derivedFrom="FIRST"><dim>5</dim><dimIncrement>4</dimIncrement><name>GROUP2_PINS[%s]</name><addressOffset>0x50</addressOffset></register>
+      </registers></peripheral>
     <peripheral><name>VIRTUAL</name><description>It has no registers</description><baseAddress>0</baseAddress>
       <interrupt><name>LONELY</name><value>15</value></interrupt></peripheral>
   </peripherals>

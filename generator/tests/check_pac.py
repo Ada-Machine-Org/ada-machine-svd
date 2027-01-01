@@ -206,6 +206,11 @@ def said(text):
     return re.sub(r'\s+', ' ', re.sub(r'^ *-- ', '', text, flags=re.M))
 
 
+def equal(text):
+    """(name, the type that it is equal to): a subtype of it, or derived from it"""
+    return re.findall(r'type (\w+) is (?:new )?(\w+);', text)
+
+
 def records(text):
     """Name -> size, and fields with their bits and defaults"""
     result = {}
@@ -224,6 +229,9 @@ def records(text):
             fields.append((low, high, n.lower(), comments[int(c)] if c else '', bool(gap)))
         assert not place
         result[m[1]] = size, sorted(fields), reset
+    for n, first in equal(text):
+        if first in result:
+            result[n] = result[first]
     return result
 
 
@@ -238,6 +246,9 @@ def types(text):
     for n, literals, size in re.findall(r'type (\w+) is \(([^)]*)\) with Size => (\d+);', text):
         assert literals.count(',') + 1 == 2 ** int(size), n
         result[n] = int(size)
+    for n, first in equal(text):
+        if first in result:
+            result[n] = result[first]
     for n, bits in result.items():
         assert not re.fullmatch(r'Bits_\d+', n) or n == f'Bits_{bits}', n
     return result
@@ -269,6 +280,10 @@ for t in texts.values():
     element = {n: (b, a) for n, b, a in re.findall(r'type (\w+) is new (\w+) with (\w+);', t)}
     array = {n: (int(c) + 1, e, int(s)) for n, c, e, s in re.findall(
         r'type (\w+) is array \(0 \.\. (\d+)\) of (\w+) with Component_Size => (\d+);', t)}
+    for n, first in equal(t):
+        for known in element, array:
+            if first in known:
+                known[n] = known[first]
     bases, actual = [], {}
     for n, x, more in re.findall(r'package (\w+) is new Instance \((?:Base => )?(16#[0-9A-F_]+#)(.*?)\);', t):
         bases.append((n.lower(), hexadecimal(x)))
