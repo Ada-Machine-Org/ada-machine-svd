@@ -6,9 +6,10 @@
 
 Downloads the files in FAMILY/sources.json into .cache/, checks their SHA-256, and
 writes FAMILY/peripherals/ and FAMILY/devices/. For the STM32, that is the
-repository of stm32-rs, which has the SVDs of ST and corrections of them, and for the
-SAMDs the packs of Microchip, which are zips. With --check, writes nothing. It
-says whether the files are what the vendor gives, and whether svdtools makes
+repository of stm32-rs, which has the SVDs of ST and corrections of them, for the
+SAMDs the packs of Microchip, which are zips, and for the PolarFire SoC that of
+ada_mpfs, which has the same kind of YAML as stm32-rs. With --check, writes nothing.
+It says whether the files are what the vendor gives, and whether svdtools makes
 exactly the registers, fields, values and interrupts of the vendor from them.
 FAMILY/patches/ is made by hand and stays as it is. A family without SVDs of a
 vendor is made by hand, and this does nothing to it.
@@ -33,6 +34,7 @@ fragments:
 - A derived peripheral has no address block if it is that of the other one.
 - A peripheral has a groupName. If there is none, it is the name without the
   number at its end, and that of a derived peripheral is that of the other one.
+- A peripheral has an address block. If there is none, it ends with the last register.
 - The peripherals in "without" of sources.json, for a family or a device, are left out. The core peripherals of a
   Cortex-M are the same for every vendor, and a family of their own describes them.
 - From the packs of Microchip: modifiedWriteValues of a register is at its fields, and if it
@@ -169,7 +171,19 @@ def convert(root):
             re.sub(r'^([A-Z]+\d?[A-Z]+)\d$', r'\1', name)
         if p.find('groupName') is None:
             fragments.ET.SubElement(p, 'groupName').text = groups[name]
+    for p, x in fragments.peripherals(root).items():
+        if x['registers'] and not x['block']:
+            add_block(next(e for e in root.iter('peripheral') if e.findtext('name') == p), x['registers'])
     return root
+
+
+def add_block(peripheral, registers):
+    def end(things):
+        return max(x['addressOffset'] + (x['dimIncrement'] or 0) * ((x['dim'] or 1) - 1) +
+                   (end(x['registers']) if x.get('cluster') else x['size'] // 8) for x in things.values())
+    block = fragments.ET.SubElement(peripheral, 'addressBlock')
+    for tag, text in ('offset', '0x0'), ('size', hex(end(registers))), ('usage', 'registers'):
+        fragments.ET.SubElement(block, tag).text = text
 
 
 PARTS = 'peripheral', 'cluster', 'register', 'field', 'enumeratedValues'
@@ -317,6 +331,12 @@ def leave_out(names, devices):
             r.find('peripherals').remove(p)
 
 
+def merged(entry):
+    """device -> what svdtools makes from the file for it in a repository"""
+    path = vendor.checkout(entry)
+    return {d: svd.svdtools_patch(f'{path}/{f}') for d, f in entry['devices'].items()}
+
+
 def main():
     a = argparse.ArgumentParser(description=__doc__.split('\n')[0])
     a.add_argument('--check', action='store_true')
@@ -325,13 +345,15 @@ def main():
     bad = 0
     for family in a.family:
         sources = vendor.sources(family)
-        if not sources.keys() & {'svd', 'packs', 'stm32-rs'}:
+        if not sources.keys() & {'svd', 'packs', 'stm32-rs', 'ada-mpfs'}:
             print(f'{family}: by hand, nothing to import')
             continue
         entries = {e['device']: e for e in sources.get('svd', ())}
         found = {d: fragments.read(io.BytesIO(vendor.download(e))) for d, e in entries.items()}
         if 'stm32-rs' in sources:
             found.update(stm32_rs(sources['stm32-rs']))
+        if 'ada-mpfs' in sources:
+            found.update(merged(sources['ada-mpfs']))
         for e in sources.get('packs', ()):
             found.update(pack(e))
         leave_out(sources.get('without', ()), found)

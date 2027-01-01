@@ -1,0 +1,27 @@
+# SPDX-License-Identifier: CC-BY-4.0
+# source: polarfire-soc/platform 8d52d59d, mpfs_hal/common/mss_sysreg.h. SGMII, bit 30 of SOFT_RESET_CR, and
+#   MSSIO_BANK#_CFG_CR are not in the SVD.
+# status: unverified
+# owner: Ada-Machine-Org
+# devices: mpfs
+SYSREG:
+  SOFT_RESET_CR:
+    _add:
+      SGMII: {description: Reset to Corner SGMII block, bitOffset: 30, bitWidth: 1, access: read-write}
+  _add:
+    MSSIO_BANK4_CFG_CR:
+      description: Configures the MSSIO block
+      addressOffset: 0x230
+      size: 32
+      fields:
+        VS: {description: Sets the voltage controls, bitOffset: 12, bitWidth: 4}
+        BANK_NCODE: {description: Sets the NCODE value, bitOffset: 6, bitWidth: 6}
+        BANK_PCODE: {description: Sets the PCODE value, bitOffset: 0, bitWidth: 6}
+    MSSIO_BANK2_CFG_CR:
+      description: Configures the MSSIO block
+      addressOffset: 0x250
+      size: 32
+      fields:
+        VS: {description: Sets the voltage controls, bitOffset: 12, bitWidth: 4}
+        BANK_NCODE: {description: Sets the NCODE value, bitOffset: 6, bitWidth: 6}
+        BANK_PCODE: {description: Sets the PCODE value, bitOffset: 0, bitWidth: 6}

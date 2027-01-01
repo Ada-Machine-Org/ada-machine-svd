@@ -1,0 +1,18 @@
+# SPDX-License-Identifier: CC-BY-4.0
+# Made by tools/import_svd.py. Do not edit: corrections go into patches/.
+_add:
+  SCB_MAILBOX:
+    description: "0x800-0x7FC for MBOX"
+    addressOffset: 0x0
+    resetValue: 0x0
+    fields:
+      MBOX: {bitOffset: 0, bitWidth: 32, access: read-write}
+  MBOX%s:
+    dim: 512
+    dimIncrement: 0x4
+    dimIndex: "0-511"
+    description: "Mailbox of the system services (512 words, accessed in words): the data of a service goes in and the response comes back. The mailbox offset of a service is counted in words, and the last valid offset is 511. The system controller reports the ECC status of a mailbox read in the response of the service (0: no error, 1: one bit corrected, 2: two bits wrong)."
+    addressOffset: 0x0
+    resetValue: 0x0
+    fields:
+      MBOX: {description: Mailbox word, bitOffset: 0, bitWidth: 32, access: read-write}

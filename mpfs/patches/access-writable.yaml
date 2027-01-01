@@ -1,0 +1,23 @@
+# SPDX-License-Identifier: CC-BY-4.0
+# source: The descriptions in the SVD itself, and the drivers of polarfire-soc/platform 8d52d59d:
+#   drivers/mss/mss_gpio/mss_gpio.c writes GPIO_SET_BITS and GPIO_CLR_BITS, drivers/mss/mss_spi/mss_spi.c TX_DATA,
+#   drivers/mss/mss_qspi/mss_qspi.c TXDATAX4. For US_DATA see US_INT_STS.EMPTY: there is space to write a message
+#   through it. Each of these registers is read-only in the SVD, its field read-write.
+# status: unverified
+# owner: Ada-Machine-Org
+# devices: mpfs
+GPIO_IOBANK0_LO:
+  _modify:
+    "SET_BITS,CLEAR_BITS": {access: read-write}
+SPI_A_LO:
+  _modify:
+    TX_DATA: {access: read-write}
+QSPIXIP:
+  _modify:
+    X4TransmitData: {access: read-write}
+QSPIXIP_SCB:
+  _modify:
+    X4TRANSMITDATA: {access: read-write}
+TRACE:
+  _modify:
+    US_DATA: {access: read-write}

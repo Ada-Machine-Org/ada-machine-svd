@@ -1,0 +1,14 @@
+# SPDX-License-Identifier: CC-BY-4.0
+# Made by tools/import_svd.py. Do not edit: corrections go into patches/.
+_add:
+  MSIP%s:
+    dim: 5
+    dimIncrement: 0x4
+    dimIndex: "0-4"
+    description: "Machine-mode software interrupt pending, one register per hart (the array index is the hart ID)"
+    addressOffset: 0x0
+    resetValue: 0x0
+    fields:
+      MSIP: {description: Writing 1 raises the software interrupt of the hart, bitOffset: 0, bitWidth: 1}
+  MTIMECMP%s: {dim: 5, dimIncrement: 0x8, dimIndex: "0-4", description: "Timer compare value, one register per hart (the array index is the hart ID); the timer interrupt of a hart is pending while MTIME >= its MTIMECMP", addressOffset: 0x4000, size: 64}
+  MTIME: {description: "Machine-mode timer, counting at the RTC clock rate once it runs. In boot mode 0 after a power cycle it reads 0 and does not count, also with the RTC clock enabled (RTC_CLOCK_CR, SUBBLK_CLOCK_CR). It counts (about 1 MHz) once the reference clock receiver is configured (RTC_CLOCK_CR period 125, IOSCBCFG.TIMER, SYSREG.DFIAPB_CR 1, SCB_REGS.MSSIO_CONTROL_CR 0x3800 and CFG_DDR_SGMII_PHY.CLK_CNTL 0xF00050CC, see N32). The MSS PLL and the clock switch are not needed", addressOffset: 0xbff8, size: 64}

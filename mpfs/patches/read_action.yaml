@@ -1,0 +1,123 @@
+# SPDX-License-Identifier: CC-BY-4.0
+# source: The descriptions in the SVD itself: "Cleared on read" and the like. For the counters of GEM it is that
+#   of octets_txed_bottom: "These registers reset to zero on a read". For ECC_*_COUNT of the cache: "Reading it
+#   clears the interrupt signal of the error". AXI_RDATA, DS_DATA, DS_EVT and VCON_CHAN#_*DATA are the ends of FIFOs,
+#   and TIM64VALUEL stores the upper half of the timer. The SVD has no readAction for them, so a debugger or SPARK
+#   could take a read for one without effect. INT_Q#_STATUS of GEM is like int_status, but its text says nothing:
+#   in polarfire-soc/platform 8d52d59d, drivers/mss/mss_ethernet_mac/mss_ethernet_mac.c has one handler for all,
+#   and says that the bits "can be clear on read if the GEM is configured that way".
+# status: unverified
+# owner: Ada-Machine-Org
+# devices: mpfs
+MMUART0_LO:
+  IIR:
+    _modify:
+      IIR: {readAction: modifyExternal}
+  IIM:
+    _modify:
+      "LINSI,LINBI": {readAction: clear}
+  LSR:
+    _modify:
+      "FIER,BI,FE,PE,OE": {readAction: clear}
+  MSR:
+    _modify:
+      "DDSR,DCTS": {readAction: clear}
+MSTIMER_LO:
+  TIM64VALUEL:
+    _modify:
+      TIM64VALUEL: {readAction: modifyExternal}
+SCB_REGS:
+  AXI_RDATA:
+    _modify:
+      DATA: {readAction: modifyExternal}
+SCB_REGS_SCB:
+  AXI_RDATA:
+    _modify:
+      DATA: {readAction: modifyExternal}
+TRACE:
+  DS_DATA:
+    _modify:
+      DATA: {readAction: modifyExternal}
+  DS_EVT:
+    _modify:
+      "*": {readAction: modifyExternal}
+  "VCON_CHAN?_DATA":
+    _modify:
+      DATA: {readAction: modifyExternal}
+  "VCON_CHAN?_BURSTDATA":
+    _modify:
+      BURSTDATA: {readAction: modifyExternal}
+DDR_CSR_APB:
+  INIT_ACK:
+    _modify:
+      INIT_ACK: {readAction: clear}
+  MT_ERROR_STS:
+    _modify:
+      MT_ERROR_STS: {readAction: clear}
+  STAT_CA_PARITY_ERROR:
+    _modify:
+      STAT_CA_PARITY_ERROR: {readAction: clear}
+  STAT_INT_ECC_1BIT_THRESH:
+    _modify:
+      STAT_INT_ECC_1BIT_THRESH: {readAction: clear}
+GEM_A_LO:
+  "*_txed*,*_rxed*,*_collisions,*_errors,*_overruns,*_underruns,*_jabbers,*undersize_frames,*excessive_rx_length,*deferred_frames,*auto_flushed_pkts,*rx_lpi,*tx_lpi":
+    _modify:
+      COUNT: {readAction: clear}
+  "*x_lpi_time":
+    _modify:
+      LPI_TIME: {readAction: clear}
+  "*frer_statistics_?_a":
+    _modify:
+      "LATENT_ERRORS,VEC_REC_ROGUE": {readAction: clear}
+  "*frer_statistics_?_b":
+    _modify:
+      "OUT_OF_ORDER,SEQRST_COUNT": {readAction: clear}
+  "*scr2_rate_status":
+    _modify:
+      "SCR2_?_EXCESS_RATE": {readAction: clear}
+  mmsl_err_stats:
+    _modify:
+      "*_COUNT": {readAction: clear}
+  "mmsl_*_count*":
+    _modify:
+      "*_COUNT*": {readAction: clear}
+  "int_status,emac_int_status":
+    _modify:
+      TSU_SECONDS_REGISTER_INCREMENT: {readAction: clear}
+      PTP_PDELAY_RESP_FRAME_TRANSMITTED: {readAction: clear}
+      PTP_PDELAY_REQ_FRAME_TRANSMITTED: {readAction: clear}
+      PTP_PDELAY_RESP_FRAME_RECEIVED: {readAction: clear}
+      PTP_PDELAY_REQ_FRAME_RECEIVED: {readAction: clear}
+      PTP_SYNC_FRAME_TRANSMITTED: {readAction: clear}
+      PTP_DELAY_REQ_FRAME_TRANSMITTED: {readAction: clear}
+      PTP_SYNC_FRAME_RECEIVED: {readAction: clear}
+      PTP_DELAY_REQ_FRAME_RECEIVED: {readAction: clear}
+      PCS_LINK_PARTNER_PAGE_RECEIVED: {readAction: clear}
+      PCS_AUTO_NEGOTIATION_COMPLETE: {readAction: clear}
+      EXTERNAL_INTERRUPT: {readAction: clear}
+      PAUSE_FRAME_TRANSMITTED: {readAction: clear}
+      PAUSE_TIME_ELAPSED: {readAction: clear}
+      PAUSE_FRAME_WITH_NON_ZERO_PAUSE_QUANTUM_RECEIVED: {readAction: clear}
+      RESP_NOT_OK: {readAction: clear}
+      RECEIVE_OVERRUN: {readAction: clear}
+      LINK_CHANGE: {readAction: clear}
+      TRANSMIT_COMPLETE: {readAction: clear}
+      AMBA_ERROR: {readAction: clear}
+      RETRY_LIMIT_EXCEEDED_OR_LATE_COLLISION: {readAction: clear}
+      TRANSMIT_UNDER_RUN: {readAction: clear}
+      TX_USED_BIT_READ: {readAction: clear}
+      RX_USED_BIT_READ: {readAction: clear}
+      RECEIVE_COMPLETE: {readAction: clear}
+      MANAGEMENT_FRAME_SENT: {readAction: clear}
+  "int_q?_status":
+    _modify:
+      "RESP_NOT_OK,TRANSMIT_COMPLETE,AMBA_ERROR,RETRY_LIMIT_EXCEEDED_OR_LATE_COLLISION": {readAction: clear}
+      "RX_USED_BIT_READ,RECEIVE_COMPLETE": {readAction: clear}
+  mmsl_int_status:
+    _modify:
+      "*_ERR": {readAction: clear}
+L2_CACHE:
+  "ECC_*_COUNT":
+    _modify:
+      COUNT: {readAction: modifyExternal}

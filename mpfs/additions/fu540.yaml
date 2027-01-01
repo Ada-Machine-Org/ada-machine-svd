@@ -1,0 +1,415 @@
+# SPDX-License-Identifier: CC-BY-4.0 AND Apache-2.0
+# source: CLINT, PLIC and PDMA are the same blocks as in the PolarFire SoC, so they have its fragments (CC-BY-4.0).
+#   Addresses, the 53 sources, the nine contexts and the interrupts are those of core.dts in freedom-e-sdk 4518a22c.
+#   SiFive's design.svd has other contexts for the PLIC, and no DMA. Linux adc21867 has the interrupt of I2C
+#   (fu540-c000.dtsi), and what the interrupts of the L2 cache and of the DMA mean (sifive_ccache.c, sf-pdma.c).
+# source: UART, PWM, QSPI and GPIO are from design.svd in freedom-e-sdk 4518a22c (Apache-2.0). The drivers of Linux
+#   adc21867 (sifive.c, spi-sifive.c, gpio-sifive.c) show that reading RXDATA takes the byte out of the FIFO, and that
+#   a one written to the *_IP registers of GPIO clears the bit. EXTRADEL and SAMPLEDEL of the SPI are not in the driver,
+#   so they are left out. So are the L2 cache, I2C and the test device of design.svd.
+# status: unverified
+# owner: Ada-Machine-Org
+_svd: ../device.svd
+_modify:
+  vendor: SiFive
+  name: FU540
+  series: Freedom U500
+  version: "0.1"
+  description: "SiFive FU540-C000, one E51 and four U54"
+  licenseText: "Copyright (c) 2026 Manuel Stahl (CLINT, PLIC, PDMA), CC-BY-4.0; Copyright (c) 2019 SiFive Inc. (the others), Apache-2.0. SPDX-License-Identifier: CC-BY-4.0 AND Apache-2.0. Changed: put together from both, see https://github.com/Ada-Machine-Org/ada-machine-svd"
+_add:
+  CLINT: {description: Core-Local Interruptor, groupName: CLINT, baseAddress: 0x2000000, addressBlock: {offset: 0x0, size: 0x10000, usage: registers}}
+  PDMA: {description: Platform DMA engine of the core complex (four channels), groupName: PDMA, baseAddress: 0x3000000, addressBlock: {offset: 0x0, size: 0x4000, usage: registers}}
+  PLIC: {description: Platform-Level Interrupt Controller, groupName: PLIC, baseAddress: 0xc000000, addressBlock: {offset: 0x0, size: 0x4000000, usage: registers}}
+  UART0: {description: Universal Asynchronous Receiver/Transmitter, groupName: UART, baseAddress: 0x10010000, addressBlock: {offset: 0x0, size: 0x1000, usage: registers}}
+  UART1: {description: Universal Asynchronous Receiver/Transmitter, groupName: UART, derivedFrom: UART0, baseAddress: 0x10011000}
+  PWM0: {description: Pulse-Width Modulator, groupName: PWM, baseAddress: 0x10020000, addressBlock: {offset: 0x0, size: 0x1000, usage: registers}}
+  PWM1: {description: Pulse-Width Modulator, groupName: PWM, derivedFrom: PWM0, baseAddress: 0x10021000}
+  QSPI0: {description: Serial Peripheral Interface with flash interface, groupName: QSPI, baseAddress: 0x10040000, addressBlock: {offset: 0x0, size: 0x1000, usage: registers}}
+  QSPI1: {description: Serial Peripheral Interface with flash interface, groupName: QSPI, derivedFrom: QSPI0, baseAddress: 0x10041000}
+  QSPI2: {description: Serial Peripheral Interface, groupName: QSPI, derivedFrom: QSPI0, baseAddress: 0x10050000}
+  GPIO: {description: General Purpose Input/Output, groupName: GPIO, baseAddress: 0x10060000, addressBlock: {offset: 0x0, size: 0x1000, usage: registers}}
+  VIRTUAL:
+    description: Interrupts of peripherals that are not described here
+    groupName: VIRTUAL
+    baseAddress: 0x0
+CLINT:
+  _include:
+    - ../peripherals/clint/msip%s.yaml
+  _add:
+    MTIME: {description: "Machine-mode timer, counting at the rate of the RTC clock"}
+PLIC:
+  _include:
+    - ../peripherals/plic/priority%s.yaml
+  _add:
+    PRIORITY%s: {dim: 53, dimIndex: "1-53", description: "Priority of an interrupt source, one register per source (the array index is the source ID, 1 to 53); 0 disables the source"}
+    PENDING%s: {dim: 2, dimIndex: "0-1"}
+    ENABLE_H0_M%s: {dim: 2, dimIndex: "0-1"}
+    ENABLE_H1_M%s: {dim: 2, dimIndex: "0-1"}
+    ENABLE_H1_S%s: {dim: 2, dimIndex: "0-1"}
+    ENABLE_H2_M%s: {dim: 2, dimIndex: "0-1"}
+    ENABLE_H2_S%s: {dim: 2, dimIndex: "0-1"}
+    ENABLE_H3_M%s: {dim: 2, dimIndex: "0-1"}
+    ENABLE_H3_S%s: {dim: 2, dimIndex: "0-1"}
+    ENABLE_H4_M%s: {dim: 2, dimIndex: "0-1"}
+    ENABLE_H4_S%s: {dim: 2, dimIndex: "0-1"}
+PDMA:
+  _include:
+    - ../peripherals/pdma/control%s.yaml
+  _add:
+    _interrupts:
+      DMA_CH0_DONE: {description: DMA channel 0 done, value: 23}
+      DMA_CH0_ERR: {description: DMA channel 0 error, value: 24}
+      DMA_CH1_DONE: {description: DMA channel 1 done, value: 25}
+      DMA_CH1_ERR: {description: DMA channel 1 error, value: 26}
+      DMA_CH2_DONE: {description: DMA channel 2 done, value: 27}
+      DMA_CH2_ERR: {description: DMA channel 2 error, value: 28}
+      DMA_CH3_DONE: {description: DMA channel 3 done, value: 29}
+      DMA_CH3_ERR: {description: DMA channel 3 error, value: 30}
+UART0:
+  _add:
+    TXDATA:
+      description: Transmit data register
+      addressOffset: 0x0
+      fields:
+        DATA: {description: Transmit data, bitOffset: 0, bitWidth: 8}
+        FULL: {description: Transmit FIFO full, bitOffset: 31, bitWidth: 1, access: read-only}
+    RXDATA:
+      description: Receive data register
+      addressOffset: 0x4
+      access: read-only
+      fields:
+        DATA: {description: Received data, bitOffset: 0, bitWidth: 8, readAction: modifyExternal}
+        EMPTY: {description: Receive FIFO empty, bitOffset: 31, bitWidth: 1}
+    TXCTRL:
+      description: Transmit control register
+      addressOffset: 0x8
+      fields:
+        TXEN: {description: Transmit enable, bitOffset: 0, bitWidth: 1}
+        NSTOP: {description: Number of stop bits, bitOffset: 1, bitWidth: 1}
+        TXCNT: {description: Transmit watermark level, bitOffset: 16, bitWidth: 3}
+    RXCTRL:
+      description: Receive control register
+      addressOffset: 0xc
+      fields:
+        RXEN: {description: Receive enable, bitOffset: 0, bitWidth: 1}
+        RXCNT: {description: Receive watermark level, bitOffset: 16, bitWidth: 3}
+    IE:
+      description: UART interrupt enable
+      addressOffset: 0x10
+      fields:
+        TXWM: {description: Transmit watermark interrupt enable, bitOffset: 0, bitWidth: 1}
+        RXWM: {description: Receive watermark interrupt enable, bitOffset: 1, bitWidth: 1}
+    IP:
+      description: UART interrupt pending
+      access: read-only
+      addressOffset: 0x14
+      fields:
+        TXWM: {description: Transmit watermark interrupt pending, bitOffset: 0, bitWidth: 1}
+        RXWM: {description: Receive watermark interrupt pending, bitOffset: 1, bitWidth: 1}
+    DIV:
+      description: Baud rate divisor
+      addressOffset: 0x18
+      fields:
+        DIV: {description: Baud rate divisor., bitOffset: 0, bitWidth: 16}
+    _interrupts:
+      UART0: {description: UART 0, value: 4}
+UART1:
+  _add:
+    _interrupts:
+      UART1: {description: UART 1, value: 5}
+PWM0:
+  _add:
+    PWMCFG:
+      description: PWM configuration register
+      addressOffset: 0x0
+      fields:
+        PWMSCALE: {description: PWM Counter scale, bitOffset: 0, bitWidth: 4}
+        PWMSTICKY: {description: PWM Sticky - disallow clearing pwmcmpXip bits, bitOffset: 8, bitWidth: 1}
+        PWMZEROCMP: {description: PWM Zero - counter resets to zero after match, bitOffset: 9, bitWidth: 1}
+        PWMDEGLITCH: {description: PWM Deglitch - latch pwmcmpXip within same cycle, bitOffset: 10, bitWidth: 1}
+        PWMENALWAYS: {description: PWM enable always - run continuously, bitOffset: 12, bitWidth: 1}
+        PWMENONESHOT: {description: PWM enable one shot - run one cycle, bitOffset: 13, bitWidth: 1}
+        PWMCMP0CENTER: {description: PWM0 Compare Center, bitOffset: 16, bitWidth: 1}
+        PWMCMP1CENTER: {description: PWM1 Compare Center, bitOffset: 17, bitWidth: 1}
+        PWMCMP2CENTER: {description: PWM2 Compare Center, bitOffset: 18, bitWidth: 1}
+        PWMCMP3CENTER: {description: PWM3 Compare Center, bitOffset: 19, bitWidth: 1}
+        PWMCMP0INVERT: {description: PWM0 Invert, bitOffset: 20, bitWidth: 1}
+        PWMCMP1INVERT: {description: PWM1 Invert, bitOffset: 21, bitWidth: 1}
+        PWMCMP2INVERT: {description: PWM2 Invert, bitOffset: 22, bitWidth: 1}
+        PWMCMP3INVERT: {description: PWM3 Invert, bitOffset: 23, bitWidth: 1}
+        PWMCMP0GANG: {description: PWM0/PWM1 Compare Gang, bitOffset: 24, bitWidth: 1}
+        PWMCMP1GANG: {description: PWM1/PWM2 Compare Gang, bitOffset: 25, bitWidth: 1}
+        PWMCMP2GANG: {description: PWM2/PWM3 Compare Gang, bitOffset: 26, bitWidth: 1}
+        PWMCMP3GANG: {description: PWM3/PWM0 Compare Gang, bitOffset: 27, bitWidth: 1}
+        PWMCMP0IP: {description: PWM0 Interrupt Pending, bitOffset: 28, bitWidth: 1}
+        PWMCMP1IP: {description: PWM1 Interrupt Pending, bitOffset: 29, bitWidth: 1}
+        PWMCMP2IP: {description: PWM2 Interrupt Pending, bitOffset: 30, bitWidth: 1}
+        PWMCMP3IP: {description: PWM3 Interrupt Pending, bitOffset: 31, bitWidth: 1}
+    PWMCOUNT:
+      description: PWM count register
+      addressOffset: 0x8
+      fields:
+        PWMCOUNT: {description: PWM count register., bitOffset: 0, bitWidth: 31}
+    PWMS:
+      description: Scaled PWM count register
+      addressOffset: 0x10
+      fields:
+        PWMS: {description: Scaled PWM count register., bitOffset: 0, bitWidth: 16}
+    PWMCMP0:
+      description: PWM 0 compare register
+      addressOffset: 0x20
+      fields:
+        PWMCMP0: {description: PWM 0 Compare Value, bitOffset: 0, bitWidth: 16}
+    PWMCMP1:
+      description: PWM 1 compare register
+      addressOffset: 0x24
+      fields:
+        PWMCMP1: {description: PWM 1 Compare Value, bitOffset: 0, bitWidth: 16}
+    PWMCMP2:
+      description: PWM 2 compare register
+      addressOffset: 0x28
+      fields:
+        PWMCMP2: {description: PWM 2 Compare Value, bitOffset: 0, bitWidth: 16}
+    PWMCMP3:
+      description: PWM 3 compare register
+      addressOffset: 0x2c
+      fields:
+        PWMCMP3: {description: PWM 3 Compare Value, bitOffset: 0, bitWidth: 16}
+    _interrupts:
+      PWM0_CMP0: {description: PWM 0 comparator 0, value: 42}
+      PWM0_CMP1: {description: PWM 0 comparator 1, value: 43}
+      PWM0_CMP2: {description: PWM 0 comparator 2, value: 44}
+      PWM0_CMP3: {description: PWM 0 comparator 3, value: 45}
+PWM1:
+  _add:
+    _interrupts:
+      PWM1_CMP0: {description: PWM 1 comparator 0, value: 46}
+      PWM1_CMP1: {description: PWM 1 comparator 1, value: 47}
+      PWM1_CMP2: {description: PWM 1 comparator 2, value: 48}
+      PWM1_CMP3: {description: PWM 1 comparator 3, value: 49}
+QSPI0:
+  _add:
+    SCKDIV:
+      description: Serial clock divisor
+      addressOffset: 0x0
+      fields:
+        DIV: {description: Divisor for serial clock., bitOffset: 0, bitWidth: 12}
+    SCKMODE:
+      description: Serial clock mode
+      addressOffset: 0x4
+      fields:
+        PHA: {description: Serial clock phase, bitOffset: 0, bitWidth: 1}
+        POL: {description: Serial clock polarity, bitOffset: 1, bitWidth: 1}
+    CSID:
+      description: Chip select ID
+      addressOffset: 0x10
+      fields:
+        CSID: {description: Chip select ID., bitOffset: 0, bitWidth: 32}
+    CSDEF:
+      description: Chip select default
+      addressOffset: 0x14
+      fields:
+        CSDEF: {description: Chip select default value, bitOffset: 0, bitWidth: 32}
+    CSMODE:
+      description: Chip select mode
+      addressOffset: 0x18
+      fields:
+        MODE: {description: Chip select mode, bitOffset: 0, bitWidth: 2}
+    DELAY0:
+      description: Delay control 0
+      addressOffset: 0x28
+      fields:
+        CSSCK: {description: CS to SCK Delay, bitOffset: 0, bitWidth: 8}
+        SCKCS: {description: SCK to CS Delay, bitOffset: 16, bitWidth: 8}
+    DELAY1:
+      description: Delay control 1
+      addressOffset: 0x2c
+      fields:
+        INTERCS: {description: Minimum CS inactive time, bitOffset: 0, bitWidth: 8}
+        INTERXFR: {description: Maximum interframe delay, bitOffset: 16, bitWidth: 8}
+    FMT:
+      description: Frame format
+      addressOffset: 0x40
+      fields:
+        PROTO: {description: SPI protocol, bitOffset: 0, bitWidth: 2}
+        ENDIAN: {description: SPI endianness, bitOffset: 2, bitWidth: 1}
+        DIR: {description: "SPI I/O direction. This is reset to 1 for flash-enabled SPI controllers, 0 otherwise.", bitOffset: 3, bitWidth: 1}
+        LEN: {description: Number of bits per frame, bitOffset: 16, bitWidth: 4}
+    TXDATA:
+      description: Transmit FIFO Data
+      addressOffset: 0x48
+      fields:
+        DATA: {description: Transmit data, bitOffset: 0, bitWidth: 8}
+        FULL: {description: FIFO full flag, bitOffset: 31, bitWidth: 1, access: read-only}
+    RXDATA:
+      description: Receive FIFO data
+      addressOffset: 0x4c
+      access: read-only
+      fields:
+        DATA: {description: Received data, bitOffset: 0, bitWidth: 8, readAction: modifyExternal}
+        EMPTY: {description: FIFO empty flag, bitOffset: 31, bitWidth: 1}
+    TXMARK:
+      description: Transmit FIFO watermark
+      addressOffset: 0x50
+      fields:
+        TXMARK: {description: "Transmit watermark. The reset value is 1 for flash-enabled controllers, 0 otherwise.", bitOffset: 0, bitWidth: 3}
+    RXMARK:
+      description: Receive FIFO watermark
+      addressOffset: 0x54
+      fields:
+        RXMARK: {description: Receive watermark, bitOffset: 0, bitWidth: 3}
+    FCTRL:
+      description: SPI flash interface control
+      addressOffset: 0x60
+      fields:
+        EN: {description: SPI Flash Mode Select, bitOffset: 0, bitWidth: 1}
+    FFMT:
+      description: SPI flash instruction format
+      addressOffset: 0x64
+      fields:
+        CMD_EN: {description: Enable sending of command, bitOffset: 0, bitWidth: 1}
+        ADDR_LEN: {description: Number of address bytes (0 to 4), bitOffset: 1, bitWidth: 3}
+        PAD_CNT: {description: Number of dummy cycles, bitOffset: 4, bitWidth: 4}
+        CMD_PROTO: {description: Protocol for transmitting command, bitOffset: 8, bitWidth: 2}
+        ADDR_PROTO: {description: Protocol for transmitting address and padding, bitOffset: 10, bitWidth: 2}
+        DATA_PROTO: {description: Protocol for receiving data bytes, bitOffset: 12, bitWidth: 2}
+        CMD_CODE: {description: Value of command byte, bitOffset: 16, bitWidth: 8}
+        PAD_CODE: {description: First 8 bits to transmit during dummy cycles, bitOffset: 24, bitWidth: 8}
+    IE:
+      description: SPI interrupt enable
+      addressOffset: 0x70
+      fields:
+        TXWM: {description: Transmit watermark enable, bitOffset: 0, bitWidth: 1}
+        RXWM: {description: Receive watermark enable, bitOffset: 1, bitWidth: 1}
+    IP:
+      description: SPI interrupt pending
+      access: read-only
+      addressOffset: 0x74
+      fields:
+        TXWM: {description: Transmit watermark pending, bitOffset: 0, bitWidth: 1}
+        RXWM: {description: Receive watermark pending, bitOffset: 1, bitWidth: 1}
+    _interrupts:
+      QSPI0: {description: QSPI 0, value: 51}
+QSPI1:
+  _add:
+    _interrupts:
+      QSPI1: {description: QSPI 1, value: 52}
+QSPI2:
+  _add:
+    _interrupts:
+      QSPI2: {description: QSPI 2, value: 6}
+GPIO:
+  _add:
+    INPUT_VAL:
+      description: Pin value
+      addressOffset: 0x0
+      fields:
+        PIN%s: {dim: 16, dimIncrement: 1, dimIndex: "0-15", description: "Pin value", bitOffset: 0, bitWidth: 1, access: read-only}
+    INPUT_EN:
+      description: Pin input enable
+      addressOffset: 0x4
+      fields:
+        PIN%s: {dim: 16, dimIncrement: 1, dimIndex: "0-15", description: "Pin input enable", bitOffset: 0, bitWidth: 1}
+    OUTPUT_EN:
+      description: Pin output enable
+      addressOffset: 0x8
+      fields:
+        PIN%s: {dim: 16, dimIncrement: 1, dimIndex: "0-15", description: "Pin output enable", bitOffset: 0, bitWidth: 1}
+    OUTPUT_VAL:
+      description: Output value
+      addressOffset: 0xc
+      fields:
+        PIN%s: {dim: 16, dimIncrement: 1, dimIndex: "0-15", description: "Output value", bitOffset: 0, bitWidth: 1}
+    PUE:
+      description: Internal pull-up enable
+      addressOffset: 0x10
+      fields:
+        PIN%s: {dim: 16, dimIncrement: 1, dimIndex: "0-15", description: "Internal pull-up enable", bitOffset: 0, bitWidth: 1}
+    DS:
+      description: Pin drive strength
+      addressOffset: 0x14
+      fields:
+        PIN%s: {dim: 16, dimIncrement: 1, dimIndex: "0-15", description: "Pin drive strength", bitOffset: 0, bitWidth: 1}
+    RISE_IE:
+      description: Rise interrupt enable
+      addressOffset: 0x18
+      fields:
+        PIN%s: {dim: 16, dimIncrement: 1, dimIndex: "0-15", description: "Rise interrupt enable", bitOffset: 0, bitWidth: 1}
+    RISE_IP:
+      description: Rise interrupt pending
+      addressOffset: 0x1c
+      fields:
+        PIN%s: {dim: 16, dimIncrement: 1, dimIndex: "0-15", description: "Rise interrupt pending", bitOffset: 0, bitWidth: 1, modifiedWriteValues: oneToClear}
+    FALL_IE:
+      description: Fall interrupt enable
+      addressOffset: 0x20
+      fields:
+        PIN%s: {dim: 16, dimIncrement: 1, dimIndex: "0-15", description: "Fall interrupt enable", bitOffset: 0, bitWidth: 1}
+    FALL_IP:
+      description: Fall interrupt pending
+      addressOffset: 0x24
+      fields:
+        PIN%s: {dim: 16, dimIncrement: 1, dimIndex: "0-15", description: "Fall interrupt pending", bitOffset: 0, bitWidth: 1, modifiedWriteValues: oneToClear}
+    HIGH_IE:
+      description: High interrupt enable
+      addressOffset: 0x28
+      fields:
+        PIN%s: {dim: 16, dimIncrement: 1, dimIndex: "0-15", description: "High interrupt enable", bitOffset: 0, bitWidth: 1}
+    HIGH_IP:
+      description: High interrupt pending
+      addressOffset: 0x2c
+      fields:
+        PIN%s: {dim: 16, dimIncrement: 1, dimIndex: "0-15", description: "High interrupt pending", bitOffset: 0, bitWidth: 1, modifiedWriteValues: oneToClear}
+    LOW_IE:
+      description: Low interrupt enable
+      addressOffset: 0x30
+      fields:
+        PIN%s: {dim: 16, dimIncrement: 1, dimIndex: "0-15", description: "Low interrupt enable", bitOffset: 0, bitWidth: 1}
+    LOW_IP:
+      description: Low interrupt pending
+      addressOffset: 0x34
+      fields:
+        PIN%s: {dim: 16, dimIncrement: 1, dimIndex: "0-15", description: "Low interrupt pending", bitOffset: 0, bitWidth: 1, modifiedWriteValues: oneToClear}
+    IOF_EN:
+      description: I/O function enable
+      addressOffset: 0x38
+      fields:
+        PIN%s: {dim: 16, dimIncrement: 1, dimIndex: "0-15", description: "I/O function enable", bitOffset: 0, bitWidth: 1}
+    IOF_SEL:
+      description: I/O function select
+      addressOffset: 0x3c
+      fields:
+        PIN%s: {dim: 16, dimIncrement: 1, dimIndex: "0-15", description: "I/O function select", bitOffset: 0, bitWidth: 1}
+    OUT_XOR:
+      description: Output XOR (invert)
+      addressOffset: 0x40
+      fields:
+        PIN%s: {dim: 16, dimIncrement: 1, dimIndex: "0-15", description: "Output XOR (invert)", bitOffset: 0, bitWidth: 1}
+    _interrupts:
+      GPIO0: {description: GPIO pin 0, value: 7}
+      GPIO1: {description: GPIO pin 1, value: 8}
+      GPIO2: {description: GPIO pin 2, value: 9}
+      GPIO3: {description: GPIO pin 3, value: 10}
+      GPIO4: {description: GPIO pin 4, value: 11}
+      GPIO5: {description: GPIO pin 5, value: 12}
+      GPIO6: {description: GPIO pin 6, value: 13}
+      GPIO7: {description: GPIO pin 7, value: 14}
+      GPIO8: {description: GPIO pin 8, value: 15}
+      GPIO9: {description: GPIO pin 9, value: 16}
+      GPIO10: {description: GPIO pin 10, value: 17}
+      GPIO11: {description: GPIO pin 11, value: 18}
+      GPIO12: {description: GPIO pin 12, value: 19}
+      GPIO13: {description: GPIO pin 13, value: 20}
+      GPIO14: {description: GPIO pin 14, value: 21}
+      GPIO15: {description: GPIO pin 15, value: 22}
+VIRTUAL:
+  _add:
+    _interrupts:
+      L2_METADATA_CORR: {description: L2 cache metadata correction event, value: 1}
+      L2_DATA_CORR: {description: L2 cache data correction event, value: 2}
+      L2_DATA_UNCORR: {description: L2 cache uncorrectable data event, value: 3}
+      DDR: {description: DDR controller, value: 31}
+      PCIE: {description: PCIe controller, value: 32}
+      I2C: {description: I2C, value: 50}
+      ETHERNET: {description: Ethernet MAC, value: 53}

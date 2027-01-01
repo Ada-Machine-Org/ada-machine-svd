@@ -50,7 +50,8 @@ FAMILIES = {'avr': ('ATmega and ATtiny', 'Apache-2.0', 'LICENSE'),
             'esp': ('ESP8266, ESP32, ESP32-S3 and ESP32-C3', 'Apache-2.0', 'LICENSE'),
             'rp': ('RP2040 and RP2350', 'BSD-3-Clause', 'rp/LICENSE'),
             'samd': ('SAMD21, SAMD51 and SAME5x', 'Apache-2.0', 'LICENSE'),
-            'stm32': ('STM32F401, F407, F411 and F446', 'Apache-2.0', 'LICENSE')}
+            'stm32': ('STM32F401, F407, F411 and F446', 'Apache-2.0', 'LICENSE'),
+            'mpfs': ('PolarFire SoC and FU540', 'CC-BY-4.0 AND Apache-2.0', 'mpfs/LICENSE')}
 
 MANIFEST = '''\
 name = "{name}"

@@ -1,0 +1,18 @@
+# SPDX-License-Identifier: CC-BY-4.0
+# source: The descriptions in the SVD itself: RXDONE and TXDONE are cleared "by writing 1 or when the FRAMES
+#   register is written". The register is read-only in the SVD.
+# status: unverified
+# owner: Ada-Machine-Org
+# devices: mpfs
+QSPIXIP:
+  _modify:
+    StatusRegister: {access: read-write}
+  StatusRegister:
+    _modify:
+      "RXDONE,TXDONE": {access: read-write, modifiedWriteValues: oneToClear}
+QSPIXIP_SCB:
+  _modify:
+    STATUSREGISTER: {access: read-write}
+  STATUSREGISTER:
+    _modify:
+      "RXDONE,TXDONE": {access: read-write, modifiedWriteValues: oneToClear}

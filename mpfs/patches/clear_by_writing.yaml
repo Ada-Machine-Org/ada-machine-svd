@@ -1,0 +1,132 @@
+# SPDX-License-Identifier: CC-BY-4.0
+# source: The descriptions in the SVD itself: "Cleared by writing '1'" and the like, those of MPU_VIOLATION_SR
+#   also for what sets them. For CAN: polarfire-soc/platform 8d52d59d, drivers/mss/mss_can/mss_can.c:
+#   MSS_CAN_clear_int_status writes the mask of what it clears. The SVD has plain read-write bits, so reading a
+#   register, changing a bit and writing it back looks harmless, but loses every other flag. Of
+#   MAINTENANCE_INT_SR, the bits that are cleared elsewhere are read-only. The texts of IO_BANK_B6_OFF and DLL are
+#   the wrong way round, as MAINTENANCE_INTEN_CR shows.
+#   EMMC_SD: drivers/mss/mss_mmc/mss_mmc.c writes back to CQRS04 what it has read, and clears SRS12 with ones, and
+#   the text of SRS12.CINT says that this one "is not cleared by writing 1". The text of CQRS04 says "Write 0 clears
+#   bit", which is wrong then. The flags in int_status and INT_Q#_STATUS of GEM: mss_ethernet_mac.c writes the bit
+#   of each one that it has handled.
+# status: unverified
+# owner: Ada-Machine-Org
+# devices: mpfs
+WDOG0_LO:
+  WDOG_STATUS:
+    _modify:
+      "*_TRIPPED": {modifiedWriteValues: oneToClear}
+SYSREG:
+  MESH_CR:
+    _modify:
+      MESH_ERROR: {modifiedWriteValues: oneToClear}
+  MPU_VIOLATION_SR:
+    _modify:
+      "*": {modifiedWriteValues: oneToClear}
+  "PLL_STATUS_SR,DLL_STATUS_SR":
+    _modify:
+      "*_LOCK,*_UNLOCK": {modifiedWriteValues: oneToClear}
+  MAINTENANCE_INT_SR:
+    _modify:
+      "IO_BANK_*,FPGA_*,FF_*,LP_STATE_*": {modifiedWriteValues: oneToClear}
+      IO_BANK_B6_OFF: {description: "Indicates that IO bank 6 has turned off, cleared by writing a '1'"}
+      DLL: {description: "Indicates that one of the DLLs went into the lock or unlock state. Cleared via DLL status register"}
+MSTIMER_LO:
+  "TIM*RIS":
+    _modify:
+      "TIM*RIS": {modifiedWriteValues: oneToClear}
+SCB_REGS:
+  MSS_RESET_CR:
+    _modify:
+      REBOOT_REQUEST: {modifiedWriteValues: oneToClear}
+  AXI_STATUS:
+    _modify:
+      "WRITE_OVERRUN,READ_OVERRUN,READ_ERROR,WRITE_ERROR": {modifiedWriteValues: oneToClear}
+SCB_REGS_SCB:
+  MSS_RESET_CR:
+    _modify:
+      REBOOT_REQUEST: {modifiedWriteValues: oneToClear}
+  AXI_STATUS:
+    _modify:
+      "WRITE_OVERRUN,READ_OVERRUN,READ_ERROR,WRITE_ERROR": {modifiedWriteValues: oneToClear}
+SPI_A_LO:
+  INT_CLEAR:
+    _modify:
+      "*": {modifiedWriteValues: oneToClear}
+MSRTC_LO:
+  CONTROL_REG:
+    _modify:
+      UPDATED: {modifiedWriteValues: oneToClear}
+CAN_A_LO:
+  INT_STATUS:
+    _modify:
+      "*": {modifiedWriteValues: oneToClear}
+PFSOC_CONTROL_SCB:
+  USER_DETECTOR_SR:
+    _modify:
+      "*": {modifiedWriteValues: oneToClear}
+EMMC_SD:
+  SRS12:
+    _modify:
+      "CC,TC,BGE,DMAINT,BWR,BRR,CIN,CR": {modifiedWriteValues: oneToClear}
+      "ECT,ECCRC,ECEB,ECI,EDT,EDCRC,EDEB,ECL,EAC,EADMA,ERSP": {modifiedWriteValues: oneToClear}
+  CQRS11:
+    _modify:
+      "*": {modifiedWriteValues: oneToClear}
+  _modify:
+    CQRS04:
+      description: "Command Queuing Interrupt Status. A bit is set when its event happened and the bit in Command
+        Queuing Interrupt Status Enable is set. Writing 1 clears it, writing 0 has no effect."
+  CQRS04:
+    _modify:
+      "*": {modifiedWriteValues: oneToClear}
+PCIE_TOP_0_PF_PCIE_BRIDGE:
+  ISTATUS_LOCAL:
+    _modify:
+      "*": {modifiedWriteValues: oneToClear}
+  ISTATUS_MSI:
+    _modify:
+      MSI_STATUS: {modifiedWriteValues: oneToClear}
+GEM_A_LO:
+  "int_status,emac_int_status":
+    _modify:
+      "?X_LOCKUP_DETECTED,TSU_TIMER_COMPARISON_INTERRUPT,WOL_INTERRUPT": {modifiedWriteValues: oneToClear}
+      "RECEIVE_LPI_*,TSU_SECONDS_*,PTP_*,PCS_*,EXTERNAL_INTERRUPT,PAUSE_*": {modifiedWriteValues: oneToClear}
+      "RESP_NOT_OK,RECEIVE_OVERRUN,LINK_CHANGE,TRANSMIT_COMPLETE,AMBA_ERROR,RETRY_*": {modifiedWriteValues: oneToClear}
+      "TRANSMIT_UNDER_RUN,?X_USED_BIT_READ,RECEIVE_COMPLETE,MANAGEMENT_FRAME_SENT": {modifiedWriteValues: oneToClear}
+  "int_q?_status":
+    _modify:
+      "RESP_NOT_OK,TRANSMIT_COMPLETE,AMBA_ERROR,RETRY_*": {modifiedWriteValues: oneToClear}
+      "RX_USED_BIT_READ,RECEIVE_COMPLETE": {modifiedWriteValues: oneToClear}
+  mmsl_int_status:
+    _modify:
+      "*_ERR": {modifiedWriteValues: oneToClear}
+  "asf_int_status,asf_int_raw_status,emac_asf_int_status,emac_asf_int_raw_status":
+    _modify:
+      "ASF_*": {modifiedWriteValues: clear}
+  "transmit_status,emac_transmit_status":
+    _modify:
+      TX_DMA_LOCKUP_DETECTED: {modifiedWriteValues: oneToClear}
+      TX_MAC_LOCKUP_DETECTED: {modifiedWriteValues: oneToClear}
+      RESP_NOT_OK: {modifiedWriteValues: oneToClear}
+      LATE_COLLISION_OCCURRED: {modifiedWriteValues: oneToClear}
+      TRANSMIT_UNDER_RUN: {modifiedWriteValues: oneToClear}
+      TRANSMIT_COMPLETE: {modifiedWriteValues: oneToClear}
+      AMBA_ERROR: {modifiedWriteValues: oneToClear}
+      RETRY_LIMIT_EXCEEDED: {modifiedWriteValues: oneToClear}
+      COLLISION_OCCURRED: {modifiedWriteValues: oneToClear}
+      USED_BIT_READ: {modifiedWriteValues: oneToClear}
+  "receive_status,emac_receive_status":
+    _modify:
+      RX_DMA_LOCKUP_DETECTED: {modifiedWriteValues: oneToClear}
+      RX_MAC_LOCKUP_DETECTED: {modifiedWriteValues: oneToClear}
+      RESP_NOT_OK: {modifiedWriteValues: oneToClear}
+      RECEIVE_OVERRUN: {modifiedWriteValues: oneToClear}
+      FRAME_RECEIVED: {modifiedWriteValues: oneToClear}
+      BUFFER_NOT_AVAILABLE: {modifiedWriteValues: oneToClear}
+  "asf_trans_to_fault_status,emac_asf_trans_to_fault_status":
+    _modify:
+      "*_STATUS": {modifiedWriteValues: oneToClear}
+  "asf_protocol_fault_status,emac_asf_protocol_fault_status":
+    _modify:
+      "*_STATUS": {modifiedWriteValues: oneToClear}

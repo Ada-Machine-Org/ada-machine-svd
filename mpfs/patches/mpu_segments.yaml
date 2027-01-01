@@ -1,0 +1,37 @@
+# SPDX-License-Identifier: CC-BY-4.0
+# source: polarfire-soc/platform 8d52d59d, mpfs_hal/common/mss_seg.h: two blocks at 0x20005D00 and 0x20005E00 with
+#   registers of 32 bits, "but only two in SEG0 and five in SEG1 are actually implemented", and the blocker of DDR
+#   in register 7 of SEG0. setup_ddr_segments in mpfs_hal/common/nwc/mss_ddr.c writes them, SEG1 from register 2
+#   to 5. The SVD has one block of seven registers with 64 bits.
+# status: unverified
+# owner: Ada-Machine-Org
+# devices: mpfs
+_modify:
+  MPUCFG:
+    addressBlock: {offset: 0x0, size: 0xE1C, usage: registers}
+MPUCFG:
+  _delete: ["SEG_REG*"]
+  _add:
+    SEG0_REG%s:
+      dim: 2
+      dimIncrement: 4
+      description: Segment of the DDR memory
+      addressOffset: 0xD00
+      size: 32
+      fields:
+        LOCKED: &locked {description: "When set to '1' the configuration cannot be changed until a reset occurs", bitOffset: 31, bitWidth: 1}
+        ADDRESS_OFFSET: &offset {description: "Offset that is added to address bits [37:24] to convert the address of the core complex to one of the DDR memory, as twos complement", bitOffset: 0, bitWidth: 15}
+    SEG0_BLOCKER:
+      description: Blocks writes to the DDR memory before it is set up
+      addressOffset: 0xD1C
+      size: 32
+      fields:
+        DISABLE: {description: "Writing '1' lets the L2 cache controller access the DDR controller. Only a reset clears it", bitOffset: 0, bitWidth: 1, modifiedWriteValues: oneToSet}
+    SEG1_REG%s:
+      dim: 5
+      dimIncrement: 4
+      dimIndex: 2-6
+      description: Segment of the DDR memory
+      addressOffset: 0xE08
+      size: 32
+      fields: {LOCKED: *locked, ADDRESS_OFFSET: *offset}

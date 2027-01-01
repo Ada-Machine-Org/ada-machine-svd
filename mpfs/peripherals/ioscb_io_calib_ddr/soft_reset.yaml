@@ -1,0 +1,97 @@
+# SPDX-License-Identifier: CC-BY-4.0
+# Made by tools/import_svd.py. Do not edit: corrections go into patches/.
+_add:
+  SOFT_RESET:
+    description: This is a compulsory register for all SCB slaves and must be at the same offset in all slaves to facilitate global soft reset of all SCB registers with a single broadcast write from the SCB master.
+    addressOffset: 0x0
+    resetValue: 0x0
+    fields:
+      BLOCKID: {description: This returns the block type and chip location. (IO SCB bus only) Read 0x0000, bitOffset: 16, bitWidth: 16, access: read-only}
+      PERIPH: {description: This asserts the functional reset of the block. It is asserted at power up. When written is stays asserted until written to 0. Write 0 Write 1, bitOffset: 8, bitWidth: 1, access: read-write}
+      V_MAP: {description: "This when asserted resets all the register bits apart from the non-volatile registers, the bit self clears. i.e. is similar to a W1P bit Write 0 Write 1", bitOffset: 1, bitWidth: 1, access: read-write}
+      NV_MAP: {description: "This when asserted resets all the non-volatile register bits e.g. RW-P bits, the bit self clears i.e. is similar to a W1P bit Write 0 Write 1", bitOffset: 0, bitWidth: 1, access: read-write}
+  IOC_REG0:
+    description: IO calib control register0
+    addressOffset: 0x4
+    resetValue: 0x0
+    fields:
+      REG_CALIB_MOVE_NCODE: {bitOffset: 18, bitWidth: 1, access: read-write}
+      REG_CALIB_MOVE_PCODE: {bitOffset: 17, bitWidth: 1, access: read-write}
+      REG_CALIB_DIRECTION: {bitOffset: 16, bitWidth: 1, access: read-write}
+      REG_CALIB_LOAD: {bitOffset: 15, bitWidth: 1, access: read-write}
+      REG_CALIB_LOCK: {bitOffset: 14, bitWidth: 1, access: read-write}
+      REG_CALIB_START: {bitOffset: 13, bitWidth: 1, access: read-write}
+      REG_CALIB_TRIM: {bitOffset: 12, bitWidth: 1, access: read-write}
+      REG_NCODE: {bitOffset: 6, bitWidth: 6, access: read-write}
+      REG_PCODE: {bitOffset: 0, bitWidth: 6, access: read-write}
+  IOC_REG1:
+    description: IO calib control register1
+    addressOffset: 0x8
+    access: read-only
+    resetValue: 0x0
+    fields:
+      SRO_COMP_EN: {bitOffset: 7, bitWidth: 1, access: read-only}
+      SRO_COMP_SEL: {bitOffset: 6, bitWidth: 1, access: read-only}
+      SRO_POWER_ON: {bitOffset: 5, bitWidth: 1, access: read-only}
+      SRO_IOEN_OUT: {bitOffset: 4, bitWidth: 1, access: read-only}
+      SRO_CALIB_INTRPT: {bitOffset: 3, bitWidth: 1, access: read-only}
+      SRO_CALIB_STATUS: {bitOffset: 2, bitWidth: 1, access: read-only}
+      SRO_CODE_DONE_N: {bitOffset: 1, bitWidth: 1, access: read-only}
+      SRO_CODE_DONE_P: {bitOffset: 0, bitWidth: 1, access: read-only}
+  IOC_REG2:
+    description: IO calib control register2
+    addressOffset: 0xc
+    access: read-only
+    resetValue: 0x0
+    fields:
+      SRO_COMP_OUT: {bitOffset: 28, bitWidth: 1, access: read-only}
+      SRO_REF_NCODE: {bitOffset: 21, bitWidth: 7, access: read-only}
+      SRO_REF_PCODE: {bitOffset: 14, bitWidth: 7, access: read-only}
+      SRO_NCODE: {bitOffset: 7, bitWidth: 7, access: read-only}
+      SRO_PCODE: {bitOffset: 0, bitWidth: 7, access: read-only}
+  IOC_REG3:
+    description: IO calib control register3
+    addressOffset: 0x10
+    resetValue: 0x0
+    fields:
+      REG_CALIB_FOFFSET_DIR: {bitOffset: 22, bitWidth: 1, access: read-write}
+      REG_CALIB_ROFFSET_DIR: {bitOffset: 21, bitWidth: 1, access: read-write}
+      REG_CALIB_MOVE_SLEWF: {bitOffset: 20, bitWidth: 1, access: read-write}
+      REG_CALIB_MOVE_SLEWR: {bitOffset: 19, bitWidth: 1, access: read-write}
+      REG_CALIB_NOFFSET_DIR: {bitOffset: 18, bitWidth: 1, access: read-write}
+      REG_CALIB_NOFFSET: {bitOffset: 12, bitWidth: 6, access: read-write}
+      REG_CALIB_POFFSET_DIR: {bitOffset: 11, bitWidth: 1, access: read-write}
+      REG_CALIB_POFFSET: {bitOffset: 5, bitWidth: 6, access: read-write}
+  IOC_REG4:
+    description: IO calib control register4
+    addressOffset: 0x14
+    resetValue: 0x0
+    fields:
+      SRO_SLEW_POWER_ON: {bitOffset: 30, bitWidth: 1, access: read-only}
+      SRO_SLEW_IOEN_OUT: {bitOffset: 29, bitWidth: 1, access: read-only}
+      SRO_SLEW_COMP_SEL: {bitOffset: 28, bitWidth: 1, access: read-only}
+      SRO_SLEW_COMP_EN: {bitOffset: 27, bitWidth: 1, access: read-only}
+      SRO_SLEW_COMP_OUT: {bitOffset: 26, bitWidth: 1, access: read-only}
+      SRO_SLEW_STATUS: {bitOffset: 25, bitWidth: 1, access: read-only}
+      SRO_SLEW_INTRPT: {bitOffset: 24, bitWidth: 1, access: read-only}
+      REG_SLEWF: {bitOffset: 18, bitWidth: 6, access: read-write}
+      REG_SLEWR: {bitOffset: 12, bitWidth: 6, access: read-write}
+      REG_FOFFSET: {bitOffset: 6, bitWidth: 6, access: read-write}
+      REG_ROFFSET: {bitOffset: 0, bitWidth: 6, access: read-write}
+  IOC_REG5:
+    description: IO calib control register5
+    addressOffset: 0x18
+    access: read-only
+    resetValue: 0x0
+    fields:
+      SRO_SLEWF: {bitOffset: 24, bitWidth: 6, access: read-only}
+      SRO_SLEWR: {bitOffset: 18, bitWidth: 6, access: read-only}
+      SRO_REF_SLEWF: {bitOffset: 6, bitWidth: 12, access: read-only}
+      SRO_REF_SLEWR: {bitOffset: 0, bitWidth: 6, access: read-only}
+  IOC_REG6:
+    description: IO calibr control resgister6
+    addressOffset: 0x1c
+    resetValue: 0x0
+    fields:
+      REG_CALIB_CLKDIV: {bitOffset: 1, bitWidth: 2, access: read-write}
+      REG_CALIB_RESET: {bitOffset: 0, bitWidth: 1, access: read-write}

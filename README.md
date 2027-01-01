@@ -15,6 +15,7 @@ for those whose vendor publishes no SVD. Register packages in Ada are generated 
 | `rp` | RP2040 and RP2350 | the SVDs in the SDK of Raspberry Pi |
 | `stm32` | STM32F401, F407, F411 and F446 | the SVDs of ST with the corrections of [stm32-rs](https://github.com/stm32-rs/stm32-rs) |
 | `samd` | 46: SAMD21 (A, B and D), SAMD51, SAME51, SAME53 and SAME54 | the SVDs in the packs of Microchip |
+| `mpfs` | PolarFire SoC and SiFive FU540 | the description in [ada_mpfs](https://github.com/ThyMYthOS/ada_mpfs); the FU540 by hand |
 
 ## What is shared is there once
 
@@ -179,6 +180,16 @@ so nothing checks that part. Which flags are cleared by writing, what a read cha
 tightly coupled memories of the MIMXRT1062, which NXP no longer describes, are in `nxp/patches`. The peripherals of the
 processor (SysTick, NVIC, MPU and SCB) are left out: the family `cortexm` has them.
 
+For the PolarFire SoC (`mpfs`), the import takes the YAML of ada_mpfs with its corrections, and makes the fragments
+from what svdtools makes of it. CI compares it with the C headers of Microchip in
+[platform](https://github.com/polarfire-soc/platform): addresses, sizes and names of registers, the bits of fields
+where the headers have them, and the interrupts, in both directions. `mpfs/headers.json` says which structure is
+which peripheral, and `mpfs/differences.txt` has the differences that remain. The headers have no reset values and
+hardly any access, and nothing about the transceivers, PCIe and the cryptographic processor: these are not
+compared. The script, `tools/check_c_headers.py`, is for any family whose headers have a structure for each peripheral.
+The `fu540` has the CLINT, PLIC and DMA of the PolarFire SoC with its own number of sources and interrupts. UART, PWM,
+QSPI and GPIO are from the SVD of SiFive. No C headers are compared with it, and other peripherals are missing.
+
 A change of a SVD can also break the packages made from it, so CI makes and compiles those of every
 chip.
 
@@ -249,6 +260,8 @@ Apache-2.0, see `LICENSE`, except where the table says something else. Sources o
 | `rp` | pico-sdk of Raspberry Pi, commit and SHA-256 in `rp/sources.json` | BSD-3-Clause, see `rp/LICENSE` |
 | `stm32` | SVDs of ST, corrected by stm32-rs (MIT or Apache-2.0), commit in `stm32/sources.json` | Apache-2.0 |
 | `samd` | SAMD21_DFP, SAMD51_DFP, SAME51_DFP, SAME53_DFP and SAME54_DFP of Microchip, versions and SHA-256 in `samd/sources.json`; patches after what the header of each file names | Apache-2.0 |
+| `mpfs` | ada_mpfs, commit in `mpfs/sources.json` | CC-BY-4.0, see `mpfs/LICENSE` |
+| `mpfs/additions` | fragments of the above; UART, PWM, QSPI and GPIO of SiFive's freedom-e-sdk | CC-BY-4.0 and Apache-2.0, see `mpfs/LICENSE` |
 | `schema/CMSIS-SVD.xsd` | Arm, CMSIS 1.3.9 | Apache-2.0 |
 
 The SVD of the MK20D7 has the text of the BSD-3-Clause licence in itself. Its directory in the mirror also has a

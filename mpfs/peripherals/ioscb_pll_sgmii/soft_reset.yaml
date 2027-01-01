@@ -1,0 +1,142 @@
+# SPDX-License-Identifier: CC-BY-4.0
+# Made by tools/import_svd.py. Do not edit: corrections go into patches/.
+_add:
+  SOFT_RESET:
+    description: This is a compulsory register for all SCB slaves and must be at the same offset in all slaves to facilitate global soft reset of all SCB registers with a single broadcast write from the SCB master.
+    addressOffset: 0x0
+    resetValue: 0x0
+    fields:
+      BLOCKID: {description: This returns the block type and chip location. (IO SCB bus only) Read 0x0000, bitOffset: 16, bitWidth: 16, access: read-only}
+      PERIPH: {description: This asserts the functional reset of the block. It is asserted at power up. When written is stays asserted until written to 0. Write 0 Write 1, bitOffset: 8, bitWidth: 1, access: read-write}
+      V_MAP: {description: "This when asserted resets all the register bits apart from the non-volatile registers, the bit self clears. i.e. is similar to a W1P bit Write 0 Write 1", bitOffset: 1, bitWidth: 1, access: read-write}
+      NV_MAP: {description: "This when asserted resets all the non-volatile register bits e.g. RW-P bits, the bit self clears i.e. is similar to a W1P bit Write 0 Write 1", bitOffset: 0, bitWidth: 1, access: read-write}
+  PLL_CTRL:
+    description: PLL control register
+    addressOffset: 0x4
+    resetValue: 0x10c6
+    fields:
+      LOCK_B: {description: Status of PLL lock_b, bitOffset: 31, bitWidth: 1, access: read-only}
+      UNLOCK_INT: {description: pll unlock interrupt signal, bitOffset: 29, bitWidth: 1, access: read-write}
+      LOCK_INT: {description: pll lock interrupt signal, bitOffset: 28, bitWidth: 1, access: read-write}
+      UNLOCK_INT_EN: {description: Enable pll unlock interrupt, bitOffset: 27, bitWidth: 1, access: read-write}
+      LOCK_INT_EN: {description: Enable pll lock interrupt, bitOffset: 26, bitWidth: 1, access: read-write}
+      LOCK: {description: Status of PLL lock, bitOffset: 25, bitWidth: 1, access: read-only}
+      LP_REQUIRES_LOCK: {bitOffset: 24, bitWidth: 1, access: read-write}
+      REG_BYPASSPOST: {bitOffset: 20, bitWidth: 4, access: read-write}
+      REG_BYPASSPRE: {bitOffset: 16, bitWidth: 4, access: read-write}
+      REG_BYPASS_GO_B: {bitOffset: 12, bitWidth: 1, access: read-write}
+      BYPCK_SEL: {bitOffset: 8, bitWidth: 4, access: read-write}
+      RESETONLOCK: {bitOffset: 7, bitWidth: 1, access: read-write}
+      REG_RFCLK_SEL: {bitOffset: 6, bitWidth: 1, access: read-write}
+      REG_DIVQ3_EN: {bitOffset: 5, bitWidth: 1, access: read-write}
+      REG_DIVQ2_EN: {bitOffset: 4, bitWidth: 1, access: read-write}
+      REG_DIVQ1_EN: {bitOffset: 3, bitWidth: 1, access: read-write}
+      REG_DIVQ0_EN: {bitOffset: 2, bitWidth: 1, access: read-write}
+      REG_RFDIV_EN: {bitOffset: 1, bitWidth: 1, access: read-write}
+      REG_POWERDOWN_B: {bitOffset: 0, bitWidth: 1, access: read-write}
+  PLL_REF_FB:
+    description: PLL reference and feedback registers
+    addressOffset: 0x8
+    resetValue: 0x0
+    fields:
+      RFDIV: {bitOffset: 8, bitWidth: 6, access: read-write}
+      FOUTFB_SELMUX_EN: {bitOffset: 3, bitWidth: 1, access: read-write}
+      FBCK_SEL: {bitOffset: 1, bitWidth: 2, access: read-write}
+      FSE_B: {bitOffset: 0, bitWidth: 1, access: read-write}
+  PLL_FRACN:
+    description: PLL fractional register
+    addressOffset: 0xc
+    resetValue: 0x0
+    fields:
+      FRACN_DAC_EN: {bitOffset: 1, bitWidth: 1, access: read-write}
+      FRACN_EN: {bitOffset: 0, bitWidth: 1, access: read-write}
+  PLL_DIV_0_1:
+    description: PLL 0/1 division registers
+    addressOffset: 0x10
+    resetValue: 0x0
+    fields:
+      POST1DIV: {bitOffset: 24, bitWidth: 7, access: read-write}
+      DIV1_START: {bitOffset: 19, bitWidth: 3, access: read-write}
+      VCO1PH_SEL: {bitOffset: 16, bitWidth: 3, access: read-only}
+      POST0DIV: {bitOffset: 8, bitWidth: 7, access: read-write}
+      DIV0_START: {bitOffset: 3, bitWidth: 3, access: read-write}
+      VCO0PH_SEL: {bitOffset: 0, bitWidth: 3, access: read-only}
+  PLL_DIV_2_3:
+    description: PLL 2/3 division registers
+    addressOffset: 0x14
+    resetValue: 0x0
+    fields:
+      CKPOST3_SEL: {bitOffset: 31, bitWidth: 1, access: read-write}
+      POST3DIV: {bitOffset: 24, bitWidth: 7, access: read-write}
+      DIV3_START: {bitOffset: 19, bitWidth: 3, access: read-write}
+      VCO3PH_SEL: {bitOffset: 16, bitWidth: 3, access: read-only}
+      POST2DIV: {bitOffset: 8, bitWidth: 7, access: read-write}
+      DIV2_START: {bitOffset: 3, bitWidth: 3, access: read-write}
+      VCO2PH_SEL: {bitOffset: 0, bitWidth: 3, access: read-only}
+  PLL_CTRL2:
+    description: PLL control register
+    addressOffset: 0x18
+    resetValue: 0x1006
+    fields:
+      ATEST_SEL: {bitOffset: 18, bitWidth: 3, access: read-write}
+      ATEST_EN: {bitOffset: 17, bitWidth: 1, access: read-write}
+      LOCKCNT: {bitOffset: 9, bitWidth: 4, access: read-write}
+      IREF_TOGGLE: {bitOffset: 5, bitWidth: 1, access: read-write}
+      IREF_EN: {bitOffset: 4, bitWidth: 1, access: read-write}
+      BWP: {bitOffset: 2, bitWidth: 2, access: read-write}
+      BWI: {bitOffset: 0, bitWidth: 2, access: read-write}
+  PLL_CAL:
+    description: PLL calibration register
+    addressOffset: 0x1c
+    resetValue: 0x0
+    fields:
+      DSKEWCALOUT: {bitOffset: 16, bitWidth: 7, access: read-only}
+      DSKEWCALIN: {bitOffset: 8, bitWidth: 7, access: read-write}
+      DSKEWCALBYP: {bitOffset: 4, bitWidth: 1, access: read-write}
+      DSKEWCAL_EN: {bitOffset: 3, bitWidth: 1, access: read-write}
+      DSKEWCALCNT: {bitOffset: 0, bitWidth: 3, access: read-write}
+  PLL_PHADJ:
+    description: PLL phase registers
+    addressOffset: 0x20
+    resetValue: 0x4001
+    fields:
+      REG_LOADPHS_B: {bitOffset: 14, bitWidth: 1, access: read-write}
+      REG_OUT3_PHSINIT: {bitOffset: 11, bitWidth: 3, access: read-write}
+      REG_OUT2_PHSINIT: {bitOffset: 8, bitWidth: 3, access: read-write}
+      REG_OUT1_PHSINIT: {bitOffset: 5, bitWidth: 3, access: read-write}
+      REG_OUT0_PHSINIT: {bitOffset: 2, bitWidth: 3, access: read-write}
+      PLL_REG_ENABLE_SYNCREFDIV: {bitOffset: 1, bitWidth: 1, access: read-write}
+      PLL_REG_SYNCREFDIV_EN: {bitOffset: 0, bitWidth: 1, access: read-write}
+  SSCG_REG_0:
+    description: SSCG registers 0
+    addressOffset: 0x24
+    resetValue: 0x0
+    fields:
+      FRACIN: {bitOffset: 6, bitWidth: 24, access: read-write}
+      DIVVAL: {bitOffset: 0, bitWidth: 6, access: read-write}
+  SSCG_REG_1:
+    description: SSCG registers 1
+    addressOffset: 0x28
+    resetValue: 0x0
+    fields:
+      FRACMOD: {bitOffset: 6, bitWidth: 24, access: read-only}
+      SSMD: {bitOffset: 1, bitWidth: 5, access: read-write}
+      DOWNSPREAD: {bitOffset: 0, bitWidth: 1, access: read-write}
+  SSCG_REG_2:
+    description: SSCG registers 2
+    addressOffset: 0x2c
+    resetValue: 0x0
+    fields:
+      INTMOD: {bitOffset: 12, bitWidth: 12, access: read-only}
+      INTIN: {bitOffset: 0, bitWidth: 12, access: read-write}
+  SSCG_REG_3:
+    description: SSCG registers 3
+    addressOffset: 0x30
+    resetValue: 0x0
+    fields:
+      RANDOM_SEL: {bitOffset: 20, bitWidth: 2, access: read-write}
+      RANDOM_FILTER: {bitOffset: 19, bitWidth: 1, access: read-write}
+      TBLADDR: {bitOffset: 11, bitWidth: 8, access: read-only}
+      EXT_MAXADDR: {bitOffset: 3, bitWidth: 8, access: read-write}
+      SEL_EXTWAVE: {bitOffset: 1, bitWidth: 2, access: read-write}
+      SSE_B: {bitOffset: 0, bitWidth: 1, access: read-write}

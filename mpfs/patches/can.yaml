@@ -1,0 +1,14 @@
+# SPDX-License-Identifier: CC-BY-4.0
+# source: polarfire-soc/platform 8d52d59d, drivers/mss/mss_can/mss_can.h. mss_can_rxmsgobject has DATAHIGH at offset 8
+#   and DATALOW at 12 for all 32 mailboxes, as the SVD has it for all but number 27. mss_can_command_reg and
+#   CANOP_SW_RESET have bit 4, which the SVD does not have.
+# status: unverified
+# owner: Ada-Machine-Org
+# devices: mpfs
+CAN_A_LO:
+  CAN_COMMAND:
+    _add:
+      SW_RESET: {description: Software reset. The controller is in stop mode, bitOffset: 4, bitWidth: 1}
+  _modify:
+    RX_MSG27_DATA_HIGH: {addressOffset: 0x588}
+    RX_MSG27_DATA_LOW: {addressOffset: 0x58C}

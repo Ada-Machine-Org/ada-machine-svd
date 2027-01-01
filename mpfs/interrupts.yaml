@@ -1,0 +1,46 @@
+# SPDX-License-Identifier: CC-BY-4.0
+# Which peripheral an interrupt belongs to, if its name does not say it. See tools/owners.py
+# _LO and _HI are the two addresses of one peripheral, so they share its interrupts.
+'L2_.*': {at: 'L2_CACHE', or: 'VIRTUAL'}
+'DMA_CH\d_DONE': {at: 'PDMA', bit: 'DONE_IE'}
+'DMA_CH\d_ERR': {at: 'PDMA', bit: 'ERROR_IE'}
+'GPIO_DIRECT_(?:\d|1[0-3])': {at: ['GPIO_IOBANK0_LO', 'GPIO_FAB_LO', 'GPIO_IOBANK0_HI', 'GPIO_FAB_HI'], bit: 'EN_INT'}
+'GPIO_DIRECT_(?:1[4-9]|2\d|3[01])': {at: ['GPIO_IOBANK1_LO', 'GPIO_FAB_LO', 'GPIO_IOBANK1_HI', 'GPIO_FAB_HI'], bit: 'EN_INT'}
+'GPIO_DIRECT_3[2-7]': {at: ['GPIO_IOBANK1_LO', 'GPIO_IOBANK1_HI'], bit: 'EN_INT'}
+'GPIO([01])_NON_DIRECT': {at: ['GPIO_IOBANK\1_LO', 'GPIO_IOBANK\1_HI'], bit: 'EN_INT'}
+'GPIO2_NON_DIRECT': {at: ['GPIO_FAB_LO', 'GPIO_FAB_HI'], bit: 'EN_INT'}
+'SPI0': {at: ['SPI_A_LO', 'SPI_A_HI'], bit: 'INTRXDATA'}
+'CAN0': {at: ['CAN_A_LO', 'CAN_A_HI'], bit: 'INT_ENBL'}
+'I2C0_MAIN': {at: ['I2C_A_LO', 'I2C_A_HI']}
+'I2C0_ALERT': {at: ['I2C_A_LO', 'I2C_A_HI'], bit: 'SMBALERT_INTERRUPT_ENABLE'}
+'I2C0_SUS': {at: ['I2C_A_LO', 'I2C_A_HI'], bit: 'SMBSUS_INTERRUPT_ENABLE'}
+'MAC0_(?:INT|QUEUE\d|EMAC)': {at: ['GEM_A_LO', 'GEM_A_HI'], bit: 'ENABLE_RECEIVE_COMPLETE_INTERRUPT'}
+'MAC0_MMSL': {at: ['GEM_A_LO', 'GEM_A_HI'], bit: 'SMD_ERROR_INT_EN'}
+'SPI1': {at: ['SPI_B_LO', 'SPI_B_HI'], bit: 'INTRXDATA'}
+'CAN1': {at: ['CAN_B_LO', 'CAN_B_HI'], bit: 'INT_ENBL'}
+'I2C1_MAIN': {at: ['I2C_B_LO', 'I2C_B_HI']}
+'I2C1_ALERT': {at: ['I2C_B_LO', 'I2C_B_HI'], bit: 'SMBALERT_INTERRUPT_ENABLE'}
+'I2C1_SUS': {at: ['I2C_B_LO', 'I2C_B_HI'], bit: 'SMBSUS_INTERRUPT_ENABLE'}
+'MAC1_(?:INT|QUEUE\d|EMAC)': {at: ['GEM_B_LO', 'GEM_B_HI'], bit: 'ENABLE_RECEIVE_COMPLETE_INTERRUPT'}
+'MAC1_MMSL': {at: ['GEM_B_LO', 'GEM_B_HI'], bit: 'SMD_ERROR_INT_EN'}
+'RTC_(?:WAKEUP|MATCH)': {at: ['MSRTC_LO', 'MSRTC_HI']}
+'TIMER([12])': {at: ['MSTIMER_LO', 'MSTIMER_HI'], bit: 'TIM\1INTEN'}
+'QSPI': {at: 'QSPIXIP', bit: 'RXAVAILABLE'}
+'MMC_(?:MAIN|WAKEUP)': {at: 'EMMC_SD'}
+'MMUART(\d)': {at: ['MMUART\1_LO', 'MMUART\1_HI'], bit: 'ERBFI'}
+'WDOG(\d)_MRVP': {at: ['WDOG\1_LO', 'WDOG\1_HI'], bit: 'INTEN_MSVP'}
+'WDOG(\d)_TOUT': {at: ['WDOG\1_LO', 'WDOG\1_HI'], bit: 'INTEN_TRIG'}
+'SCB_INTERRUPT': {at: 'SCB_REGS', bit: 'INT_ENABLE_SYSREG'}
+'G5C_(?:DEVRST|MESSAGE)': {at: 'SCB_REGS', bit: 'ACTIVE'}
+'USOC_VC_INTERRUPT': {at: 'TRACE', bit: 'INTERRUPT_ENABLE'}
+'USOC_SMB_INTERRUPT': {at: 'TRACE', bit: 'BUF_INT_ENABLE'}
+'USOC_AXIC_US': {at: 'TRACE', bit: 'NOT_FULL'}
+'USOC_AXIC_DS': {at: 'TRACE', bit: 'NOT_EMPTY'}
+'E51_0_MAINTENANCE': {at: 'SYSREG', bit: 'SCB_ERROR'}
+'ECC_(?:ERROR|CORRECT)': {at: 'SYSREG', bit: 'DDRC_[12]E'}
+'VOLT_TEMP_ALARM': {at: 'SYSREG', bit: 'VOLT_TEMP_ALARM'}
+'(?:E51|U54_\d)_BUS_ERROR_UNIT': {at: 'BEU'}
+'DDRC_TRAIN|G5C_MSS_SPI|F2M_\d+': {at: 'VIRTUAL'}
+#  FU540. The fields of GPIO have a %s in the name
+'GPIO\d+': {at: 'GPIO'}
+'(?:DDR|PCIE|I2C|ETHERNET)': {at: 'VIRTUAL'}

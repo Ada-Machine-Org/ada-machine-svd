@@ -1,0 +1,98 @@
+# SPDX-License-Identifier: CC-BY-4.0
+# source: The descriptions in the SVD itself. Each of these registers is read-only there, while its fields are
+#   read-write. For MMUART, MPUCFG, DDR_CSR_APB and GEM the texts are about status, failures and counters.
+#   ATHENA_CR is "Not writeable by the MSS". AXI_RDATA "is a read only register", but the SVD has it as read-write.
+# status: unverified
+# owner: Ada-Machine-Org
+# devices: mpfs
+MMUART0_LO:
+  IIM:
+    _modify:
+      "LINSI,LINBI,NACKI": {access: read-only}
+MPUCFG:
+  "STATUS_*":
+    _modify:
+      "*": {access: read-only}
+SCB_REGS:
+  _modify:
+    AXI_RDATA: {access: read-only}
+  AXI_RDATA:
+    _modify:
+      DATA: {access: read-only}
+SCB_REGS_SCB:
+  _modify:
+    AXI_RDATA: {access: read-only}
+  AXI_RDATA:
+    _modify:
+      DATA: {access: read-only}
+  ATHENA_CR:
+    _modify:
+      "STREAM_ENABLE,MSS_MODE": {access: read-only}
+DDR_CSR_APB:
+  INIT_ACK:
+    _modify:
+      INIT_ACK: {access: read-only}
+  INIT_CAL_L_READ_COMPLETE:
+    _modify:
+      INIT_CAL_L_READ_COMPLETE: {access: read-only}
+  INIT_CAL_L_R_ACK:
+    _modify:
+      INIT_CAL_L_R_ACK: {access: read-only}
+  INIT_CA_PARITY_ERROR_GEN_ACK:
+    _modify:
+      INIT_CA_PARITY_ERROR_GEN_ACK: {access: read-only}
+  INIT_RDIMM_READY:
+    _modify:
+      INIT_RDIMM_READY: {access: read-only}
+  MTC_ACK:
+    _modify:
+      MTC_ACK: {access: read-only}
+  MT_DONE_ACK:
+    _modify:
+      MT_DONE_ACK: {access: read-only}
+  MT_ERROR_STS:
+    _modify:
+      MT_ERROR_STS: {access: read-only}
+  PHY_READ_REQUEST_DONE:
+    _modify:
+      PHY_READ_REQUEST_DONE: {access: read-only}
+  PHY_WRITE_REQUEST_DONE:
+    _modify:
+      PHY_WRITE_REQUEST_DONE: {access: read-only}
+  STAT_CA_PARITY_ERROR:
+    _modify:
+      STAT_CA_PARITY_ERROR: {access: read-only}
+  STAT_DFI_ERROR:
+    _modify:
+      STAT_DFI_ERROR: {access: read-only}
+  STAT_DFI_LP_ACK:
+    _modify:
+      STAT_DFI_LP_ACK: {access: read-only}
+  STAT_INT_ECC_1BIT_THRESH:
+    _modify:
+      STAT_INT_ECC_1BIT_THRESH: {access: read-only}
+GEM_A_LO:
+  "*_txed*,*_rxed*,*_collisions,*_errors,*_overruns,*_underruns,*_jabbers,*undersize_frames,*excessive_rx_length,*deferred_frames,*auto_flushed_pkts,*rx_lpi,*tx_lpi":
+    _modify:
+      COUNT: {access: read-only}
+  "*x_lpi_time":
+    _modify:
+      LPI_TIME: {access: read-only}
+  "*frer_statistics_?_a":
+    _modify:
+      "LATENT_ERRORS,VEC_REC_ROGUE": {access: read-only}
+  "*frer_statistics_?_b":
+    _modify:
+      "OUT_OF_ORDER,SEQRST_COUNT": {access: read-only}
+  "*scr2_rate_status":
+    _modify:
+      "SCR2_?_EXCESS_RATE": {access: read-only}
+  mmsl_status:
+    _modify:
+      "*_ERROR,FRER_COUNT_ERR": {access: read-only}
+  mmsl_err_stats:
+    _modify:
+      "*_COUNT": {access: read-only}
+  "mmsl_*_count*":
+    _modify:
+      "*_COUNT*": {access: read-only}

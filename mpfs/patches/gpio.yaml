@@ -1,0 +1,29 @@
+# SPDX-License-Identifier: CC-BY-4.0
+# source: The descriptions in the SVD itself, which has one field for what is a bit for each pin, and "no field
+#   names" for INTR, GPIN and GPOUT. polarfire-soc/platform 8d52d59d, drivers/mss/mss_gpio/mss_gpio.c:
+#   MSS_GPIO_clear_irq writes the bit of the pin to GPIO_IRQ, and MSS_GPIO_set_output writes (1 << port_id) to
+#   GPIO_SET_BITS. GPIO 0 has only pins 0 to 13 and GPIO 1 pins 0 to 23.
+# status: unverified
+# owner: Ada-Machine-Org
+# devices: mpfs
+GPIO_IOBANK0_LO:
+  INTR:
+    _delete: [NO_FIELD_NAMES_OR_BIT_RANGES_ASSIGNED_YET]
+    _add:
+      INTR%s: {description: Interrupt of the pin. Cleared by writing 1, dim: 32, dimIncrement: 1, bitOffset: 0, bitWidth: 1, modifiedWriteValues: oneToClear}
+  GPIN:
+    _delete: [NO_FIELD_NAMES_OR_BIT_RANGES_ASSIGNED_YET]
+    _add:
+      GPIN%s: {description: Level of a pin that is an input, dim: 32, dimIncrement: 1, bitOffset: 0, bitWidth: 1}
+  GPOUT:
+    _delete: [NO_FIELD_NAMES_OR_BIT_RANGES_ASSIGNED_YET]
+    _add:
+      GPOUT%s: {description: Level of a pin that is an output, dim: 32, dimIncrement: 1, bitOffset: 0, bitWidth: 1}
+  CLEAR_BITS:
+    _delete: [CLEAR_BITS]
+    _add:
+      CLEAR%s: {description: Writing 1 sets the output of the pin to 0, dim: 32, dimIncrement: 1, bitOffset: 0, bitWidth: 1, modifiedWriteValues: oneToClear}
+  SET_BITS:
+    _delete: [SET_BITS]
+    _add:
+      SET%s: {description: Writing 1 sets the output of the pin to 1, dim: 32, dimIncrement: 1, bitOffset: 0, bitWidth: 1, modifiedWriteValues: oneToSet}

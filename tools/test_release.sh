@@ -28,4 +28,5 @@ nxp_pac mimxrt1062 NXP_PAC.SEMC
 rp_pac rp2350 RP_PAC.TICKS
 samd_pac atsamd21g18a SAMD_PAC.OTP4
 stm32_pac stm32f446 STM32_PAC.SPDIFRX
+mpfs_pac mpfs MPFS_PAC.SYSREG
 END

@@ -1,0 +1,202 @@
+# Where the SVD of the PolarFire SoC differs from the C headers of Microchip, and why.
+# Made with tools/check_c_headers.py, which fails if there is another one.
+# The reasons come from comparing the two: the technical reference manual was not at hand.
+
+# The registers are 8 bits wide in the structures of the header, with three bytes of padding. The register map has
+# 32 bits for all of them, and the bus takes both
+I#C_A_LO.I#C#_CTRL: 32 bits, in the header 8: mpfs
+I#C_A_LO.I#C#_DATA: 32 bits, in the header 8: mpfs
+I#C_A_LO.I#C#_FREQ: 32 bits, in the header 8: mpfs
+I#C_A_LO.I#C#_GLITCHREG: 32 bits, in the header 8: mpfs
+I#C_A_LO.I#C#_SLAVE#ADR: 32 bits, in the header 8: mpfs
+I#C_A_LO.I#C#_SMBUS: 32 bits, in the header 8: mpfs
+I#C_A_LO.I#C#_STATUS: 32 bits, in the header 8: mpfs
+L#_CACHE.CONFIG: 32 bits, in the header 8: mpfs
+MMUART#_LO.ADR: 32 bits, in the header 8: mpfs
+MMUART#_LO.DFR: 32 bits, in the header 8: mpfs
+MMUART#_LO.GFR: 32 bits, in the header 8: mpfs
+MMUART#_LO.IEM: 32 bits, in the header 8: mpfs
+MMUART#_LO.IER: 32 bits, in the header 8: mpfs
+MMUART#_LO.IIM: 32 bits, in the header 8: mpfs
+MMUART#_LO.IIR: 32 bits, in the header 8: mpfs
+MMUART#_LO.LCR: 32 bits, in the header 8: mpfs
+MMUART#_LO.LSR: 32 bits, in the header 8: mpfs
+MMUART#_LO.MCR: 32 bits, in the header 8: mpfs
+MMUART#_LO.MM#: 32 bits, in the header 8: mpfs
+MMUART#_LO.MSR: 32 bits, in the header 8: mpfs
+MMUART#_LO.RBR: 32 bits, in the header 8: mpfs
+MMUART#_LO.RTO: 32 bits, in the header 8: mpfs
+MMUART#_LO.SR: 32 bits, in the header 8: mpfs
+MMUART#_LO.TTG: 32 bits, in the header 8: mpfs
+QSPIXIP.ReceiveData: 32 bits, in the header 8: mpfs
+QSPIXIP.TransmitData: 32 bits, in the header 8: mpfs
+QSPIXIP.UpperAddress: 32 bits, in the header 8: mpfs
+
+# The header has one member for what has an address of its own in the register map: THR, DLR and FCR are aliases
+# there, and in the header they are in a union with RBR and IIR. Spare bits and bytes that only one of the two has
+CFG_DDR_SGMII_PHY.SPARE_#: not in the header: mpfs
+EMMC_SD.SRS29: not in the header: mpfs
+MMUART#_LO.DLR: not in the header: mpfs
+MMUART#_LO.DMR: not in the header: mpfs
+MMUART#_LO.FCR: not in the header: mpfs
+MMUART#_LO.Reserved: not in the header: mpfs
+MMUART#_LO.Reserved_#: not in the header: mpfs
+MMUART#_LO.THR: not in the header: mpfs
+QSPIXIP.Reserved: not in the header: mpfs
+QSPIXIP: only the header has ADDRUP_R# RXDATAX#_R# TXDATAX#_R#: mpfs
+SYSREG.RESERVED_BC: not in the header: mpfs
+
+# The header has the parts of the configuration as bytes, the register map has fields
+L2_CACHE: only the header has CONFIG.WAYS CONFIG.SETS CONFIG.BYTES: mpfs
+
+# Only the header knows these fields of the PLLs and of the calibration. The register map has no fields there
+CFG_DDR_SGMII_PHY.FMETER_ADDR: only the header has addr#[1:0] addr[5:2]: mpfs
+CFG_DDR_SGMII_PHY.FMETER_DATAR: only the header has data[23:0]: mpfs
+CFG_DDR_SGMII_PHY.FMETER_DATAW: only the header has data[23:0] strobe[24:24]: mpfs
+CFG_DDR_SGMII_PHY.IOC_REG0: only the header has reg_pcode[5:0] reg_ncode[11:6] reg_calib_trim[12:12] reg_calib_load[15:15] reg_calib_direction[16:16] reg_calib_move_pcode[17:17] reg_calib_move_ncode[18:18]: mpfs
+CFG_DDR_SGMII_PHY.IOC_REG1: only the header has sro_code_done_p[0:0] sro_code_done_n[1:1] sro_power_on[5:5] sro_comp_sel[6:6] sro_comp_en[7:7]: mpfs
+CFG_DDR_SGMII_PHY.IOC_REG2: only the header has sro_comp_out[28:28]: mpfs
+CFG_DDR_SGMII_PHY.IOC_REG3: only the header has reg_calib_poffset[10:5] reg_calib_poffset_dir[11:11] reg_calib_noffset[17:12] reg_calib_noffset_dir[18:18] reg_calib_move_slewr[19:19] reg_calib_move_slewf[20:20] reg_calib_roffset_dir[21:21] reg_calib_foffset_dir[22:22]: mpfs
+CFG_DDR_SGMII_PHY.IOC_REG4: only the header has reg_roffset[5:0] reg_foffset[11:6] reg_slewr[17:12] reg_slewf[23:18] sro_slew_intrpt[24:24] sro_slew_status[25:25] sro_slew_comp_out[26:26] sro_slew_comp_en[27:27] sro_slew_comp_sel[28:28] sro_slew_ioen_out[29:29] sro_slew_power_on[30:30]: mpfs
+CFG_DDR_SGMII_PHY.PLL_CAL_IOSCB: only the header has DSKEWCALCNT[2:0] DSKEWCAL_EN[3:3] DSKEWCALBYP[4:4] DSKEWCALIN[14:8] DSKEWCALOUT[22:16]: mpfs
+CFG_DDR_SGMII_PHY.PLL_CAL_MAIN: only the header has DSKEWCALCNT[2:0] DSKEWCAL_EN[3:3] DSKEWCALBYP[4:4] DSKEWCALIN[14:8] DSKEWCALOUT[22:16]: mpfs
+CFG_DDR_SGMII_PHY.PLL_CTRL#_IOSCB: only the header has IREF_EN[4:4] IREF_TOGGLE[5:5] LOCKCNT[12:9] ATEST_EN[17:17] ATEST_SEL[20:18]: mpfs
+CFG_DDR_SGMII_PHY.PLL_CTRL#_MAIN: only the header has IREF_EN[4:4] IREF_TOGGLE[5:5] LOCKCNT[12:9] ATEST_EN[17:17] ATEST_SEL[20:18]: mpfs
+CFG_DDR_SGMII_PHY.PLL_CTRL_IOSCB: only the header has RESETONLOCK[7:7] BYPCK_SEL[11:8] REG_BYPASS_GO_B[12:12] REG_BYPASSPRE[19:16] REG_BYPASSPOST[23:20] LOCK_INT_EN[26:26] UNLOCK_INT_EN[27:27] LOCK_INT[28:28] UNLOCK_INT[29:29] LOCK_B[31:31]: mpfs
+CFG_DDR_SGMII_PHY.PLL_CTRL_MAIN: only the header has RESETONLOCK[7:7] BYPCK_SEL[11:8] REG_BYPASS_GO_B[12:12] REG_BYPASSPRE[19:16] REG_BYPASSPOST[23:20] LOCK_INT_EN[26:26] UNLOCK_INT_EN[27:27] LOCK_INT[28:28] UNLOCK_INT[29:29] LOCK_B[31:31]: mpfs
+CFG_DDR_SGMII_PHY.PLL_DIV_0_1_IOSCB: only the header has DIV#_START[5:3] DIV#_START[21:19]: mpfs
+CFG_DDR_SGMII_PHY.PLL_DIV_0_1_MAIN: only the header has DIV#_START[5:3] DIV#_START[21:19]: mpfs
+CFG_DDR_SGMII_PHY.PLL_DIV_2_3_IOSCB: only the header has DIV#_START[5:3] DIV#_START[21:19] CKPOST#_SEL[31:31]: mpfs
+CFG_DDR_SGMII_PHY.PLL_DIV_2_3_MAIN: only the header has DIV#_START[5:3] DIV#_START[21:19] CKPOST#_SEL[31:31]: mpfs
+CFG_DDR_SGMII_PHY.PLL_FRACN_IOSCB: only the header has FRACN_EN[0:0] FRACN_DAC_EN[1:1]: mpfs
+CFG_DDR_SGMII_PHY.PLL_FRACN_MAIN: only the header has FRACN_EN[0:0] FRACN_DAC_EN[1:1]: mpfs
+CFG_DDR_SGMII_PHY.PLL_PHADJ_IOSCB: only the header has PLL_REG_SYNCREFDIV_EN[0:0] PLL_REG_ENABLE_SYNCREFDIV[1:1]: mpfs
+CFG_DDR_SGMII_PHY.PLL_PHADJ_MAIN: only the header has PLL_REG_SYNCREFDIV_EN[0:0] PLL_REG_ENABLE_SYNCREFDIV[1:1]: mpfs
+CFG_DDR_SGMII_PHY.PLL_REF_FB_IOSCB: only the header has FSE_B[0:0] FBCK_SEL[2:1] FOUTFB_SELMUX_EN[3:3]: mpfs
+CFG_DDR_SGMII_PHY.PLL_REF_FB_MAIN: only the header has FSE_B[0:0] FBCK_SEL[2:1] FOUTFB_SELMUX_EN[3:3]: mpfs
+CFG_DDR_SGMII_PHY.SSCG_REG_0_IOSCB: only the header has DIVVAL[5:0] FRACIN[29:6]: mpfs
+CFG_DDR_SGMII_PHY.SSCG_REG_0_MAIN: only the header has DIVVAL[5:0] FRACIN[29:6]: mpfs
+CFG_DDR_SGMII_PHY.SSCG_REG_1_IOSCB: only the header has DOWNSPREAD[0:0] SSMD[5:1] FRACMOD[29:6]: mpfs
+CFG_DDR_SGMII_PHY.SSCG_REG_1_MAIN: only the header has DOWNSPREAD[0:0] SSMD[5:1] FRACMOD[29:6]: mpfs
+CFG_DDR_SGMII_PHY.SSCG_REG_2_IOSCB: only the header has INTMOD[23:12]: mpfs
+CFG_DDR_SGMII_PHY.SSCG_REG_2_MAIN: only the header has INTMOD[23:12]: mpfs
+CFG_DDR_SGMII_PHY.SSCG_REG_3_IOSCB: only the header has SSE_B[0:0] SEL_EXTWAVE[2:1] EXT_MAXADDR[10:3] TBLADDR[18:11] RANDOM_FILTER[19:19] RANDOM_SEL[21:20]: mpfs
+CFG_DDR_SGMII_PHY.SSCG_REG_3_MAIN: only the header has SSE_B[0:0] SEL_EXTWAVE[2:1] EXT_MAXADDR[10:3] TBLADDR[18:11] RANDOM_FILTER[19:19] RANDOM_SEL[21:20]: mpfs
+CFG_DDR_SGMII_PHY.TEST_CTRL: only the header has atest_en[0:0] atest_sel[5:1] dtest_en[6:6] dtest_sel[11:7]: mpfs
+
+# The register map has the filters and the spare bits of the identifier as one field, and the data only as words.
+# The header has no revision
+CAN_A_LO.CAN_COMMAND: the header has no REVISION_CONTROL[31:16]: mpfs
+CAN_A_LO.RX_MSG#_ACR: only the header has RTR[1:1] IDE[2:2] ID[31:3]: mpfs
+CAN_A_LO.RX_MSG#_ACR: the header has no RX_MSG#_ACR[31:0]: mpfs
+CAN_A_LO.RX_MSG#_AMR: only the header has RTR[1:1] IDE[2:2] ID[31:3]: mpfs
+CAN_A_LO.RX_MSG#_AMR: the header has no RX_MSG#_AMR[31:0]: mpfs
+CAN_A_LO.RX_MSG#_ID: only the header has N_ID[2:0]: mpfs
+CAN_A_LO.TX_MSG#_ID: only the header has N_ID[2:0]: mpfs
+CAN_A_LO: only the header has TxMsg[#].DATA[#] RxMsg[#].DATA[#]: mpfs
+
+# Not in the structure of the header, which ends before it
+CAN_A_LO.ECR: not in the header: mpfs
+
+# The addresses of the registers are the same: the structure of the header starts with 0x2400 reserved bytes
+DDR_CSR_APB: at 0x20082400, in the header at 0x20080000: mpfs
+
+# The host registers of the eMMC controller that are not in the register map
+EMMC_SD: only the header has HRS#: mpfs
+
+# The header does not have these. It has ENST_CONTROL at 0x850, where the structure for the
+# eMAC and the register map have it at the end, at 0x880
+GEM_A_LO.asf_fatal_nonfatal_select: not in the header: mpfs
+GEM_A_LO.asf_int_mask: not in the header: mpfs
+GEM_A_LO.asf_int_raw_status: not in the header: mpfs
+GEM_A_LO.asf_int_status: not in the header: mpfs
+GEM_A_LO.asf_int_test: not in the header: mpfs
+GEM_A_LO.asf_protocol_fault_mask: not in the header: mpfs
+GEM_A_LO.asf_protocol_fault_status: not in the header: mpfs
+GEM_A_LO.asf_trans_to_fault_mask: not in the header: mpfs
+GEM_A_LO.asf_trans_to_fault_status: not in the header: mpfs
+GEM_A_LO.emac_asf_fatal_nonfatal_select: not in the header: mpfs
+GEM_A_LO.emac_asf_int_mask: not in the header: mpfs
+GEM_A_LO.emac_asf_int_raw_status: not in the header: mpfs
+GEM_A_LO.emac_asf_int_status: not in the header: mpfs
+GEM_A_LO.emac_asf_int_test: not in the header: mpfs
+GEM_A_LO.emac_asf_protocol_fault_mask: not in the header: mpfs
+GEM_A_LO.emac_asf_protocol_fault_status: not in the header: mpfs
+GEM_A_LO.emac_asf_trans_to_fault_mask: not in the header: mpfs
+GEM_A_LO.emac_asf_trans_to_fault_status: not in the header: mpfs
+GEM_A_LO.emac_bw_rate_limit: not in the header: mpfs
+GEM_A_LO.emac_frer_control_#_a: not in the header: mpfs
+GEM_A_LO.emac_frer_control_#_b: not in the header: mpfs
+GEM_A_LO.emac_frer_red_tag: not in the header: mpfs
+GEM_A_LO.emac_frer_statistics_#_a: not in the header: mpfs
+GEM_A_LO.emac_frer_statistics_#_b: not in the header: mpfs
+GEM_A_LO.emac_frer_timeout: not in the header: mpfs
+GEM_A_LO.emac_lockup_config#: not in the header: mpfs
+GEM_A_LO.emac_rx_q#_flush: not in the header: mpfs
+GEM_A_LO.emac_rx_water_mark: not in the header: mpfs
+GEM_A_LO.emac_scr#_rate_status: not in the header: mpfs
+GEM_A_LO.emac_scr#_reg#_rate_limit: not in the header: mpfs
+GEM_A_LO.emac_tx_q_seg_alloc_q_lower: not in the header: mpfs
+GEM_A_LO.emac_tx_sched_ctrl: not in the header: mpfs
+GEM_A_LO.emac_wd_axi_tx_full_thresh#: not in the header: mpfs
+GEM_A_LO.emac_wd_counter: not in the header: mpfs
+GEM_A_LO.enst_control: not in the header: mpfs
+GEM_A_LO.frer_control_#_a: not in the header: mpfs
+GEM_A_LO.frer_control_#_b: not in the header: mpfs
+GEM_A_LO.frer_red_tag: not in the header: mpfs
+GEM_A_LO.frer_statistics_#_a: not in the header: mpfs
+GEM_A_LO.frer_statistics_#_b: not in the header: mpfs
+GEM_A_LO.frer_timeout: not in the header: mpfs
+GEM_A_LO.lockup_config#: not in the header: mpfs
+GEM_A_LO.rx_q#_flush: not in the header: mpfs
+GEM_A_LO.rx_water_mark: not in the header: mpfs
+GEM_A_LO.scr#_rate_status: not in the header: mpfs
+GEM_A_LO.scr#_reg#_rate_limit: not in the header: mpfs
+GEM_A_LO: only the header has FATAL_OR_NON_FATAL_INT_SEL ENST_CONTROL: mpfs
+
+# The register map can write these, the header has them as const
+IOSCB_IO_CALIB_DDR.IOC_REG3: read-write, in the header read-only: mpfs
+IOSCB_IO_CALIB_DDR.IOC_REG4: read-write, in the header read-only: mpfs
+IOSCB_IO_CALIB_SGMII.IOC_REG3: read-write, in the header read-only: mpfs
+
+# An entry has 36 bits for the address, as pmpaddr of the processor, and the header counts 38. It has 16 entries for all
+# masters, also for those with fewer, and one type for all eight registers of a segment block
+MPUCFG.PMPCFG_CRYPTO_#: only the header has pmp[37:0]: mpfs
+MPUCFG.PMPCFG_CRYPTO_#: the header has no PMP[35:0]: mpfs
+MPUCFG.PMPCFG_ETHERNET#_#: only the header has pmp[37:0]: mpfs
+MPUCFG.PMPCFG_ETHERNET#_#: the header has no PMP[35:0]: mpfs
+MPUCFG.PMPCFG_FIC#_#: only the header has pmp[37:0]: mpfs
+MPUCFG.PMPCFG_FIC#_#: the header has no PMP[35:0]: mpfs
+MPUCFG.PMPCFG_MMC_#: only the header has pmp[37:0]: mpfs
+MPUCFG.PMPCFG_MMC_#: the header has no PMP[35:0]: mpfs
+MPUCFG.PMPCFG_SCB_#: only the header has pmp[37:0]: mpfs
+MPUCFG.PMPCFG_SCB_#: the header has no PMP[35:0]: mpfs
+MPUCFG.PMPCFG_TRACE_#: only the header has pmp[37:0]: mpfs
+MPUCFG.PMPCFG_TRACE_#: the header has no PMP[35:0]: mpfs
+MPUCFG.PMPCFG_USB_#: only the header has pmp[37:0]: mpfs
+MPUCFG.PMPCFG_USB_#: the header has no PMP[35:0]: mpfs
+MPUCFG.SEG#_BLOCKER: only the header has offset[14:0] locked[31:31]: mpfs
+MPUCFG.SEG#_BLOCKER: the header has no DISABLE[0:0]: mpfs
+MPUCFG: only the header has PMPCFG[#] u[#] fill[#]: mpfs
+
+# The structure of the header has no gap between NEXT and EXEC. The register map has them at 0x100, and the DMA
+# engine in the FU540, which is the same, too
+PDMA.EXEC_BYTES#: not in the header: mpfs
+PDMA.EXEC_CONFIG#: not in the header: mpfs
+PDMA.EXEC_DESTINATION#: not in the header: mpfs
+PDMA.EXEC_SOURCE#: not in the header: mpfs
+PDMA: only the header has exec_config exec_bytes exec_destination exec_source: mpfs
+
+# The array of the header has one element more than there are sources
+PLIC: only the header has SOURCE_PRIORITY[#]: mpfs
+
+# The header has two bits for a register that is called spare. The fields come from the register map
+SYSREG.SPARE_PERIM_RW: only the header has DATA[1:0]: mpfs
+SYSREG.SPARE_PERIM_RW: the header has no ENABLE[2:0] DATA[6:4] MMUART#_TXD[8:8] MMUART#_RXD[9:9]: mpfs
+
+# Registers for each endpoint and for each channel of the DMA. The register map has the ones for the selected endpoint
+# and the interrupts of the DMA
+USB: only the header has TAR[#].TX_FUNC_ADDR TAR[#].TX_HUB_ADDR TAR[#].TX_HUB_PORT TAR[#].RX_FUNC_ADDR TAR[#].RX_HUB_ADDR TAR[#].RX_HUB_PORT ENDPOINT[#].TX_MAX_P ENDPOINT[#].TX_CSR ENDPOINT[#].RX_MAX_P ENDPOINT[#].RX_CSR ENDPOINT[#].RX_COUNT ENDPOINT[#].TX_TYPE ENDPOINT[#].TX_INTERVAL ENDPOINT[#].RX_TYPE ENDPOINT[#].RX_INTERVAL ENDPOINT[#].FIFO_SIZE DMA_CHANNEL[#].CNTL DMA_CHANNEL[#].ADDR DMA_CHANNEL[#].COUNT DMA_CHANNEL[#].IRQ: mpfs
+
+# Source 0 of the PLIC means no interrupt
+interrupt INVALID: 0 only in the header: mpfs

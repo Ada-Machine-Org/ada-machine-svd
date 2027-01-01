@@ -1,0 +1,142 @@
+# SPDX-License-Identifier: CC-BY-4.0
+# Made by tools/import_svd.py. Do not edit: corrections go into patches/.
+_add:
+  CONFIG:
+    description: Configuration of the cache (read-only)
+    addressOffset: 0x0
+    access: read-only
+    fields:
+      BANKS: {description: Number of banks, bitOffset: 0, bitWidth: 8}
+      WAYS: {description: Number of ways per bank, bitOffset: 8, bitWidth: 8}
+      LG_SETS: {description: Base-2 logarithm of the number of sets per bank, bitOffset: 16, bitWidth: 8}
+      LG_BLOCK_BYTES: {description: Base-2 logarithm of the number of bytes per cache block, bitOffset: 24, bitWidth: 8}
+  WAY_ENABLE: {description: "Index of the largest way that is enabled as cache or scratchpad; the LIM keeps the ways above it (15 minus this value). After a reset it is 0 (measured), and an enabled way cannot be disabled again before a reset of the core complex. The vendor driver writes it with a byte store, and the register is eight bits wide.", addressOffset: 0x8, size: 8, resetValue: 0x0}
+  ECC_INJECT_ERROR: {description: "Injects ECC errors for tests. The bit layout is not given in the sources read; the Linux debug interface writes values from 0 to 0xFE and from 0x10000 to 0x100FE.", addressOffset: 0x40}
+  ECC_DIR_FIX_ADDR: {description: Address of the last directory (metadata) error that was corrected (read-only), addressOffset: 0x100, size: 64, access: read-only}
+  ECC_DIR_FIX_COUNT:
+    description: Number of corrected directory errors (read-only). Reading it clears the interrupt signal of the error (Linux driver).
+    addressOffset: 0x108
+    access: read-only
+    fields:
+      COUNT: {description: Number of events, bitOffset: 0, bitWidth: 32, readAction: clear}
+  ECC_DATA_FIX_ADDR: {description: Address of the last data error that was corrected (read-only). Measured to follow the address of the last read of a never-written line., addressOffset: 0x140, size: 64, access: read-only}
+  ECC_DATA_FIX_COUNT:
+    description: "Number of corrected data errors (read-only). It rises by one per read of a never-written line, also for a repeated read of the same address (measured). Reading it clears the interrupt signal of the error (Linux driver)."
+    addressOffset: 0x148
+    access: read-only
+    fields:
+      COUNT: {description: Number of events, bitOffset: 0, bitWidth: 32, readAction: clear}
+  ECC_DATA_FAIL_ADDR: {description: Address of the last data error that could not be corrected (read-only). It holds garbage while the count is 0 (measured)., addressOffset: 0x160, size: 64, access: read-only}
+  ECC_DATA_FAIL_COUNT:
+    description: Number of uncorrectable data errors (read-only). Reading it clears the interrupt signal of the error (Linux driver).
+    addressOffset: 0x168
+    access: read-only
+    fields:
+      COUNT: {description: Number of events, bitOffset: 0, bitWidth: 32, readAction: clear}
+  FLUSH64: {description: Cache flush by address through a 64-bit write (write-only). The encoding of the value is not given in the sources read., addressOffset: 0x200, size: 64, access: write-only}
+  FLUSH32: {description: Cache flush by address through a 32-bit write (write-only). The encoding of the value is not given in the sources read., addressOffset: 0x240, access: write-only}
+  WAY_MASK_DMA:
+    description: "Ways that the DMA engine (PDMA) may allocate into: bit n set allows eviction from way n. Ways used as scratchpad must be 0 for every master. Reads 0xFFFF after a reset (measured)."
+    addressOffset: 0x800
+    size: 64
+    resetValue: 0xffff
+    fields:
+      WAYS: {description: Bit n allows the master to evict from way n, bitOffset: 0, bitWidth: 16}
+  WAY_MASK_AXI4_SLAVE_PORT_0:
+    description: "Ways that AXI4 slave port 0 (fabric master) may allocate into: bit n set allows eviction from way n. Ways used as scratchpad must be 0 for every master. Reads 0xFFFF after a reset (measured)."
+    addressOffset: 0x808
+    size: 64
+    resetValue: 0xffff
+    fields:
+      WAYS: {description: Bit n allows the master to evict from way n, bitOffset: 0, bitWidth: 16}
+  WAY_MASK_AXI4_SLAVE_PORT_1:
+    description: "Ways that AXI4 slave port 1 (fabric master) may allocate into: bit n set allows eviction from way n. Ways used as scratchpad must be 0 for every master. Reads 0xFFFF after a reset (measured)."
+    addressOffset: 0x810
+    size: 64
+    resetValue: 0xffff
+    fields:
+      WAYS: {description: Bit n allows the master to evict from way n, bitOffset: 0, bitWidth: 16}
+  WAY_MASK_AXI4_SLAVE_PORT_2:
+    description: "Ways that AXI4 slave port 2 (fabric master) may allocate into: bit n set allows eviction from way n. Ways used as scratchpad must be 0 for every master. Reads 0xFFFF after a reset (measured)."
+    addressOffset: 0x818
+    size: 64
+    resetValue: 0xffff
+    fields:
+      WAYS: {description: Bit n allows the master to evict from way n, bitOffset: 0, bitWidth: 16}
+  WAY_MASK_AXI4_SLAVE_PORT_3:
+    description: "Ways that AXI4 slave port 3 (fabric master) may allocate into: bit n set allows eviction from way n. Ways used as scratchpad must be 0 for every master. Reads 0xFFFF after a reset (measured)."
+    addressOffset: 0x820
+    size: 64
+    resetValue: 0xffff
+    fields:
+      WAYS: {description: Bit n allows the master to evict from way n, bitOffset: 0, bitWidth: 16}
+  WAY_MASK_E51_DCACHE:
+    description: "Ways that the data cache of the E51 (hart 0) may allocate into: bit n set allows eviction from way n. Ways used as scratchpad must be 0 for every master. Reads 0xFFFF after a reset (measured)."
+    addressOffset: 0x828
+    size: 64
+    resetValue: 0xffff
+    fields:
+      WAYS: {description: Bit n allows the master to evict from way n, bitOffset: 0, bitWidth: 16}
+  WAY_MASK_E51_ICACHE:
+    description: "Ways that the instruction cache of the E51 (hart 0) may allocate into: bit n set allows eviction from way n. Ways used as scratchpad must be 0 for every master. Reads 0xFFFF after a reset (measured)."
+    addressOffset: 0x830
+    size: 64
+    resetValue: 0xffff
+    fields:
+      WAYS: {description: Bit n allows the master to evict from way n, bitOffset: 0, bitWidth: 16}
+  WAY_MASK_U54_1_DCACHE:
+    description: "Ways that the data cache of U54 hart 1 may allocate into: bit n set allows eviction from way n. Ways used as scratchpad must be 0 for every master. Reads 0xFFFF after a reset (measured)."
+    addressOffset: 0x838
+    size: 64
+    resetValue: 0xffff
+    fields:
+      WAYS: {description: Bit n allows the master to evict from way n, bitOffset: 0, bitWidth: 16}
+  WAY_MASK_U54_1_ICACHE:
+    description: "Ways that the instruction cache of U54 hart 1 may allocate into: bit n set allows eviction from way n. Ways used as scratchpad must be 0 for every master. Reads 0xFFFF after a reset (measured)."
+    addressOffset: 0x840
+    size: 64
+    resetValue: 0xffff
+    fields:
+      WAYS: {description: Bit n allows the master to evict from way n, bitOffset: 0, bitWidth: 16}
+  WAY_MASK_U54_2_DCACHE:
+    description: "Ways that the data cache of U54 hart 2 may allocate into: bit n set allows eviction from way n. Ways used as scratchpad must be 0 for every master. Reads 0xFFFF after a reset (measured)."
+    addressOffset: 0x848
+    size: 64
+    resetValue: 0xffff
+    fields:
+      WAYS: {description: Bit n allows the master to evict from way n, bitOffset: 0, bitWidth: 16}
+  WAY_MASK_U54_2_ICACHE:
+    description: "Ways that the instruction cache of U54 hart 2 may allocate into: bit n set allows eviction from way n. Ways used as scratchpad must be 0 for every master. Reads 0xFFFF after a reset (measured)."
+    addressOffset: 0x850
+    size: 64
+    resetValue: 0xffff
+    fields:
+      WAYS: {description: Bit n allows the master to evict from way n, bitOffset: 0, bitWidth: 16}
+  WAY_MASK_U54_3_DCACHE:
+    description: "Ways that the data cache of U54 hart 3 may allocate into: bit n set allows eviction from way n. Ways used as scratchpad must be 0 for every master. Reads 0xFFFF after a reset (measured)."
+    addressOffset: 0x858
+    size: 64
+    resetValue: 0xffff
+    fields:
+      WAYS: {description: Bit n allows the master to evict from way n, bitOffset: 0, bitWidth: 16}
+  WAY_MASK_U54_3_ICACHE:
+    description: "Ways that the instruction cache of U54 hart 3 may allocate into: bit n set allows eviction from way n. Ways used as scratchpad must be 0 for every master. Reads 0xFFFF after a reset (measured)."
+    addressOffset: 0x860
+    size: 64
+    resetValue: 0xffff
+    fields:
+      WAYS: {description: Bit n allows the master to evict from way n, bitOffset: 0, bitWidth: 16}
+  WAY_MASK_U54_4_DCACHE:
+    description: "Ways that the data cache of U54 hart 4 may allocate into: bit n set allows eviction from way n. Ways used as scratchpad must be 0 for every master. Reads 0xFFFF after a reset (measured)."
+    addressOffset: 0x868
+    size: 64
+    resetValue: 0xffff
+    fields:
+      WAYS: {description: Bit n allows the master to evict from way n, bitOffset: 0, bitWidth: 16}
+  WAY_MASK_U54_4_ICACHE:
+    description: "Ways that the instruction cache of U54 hart 4 may allocate into: bit n set allows eviction from way n. Ways used as scratchpad must be 0 for every master. Reads 0xFFFF after a reset (measured)."
+    addressOffset: 0x870
+    size: 64
+    resetValue: 0xffff
+    fields:
+      WAYS: {description: Bit n allows the master to evict from way n, bitOffset: 0, bitWidth: 16}

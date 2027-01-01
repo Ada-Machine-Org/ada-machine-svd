@@ -1,0 +1,417 @@
+# SPDX-License-Identifier: CC-BY-4.0
+# Made by tools/import_svd.py. Do not edit: corrections go into patches/.
+_svd: ../device.svd
+_modify:
+  name: PolarfireSoC
+  version: "1.9"
+  description: Polarfire SoC Register Description
+_add:
+  BEU: {description: Bus error units of the five harts, groupName: BEU, baseAddress: 0x1700000, addressBlock: {offset: 0x0, size: 0x5000, usage: registers}}
+  CLINT: {description: Core-Local Interruptor, groupName: CLINT, baseAddress: 0x2000000, addressBlock: {offset: 0x0, size: 0x10000, usage: registers}}
+  L2_CACHE: {description: L2 cache controller of the core complex, groupName: L2_CACHE, baseAddress: 0x2010000, addressBlock: {offset: 0x0, size: 0x1000, usage: registers}}
+  PDMA: {description: Platform DMA engine of the core complex (four channels), groupName: PDMA, baseAddress: 0x3000000, addressBlock: {offset: 0x0, size: 0x4000, usage: registers}}
+  PLIC: {description: "Platform-Level Interrupt Controller. The priority, enable and threshold registers have no defined value after power-up (random in measurements, stable across reset halt); the pending bits follow the interrupt sources and read 0 when no source is pending", groupName: PLIC, baseAddress: 0xc000000, addressBlock: {offset: 0x0, size: 0x4000000, usage: registers}}
+  MMUART0_LO: {description: MMUART0_LO Controller, groupName: MMUART, baseAddress: 0x20000000, addressBlock: {offset: 0x0, size: 0x10c, usage: registers}}
+  WDOG0_LO: {description: WDOG0_LO Controller, groupName: WDOG, baseAddress: 0x20001000, addressBlock: {offset: 0x0, size: 0x1c, usage: registers}}
+  SYSREG: {description: SYSREG Controller, groupName: SYSREG, baseAddress: 0x20002000, addressBlock: {offset: 0x0, size: 0x2e4, usage: registers}}
+  SCB_REGS: {description: SCB_REGS Controller, groupName: SCB_REGS, baseAddress: 0x20003000, addressBlock: {offset: 0x0, size: 0x280, usage: registers}}
+  AXISWITCH15X9_DW_AXI: {description: AXISWITCH15X9_DW_AXI Controller, groupName: AXISWITCH15X9_DW_AXI, baseAddress: 0x20004000, addressBlock: {offset: 0x0, size: 0x10, usage: registers}}
+  MPUCFG: {description: MPUCFG Controller, groupName: MPUCFG, baseAddress: 0x20005000, addressBlock: {offset: 0x0, size: 0xd38, usage: registers}}
+  FRQMETER: {description: FRQMETER Controller, groupName: FRQMETER, baseAddress: 0x20006000, addressBlock: {offset: 0x0, size: 0x30, usage: registers}}
+  CFG_DDR_SGMII_PHY: {description: CFG_DDR_SGMII_PHY Controller, groupName: CFG_DDR_SGMII_PHY, baseAddress: 0x20007000, addressBlock: {offset: 0x0, size: 0xc2c, usage: registers}}
+  EMMC_SD: {description: EMMC_SD Controller, groupName: EMMC_SD, baseAddress: 0x20008000, addressBlock: {offset: 0x0, size: 0x460, usage: registers}}
+  DDR_CSR_APB: {description: DDR_CSR_APB Controller, groupName: DDR_CSR_APB, baseAddress: 0x20082400, addressBlock: {offset: 0x0, size: 0x39c48, usage: registers}}
+  MMUART1_LO: {description: MMUART1_LO Controller, groupName: MMUART, derivedFrom: MMUART0_LO, baseAddress: 0x20100000}
+  WDOG1_LO: {description: WDOG1_LO Controller, groupName: WDOG, derivedFrom: WDOG0_LO, baseAddress: 0x20101000}
+  MMUART2_LO: {description: MMUART2_LO Controller, groupName: MMUART, derivedFrom: MMUART0_LO, baseAddress: 0x20102000}
+  WDOG2_LO: {description: WDOG2_LO Controller, groupName: WDOG, derivedFrom: WDOG0_LO, baseAddress: 0x20103000}
+  MMUART3_LO: {description: MMUART3_LO Controller, groupName: MMUART, derivedFrom: MMUART0_LO, baseAddress: 0x20104000}
+  WDOG3_LO: {description: WDOG3_LO Controller, groupName: WDOG, derivedFrom: WDOG0_LO, baseAddress: 0x20105000}
+  MMUART4_LO: {description: MMUART4_LO Controller, groupName: MMUART, derivedFrom: MMUART0_LO, baseAddress: 0x20106000}
+  WDOG4_LO: {description: WDOG4_LO Controller, groupName: WDOG, derivedFrom: WDOG0_LO, baseAddress: 0x20107000}
+  SPI_A_LO: {description: SPI_A_LO Controller, groupName: SPI, baseAddress: 0x20108000, addressBlock: {offset: 0x0, size: 0x54, usage: registers}}
+  SPI_B_LO: {description: SPI_B_LO Controller, groupName: SPI, derivedFrom: SPI_A_LO, baseAddress: 0x20109000}
+  I2C_A_LO: {description: I2C_A_LO Controller, groupName: I2C, baseAddress: 0x2010a000, addressBlock: {offset: 0x0, size: 0x20, usage: registers}}
+  I2C_B_LO: {description: I2C_B_LO Controller, groupName: I2C, derivedFrom: I2C_A_LO, baseAddress: 0x2010b000}
+  CAN_A_LO: {description: CAN_A_LO Controller, groupName: CAN, baseAddress: 0x2010c000, addressBlock: {offset: 0x0, size: 0x620, usage: registers}}
+  CAN_B_LO: {description: CAN_B_LO Controller, groupName: CAN, derivedFrom: CAN_A_LO, baseAddress: 0x2010d000}
+  GEM_A_LO: {description: GEM_A_LO Controller, groupName: GEM, baseAddress: 0x20110000, addressBlock: {offset: 0x0, size: 0x1e48, usage: registers}}
+  GEM_B_LO: {description: GEM_B_LO Controller, groupName: GEM, derivedFrom: GEM_A_LO, baseAddress: 0x20112000}
+  GPIO_IOBANK0_LO: {description: GPIO_IOBANK0_LO Controller, groupName: GPIO, baseAddress: 0x20120000, addressBlock: {offset: 0x0, size: 0xa8, usage: registers}}
+  GPIO_IOBANK1_LO: {description: GPIO_IOBANK1_LO Controller, groupName: GPIO, derivedFrom: GPIO_IOBANK0_LO, baseAddress: 0x20121000}
+  GPIO_FAB_LO: {description: GPIO_FAB_LO Controller, groupName: GPIO, derivedFrom: GPIO_IOBANK0_LO, baseAddress: 0x20122000}
+  MSRTC_LO: {description: MSRTC_LO Controller, groupName: MSRTC, baseAddress: 0x20124000, addressBlock: {offset: 0x0, size: 0x70, usage: registers}}
+  MSTIMER_LO: {description: MSTIMER_LO Controller, groupName: MSTIMER, baseAddress: 0x20125000, addressBlock: {offset: 0x0, size: 0x58, usage: registers}}
+  H2FINT_LO: {description: H2FINT_LO Controller, groupName: H2FINT, baseAddress: 0x20126000, addressBlock: {offset: 0x0, size: 0x30, usage: registers}}
+  CRYPTO: {description: CRYPTO Controller, groupName: CRYPTO, baseAddress: 0x20127000, addressBlock: {offset: 0x0, size: 0xc, usage: registers}}
+  ENVM: {description: ENVM Controller, groupName: ENVM, baseAddress: 0x20200000, addressBlock: {offset: 0x0, size: 0x8, usage: registers}}
+  USB: {description: MSS USB 2.0 OTG High-Speed Controller, groupName: USB, baseAddress: 0x20201000, addressBlock: {offset: 0x0, size: 0x34a, usage: registers}}
+  QSPIXIP: {description: QSPIXIP Controller, groupName: QSPIXIP, baseAddress: 0x21000000, addressBlock: {offset: 0x0, size: 0x54, usage: registers}}
+  ATHENA: {description: ATHENA Controller. Only present on devices with the security option (S-devices)., groupName: ATHENA, baseAddress: 0x22006000, addressBlock: {offset: 0x0, size: 0x1c, usage: registers}}
+  TRACE: {description: TRACE Controller, groupName: TRACE, baseAddress: 0x23000000, addressBlock: {offset: 0x0, size: 0x203a0, usage: registers}}
+  MMUART0_HI: {description: MMUART0_HI Controller, groupName: MMUART, derivedFrom: MMUART0_LO, baseAddress: 0x28000000}
+  WDOG0_HI: {description: WDOG0_HI Controller, groupName: WDOG, derivedFrom: WDOG0_LO, baseAddress: 0x28001000}
+  MMUART1_HI: {description: MMUART1_HI Controller, groupName: MMUART, derivedFrom: MMUART0_LO, baseAddress: 0x28100000}
+  WDOG1_HI: {description: WDOG1_HI Controller, groupName: WDOG, derivedFrom: WDOG0_LO, baseAddress: 0x28101000}
+  MMUART2_HI: {description: MMUART2_HI Controller, groupName: MMUART, derivedFrom: MMUART0_LO, baseAddress: 0x28102000}
+  WDOG2_HI: {description: WDOG2_HI Controller, groupName: WDOG, derivedFrom: WDOG0_LO, baseAddress: 0x28103000}
+  MMUART3_HI: {description: MMUART3_HI Controller, groupName: MMUART, derivedFrom: MMUART0_LO, baseAddress: 0x28104000}
+  WDOG3_HI: {description: WDOG3_HI Controller, groupName: WDOG, derivedFrom: WDOG0_LO, baseAddress: 0x28105000}
+  MMUART4_HI: {description: MMUART4_HI Controller, groupName: MMUART, derivedFrom: MMUART0_LO, baseAddress: 0x28106000}
+  WDOG4_HI: {description: WDOG4_HI Controller, groupName: WDOG, derivedFrom: WDOG0_LO, baseAddress: 0x28107000}
+  SPI_A_HI: {description: SPI_A_HI Controller, groupName: SPI, derivedFrom: SPI_A_LO, baseAddress: 0x28108000}
+  SPI_B_HI: {description: SPI_B_HI Controller, groupName: SPI, derivedFrom: SPI_A_LO, baseAddress: 0x28109000}
+  I2C_A_HI: {description: I2C_A_HI Controller, groupName: I2C, derivedFrom: I2C_A_LO, baseAddress: 0x2810a000}
+  I2C_B_HI: {description: I2C_B_HI Controller, groupName: I2C, derivedFrom: I2C_A_LO, baseAddress: 0x2810b000}
+  CAN_A_HI: {description: CAN_A_HI Controller, groupName: CAN, derivedFrom: CAN_A_LO, baseAddress: 0x2810c000}
+  CAN_B_HI: {description: CAN_B_HI Controller, groupName: CAN, derivedFrom: CAN_A_LO, baseAddress: 0x2810d000}
+  GEM_A_HI: {description: GEM_A_HI Controller, groupName: GEM, derivedFrom: GEM_A_LO, baseAddress: 0x28110000}
+  GEM_B_HI: {description: GEM_B_HI Controller, groupName: GEM, derivedFrom: GEM_A_LO, baseAddress: 0x28112000}
+  GPIO_IOBANK0_HI: {description: GPIO_IOBANK0_HI Controller, groupName: GPIO, derivedFrom: GPIO_IOBANK0_LO, baseAddress: 0x28120000}
+  GPIO_IOBANK1_HI: {description: GPIO_IOBANK1_HI Controller, groupName: GPIO, derivedFrom: GPIO_IOBANK0_LO, baseAddress: 0x28121000}
+  GPIO_FAB_HI: {description: GPIO_FAB_HI Controller, groupName: GPIO, derivedFrom: GPIO_IOBANK0_LO, baseAddress: 0x28122000}
+  MSRTC_HI: {description: MSRTC_HI Controller, groupName: MSRTC, derivedFrom: MSRTC_LO, baseAddress: 0x28124000}
+  MSTIMER_HI: {description: MSTIMER_HI Controller, groupName: MSTIMER, derivedFrom: MSTIMER_LO, baseAddress: 0x28125000}
+  H2FINT_HI: {description: H2FINT_HI Controller, groupName: H2FINT, derivedFrom: H2FINT_LO, baseAddress: 0x28126000}
+  SERDES_0_PCS_LANE0: {description: SERDES_0_PCS_LANE0 Controller, groupName: PCSLANE, baseAddress: 0x30041000, addressBlock: {offset: 0x0, size: 0x98, usage: registers}}
+  SERDES_0_PCS_LANE1: {description: SERDES_0_PCS_LANE1 Controller, groupName: PCSLANE, derivedFrom: SERDES_0_PCS_LANE0, baseAddress: 0x30042000}
+  SERDES_0_PCS_LANE2: {description: SERDES_0_PCS_LANE2 Controller, groupName: PCSLANE, derivedFrom: SERDES_0_PCS_LANE0, baseAddress: 0x30044000}
+  SERDES_0_PCS_LANE3: {description: SERDES_0_PCS_LANE3 Controller, groupName: PCSLANE, derivedFrom: SERDES_0_PCS_LANE0, baseAddress: 0x30048000}
+  SERDES_0_PCS_CMN: {description: SERDES_0_PCS_CMN Controller, groupName: PCSCMN, baseAddress: 0x30050000, addressBlock: {offset: 0x0, size: 0x10, usage: registers}}
+  SERDES_1_PCS_LANE0: {description: SERDES_1_PCS_LANE0 Controller, groupName: PCSLANE, derivedFrom: SERDES_0_PCS_LANE0, baseAddress: 0x30081000}
+  SERDES_1_PCS_LANE1: {description: SERDES_1_PCS_LANE1 Controller, groupName: PCSLANE, derivedFrom: SERDES_0_PCS_LANE0, baseAddress: 0x30082000}
+  SERDES_1_PCS_LANE2: {description: SERDES_1_PCS_LANE2 Controller, groupName: PCSLANE, derivedFrom: SERDES_0_PCS_LANE0, baseAddress: 0x30084000}
+  SERDES_1_PCS_LANE3: {description: SERDES_1_PCS_LANE3 Controller, groupName: PCSLANE, derivedFrom: SERDES_0_PCS_LANE0, baseAddress: 0x30088000}
+  SERDES_1_PCS_CMN: {description: SERDES_1_PCS_CMN Controller, groupName: PCSCMN, derivedFrom: SERDES_0_PCS_CMN, baseAddress: 0x30090000}
+  SERDES_2_PCS_LANE0: {description: SERDES_2_PCS_LANE0 Controller, groupName: PCSLANE, derivedFrom: SERDES_0_PCS_LANE0, baseAddress: 0x30101000}
+  SERDES_2_PCS_LANE1: {description: SERDES_2_PCS_LANE1 Controller, groupName: PCSLANE, derivedFrom: SERDES_0_PCS_LANE0, baseAddress: 0x30102000}
+  SERDES_2_PCS_LANE2: {description: SERDES_2_PCS_LANE2 Controller, groupName: PCSLANE, derivedFrom: SERDES_0_PCS_LANE0, baseAddress: 0x30104000}
+  SERDES_2_PCS_LANE3: {description: SERDES_2_PCS_LANE3 Controller, groupName: PCSLANE, derivedFrom: SERDES_0_PCS_LANE0, baseAddress: 0x30108000}
+  SERDES_2_PCS_CMN: {description: SERDES_2_PCS_CMN Controller, groupName: PCSCMN, derivedFrom: SERDES_0_PCS_CMN, baseAddress: 0x30110000}
+  SERDES_3_PCS_LANE0: {description: SERDES_3_PCS_LANE0 Controller, groupName: PCSLANE, derivedFrom: SERDES_0_PCS_LANE0, baseAddress: 0x30201000}
+  SERDES_3_PCS_LANE1: {description: SERDES_3_PCS_LANE1 Controller, groupName: PCSLANE, derivedFrom: SERDES_0_PCS_LANE0, baseAddress: 0x30202000}
+  SERDES_3_PCS_LANE2: {description: SERDES_3_PCS_LANE2 Controller, groupName: PCSLANE, derivedFrom: SERDES_0_PCS_LANE0, baseAddress: 0x30204000}
+  SERDES_3_PCS_LANE3: {description: SERDES_3_PCS_LANE3 Controller, groupName: PCSLANE, derivedFrom: SERDES_0_PCS_LANE0, baseAddress: 0x30208000}
+  SERDES_3_PCS_CMN: {description: SERDES_3_PCS_CMN Controller, groupName: PCSCMN, derivedFrom: SERDES_0_PCS_CMN, baseAddress: 0x30210000}
+  SERDES_0_PMA_LANE0: {description: SERDES_0_PMA_LANE0 Controller, groupName: PMA_LANE, baseAddress: 0x31041000, addressBlock: {offset: 0x0, size: 0x104, usage: registers}}
+  SERDES_0_PMA_LANE1: {description: SERDES_0_PMA_LANE1 Controller, groupName: PMA_LANE, derivedFrom: SERDES_0_PMA_LANE0, baseAddress: 0x31042000}
+  SERDES_0_PMA_LANE2: {description: SERDES_0_PMA_LANE2 Controller, groupName: PMA_LANE, derivedFrom: SERDES_0_PMA_LANE0, baseAddress: 0x31044000}
+  SERDES_0_PMA_LANE3: {description: SERDES_0_PMA_LANE3 Controller, groupName: PMA_LANE, derivedFrom: SERDES_0_PMA_LANE0, baseAddress: 0x31048000}
+  SERDES_0_PMA_CMN: {description: SERDES_0_PMA_CMN Controller, groupName: PMA_CMN, baseAddress: 0x31050000, addressBlock: {offset: 0x0, size: 0x58, usage: registers}}
+  SERDES_1_PMA_LANE0: {description: SERDES_1_PMA_LANE0 Controller, groupName: PMA_LANE, derivedFrom: SERDES_0_PMA_LANE0, baseAddress: 0x31081000}
+  SERDES_1_PMA_LANE1: {description: SERDES_1_PMA_LANE1 Controller, groupName: PMA_LANE, derivedFrom: SERDES_0_PMA_LANE0, baseAddress: 0x31082000}
+  SERDES_1_PMA_LANE2: {description: SERDES_1_PMA_LANE2 Controller, groupName: PMA_LANE, derivedFrom: SERDES_0_PMA_LANE0, baseAddress: 0x31084000}
+  SERDES_1_PMA_LANE3: {description: SERDES_1_PMA_LANE3 Controller, groupName: PMA_LANE, derivedFrom: SERDES_0_PMA_LANE0, baseAddress: 0x31088000}
+  SERDES_1_PMA_CMN: {description: SERDES_1_PMA_CMN Controller, groupName: PMA_CMN, derivedFrom: SERDES_0_PMA_CMN, baseAddress: 0x31090000}
+  SERDES_2_PMA_LANE0: {description: SERDES_2_PMA_LANE0 Controller, groupName: PMA_LANE, derivedFrom: SERDES_0_PMA_LANE0, baseAddress: 0x31101000}
+  SERDES_2_PMA_LANE1: {description: SERDES_2_PMA_LANE1 Controller, groupName: PMA_LANE, derivedFrom: SERDES_0_PMA_LANE0, baseAddress: 0x31102000}
+  SERDES_2_PMA_LANE2: {description: SERDES_2_PMA_LANE2 Controller, groupName: PMA_LANE, derivedFrom: SERDES_0_PMA_LANE0, baseAddress: 0x31104000}
+  SERDES_2_PMA_LANE3: {description: SERDES_2_PMA_LANE3 Controller, groupName: PMA_LANE, derivedFrom: SERDES_0_PMA_LANE0, baseAddress: 0x31108000}
+  SERDES_2_PMA_CMN: {description: SERDES_2_PMA_CMN Controller, groupName: PMA_CMN, derivedFrom: SERDES_0_PMA_CMN, baseAddress: 0x31110000}
+  SERDES_3_PMA_LANE0: {description: SERDES_3_PMA_LANE0 Controller, groupName: PMA_LANE, derivedFrom: SERDES_0_PMA_LANE0, baseAddress: 0x31201000}
+  SERDES_3_PMA_LANE1: {description: SERDES_3_PMA_LANE1 Controller, groupName: PMA_LANE, derivedFrom: SERDES_0_PMA_LANE0, baseAddress: 0x31202000}
+  SERDES_3_PMA_LANE2: {description: SERDES_3_PMA_LANE2 Controller, groupName: PMA_LANE, derivedFrom: SERDES_0_PMA_LANE0, baseAddress: 0x31204000}
+  SERDES_3_PMA_LANE3: {description: SERDES_3_PMA_LANE3 Controller, groupName: PMA_LANE, derivedFrom: SERDES_0_PMA_LANE0, baseAddress: 0x31208000}
+  SERDES_3_PMA_CMN: {description: SERDES_3_PMA_CMN Controller, groupName: PMA_CMN, derivedFrom: SERDES_0_PMA_CMN, baseAddress: 0x31210000}
+  PCIESS_QUAD_PLL0: {description: PCIESS_QUAD_PLL0 Controller, groupName: EXTPLL, baseAddress: 0x32044000, addressBlock: {offset: 0x0, size: 0x44, usage: registers}}
+  PCIESS_QUAD_PLL1: {description: PCIESS_QUAD_PLL1 Controller, groupName: EXTPLL, derivedFrom: PCIESS_QUAD_PLL0, baseAddress: 0x32048000}
+  PCIESS_MAIN: {description: PCIESS_MAIN Controller, groupName: PCIESS_MAIN, baseAddress: 0x32050000, addressBlock: {offset: 0x0, size: 0x194, usage: registers}}
+  SERDES_1_GPSS_MAIN: {description: SERDES_1_GPSS_MAIN Controller, groupName: GPSS_MAIN, baseAddress: 0x32090000, addressBlock: {offset: 0x0, size: 0x194, usage: registers}}
+  SERDES_2_GPSS_MAIN: {description: SERDES_2_GPSS_MAIN Controller, groupName: GPSS_MAIN, derivedFrom: SERDES_1_GPSS_MAIN, baseAddress: 0x32110000}
+  SERDES_3_GPSS_MAIN: {description: SERDES_3_GPSS_MAIN Controller, groupName: GPSS_MAIN, derivedFrom: SERDES_1_GPSS_MAIN, baseAddress: 0x32210000}
+  PCIE_TOP_0_PF_PCIE_BRIDGE: {description: PCIE_TOP_0_PF_PCIE_BRIDGE Controller, groupName: PF_PCIE_BRIDGE, baseAddress: 0x33004000, addressBlock: {offset: 0x0, size: 0x900, usage: registers}}
+  PCIE_TOP_0_PCIE_CTRL: {description: PCIE_TOP_0_PCIE_CTRL Controller, groupName: PCIE_CTRL, baseAddress: 0x33006000, addressBlock: {offset: 0x0, size: 0xc88, usage: registers}}
+  PCIE_TOP_1_PF_PCIE_BRIDGE: {description: PCIE_TOP_1_PF_PCIE_BRIDGE Controller, groupName: PF_PCIE_BRIDGE, derivedFrom: PCIE_TOP_0_PF_PCIE_BRIDGE, baseAddress: 0x33008000}
+  PCIE_TOP_1_PCIE_CTRL: {description: PCIE_TOP_1_PCIE_CTRL Controller, groupName: PCIE_CTRL, derivedFrom: PCIE_TOP_0_PCIE_CTRL, baseAddress: 0x3300a000}
+  SERDES_01_EXT: {description: SERDES_01_EXT Controller, groupName: EXTPLL, derivedFrom: PCIESS_QUAD_PLL0, baseAddress: 0x34010000}
+  SERDES_13_EXT: {description: SERDES_13_EXT Controller, groupName: EXTPLL, derivedFrom: PCIESS_QUAD_PLL0, baseAddress: 0x34020000}
+  SERDES_02_EXT: {description: SERDES_02_EXT Controller, groupName: EXTPLL, derivedFrom: PCIESS_QUAD_PLL0, baseAddress: 0x34040000}
+  SERDES_24_EXT: {description: SERDES_24_EXT Controller, groupName: EXTPLL, derivedFrom: PCIESS_QUAD_PLL0, baseAddress: 0x34080000}
+  SERDES_35_EXT: {description: SERDES_35_EXT Controller, groupName: EXTPLL, derivedFrom: PCIESS_QUAD_PLL0, baseAddress: 0x34100000}
+  ICB_CLOCK_MUX_SW: {description: ICB_CLOCK_MUX_SW Controller, groupName: IOSCB_ICB, baseAddress: 0x35010000, addressBlock: {offset: 0x0, size: 0x44, usage: registers}}
+  ICB_CLOCK_MUX_SE: {description: ICB_CLOCK_MUX_SE Controller, groupName: IOSCB_ICB, derivedFrom: ICB_CLOCK_MUX_SW, baseAddress: 0x35020000}
+  ICB_CLOCK_MUX_E: {description: ICB_CLOCK_MUX_E Controller, groupName: IOSCB_ICB, derivedFrom: ICB_CLOCK_MUX_SW, baseAddress: 0x35040000}
+  ICB_CLOCK_MUX_NW: {description: ICB_CLOCK_MUX_NW Controller, groupName: IOSCB_ICB, derivedFrom: ICB_CLOCK_MUX_SW, baseAddress: 0x35100000}
+  ICB_CLOCK_MUX_NE: {description: ICB_CLOCK_MUX_NE Controller, groupName: IOSCB_ICB, derivedFrom: ICB_CLOCK_MUX_SW, baseAddress: 0x35200000}
+  ICB_CLOCK_MUX_W: {description: ICB_CLOCK_MUX_W Controller, groupName: IOSCB_ICB, derivedFrom: ICB_CLOCK_MUX_SW, baseAddress: 0x35400000}
+  LANE_N_5: {description: LANE_N_5 Controller, groupName: IOSCB_LANE, baseAddress: 0x36000000, addressBlock: {offset: 0x0, size: 0x90, usage: registers}}
+  LANE_N_6: {description: LANE_N_6 Controller, groupName: IOSCB_LANE, derivedFrom: LANE_N_5, baseAddress: 0x36010000}
+  LANE_N_7: {description: LANE_N_7 Controller, groupName: IOSCB_LANE, derivedFrom: LANE_N_5, baseAddress: 0x36020000}
+  LANE_N_8: {description: LANE_N_8 Controller, groupName: IOSCB_LANE, derivedFrom: LANE_N_5, baseAddress: 0x36030000}
+  LANE_N_9: {description: LANE_N_9 Controller, groupName: IOSCB_LANE, derivedFrom: LANE_N_5, baseAddress: 0x36040000}
+  LANE_N_10: {description: LANE_N_10 Controller, groupName: IOSCB_LANE, derivedFrom: LANE_N_5, baseAddress: 0x36050000}
+  LANE_N_11: {description: LANE_N_11 Controller, groupName: IOSCB_LANE, derivedFrom: LANE_N_5, baseAddress: 0x36060000}
+  LANE_S_0: {description: LANE_S_0 Controller, groupName: IOSCB_LANE, derivedFrom: LANE_N_5, baseAddress: 0x36100000}
+  LANE_S_1: {description: LANE_S_1 Controller, groupName: IOSCB_LANE, derivedFrom: LANE_N_5, baseAddress: 0x36110000}
+  LANE_S_2: {description: LANE_S_2 Controller, groupName: IOSCB_LANE, derivedFrom: LANE_N_5, baseAddress: 0x36120000}
+  LANE_S_3: {description: LANE_S_3 Controller, groupName: IOSCB_LANE, derivedFrom: LANE_N_5, baseAddress: 0x36130000}
+  LANE_S_4: {description: LANE_S_4 Controller, groupName: IOSCB_LANE, derivedFrom: LANE_N_5, baseAddress: 0x36140000}
+  LANE_S_5: {description: LANE_S_5 Controller, groupName: IOSCB_LANE, derivedFrom: LANE_N_5, baseAddress: 0x36150000}
+  LANE_N_0: {description: LANE_N_0 Controller, groupName: IOSCB_LANE, derivedFrom: LANE_N_5, baseAddress: 0x36200000}
+  LANE_N_1: {description: LANE_N_1 Controller, groupName: IOSCB_LANE, derivedFrom: LANE_N_5, baseAddress: 0x36210000}
+  LANE_N_2: {description: LANE_N_2 Controller, groupName: IOSCB_LANE, derivedFrom: LANE_N_5, baseAddress: 0x36220000}
+  LANE_N_3: {description: LANE_N_3 Controller, groupName: IOSCB_LANE, derivedFrom: LANE_N_5, baseAddress: 0x36230000}
+  LANE_N_4: {description: LANE_N_4 Controller, groupName: IOSCB_LANE, derivedFrom: LANE_N_5, baseAddress: 0x36240000}
+  LANE_S_6: {description: LANE_S_6 Controller, groupName: IOSCB_LANE, derivedFrom: LANE_N_5, baseAddress: 0x36400000}
+  LANE_S_7: {description: LANE_S_7 Controller, groupName: IOSCB_LANE, derivedFrom: LANE_N_5, baseAddress: 0x36410000}
+  LANE_S_8: {description: LANE_S_8 Controller, groupName: IOSCB_LANE, derivedFrom: LANE_N_5, baseAddress: 0x36420000}
+  LANE_S_9: {description: LANE_S_9 Controller, groupName: IOSCB_LANE, derivedFrom: LANE_N_5, baseAddress: 0x36430000}
+  LANE_S_10: {description: LANE_S_10 Controller, groupName: IOSCB_LANE, derivedFrom: LANE_N_5, baseAddress: 0x36440000}
+  LANE_S_11: {description: LANE_S_11 Controller, groupName: IOSCB_LANE, derivedFrom: LANE_N_5, baseAddress: 0x36450000}
+  LANE_S_12: {description: LANE_S_12 Controller, groupName: IOSCB_LANE, derivedFrom: LANE_N_5, baseAddress: 0x36460000}
+  LANE_S_13: {description: LANE_S_13 Controller, groupName: IOSCB_LANE, derivedFrom: LANE_N_5, baseAddress: 0x36470000}
+  SGMIIPHY_LANE01: {description: SGMIIPHY_LANE01 Controller, groupName: IOSCB_LANE, derivedFrom: LANE_N_5, baseAddress: 0x36500000}
+  SGMIIPHY_LANE23: {description: SGMIIPHY_LANE23 Controller, groupName: IOSCB_LANE, derivedFrom: LANE_N_5, baseAddress: 0x36510000}
+  DDRPHY_ADDCMD0: {description: DDRPHY_ADDCMD0 Controller, groupName: IOSCB_LANE, derivedFrom: LANE_N_5, baseAddress: 0x36600000}
+  DDRPHY_ADDCMD1: {description: DDRPHY_ADDCMD1 Controller, groupName: IOSCB_LANE, derivedFrom: LANE_N_5, baseAddress: 0x36610000}
+  DDRPHY_ADDCMD2: {description: DDRPHY_ADDCMD2 Controller, groupName: IOSCB_LANE, derivedFrom: LANE_N_5, baseAddress: 0x36620000}
+  DDRPHY_LANE_ECC: {description: DDRPHY_LANE_ECC Controller, groupName: IOSCB_LANE, derivedFrom: LANE_N_5, baseAddress: 0x36630000}
+  DDRPHY_DATA_LANE0: {description: DDRPHY_DATA_LANE0 Controller, groupName: IOSCB_LANE, derivedFrom: LANE_N_5, baseAddress: 0x36640000}
+  DDRPHY_DATA_LANE1: {description: DDRPHY_DATA_LANE1 Controller, groupName: IOSCB_LANE, derivedFrom: LANE_N_5, baseAddress: 0x36650000}
+  DDRPHY_DATA_LANE2: {description: DDRPHY_DATA_LANE2 Controller, groupName: IOSCB_LANE, derivedFrom: LANE_N_5, baseAddress: 0x36660000}
+  DDRPHY_DATA_LANE3: {description: DDRPHY_DATA_LANE3 Controller, groupName: IOSCB_LANE, derivedFrom: LANE_N_5, baseAddress: 0x36670000}
+  LANE_W_0: {description: LANE_W_0 Controller, groupName: IOSCB_LANE, derivedFrom: LANE_N_5, baseAddress: 0x36700000}
+  LANE_W_1: {description: LANE_W_1 Controller, groupName: IOSCB_LANE, derivedFrom: LANE_N_5, baseAddress: 0x36710000}
+  LANE_W_2: {description: LANE_W_2 Controller, groupName: IOSCB_LANE, derivedFrom: LANE_N_5, baseAddress: 0x36720000}
+  LANE_W_3: {description: LANE_W_3 Controller, groupName: IOSCB_LANE, derivedFrom: LANE_N_5, baseAddress: 0x36730000}
+  LANE_W_4: {description: LANE_W_4 Controller, groupName: IOSCB_LANE, derivedFrom: LANE_N_5, baseAddress: 0x36740000}
+  PF_US_CRYPTO_TOP: {description: PF_US_CRYPTO_TOP Controller, groupName: PF_US_CRYPTO_TOP, baseAddress: 0x37010000, addressBlock: {offset: 0x0, size: 0x64, usage: registers}}
+  PFSOC_CONTROL_SCB: {description: PFSOC_CONTROL_SCB Controller, groupName: PFSOC_CONTROL_SCB, baseAddress: 0x37020000, addressBlock: {offset: 0x0, size: 0x64, usage: registers}}
+  QSPIXIP_SCB: {description: QSPIXIP_SCB Controller, groupName: QSPIXIP_SCB, baseAddress: 0x37020100, addressBlock: {offset: 0x0, size: 0x54, usage: registers}}
+  SCB_MAILBOX: {description: SCB_MAILBOX Controller, groupName: SCB_MAILBOX, baseAddress: 0x37020800, addressBlock: {offset: 0x0, size: 0x800, usage: registers}}
+  SCB_REGS_SCB: {description: SCB_REGS_SCB Controller, groupName: SCB_REGS_SCB, baseAddress: 0x37040000, addressBlock: {offset: 0x0, size: 0x280, usage: registers}}
+  IOSCBCFG: {description: IOSCBCFG Controller, groupName: IOSCBCFG, baseAddress: 0x37080000, addressBlock: {offset: 0x0, size: 0xc, usage: registers}}
+  PLL_SE_0: {description: PLL_SE_0 Controller, groupName: IOSCB_PLL, baseAddress: 0x38010000, addressBlock: {offset: 0x0, size: 0x34, usage: registers}}
+  PLL_SE_1: {description: PLL_SE_1 Controller, groupName: IOSCB_PLL, derivedFrom: PLL_SE_0, baseAddress: 0x38020000}
+  PLL_NE_0: {description: PLL_NE_0 Controller, groupName: IOSCB_PLL, derivedFrom: PLL_SE_0, baseAddress: 0x38040000}
+  PLL_NE_1: {description: PLL_NE_1 Controller, groupName: IOSCB_PLL, derivedFrom: PLL_SE_0, baseAddress: 0x38080000}
+  PLL_NW_0: {description: PLL_NW_0 Controller, groupName: IOSCB_PLL, derivedFrom: PLL_SE_0, baseAddress: 0x38100000}
+  PLL_NW_1: {description: PLL_NW_1 Controller, groupName: IOSCB_PLL, derivedFrom: PLL_SE_0, baseAddress: 0x38200000}
+  PLL_SW_0: {description: PLL_SW_0 Controller, groupName: IOSCB_PLL, derivedFrom: PLL_SE_0, baseAddress: 0x38400000}
+  PLL_SW_1: {description: PLL_SW_1 Controller, groupName: IOSCB_PLL, derivedFrom: PLL_SE_0, baseAddress: 0x38800000}
+  DLL_SE_0: {description: DLL_SE_0 Controller, groupName: IOSCB_DLL, baseAddress: 0x39010000, addressBlock: {offset: 0x0, size: 0x18, usage: registers}}
+  DLL_SE_1: {description: DLL_SE_1 Controller, groupName: IOSCB_DLL, derivedFrom: DLL_SE_0, baseAddress: 0x39020000}
+  DLL_NE_0: {description: DLL_NE_0 Controller, groupName: IOSCB_DLL, derivedFrom: DLL_SE_0, baseAddress: 0x39040000}
+  DLL_NE_1: {description: DLL_NE_1 Controller, groupName: IOSCB_DLL, derivedFrom: DLL_SE_0, baseAddress: 0x39080000}
+  DLL_NW_0: {description: DLL_NW_0 Controller, groupName: IOSCB_DLL, derivedFrom: DLL_SE_0, baseAddress: 0x39100000}
+  DLL_NW_1: {description: DLL_NW_1 Controller, groupName: IOSCB_DLL, derivedFrom: DLL_SE_0, baseAddress: 0x39200000}
+  DLL_SW_0: {description: DLL_SW_0 Controller, groupName: IOSCB_DLL, derivedFrom: DLL_SE_0, baseAddress: 0x39400000}
+  DLL_SW_1: {description: DLL_SW_1 Controller, groupName: IOSCB_DLL, derivedFrom: DLL_SE_0, baseAddress: 0x39800000}
+  CFM_CCM_IOB_CCC_SE: {description: CFM_CCM_IOB_CCC_SE Controller, groupName: IOSCB_CFM, baseAddress: 0x3a010000, addressBlock: {offset: 0x0, size: 0x38, usage: registers}}
+  CFM_CCM_NE: {description: CFM_CCM_NE Controller, groupName: IOSCB_CFM, derivedFrom: CFM_CCM_IOB_CCC_SE, baseAddress: 0x3a040000}
+  CFM_CCM_IOB_CCC_NW: {description: CFM_CCM_IOB_CCC_NW Controller, groupName: IOSCB_CFM, derivedFrom: CFM_CCM_IOB_CCC_SE, baseAddress: 0x3a100000}
+  CFM_CCM_SW: {description: CFM_CCM_SW Controller, groupName: IOSCB_CFM, derivedFrom: CFM_CCM_IOB_CCC_SE, baseAddress: 0x3a400000}
+  BANK_CTLR_9_SEI: {description: BANK_CTLR_9_SEI Controller, groupName: IOSCB_BANK_CTLR, baseAddress: 0x3b001000, addressBlock: {offset: 0x0, size: 0xc, usage: registers}}
+  BANK_CTLR_0_NWI: {description: BANK_CTLR_0_NWI Controller, groupName: IOSCB_BANK_CTLR, derivedFrom: BANK_CTLR_9_SEI, baseAddress: 0x3b002000}
+  BANK_CTLR_7_WI: {description: BANK_CTLR_7_WI Controller, groupName: IOSCB_BANK_CTLR, derivedFrom: BANK_CTLR_9_SEI, baseAddress: 0x3b004000}
+  BANK_CTLR_8_NEI: {description: BANK_CTLR_8_NEI Controller, groupName: IOSCB_BANK_CTLR, derivedFrom: BANK_CTLR_9_SEI, baseAddress: 0x3b008000}
+  VREF_GEN_SERDES_PMA: {description: VREF_GEN_SERDES_PMA Controller, groupName: IOSCB_BANK_CTLR, derivedFrom: BANK_CTLR_9_SEI, baseAddress: 0x3b020000}
+  BANK_CTLR_0_NEC: {description: BANK_CTLR_0_NEC Controller, groupName: IOSCB_BANK_CTLR, derivedFrom: BANK_CTLR_9_SEI, baseAddress: 0x3b040000}
+  BANK_CTLR_1_SWC: {description: BANK_CTLR_1_SWC Controller, groupName: IOSCB_BANK_CTLR, derivedFrom: BANK_CTLR_9_SEI, baseAddress: 0x3b400000}
+  PVT_BANK_9_SEI: {description: PVT_BANK_9_SEI Controller, groupName: IOSCB_IO_CALIB, baseAddress: 0x3c001000, addressBlock: {offset: 0x0, size: 0x20, usage: registers}}
+  PVT_BANK_0_NWI: {description: PVT_BANK_0_NWI Controller, groupName: IOSCB_IO_CALIB, derivedFrom: PVT_BANK_9_SEI, baseAddress: 0x3c002000}
+  PVT_BANK_7_WI: {description: PVT_BANK_7_WI Controller, groupName: IOSCB_IO_CALIB, derivedFrom: PVT_BANK_9_SEI, baseAddress: 0x3c004000}
+  PVT_BANK_8_NEI: {description: PVT_BANK_8_NEI Controller, groupName: IOSCB_IO_CALIB, derivedFrom: PVT_BANK_9_SEI, baseAddress: 0x3c008000}
+  PVT_BANK_0_NEC: {description: PVT_BANK_0_NEC Controller, groupName: IOSCB_IO_CALIB, derivedFrom: PVT_BANK_9_SEI, baseAddress: 0x3c040000}
+  PVT_BANK_1_SWC: {description: PVT_BANK_1_SWC Controller, groupName: IOSCB_IO_CALIB, derivedFrom: PVT_BANK_9_SEI, baseAddress: 0x3c400000}
+  CORNER_SE_SPARES: {description: CORNER_SE_SPARES Controller, groupName: IOSCB_ANALOGBLOCK2, baseAddress: 0x3d010000, addressBlock: {offset: 0x0, size: 0x10, usage: registers}}
+  CORNER_NE_SPARES: {description: CORNER_NE_SPARES Controller, groupName: IOSCB_ANALOGBLOCK2, derivedFrom: CORNER_SE_SPARES, baseAddress: 0x3d040000}
+  CORNER_NW_SPARES: {description: CORNER_NW_SPARES Controller, groupName: IOSCB_ANALOGBLOCK2, derivedFrom: CORNER_SE_SPARES, baseAddress: 0x3d100000}
+  CORNER_SW_ANALOG_SPARES: {description: CORNER_SW_ANALOG_SPARES Controller, groupName: IOSCB_ANALOGBLOCK2, derivedFrom: CORNER_SE_SPARES, baseAddress: 0x3d400000}
+  IOSCB_PLL_MSS: {description: IOSCB_PLL_MSS Controller, groupName: IOSCB_PLL_MSS, baseAddress: 0x3e001000, addressBlock: {offset: 0x0, size: 0x34, usage: registers}}
+  IOSCB_CFM_MSS: {description: IOSCB_CFM_MSS Controller, groupName: IOSCB_CFM_MSS, baseAddress: 0x3e002000, addressBlock: {offset: 0x0, size: 0x24, usage: registers}}
+  IOSCB_PLL_DDR: {description: IOSCB_PLL_DDR Controller, groupName: IOSCB_PLL_DDR, baseAddress: 0x3e010000, addressBlock: {offset: 0x0, size: 0x34, usage: registers}}
+  IOSCB_BANK_CTRL_DDR: {description: IOSCB_BANK_CTRL_DDR Controller, groupName: IOSCB_BANK_CTRL_DDR, baseAddress: 0x3e020000, addressBlock: {offset: 0x0, size: 0xc, usage: registers}}
+  IOSCB_IO_CALIB_DDR: {description: IOSCB_IO_CALIB_DDR Controller, groupName: IOSCB_IO_CALIB_DDR, baseAddress: 0x3e040000, addressBlock: {offset: 0x0, size: 0x20, usage: registers}}
+  IOSCB_PLL_SGMII: {description: IOSCB_PLL_SGMII Controller, groupName: IOSCB_PLL_SGMII, baseAddress: 0x3e080000, addressBlock: {offset: 0x0, size: 0x34, usage: registers}}
+  IOSCB_DLL_SGMII: {description: IOSCB_DLL_SGMII Controller, groupName: IOSCB_DLL_SGMII, baseAddress: 0x3e100000, addressBlock: {offset: 0x0, size: 0x18, usage: registers}}
+  IOSCB_CFM_SGMII: {description: IOSCB_CFM_SGMII Controller, groupName: IOSCB_CFM_SGMII, baseAddress: 0x3e200000, addressBlock: {offset: 0x0, size: 0x18, usage: registers}}
+  IOSCB_BANK_CTRL_SGMII: {description: IOSCB_BANK_CTRL_SGMII Controller, groupName: IOSCB_BANK_CTRL_SGMII, baseAddress: 0x3e400000, addressBlock: {offset: 0x0, size: 0xc, usage: registers}}
+  IOSCB_IO_CALIB_SGMII: {description: IOSCB_IO_CALIB_SGMII Controller, groupName: IOSCB_IO_CALIB_SGMII, baseAddress: 0x3e800000, addressBlock: {offset: 0x0, size: 0x20, usage: registers}}
+BEU:
+  _include:
+    - ../peripherals/beu/cause%s.yaml
+CLINT:
+  _include:
+    - ../peripherals/clint/msip%s.yaml
+L2_CACHE:
+  _include:
+    - ../peripherals/l2_cache/config.yaml
+PDMA:
+  _include:
+    - ../peripherals/pdma/control%s.yaml
+PLIC:
+  _include:
+    - ../peripherals/plic/priority%s.yaml
+    - ../peripherals/plic/interrupts.yaml
+MMUART0_LO:
+  _include:
+    - ../peripherals/mmuart/rbr.yaml
+WDOG0_LO:
+  _include:
+    - ../peripherals/wdog/wdog_refresh.yaml
+SYSREG:
+  _include:
+    - ../peripherals/sysreg/temp0.yaml
+SCB_REGS:
+  _include:
+    - ../peripherals/scb_regs/soft_reset.yaml
+AXISWITCH15X9_DW_AXI:
+  _include:
+    - ../peripherals/axiswitch15x9_dw_axi/axi_version_id_reg.yaml
+MPUCFG:
+  _include:
+    - ../peripherals/mpucfg/pmpcfg_fic0_0.yaml
+FRQMETER:
+  _include:
+    - ../peripherals/frqmeter/control.yaml
+CFG_DDR_SGMII_PHY:
+  _include:
+    - ../peripherals/cfg_ddr_sgmii_phy/soft_reset_ddr_phy.yaml
+EMMC_SD:
+  _include:
+    - ../peripherals/emmc_sd/hrs00.yaml
+DDR_CSR_APB:
+  _include:
+    - ../peripherals/ddr_csr_apb/cfg_manual_address_map.yaml
+SPI_A_LO:
+  _include:
+    - ../peripherals/spi/control.yaml
+I2C_A_LO:
+  _include:
+    - ../peripherals/i2c/i2c0_ctrl.yaml
+CAN_A_LO:
+  _include:
+    - ../peripherals/can/int_status.yaml
+GEM_A_LO:
+  _include:
+    - ../peripherals/gem/network_control.yaml
+GPIO_IOBANK0_LO:
+  _include:
+    - ../peripherals/gpio/config_0.yaml
+MSRTC_LO:
+  _include:
+    - ../peripherals/msrtc/control_reg.yaml
+MSTIMER_LO:
+  _include:
+    - ../peripherals/mstimer/tim1value.yaml
+H2FINT_LO:
+  _include:
+    - ../peripherals/h2fint/h2fint_enable.yaml
+CRYPTO:
+  _include:
+    - ../peripherals/crypto/config.yaml
+ENVM:
+  _include:
+    - ../peripherals/envm/envm_control_register.yaml
+USB:
+  _include:
+    - ../peripherals/usb/faddr.yaml
+QSPIXIP:
+  _include:
+    - ../peripherals/qspixip/control.yaml
+ATHENA:
+  _include:
+    - ../peripherals/athena/csrmain.yaml
+TRACE:
+  _include:
+    - ../peripherals/trace/us_ctl.yaml
+SERDES_0_PCS_LANE0:
+  _include:
+    - ../peripherals/pcslane/soft_reset.yaml
+SERDES_0_PCS_CMN:
+  _include:
+    - ../peripherals/pcscmn/soft_reset.yaml
+SERDES_0_PMA_LANE0:
+  _include:
+    - ../peripherals/pma_lane/soft_reset.yaml
+SERDES_0_PMA_CMN:
+  _include:
+    - ../peripherals/pma_cmn/soft_reset.yaml
+PCIESS_QUAD_PLL0:
+  _include:
+    - ../peripherals/extpll/soft_reset.yaml
+PCIESS_MAIN:
+  _include:
+    - ../peripherals/pciess_main/soft_reset.yaml
+SERDES_1_GPSS_MAIN:
+  _include:
+    - ../peripherals/gpss_main/soft_reset.yaml
+PCIE_TOP_0_PF_PCIE_BRIDGE:
+  _include:
+    - ../peripherals/pf_pcie_bridge/bridge_ver.yaml
+PCIE_TOP_0_PCIE_CTRL:
+  _include:
+    - ../peripherals/pcie_ctrl/soft_reset.yaml
+ICB_CLOCK_MUX_SW:
+  _include:
+    - ../peripherals/ioscb_icb/soft_reset.yaml
+LANE_N_5:
+  _include:
+    - ../peripherals/ioscb_lane/soft_reset.yaml
+PF_US_CRYPTO_TOP:
+  _include:
+    - ../peripherals/pf_us_crypto_top/soft_reset.yaml
+PFSOC_CONTROL_SCB:
+  _include:
+    - ../peripherals/pfsoc_control_scb/soft_reset.yaml
+QSPIXIP_SCB:
+  _include:
+    - ../peripherals/qspixip_scb/control.yaml
+SCB_MAILBOX:
+  _include:
+    - ../peripherals/scb_mailbox/scb_mailbox.yaml
+SCB_REGS_SCB:
+  _include:
+    - ../peripherals/scb_regs_scb/soft_reset.yaml
+IOSCBCFG:
+  _include:
+    - ../peripherals/ioscbcfg/control__1.yaml
+PLL_SE_0:
+  _include:
+    - ../peripherals/ioscb_pll/soft_reset.yaml
+DLL_SE_0:
+  _include:
+    - ../peripherals/ioscb_dll/soft_reset.yaml
+CFM_CCM_IOB_CCC_SE:
+  _include:
+    - ../peripherals/ioscb_cfm/soft_reset.yaml
+BANK_CTLR_9_SEI:
+  _include:
+    - ../peripherals/ioscb_bank_ctlr/soft_reset.yaml
+PVT_BANK_9_SEI:
+  _include:
+    - ../peripherals/ioscb_io_calib/soft_reset.yaml
+CORNER_SE_SPARES:
+  _include:
+    - ../peripherals/ioscb_analogblock2/soft_reset.yaml
+IOSCB_PLL_MSS:
+  _include:
+    - ../peripherals/ioscb_pll_mss/soft_reset.yaml
+IOSCB_CFM_MSS:
+  _include:
+    - ../peripherals/ioscb_cfm_mss/soft_reset.yaml
+IOSCB_PLL_DDR:
+  _include:
+    - ../peripherals/ioscb_pll_ddr/soft_reset.yaml
+IOSCB_BANK_CTRL_DDR:
+  _include:
+    - ../peripherals/ioscb_bank_ctrl_ddr/soft_reset.yaml
+IOSCB_IO_CALIB_DDR:
+  _include:
+    - ../peripherals/ioscb_io_calib_ddr/soft_reset.yaml
+IOSCB_PLL_SGMII:
+  _include:
+    - ../peripherals/ioscb_pll_sgmii/soft_reset.yaml
+IOSCB_DLL_SGMII:
+  _include:
+    - ../peripherals/ioscb_dll_sgmii/soft_reset.yaml
+IOSCB_CFM_SGMII:
+  _include:
+    - ../peripherals/ioscb_cfm_sgmii/soft_reset.yaml
+IOSCB_BANK_CTRL_SGMII:
+  _include:
+    - ../peripherals/ioscb_bank_ctrl_sgmii/soft_reset.yaml
+IOSCB_IO_CALIB_SGMII:
+  _include:
+    - ../peripherals/ioscb_io_calib_sgmii/soft_reset.yaml

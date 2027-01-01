@@ -82,6 +82,13 @@ jobs:
               echo "$(jq -r --arg d $dev '.headers[] | select(.device == $d) | .sha256' nxp/sources.json)  $dev.h" | sha256sum -c
           done
           python3 tools/check_nxp_headers.py hal_nxp mkl26z4.h mk20d7.h build/svd
+      - name: Compare with the headers of Microchip for the PolarFire SoC
+        run: |
+          url=$(jq -r '.platform.url' mpfs/sources.json)
+          commit=$(jq -r '.platform.commit' mpfs/sources.json)
+          git init -q platform && git -C platform fetch -q --depth 1 "$url" "$commit"
+          git -C platform checkout -q FETCH_HEAD
+          python3 tools/check_c_headers.py mpfs platform build/svd
       - uses: actions/upload-artifact@v4
         with:
           name: svd
@@ -98,4 +105,4 @@ jobs:
           key: packs-${{ hashFiles('*/sources.json') }}
       - uses: ./.github/actions/tools
       - run: python3 tools/import_avr.py --check
-      - run: python3 tools/import_svd.py --check cortexm esp nrf52 nxp rp samd stm32
+      - run: python3 tools/import_svd.py --check cortexm esp mpfs nrf52 nxp rp samd stm32

@@ -1,0 +1,45 @@
+# SPDX-License-Identifier: CC-BY-4.0
+# Made by tools/import_svd.py. Do not edit: corrections go into patches/.
+_add:
+  CONTROL%s:
+    dim: 4
+    dimIncrement: 0x1000
+    dimIndex: "0-3"
+    description: "Channel control and status. A channel is claimed first (CLAIM), then configured through the NEXT_* registers, then started with RUN. DONE and ERROR are cleared by software writing the register with that bit 0."
+    addressOffset: 0x0
+    fields:
+      CLAIM: {description: "The channel is claimed by software. It is set before the NEXT_* registers are used; the model in QEMU lets it clear only while RUN is 0, and a transfer does not start on a channel that is not claimed.", bitOffset: 0, bitWidth: 1}
+      RUN: {description: "Start the transfer described by the NEXT_* registers", bitOffset: 1, bitWidth: 1}
+      DONE_IE: {description: Enable the done interrupt of the channel, bitOffset: 14, bitWidth: 1}
+      ERROR_IE: {description: Enable the error interrupt of the channel, bitOffset: 15, bitWidth: 1}
+      DONE: {description: "The transfer is done; in the QEMU model the done interrupt of the channel is raised while DONE and DONE_IE are both set. Software clears it by writing 0 (Linux driver).", bitOffset: 30, bitWidth: 1}
+      ERROR: {description: "The transfer ended with an error; in the QEMU model the error interrupt of the channel is raised while ERROR and ERROR_IE are both set. Software clears it by writing 0 (Linux driver).", bitOffset: 31, bitWidth: 1}
+  NEXT_CONFIG%s:
+    dim: 4
+    dimIncrement: 0x1000
+    dimIndex: "0-3"
+    description: "Configuration of the next transfer. Written while the channel is claimed and not running; the values are copied into EXEC_CONFIG when the transfer starts."
+    addressOffset: 0x4
+    fields:
+      REPEAT: {description: Start the same transfer again when it is done, bitOffset: 2, bitWidth: 1}
+      FORCE_ORDERING: {description: Force the reads and writes of the transfer to stay in order, bitOffset: 3, bitWidth: 1}
+      WSIZE: {description: "Size of a write access of the transfer, as a power of two (the width is four bits)", bitOffset: 24, bitWidth: 4}
+      RSIZE: {description: "Size of a read access of the transfer, as a power of two (the width is four bits)", bitOffset: 28, bitWidth: 4}
+  NEXT_BYTES%s: {dim: 4, dimIncrement: 0x1000, dimIndex: "0-3", description: "Number of bytes of the next transfer (64-bit register; the high word at +4 can be accessed alone)", addressOffset: 0x8, size: 64}
+  NEXT_DESTINATION%s: {dim: 4, dimIncrement: 0x1000, dimIndex: "0-3", description: "Destination address of the next transfer (64-bit register; the high word at +4 can be accessed alone)", addressOffset: 0x10, size: 64}
+  NEXT_SOURCE%s: {dim: 4, dimIncrement: 0x1000, dimIndex: "0-3", description: "Source address of the next transfer (64-bit register; the high word at +4 can be accessed alone)", addressOffset: 0x18, size: 64}
+  EXEC_CONFIG%s:
+    dim: 4
+    dimIncrement: 0x1000
+    dimIndex: "0-3"
+    description: "Configuration of the running transfer (read-only copy of NEXT_CONFIG; the Linux driver calls it the active transfer type)"
+    addressOffset: 0x104
+    access: read-only
+    fields:
+      REPEAT: {description: Repeat flag of the running transfer, bitOffset: 2, bitWidth: 1}
+      FORCE_ORDERING: {description: Ordering flag of the running transfer, bitOffset: 3, bitWidth: 1}
+      WSIZE: {description: Write access size of the running transfer, bitOffset: 24, bitWidth: 4}
+      RSIZE: {description: Read access size of the running transfer, bitOffset: 28, bitWidth: 4}
+  EXEC_BYTES%s: {dim: 4, dimIncrement: 0x1000, dimIndex: "0-3", description: "Bytes that remain of the running transfer (read-only 64-bit register; the Linux driver reads it as the residue when a done interrupt arrives)", addressOffset: 0x108, size: 64, access: read-only}
+  EXEC_DESTINATION%s: {dim: 4, dimIncrement: 0x1000, dimIndex: "0-3", description: Current destination address of the running transfer (read-only 64-bit register), addressOffset: 0x110, size: 64, access: read-only}
+  EXEC_SOURCE%s: {dim: 4, dimIncrement: 0x1000, dimIndex: "0-3", description: Current source address of the running transfer (read-only 64-bit register), addressOffset: 0x118, size: 64, access: read-only}
