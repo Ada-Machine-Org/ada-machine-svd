@@ -59,8 +59,8 @@ version = "{crate}"
 licenses = "{licence}"
 website = "{repository}"
 authors = ["Ada-Machine-Org"]
-maintainers = ["Manuel Stahl <thymythos@googlemail.com>"]
-maintainers-logins = ["ThyMYthOS"]
+maintainers = ["Ada Machine Developers <developers@ada-machine.org>"]
+maintainers-logins = ["Ada-Machine-Org", "ThyMYthOS"]
 tags = ["embedded", "registers", "svd", "{family}"]
 project-files = ["{name}.gpr"]
 
