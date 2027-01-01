@@ -1,0 +1,60 @@
+# SPDX-License-Identifier: BSD-3-Clause
+# Made by tools/import_svd.py. Do not edit: corrections go into patches/.
+_add:
+  MCR:
+    description: PIT Module Control Register
+    addressOffset: 0x0
+    resetValue: 0x2
+    resetMask: 0xffffffff
+    fields:
+      FRZ: {description: Freeze, bitOffset: 0, bitWidth: 1, access: read-write}
+      MDIS: {description: Module Disable, bitOffset: 1, bitWidth: 1, access: read-write}
+  LDVAL%s:
+    dim: 4
+    dimIncrement: 0x10
+    dimIndex: "0-3"
+    description: Timer Load Value Register
+    addressOffset: 0x100
+    resetValue: 0x0
+    resetMask: 0xffffffff
+    fields:
+      TSV: {description: Timer Start Value Bits, bitOffset: 0, bitWidth: 32, access: read-write}
+  TCTRL%s:
+    dim: 4
+    dimIncrement: 0x10
+    dimIndex: "0-3"
+    description: Timer Control Register
+    addressOffset: 0x108
+    resetValue: 0x0
+    resetMask: 0xffffffff
+    fields:
+      TEN: {description: Timer Enable Bit., bitOffset: 0, bitWidth: 1, access: read-write}
+      TIE: {description: Timer Interrupt Enable Bit., bitOffset: 1, bitWidth: 1, access: read-write}
+  TFLG%s:
+    dim: 4
+    dimIncrement: 0x10
+    dimIndex: "0-3"
+    description: Timer Flag Register
+    addressOffset: 0x10c
+    resetValue: 0x0
+    resetMask: 0xffffffff
+    fields:
+      TIF: {description: Timer Interrupt Flag., bitOffset: 0, bitWidth: 1, access: read-write}
+MCR:
+  FRZ:
+    V0: [0, Timers continue to run in debug mode.]
+    V1: [1, Timers are stopped in debug mode.]
+  MDIS:
+    V0: [0, Clock for PIT Timers is enabled.]
+    V1: [1, Clock for PIT Timers is disabled.]
+TCTRL%s:
+  TEN:
+    V0: [0, Timer n is disabled.]
+    V1: [1, Timer n is active.]
+  TIE:
+    V0: [0, Interrupt requests from Timer n are disabled.]
+    V1: [1, Interrupt will be requested whenever TIF is set.]
+TFLG%s:
+  TIF:
+    V0: [0, Time-out has not yet occurred.]
+    V1: [1, Time-out has occurred.]

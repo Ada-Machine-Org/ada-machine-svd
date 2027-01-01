@@ -1,0 +1,451 @@
+# SPDX-License-Identifier: BSD-3-Clause
+# Made by tools/import_svd.py. Do not edit: corrections go into patches/.
+_add:
+  MMFR:
+    description: MII Management Frame Register
+    addressOffset: 0x40
+    resetValue: 0x0
+    resetMask: 0xffffffff
+    fields:
+      DATA: {description: Management Frame Data, bitOffset: 0, bitWidth: 16, access: read-write}
+      TA: {description: Turn Around, bitOffset: 16, bitWidth: 2, access: read-write}
+      RA: {description: Register Address, bitOffset: 18, bitWidth: 5, access: read-write}
+      PA: {description: PHY Address, bitOffset: 23, bitWidth: 5, access: read-write}
+      OP: {description: Operation Code, bitOffset: 28, bitWidth: 2, access: read-write}
+      ST: {description: Start Of Frame Delimiter, bitOffset: 30, bitWidth: 2, access: read-write}
+  MIBC:
+    description: MIB Control Register
+    addressOffset: 0x64
+    resetValue: 0xc0000000
+    resetMask: 0xffffffff
+    fields:
+      MIB_CLEAR: {description: MIB Clear, bitOffset: 29, bitWidth: 1, access: read-write}
+      MIB_IDLE: {description: MIB Idle, bitOffset: 30, bitWidth: 1, access: read-only}
+      MIB_DIS: {description: Disable MIB Logic, bitOffset: 31, bitWidth: 1, access: read-write}
+  TFWR:
+    description: Transmit FIFO Watermark Register
+    addressOffset: 0x144
+    resetValue: 0x0
+    resetMask: 0xffffffff
+    fields:
+      TFWR: {description: Transmit FIFO Write, bitOffset: 0, bitWidth: 6, access: read-write}
+      STRFWD: {description: Store And Forward Enable, bitOffset: 8, bitWidth: 1, access: read-write}
+  MRBR:
+    description: Maximum Receive Buffer Size Register
+    addressOffset: 0x188
+    resetValue: 0x0
+    resetMask: 0xffffffff
+    fields:
+      R_BUF_SIZE: {description: Receive buffer size in bytes., bitOffset: 4, bitWidth: 10, access: read-write}
+  RMON_T_UNDERSIZE:
+    description: Tx Packets Less Than Bytes and Good CRC Statistic Register
+    addressOffset: 0x214
+    access: read-only
+    resetValue: 0x0
+    resetMask: 0xffffffff
+    fields:
+      TXPKTS: {description: Packet count, bitOffset: 0, bitWidth: 16, access: read-only}
+  RMON_T_OVERSIZE:
+    description: Tx Packets GT MAX_FL bytes and Good CRC Statistic Register
+    addressOffset: 0x218
+    access: read-only
+    resetValue: 0x0
+    resetMask: 0xffffffff
+    fields:
+      TXPKTS: {description: Packet count, bitOffset: 0, bitWidth: 16, access: read-only}
+  RMON_T_FRAG:
+    description: Tx Packets Less Than 64 Bytes and Bad CRC Statistic Register
+    addressOffset: 0x21c
+    access: read-only
+    resetValue: 0x0
+    resetMask: 0xffffffff
+    fields:
+      TXPKTS: {description: Packet count, bitOffset: 0, bitWidth: 16, access: read-only}
+  RMON_T_JAB:
+    description: Tx Packets Greater Than MAX_FL bytes and Bad CRC Statistic Register
+    addressOffset: 0x220
+    access: read-only
+    resetValue: 0x0
+    resetMask: 0xffffffff
+    fields:
+      TXPKTS: {description: Packet count, bitOffset: 0, bitWidth: 16, access: read-only}
+  RMON_T_COL:
+    description: Tx Collision Count Statistic Register
+    addressOffset: 0x224
+    access: read-only
+    resetValue: 0x0
+    resetMask: 0xffffffff
+    fields:
+      TXPKTS: {description: Packet count, bitOffset: 0, bitWidth: 16, access: read-only}
+  RMON_T_P64:
+    description: Tx 64-Byte Packets Statistic Register
+    addressOffset: 0x228
+    access: read-only
+    resetValue: 0x0
+    resetMask: 0xffffffff
+    fields:
+      TXPKTS: {description: Packet count, bitOffset: 0, bitWidth: 16, access: read-only}
+  RMON_T_P65TO127:
+    description: Tx 65- to 127-byte Packets Statistic Register
+    addressOffset: 0x22c
+    access: read-only
+    resetValue: 0x0
+    resetMask: 0xffffffff
+    fields:
+      TXPKTS: {description: Packet count, bitOffset: 0, bitWidth: 16, access: read-only}
+  RMON_T_P128TO255:
+    description: Tx 128- to 255-byte Packets Statistic Register
+    addressOffset: 0x230
+    access: read-only
+    resetValue: 0x0
+    resetMask: 0xffffffff
+    fields:
+      TXPKTS: {description: Packet count, bitOffset: 0, bitWidth: 16, access: read-only}
+  RMON_T_P256TO511:
+    description: Tx 256- to 511-byte Packets Statistic Register
+    addressOffset: 0x234
+    access: read-only
+    resetValue: 0x0
+    resetMask: 0xffffffff
+    fields:
+      TXPKTS: {description: Packet count, bitOffset: 0, bitWidth: 16, access: read-only}
+  RMON_T_P512TO1023:
+    description: Tx 512- to 1023-byte Packets Statistic Register
+    addressOffset: 0x238
+    access: read-only
+    resetValue: 0x0
+    resetMask: 0xffffffff
+    fields:
+      TXPKTS: {description: Packet count, bitOffset: 0, bitWidth: 16, access: read-only}
+  RMON_T_P1024TO2047:
+    description: Tx 1024- to 2047-byte Packets Statistic Register
+    addressOffset: 0x23c
+    access: read-only
+    resetValue: 0x0
+    resetMask: 0xffffffff
+    fields:
+      TXPKTS: {description: Packet count, bitOffset: 0, bitWidth: 16, access: read-only}
+  RMON_T_P_GTE2048:
+    description: Tx Packets Greater Than 2048 Bytes Statistic Register
+    addressOffset: 0x240
+    access: read-only
+    resetValue: 0x0
+    resetMask: 0xffffffff
+    fields:
+      TXPKTS: {description: Packet count, bitOffset: 0, bitWidth: 16, access: read-only}
+  RMON_T_OCTETS:
+    description: Tx Octets Statistic Register
+    addressOffset: 0x244
+    access: read-only
+    resetValue: 0x0
+    resetMask: 0xffffffff
+    fields:
+      TXOCTS: {description: Octet count, bitOffset: 0, bitWidth: 32, access: read-only}
+  IEEE_T_FRAME_OK:
+    description: Frames Transmitted OK Statistic Register
+    addressOffset: 0x24c
+    access: read-only
+    resetValue: 0x0
+    resetMask: 0xffffffff
+    fields:
+      COUNT: {description: Frame count, bitOffset: 0, bitWidth: 16, access: read-only}
+  IEEE_T_1COL:
+    description: Frames Transmitted with Single Collision Statistic Register
+    addressOffset: 0x250
+    access: read-only
+    resetValue: 0x0
+    resetMask: 0xffffffff
+    fields:
+      COUNT: {description: Frame count, bitOffset: 0, bitWidth: 16, access: read-only}
+  IEEE_T_MCOL:
+    description: Frames Transmitted with Multiple Collisions Statistic Register
+    addressOffset: 0x254
+    access: read-only
+    resetValue: 0x0
+    resetMask: 0xffffffff
+    fields:
+      COUNT: {description: Frame count, bitOffset: 0, bitWidth: 16, access: read-only}
+  IEEE_T_DEF:
+    description: Frames Transmitted after Deferral Delay Statistic Register
+    addressOffset: 0x258
+    access: read-only
+    resetValue: 0x0
+    resetMask: 0xffffffff
+    fields:
+      COUNT: {description: Frame count, bitOffset: 0, bitWidth: 16, access: read-only}
+  IEEE_T_LCOL:
+    description: Frames Transmitted with Late Collision Statistic Register
+    addressOffset: 0x25c
+    access: read-only
+    resetValue: 0x0
+    resetMask: 0xffffffff
+    fields:
+      COUNT: {description: Frame count, bitOffset: 0, bitWidth: 16, access: read-only}
+  IEEE_T_EXCOL:
+    description: Frames Transmitted with Excessive Collisions Statistic Register
+    addressOffset: 0x260
+    access: read-only
+    resetValue: 0x0
+    resetMask: 0xffffffff
+    fields:
+      COUNT: {description: Frame count, bitOffset: 0, bitWidth: 16, access: read-only}
+  IEEE_T_MACERR:
+    description: Frames Transmitted with Tx FIFO Underrun Statistic Register
+    addressOffset: 0x264
+    access: read-only
+    resetValue: 0x0
+    resetMask: 0xffffffff
+    fields:
+      COUNT: {description: Frame count, bitOffset: 0, bitWidth: 16, access: read-only}
+  IEEE_T_CSERR:
+    description: Frames Transmitted with Carrier Sense Error Statistic Register
+    addressOffset: 0x268
+    access: read-only
+    resetValue: 0x0
+    resetMask: 0xffffffff
+    fields:
+      COUNT: {description: Frame count, bitOffset: 0, bitWidth: 16, access: read-only}
+  IEEE_T_FDXFC:
+    description: Flow Control Pause Frames Transmitted Statistic Register
+    addressOffset: 0x270
+    access: read-only
+    resetValue: 0x0
+    resetMask: 0xffffffff
+    fields:
+      COUNT: {description: Frame count, bitOffset: 0, bitWidth: 16, access: read-only}
+  IEEE_T_OCTETS_OK:
+    description: Octet Count for Frames Transmitted w/o Error Statistic Register
+    addressOffset: 0x274
+    access: read-only
+    resetValue: 0x0
+    resetMask: 0xffffffff
+    fields:
+      COUNT: {description: Octet count, bitOffset: 0, bitWidth: 32, access: read-only}
+  RMON_R_PACKETS:
+    description: Rx Packet Count Statistic Register
+    addressOffset: 0x284
+    access: read-only
+    resetValue: 0x0
+    resetMask: 0xffffffff
+    fields:
+      COUNT: {description: Packet count, bitOffset: 0, bitWidth: 16, access: read-only}
+  RMON_R_BC_PKT:
+    description: Rx Broadcast Packets Statistic Register
+    addressOffset: 0x288
+    access: read-only
+    resetValue: 0x0
+    resetMask: 0xffffffff
+    fields:
+      COUNT: {description: Packet count, bitOffset: 0, bitWidth: 16, access: read-only}
+  RMON_R_MC_PKT:
+    description: Rx Multicast Packets Statistic Register
+    addressOffset: 0x28c
+    access: read-only
+    resetValue: 0x0
+    resetMask: 0xffffffff
+    fields:
+      COUNT: {description: Packet count, bitOffset: 0, bitWidth: 16, access: read-only}
+  RMON_R_CRC_ALIGN:
+    description: Rx Packets with CRC/Align Error Statistic Register
+    addressOffset: 0x290
+    access: read-only
+    resetValue: 0x0
+    resetMask: 0xffffffff
+    fields:
+      COUNT: {description: Packet count, bitOffset: 0, bitWidth: 16, access: read-only}
+  RMON_R_UNDERSIZE:
+    description: Rx Packets with Less Than 64 Bytes and Good CRC Statistic Register
+    addressOffset: 0x294
+    access: read-only
+    resetValue: 0x0
+    resetMask: 0xffffffff
+    fields:
+      COUNT: {description: Packet count, bitOffset: 0, bitWidth: 16, access: read-only}
+  RMON_R_OVERSIZE:
+    description: Rx Packets Greater Than MAX_FL and Good CRC Statistic Register
+    addressOffset: 0x298
+    access: read-only
+    resetValue: 0x0
+    resetMask: 0xffffffff
+    fields:
+      COUNT: {description: Packet count, bitOffset: 0, bitWidth: 16, access: read-only}
+  RMON_R_FRAG:
+    description: Rx Packets Less Than 64 Bytes and Bad CRC Statistic Register
+    addressOffset: 0x29c
+    access: read-only
+    resetValue: 0x0
+    resetMask: 0xffffffff
+    fields:
+      COUNT: {description: Packet count, bitOffset: 0, bitWidth: 16, access: read-only}
+  RMON_R_JAB:
+    description: Rx Packets Greater Than MAX_FL Bytes and Bad CRC Statistic Register
+    addressOffset: 0x2a0
+    access: read-only
+    resetValue: 0x0
+    resetMask: 0xffffffff
+    fields:
+      COUNT: {description: Packet count, bitOffset: 0, bitWidth: 16, access: read-only}
+  RMON_R_P64:
+    description: Rx 64-Byte Packets Statistic Register
+    addressOffset: 0x2a8
+    access: read-only
+    resetValue: 0x0
+    resetMask: 0xffffffff
+    fields:
+      COUNT: {description: Packet count, bitOffset: 0, bitWidth: 16, access: read-only}
+  RMON_R_P65TO127:
+    description: Rx 65- to 127-Byte Packets Statistic Register
+    addressOffset: 0x2ac
+    access: read-only
+    resetValue: 0x0
+    resetMask: 0xffffffff
+    fields:
+      COUNT: {description: Packet count, bitOffset: 0, bitWidth: 16, access: read-only}
+  RMON_R_P128TO255:
+    description: Rx 128- to 255-Byte Packets Statistic Register
+    addressOffset: 0x2b0
+    access: read-only
+    resetValue: 0x0
+    resetMask: 0xffffffff
+    fields:
+      COUNT: {description: Packet count, bitOffset: 0, bitWidth: 16, access: read-only}
+  RMON_R_P256TO511:
+    description: Rx 256- to 511-Byte Packets Statistic Register
+    addressOffset: 0x2b4
+    access: read-only
+    resetValue: 0x0
+    resetMask: 0xffffffff
+    fields:
+      COUNT: {description: Packet count, bitOffset: 0, bitWidth: 16, access: read-only}
+  RMON_R_P512TO1023:
+    description: Rx 512- to 1023-Byte Packets Statistic Register
+    addressOffset: 0x2b8
+    access: read-only
+    resetValue: 0x0
+    resetMask: 0xffffffff
+    fields:
+      COUNT: {description: Packet count, bitOffset: 0, bitWidth: 16, access: read-only}
+  RMON_R_P1024TO2047:
+    description: Rx 1024- to 2047-Byte Packets Statistic Register
+    addressOffset: 0x2bc
+    access: read-only
+    resetValue: 0x0
+    resetMask: 0xffffffff
+    fields:
+      COUNT: {description: Packet count, bitOffset: 0, bitWidth: 16, access: read-only}
+  RMON_R_P_GTE2048:
+    description: Rx Packets Greater than 2048 Bytes Statistic Register
+    addressOffset: 0x2c0
+    access: read-only
+    resetValue: 0x0
+    resetMask: 0xffffffff
+    fields:
+      COUNT: {description: Packet count, bitOffset: 0, bitWidth: 16, access: read-only}
+  RMON_R_OCTETS:
+    description: Rx Octets Statistic Register
+    addressOffset: 0x2c4
+    access: read-only
+    resetValue: 0x0
+    resetMask: 0xffffffff
+    fields:
+      COUNT: {description: Octet count, bitOffset: 0, bitWidth: 32, access: read-only}
+  IEEE_R_FRAME_OK:
+    description: Frames Received OK Statistic Register
+    addressOffset: 0x2cc
+    access: read-only
+    resetValue: 0x0
+    resetMask: 0xffffffff
+    fields:
+      COUNT: {description: Frame count, bitOffset: 0, bitWidth: 16, access: read-only}
+  IEEE_R_CRC:
+    description: Frames Received with CRC Error Statistic Register
+    addressOffset: 0x2d0
+    access: read-only
+    resetValue: 0x0
+    resetMask: 0xffffffff
+    fields:
+      COUNT: {description: Frame count, bitOffset: 0, bitWidth: 16, access: read-only}
+  IEEE_R_ALIGN:
+    description: Frames Received with Alignment Error Statistic Register
+    addressOffset: 0x2d4
+    access: read-only
+    resetValue: 0x0
+    resetMask: 0xffffffff
+    fields:
+      COUNT: {description: Frame count, bitOffset: 0, bitWidth: 16, access: read-only}
+  IEEE_R_MACERR:
+    description: Receive FIFO Overflow Count Statistic Register
+    addressOffset: 0x2d8
+    access: read-only
+    resetValue: 0x0
+    resetMask: 0xffffffff
+    fields:
+      COUNT: {description: Count, bitOffset: 0, bitWidth: 16, access: read-only}
+  IEEE_R_FDXFC:
+    description: Flow Control Pause Frames Received Statistic Register
+    addressOffset: 0x2dc
+    access: read-only
+    resetValue: 0x0
+    resetMask: 0xffffffff
+    fields:
+      COUNT: {description: Pause frame count, bitOffset: 0, bitWidth: 16, access: read-only}
+  IEEE_R_OCTETS_OK:
+    description: Octet Count for Frames Received without Error Statistic Register
+    addressOffset: 0x2e0
+    access: read-only
+    resetValue: 0x0
+    resetMask: 0xffffffff
+    fields:
+      COUNT: {description: Octet count, bitOffset: 0, bitWidth: 32, access: read-only}
+  TCSR%s:
+    dim: 4
+    dimIncrement: 0x8
+    dimIndex: "0-3"
+    description: Timer Control Status Register
+    addressOffset: 0x608
+    resetValue: 0x0
+    resetMask: 0xffffffff
+    fields:
+      TDRE: {description: Timer DMA Request Enable, bitOffset: 0, bitWidth: 1, access: read-write}
+      TMODE: {description: Timer Mode, bitOffset: 2, bitWidth: 4, access: read-write}
+      TIE: {description: Timer Interrupt Enable, bitOffset: 6, bitWidth: 1, access: read-write}
+      TF: {description: Timer Flag, bitOffset: 7, bitWidth: 1, access: read-write}
+MMFR:
+  OP:
+    V00: [0, "Write frame operation, but not MII compliant."]
+    V01: [1, Write frame operation for a valid MII management frame.]
+    V10: [2, Read frame operation for a valid MII management frame.]
+    V11: [3, "Read frame operation, but not MII compliant."]
+TFWR:
+  TFWR:
+    V000000: [0, "64 bytes written."]
+    V000001: [1, "64 bytes written."]
+    V000010: [2, "128 bytes written."]
+    V000011: [3, "192 bytes written."]
+    V111110: [62, "3968 bytes written."]
+    V111111: [63, "4032 bytes written."]
+  STRFWD:
+    V0: [0, "Reset. The transmission start threshold is programmed in TFWR[TFWR]."]
+    V1: [1, Enabled.]
+TCSR%s:
+  TDRE:
+    V0: [0, DMA request is disabled]
+    V1: [1, DMA request is enabled]
+  TMODE:
+    V0000: [0, Timer Channel is disabled.]
+    V0001: [1, Timer Channel is configured for Input Capture on rising edge]
+    V0010: [2, Timer Channel is configured for Input Capture on falling edge]
+    V0011: [3, Timer Channel is configured for Input Capture on both edges]
+    V0100: [4, "Timer Channel is configured for Output Compare - software only"]
+    V0101: [5, "Timer Channel is configured for Output Compare - toggle output on compare"]
+    V0110: [6, "Timer Channel is configured for Output Compare - clear output on compare"]
+    V0111: [7, "Timer Channel is configured for Output Compare - set output on compare"]
+    V1010: [10, "Timer Channel is configured for Output Compare - clear output on compare, set output on overflow"]
+    V1110: [14, "Timer Channel is configured for Output Compare - pulse output low on compare for one 1588 clock cycle"]
+    V1111: [15, "Timer Channel is configured for Output Compare - pulse output high on compare for one 1588 clock cycle"]
+  TIE:
+    V0: [0, Interrupt is disabled]
+    V1: [1, Interrupt is enabled]
+  TF:
+    V0: [0, Input Capture or Output Compare has not occurred]
+    V1: [1, Input Capture or Output Compare has occurred]

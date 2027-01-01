@@ -1,0 +1,24 @@
+# SPDX-License-Identifier: BSD-3-Clause
+# source: zephyrproject-rtos hal_nxp 988839a, mcux/mcux-sdk-ng/drivers: UART_ReadBlocking and
+#   UART_ClearStatusFlags ("Read base->S1 and base->D to clear the flags"); I2C_MasterReadBlocking reads D
+#   once to start the transfer. ADC16_DoAutoCalibration reads R[0] as a "Dummy read to clear COCO". The SVDs
+#   have no readAction.
+# status: unverified
+# owner: Ada-Machine-Org
+# devices: mk*
+"ADC?":
+  "R%s":
+    _modify:
+      D: {readAction: modifyExternal}
+"I2C?":
+  D:
+    _modify:
+      "*": {readAction: modifyExternal}
+I2S0:
+  "RDR*":
+    _modify:
+      "*": {readAction: modifyExternal}
+"UART?":
+  D:
+    _modify:
+      "*": {readAction: modifyExternal}

@@ -1,0 +1,65 @@
+# SPDX-License-Identifier: BSD-3-Clause
+# Made by tools/import_svd.py. Do not edit: corrections go into patches/.
+_add:
+  CSCR%s:
+    dim: 6
+    dimIncrement: 0xc
+    dimIndex: "0-5"
+    description: Chip Select Control Register
+    addressOffset: 0x8
+    resetValue: 0x3ffc00
+    resetMask: 0xffffffff
+    fields:
+      BSTW: {description: Burst-Write Enable, bitOffset: 3, bitWidth: 1, access: read-write}
+      BSTR: {description: Burst-Read Enable, bitOffset: 4, bitWidth: 1, access: read-write}
+      BEM: {description: Byte-Enable Mode, bitOffset: 5, bitWidth: 1, access: read-write}
+      PS: {description: Port Size, bitOffset: 6, bitWidth: 2, access: read-write}
+      AA: {description: Auto-Acknowledge Enable, bitOffset: 8, bitWidth: 1, access: read-write}
+      BLS: {description: Byte-Lane Shift, bitOffset: 9, bitWidth: 1, access: read-write}
+      WS: {description: Wait States, bitOffset: 10, bitWidth: 6, access: read-write}
+      WRAH: {description: Write Address Hold or Deselect, bitOffset: 16, bitWidth: 2, access: read-write}
+      RDAH: {description: Read Address Hold or Deselect, bitOffset: 18, bitWidth: 2, access: read-write}
+      ASET: {description: Address Setup, bitOffset: 20, bitWidth: 2, access: read-write}
+      EXTS: {description: "Extended Transfer Start/Extended Address Latch Enable Controls how long FB_TS /FB_ALE is asserted.", bitOffset: 22, bitWidth: 1, access: read-write}
+      SWSEN: {description: Secondary Wait State Enable, bitOffset: 23, bitWidth: 1, access: read-write}
+      SWS: {description: Secondary Wait States, bitOffset: 26, bitWidth: 6, access: read-write}
+CSCR%s:
+  BSTW:
+    V0: [0, "Disabled. Data exceeding the specified port size is broken into individual, port-sized, non-burst writes. For example, a 32-bit write to an 8-bit port takes four byte writes."]
+    V1: [1, "Enabled. Enables burst write of data larger than the specified port size, including 32-bit writes to 8- and 16-bit ports, 16-bit writes to 8-bit ports, and line writes to 8-, 16-, and 32-bit ports."]
+  BSTR:
+    V0: [0, "Disabled. Data exceeding the specified port size is broken into individual, port-sized, non-burst reads. For example, a 32-bit read from an 8-bit port is broken into four 8-bit reads."]
+    V1: [1, "Enabled. Enables data burst reads larger than the specified port size, including 32-bit reads from 8- and 16-bit ports, 16-bit reads from 8-bit ports, and line reads from 8-, 16-, and 32-bit ports."]
+  BEM:
+    V0: [0, FB_BE is asserted for data write only.]
+    V1: [1, FB_BE is asserted for data read and write accesses.]
+  PS:
+    V00: [0, "32-bit port size. Valid data is sampled and driven on FB_D[31:0]."]
+    V01: [1, "8-bit port size. Valid data is sampled and driven on FB_D[31:24] when BLS is 0b, or FB_D[7:0] when BLS is 1b."]
+  AA:
+    V0: [0, Disabled. No internal transfer acknowledge is asserted and the cycle is terminated externally.]
+    V1: [1, Enabled. Internal transfer acknowledge is asserted as specified by WS.]
+  BLS:
+    V0: [0, Not shifted. Data is left-aligned on FB_AD.]
+    V1: [1, Shifted. Data is right-aligned on FB_AD.]
+  WRAH:
+    V00: [0, "1 cycle (default for all but FB_CS0 )"]
+    V01: [1, "2 cycles"]
+    V10: [2, "3 cycles"]
+    V11: [3, "4 cycles (default for FB_CS0 )"]
+  RDAH:
+    V00: [0, "When AA is 1b, 1 cycle. When AA is 0b, 0 cycles."]
+    V01: [1, "When AA is 1b, 2 cycles. When AA is 0b, 1 cycle."]
+    V10: [2, "When AA is 1b, 3 cycles. When AA is 0b, 2 cycles."]
+    V11: [3, "When AA is 1b, 4 cycles. When AA is 0b, 3 cycles."]
+  ASET:
+    V00: [0, "Assert FB_CSn on the first rising clock edge after the address is asserted (default for all but FB_CS0 )."]
+    V01: [1, Assert FB_CSn on the second rising clock edge after the address is asserted.]
+    V10: [2, Assert FB_CSn on the third rising clock edge after the address is asserted.]
+    V11: [3, "Assert FB_CSn on the fourth rising clock edge after the address is asserted (default for FB_CS0 )."]
+  EXTS:
+    V0: [0, "Disabled. FB_TS /FB_ALE asserts for one bus clock cycle."]
+    V1: [1, "Enabled. FB_TS /FB_ALE remains asserted until the first positive clock edge after FB_CSn asserts."]
+  SWSEN:
+    V0: [0, Disabled. A number of wait states (specified by WS) are inserted before an internal transfer acknowledge is generated for all transfers.]
+    V1: [1, Enabled. A number of wait states (specified by SWS) are inserted before an internal transfer acknowledge is generated for burst transfer secondary terminations.]

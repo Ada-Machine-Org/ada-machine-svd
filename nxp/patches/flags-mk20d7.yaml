@@ -1,0 +1,30 @@
+# SPDX-License-Identifier: BSD-3-Clause
+# source: zephyrproject-rtos hal_nxp 988839a, mcux/mcux-sdk-ng/drivers: LLWU_ClearExternalWakeupPinFlag and
+#   TSI_ClearStatusFlags (tsi_v2) write 1, FLEXCAN_ClearMbStatusFlags also for IFLAG2. FTM_ClearStatusFlags
+#   writes 0 to TOF and FAULTF, and CHF is the same flag as in STATUS. The SVD has them as read-only, but the
+#   SVDs of the MK64F12 and MK66F18, with the same timer, as read-write.
+# status: unverified
+# owner: Ada-Machine-Org
+# devices: mk20d7
+CAN0:
+  IFLAG2:
+    _modify:
+      "*": {modifiedWriteValues: oneToClear}
+"FTM?":
+  SC:
+    _modify:
+      TOF: {access: read-write}
+  "C%sSC":
+    _modify:
+      CHF: {access: read-write}
+  FMS:
+    _modify:
+      "FAULTF*": {access: read-write}
+LLWU:
+  "F[12]":
+    _modify:
+      "*": {modifiedWriteValues: oneToClear}
+TSI0:
+  GENCS:
+    _modify:
+      "OVRF,EXTERF,OUTRGF,EOSF": {modifiedWriteValues: oneToClear}

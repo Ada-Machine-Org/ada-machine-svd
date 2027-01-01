@@ -1,0 +1,34 @@
+# SPDX-License-Identifier: BSD-3-Clause
+# source: zephyrproject-rtos hal_nxp 988839a, mcux/mcux-sdk-ng/drivers: ENET_ClearInterruptStatus,
+#   ENET_Ptp1588ClearChannelStatus, SDHC_ClearInterruptStatusFlags and I2C_MasterClearStatusFlags (FLT) write 1.
+#   SYSMPU_GetDetailErrorAccessInfo writes 1 to the bit of SPERR after it has read the error. The SVDs have none
+#   of this.
+# status: unverified
+# owner: Ada-Machine-Org
+# devices: mk6*
+ENET:
+  EIR:
+    _modify:
+      "*": {modifiedWriteValues: oneToClear}
+  TGSR:
+    _modify:
+      "*": {modifiedWriteValues: oneToClear}
+  "TCSR%s":
+    _modify:
+      TF: {modifiedWriteValues: oneToClear}
+"I2C?":
+  FLT:
+    _modify:
+      "STARTF,STOPF": {modifiedWriteValues: oneToClear}
+SDHC:
+  IRQSTAT:
+    _modify:
+      "*": {modifiedWriteValues: oneToClear}
+SYSMPU:
+  CESR:
+    _modify:
+      SPERR: {modifiedWriteValues: oneToClear}
+"UART?":
+  SFIFO:
+    _modify:
+      RXOF: {modifiedWriteValues: oneToClear}

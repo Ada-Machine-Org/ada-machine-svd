@@ -1,0 +1,89 @@
+# SPDX-License-Identifier: BSD-3-Clause
+# Made by tools/import_svd.py. Do not edit: corrections go into patches/.
+_add:
+  CS:
+    description: Watchdog Control and Status Register
+    addressOffset: 0x0
+    resetValue: 0x2980
+    resetMask: 0xffffffff
+    fields:
+      STOP: {description: Stop Enable, bitOffset: 0, bitWidth: 1, access: read-write}
+      WAIT: {description: Wait Enable, bitOffset: 1, bitWidth: 1, access: read-write}
+      DBG: {description: Debug Enable, bitOffset: 2, bitWidth: 1, access: read-write}
+      TST: {description: Watchdog Test, bitOffset: 3, bitWidth: 2, access: read-write}
+      UPDATE: {description: Allow updates, bitOffset: 5, bitWidth: 1, access: read-write}
+      INT: {description: Watchdog Interrupt, bitOffset: 6, bitWidth: 1, access: read-write}
+      EN: {description: Watchdog Enable, bitOffset: 7, bitWidth: 1, access: read-write}
+      CLK: {description: Watchdog Clock, bitOffset: 8, bitWidth: 2, access: read-write}
+      RCS: {description: Reconfiguration Success, bitOffset: 10, bitWidth: 1, access: read-only}
+      ULK: {description: Unlock status, bitOffset: 11, bitWidth: 1, access: read-only}
+      PRES: {description: Watchdog prescaler, bitOffset: 12, bitWidth: 1, access: read-write}
+      CMD32EN: {description: Enables or disables WDOG support for 32-bit (otherwise 16-bit or 8-bit) refresh/unlock command write words, bitOffset: 13, bitWidth: 1, access: read-write}
+      FLG: {description: Watchdog Interrupt Flag, bitOffset: 14, bitWidth: 1, access: read-write, modifiedWriteValues: oneToClear}
+      WIN: {description: Watchdog Window, bitOffset: 15, bitWidth: 1, access: read-write}
+  CNT:
+    description: Watchdog Counter Register
+    addressOffset: 0x4
+    resetValue: 0x0
+    resetMask: 0xffffffff
+    fields:
+      CNTLOW: {description: Low byte of the Watchdog Counter, bitOffset: 0, bitWidth: 8, access: read-write}
+      CNTHIGH: {description: High byte of the Watchdog Counter, bitOffset: 8, bitWidth: 8, access: read-write}
+  TOVAL:
+    description: Watchdog Timeout Value Register
+    addressOffset: 0x8
+    resetValue: 0x400
+    resetMask: 0xffffffff
+    fields:
+      TOVALLOW: {description: Low byte of the timeout value, bitOffset: 0, bitWidth: 8, access: read-write}
+      TOVALHIGH: {description: High byte of the timeout value, bitOffset: 8, bitWidth: 8, access: read-write}
+  WIN:
+    description: Watchdog Window Register
+    addressOffset: 0xc
+    resetValue: 0x0
+    resetMask: 0xffffffff
+    fields:
+      WINLOW: {description: Low byte of Watchdog Window, bitOffset: 0, bitWidth: 8, access: read-write}
+      WINHIGH: {description: High byte of Watchdog Window, bitOffset: 8, bitWidth: 8, access: read-write}
+CS:
+  STOP:
+    DIS: [0, Watchdog disabled in chip stop mode.]
+    EN: [1, Watchdog enabled in chip stop mode.]
+  WAIT:
+    DIS: [0, Watchdog disabled in chip wait mode.]
+    EN: [1, Watchdog enabled in chip wait mode.]
+  DBG:
+    DIS: [0, Watchdog disabled in chip debug mode.]
+    EN: [1, Watchdog enabled in chip debug mode.]
+  TST:
+    DIS: [0, Watchdog test mode disabled.]
+    EN: [1, "Watchdog user mode enabled. (Watchdog test mode disabled.) After testing the watchdog, software should use this setting to indicate that the watchdog is functioning normally in user mode."]
+    EN_LOW: [2, "Watchdog test mode enabled, only the low byte is used. CNT[CNTLOW] is compared with TOVAL[TOVALLOW]."]
+    EN_HIGH: [3, "Watchdog test mode enabled, only the high byte is used. CNT[CNTHIGH] is compared with TOVAL[TOVALHIGH]."]
+  UPDATE:
+    DIS: [0, "Updates not allowed. After the initial configuration, the watchdog cannot be later modified without forcing a reset."]
+    EN: [1, Updates allowed. Software can modify the watchdog configuration registers within 128 bus clocks after performing the unlock write sequence.]
+  INT:
+    DIS: [0, Watchdog interrupts are disabled. Watchdog resets are not delayed.]
+    EN: [1, Watchdog interrupts are enabled. Watchdog resets are delayed by 128 bus clocks from the interrupt vector fetch.]
+  EN:
+    DIS: [0, Watchdog disabled.]
+    EN: [1, Watchdog enabled.]
+  RCS:
+    RECONFIG: [0, Reconfiguring WDOG.]
+    SUCCESS: [1, Reconfiguration is successful.]
+  ULK:
+    LOCK: [0, WDOG is locked.]
+    UNLOCK: [1, WDOG is unlocked.]
+  PRES:
+    DIS: [0, "256 prescaler disabled."]
+    EN: [1, "256 prescaler enabled."]
+  CMD32EN:
+    DIS: [0, Disables support for 32-bit refresh/unlock command write words. Only 16-bit or 8-bit is supported.]
+    EN: [1, Enables support for 32-bit refresh/unlock command write words. 16-bit or 8-bit is NOT supported.]
+  FLG:
+    "NO": [0, No interrupt occurred.]
+    "YES": [1, An interrupt occurred.]
+  WIN:
+    DIS: [0, Window mode disabled.]
+    EN: [1, Window mode enabled.]

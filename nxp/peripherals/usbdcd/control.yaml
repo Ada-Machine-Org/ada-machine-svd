@@ -1,0 +1,98 @@
+# SPDX-License-Identifier: BSD-3-Clause
+# Made by tools/import_svd.py. Do not edit: corrections go into patches/.
+_add:
+  CONTROL:
+    description: Control Register
+    addressOffset: 0x0
+    resetValue: 0x10000
+    resetMask: 0xffffffff
+    fields:
+      IACK: {description: Interrupt Acknowledge, bitOffset: 0, bitWidth: 1, access: write-only}
+      IF: {description: Interrupt Flag, bitOffset: 8, bitWidth: 1, access: read-only}
+      IE: {description: Interrupt Enable, bitOffset: 16, bitWidth: 1, access: read-write}
+      START: {description: Start Change Detection Sequence, bitOffset: 24, bitWidth: 1, access: write-only}
+      SR: {description: Software Reset, bitOffset: 25, bitWidth: 1, access: write-only}
+  CLOCK:
+    description: Clock Register
+    addressOffset: 0x4
+    resetValue: 0xc1
+    resetMask: 0xffffffff
+    fields:
+      CLOCK_UNIT: {description: Unit of measurement encoding for Clock Speed, bitOffset: 0, bitWidth: 1, access: read-write}
+      CLOCK_SPEED: {description: Numerical Value of Clock Speed in Binary, bitOffset: 2, bitWidth: 10, access: read-write}
+  STATUS:
+    description: Status Register
+    addressOffset: 0x8
+    access: read-only
+    resetValue: 0x0
+    resetMask: 0xffffffff
+    fields:
+      SEQ_RES: {description: Charger Detection Sequence Results, bitOffset: 16, bitWidth: 2, access: read-only}
+      SEQ_STAT: {description: Charger Detection Sequence Status, bitOffset: 18, bitWidth: 2, access: read-only}
+      ERR: {description: Error Flag, bitOffset: 20, bitWidth: 1, access: read-only}
+      TO: {description: Timeout Flag, bitOffset: 21, bitWidth: 1, access: read-only}
+      ACTIVE: {description: Active Status Indicator, bitOffset: 22, bitWidth: 1, access: read-only}
+  TIMER0:
+    description: TIMER0 Register
+    addressOffset: 0x10
+    resetValue: 0x100000
+    resetMask: 0xffffffff
+    fields:
+      TUNITCON: {description: Unit Connection Timer Elapse (in ms), bitOffset: 0, bitWidth: 12, access: read-only}
+      TSEQ_INIT: {description: Sequence Initiation Time, bitOffset: 16, bitWidth: 10, access: read-write}
+  TIMER1:
+    description: no description available
+    addressOffset: 0x14
+    resetValue: 0xa0028
+    resetMask: 0xffffffff
+    fields:
+      TVDPSRC_ON: {description: Time Period Comparator Enabled, bitOffset: 0, bitWidth: 10, access: read-write}
+      TDCD_DBNC: {description: "Time Period to Debounce D+ Signal", bitOffset: 16, bitWidth: 10, access: read-write}
+  TIMER2:
+    description: no description available
+    addressOffset: 0x18
+    resetValue: 0x280001
+    resetMask: 0xffffffff
+    fields:
+      CHECK_DM: {description: Time Before Check of D- Line, bitOffset: 0, bitWidth: 4, access: read-write}
+      TVDPSRC_CON: {description: "Time Period Before Enabling D+ Pullup", bitOffset: 16, bitWidth: 10, access: read-write}
+CONTROL:
+  IACK:
+    V0: [0, Do not clear the interrupt.]
+    V1: [1, Clear the IF bit (interrupt flag).]
+  IF:
+    V0: [0, No interrupt is pending.]
+    V1: [1, An interrupt is pending.]
+  IE:
+    V0: [0, Disable interrupts to the system.]
+    V1: [1, Enable interrupts to the system.]
+  START:
+    V0: [0, Do not start the sequence. Writes of this value have no effect.]
+    V1: [1, "Initiate the charger detection sequence. If the sequence is already running, writes of this value have no effect."]
+  SR:
+    V0: [0, Do not perform a software reset.]
+    V1: [1, Perform a software reset.]
+CLOCK:
+  CLOCK_UNIT:
+    V0: [0, kHz Speed (between 1 kHz and 1023 kHz)]
+    V1: [1, MHz Speed (between 1 MHz and 1023 MHz)]
+STATUS:
+  SEQ_RES:
+    V00: [0, No results to report.]
+    V01: [1, Attached to a standard host. Must comply with USB Spec 2.0 by drawing only 2.5mA (max) until connected.]
+    V10: [2, "Attached to a charging port. The exact meaning depends on bit 18: 0: Attached to either a charging host or a dedicated charger (The charger type detection has not completed.) 1: Attached to a charging host (The charger type detection has completed.)"]
+    V11: [3, Attached to a dedicated charger.]
+  SEQ_STAT:
+    V00: [0, "The module is either not enabled, or the module is enabled but the data pins have not yet been detected."]
+    V01: [1, Data pin contact detection is complete.]
+    V10: [2, Charger detection is complete.]
+    V11: [3, Charger type detection is complete.]
+  ERR:
+    V0: [0, No sequence errors.]
+    V1: [1, Error in the detection sequence. See the SEQ_STAT field to determine the phase in which the error occurred.]
+  TO:
+    V0: [0, The detection sequence has not been running for over 1 s.]
+    V1: [1, "It has been over 1 s since the data pin contact was detected and debounced.{"]
+  ACTIVE:
+    V0: [0, The sequence is not running.]
+    V1: [1, The sequence is running.]

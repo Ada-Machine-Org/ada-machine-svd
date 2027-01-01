@@ -1,0 +1,146 @@
+# SPDX-License-Identifier: BSD-3-Clause
+# Made by tools/import_svd.py. Do not edit: corrections go into patches/.
+_add:
+  STCTRLH:
+    description: Watchdog Status and Control Register High
+    addressOffset: 0x0
+    size: 16
+    resetValue: 0x1d3
+    resetMask: 0xffff
+    fields:
+      WDOGEN: {description: "Enables or disables the WDOG's operation", bitOffset: 0, bitWidth: 1, access: read-write}
+      CLKSRC: {description: Selects clock source for the WDOG timer and other internal timing operations., bitOffset: 1, bitWidth: 1, access: read-write}
+      IRQRSTEN: {description: Used to enable the debug breadcrumbs feature, bitOffset: 2, bitWidth: 1, access: read-write}
+      WINEN: {description: Enables Windowing mode., bitOffset: 3, bitWidth: 1, access: read-write}
+      ALLOWUPDATE: {description: "Enables updates to watchdog write-once registers, after the reset-triggered initial configuration window (WCT) closes, through unlock sequence", bitOffset: 4, bitWidth: 1, access: read-write}
+      DBGEN: {description: Enables or disables WDOG in Debug mode., bitOffset: 5, bitWidth: 1, access: read-write}
+      STOPEN: {description: Enables or disables WDOG in Stop mode., bitOffset: 6, bitWidth: 1, access: read-write}
+      WAITEN: {description: Enables or disables WDOG in Wait mode., bitOffset: 7, bitWidth: 1, access: read-write}
+      TESTWDOG: {description: Puts the watchdog in the functional test mode, bitOffset: 10, bitWidth: 1, access: read-write}
+      TESTSEL: {description: Effective only if TESTWDOG is set. Selects the test to be run on the watchdog timer., bitOffset: 11, bitWidth: 1, access: read-write}
+      BYTESEL: {description: This 2-bit field selects the byte to be tested when the watchdog is in the byte test mode., bitOffset: 12, bitWidth: 2, access: read-write}
+      DISTESTWDOG: {description: "Allows the WDOG's functional test mode to be disabled permanently", bitOffset: 14, bitWidth: 1, access: read-write}
+  STCTRLL:
+    description: Watchdog Status and Control Register Low
+    addressOffset: 0x2
+    size: 16
+    resetValue: 0x1
+    resetMask: 0xffff
+    fields:
+      INTFLG: {description: Interrupt flag, bitOffset: 15, bitWidth: 1, access: read-write}
+  TOVALH:
+    description: Watchdog Time-out Value Register High
+    addressOffset: 0x4
+    size: 16
+    resetValue: 0x4c
+    resetMask: 0xffff
+    fields:
+      TOVALHIGH: {description: Defines the upper 16 bits of the 32-bit time-out value for the watchdog timer, bitOffset: 0, bitWidth: 16, access: read-write}
+  TOVALL:
+    description: Watchdog Time-out Value Register Low
+    addressOffset: 0x6
+    size: 16
+    resetValue: 0x4b4c
+    resetMask: 0xffff
+    fields:
+      TOVALLOW: {description: Defines the lower 16 bits of the 32-bit time-out value for the watchdog timer, bitOffset: 0, bitWidth: 16, access: read-write}
+  WINH:
+    description: Watchdog Window Register High
+    addressOffset: 0x8
+    size: 16
+    resetValue: 0x0
+    resetMask: 0xffff
+    fields:
+      WINHIGH: {description: Defines the upper 16 bits of the 32-bit window for the windowed mode of operation of the watchdog, bitOffset: 0, bitWidth: 16, access: read-write}
+  WINL:
+    description: Watchdog Window Register Low
+    addressOffset: 0xa
+    size: 16
+    resetValue: 0x10
+    resetMask: 0xffff
+    fields:
+      WINLOW: {description: Defines the lower 16 bits of the 32-bit window for the windowed mode of operation of the watchdog, bitOffset: 0, bitWidth: 16, access: read-write}
+  REFRESH:
+    description: Watchdog Refresh register
+    addressOffset: 0xc
+    size: 16
+    resetValue: 0xb480
+    resetMask: 0xffff
+    fields:
+      WDOGREFRESH: {description: Watchdog refresh register, bitOffset: 0, bitWidth: 16, access: read-write}
+  UNLOCK:
+    description: Watchdog Unlock register
+    addressOffset: 0xe
+    size: 16
+    resetValue: 0xd928
+    resetMask: 0xffff
+    fields:
+      WDOGUNLOCK: {description: Writing the unlock sequence values to this register to makes the watchdog write-once registers writable again, bitOffset: 0, bitWidth: 16, access: read-write}
+  TMROUTH:
+    description: Watchdog Timer Output Register High
+    addressOffset: 0x10
+    size: 16
+    resetValue: 0x0
+    resetMask: 0xffff
+    fields:
+      TIMEROUTHIGH: {description: Shows the value of the upper 16 bits of the watchdog timer., bitOffset: 0, bitWidth: 16, access: read-write}
+  TMROUTL:
+    description: Watchdog Timer Output Register Low
+    addressOffset: 0x12
+    size: 16
+    resetValue: 0x0
+    resetMask: 0xffff
+    fields:
+      TIMEROUTLOW: {description: Shows the value of the lower 16 bits of the watchdog timer., bitOffset: 0, bitWidth: 16, access: read-write}
+  RSTCNT:
+    description: Watchdog Reset Count register
+    addressOffset: 0x14
+    size: 16
+    resetValue: 0x0
+    resetMask: 0xffff
+    fields:
+      RSTCNT: {description: Counts the number of times the watchdog resets the system, bitOffset: 0, bitWidth: 16, access: read-write}
+  PRESC:
+    description: Watchdog Prescaler register
+    addressOffset: 0x16
+    size: 16
+    resetValue: 0x400
+    resetMask: 0xffff
+    fields:
+      PRESCVAL: {description: "3-bit prescaler for the watchdog clock source", bitOffset: 8, bitWidth: 3, access: read-write}
+STCTRLH:
+  WDOGEN:
+    V0: [0, WDOG is disabled.]
+    V1: [1, WDOG is enabled.]
+  CLKSRC:
+    V0: [0, "WDOG clock sourced from LPO ."]
+    V1: [1, WDOG clock sourced from alternate clock source.]
+  IRQRSTEN:
+    V0: [0, WDOG time-out generates reset only.]
+    V1: [1, "WDOG time-out initially generates an interrupt. After WCT, it generates a reset."]
+  WINEN:
+    V0: [0, Windowing mode is disabled.]
+    V1: [1, Windowing mode is enabled.]
+  ALLOWUPDATE:
+    V0: [0, No further updates allowed to WDOG write-once registers.]
+    V1: [1, WDOG write-once registers can be unlocked for updating.]
+  DBGEN:
+    V0: [0, WDOG is disabled in CPU Debug mode.]
+    V1: [1, WDOG is enabled in CPU Debug mode.]
+  STOPEN:
+    V0: [0, WDOG is disabled in CPU Stop mode.]
+    V1: [1, WDOG is enabled in CPU Stop mode.]
+  WAITEN:
+    V0: [0, WDOG is disabled in CPU Wait mode.]
+    V1: [1, WDOG is enabled in CPU Wait mode.]
+  TESTSEL:
+    V0: [0, Quick test. The timer runs in normal operation. You can load a small time-out value to do a quick test.]
+    V1: [1, "Byte test. Puts the timer in the byte test mode where individual bytes of the timer are enabled for operation and are compared for time-out against the corresponding byte of the programmed time-out value. Select the byte through BYTESEL[1:0] for testing."]
+  BYTESEL:
+    V00: [0, Byte 0 selected]
+    V01: [1, Byte 1 selected]
+    V10: [2, Byte 2 selected]
+    V11: [3, Byte 3 selected]
+  DISTESTWDOG:
+    V0: [0, WDOG functional test mode is not disabled.]
+    V1: [1, WDOG functional test mode is disabled permanently until reset.]

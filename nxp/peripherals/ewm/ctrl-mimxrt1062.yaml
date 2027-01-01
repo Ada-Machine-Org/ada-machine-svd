@@ -1,0 +1,71 @@
+# SPDX-License-Identifier: BSD-3-Clause
+# Made by tools/import_svd.py. Do not edit: corrections go into patches/.
+_add:
+  CTRL:
+    description: Control Register
+    addressOffset: 0x0
+    size: 8
+    resetValue: 0x0
+    resetMask: 0xff
+    fields:
+      EWMEN: {description: EWM enable., bitOffset: 0, bitWidth: 1, access: read-writeOnce}
+      ASSIN: {description: "EWM_in's Assertion State Select.", bitOffset: 1, bitWidth: 1, access: read-writeOnce}
+      INEN: {description: Input Enable., bitOffset: 2, bitWidth: 1, access: read-writeOnce}
+      INTEN: {description: Interrupt Enable., bitOffset: 3, bitWidth: 1, access: read-write}
+  SERV:
+    description: Service Register
+    addressOffset: 0x1
+    size: 8
+    resetValue: 0x0
+    resetMask: 0xff
+    fields:
+      SERVICE: {description: SERVICE, bitOffset: 0, bitWidth: 8, access: read-write}
+  CMPL:
+    description: Compare Low Register
+    addressOffset: 0x2
+    size: 8
+    access: read-writeOnce
+    resetValue: 0x0
+    resetMask: 0xff
+    fields:
+      COMPAREL: {description: COMPAREL, bitOffset: 0, bitWidth: 8, access: read-writeOnce}
+  CMPH:
+    description: Compare High Register
+    addressOffset: 0x3
+    size: 8
+    access: read-writeOnce
+    resetValue: 0xff
+    resetMask: 0xff
+    fields:
+      COMPAREH: {description: COMPAREH, bitOffset: 0, bitWidth: 8, access: read-writeOnce}
+  CLKCTRL:
+    description: Clock Control Register
+    addressOffset: 0x4
+    size: 8
+    access: read-writeOnce
+    resetValue: 0x0
+    resetMask: 0xff
+    fields:
+      CLKSEL: {description: CLKSEL, bitOffset: 0, bitWidth: 2, access: read-writeOnce}
+  CLKPRESCALER:
+    description: Clock Prescaler Register
+    addressOffset: 0x5
+    size: 8
+    access: read-writeOnce
+    resetValue: 0x0
+    resetMask: 0xff
+    fields:
+      CLK_DIV: {description: CLK_DIV, bitOffset: 0, bitWidth: 8, access: read-writeOnce}
+CTRL:
+  EWMEN:
+    DISABLE: [0, EWM module is disabled.]
+    ENABLE: [1, EWM module is enabled.]
+  ASSIN:
+    DISABLE: [0, Default assert state of the EWM_in signal.]
+    ENABLE: [1, Inverts the assert state of EWM_in signal.]
+  INEN:
+    DISABLE: [0, EWM_in port is disabled.]
+    ENABLE: [1, EWM_in port is enabled.]
+  INTEN:
+    ZERO: [0, Deasserts the interrupt request.]
+    INT_REQ: [1, "Generates an interrupt request, when EWM_OUT_b is asserted."]

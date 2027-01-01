@@ -1,0 +1,47 @@
+# SPDX-License-Identifier: BSD-3-Clause
+# source: zephyrproject-rtos hal_nxp 988839a, mcux/mcux-sdk-ng/drivers: DMA_ClearChannelStatusFlags,
+#   LPSCI_ClearStatusFlags, UART_ClearStatusFlags, SAI_TxClearStatusFlags, TSI_ClearStatusFlags (tsi_v4) and
+#   LLWU_ClearExternalWakeupPinFlag write 1. I2C_MasterClearStatusFlags also does it for FLT.
+#   TPM_ClearStatusFlags does it for STATUS; that TOF and CHF are the same flags is general knowledge. The SVD
+#   has none of this.
+# status: unverified
+# owner: Ada-Machine-Org
+# devices: mkl26z4
+DMA:
+  "DSR_BCR*":
+    _modify:
+      DONE: {modifiedWriteValues: oneToClear}
+"I2C?":
+  FLT:
+    _modify:
+      "STARTF,STOPF": {modifiedWriteValues: oneToClear}
+I2S0:
+  ?CSR:
+    _modify:
+      "FEF,SEF,WSF": {modifiedWriteValues: oneToClear}
+LLWU:
+  "F[12]":
+    _modify:
+      "*": {modifiedWriteValues: oneToClear}
+"TPM?":
+  SC:
+    _modify:
+      TOF: {modifiedWriteValues: oneToClear}
+  "C%sSC":
+    _modify:
+      CHF: {modifiedWriteValues: oneToClear}
+  STATUS:
+    _modify:
+      "*": {modifiedWriteValues: oneToClear}
+TSI0:
+  GENCS:
+    _modify:
+      "EOSF,OUTRGF": {modifiedWriteValues: oneToClear}
+UART0:
+  S1:
+    _modify:
+      "PF,FE,NF,OR,IDLE": {modifiedWriteValues: oneToClear}
+"UART?":
+  S2:
+    _modify:
+      "RXEDGIF,LBKDIF": {modifiedWriteValues: oneToClear}

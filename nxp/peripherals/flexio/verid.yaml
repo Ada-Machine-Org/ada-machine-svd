@@ -1,0 +1,230 @@
+# SPDX-License-Identifier: BSD-3-Clause
+# Made by tools/import_svd.py. Do not edit: corrections go into patches/.
+_add:
+  VERID:
+    description: Version ID Register
+    addressOffset: 0x0
+    access: read-only
+    resetValue: 0x1010001
+    resetMask: 0xffffffff
+    fields:
+      FEATURE: {description: Feature Specification Number, bitOffset: 0, bitWidth: 16, access: read-only}
+      MINOR: {description: Minor Version Number, bitOffset: 16, bitWidth: 8, access: read-only}
+      MAJOR: {description: Major Version Number, bitOffset: 24, bitWidth: 8, access: read-only}
+  CTRL:
+    description: FlexIO Control Register
+    addressOffset: 0x8
+    resetValue: 0x0
+    resetMask: 0xffffffff
+    fields:
+      FLEXEN: {description: FlexIO Enable, bitOffset: 0, bitWidth: 1, access: read-write}
+      SWRST: {description: Software Reset, bitOffset: 1, bitWidth: 1, access: read-write}
+      FASTACC: {description: Fast Access, bitOffset: 2, bitWidth: 1, access: read-write}
+      DBGE: {description: Debug Enable, bitOffset: 30, bitWidth: 1, access: read-write}
+      DOZEN: {description: Doze Enable, bitOffset: 31, bitWidth: 1, access: read-write}
+  SHIFTSTAT:
+    description: Shifter Status Register
+    addressOffset: 0x10
+    resetValue: 0x0
+    resetMask: 0xffffffff
+    fields:
+      SSF: {description: Shifter Status Flag, bitOffset: 0, bitWidth: 8, access: read-write, modifiedWriteValues: oneToClear}
+  SHIFTERR:
+    description: Shifter Error Register
+    addressOffset: 0x14
+    resetValue: 0x0
+    resetMask: 0xffffffff
+    fields:
+      SEF: {description: Shifter Error Flags, bitOffset: 0, bitWidth: 8, access: read-write, modifiedWriteValues: oneToClear}
+  TIMSTAT:
+    description: Timer Status Register
+    addressOffset: 0x18
+    resetValue: 0x0
+    resetMask: 0xffffffff
+    fields:
+      TSF: {description: Timer Status Flags, bitOffset: 0, bitWidth: 8, access: read-write, modifiedWriteValues: oneToClear}
+  SHIFTSIEN:
+    description: Shifter Status Interrupt Enable
+    addressOffset: 0x20
+    resetValue: 0x0
+    resetMask: 0xffffffff
+    fields:
+      SSIE: {description: Shifter Status Interrupt Enable, bitOffset: 0, bitWidth: 8, access: read-write}
+  SHIFTEIEN:
+    description: Shifter Error Interrupt Enable
+    addressOffset: 0x24
+    resetValue: 0x0
+    resetMask: 0xffffffff
+    fields:
+      SEIE: {description: Shifter Error Interrupt Enable, bitOffset: 0, bitWidth: 8, access: read-write}
+  TIMIEN:
+    description: Timer Interrupt Enable Register
+    addressOffset: 0x28
+    resetValue: 0x0
+    resetMask: 0xffffffff
+    fields:
+      TEIE: {description: Timer Status Interrupt Enable, bitOffset: 0, bitWidth: 8, access: read-write}
+  SHIFTSDEN:
+    description: Shifter Status DMA Enable
+    addressOffset: 0x30
+    resetValue: 0x0
+    resetMask: 0xffffffff
+    fields:
+      SSDE: {description: Shifter Status DMA Enable, bitOffset: 0, bitWidth: 8, access: read-write}
+  SHIFTSTATE:
+    description: Shifter State Register
+    addressOffset: 0x40
+    resetValue: 0x0
+    resetMask: 0xffffffff
+    fields:
+      STATE: {description: Current State Pointer, bitOffset: 0, bitWidth: 3, access: read-write}
+  SHIFTBUF[%s]:
+    dim: 8
+    dimIncrement: 0x4
+    description: Shifter Buffer N Register
+    addressOffset: 0x200
+    resetValue: 0x0
+    resetMask: 0xffffffff
+    fields:
+      SHIFTBUF: {description: Shift Buffer, bitOffset: 0, bitWidth: 32, access: read-write}
+  SHIFTBUFBIS[%s]:
+    dim: 8
+    dimIncrement: 0x4
+    description: Shifter Buffer N Bit Swapped Register
+    addressOffset: 0x280
+    resetValue: 0x0
+    resetMask: 0xffffffff
+    fields:
+      SHIFTBUFBIS: {description: Shift Buffer, bitOffset: 0, bitWidth: 32, access: read-write}
+  SHIFTBUFBYS[%s]:
+    dim: 8
+    dimIncrement: 0x4
+    description: Shifter Buffer N Byte Swapped Register
+    addressOffset: 0x300
+    resetValue: 0x0
+    resetMask: 0xffffffff
+    fields:
+      SHIFTBUFBYS: {description: Shift Buffer, bitOffset: 0, bitWidth: 32, access: read-write}
+  SHIFTBUFBBS[%s]:
+    dim: 8
+    dimIncrement: 0x4
+    description: Shifter Buffer N Bit Byte Swapped Register
+    addressOffset: 0x380
+    resetValue: 0x0
+    resetMask: 0xffffffff
+    fields:
+      SHIFTBUFBBS: {description: Shift Buffer, bitOffset: 0, bitWidth: 32, access: read-write}
+  TIMCFG[%s]:
+    dim: 8
+    dimIncrement: 0x4
+    description: Timer Configuration N Register
+    addressOffset: 0x480
+    resetValue: 0x0
+    resetMask: 0xffffffff
+    fields:
+      TSTART: {description: Timer Start Bit, bitOffset: 1, bitWidth: 1, access: read-write}
+      TSTOP: {description: Timer Stop Bit, bitOffset: 4, bitWidth: 2, access: read-write}
+      TIMENA: {description: Timer Enable, bitOffset: 8, bitWidth: 3, access: read-write}
+      TIMDIS: {description: Timer Disable, bitOffset: 12, bitWidth: 3, access: read-write}
+      TIMRST: {description: Timer Reset, bitOffset: 16, bitWidth: 3, access: read-write}
+      TIMDEC: {description: Timer Decrement, bitOffset: 20, bitWidth: 2, access: read-write}
+      TIMOUT: {description: Timer Output, bitOffset: 24, bitWidth: 2, access: read-write}
+  TIMCMP[%s]:
+    dim: 8
+    dimIncrement: 0x4
+    description: Timer Compare N Register
+    addressOffset: 0x500
+    resetValue: 0x0
+    resetMask: 0xffffffff
+    fields:
+      CMP: {description: Timer Compare Value, bitOffset: 0, bitWidth: 16, access: read-write}
+  SHIFTBUFNBS[%s]:
+    dim: 8
+    dimIncrement: 0x4
+    description: Shifter Buffer N Nibble Byte Swapped Register
+    addressOffset: 0x680
+    resetValue: 0x0
+    resetMask: 0xffffffff
+    fields:
+      SHIFTBUFNBS: {description: Shift Buffer, bitOffset: 0, bitWidth: 32, access: read-write}
+  SHIFTBUFHWS[%s]:
+    dim: 8
+    dimIncrement: 0x4
+    description: Shifter Buffer N Half Word Swapped Register
+    addressOffset: 0x700
+    resetValue: 0x0
+    resetMask: 0xffffffff
+    fields:
+      SHIFTBUFHWS: {description: Shift Buffer, bitOffset: 0, bitWidth: 32, access: read-write}
+  SHIFTBUFNIS[%s]:
+    dim: 8
+    dimIncrement: 0x4
+    description: Shifter Buffer N Nibble Swapped Register
+    addressOffset: 0x780
+    resetValue: 0x0
+    resetMask: 0xffffffff
+    fields:
+      SHIFTBUFNIS: {description: Shift Buffer, bitOffset: 0, bitWidth: 32, access: read-write}
+VERID:
+  FEATURE:
+    standard: [0, Standard features implemented.]
+    state_logic_parallel: [1, "Supports state, logic and parallel modes."]
+CTRL:
+  FLEXEN:
+    disable: [0, FlexIO module is disabled.]
+    enable: [1, FlexIO module is enabled.]
+  SWRST:
+    disable: [0, Software reset is disabled]
+    enable: [1, "Software reset is enabled, all FlexIO registers except the Control Register are reset."]
+  FASTACC:
+    normal: [0, Configures for normal register accesses to FlexIO]
+    fast: [1, Configures for fast register accesses to FlexIO]
+  DBGE:
+    disable: [0, FlexIO is disabled in debug modes.]
+    emable: [1, FlexIO is enabled in debug modes]
+  DOZEN:
+    enable: [0, FlexIO enabled in Doze modes.]
+    disable: [1, FlexIO disabled in Doze modes.]
+"TIMCFG[[]%s]":
+  TSTART:
+    disable: [0, Start bit disabled]
+    enable: [1, Start bit enabled]
+  TSTOP:
+    stop_disable: [0, Stop bit disabled]
+    enable_tmrcmp: [1, Stop bit is enabled on timer compare]
+    enable_tmrdisable: [2, Stop bit is enabled on timer disable]
+    enable_tmr_cmp_dis: [3, Stop bit is enabled on timer compare and timer disable]
+  TIMENA:
+    enable: [0, Timer always enabled]
+    tmr_nminus1_en: [1, Timer enabled on Timer N-1 enable]
+    tmr_trighi_en: [2, Timer enabled on Trigger high]
+    tmr_trig_pin_hi_en: [3, Timer enabled on Trigger high and Pin high]
+    tmr_pinrise_en: [4, Timer enabled on Pin rising edge]
+    tmr_pinrise_trighi_en: [5, Timer enabled on Pin rising edge and Trigger high]
+    tmr_trigrise_en: [6, Timer enabled on Trigger rising edge]
+    tmr_trigedge_en: [7, Timer enabled on Trigger rising or falling edge]
+  TIMDIS:
+    never: [0, Timer never disabled]
+    tmr_nminus1: [1, Timer disabled on Timer N-1 disable]
+    tmr_cmp: [2, Timer disabled on Timer compare (upper 8-bits match and decrement)]
+    tmr_cmp_triglow: [3, Timer disabled on Timer compare (upper 8-bits match and decrement) and Trigger Low]
+    pin_edge: [4, Timer disabled on Pin rising or falling edge]
+    pin_edge_trighi: [5, Timer disabled on Pin rising or falling edge provided Trigger is high]
+    trig_falledge: [6, Timer disabled on Trigger falling edge]
+  TIMRST:
+    never: [0, Timer never reset]
+    pin_eq_tmr_out: [2, Timer reset on Timer Pin equal to Timer Output]
+    trig_eq_tmr_out: [3, Timer reset on Timer Trigger equal to Timer Output]
+    pin_rise_edge: [4, Timer reset on Timer Pin rising edge]
+    trig_rise_edge: [6, Timer reset on Trigger rising edge]
+    trig_edge: [7, Timer reset on Trigger rising or falling edge]
+  TIMDEC:
+    flexio_clk_shiftclk_tmr_out: [0, "Decrement counter on FlexIO clock, Shift clock equals Timer output."]
+    trig_edge_shiftclk_tmr_out: [1, "Decrement counter on Trigger input (both edges), Shift clock equals Timer output."]
+    pin_edge_shiftclk_tmr_out: [2, "Decrement counter on Pin input (both edges), Shift clock equals Pin input."]
+    trig_edge_shiftclk_trig_in: [3, "Decrement counter on Trigger input (both edges), Shift clock equals Trigger input."]
+  TIMOUT:
+    one: [0, Timer output is logic one when enabled and is not affected by timer reset]
+    zero: [1, Timer output is logic zero when enabled and is not affected by timer reset]
+    one_tmrreset: [2, Timer output is logic one when enabled and on timer reset]
+    zero_tmrreset: [3, Timer output is logic zero when enabled and on timer reset]

@@ -1,0 +1,239 @@
+# SPDX-License-Identifier: BSD-3-Clause
+# Made by tools/import_svd.py. Do not edit: corrections go into patches/.
+_add:
+  BDH:
+    description: "UART Baud Rate Register: High"
+    addressOffset: 0x0
+    size: 8
+    resetValue: 0x0
+    resetMask: 0xff
+    fields:
+      SBR: {description: Baud Rate Modulo Divisor., bitOffset: 0, bitWidth: 5, access: read-write}
+      SBNS: {description: Stop Bit Number Select, bitOffset: 5, bitWidth: 1, access: read-write}
+      RXEDGIE: {description: RxD Input Active Edge Interrupt Enable (for RXEDGIF), bitOffset: 6, bitWidth: 1, access: read-write}
+      LBKDIE: {description: LIN Break Detect Interrupt Enable (for LBKDIF), bitOffset: 7, bitWidth: 1, access: read-write}
+  BDL:
+    description: "UART Baud Rate Register: Low"
+    addressOffset: 0x1
+    size: 8
+    resetValue: 0x4
+    resetMask: 0xff
+    fields:
+      SBR: {description: Baud Rate Modulo Divisor, bitOffset: 0, bitWidth: 8, access: read-write}
+  C1:
+    description: UART Control Register 1
+    addressOffset: 0x2
+    size: 8
+    resetValue: 0x0
+    resetMask: 0xff
+    fields:
+      PT: {description: Parity Type, bitOffset: 0, bitWidth: 1, access: read-write}
+      PE: {description: Parity Enable, bitOffset: 1, bitWidth: 1, access: read-write}
+      ILT: {description: Idle Line Type Select, bitOffset: 2, bitWidth: 1, access: read-write}
+      WAKE: {description: Receiver Wakeup Method Select, bitOffset: 3, bitWidth: 1, access: read-write}
+      M: {description: "9-Bit or 8-Bit Mode Select", bitOffset: 4, bitWidth: 1, access: read-write}
+      RSRC: {description: Receiver Source Select, bitOffset: 5, bitWidth: 1, access: read-write}
+      UARTSWAI: {description: UART Stops in Wait Mode, bitOffset: 6, bitWidth: 1, access: read-write}
+      LOOPS: {description: Loop Mode Select, bitOffset: 7, bitWidth: 1, access: read-write}
+  C2:
+    description: UART Control Register 2
+    addressOffset: 0x3
+    size: 8
+    resetValue: 0x0
+    resetMask: 0xff
+    fields:
+      SBK: {description: Send Break, bitOffset: 0, bitWidth: 1, access: read-write}
+      RWU: {description: Receiver Wakeup Control, bitOffset: 1, bitWidth: 1, access: read-write}
+      RE: {description: Receiver Enable, bitOffset: 2, bitWidth: 1, access: read-write}
+      TE: {description: Transmitter Enable, bitOffset: 3, bitWidth: 1, access: read-write}
+      ILIE: {description: Idle Line Interrupt Enable for IDLE, bitOffset: 4, bitWidth: 1, access: read-write}
+      RIE: {description: Receiver Interrupt Enable for RDRF, bitOffset: 5, bitWidth: 1, access: read-write}
+      TCIE: {description: Transmission Complete Interrupt Enable for TC, bitOffset: 6, bitWidth: 1, access: read-write}
+      TIE: {description: Transmit Interrupt Enable for TDRE, bitOffset: 7, bitWidth: 1, access: read-write}
+  S1:
+    description: UART Status Register 1
+    addressOffset: 0x4
+    size: 8
+    access: read-only
+    resetValue: 0xc0
+    resetMask: 0xff
+    fields:
+      PF: {description: Parity Error Flag, bitOffset: 0, bitWidth: 1, access: read-only}
+      FE: {description: Framing Error Flag, bitOffset: 1, bitWidth: 1, access: read-only}
+      NF: {description: Noise Flag, bitOffset: 2, bitWidth: 1, access: read-only}
+      OR: {description: Receiver Overrun Flag, bitOffset: 3, bitWidth: 1, access: read-only}
+      IDLE: {description: Idle Line Flag, bitOffset: 4, bitWidth: 1, access: read-only}
+      RDRF: {description: Receive Data Register Full Flag, bitOffset: 5, bitWidth: 1, access: read-only}
+      TC: {description: Transmission Complete Flag, bitOffset: 6, bitWidth: 1, access: read-only}
+      TDRE: {description: Transmit Data Register Empty Flag, bitOffset: 7, bitWidth: 1, access: read-only}
+  S2:
+    description: UART Status Register 2
+    addressOffset: 0x5
+    size: 8
+    resetValue: 0x0
+    resetMask: 0xff
+    fields:
+      RAF: {description: Receiver Active Flag, bitOffset: 0, bitWidth: 1, access: read-only}
+      LBKDE: {description: LIN Break Detection Enable, bitOffset: 1, bitWidth: 1, access: read-write}
+      BRK13: {description: Break Character Generation Length, bitOffset: 2, bitWidth: 1, access: read-write}
+      RWUID: {description: Receive Wake Up Idle Detect, bitOffset: 3, bitWidth: 1, access: read-write}
+      RXINV: {description: Receive Data Inversion, bitOffset: 4, bitWidth: 1, access: read-write}
+      RXEDGIF: {description: RxD Pin Active Edge Interrupt Flag, bitOffset: 6, bitWidth: 1, access: read-write}
+      LBKDIF: {description: LIN Break Detect Interrupt Flag, bitOffset: 7, bitWidth: 1, access: read-write}
+  C3:
+    description: UART Control Register 3
+    addressOffset: 0x6
+    size: 8
+    resetValue: 0x0
+    resetMask: 0xff
+    fields:
+      PEIE: {description: Parity Error Interrupt Enable, bitOffset: 0, bitWidth: 1, access: read-write}
+      FEIE: {description: Framing Error Interrupt Enable, bitOffset: 1, bitWidth: 1, access: read-write}
+      NEIE: {description: Noise Error Interrupt Enable, bitOffset: 2, bitWidth: 1, access: read-write}
+      ORIE: {description: Overrun Interrupt Enable, bitOffset: 3, bitWidth: 1, access: read-write}
+      TXINV: {description: Transmit Data Inversion, bitOffset: 4, bitWidth: 1, access: read-write}
+      TXDIR: {description: TxD Pin Direction in Single-Wire Mode, bitOffset: 5, bitWidth: 1, access: read-write}
+      T8: {description: Ninth Data Bit for Transmitter, bitOffset: 6, bitWidth: 1, access: read-write}
+      R8: {description: Ninth Data Bit for Receiver, bitOffset: 7, bitWidth: 1, access: read-only}
+  C4:
+    description: UART Control Register 4
+    addressOffset: 0x8
+    size: 8
+    resetValue: 0x0
+    resetMask: 0xff
+    fields:
+      RDMAS: {description: Receiver Full DMA Select, bitOffset: 5, bitWidth: 1, access: read-write}
+      TDMAS: {description: Transmitter DMA Select, bitOffset: 7, bitWidth: 1, access: read-write}
+BDH:
+  SBNS:
+    V0: [0, One stop bit.]
+    V1: [1, Two stop bit.]
+  RXEDGIE:
+    V0: [0, "Hardware interrupts from UART_S2[RXEDGIF] disabled (use polling)."]
+    V1: [1, "Hardware interrupt requested when UART_S2[RXEDGIF] flag is 1."]
+  LBKDIE:
+    V0: [0, "Hardware interrupts from UART_S2[LBKDIF] disabled (use polling)."]
+    V1: [1, "Hardware interrupt requested when UART_S2[LBKDIF] flag is 1."]
+C1:
+  PT:
+    V0: [0, Even parity.]
+    V1: [1, Odd parity.]
+  PE:
+    V0: [0, No hardware parity generation or checking.]
+    V1: [1, Parity enabled.]
+  ILT:
+    V0: [0, Idle character bit count starts after start bit.]
+    V1: [1, Idle character bit count starts after stop bit.]
+  WAKE:
+    V0: [0, Idle-line wake-up.]
+    V1: [1, Address-mark wake-up.]
+  M:
+    V0: [0, "Normal - start + 8 data bits (lsb first) + stop."]
+    V1: [1, "Receiver and transmitter use 9-bit data characters start + 8 data bits (lsb first) + 9th data bit + stop."]
+  RSRC:
+    V0: [0, "Provided LOOPS is set, RSRC is cleared, selects internal loop back mode and the UART does not use the RxD pins."]
+    V1: [1, Single-wire UART mode where the TxD pin is connected to the transmitter output and receiver input.]
+  UARTSWAI:
+    V0: [0, UART clocks continue to run in Wait mode so the UART can be the source of an interrupt that wakes up the CPU.]
+    V1: [1, UART clocks freeze while CPU is in Wait mode.]
+  LOOPS:
+    V0: [0, "Normal operation - RxD and TxD use separate pins."]
+    V1: [1, Loop mode or single-wire mode where transmitter outputs are internally connected to receiver input. (See RSRC bit.) RxD pin is not used by UART.]
+C2:
+  SBK:
+    V0: [0, Normal transmitter operation.]
+    V1: [1, Queue break character(s) to be sent.]
+  RWU:
+    V0: [0, Normal UART receiver operation.]
+    V1: [1, UART receiver in standby waiting for wake-up condition.]
+  RE:
+    V0: [0, Receiver off.]
+    V1: [1, Receiver on.]
+  TE:
+    V0: [0, Transmitter off.]
+    V1: [1, Transmitter on.]
+  ILIE:
+    V0: [0, "Hardware interrupts from S1[IDLE] disabled; use polling."]
+    V1: [1, "Hardware interrupt requested when S1[IDLE] flag is 1."]
+  RIE:
+    V0: [0, "Hardware interrupts from S1[RDRF] disabled; use polling."]
+    V1: [1, "Hardware interrupt requested when S1[RDRF] flag is 1."]
+  TCIE:
+    V0: [0, "Hardware interrupts from TC disabled; use polling."]
+    V1: [1, Hardware interrupt requested when TC flag is 1.]
+  TIE:
+    V0: [0, "Hardware interrupts from TDRE disabled; use polling."]
+    V1: [1, Hardware interrupt requested when TDRE flag is 1.]
+S1:
+  PF:
+    V0: [0, No parity error.]
+    V1: [1, Parity error.]
+  FE:
+    V0: [0, No framing error detected. This does not guarantee the framing is correct.]
+    V1: [1, Framing error.]
+  NF:
+    V0: [0, No noise detected.]
+    V1: [1, Noise detected in the received character in UART_D.]
+  OR:
+    V0: [0, No overrun.]
+    V1: [1, Receive overrun (new UART data lost).]
+  IDLE:
+    V0: [0, No idle line detected.]
+    V1: [1, Idle line was detected.]
+  RDRF:
+    V0: [0, Receive data register empty.]
+    V1: [1, Receive data register full.]
+  TC:
+    V0: [0, "Transmitter active (sending data, a preamble, or a break)."]
+    V1: [1, Transmitter idle (transmission activity complete).]
+  TDRE:
+    V0: [0, Transmit data register (buffer) full.]
+    V1: [1, Transmit data register (buffer) empty.]
+S2:
+  RAF:
+    V0: [0, UART receiver idle waiting for a start bit.]
+    V1: [1, UART receiver active (RxD input not idle).]
+  LBKDE:
+    V0: [0, Break detection is disabled.]
+    V1: [1, "Break detection is enabled (Break character is detected at length 11 bit times (if C1[M] = 0, BDH[SBNS] = 0) or 12 (if C1[M] = 1, BDH[SBNS] = 0 or C1[M] = 0, BDH[SBNS] = 1) or 13 (if C1[M] = 1, BDH[SBNS] = 1))."]
+  BRK13:
+    V0: [0, "Break character is transmitted with length of 10 bit times (if M = 0, SBNS = 0) or 11 (if M = 1, SBNS = 0 or M = 0, SBNS = 1) or 12 (if M = 1, SBNS = 1)."]
+    V1: [1, "Break character is transmitted with length of 13 bit times (if M = 0, SBNS = 0) or 14 (if M = 1, SBNS = 0 or M = 0, SBNS = 1) or 15 (if M = 1, SBNS = 1)."]
+  RWUID:
+    V0: [0, "During receive standby state (RWU = 1), S1[IDLE] does not get set upon detection of an idle character."]
+    V1: [1, "During receive standby state (RWU = 1), S1[IDLE] gets set upon detection of an idle character."]
+  RXINV:
+    V0: [0, Receive data not inverted.]
+    V1: [1, Receive data inverted.]
+  RXEDGIF:
+    V0: [0, No active edge on the receive pin has occurred.]
+    V1: [1, An active edge on the receive pin has occurred.]
+  LBKDIF:
+    V0: [0, No LIN break character has been detected.]
+    V1: [1, LIN break character has been detected.]
+C3:
+  PEIE:
+    V0: [0, "PF interrupts disabled; use polling)."]
+    V1: [1, Hardware interrupt requested when PF is set.]
+  FEIE:
+    V0: [0, "FE interrupts disabled; use polling)."]
+    V1: [1, Hardware interrupt requested when FE is set.]
+  NEIE:
+    V0: [0, "NF interrupts disabled; use polling)."]
+    V1: [1, Hardware interrupt requested when NF is set.]
+  ORIE:
+    V0: [0, "OR interrupts disabled; use polling."]
+    V1: [1, Hardware interrupt requested when OR is set.]
+  TXINV:
+    V0: [0, Transmit data not inverted.]
+    V1: [1, Transmit data inverted.]
+  TXDIR:
+    V0: [0, TxD pin is an input in single-wire mode.]
+    V1: [1, TxD pin is an output in single-wire mode.]
+C4:
+  RDMAS:
+    V0: [0, "If RIE is set and the RDRF flag is set, the RDRF interrupt request signal is asserted to request interrupt service."]
+    V1: [1, "If RIE is set and the RDRF flag is set, the RDRF DMA request signal is asserted to request a DMA transfer."]
+  TDMAS:
+    V0: [0, "If TIE is set and the TDRE flag is set, the TDRE interrupt request signal is asserted to request interrupt service."]
+    V1: [1, "If TIE is set and the TDRE flag is set, the TDRE DMA request signal is asserted to request a DMA transfer."]

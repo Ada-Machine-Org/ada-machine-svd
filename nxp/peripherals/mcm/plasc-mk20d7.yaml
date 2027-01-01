@@ -1,0 +1,50 @@
+# SPDX-License-Identifier: BSD-3-Clause
+# Made by tools/import_svd.py. Do not edit: corrections go into patches/.
+_add:
+  PLASC:
+    description: Crossbar switch (AXBS) slave configuration
+    addressOffset: 0x8
+    size: 16
+    access: read-only
+    resetValue: 0x1f
+    resetMask: 0xffff
+    fields:
+      ASC: {description: "Each bit in the ASC field indicates if there is a corresponding connection to the crossbar switch's slave input port.", bitOffset: 0, bitWidth: 8, access: read-only}
+  PLAMC:
+    description: Crossbar switch (AXBS) master configuration
+    addressOffset: 0xa
+    size: 16
+    access: read-only
+    resetValue: 0x3f
+    resetMask: 0xffff
+    fields:
+      AMC: {description: Each bit in the AMC field indicates if there is a corresponding connection to the AXBS master input port., bitOffset: 0, bitWidth: 8, access: read-only}
+  CR:
+    description: Control register
+    addressOffset: 0xc
+    resetValue: 0x0
+    resetMask: 0xffffffff
+    fields:
+      SRAMUAP: {description: SRAM_U arbitration priority, bitOffset: 24, bitWidth: 2, access: read-write}
+      SRAMUWP: {description: SRAM_U write protect, bitOffset: 26, bitWidth: 1, access: read-write}
+      SRAMLAP: {description: SRAM_L arbitration priority, bitOffset: 28, bitWidth: 2, access: read-write}
+      SRAMLWP: {description: SRAM_L write protect, bitOffset: 30, bitWidth: 1, access: read-write}
+PLASC:
+  ASC:
+    V0: [0, A bus slave connection to AXBS input port n is absent]
+    V1: [1, A bus slave connection to AXBS input port n is present]
+PLAMC:
+  AMC:
+    V0: [0, A bus master connection to AXBS input port n is absent]
+    V1: [1, A bus master connection to AXBS input port n is present]
+CR:
+  SRAMUAP:
+    V00: [0, Round robin]
+    V01: [1, Special round robin (favors SRAM backoor accesses over the processor)]
+    V10: [2, "Fixed priority. Processor has highest, backdoor has lowest"]
+    V11: [3, "Fixed priority. Backdoor has highest, processor has lowest"]
+  SRAMLAP:
+    V00: [0, Round robin]
+    V01: [1, Special round robin (favors SRAM backoor accesses over the processor)]
+    V10: [2, "Fixed priority. Processor has highest, backdoor has lowest"]
+    V11: [3, "Fixed priority. Backdoor has highest, processor has lowest"]

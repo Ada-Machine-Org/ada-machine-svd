@@ -1,0 +1,145 @@
+# SPDX-License-Identifier: BSD-3-Clause
+# Made by tools/import_svd.py. Do not edit: corrections go into patches/.
+_add:
+  CR0:
+    description: CMP Control Register 0
+    addressOffset: 0x0
+    size: 8
+    resetValue: 0x0
+    resetMask: 0xff
+    fields:
+      HYSTCTR: {description: Comparator hard block hysteresis control, bitOffset: 0, bitWidth: 2, access: read-write}
+      FILTER_CNT: {description: Filter Sample Count, bitOffset: 4, bitWidth: 3, access: read-write}
+  CR1:
+    description: CMP Control Register 1
+    addressOffset: 0x1
+    size: 8
+    resetValue: 0x0
+    resetMask: 0xff
+    fields:
+      EN: {description: Comparator Module Enable, bitOffset: 0, bitWidth: 1, access: read-write}
+      OPE: {description: Comparator Output Pin Enable, bitOffset: 1, bitWidth: 1, access: read-write}
+      COS: {description: Comparator Output Select, bitOffset: 2, bitWidth: 1, access: read-write}
+      INV: {description: Comparator INVERT, bitOffset: 3, bitWidth: 1, access: read-write}
+      PMODE: {description: Power Mode Select, bitOffset: 4, bitWidth: 1, access: read-write}
+      WE: {description: Windowing Enable, bitOffset: 6, bitWidth: 1, access: read-write}
+      SE: {description: Sample Enable, bitOffset: 7, bitWidth: 1, access: read-write}
+  FPR:
+    description: CMP Filter Period Register
+    addressOffset: 0x2
+    size: 8
+    resetValue: 0x0
+    resetMask: 0xff
+    fields:
+      FILT_PER: {description: Filter Sample Period, bitOffset: 0, bitWidth: 8, access: read-write}
+  SCR:
+    description: CMP Status and Control Register
+    addressOffset: 0x3
+    size: 8
+    resetValue: 0x0
+    resetMask: 0xff
+    fields:
+      COUT: {description: Analog Comparator Output, bitOffset: 0, bitWidth: 1, access: read-only}
+      CFF: {description: Analog Comparator Flag Falling, bitOffset: 1, bitWidth: 1, access: read-write, modifiedWriteValues: oneToClear}
+      CFR: {description: Analog Comparator Flag Rising, bitOffset: 2, bitWidth: 1, access: read-write, modifiedWriteValues: oneToClear}
+      IEF: {description: Comparator Interrupt Enable Falling, bitOffset: 3, bitWidth: 1, access: read-write}
+      IER: {description: Comparator Interrupt Enable Rising, bitOffset: 4, bitWidth: 1, access: read-write}
+      DMAEN: {description: DMA Enable Control, bitOffset: 6, bitWidth: 1, access: read-write}
+  DACCR:
+    description: DAC Control Register
+    addressOffset: 0x4
+    size: 8
+    resetValue: 0x0
+    resetMask: 0xff
+    fields:
+      VOSEL: {description: DAC Output Voltage Select, bitOffset: 0, bitWidth: 6, access: read-write}
+      VRSEL: {description: Supply Voltage Reference Source Select, bitOffset: 6, bitWidth: 1, access: read-write}
+      DACEN: {description: DAC Enable, bitOffset: 7, bitWidth: 1, access: read-write}
+  MUXCR:
+    description: MUX Control Register
+    addressOffset: 0x5
+    size: 8
+    resetValue: 0x0
+    resetMask: 0xff
+    fields:
+      MSEL: {description: Minus Input Mux Control, bitOffset: 0, bitWidth: 3, access: read-write}
+      PSEL: {description: Plus Input Mux Control, bitOffset: 3, bitWidth: 3, access: read-write}
+CR0:
+  HYSTCTR:
+    HYSTCTR_0: [0, Level 0]
+    HYSTCTR_1: [1, Level 1]
+    HYSTCTR_2: [2, Level 2]
+    HYSTCTR_3: [3, Level 3]
+  FILTER_CNT:
+    FILTER_CNT_0: [0, "Filter is disabled. If SE = 1, then COUT is a logic 0. This is not a legal state, and is not recommended. If SE = 0, COUT = COUTA."]
+    FILTER_CNT_1: [1, One sample must agree. The comparator output is simply sampled.]
+    FILTER_CNT_2: [2, "2 consecutive samples must agree."]
+    FILTER_CNT_3: [3, "3 consecutive samples must agree."]
+    FILTER_CNT_4: [4, "4 consecutive samples must agree."]
+    FILTER_CNT_5: [5, "5 consecutive samples must agree."]
+    FILTER_CNT_6: [6, "6 consecutive samples must agree."]
+    FILTER_CNT_7: [7, "7 consecutive samples must agree."]
+CR1:
+  EN:
+    EN_0: [0, Analog Comparator is disabled.]
+    EN_1: [1, Analog Comparator is enabled.]
+  OPE:
+    OPE_0: [0, "CMPO is not available on the associated CMPO output pin. If the comparator does not own the pin, this field has no effect."]
+    OPE_1: [1, "CMPO is available on the associated CMPO output pin. The comparator output (CMPO) is driven out on the associated CMPO output pin if the comparator owns the pin. If the comparator does not own the field, this bit has no effect."]
+  COS:
+    COS_0: [0, Set the filtered comparator output (CMPO) to equal COUT.]
+    COS_1: [1, Set the unfiltered comparator output (CMPO) to equal COUTA.]
+  INV:
+    INV_0: [0, Does not invert the comparator output.]
+    INV_1: [1, Inverts the comparator output.]
+  PMODE:
+    PMODE_0: [0, "Low-Speed (LS) Comparison mode selected. In this mode, CMP has slower output propagation delay and lower current consumption."]
+    PMODE_1: [1, "High-Speed (HS) Comparison mode selected. In this mode, CMP has faster output propagation delay and higher current consumption."]
+  WE:
+    WE_0: [0, Windowing mode is not selected.]
+    WE_1: [1, Windowing mode is selected.]
+  SE:
+    SE_0: [0, Sampling mode is not selected.]
+    SE_1: [1, Sampling mode is selected.]
+SCR:
+  CFF:
+    CFF_0: [0, Falling-edge on COUT has not been detected.]
+    CFF_1: [1, Falling-edge on COUT has occurred.]
+  CFR:
+    CFR_0: [0, Rising-edge on COUT has not been detected.]
+    CFR_1: [1, Rising-edge on COUT has occurred.]
+  IEF:
+    IEF_0: [0, Interrupt is disabled.]
+    IEF_1: [1, Interrupt is enabled.]
+  IER:
+    IER_0: [0, Interrupt is disabled.]
+    IER_1: [1, Interrupt is enabled.]
+  DMAEN:
+    DMAEN_0: [0, DMA is disabled.]
+    DMAEN_1: [1, DMA is enabled.]
+DACCR:
+  VRSEL:
+    VRSEL_0: [0, Vin1 is selected as resistor ladder network supply reference.]
+    VRSEL_1: [1, Vin2 is selected as resistor ladder network supply reference.]
+  DACEN:
+    DACEN_0: [0, DAC is disabled.]
+    DACEN_1: [1, DAC is enabled.]
+MUXCR:
+  MSEL:
+    MSEL_0: [0, IN0]
+    MSEL_1: [1, IN1]
+    MSEL_2: [2, IN2]
+    MSEL_3: [3, IN3]
+    MSEL_4: [4, IN4]
+    MSEL_5: [5, IN5]
+    MSEL_6: [6, IN6]
+    MSEL_7: [7, IN7]
+  PSEL:
+    PSEL_0: [0, IN0]
+    PSEL_1: [1, IN1]
+    PSEL_2: [2, IN2]
+    PSEL_3: [3, IN3]
+    PSEL_4: [4, IN4]
+    PSEL_5: [5, IN5]
+    PSEL_6: [6, IN6]
+    PSEL_7: [7, IN7]

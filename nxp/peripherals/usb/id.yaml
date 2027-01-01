@@ -1,0 +1,699 @@
+# SPDX-License-Identifier: BSD-3-Clause
+# Made by tools/import_svd.py. Do not edit: corrections go into patches/.
+_add:
+  ID:
+    description: Identification register
+    addressOffset: 0x0
+    access: read-only
+    resetValue: 0xe4a1fa05
+    resetMask: 0xffffffff
+    fields:
+      ID: {description: Configuration number, bitOffset: 0, bitWidth: 6, access: read-only}
+      NID: {description: Complement version of ID, bitOffset: 8, bitWidth: 6, access: read-only}
+      REVISION: {description: Revision number of the controller core., bitOffset: 16, bitWidth: 8, access: read-only}
+  HWGENERAL:
+    description: Hardware General
+    addressOffset: 0x4
+    access: read-only
+    resetValue: 0x35
+    resetMask: 0xffffffff
+    fields:
+      PHYW: {description: Data width of the transciever connected to the controller core. PHYW bit reset value is, bitOffset: 4, bitWidth: 2, access: read-only}
+      PHYM: {description: Transciever type, bitOffset: 6, bitWidth: 3, access: read-only}
+      SM: {description: Serial interface mode capability, bitOffset: 9, bitWidth: 2, access: read-only}
+  HWHOST:
+    description: Host Hardware Parameters
+    addressOffset: 0x8
+    access: read-only
+    resetValue: 0x10020001
+    resetMask: 0xffffffff
+    fields:
+      HC: {description: Host Capable. Indicating whether host operation mode is supported or not., bitOffset: 0, bitWidth: 1, access: read-only}
+      NPORT: {description: "The Nmber of downstream ports supported by the host controller is (NPORT+1)", bitOffset: 1, bitWidth: 3, access: read-only}
+  HWDEVICE:
+    description: Device Hardware Parameters
+    addressOffset: 0xc
+    access: read-only
+    resetValue: 0x11
+    resetMask: 0xffffffff
+    fields:
+      DC: {description: Device Capable. Indicating whether device operation mode is supported or not., bitOffset: 0, bitWidth: 1, access: read-only}
+      DEVEP: {description: Device Endpoint Number, bitOffset: 1, bitWidth: 5, access: read-only}
+  HWTXBUF:
+    description: TX Buffer Hardware Parameters
+    addressOffset: 0x10
+    access: read-only
+    resetValue: 0x80080b08
+    resetMask: 0xffffffff
+    fields:
+      TXBURST: {description: Default burst size for memory to TX buffer transfer, bitOffset: 0, bitWidth: 8, access: read-only}
+      TXCHANADD: {description: "TX FIFO Buffer size is: (2^TXCHANADD) * 4 Bytes", bitOffset: 16, bitWidth: 8, access: read-only}
+  HWRXBUF:
+    description: RX Buffer Hardware Parameters
+    addressOffset: 0x14
+    access: read-only
+    resetValue: 0x808
+    resetMask: 0xffffffff
+    fields:
+      RXBURST: {description: Default burst size for memory to RX buffer transfer, bitOffset: 0, bitWidth: 8, access: read-only}
+      RXADD: {description: "Buffer total size for all receive endpoints is (2^RXADD)", bitOffset: 8, bitWidth: 8, access: read-only}
+  GPTIMER0LD:
+    description: "General Purpose Timer #0 Load"
+    addressOffset: 0x80
+    resetValue: 0x0
+    resetMask: 0xffffffff
+    fields:
+      GPTLD: {description: "General Purpose Timer Load Value These bit fields are loaded to GPTCNT bits when GPTRST bit is set '1b'", bitOffset: 0, bitWidth: 24, access: read-write}
+  GPTIMER0CTRL:
+    description: "General Purpose Timer #0 Controller"
+    addressOffset: 0x84
+    resetValue: 0x0
+    resetMask: 0xffffffff
+    fields:
+      GPTCNT: {description: General Purpose Timer Counter. This field is the count value of the countdown timer., bitOffset: 0, bitWidth: 24, access: read-write}
+      GPTMODE: {description: "General Purpose Timer Mode In one shot mode, the timer will count down to zero, generate an interrupt, and stop until the counter is reset by software; In repeat mode, the timer will count down to zero, generate an interrupt and automatically reload the counter value from GPTLD bits to start again", bitOffset: 24, bitWidth: 1, access: read-write}
+      GPTRST: {description: General Purpose Timer Reset, bitOffset: 30, bitWidth: 1, access: read-write}
+      GPTRUN: {description: General Purpose Timer Run GPTCNT bits are not effected when setting or clearing this bit., bitOffset: 31, bitWidth: 1, access: read-write}
+  GPTIMER1LD:
+    description: "General Purpose Timer #1 Load"
+    addressOffset: 0x88
+    resetValue: 0x0
+    resetMask: 0xffffffff
+    fields:
+      GPTLD: {description: "General Purpose Timer Load Value These bit fields are loaded to GPTCNT bits when GPTRST bit is set '1b'", bitOffset: 0, bitWidth: 24, access: read-write}
+  GPTIMER1CTRL:
+    description: "General Purpose Timer #1 Controller"
+    addressOffset: 0x8c
+    resetValue: 0x0
+    resetMask: 0xffffffff
+    fields:
+      GPTCNT: {description: General Purpose Timer Counter. This field is the count value of the countdown timer., bitOffset: 0, bitWidth: 24, access: read-write}
+      GPTMODE: {description: "General Purpose Timer Mode In one shot mode, the timer will count down to zero, generate an interrupt, and stop until the counter is reset by software", bitOffset: 24, bitWidth: 1, access: read-write}
+      GPTRST: {description: General Purpose Timer Reset, bitOffset: 30, bitWidth: 1, access: read-write}
+      GPTRUN: {description: General Purpose Timer Run GPTCNT bits are not effected when setting or clearing this bit., bitOffset: 31, bitWidth: 1, access: read-write}
+  SBUSCFG:
+    description: System Bus Config
+    addressOffset: 0x90
+    resetValue: 0x2
+    resetMask: 0xffffffff
+    fields:
+      AHBBRST: {description: AHB master interface Burst configuration These bits control AHB master transfer type sequence (or priority), bitOffset: 0, bitWidth: 3, access: read-write}
+  CAPLENGTH:
+    description: Capability Registers Length
+    addressOffset: 0x100
+    size: 8
+    access: read-only
+    resetValue: 0x40
+    resetMask: 0xff
+    fields:
+      CAPLENGTH: {description: These bits are used as an offset to add to register base to find the beginning of the Operational Register, bitOffset: 0, bitWidth: 8, access: read-only}
+  HCIVERSION:
+    description: Host Controller Interface Version
+    addressOffset: 0x102
+    size: 16
+    access: read-only
+    resetValue: 0x100
+    resetMask: 0xffff
+    fields:
+      HCIVERSION: {description: "Host Controller Interface Version Number Default value is '10h', which means EHCI rev1.0.", bitOffset: 0, bitWidth: 16, access: read-only}
+  HCSPARAMS:
+    description: Host Controller Structural Parameters
+    addressOffset: 0x104
+    access: read-only
+    resetValue: 0x10011
+    resetMask: 0xffffffff
+    fields:
+      N_PORTS: {description: Number of downstream ports, bitOffset: 0, bitWidth: 4, access: read-only}
+      PPC: {description: Port Power Control This field indicates whether the host controller implementation includes port power control, bitOffset: 4, bitWidth: 1, access: read-only}
+      N_PCC: {description: Number of Ports per Companion Controller This field indicates the number of ports supported per internal Companion Controller, bitOffset: 8, bitWidth: 4, access: read-only}
+      N_CC: {description: Number of Companion Controller (N_CC), bitOffset: 12, bitWidth: 4, access: read-only}
+      PI: {description: Port Indicators (P INDICATOR) This bit indicates whether the ports support port indicator control, bitOffset: 16, bitWidth: 1, access: read-only}
+      N_PTT: {description: Number of Ports per Transaction Translator (N_PTT), bitOffset: 20, bitWidth: 4, access: read-only}
+      N_TT: {description: Number of Transaction Translators (N_TT), bitOffset: 24, bitWidth: 4, access: read-only}
+  HCCPARAMS:
+    description: Host Controller Capability Parameters
+    addressOffset: 0x108
+    access: read-only
+    resetValue: 0x6
+    resetMask: 0xffffffff
+    fields:
+      ADC: {description: "64-bit Addressing Capability This bit is set '0b' in all controller core, no 64-bit addressing capability is supported", bitOffset: 0, bitWidth: 1, access: read-only}
+      PFL: {description: "Programmable Frame List Flag If this bit is set to zero, then the system software must use a frame list length of 1024 elements with this host controller", bitOffset: 1, bitWidth: 1, access: read-only}
+      ASP: {description: "Asynchronous Schedule Park Capability If this bit is set to a one, then the host controller supports the park feature for high-speed queue heads in the Asynchronous Schedule", bitOffset: 2, bitWidth: 1, access: read-only}
+      IST: {description: Isochronous Scheduling Threshold, bitOffset: 4, bitWidth: 4, access: read-only}
+      EECP: {description: EHCI Extended Capabilities Pointer, bitOffset: 8, bitWidth: 8, access: read-only}
+  DCIVERSION:
+    description: Device Controller Interface Version
+    addressOffset: 0x120
+    size: 16
+    access: read-only
+    resetValue: 0x1
+    resetMask: 0xffff
+    fields:
+      DCIVERSION: {description: "Device Controller Interface Version Number Default value is '01h', which means rev0.1.", bitOffset: 0, bitWidth: 16, access: read-only}
+  DCCPARAMS:
+    description: Device Controller Capability Parameters
+    addressOffset: 0x124
+    access: read-only
+    resetValue: 0x188
+    resetMask: 0xffffffff
+    fields:
+      DEN: {description: Device Endpoint Number This field indicates the number of endpoints built into the device controller, bitOffset: 0, bitWidth: 5, access: read-only}
+      DC: {description: "Device Capable When this bit is 1, this controller is capable of operating as a USB 2.0 device.", bitOffset: 7, bitWidth: 1, access: read-only}
+      HC: {description: "Host Capable When this bit is 1, this controller is capable of operating as an EHCI compatible USB 2", bitOffset: 8, bitWidth: 1, access: read-only}
+  USBCMD:
+    description: USB Command Register
+    addressOffset: 0x140
+    resetValue: 0x80000
+    resetMask: 0xffffffff
+    fields:
+      RS: {description: "Run/Stop (RS) - Read/Write", bitOffset: 0, bitWidth: 1, access: read-write}
+      RST: {description: "Controller Reset (RESET) - Read/Write", bitOffset: 1, bitWidth: 1, access: read-write}
+      FS_1: {description: See description at bit 15, bitOffset: 2, bitWidth: 2, access: read-write}
+      PSE: {description: Periodic Schedule Enable- Read/Write, bitOffset: 4, bitWidth: 1, access: read-write}
+      ASE: {description: "Asynchronous Schedule Enable - Read/Write", bitOffset: 5, bitWidth: 1, access: read-write}
+      IAA: {description: "Interrupt on Async Advance Doorbell - Read/Write", bitOffset: 6, bitWidth: 1, access: read-write}
+      ASP: {description: "Asynchronous Schedule Park Mode Count - Read/Write", bitOffset: 8, bitWidth: 2, access: read-write}
+      ASPE: {description: "Asynchronous Schedule Park Mode Enable - Read/Write", bitOffset: 11, bitWidth: 1, access: read-write}
+      SUTW: {description: "Setup TripWire - Read/Write", bitOffset: 13, bitWidth: 1, access: read-write}
+      ATDTW: {description: "Add dTD TripWire - Read/Write", bitOffset: 14, bitWidth: 1, access: read-write}
+      FS_2: {description: "Frame List Size - (Read/Write or Read Only)", bitOffset: 15, bitWidth: 1, access: read-write}
+      ITC: {description: "Interrupt Threshold Control -Read/Write", bitOffset: 16, bitWidth: 8, access: read-write}
+  USBSTS:
+    description: USB Status Register
+    addressOffset: 0x144
+    resetValue: 0x0
+    resetMask: 0xffffffff
+    fields:
+      UI: {description: "USB Interrupt (USBINT) - R/WC", bitOffset: 0, bitWidth: 1, access: read-write}
+      UEI: {description: "USB Error Interrupt (USBERRINT) - R/WC", bitOffset: 1, bitWidth: 1, access: read-write}
+      PCI: {description: "Port Change Detect - R/WC", bitOffset: 2, bitWidth: 1, access: read-write}
+      FRI: {description: "Frame List Rollover - R/WC", bitOffset: 3, bitWidth: 1, access: read-write}
+      SEI: {description: System Error- R/WC, bitOffset: 4, bitWidth: 1, access: read-write}
+      AAI: {description: "Interrupt on Async Advance - R/WC", bitOffset: 5, bitWidth: 1, access: read-write}
+      URI: {description: "USB Reset Received - R/WC", bitOffset: 6, bitWidth: 1, access: read-write}
+      SRI: {description: "SOF Received - R/WC", bitOffset: 7, bitWidth: 1, access: read-write}
+      SLI: {description: "DCSuspend - R/WC", bitOffset: 8, bitWidth: 1, access: read-write}
+      ULPII: {description: "ULPI Interrupt - R/WC", bitOffset: 10, bitWidth: 1, access: read-write}
+      HCH: {description: "HCHaIted - Read Only", bitOffset: 12, bitWidth: 1, access: read-write}
+      RCL: {description: "Reclamation - Read Only", bitOffset: 13, bitWidth: 1, access: read-write}
+      PS: {description: "Periodic Schedule Status - Read Only", bitOffset: 14, bitWidth: 1, access: read-write}
+      AS: {description: "Asynchronous Schedule Status - Read Only", bitOffset: 15, bitWidth: 1, access: read-write}
+      NAKI: {description: NAK Interrupt Bit--RO, bitOffset: 16, bitWidth: 1, access: read-only}
+      TI0: {description: General Purpose Timer Interrupt 0(GPTINT0)--R/WC, bitOffset: 24, bitWidth: 1, access: read-write}
+      TI1: {description: General Purpose Timer Interrupt 1(GPTINT1)--R/WC, bitOffset: 25, bitWidth: 1, access: read-write}
+  USBINTR:
+    description: Interrupt Enable Register
+    addressOffset: 0x148
+    resetValue: 0x0
+    resetMask: 0xffffffff
+    fields:
+      UE: {description: USB Interrupt Enable When this bit is one and the UI bit in n_USBSTS register is a one the controller will issue an interrupt, bitOffset: 0, bitWidth: 1, access: read-write}
+      UEE: {description: USB Error Interrupt Enable When this bit is one and the UEI bit in n_USBSTS register is a one the controller will issue an interrupt, bitOffset: 1, bitWidth: 1, access: read-write}
+      PCE: {description: Port Change Detect Interrupt Enable When this bit is one and the PCI bit in n_USBSTS register is a one the controller will issue an interrupt, bitOffset: 2, bitWidth: 1, access: read-write}
+      FRE: {description: Frame List Rollover Interrupt Enable When this bit is one and the FRI bit in n_USBSTS register is a one the controller will issue an interrupt, bitOffset: 3, bitWidth: 1, access: read-write}
+      SEE: {description: System Error Interrupt Enable When this bit is one and the SEI bit in n_USBSTS register is a one the controller will issue an interrupt, bitOffset: 4, bitWidth: 1, access: read-write}
+      AAE: {description: Async Advance Interrupt Enable When this bit is one and the AAI bit in n_USBSTS register is a one the controller will issue an interrupt, bitOffset: 5, bitWidth: 1, access: read-write}
+      URE: {description: USB Reset Interrupt Enable When this bit is one and the URI bit in n_USBSTS register is a one the controller will issue an interrupt, bitOffset: 6, bitWidth: 1, access: read-write}
+      SRE: {description: SOF Received Interrupt Enable When this bit is one and the SRI bit in n_USBSTS register is a one the controller will issue an interrupt, bitOffset: 7, bitWidth: 1, access: read-write}
+      SLE: {description: Sleep Interrupt Enable When this bit is one and the SLI bit in n_n_USBSTS register is a one the controller will issue an interrupt, bitOffset: 8, bitWidth: 1, access: read-write}
+      ULPIE: {description: ULPI Interrupt Enable When this bit is one and the UPLII bit in n_USBSTS register is a one the controller will issue an interrupt, bitOffset: 10, bitWidth: 1, access: read-write}
+      NAKE: {description: NAK Interrupt Enable When this bit is one and the NAKI bit in n_USBSTS register is a one the controller will issue an interrupt, bitOffset: 16, bitWidth: 1, access: read-write}
+      UAIE: {description: "USB Host Asynchronous Interrupt Enable When this bit is one, and the UAI bit in the n_USBSTS register is one, host controller will issue an interrupt at the next interrupt threshold", bitOffset: 18, bitWidth: 1, access: read-write}
+      UPIE: {description: "USB Host Periodic Interrupt Enable When this bit is one, and the UPI bit in the n_USBSTS register is one, host controller will issue an interrupt at the next interrupt threshold", bitOffset: 19, bitWidth: 1, access: read-write}
+      TIE0: {description: "General Purpose Timer #0 Interrupt Enable When this bit is one and the TI0 bit in n_USBSTS register is a one the controller will issue an interrupt", bitOffset: 24, bitWidth: 1, access: read-write}
+      TIE1: {description: "General Purpose Timer #1 Interrupt Enable When this bit is one and the TI1 bit in n_USBSTS register is a one the controller will issue an interrupt", bitOffset: 25, bitWidth: 1, access: read-write}
+  FRINDEX:
+    description: USB Frame Index
+    addressOffset: 0x14c
+    resetValue: 0x0
+    resetMask: 0xffffffff
+    fields:
+      FRINDEX: {description: Frame Index, bitOffset: 0, bitWidth: 14, access: read-write}
+  DEVICEADDR:
+    description: Device Address
+    alternateGroup: DEVICEADDR_PERIODICLISTBASE
+    addressOffset: 0x154
+    resetValue: 0x0
+    resetMask: 0xffffffff
+    fields:
+      USBADRA: {description: Device Address Advance, bitOffset: 24, bitWidth: 1, access: read-write}
+      USBADR: {description: Device Address. These bits correspond to the USB device address, bitOffset: 25, bitWidth: 7, access: read-write}
+  PERIODICLISTBASE:
+    description: Frame List Base Address
+    alternateGroup: DEVICEADDR_PERIODICLISTBASE
+    addressOffset: 0x154
+    resetValue: 0x0
+    resetMask: 0xffffffff
+    fields:
+      BASEADR: {description: Base Address (Low), bitOffset: 12, bitWidth: 20, access: read-write}
+  ASYNCLISTADDR:
+    description: Next Asynch. Address
+    alternateGroup: ASYNCLISTADDR_ENDPTLISTADDR
+    addressOffset: 0x158
+    resetValue: 0x0
+    resetMask: 0xffffffff
+    fields:
+      ASYBASE: {description: Link Pointer Low (LPL), bitOffset: 5, bitWidth: 27, access: read-write}
+  ENDPTLISTADDR:
+    description: Endpoint List Address
+    alternateGroup: ASYNCLISTADDR_ENDPTLISTADDR
+    addressOffset: 0x158
+    resetValue: 0x0
+    resetMask: 0xffffffff
+    fields:
+      EPBASE: {description: Endpoint List Pointer(Low), bitOffset: 11, bitWidth: 21, access: read-write}
+  BURSTSIZE:
+    description: Programmable Burst Size
+    addressOffset: 0x160
+    resetValue: 0x808
+    resetMask: 0xffffffff
+    fields:
+      RXPBURST: {description: Programmable RX Burst Size, bitOffset: 0, bitWidth: 8, access: read-write}
+      TXPBURST: {description: Programmable TX Burst Size, bitOffset: 8, bitWidth: 9, access: read-write}
+  TXFILLTUNING:
+    description: TX FIFO Fill Tuning
+    addressOffset: 0x164
+    resetValue: 0x0
+    resetMask: 0xffffffff
+    fields:
+      TXSCHOH: {description: Scheduler Overhead, bitOffset: 0, bitWidth: 8, access: read-write}
+      TXSCHHEALTH: {description: Scheduler Health Counter, bitOffset: 8, bitWidth: 5, access: read-write}
+      TXFIFOTHRES: {description: FIFO Burst Threshold, bitOffset: 16, bitWidth: 6, access: read-write}
+  ENDPTNAK:
+    description: Endpoint NAK
+    addressOffset: 0x178
+    resetValue: 0x0
+    resetMask: 0xffffffff
+    fields:
+      EPRN: {description: "RX Endpoint NAK - R/WC", bitOffset: 0, bitWidth: 8, access: read-write}
+      EPTN: {description: "TX Endpoint NAK - R/WC", bitOffset: 16, bitWidth: 8, access: read-write}
+  ENDPTNAKEN:
+    description: Endpoint NAK Enable
+    addressOffset: 0x17c
+    resetValue: 0x0
+    resetMask: 0xffffffff
+    fields:
+      EPRNE: {description: "RX Endpoint NAK Enable - R/W", bitOffset: 0, bitWidth: 8, access: read-write}
+      EPTNE: {description: "TX Endpoint NAK Enable - R/W", bitOffset: 16, bitWidth: 8, access: read-write}
+  CONFIGFLAG:
+    description: Configure Flag Register
+    addressOffset: 0x180
+    access: read-only
+    resetValue: 0x1
+    resetMask: 0xffffffff
+    fields:
+      CF: {description: Configure Flag Host software sets this bit as the last action in its process of configuring the Host Controller, bitOffset: 0, bitWidth: 1, access: read-only}
+  PORTSC1:
+    description: "Port Status & Control"
+    addressOffset: 0x184
+    resetValue: 0x10000000
+    resetMask: 0xffffffff
+    fields:
+      CCS: {description: Current Connect Status-Read Only, bitOffset: 0, bitWidth: 1, access: read-only}
+      CSC: {description: Connect Status Change-R/WC, bitOffset: 1, bitWidth: 1, access: read-write}
+      PE: {description: Port Enabled/Disabled-Read/Write, bitOffset: 2, bitWidth: 1, access: read-write}
+      PEC: {description: Port Enable/Disable Change-R/WC, bitOffset: 3, bitWidth: 1, access: read-write}
+      OCA: {description: Over-current Active-Read Only, bitOffset: 4, bitWidth: 1, access: read-only}
+      OCC: {description: Over-current Change-R/WC, bitOffset: 5, bitWidth: 1, access: read-write}
+      FPR: {description: "Force Port Resume -Read/Write", bitOffset: 6, bitWidth: 1, access: read-write}
+      SUSP: {description: "Suspend - Read/Write or Read Only", bitOffset: 7, bitWidth: 1, access: read-write}
+      PR: {description: "Port Reset - Read/Write or Read Only", bitOffset: 8, bitWidth: 1, access: read-write}
+      HSP: {description: "High-Speed Port - Read Only", bitOffset: 9, bitWidth: 1, access: read-only}
+      LS: {description: Line Status-Read Only, bitOffset: 10, bitWidth: 2, access: read-write}
+      PP: {description: Port Power (PP)-Read/Write or Read Only, bitOffset: 12, bitWidth: 1, access: read-write}
+      PO: {description: Port Owner-Read/Write, bitOffset: 13, bitWidth: 1, access: read-write}
+      PIC: {description: "Port Indicator Control - Read/Write", bitOffset: 14, bitWidth: 2, access: read-write}
+      PTC: {description: "Port Test Control - Read/Write", bitOffset: 16, bitWidth: 4, access: read-write}
+      WKCN: {description: "Wake on Connect Enable (WKCNNT_E) - Read/Write", bitOffset: 20, bitWidth: 1, access: read-write}
+      WKDC: {description: "Wake on Disconnect Enable (WKDSCNNT_E) - Read/Write", bitOffset: 21, bitWidth: 1, access: read-write}
+      WKOC: {description: "Wake on Over-current Enable (WKOC_E) - Read/Write", bitOffset: 22, bitWidth: 1, access: read-write}
+      PHCD: {description: "PHY Low Power Suspend - Clock Disable (PLPSCD) - Read/Write", bitOffset: 23, bitWidth: 1, access: read-write}
+      PFSC: {description: "Port Force Full Speed Connect - Read/Write", bitOffset: 24, bitWidth: 1, access: read-write}
+      PTS_2: {description: See description at bits 31-30, bitOffset: 25, bitWidth: 1, access: read-write}
+      PSPD: {description: "Port Speed - Read Only. This register field indicates the speed at which the port is operating.", bitOffset: 26, bitWidth: 2, access: read-write}
+      PTW: {description: Parallel Transceiver Width This bit has no effect if serial interface engine is used, bitOffset: 28, bitWidth: 1, access: read-write}
+      STS: {description: "Serial Transceiver Select 1 Serial Interface Engine is selected 0 Parallel Interface signals is selected Serial Interface Engine can be used in combination with UTMI+/ULPI physical interface to provide FS/LS signaling instead of the parallel interface signals", bitOffset: 29, bitWidth: 1, access: read-write}
+      PTS_1: {description: "All USB port interface modes are listed in this field description, but not all are supported", bitOffset: 30, bitWidth: 2, access: read-write}
+  OTGSC:
+    description: "On-The-Go Status & control"
+    addressOffset: 0x1a4
+    resetValue: 0x1120
+    resetMask: 0xffffffff
+    fields:
+      VD: {description: "VBUS_Discharge - Read/Write. Setting this bit causes VBus to discharge through a resistor.", bitOffset: 0, bitWidth: 1, access: read-write}
+      VC: {description: "VBUS Charge - Read/Write", bitOffset: 1, bitWidth: 1, access: read-write}
+      OT: {description: "OTG Termination - Read/Write", bitOffset: 3, bitWidth: 1, access: read-write}
+      DP: {description: "Data Pulsing - Read/Write", bitOffset: 4, bitWidth: 1, access: read-write}
+      IDPU: {description: "ID Pullup - Read/Write This bit provide control over the ID pull-up resistor; 0 = off, 1 = on [default]", bitOffset: 5, bitWidth: 1, access: read-write}
+      ID: {description: "USB ID - Read Only. 0 = A device, 1 = B device", bitOffset: 8, bitWidth: 1, access: read-only}
+      AVV: {description: "A VBus Valid - Read Only. Indicates VBus is above the A VBus valid threshold.", bitOffset: 9, bitWidth: 1, access: read-only}
+      ASV: {description: "A Session Valid - Read Only. Indicates VBus is above the A session valid threshold.", bitOffset: 10, bitWidth: 1, access: read-only}
+      BSV: {description: "B Session Valid - Read Only. Indicates VBus is above the B session valid threshold.", bitOffset: 11, bitWidth: 1, access: read-only}
+      BSE: {description: "B Session End - Read Only. Indicates VBus is below the B session end threshold.", bitOffset: 12, bitWidth: 1, access: read-only}
+      TOG_1MS: {description: "1 millisecond timer toggle - Read Only. This bit toggles once per millisecond.", bitOffset: 13, bitWidth: 1, access: read-only}
+      DPS: {description: "Data Bus Pulsing Status - Read Only", bitOffset: 14, bitWidth: 1, access: read-only}
+      IDIS: {description: "USB ID Interrupt Status - Read/Write", bitOffset: 16, bitWidth: 1, access: read-write}
+      AVVIS: {description: "A VBus Valid Interrupt Status - Read/Write to Clear", bitOffset: 17, bitWidth: 1, access: read-write}
+      ASVIS: {description: "A Session Valid Interrupt Status - Read/Write to Clear", bitOffset: 18, bitWidth: 1, access: read-write}
+      BSVIS: {description: "B Session Valid Interrupt Status - Read/Write to Clear", bitOffset: 19, bitWidth: 1, access: read-write}
+      BSEIS: {description: "B Session End Interrupt Status - Read/Write to Clear", bitOffset: 20, bitWidth: 1, access: read-write}
+      STATUS_1MS: {description: "1 millisecond timer Interrupt Status - Read/Write to Clear", bitOffset: 21, bitWidth: 1, access: read-write}
+      DPIS: {description: "Data Pulse Interrupt Status - Read/Write to Clear", bitOffset: 22, bitWidth: 1, access: read-write}
+      IDIE: {description: "USB ID Interrupt Enable - Read/Write. Setting this bit enables the USB ID interrupt.", bitOffset: 24, bitWidth: 1, access: read-write}
+      AVVIE: {description: "A VBus Valid Interrupt Enable - Read/Write. Setting this bit enables the A VBus valid interrupt.", bitOffset: 25, bitWidth: 1, access: read-write}
+      ASVIE: {description: "A Session Valid Interrupt Enable - Read/Write", bitOffset: 26, bitWidth: 1, access: read-write}
+      BSVIE: {description: "B Session Valid Interrupt Enable - Read/Write", bitOffset: 27, bitWidth: 1, access: read-write}
+      BSEIE: {description: "B Session End Interrupt Enable - Read/Write. Setting this bit enables the B session end interrupt.", bitOffset: 28, bitWidth: 1, access: read-write}
+      EN_1MS: {description: "1 millisecond timer Interrupt Enable - Read/Write", bitOffset: 29, bitWidth: 1, access: read-write}
+      DPIE: {description: Data Pulse Interrupt Enable, bitOffset: 30, bitWidth: 1, access: read-write}
+  USBMODE:
+    description: USB Device Mode
+    addressOffset: 0x1a8
+    resetValue: 0x5000
+    resetMask: 0xffffffff
+    fields:
+      CM: {description: "Controller Mode - R/WO", bitOffset: 0, bitWidth: 2, access: read-write}
+      ES: {description: "Endian Select - Read/Write", bitOffset: 2, bitWidth: 1, access: read-write}
+      SLOM: {description: Setup Lockout Mode, bitOffset: 3, bitWidth: 1, access: read-write}
+      SDIS: {description: Stream Disable Mode, bitOffset: 4, bitWidth: 1, access: read-write}
+  ENDPTSETUPSTAT:
+    description: Endpoint Setup Status
+    addressOffset: 0x1ac
+    resetValue: 0x0
+    resetMask: 0xffffffff
+    fields:
+      ENDPTSETUPSTAT: {description: Setup Endpoint Status, bitOffset: 0, bitWidth: 16, access: read-write}
+  ENDPTPRIME:
+    description: Endpoint Prime
+    addressOffset: 0x1b0
+    resetValue: 0x0
+    resetMask: 0xffffffff
+    fields:
+      PERB: {description: "Prime Endpoint Receive Buffer - R/WS", bitOffset: 0, bitWidth: 8, access: read-write}
+      PETB: {description: "Prime Endpoint Transmit Buffer - R/WS", bitOffset: 16, bitWidth: 8, access: read-write}
+  ENDPTFLUSH:
+    description: Endpoint Flush
+    addressOffset: 0x1b4
+    resetValue: 0x0
+    resetMask: 0xffffffff
+    fields:
+      FERB: {description: "Flush Endpoint Receive Buffer - R/WS", bitOffset: 0, bitWidth: 8, access: read-write}
+      FETB: {description: "Flush Endpoint Transmit Buffer - R/WS", bitOffset: 16, bitWidth: 8, access: read-write}
+  ENDPTSTAT:
+    description: Endpoint Status
+    addressOffset: 0x1b8
+    access: read-only
+    resetValue: 0x0
+    resetMask: 0xffffffff
+    fields:
+      ERBR: {description: "Endpoint Receive Buffer Ready -- Read Only", bitOffset: 0, bitWidth: 8, access: read-only}
+      ETBR: {description: "Endpoint Transmit Buffer Ready -- Read Only", bitOffset: 16, bitWidth: 8, access: read-only}
+  ENDPTCOMPLETE:
+    description: Endpoint Complete
+    addressOffset: 0x1bc
+    resetValue: 0x0
+    resetMask: 0xffffffff
+    fields:
+      ERCE: {description: "Endpoint Receive Complete Event - RW/C", bitOffset: 0, bitWidth: 8, access: read-write}
+      ETCE: {description: "Endpoint Transmit Complete Event - R/WC", bitOffset: 16, bitWidth: 8, access: read-write}
+  ENDPTCTRL0:
+    description: Endpoint Control0
+    addressOffset: 0x1c0
+    resetValue: 0x800080
+    resetMask: 0xffffffff
+    fields:
+      RXS: {description: "RX Endpoint Stall - Read/Write 0 End Point OK", bitOffset: 0, bitWidth: 1, access: read-write}
+      RXT: {description: "RX Endpoint Type - Read/Write 00 Control Endpoint0 is fixed as a Control End Point.", bitOffset: 2, bitWidth: 2, access: read-write}
+      RXE: {description: RX Endpoint Enable 1 Enabled Endpoint0 is always enabled., bitOffset: 7, bitWidth: 1, access: read-write}
+      TXS: {description: "TX Endpoint Stall - Read/Write 0 End Point OK [Default] 1 End Point Stalled Software can write a one to this bit to force the endpoint to return a STALL handshake to the Host", bitOffset: 16, bitWidth: 1, access: read-write}
+      TXT: {description: "TX Endpoint Type - Read/Write 00 - Control Endpoint0 is fixed as a Control End Point.", bitOffset: 18, bitWidth: 2, access: read-write}
+      TXE: {description: TX Endpoint Enable 1 Enabled Endpoint0 is always enabled., bitOffset: 23, bitWidth: 1, access: read-write}
+  ENDPTCTRL1:
+    description: Endpoint Control 1
+    addressOffset: 0x1c4
+    resetValue: 0x0
+    resetMask: 0xffffffff
+    fields:
+      RXS: {description: "RX Endpoint Stall - Read/Write 0 End Point OK", bitOffset: 0, bitWidth: 1, access: read-write}
+      RXD: {description: "RX Endpoint Data Sink - Read/Write 0 Dual Port Memory Buffer/DMA Engine [Default] Should always be written as zero", bitOffset: 1, bitWidth: 1, access: read-write}
+      RXT: {description: "RX Endpoint Type - Read/Write 00 Control 01 Isochronous 10 Bulk 11 Interrupt", bitOffset: 2, bitWidth: 2, access: read-write}
+      RXI: {description: "RX Data Toggle Inhibit 0 Disabled [Default] 1 Enabled This bit is only used for test and should always be written as zero", bitOffset: 5, bitWidth: 1, access: read-write}
+      RXR: {description: "RX Data Toggle Reset (WS) Write 1 - Reset PID Sequence Whenever a configuration event is received for this Endpoint, software must write a one to this bit in order to synchronize the data PID's between the host and device", bitOffset: 6, bitWidth: 1, access: read-write}
+      RXE: {description: "RX Endpoint Enable 0 Disabled [Default] 1 Enabled An Endpoint should be enabled only after it has been configured", bitOffset: 7, bitWidth: 1, access: read-write}
+      TXS: {description: "TX Endpoint Stall - Read/Write 0 End Point OK 1 End Point Stalled This bit will be cleared automatically upon receipt of a SETUP request if this Endpoint is configured as a Control Endpoint and this bit will continue to be cleared by hardware until the associated ENDPTSETUPSTAT bit is cleared", bitOffset: 16, bitWidth: 1, access: read-write}
+      TXD: {description: "TX Endpoint Data Source - Read/Write 0 Dual Port Memory Buffer/DMA Engine [DEFAULT] Should always be written as 0", bitOffset: 17, bitWidth: 1, access: read-write}
+      TXT: {description: "TX Endpoint Type - Read/Write 00 Control 01 Isochronous 10 Bulk 11 Interrupt", bitOffset: 18, bitWidth: 2, access: read-write}
+      TXI: {description: TX Data Toggle Inhibit 0 PID Sequencing Enabled, bitOffset: 21, bitWidth: 1, access: read-write}
+      TXR: {description: "TX Data Toggle Reset (WS) Write 1 - Reset PID Sequence Whenever a configuration event is received for this Endpoint, software must write a one to this bit in order to synchronize the data PID's between the Host and device", bitOffset: 22, bitWidth: 1, access: read-write}
+      TXE: {description: "TX Endpoint Enable 0 Disabled [Default] 1 Enabled An Endpoint should be enabled only after it has been configured", bitOffset: 23, bitWidth: 1, access: read-write}
+  ENDPTCTRL2:
+    description: Endpoint Control 2
+    addressOffset: 0x1c8
+    resetValue: 0x0
+    resetMask: 0xffffffff
+    fields:
+      RXS: {description: "RX Endpoint Stall - Read/Write 0 End Point OK", bitOffset: 0, bitWidth: 1, access: read-write}
+      RXD: {description: "RX Endpoint Data Sink - Read/Write 0 Dual Port Memory Buffer/DMA Engine [Default] Should always be written as zero", bitOffset: 1, bitWidth: 1, access: read-write}
+      RXT: {description: "RX Endpoint Type - Read/Write 00 Control 01 Isochronous 10 Bulk 11 Interrupt", bitOffset: 2, bitWidth: 2, access: read-write}
+      RXI: {description: "RX Data Toggle Inhibit 0 Disabled [Default] 1 Enabled This bit is only used for test and should always be written as zero", bitOffset: 5, bitWidth: 1, access: read-write}
+      RXR: {description: "RX Data Toggle Reset (WS) Write 1 - Reset PID Sequence Whenever a configuration event is received for this Endpoint, software must write a one to this bit in order to synchronize the data PID's between the host and device", bitOffset: 6, bitWidth: 1, access: read-write}
+      RXE: {description: "RX Endpoint Enable 0 Disabled [Default] 1 Enabled An Endpoint should be enabled only after it has been configured", bitOffset: 7, bitWidth: 1, access: read-write}
+      TXS: {description: "TX Endpoint Stall - Read/Write 0 End Point OK 1 End Point Stalled This bit will be cleared automatically upon receipt of a SETUP request if this Endpoint is configured as a Control Endpoint and this bit will continue to be cleared by hardware until the associated ENDPTSETUPSTAT bit is cleared", bitOffset: 16, bitWidth: 1, access: read-write}
+      TXD: {description: "TX Endpoint Data Source - Read/Write 0 Dual Port Memory Buffer/DMA Engine [DEFAULT] Should always be written as 0", bitOffset: 17, bitWidth: 1, access: read-write}
+      TXT: {description: "TX Endpoint Type - Read/Write 00 Control 01 Isochronous 10 Bulk 11 Interrupt", bitOffset: 18, bitWidth: 2, access: read-write}
+      TXI: {description: TX Data Toggle Inhibit 0 PID Sequencing Enabled, bitOffset: 21, bitWidth: 1, access: read-write}
+      TXR: {description: "TX Data Toggle Reset (WS) Write 1 - Reset PID Sequence Whenever a configuration event is received for this Endpoint, software must write a one to this bit in order to synchronize the data PID's between the Host and device", bitOffset: 22, bitWidth: 1, access: read-write}
+      TXE: {description: "TX Endpoint Enable 0 Disabled [Default] 1 Enabled An Endpoint should be enabled only after it has been configured", bitOffset: 23, bitWidth: 1, access: read-write}
+  ENDPTCTRL3:
+    description: Endpoint Control 3
+    addressOffset: 0x1cc
+    resetValue: 0x0
+    resetMask: 0xffffffff
+    fields:
+      RXS: {description: "RX Endpoint Stall - Read/Write 0 End Point OK", bitOffset: 0, bitWidth: 1, access: read-write}
+      RXD: {description: "RX Endpoint Data Sink - Read/Write 0 Dual Port Memory Buffer/DMA Engine [Default] Should always be written as zero", bitOffset: 1, bitWidth: 1, access: read-write}
+      RXT: {description: "RX Endpoint Type - Read/Write 00 Control 01 Isochronous 10 Bulk 11 Interrupt", bitOffset: 2, bitWidth: 2, access: read-write}
+      RXI: {description: "RX Data Toggle Inhibit 0 Disabled [Default] 1 Enabled This bit is only used for test and should always be written as zero", bitOffset: 5, bitWidth: 1, access: read-write}
+      RXR: {description: "RX Data Toggle Reset (WS) Write 1 - Reset PID Sequence Whenever a configuration event is received for this Endpoint, software must write a one to this bit in order to synchronize the data PID's between the host and device", bitOffset: 6, bitWidth: 1, access: read-write}
+      RXE: {description: "RX Endpoint Enable 0 Disabled [Default] 1 Enabled An Endpoint should be enabled only after it has been configured", bitOffset: 7, bitWidth: 1, access: read-write}
+      TXS: {description: "TX Endpoint Stall - Read/Write 0 End Point OK 1 End Point Stalled This bit will be cleared automatically upon receipt of a SETUP request if this Endpoint is configured as a Control Endpoint and this bit will continue to be cleared by hardware until the associated ENDPTSETUPSTAT bit is cleared", bitOffset: 16, bitWidth: 1, access: read-write}
+      TXD: {description: "TX Endpoint Data Source - Read/Write 0 Dual Port Memory Buffer/DMA Engine [DEFAULT] Should always be written as 0", bitOffset: 17, bitWidth: 1, access: read-write}
+      TXT: {description: "TX Endpoint Type - Read/Write 00 Control 01 Isochronous 10 Bulk 11 Interrupt", bitOffset: 18, bitWidth: 2, access: read-write}
+      TXI: {description: TX Data Toggle Inhibit 0 PID Sequencing Enabled, bitOffset: 21, bitWidth: 1, access: read-write}
+      TXR: {description: "TX Data Toggle Reset (WS) Write 1 - Reset PID Sequence Whenever a configuration event is received for this Endpoint, software must write a one to this bit in order to synchronize the data PID's between the Host and device", bitOffset: 22, bitWidth: 1, access: read-write}
+      TXE: {description: "TX Endpoint Enable 0 Disabled [Default] 1 Enabled An Endpoint should be enabled only after it has been configured", bitOffset: 23, bitWidth: 1, access: read-write}
+  ENDPTCTRL4:
+    description: Endpoint Control 4
+    addressOffset: 0x1d0
+    resetValue: 0x0
+    resetMask: 0xffffffff
+    fields:
+      RXS: {description: "RX Endpoint Stall - Read/Write 0 End Point OK", bitOffset: 0, bitWidth: 1, access: read-write}
+      RXD: {description: "RX Endpoint Data Sink - Read/Write 0 Dual Port Memory Buffer/DMA Engine [Default] Should always be written as zero", bitOffset: 1, bitWidth: 1, access: read-write}
+      RXT: {description: "RX Endpoint Type - Read/Write 00 Control 01 Isochronous 10 Bulk 11 Interrupt", bitOffset: 2, bitWidth: 2, access: read-write}
+      RXI: {description: "RX Data Toggle Inhibit 0 Disabled [Default] 1 Enabled This bit is only used for test and should always be written as zero", bitOffset: 5, bitWidth: 1, access: read-write}
+      RXR: {description: "RX Data Toggle Reset (WS) Write 1 - Reset PID Sequence Whenever a configuration event is received for this Endpoint, software must write a one to this bit in order to synchronize the data PID's between the host and device", bitOffset: 6, bitWidth: 1, access: read-write}
+      RXE: {description: "RX Endpoint Enable 0 Disabled [Default] 1 Enabled An Endpoint should be enabled only after it has been configured", bitOffset: 7, bitWidth: 1, access: read-write}
+      TXS: {description: "TX Endpoint Stall - Read/Write 0 End Point OK 1 End Point Stalled This bit will be cleared automatically upon receipt of a SETUP request if this Endpoint is configured as a Control Endpoint and this bit will continue to be cleared by hardware until the associated ENDPTSETUPSTAT bit is cleared", bitOffset: 16, bitWidth: 1, access: read-write}
+      TXD: {description: "TX Endpoint Data Source - Read/Write 0 Dual Port Memory Buffer/DMA Engine [DEFAULT] Should always be written as 0", bitOffset: 17, bitWidth: 1, access: read-write}
+      TXT: {description: "TX Endpoint Type - Read/Write 00 Control 01 Isochronous 10 Bulk 11 Interrupt", bitOffset: 18, bitWidth: 2, access: read-write}
+      TXI: {description: TX Data Toggle Inhibit 0 PID Sequencing Enabled, bitOffset: 21, bitWidth: 1, access: read-write}
+      TXR: {description: "TX Data Toggle Reset (WS) Write 1 - Reset PID Sequence Whenever a configuration event is received for this Endpoint, software must write a one to this bit in order to synchronize the data PID's between the Host and device", bitOffset: 22, bitWidth: 1, access: read-write}
+      TXE: {description: "TX Endpoint Enable 0 Disabled [Default] 1 Enabled An Endpoint should be enabled only after it has been configured", bitOffset: 23, bitWidth: 1, access: read-write}
+  ENDPTCTRL5:
+    description: Endpoint Control 5
+    addressOffset: 0x1d4
+    resetValue: 0x0
+    resetMask: 0xffffffff
+    fields:
+      RXS: {description: "RX Endpoint Stall - Read/Write 0 End Point OK", bitOffset: 0, bitWidth: 1, access: read-write}
+      RXD: {description: "RX Endpoint Data Sink - Read/Write 0 Dual Port Memory Buffer/DMA Engine [Default] Should always be written as zero", bitOffset: 1, bitWidth: 1, access: read-write}
+      RXT: {description: "RX Endpoint Type - Read/Write 00 Control 01 Isochronous 10 Bulk 11 Interrupt", bitOffset: 2, bitWidth: 2, access: read-write}
+      RXI: {description: "RX Data Toggle Inhibit 0 Disabled [Default] 1 Enabled This bit is only used for test and should always be written as zero", bitOffset: 5, bitWidth: 1, access: read-write}
+      RXR: {description: "RX Data Toggle Reset (WS) Write 1 - Reset PID Sequence Whenever a configuration event is received for this Endpoint, software must write a one to this bit in order to synchronize the data PID's between the host and device", bitOffset: 6, bitWidth: 1, access: read-write}
+      RXE: {description: "RX Endpoint Enable 0 Disabled [Default] 1 Enabled An Endpoint should be enabled only after it has been configured", bitOffset: 7, bitWidth: 1, access: read-write}
+      TXS: {description: "TX Endpoint Stall - Read/Write 0 End Point OK 1 End Point Stalled This bit will be cleared automatically upon receipt of a SETUP request if this Endpoint is configured as a Control Endpoint and this bit will continue to be cleared by hardware until the associated ENDPTSETUPSTAT bit is cleared", bitOffset: 16, bitWidth: 1, access: read-write}
+      TXD: {description: "TX Endpoint Data Source - Read/Write 0 Dual Port Memory Buffer/DMA Engine [DEFAULT] Should always be written as 0", bitOffset: 17, bitWidth: 1, access: read-write}
+      TXT: {description: "TX Endpoint Type - Read/Write 00 Control 01 Isochronous 10 Bulk 11 Interrupt", bitOffset: 18, bitWidth: 2, access: read-write}
+      TXI: {description: TX Data Toggle Inhibit 0 PID Sequencing Enabled, bitOffset: 21, bitWidth: 1, access: read-write}
+      TXR: {description: "TX Data Toggle Reset (WS) Write 1 - Reset PID Sequence Whenever a configuration event is received for this Endpoint, software must write a one to this bit in order to synchronize the data PID's between the Host and device", bitOffset: 22, bitWidth: 1, access: read-write}
+      TXE: {description: "TX Endpoint Enable 0 Disabled [Default] 1 Enabled An Endpoint should be enabled only after it has been configured", bitOffset: 23, bitWidth: 1, access: read-write}
+  ENDPTCTRL6:
+    description: Endpoint Control 6
+    addressOffset: 0x1d8
+    resetValue: 0x0
+    resetMask: 0xffffffff
+    fields:
+      RXS: {description: "RX Endpoint Stall - Read/Write 0 End Point OK", bitOffset: 0, bitWidth: 1, access: read-write}
+      RXD: {description: "RX Endpoint Data Sink - Read/Write 0 Dual Port Memory Buffer/DMA Engine [Default] Should always be written as zero", bitOffset: 1, bitWidth: 1, access: read-write}
+      RXT: {description: "RX Endpoint Type - Read/Write 00 Control 01 Isochronous 10 Bulk 11 Interrupt", bitOffset: 2, bitWidth: 2, access: read-write}
+      RXI: {description: "RX Data Toggle Inhibit 0 Disabled [Default] 1 Enabled This bit is only used for test and should always be written as zero", bitOffset: 5, bitWidth: 1, access: read-write}
+      RXR: {description: "RX Data Toggle Reset (WS) Write 1 - Reset PID Sequence Whenever a configuration event is received for this Endpoint, software must write a one to this bit in order to synchronize the data PID's between the host and device", bitOffset: 6, bitWidth: 1, access: read-write}
+      RXE: {description: "RX Endpoint Enable 0 Disabled [Default] 1 Enabled An Endpoint should be enabled only after it has been configured", bitOffset: 7, bitWidth: 1, access: read-write}
+      TXS: {description: "TX Endpoint Stall - Read/Write 0 End Point OK 1 End Point Stalled This bit will be cleared automatically upon receipt of a SETUP request if this Endpoint is configured as a Control Endpoint and this bit will continue to be cleared by hardware until the associated ENDPTSETUPSTAT bit is cleared", bitOffset: 16, bitWidth: 1, access: read-write}
+      TXD: {description: "TX Endpoint Data Source - Read/Write 0 Dual Port Memory Buffer/DMA Engine [DEFAULT] Should always be written as 0", bitOffset: 17, bitWidth: 1, access: read-write}
+      TXT: {description: "TX Endpoint Type - Read/Write 00 Control 01 Isochronous 10 Bulk 11 Interrupt", bitOffset: 18, bitWidth: 2, access: read-write}
+      TXI: {description: TX Data Toggle Inhibit 0 PID Sequencing Enabled, bitOffset: 21, bitWidth: 1, access: read-write}
+      TXR: {description: "TX Data Toggle Reset (WS) Write 1 - Reset PID Sequence Whenever a configuration event is received for this Endpoint, software must write a one to this bit in order to synchronize the data PID's between the Host and device", bitOffset: 22, bitWidth: 1, access: read-write}
+      TXE: {description: "TX Endpoint Enable 0 Disabled [Default] 1 Enabled An Endpoint should be enabled only after it has been configured", bitOffset: 23, bitWidth: 1, access: read-write}
+  ENDPTCTRL7:
+    description: Endpoint Control 7
+    addressOffset: 0x1dc
+    resetValue: 0x0
+    resetMask: 0xffffffff
+    fields:
+      RXS: {description: "RX Endpoint Stall - Read/Write 0 End Point OK", bitOffset: 0, bitWidth: 1, access: read-write}
+      RXD: {description: "RX Endpoint Data Sink - Read/Write 0 Dual Port Memory Buffer/DMA Engine [Default] Should always be written as zero", bitOffset: 1, bitWidth: 1, access: read-write}
+      RXT: {description: "RX Endpoint Type - Read/Write 00 Control 01 Isochronous 10 Bulk 11 Interrupt", bitOffset: 2, bitWidth: 2, access: read-write}
+      RXI: {description: "RX Data Toggle Inhibit 0 Disabled [Default] 1 Enabled This bit is only used for test and should always be written as zero", bitOffset: 5, bitWidth: 1, access: read-write}
+      RXR: {description: "RX Data Toggle Reset (WS) Write 1 - Reset PID Sequence Whenever a configuration event is received for this Endpoint, software must write a one to this bit in order to synchronize the data PID's between the host and device", bitOffset: 6, bitWidth: 1, access: read-write}
+      RXE: {description: "RX Endpoint Enable 0 Disabled [Default] 1 Enabled An Endpoint should be enabled only after it has been configured", bitOffset: 7, bitWidth: 1, access: read-write}
+      TXS: {description: "TX Endpoint Stall - Read/Write 0 End Point OK 1 End Point Stalled This bit will be cleared automatically upon receipt of a SETUP request if this Endpoint is configured as a Control Endpoint and this bit will continue to be cleared by hardware until the associated ENDPTSETUPSTAT bit is cleared", bitOffset: 16, bitWidth: 1, access: read-write}
+      TXD: {description: "TX Endpoint Data Source - Read/Write 0 Dual Port Memory Buffer/DMA Engine [DEFAULT] Should always be written as 0", bitOffset: 17, bitWidth: 1, access: read-write}
+      TXT: {description: "TX Endpoint Type - Read/Write 00 Control 01 Isochronous 10 Bulk 11 Interrupt", bitOffset: 18, bitWidth: 2, access: read-write}
+      TXI: {description: TX Data Toggle Inhibit 0 PID Sequencing Enabled, bitOffset: 21, bitWidth: 1, access: read-write}
+      TXR: {description: "TX Data Toggle Reset (WS) Write 1 - Reset PID Sequence Whenever a configuration event is received for this Endpoint, software must write a one to this bit in order to synchronize the data PID's between the Host and device", bitOffset: 22, bitWidth: 1, access: read-write}
+      TXE: {description: "TX Endpoint Enable 0 Disabled [Default] 1 Enabled An Endpoint should be enabled only after it has been configured", bitOffset: 23, bitWidth: 1, access: read-write}
+HWGENERAL:
+  PHYW:
+    PHYW_0: [0, "8 bit wide data bus Software non-programmable"]
+    PHYW_1: [1, "16 bit wide data bus Software non-programmable"]
+    PHYW_2: [2, Reset to 8 bit wide data bus Software programmable]
+    PHYW_3: [3, Reset to 16 bit wide data bus Software programmable]
+  PHYM:
+    PHYM_0: [0, "UTMI/UMTI+"]
+    PHYM_1: [1, ULPI DDR]
+    PHYM_2: [2, ULPI]
+    PHYM_3: [3, Serial Only]
+    PHYM_4: [4, "Software programmable - reset to UTMI/UTMI+"]
+    PHYM_5: [5, "Software programmable - reset to ULPI DDR"]
+    PHYM_6: [6, "Software programmable - reset to ULPI"]
+    PHYM_7: [7, "Software programmable - reset to Serial"]
+  SM:
+    SM_0: [0, "No Serial Engine, always use parallel signalling."]
+    SM_1: [1, "Serial Engine present, always use serial signalling for FS/LS."]
+    SM_2: [2, "Software programmable - Reset to use parallel signalling for FS/LS"]
+    SM_3: [3, "Software programmable - Reset to use serial signalling for FS/LS"]
+HWHOST:
+  HC:
+    HC_0: [0, Not supported]
+    HC_1: [1, Supported]
+HWDEVICE:
+  DC:
+    DC_0: [0, Not supported]
+    DC_1: [1, Supported]
+GPTIMER0CTRL:
+  GPTMODE:
+    GPTMODE_0: [0, One Shot Mode]
+    GPTMODE_1: [1, Repeat Mode]
+  GPTRST:
+    GPTRST_0: [0, No action]
+    GPTRST_1: [1, Load counter value from GPTLD bits in n_GPTIMER0LD]
+  GPTRUN:
+    GPTRUN_0: [0, Stop counting]
+    GPTRUN_1: [1, Run]
+GPTIMER1CTRL:
+  GPTMODE:
+    GPTMODE_0: [0, One Shot Mode]
+    GPTMODE_1: [1, Repeat Mode]
+  GPTRST:
+    GPTRST_0: [0, No action]
+    GPTRST_1: [1, Load counter value from GPTLD bits in USB_n_GPTIMER0LD]
+  GPTRUN:
+    GPTRUN_0: [0, Stop counting]
+    GPTRUN_1: [1, Run]
+SBUSCFG:
+  AHBBRST:
+    AHBBRST_0: [0, Incremental burst of unspecified length only]
+    AHBBRST_1: [1, "INCR4 burst, then single transfer"]
+    AHBBRST_2: [2, "INCR8 burst, INCR4 burst, then single transfer"]
+    AHBBRST_3: [3, "INCR16 burst, INCR8 burst, INCR4 burst, then single transfer"]
+    AHBBRST_5: [5, "INCR4 burst, then incremental burst of unspecified length"]
+    AHBBRST_6: [6, "INCR8 burst, INCR4 burst, then incremental burst of unspecified length"]
+    AHBBRST_7: [7, "INCR16 burst, INCR8 burst, INCR4 burst, then incremental burst of unspecified length"]
+HCSPARAMS:
+  N_CC:
+    N_CC_0: [0, There is no internal Companion Controller and port-ownership hand-off is not supported.]
+    N_CC_1: [1, There are internal companion controller(s) and port-ownership hand-offs is supported.]
+USBCMD:
+  PSE:
+    PSE_0: [0, Do not process the Periodic Schedule]
+    PSE_1: [1, Use the PERIODICLISTBASE register to access the Periodic Schedule.]
+  ASE:
+    ASE_0: [0, Do not process the Asynchronous Schedule.]
+    ASE_1: [1, Use the ASYNCLISTADDR register to access the Asynchronous Schedule.]
+  FS_2:
+    FS_2_0: [0, "1024 elements (4096 bytes) Default value"]
+    FS_2_1: [1, "512 elements (2048 bytes)"]
+  ITC:
+    ITC_0: [0, Immediate (no threshold)]
+    ITC_1: [1, "1 micro-frame"]
+    ITC_2: [2, "2 micro-frames"]
+    ITC_4: [4, "4 micro-frames"]
+    ITC_8: [8, "8 micro-frames"]
+    ITC_16: [16, "16 micro-frames"]
+    ITC_32: [32, "32 micro-frames"]
+    ITC_64: [64, "64 micro-frames"]
+FRINDEX:
+  FRINDEX:
+    FRINDEX_0: [0, "(1024) 12"]
+    FRINDEX_1: [1, "(512) 11"]
+    FRINDEX_2: [2, "(256) 10"]
+    FRINDEX_3: [3, "(128) 9"]
+    FRINDEX_4: [4, "(64) 8"]
+    FRINDEX_5: [5, "(32) 7"]
+    FRINDEX_6: [6, "(16) 6"]
+    FRINDEX_7: [7, "(8) 5"]
+CONFIGFLAG:
+  CF:
+    CF_0: [0, Port routing control logic default-routes each port to an implementation dependent classic host controller.]
+    CF_1: [1, Port routing control logic default-routes all ports to this host controller.]
+PORTSC1:
+  OCA:
+    OCA_0: [0, This port does not have an over-current condition.]
+    OCA_1: [1, This port currently has an over-current condition]
+  LS:
+    LS_0: [0, SE0]
+    LS_1: [1, K-state]
+    LS_2: [2, J-state]
+    LS_3: [3, Undefined]
+  PIC:
+    PIC_0: [0, Port indicators are off]
+    PIC_1: [1, Amber]
+    PIC_2: [2, Green]
+    PIC_3: [3, Undefined]
+  PTC:
+    PTC_0: [0, TEST_MODE_DISABLE]
+    PTC_1: [1, J_STATE]
+    PTC_2: [2, K_STATE]
+    PTC_3: [3, "SE0 (host) / NAK (device)"]
+    PTC_4: [4, Packet]
+    PTC_5: [5, FORCE_ENABLE_HS]
+    PTC_6: [6, FORCE_ENABLE_FS]
+    PTC_7: [7, FORCE_ENABLE_LS]
+  PHCD:
+    PHCD_0: [0, Enable PHY clock]
+    PHCD_1: [1, Disable PHY clock]
+  PFSC:
+    PFSC_0: [0, Normal operation]
+    PFSC_1: [1, Forced to full speed]
+  PSPD:
+    PSPD_0: [0, Full Speed]
+    PSPD_1: [1, Low Speed]
+    PSPD_2: [2, High Speed]
+    PSPD_3: [3, Undefined]
+  PTW:
+    PTW_0: [0, "Select the 8-bit UTMI interface [60MHz]"]
+    PTW_1: [1, "Select the 16-bit UTMI interface [30MHz]"]
+USBMODE:
+  CM:
+    CM_0: [0, "Idle [Default for combination host/device]"]
+    CM_2: [2, "Device Controller [Default for device only controller]"]
+    CM_3: [3, "Host Controller [Default for host only controller]"]
+  ES:
+    ES_0: [0, "Little Endian [Default]"]
+    ES_1: [1, Big Endian]
+  SLOM:
+    SLOM_0: [0, "Setup Lockouts On (default);"]
+    SLOM_1: [1, "Setup Lockouts Off (DCD requires use of Setup Data Buffer Tripwire in USBCMDUSB Command Register ."]

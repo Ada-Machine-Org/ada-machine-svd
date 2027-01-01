@@ -1,0 +1,199 @@
+# SPDX-License-Identifier: BSD-3-Clause
+# Made by tools/import_svd.py. Do not edit: corrections go into patches/.
+_add:
+  C1:
+    description: MCG Control 1 Register
+    addressOffset: 0x0
+    size: 8
+    resetValue: 0x4
+    resetMask: 0xff
+    fields:
+      IREFSTEN: {description: Internal Reference Stop Enable, bitOffset: 0, bitWidth: 1, access: read-write}
+      IRCLKEN: {description: Internal Reference Clock Enable, bitOffset: 1, bitWidth: 1, access: read-write}
+      IREFS: {description: Internal Reference Select, bitOffset: 2, bitWidth: 1, access: read-write}
+      FRDIV: {description: FLL External Reference Divider, bitOffset: 3, bitWidth: 3, access: read-write}
+      CLKS: {description: Clock Source Select, bitOffset: 6, bitWidth: 2, access: read-write}
+  C5:
+    description: MCG Control 5 Register
+    addressOffset: 0x4
+    size: 8
+    resetValue: 0x0
+    resetMask: 0xff
+    fields:
+      PRDIV: {description: PLL External Reference Divider, bitOffset: 0, bitWidth: 3, access: read-write}
+      PLLSTEN: {description: PLL Stop Enable, bitOffset: 5, bitWidth: 1, access: read-write}
+      PLLCLKEN: {description: PLL Clock Enable, bitOffset: 6, bitWidth: 1, access: read-write}
+  C6:
+    description: MCG Control 6 Register
+    addressOffset: 0x5
+    size: 8
+    resetValue: 0x0
+    resetMask: 0xff
+    fields:
+      VDIV: {description: VCO Divider, bitOffset: 0, bitWidth: 5, access: read-write}
+      CME0: {description: Clock Monitor Enable, bitOffset: 5, bitWidth: 1, access: read-write}
+      PLLS: {description: PLL Select, bitOffset: 6, bitWidth: 1, access: read-write}
+      LOLIE0: {description: Loss of Lock Interrrupt Enable, bitOffset: 7, bitWidth: 1, access: read-write}
+  S:
+    description: MCG Status Register
+    addressOffset: 0x6
+    size: 8
+    resetValue: 0x10
+    resetMask: 0xff
+    fields:
+      IRCST: {description: Internal Reference Clock Status, bitOffset: 0, bitWidth: 1, access: read-only}
+      OSCINIT0: {description: OSC Initialization, bitOffset: 1, bitWidth: 1, access: read-only}
+      CLKST: {description: Clock Mode Status, bitOffset: 2, bitWidth: 2, access: read-only}
+      IREFST: {description: Internal Reference Status, bitOffset: 4, bitWidth: 1, access: read-only}
+      PLLST: {description: PLL Select Status, bitOffset: 5, bitWidth: 1, access: read-only}
+      LOCK0: {description: Lock Status, bitOffset: 6, bitWidth: 1, access: read-only}
+      LOLS0: {description: Loss of Lock Status, bitOffset: 7, bitWidth: 1, access: read-write}
+  C9:
+    description: MCG Control 9 Register
+    addressOffset: 0xe
+    size: 8
+    resetValue: 0x10
+    resetMask: 0xff
+    fields:
+      EXT_PLL_LOCS: {description: External PLL Loss of Clock Status, bitOffset: 0, bitWidth: 1, access: read-write}
+      PLL_LOCRE: {description: MCG External PLL Loss of Clock Reset Enable, bitOffset: 4, bitWidth: 1, access: read-write}
+      PLL_CME: {description: MCG External PLL Clock Monitor Enable, bitOffset: 5, bitWidth: 1, access: read-write}
+  C11:
+    description: MCG Control 11 Register
+    addressOffset: 0x10
+    size: 8
+    resetValue: 0x0
+    resetMask: 0xff
+    fields:
+      PLLCS: {description: PLL Clock Select, bitOffset: 4, bitWidth: 1, access: read-write}
+  S2:
+    description: MCG Status 2 Register
+    addressOffset: 0x12
+    size: 8
+    access: read-only
+    resetValue: 0x0
+    resetMask: 0xff
+    fields:
+      PLLCST: {description: PLL Clock Select Status, bitOffset: 4, bitWidth: 1, access: read-only}
+C1:
+  IREFSTEN:
+    V0: [0, Internal reference clock is disabled in Stop mode.]
+    V1: [1, "Internal reference clock is enabled in Stop mode if IRCLKEN is set or if MCG is in FEI, FBI, or BLPI modes before entering Stop mode."]
+  IRCLKEN:
+    V0: [0, MCGIRCLK inactive.]
+    V1: [1, MCGIRCLK active.]
+  IREFS:
+    V0: [0, External reference clock is selected.]
+    V1: [1, The slow internal reference clock is selected.]
+  FRDIV:
+    V000: [0, "If RANGE = 0 or OSCSEL=1 , Divide Factor is 1; for all other RANGE values, Divide Factor is 32."]
+    V001: [1, "If RANGE = 0 or OSCSEL=1 , Divide Factor is 2; for all other RANGE values, Divide Factor is 64."]
+    V010: [2, "If RANGE = 0 or OSCSEL=1 , Divide Factor is 4; for all other RANGE values, Divide Factor is 128."]
+    V011: [3, "If RANGE = 0 or OSCSEL=1 , Divide Factor is 8; for all other RANGE values, Divide Factor is 256."]
+    V100: [4, "If RANGE = 0 or OSCSEL=1 , Divide Factor is 16; for all other RANGE values, Divide Factor is 512."]
+    V101: [5, "If RANGE = 0 or OSCSEL=1 , Divide Factor is 32; for all other RANGE values, Divide Factor is 1024."]
+    V110: [6, "If RANGE = 0 or OSCSEL=1 , Divide Factor is 64; for all other RANGE values, Divide Factor is 1280 ."]
+    V111: [7, "If RANGE = 0 or OSCSEL=1 , Divide Factor is 128; for all other RANGE values, Divide Factor is 1536 ."]
+  CLKS:
+    V00: [0, "Encoding 0 - Output of FLL or PLLCS is selected (depends on PLLS control bit)."]
+    V01: [1, "Encoding 1 - Internal reference clock is selected."]
+    V10: [2, "Encoding 2 - External reference clock is selected."]
+    V11: [3, "Encoding 3 - Reserved."]
+C5:
+  PRDIV:
+    V0: [0, Divide Factor is 1]
+    V1: [1, Divide Factor is 2]
+    V2: [2, Divide Factor is 3]
+    V3: [3, Divide Factor is 4]
+    V4: [4, Divide Factor is 5]
+    V5: [5, Divide Factor is 6]
+    V6: [6, Divide Factor is 7]
+    V7: [7, Divide Factor is 8]
+  PLLSTEN:
+    V0: [0, MCGPLLCLK and MCGPLLCLK2X are disabled in any of the Stop modes.]
+    V1: [1, MCGPLLCLK and MCGPLLCLK2X are enabled if system is in Normal Stop mode.]
+  PLLCLKEN:
+    V0: [0, MCGPLLCLK is inactive.]
+    V1: [1, MCGPLLCLK is active.]
+C6:
+  VDIV:
+    V0: [0, Multiply Factor is 16]
+    V1: [1, Multiply Factor is 17]
+    V2: [2, Multiply Factor is 18]
+    V3: [3, Multiply Factor is 19]
+    V4: [4, Multiply Factor is 20]
+    V5: [5, Multiply Factor is 21]
+    V6: [6, Multiply Factor is 22]
+    V7: [7, Multiply Factor is 23]
+    V8: [8, Multiply Factor is 24]
+    V9: [9, Multiply Factor is 25]
+    V10: [10, Multiply Factor is 26]
+    V11: [11, Multiply Factor is 27]
+    V12: [12, Multiply Factor is 28]
+    V13: [13, Multiply Factor is 29]
+    V14: [14, Multiply Factor is 30]
+    V15: [15, Multiply Factor is 31]
+    V16: [16, Multiply Factor is 32]
+    V17: [17, Multiply Factor is 33]
+    V18: [18, Multiply Factor is 34]
+    V19: [19, Multiply Factor is 35]
+    V20: [20, Multiply Factor is 36]
+    V21: [21, Multiply Factor is 37]
+    V22: [22, Multiply Factor is 38]
+    V23: [23, Multiply Factor is 39]
+    V24: [24, Multiply Factor is 40]
+    V25: [25, Multiply Factor is 41]
+    V26: [26, Multiply Factor is 42]
+    V27: [27, Multiply Factor is 43]
+    V28: [28, Multiply Factor is 44]
+    V29: [29, Multiply Factor is 45]
+    V30: [30, Multiply Factor is 46]
+    V31: [31, Multiply Factor is 47]
+  CME0:
+    V0: [0, External clock monitor is disabled for OSC0.]
+    V1: [1, External clock monitor is enabled for OSC0.]
+  PLLS:
+    V0: [0, FLL is selected.]
+    V1: [1, PLLCS output clock is selected (PRDIV0 bits of PLL in the C5 register need to be programmed to the correct divider to generate a PLL reference clock in the range specified in the data sheet (fpll_ref) prior to setting the PLLS bit).]
+  LOLIE0:
+    V0: [0, No interrupt request is generated on loss of lock.]
+    V1: [1, Generate an interrupt request on loss of lock.]
+S:
+  IRCST:
+    V0: [0, Source of internal reference clock is the slow clock (32 kHz IRC).]
+    V1: [1, Source of internal reference clock is the fast clock (4 MHz IRC).]
+  CLKST:
+    V00: [0, "Encoding 0 - Output of the FLL is selected (reset default)."]
+    V01: [1, "Encoding 1 - Internal reference clock is selected."]
+    V10: [2, "Encoding 2 - External reference clock is selected."]
+    V11: [3, "Encoding 3 - Output of the PLL is selected."]
+  IREFST:
+    V0: [0, Source of FLL reference clock is the external reference clock.]
+    V1: [1, Source of FLL reference clock is the internal reference clock.]
+  PLLST:
+    V0: [0, Source of PLLS clock is FLL clock.]
+    V1: [1, Source of PLLS clock is PLLCS output clock.]
+  LOCK0:
+    V0: [0, PLL is currently unlocked.]
+    V1: [1, PLL is currently locked.]
+  LOLS0:
+    V0: [0, PLL has not lost lock since LOLS 0 was last cleared.]
+    V1: [1, PLL has lost lock since LOLS 0 was last cleared.]
+C9:
+  EXT_PLL_LOCS:
+    V0: [0, Loss of MCG EXT_PLL has not occurred.]
+    V1: [1, Loss of MCG EXT_PLL has occurred.]
+  PLL_LOCRE:
+    V0: [0, Interrupt request is generated on a invalid or loss of the MCG external PLL clock.]
+    V1: [1, Generates a system reset request on a invalid or loss of the MCG external PLL clock.]
+  PLL_CME:
+    V0: [0, External clock monitor is disabled for EXT_PLL clock.]
+    V1: [1, External clock monitor is enabled for EXT_PLL clock.]
+C11:
+  PLLCS:
+    V0: [0, PLL0 output clock is selected.]
+    V1: [1, External PLL clock is selected.]
+S2:
+  PLLCST:
+    V0: [0, Source of PLLCS is PLL clock.]
+    V1: [1, Source of PLLCS is EXT_PLL clock.]

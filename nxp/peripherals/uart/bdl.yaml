@@ -1,0 +1,63 @@
+# SPDX-License-Identifier: BSD-3-Clause
+# Made by tools/import_svd.py. Do not edit: corrections go into patches/.
+_add:
+  BDL:
+    description: "UART Baud Rate Registers: Low"
+    addressOffset: 0x1
+    size: 8
+    resetValue: 0x4
+    resetMask: 0xff
+    fields:
+      SBR: {description: UART Baud Rate Bits, bitOffset: 0, bitWidth: 8, access: read-write}
+  IR:
+    description: UART Infrared Register
+    addressOffset: 0xe
+    size: 8
+    resetValue: 0x0
+    resetMask: 0xff
+    fields:
+      TNP: {description: Transmitter narrow pulse, bitOffset: 0, bitWidth: 2, access: read-write}
+      IREN: {description: Infrared enable, bitOffset: 2, bitWidth: 1, access: read-write}
+  TWFIFO:
+    description: UART FIFO Transmit Watermark
+    addressOffset: 0x13
+    size: 8
+    resetValue: 0x0
+    resetMask: 0xff
+    fields:
+      TXWATER: {description: Transmit Watermark, bitOffset: 0, bitWidth: 8, access: read-write}
+  TCFIFO:
+    description: UART FIFO Transmit Count
+    addressOffset: 0x14
+    size: 8
+    access: read-only
+    resetValue: 0x0
+    resetMask: 0xff
+    fields:
+      TXCOUNT: {description: Transmit Counter, bitOffset: 0, bitWidth: 8, access: read-only}
+  RWFIFO:
+    description: UART FIFO Receive Watermark
+    addressOffset: 0x15
+    size: 8
+    resetValue: 0x1
+    resetMask: 0xff
+    fields:
+      RXWATER: {description: Receive Watermark, bitOffset: 0, bitWidth: 8, access: read-write}
+  RCFIFO:
+    description: UART FIFO Receive Count
+    addressOffset: 0x16
+    size: 8
+    access: read-only
+    resetValue: 0x0
+    resetMask: 0xff
+    fields:
+      RXCOUNT: {description: Receive Counter, bitOffset: 0, bitWidth: 8, access: read-only}
+IR:
+  TNP:
+    V00: [0, "3/16."]
+    V01: [1, "1/16."]
+    V10: [2, "1/32."]
+    V11: [3, "1/4."]
+  IREN:
+    V0: [0, IR disabled.]
+    V1: [1, IR enabled.]

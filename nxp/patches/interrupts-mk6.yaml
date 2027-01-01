@@ -1,0 +1,33 @@
+# SPDX-License-Identifier: BSD-3-Clause
+# source: Each pin enables its interrupt in the PCR of PORTx (IRQC), so it is not of GPIOx. MCG and SWI are in
+#   MK64F12.h and MK66F18.h of zephyrproject-rtos hal_nxp 988839a; LOLIE0 in MCG_C6 enables the one. The SVDs
+#   lack both.
+# status: unverified
+# owner: Ada-Machine-Org
+# devices: mk6*
+GPIOA:
+  _delete:
+    _interrupts: [PORTA]
+GPIOB:
+  _delete:
+    _interrupts: [PORTB]
+GPIOC:
+  _delete:
+    _interrupts: [PORTC]
+GPIOD:
+  _delete:
+    _interrupts: [PORTD]
+GPIOE:
+  _delete:
+    _interrupts: [PORTE]
+MCG:
+  _add:
+    _interrupts:
+      MCG: {description: Loss of lock or of a clock, value: 57}
+_add:
+  VIRTUAL:
+    description: Interrupts of what is not described here
+    groupName: VIRTUAL
+    baseAddress: 0x0000
+    interrupts:
+      SWI: {description: Only software can raise it, value: 64}

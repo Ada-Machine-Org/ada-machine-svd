@@ -1,0 +1,196 @@
+# SPDX-License-Identifier: BSD-3-Clause
+# Made by tools/import_svd.py. Do not edit: corrections go into patches/.
+_add:
+  SC:
+    description: Status and Control Register
+    addressOffset: 0x0
+    resetValue: 0x0
+    resetMask: 0xffffffff
+    fields:
+      LDOK: {description: Load OK, bitOffset: 0, bitWidth: 1, access: read-write}
+      CONT: {description: Continuous Mode Enable, bitOffset: 1, bitWidth: 1, access: read-write}
+      MULT: {description: Multiplication Factor Select for Prescaler, bitOffset: 2, bitWidth: 2, access: read-write}
+      PDBIE: {description: PDB Interrupt Enable., bitOffset: 5, bitWidth: 1, access: read-write}
+      PDBIF: {description: PDB Interrupt Flag, bitOffset: 6, bitWidth: 1, access: read-write}
+      PDBEN: {description: PDB Enable, bitOffset: 7, bitWidth: 1, access: read-write}
+      TRGSEL: {description: Trigger Input Source Select, bitOffset: 8, bitWidth: 4, access: read-write}
+      PRESCALER: {description: Prescaler Divider Select, bitOffset: 12, bitWidth: 3, access: read-write}
+      DMAEN: {description: DMA Enable, bitOffset: 15, bitWidth: 1, access: read-write}
+      SWTRIG: {description: Software Trigger, bitOffset: 16, bitWidth: 1, access: write-only}
+      PDBEIE: {description: PDB Sequence Error Interrupt Enable, bitOffset: 17, bitWidth: 1, access: read-write}
+      LDMOD: {description: Load Mode Select, bitOffset: 18, bitWidth: 2, access: read-write}
+  MOD:
+    description: Modulus Register
+    addressOffset: 0x4
+    resetValue: 0xffff
+    resetMask: 0xffffffff
+    fields:
+      MOD: {description: PDB Modulus., bitOffset: 0, bitWidth: 16, access: read-write}
+  CNT:
+    description: Counter Register
+    addressOffset: 0x8
+    access: read-only
+    resetValue: 0x0
+    resetMask: 0xffffffff
+    fields:
+      CNT: {description: PDB Counter, bitOffset: 0, bitWidth: 16, access: read-only}
+  IDLY:
+    description: Interrupt Delay Register
+    addressOffset: 0xc
+    resetValue: 0xffff
+    resetMask: 0xffffffff
+    fields:
+      IDLY: {description: PDB Interrupt Delay, bitOffset: 0, bitWidth: 16, access: read-write}
+  CH%sC1:
+    dim: 2
+    dimIncrement: 0x28
+    dimIndex: "0-1"
+    description: Channel n Control Register 1
+    addressOffset: 0x10
+    resetValue: 0x0
+    resetMask: 0xffffffff
+    fields:
+      EN: {description: PDB Channel Pre-Trigger Enable, bitOffset: 0, bitWidth: 8, access: read-write}
+      TOS: {description: PDB Channel Pre-Trigger Output Select, bitOffset: 8, bitWidth: 8, access: read-write}
+      BB: {description: PDB Channel Pre-Trigger Back-to-Back Operation Enable, bitOffset: 16, bitWidth: 8, access: read-write}
+  CH%sS:
+    dim: 2
+    dimIncrement: 0x28
+    dimIndex: "0-1"
+    description: Channel n Status Register
+    addressOffset: 0x14
+    resetValue: 0x0
+    resetMask: 0xffffffff
+    fields:
+      ERR: {description: PDB Channel Sequence Error Flags, bitOffset: 0, bitWidth: 8, access: read-write}
+      CF: {description: PDB Channel Flags, bitOffset: 16, bitWidth: 8, access: read-write}
+  CH%sDLY0:
+    dim: 2
+    dimIncrement: 0x28
+    dimIndex: "0-1"
+    description: Channel n Delay 0 Register
+    addressOffset: 0x18
+    resetValue: 0x0
+    resetMask: 0xffffffff
+    fields:
+      DLY: {description: PDB Channel Delay, bitOffset: 0, bitWidth: 16, access: read-write}
+  CH%sDLY1:
+    dim: 2
+    dimIncrement: 0x28
+    dimIndex: "0-1"
+    description: Channel n Delay 1 Register
+    addressOffset: 0x1c
+    resetValue: 0x0
+    resetMask: 0xffffffff
+    fields:
+      DLY: {description: PDB Channel Delay, bitOffset: 0, bitWidth: 16, access: read-write}
+  DACINTC:
+    description: DAC Interval Trigger n Control Register
+    addressOffset: 0x150
+    resetValue: 0x0
+    resetMask: 0xffffffff
+    fields:
+      TOE: {description: DAC Interval Trigger Enable, bitOffset: 0, bitWidth: 1, access: read-write}
+      EXT: {description: DAC External Trigger Input Enable, bitOffset: 1, bitWidth: 1, access: read-write}
+  DACINT:
+    description: DAC Interval n Register
+    addressOffset: 0x154
+    resetValue: 0x0
+    resetMask: 0xffffffff
+    fields:
+      INT: {description: DAC Interval, bitOffset: 0, bitWidth: 16, access: read-write}
+  POEN:
+    description: Pulse-Out n Enable Register
+    addressOffset: 0x190
+    resetValue: 0x0
+    resetMask: 0xffffffff
+    fields:
+      POEN: {description: PDB Pulse-Out Enable, bitOffset: 0, bitWidth: 8, access: read-write}
+  PO%sDLY:
+    dim: 3
+    dimIncrement: 0x4
+    dimIndex: "0-2"
+    description: Pulse-Out n Delay Register
+    addressOffset: 0x194
+    resetValue: 0x0
+    resetMask: 0xffffffff
+    fields:
+      DLY2: {description: PDB Pulse-Out Delay 2, bitOffset: 0, bitWidth: 16, access: read-write}
+      DLY1: {description: PDB Pulse-Out Delay 1, bitOffset: 16, bitWidth: 16, access: read-write}
+SC:
+  CONT:
+    V0: [0, PDB operation in One-Shot mode]
+    V1: [1, PDB operation in Continuous mode]
+  MULT:
+    V00: [0, Multiplication factor is 1]
+    V01: [1, Multiplication factor is 10]
+    V10: [2, Multiplication factor is 20]
+    V11: [3, Multiplication factor is 40]
+  PDBIE:
+    V0: [0, PDB interrupt disabled]
+    V1: [1, PDB interrupt enabled]
+  PDBEN:
+    V0: [0, PDB disabled. Counter is off.]
+    V1: [1, PDB enabled]
+  TRGSEL:
+    V0000: [0, Trigger-In 0 is selected]
+    V0001: [1, Trigger-In 1 is selected]
+    V0010: [2, Trigger-In 2 is selected]
+    V0011: [3, Trigger-In 3 is selected]
+    V0100: [4, Trigger-In 4 is selected]
+    V0101: [5, Trigger-In 5 is selected]
+    V0110: [6, Trigger-In 6 is selected]
+    V0111: [7, Trigger-In 7 is selected]
+    V1000: [8, Trigger-In 8 is selected]
+    V1001: [9, Trigger-In 9 is selected]
+    V1010: [10, Trigger-In 10 is selected]
+    V1011: [11, Trigger-In 11 is selected]
+    V1100: [12, Trigger-In 12 is selected]
+    V1101: [13, Trigger-In 13 is selected]
+    V1110: [14, Trigger-In 14 is selected]
+    V1111: [15, Software trigger is selected]
+  PRESCALER:
+    V000: [0, Counting uses the peripheral clock divided by multiplication factor selected by MULT.]
+    V001: [1, Counting uses the peripheral clock divided by twice of the multiplication factor selected by MULT.]
+    V010: [2, Counting uses the peripheral clock divided by four times of the multiplication factor selected by MULT.]
+    V011: [3, Counting uses the peripheral clock divided by eight times of the multiplication factor selected by MULT.]
+    V100: [4, Counting uses the peripheral clock divided by 16 times of the multiplication factor selected by MULT.]
+    V101: [5, Counting uses the peripheral clock divided by 32 times of the multiplication factor selected by MULT.]
+    V110: [6, Counting uses the peripheral clock divided by 64 times of the multiplication factor selected by MULT.]
+    V111: [7, Counting uses the peripheral clock divided by 128 times of the multiplication factor selected by MULT.]
+  DMAEN:
+    V0: [0, DMA disabled]
+    V1: [1, DMA enabled]
+  PDBEIE:
+    V0: [0, PDB sequence error interrupt disabled.]
+    V1: [1, PDB sequence error interrupt enabled.]
+  LDMOD:
+    V00: [0, The internal registers are loaded with the values from their buffers immediately after 1 is written to LDOK.]
+    V01: [1, The internal registers are loaded with the values from their buffers when the PDB counter reaches the MOD register value after 1 is written to LDOK.]
+    V10: [2, The internal registers are loaded with the values from their buffers when a trigger input event is detected after 1 is written to LDOK.]
+    V11: [3, "The internal registers are loaded with the values from their buffers when either the PDB counter reaches the MOD register value or a trigger input event is detected, after 1 is written to LDOK."]
+CH%sC1:
+  EN:
+    V0: [0, "PDB channel's corresponding pre-trigger disabled."]
+    V1: [1, "PDB channel's corresponding pre-trigger enabled."]
+  TOS:
+    V0: [0, "PDB channel's corresponding pre-trigger is in bypassed mode. The pre-trigger asserts one peripheral clock cycle after a rising edge is detected on selected trigger input source or software trigger is selected and SWTRIG is written with 1."]
+    V1: [1, "PDB channel's corresponding pre-trigger asserts when the counter reaches the channel delay register plus one peripheral clock cycle after a rising edge is detected on selected trigger input source or software trigger is selected and SETRIG is written with 1."]
+  BB:
+    V0: [0, "PDB channel's corresponding pre-trigger back-to-back operation disabled."]
+    V1: [1, "PDB channel's corresponding pre-trigger back-to-back operation enabled."]
+CH%sS:
+  ERR:
+    V0: [0, "Sequence error not detected on PDB channel's corresponding pre-trigger."]
+    V1: [1, "Sequence error detected on PDB channel's corresponding pre-trigger. ADCn block can be triggered for a conversion by one pre-trigger from PDB channel n. When one conversion, which is triggered by one of the pre-triggers from PDB channel n, is in progress, new trigger from PDB channel's corresponding pre-trigger m cannot be accepted by ADCn, and ERR[m] is set. Writing 1's to clear the sequence error flags."]
+DACINTC:
+  TOE:
+    V0: [0, DAC interval trigger disabled.]
+    V1: [1, DAC interval trigger enabled.]
+  EXT:
+    V0: [0, DAC external trigger input disabled. DAC interval counter is reset and started counting when a rising edge is detected on selected trigger input source or software trigger is selected and SWTRIG is written with 1.]
+    V1: [1, DAC external trigger input enabled. DAC interval counter is bypassed and DAC external trigger input triggers the DAC interval trigger.]
+POEN:
+  POEN:
+    V0: [0, PDB Pulse-Out disabled]
+    V1: [1, PDB Pulse-Out enabled]

@@ -1,0 +1,27 @@
+# SPDX-License-Identifier: BSD-3-Clause
+# Made by tools/import_svd.py. Do not edit: corrections go into patches/.
+_add:
+  REGSC:
+    description: Regulator Status And Control register
+    addressOffset: 0x2
+    size: 8
+    resetValue: 0x24
+    resetMask: 0xff
+    fields:
+      BGBE: {description: Bandgap Buffer Enable, bitOffset: 0, bitWidth: 1, access: read-write}
+      REGONS: {description: Regulator In Run Regulation Status, bitOffset: 2, bitWidth: 1, access: read-only}
+      ACKISO: {description: Acknowledge Isolation, bitOffset: 3, bitWidth: 1, access: read-write}
+      BGEN: {description: Bandgap Enable In VLPx Operation, bitOffset: 4, bitWidth: 1, access: read-write}
+REGSC:
+  BGBE:
+    V0: [0, Bandgap buffer not enabled]
+    V1: [1, Bandgap buffer enabled]
+  REGONS:
+    V0: [0, Regulator is in stop regulation or in transition to/from it]
+    V1: [1, Regulator is in run regulation]
+  ACKISO:
+    V0: [0, Peripherals and I/O pads are in normal run state.]
+    V1: [1, Certain peripherals and I/O pads are in an isolated and latched state.]
+  BGEN:
+    V0: [0, "Bandgap voltage reference is disabled in VLPx , LLS , and VLLSx modes."]
+    V1: [1, "Bandgap voltage reference is enabled in VLPx , LLS , and VLLSx modes."]

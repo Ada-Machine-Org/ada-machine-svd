@@ -395,8 +395,9 @@ def plausible(path, rules, used):
                 for m in sorted({m for a in range(r['addressOffset'], r['addressOffset'] + size)
                                  for m in taken.get(a, ())}):
                     other = registers[m]['alternateRegister']
-                    if r['alternateRegister'] not in (m, other or m) and other != n:
-                        out.append(f'{where} is over {m} without alternateRegister')
+                    if r['alternateRegister'] not in (m, other or m) and other != n and \
+                            not (r['alternateGroup'] or registers[m]['alternateGroup']):
+                        out.append(f'{where} is over {m} without alternateRegister or alternateGroup')
                 for a in range(r['addressOffset'], r['addressOffset'] + size):
                     taken.setdefault(a, []).append(n)
                 used = 0

@@ -1,0 +1,449 @@
+# SPDX-License-Identifier: BSD-3-Clause
+# Made by tools/import_svd.py. Do not edit: corrections go into patches/.
+_add:
+  CR1:
+    description: CSI Control Register 1
+    addressOffset: 0x0
+    resetValue: 0x40000800
+    resetMask: 0xffffffff
+    fields:
+      PIXEL_BIT: {description: Pixel Bit, bitOffset: 0, bitWidth: 1, access: read-write}
+      REDGE: {description: Valid Pixel Clock Edge Select, bitOffset: 1, bitWidth: 1, access: read-write}
+      INV_PCLK: {description: Invert Pixel Clock Input, bitOffset: 2, bitWidth: 1, access: read-write}
+      INV_DATA: {description: Invert Data Input. This bit enables or disables internal inverters on the data lines., bitOffset: 3, bitWidth: 1, access: read-write}
+      GCLK_MODE: {description: Gated Clock Mode Enable, bitOffset: 4, bitWidth: 1, access: read-write}
+      CLR_RXFIFO: {description: Asynchronous RXFIFO Clear, bitOffset: 5, bitWidth: 1, access: read-write}
+      CLR_STATFIFO: {description: Asynchronous STATFIFO Clear, bitOffset: 6, bitWidth: 1, access: read-write}
+      PACK_DIR: {description: Data Packing Direction, bitOffset: 7, bitWidth: 1, access: read-write}
+      FCC: {description: FIFO Clear Control, bitOffset: 8, bitWidth: 1, access: read-write}
+      CCIR_EN: {description: BT.656 Interface Enable. This bit selects the type of interface used., bitOffset: 10, bitWidth: 1, access: read-write}
+      HSYNC_POL: {description: HSYNC Polarity Select, bitOffset: 11, bitWidth: 1, access: read-write}
+      SOF_INTEN: {description: Start Of Frame (SOF) Interrupt Enable. This bit enables the SOF interrupt., bitOffset: 16, bitWidth: 1, access: read-write}
+      SOF_POL: {description: SOF Interrupt Polarity. This bit controls the condition that generates an SOF interrupt., bitOffset: 17, bitWidth: 1, access: read-write}
+      RXFF_INTEN: {description: RxFIFO Full Interrupt Enable. This bit enables the RxFIFO full interrupt., bitOffset: 18, bitWidth: 1, access: read-write}
+      FB1_DMA_DONE_INTEN: {description: Frame Buffer1 DMA Transfer Done Interrupt Enable, bitOffset: 19, bitWidth: 1, access: read-write}
+      FB2_DMA_DONE_INTEN: {description: Frame Buffer2 DMA Transfer Done Interrupt Enable, bitOffset: 20, bitWidth: 1, access: read-write}
+      STATFF_INTEN: {description: STATFIFO Full Interrupt Enable. This bit enables the STAT FIFO interrupt., bitOffset: 21, bitWidth: 1, access: read-write}
+      SFF_DMA_DONE_INTEN: {description: STATFIFO DMA Transfer Done Interrupt Enable, bitOffset: 22, bitWidth: 1, access: read-write}
+      RF_OR_INTEN: {description: RxFIFO Overrun Interrupt Enable. This bit enables the RX FIFO overrun interrupt., bitOffset: 24, bitWidth: 1, access: read-write}
+      SF_OR_INTEN: {description: STAT FIFO Overrun Interrupt Enable. This bit enables the STATFIFO overrun interrupt., bitOffset: 25, bitWidth: 1, access: read-write}
+      COF_INT_EN: {description: Change Of Image Field (COF) Interrupt Enable, bitOffset: 26, bitWidth: 1, access: read-write}
+      CCIR_MODE: {description: BT, bitOffset: 27, bitWidth: 1, access: read-write}
+      PrP_IF_EN: {description: CSI-PrP Interface Enable, bitOffset: 28, bitWidth: 1, access: read-write}
+      EOF_INT_EN: {description: End-of-Frame Interrupt Enable. This bit enables and disables the EOF interrupt., bitOffset: 29, bitWidth: 1, access: read-write}
+      EXT_VSYNC: {description: External VSYNC Enable, bitOffset: 30, bitWidth: 1, access: read-write}
+      SWAP16_EN: {description: SWAP 16-Bit Enable, bitOffset: 31, bitWidth: 1, access: read-write}
+  CR2:
+    description: CSI Control Register 2
+    addressOffset: 0x4
+    resetValue: 0x0
+    resetMask: 0xffffffff
+    fields:
+      HSC: {description: Horizontal Skip Count, bitOffset: 0, bitWidth: 8, access: read-write}
+      VSC: {description: "Vertical Skip Count. Contains the number of rows to skip. SCE must be 1, otherwise VSC is ignored.", bitOffset: 8, bitWidth: 8, access: read-write}
+      LVRM: {description: Live View Resolution Mode. Selects the grid size used for live view resolution., bitOffset: 16, bitWidth: 3, access: read-write}
+      BTS: {description: Bayer Tile Start. Controls the Bayer pattern starting point., bitOffset: 19, bitWidth: 2, access: read-write}
+      SCE: {description: Skip Count Enable, bitOffset: 23, bitWidth: 1, access: read-write}
+      AFS: {description: Auto Focus Spread. Selects which green pixels are used for auto-focus., bitOffset: 24, bitWidth: 2, access: read-write}
+      DRM: {description: Double Resolution Mode. Controls size of statistics grid., bitOffset: 26, bitWidth: 1, access: read-write}
+      DMA_BURST_TYPE_SFF: {description: Burst Type of DMA Transfer from STATFIFO. Selects the burst type of DMA transfer from STATFIFO., bitOffset: 28, bitWidth: 2, access: read-write}
+      DMA_BURST_TYPE_RFF: {description: Burst Type of DMA Transfer from RxFIFO. Selects the burst type of DMA transfer from RxFIFO., bitOffset: 30, bitWidth: 2, access: read-write}
+  CR3:
+    description: CSI Control Register 3
+    addressOffset: 0x8
+    resetValue: 0x0
+    resetMask: 0xffffffff
+    fields:
+      ECC_AUTO_EN: {description: Automatic Error Correction Enable, bitOffset: 0, bitWidth: 1, access: read-write}
+      ECC_INT_EN: {description: Error Detection Interrupt Enable, bitOffset: 1, bitWidth: 1, access: read-write}
+      ZERO_PACK_EN: {description: Dummy Zero Packing Enable, bitOffset: 2, bitWidth: 1, access: read-write}
+      SENSOR_16BITS: {description: "16-bit Sensor Mode", bitOffset: 3, bitWidth: 1, access: read-write}
+      RxFF_LEVEL: {description: RxFIFO Full Level, bitOffset: 4, bitWidth: 3, access: read-write}
+      HRESP_ERR_EN: {description: Hresponse Error Enable. This bit enables the hresponse (AHB protocol standard) error interrupt., bitOffset: 7, bitWidth: 1, access: read-write}
+      STATFF_LEVEL: {description: STATFIFO Full Level, bitOffset: 8, bitWidth: 3, access: read-write}
+      DMA_REQ_EN_SFF: {description: DMA Request Enable for STATFIFO, bitOffset: 11, bitWidth: 1, access: read-write}
+      DMA_REQ_EN_RFF: {description: DMA Request Enable for RxFIFO, bitOffset: 12, bitWidth: 1, access: read-write}
+      DMA_REFLASH_SFF: {description: Reflash DMA Controller for STATFIFO, bitOffset: 13, bitWidth: 1, access: read-write}
+      DMA_REFLASH_RFF: {description: Reflash DMA Controller for RxFIFO, bitOffset: 14, bitWidth: 1, access: read-write}
+      FRMCNT_RST: {description: Frame Count Reset. Resets the Frame Counter. (Cleared automatically after reset is done), bitOffset: 15, bitWidth: 1, access: read-write}
+      FRMCNT: {description: Frame Counter, bitOffset: 16, bitWidth: 16, access: read-write}
+  STATFIFO:
+    description: CSI Statistic FIFO Register
+    addressOffset: 0xc
+    access: read-only
+    resetValue: 0x0
+    resetMask: 0xffffffff
+    fields:
+      STAT: {description: Static data from sensor, bitOffset: 0, bitWidth: 32, access: read-only}
+  RFIFO:
+    description: CSI RX FIFO Register
+    addressOffset: 0x10
+    access: read-only
+    resetValue: 0x0
+    resetMask: 0xffffffff
+    fields:
+      IMAGE: {description: Received image data, bitOffset: 0, bitWidth: 32, access: read-only}
+  RXCNT:
+    description: CSI RX Count Register
+    addressOffset: 0x14
+    resetValue: 0x9600
+    resetMask: 0xffffffff
+    fields:
+      RXCNT: {description: RxFIFO Count, bitOffset: 0, bitWidth: 22, access: read-write}
+  SR:
+    description: CSI Status Register
+    addressOffset: 0x18
+    resetValue: 0x80004000
+    resetMask: 0xffffffff
+    fields:
+      DRDY: {description: RXFIFO Data Ready, bitOffset: 0, bitWidth: 1, access: read-write}
+      ECC_INT: {description: BT, bitOffset: 1, bitWidth: 1, access: read-write}
+      HRESP_ERR_INT: {description: Hresponse Error Interrupt Status, bitOffset: 7, bitWidth: 1, access: read-write}
+      COF_INT: {description: Change Of Field Interrupt Status, bitOffset: 13, bitWidth: 1, access: read-write}
+      F1_INT: {description: BT, bitOffset: 14, bitWidth: 1, access: read-write}
+      F2_INT: {description: BT, bitOffset: 15, bitWidth: 1, access: read-write}
+      SOF_INT: {description: Start of Frame Interrupt Status. Indicates when SOF is detected. (Cleared by writing 1), bitOffset: 16, bitWidth: 1, access: read-write}
+      EOF_INT: {description: End of Frame (EOF) Interrupt Status. Indicates when EOF is detected. (Cleared by writing 1), bitOffset: 17, bitWidth: 1, access: read-write}
+      RxFF_INT: {description: RXFIFO Full Interrupt Status, bitOffset: 18, bitWidth: 1, access: read-write}
+      DMA_TSF_DONE_FB1: {description: DMA Transfer Done in Frame Buffer1, bitOffset: 19, bitWidth: 1, access: read-write}
+      DMA_TSF_DONE_FB2: {description: DMA Transfer Done in Frame Buffer2, bitOffset: 20, bitWidth: 1, access: read-write}
+      STATFF_INT: {description: STATFIFO Full Interrupt Status, bitOffset: 21, bitWidth: 1, access: read-write}
+      DMA_TSF_DONE_SFF: {description: DMA Transfer Done from StatFIFO, bitOffset: 22, bitWidth: 1, access: read-write}
+      RF_OR_INT: {description: RxFIFO Overrun Interrupt Status, bitOffset: 24, bitWidth: 1, access: read-write}
+      SF_OR_INT: {description: STATFIFO Overrun Interrupt Status, bitOffset: 25, bitWidth: 1, access: read-write}
+      DMA_FIELD1_DONE: {description: "When DMA field 1 is complete, this bit will be set to 1(clear by writing 1).", bitOffset: 26, bitWidth: 1, access: read-write}
+      DMA_FIELD0_DONE: {description: "When DMA field 0 is complete, this bit will be set to 1(clear by writing 1).", bitOffset: 27, bitWidth: 1, access: read-write}
+      BASEADDR_CHHANGE_ERROR: {description: "When using base address switching enable, this bit will be 1 when switching occur before DMA complete", bitOffset: 28, bitWidth: 1, access: read-write}
+  DMASA_STATFIFO:
+    description: "CSI DMA Start Address Register - for STATFIFO"
+    addressOffset: 0x20
+    resetValue: 0x0
+    resetMask: 0xffffffff
+    fields:
+      DMA_START_ADDR_SFF: {description: DMA Start Address for STATFIFO, bitOffset: 2, bitWidth: 30, access: read-write}
+  DMATS_STATFIFO:
+    description: "CSI DMA Transfer Size Register - for STATFIFO"
+    addressOffset: 0x24
+    resetValue: 0x0
+    resetMask: 0xffffffff
+    fields:
+      DMA_TSF_SIZE_SFF: {description: DMA Transfer Size for STATFIFO, bitOffset: 0, bitWidth: 32, access: read-write}
+  DMASA_FB1:
+    description: "CSI DMA Start Address Register - for Frame Buffer1"
+    addressOffset: 0x28
+    resetValue: 0x0
+    resetMask: 0xffffffff
+    fields:
+      DMA_START_ADDR_FB1: {description: DMA Start Address in Frame Buffer1, bitOffset: 2, bitWidth: 30, access: read-write}
+  DMASA_FB2:
+    description: "CSI DMA Transfer Size Register - for Frame Buffer2"
+    addressOffset: 0x2c
+    resetValue: 0x0
+    resetMask: 0xffffffff
+    fields:
+      DMA_START_ADDR_FB2: {description: DMA Start Address in Frame Buffer2, bitOffset: 2, bitWidth: 30, access: read-write}
+  FBUF_PARA:
+    description: CSI Frame Buffer Parameter Register
+    addressOffset: 0x30
+    resetValue: 0x0
+    resetMask: 0xffffffff
+    fields:
+      FBUF_STRIDE: {description: Frame Buffer Parameter, bitOffset: 0, bitWidth: 16, access: read-write}
+      DEINTERLACE_STRIDE: {description: DEINTERLACE_STRIDE is only used in the deinterlace mode, bitOffset: 16, bitWidth: 16, access: read-write}
+  IMAG_PARA:
+    description: CSI Image Parameter Register
+    addressOffset: 0x34
+    resetValue: 0x0
+    resetMask: 0xffffffff
+    fields:
+      IMAGE_HEIGHT: {description: Image Height. Indicates how many pixels in a column of the image from the sensor., bitOffset: 0, bitWidth: 16, access: read-write}
+      IMAGE_WIDTH: {description: This field indicates the number of active pixel cycles per line, bitOffset: 16, bitWidth: 16, access: read-write}
+  CR18:
+    description: CSI Control Register 18
+    addressOffset: 0x48
+    resetValue: 0x2d000
+    resetMask: 0xffffffff
+    fields:
+      DEINTERLACE_EN: {description: This bit is used to select the output method When input is standard BT.656 video., bitOffset: 2, bitWidth: 1, access: read-write}
+      PARALLEL24_EN: {description: Enable bit for Parallel RGB888/YUV444 24bit input, bitOffset: 3, bitWidth: 1, access: read-write}
+      BASEADDR_SWITCH_EN: {description: "When this bit is enabled, CSI DMA will switch the base address according to BASEADDR_SWITCH_SEL rather than automatically by DMA completed", bitOffset: 4, bitWidth: 1, access: read-write}
+      BASEADDR_SWITCH_SEL: {description: "CSI 2 base addresses switching method. When using this bit, BASEADDR_SWITCH_EN is 1.", bitOffset: 5, bitWidth: 1, access: read-write}
+      FIELD0_DONE_IE: {description: "In interlace mode, field 0 means interrupt enabled.", bitOffset: 6, bitWidth: 1, access: read-write}
+      DMA_FIELD1_DONE_IE: {description: "When in interlace mode, field 1 done interrupt enable.", bitOffset: 7, bitWidth: 1, access: read-write}
+      LAST_DMA_REQ_SEL: {description: Choosing the last DMA request condition, bitOffset: 8, bitWidth: 1, access: read-write}
+      BASEADDR_CHANGE_ERROR_IE: {description: Base address change error interrupt enable signal., bitOffset: 9, bitWidth: 1, access: read-write}
+      RGB888A_FORMAT_SEL: {description: Output is 32-bit format., bitOffset: 10, bitWidth: 1, access: read-write}
+      AHB_HPROT: {description: Hprot value in AHB bus protocol., bitOffset: 12, bitWidth: 4, access: read-write}
+      MASK_OPTION: {description: These bits used to choose the method to mask the CSI input., bitOffset: 18, bitWidth: 2, access: read-write}
+      CSI_ENABLE: {description: CSI global enable signal, bitOffset: 31, bitWidth: 1, access: read-write}
+  CR19:
+    description: CSI Control Register 19
+    addressOffset: 0x4c
+    resetValue: 0x0
+    resetMask: 0xffffffff
+    fields:
+      DMA_RFIFO_HIGHEST_FIFO_LEVEL: {description: "This byte stores the highest FIFO level achieved by CSI FIFO timely and will be clear by writing 8'ff to it", bitOffset: 0, bitWidth: 8, access: read-write}
+CR1:
+  PIXEL_BIT:
+    PIXEL_BIT_0: [0, "8-bit data for each pixel"]
+    PIXEL_BIT_1: [1, "10-bit data for each pixel"]
+  REDGE:
+    REDGE_0: [0, Pixel data is latched at the falling edge of CSI_PIXCLK]
+    REDGE_1: [1, Pixel data is latched at the rising edge of CSI_PIXCLK]
+  INV_PCLK:
+    INV_PCLK_0: [0, CSI_PIXCLK is directly applied to internal circuitry]
+    INV_PCLK_1: [1, CSI_PIXCLK is inverted before applied to internal circuitry]
+  INV_DATA:
+    INV_DATA_0: [0, "CSI_D[7:0] data lines are directly applied to internal circuitry"]
+    INV_DATA_1: [1, "CSI_D[7:0] data lines are inverted before applied to internal circuitry"]
+  GCLK_MODE:
+    GCLK_MODE_0: [0, Non-gated clock mode. All incoming pixel clocks are valid. HSYNC is ignored.]
+    GCLK_MODE_1: [1, Gated clock mode. Pixel clock signal is valid only when HSYNC is active.]
+  PACK_DIR:
+    PACK_DIR_0: [0, "Pack from LSB first. For image data, 0x11, 0x22, 0x33, 0x44, it will appear as 0x44332211 in RX FIFO. For stat data, 0xAAAA, 0xBBBB, it will appear as 0xBBBBAAAA in STAT FIFO."]
+    PACK_DIR_1: [1, "Pack from MSB first. For image data, 0x11, 0x22, 0x33, 0x44, it will appear as 0x11223344 in RX FIFO. For stat data, 0xAAAA, 0xBBBB, it will appear as 0xAAAABBBB in STAT FIFO."]
+  FCC:
+    FCC_0: [0, Asynchronous FIFO clear is selected.]
+    FCC_1: [1, Synchronous FIFO clear is selected.]
+  CCIR_EN:
+    CCIR_EN_0: [0, Traditional interface is selected.]
+    CCIR_EN_1: [1, BT.656 interface is selected.]
+  HSYNC_POL:
+    HSYNC_POL_0: [0, HSYNC is active low]
+    HSYNC_POL_1: [1, HSYNC is active high]
+  SOF_INTEN:
+    SOF_INTEN_0: [0, SOF interrupt disable]
+    SOF_INTEN_1: [1, SOF interrupt enable]
+  SOF_POL:
+    SOF_POL_0: [0, SOF interrupt is generated on SOF falling edge]
+    SOF_POL_1: [1, SOF interrupt is generated on SOF rising edge]
+  RXFF_INTEN:
+    RXFF_INTEN_0: [0, RxFIFO full interrupt disable]
+    RXFF_INTEN_1: [1, RxFIFO full interrupt enable]
+  FB1_DMA_DONE_INTEN:
+    FB1_DMA_DONE_INTEN_0: [0, Frame Buffer1 DMA Transfer Done interrupt disable]
+    FB1_DMA_DONE_INTEN_1: [1, Frame Buffer1 DMA Transfer Done interrupt enable]
+  FB2_DMA_DONE_INTEN:
+    FB2_DMA_DONE_INTEN_0: [0, Frame Buffer2 DMA Transfer Done interrupt disable]
+    FB2_DMA_DONE_INTEN_1: [1, Frame Buffer2 DMA Transfer Done interrupt enable]
+  STATFF_INTEN:
+    STATFF_INTEN_0: [0, STATFIFO full interrupt disable]
+    STATFF_INTEN_1: [1, STATFIFO full interrupt enable]
+  SFF_DMA_DONE_INTEN:
+    SFF_DMA_DONE_INTEN_0: [0, STATFIFO DMA Transfer Done interrupt disable]
+    SFF_DMA_DONE_INTEN_1: [1, STATFIFO DMA Transfer Done interrupt enable]
+  RF_OR_INTEN:
+    RF_OR_INTEN_0: [0, RxFIFO overrun interrupt is disabled]
+    RF_OR_INTEN_1: [1, RxFIFO overrun interrupt is enabled]
+  SF_OR_INTEN:
+    SF_OR_INTEN_0: [0, STATFIFO overrun interrupt is disabled]
+    SF_OR_INTEN_1: [1, STATFIFO overrun interrupt is enabled]
+  COF_INT_EN:
+    COF_INT_EN_0: [0, COF interrupt is disabled]
+    COF_INT_EN_1: [1, COF interrupt is enabled]
+  CCIR_MODE:
+    CCIR_MODE_0: [0, Progressive mode is selected]
+    CCIR_MODE_1: [1, Interlace mode is selected]
+  PrP_IF_EN:
+    PrP_IF_EN_0: [0, CSI to PrP bus is disabled]
+    PrP_IF_EN_1: [1, CSI to PrP bus is enabled]
+  EOF_INT_EN:
+    EOF_INT_EN_0: [0, EOF interrupt is disabled.]
+    EOF_INT_EN_1: [1, EOF interrupt is generated when RX count value is reached.]
+  EXT_VSYNC:
+    EXT_VSYNC_0: [0, Internal VSYNC mode]
+    EXT_VSYNC_1: [1, External VSYNC mode]
+  SWAP16_EN:
+    SWAP16_EN_0: [0, Disable swapping]
+    SWAP16_EN_1: [1, Enable swapping]
+CR2:
+  HSC:
+    HSC_0: [0, Number of pixels to skip minus 1]
+    HSC_1: [1, Number of pixels to skip minus 1]
+    HSC_2: [2, Number of pixels to skip minus 1]
+    HSC_3: [3, Number of pixels to skip minus 1]
+    HSC_4: [4, Number of pixels to skip minus 1]
+    HSC_5: [5, Number of pixels to skip minus 1]
+    HSC_6: [6, Number of pixels to skip minus 1]
+    HSC_7: [7, Number of pixels to skip minus 1]
+    HSC_8: [8, Number of pixels to skip minus 1]
+    HSC_9: [9, Number of pixels to skip minus 1]
+    HSC_250: [250, Number of pixels to skip minus 1]
+    HSC_251: [251, Number of pixels to skip minus 1]
+    HSC_252: [252, Number of pixels to skip minus 1]
+    HSC_253: [253, Number of pixels to skip minus 1]
+    HSC_254: [254, Number of pixels to skip minus 1]
+    HSC_255: [255, Number of pixels to skip minus 1]
+  VSC:
+    VSC_0: [0, Number of rows to skip minus 1]
+    VSC_1: [1, Number of rows to skip minus 1]
+    VSC_2: [2, Number of rows to skip minus 1]
+    VSC_3: [3, Number of rows to skip minus 1]
+    VSC_4: [4, Number of rows to skip minus 1]
+    VSC_5: [5, Number of rows to skip minus 1]
+    VSC_6: [6, Number of rows to skip minus 1]
+    VSC_7: [7, Number of rows to skip minus 1]
+    VSC_8: [8, Number of rows to skip minus 1]
+    VSC_9: [9, Number of rows to skip minus 1]
+    VSC_250: [250, Number of rows to skip minus 1]
+    VSC_251: [251, Number of rows to skip minus 1]
+    VSC_252: [252, Number of rows to skip minus 1]
+    VSC_253: [253, Number of rows to skip minus 1]
+    VSC_254: [254, Number of rows to skip minus 1]
+    VSC_255: [255, Number of rows to skip minus 1]
+  LVRM:
+    LVRM_0: [0, "512 x 384"]
+    LVRM_1: [1, "448 x 336"]
+    LVRM_2: [2, "384 x 288"]
+    LVRM_3: [3, "384 x 256"]
+    LVRM_4: [4, "320 x 240"]
+    LVRM_5: [5, "288 x 216"]
+    LVRM_6: [6, "400 x 300"]
+  BTS:
+    BTS_0: [0, GR]
+    BTS_1: [1, RG]
+    BTS_2: [2, BG]
+    BTS_3: [3, GB]
+  SCE:
+    SCE_0: [0, Skip count disable]
+    SCE_1: [1, Skip count enable]
+  AFS:
+    AFS_0: [0, Abs Diff on consecutive green pixels]
+    AFS_1: [1, Abs Diff on every third green pixels]
+    AFS_2: [2, Abs Diff on every four green pixels]
+  DRM:
+    DRM_0: [0, Stats grid of 8 x 6]
+    DRM_1: [1, Stats grid of 8 x 12]
+  DMA_BURST_TYPE_SFF:
+    DMA_BURST_TYPE_SFF_0: [0, INCR8]
+    DMA_BURST_TYPE_SFF_1: [1, INCR4]
+    DMA_BURST_TYPE_SFF_3: [3, INCR16]
+  DMA_BURST_TYPE_RFF:
+    DMA_BURST_TYPE_RFF_0: [0, INCR8]
+    DMA_BURST_TYPE_RFF_1: [1, INCR4]
+    DMA_BURST_TYPE_RFF_3: [3, INCR16]
+CR3:
+  ECC_AUTO_EN:
+    ECC_AUTO_EN_0: [0, Auto Error correction is disabled.]
+    ECC_AUTO_EN_1: [1, Auto Error correction is enabled.]
+  ECC_INT_EN:
+    ECC_INT_EN_0: [0, No interrupt is generated when error is detected. Only the status bit ECC_INT is set.]
+    ECC_INT_EN_1: [1, Interrupt is generated when error is detected.]
+  ZERO_PACK_EN:
+    ZERO_PACK_EN_0: [0, Zero packing disabled]
+    ZERO_PACK_EN_1: [1, Zero packing enabled]
+  SENSOR_16BITS:
+    SENSOR_16BITS_0: [0, Only one 8-bit sensor is connected.]
+    SENSOR_16BITS_1: [1, One 16-bit sensor is connected.]
+  RxFF_LEVEL:
+    RxFF_LEVEL_0: [0, "4 Double words"]
+    RxFF_LEVEL_1: [1, "8 Double words"]
+    RxFF_LEVEL_2: [2, "16 Double words"]
+    RxFF_LEVEL_3: [3, "24 Double words"]
+    RxFF_LEVEL_4: [4, "32 Double words"]
+    RxFF_LEVEL_5: [5, "48 Double words"]
+    RxFF_LEVEL_6: [6, "64 Double words"]
+    RxFF_LEVEL_7: [7, "96 Double words"]
+  HRESP_ERR_EN:
+    HRESP_ERR_EN_0: [0, Disable hresponse error interrupt]
+    HRESP_ERR_EN_1: [1, Enable hresponse error interrupt]
+  STATFF_LEVEL:
+    STATFF_LEVEL_0: [0, "4 Double words"]
+    STATFF_LEVEL_1: [1, "8 Double words"]
+    STATFF_LEVEL_2: [2, "12 Double words"]
+    STATFF_LEVEL_3: [3, "16 Double words"]
+    STATFF_LEVEL_4: [4, "24 Double words"]
+    STATFF_LEVEL_5: [5, "32 Double words"]
+    STATFF_LEVEL_6: [6, "48 Double words"]
+    STATFF_LEVEL_7: [7, "64 Double words"]
+  DMA_REQ_EN_SFF:
+    DMA_REQ_EN_SFF_0: [0, Disable the dma request]
+    DMA_REQ_EN_SFF_1: [1, Enable the dma request]
+  DMA_REQ_EN_RFF:
+    DMA_REQ_EN_RFF_0: [0, Disable the dma request]
+    DMA_REQ_EN_RFF_1: [1, Enable the dma request]
+  DMA_REFLASH_SFF:
+    DMA_REFLASH_SFF_0: [0, No reflashing]
+    DMA_REFLASH_SFF_1: [1, Reflash the embedded DMA controller]
+  DMA_REFLASH_RFF:
+    DMA_REFLASH_RFF_0: [0, No reflashing]
+    DMA_REFLASH_RFF_1: [1, Reflash the embedded DMA controller]
+  FRMCNT_RST:
+    FRMCNT_RST_0: [0, Do not reset]
+    FRMCNT_RST_1: [1, Reset frame counter immediately]
+SR:
+  DRDY:
+    DRDY_0: [0, No data (word) is ready]
+    DRDY_1: [1, At least 1 datum (word) is ready in RXFIFO.]
+  ECC_INT:
+    ECC_INT_0: [0, No error detected]
+    ECC_INT_1: [1, Error is detected in BT.656 coding]
+  HRESP_ERR_INT:
+    HRESP_ERR_INT_0: [0, No hresponse error.]
+    HRESP_ERR_INT_1: [1, Hresponse error is detected.]
+  COF_INT:
+    COF_INT_0: [0, Video field has no change.]
+    COF_INT_1: [1, Change of video field is detected.]
+  F1_INT:
+    F1_INT_0: [0, Field 1 of video is not detected.]
+    F1_INT_1: [1, Field 1 of video is about to start.]
+  F2_INT:
+    F2_INT_0: [0, Field 2 of video is not detected]
+    F2_INT_1: [1, Field 2 of video is about to start]
+  SOF_INT:
+    SOF_INT_0: [0, SOF is not detected.]
+    SOF_INT_1: [1, SOF is detected.]
+  EOF_INT:
+    EOF_INT_0: [0, EOF is not detected.]
+    EOF_INT_1: [1, EOF is detected.]
+  RxFF_INT:
+    RxFF_INT_0: [0, RxFIFO is not full.]
+    RxFF_INT_1: [1, RxFIFO is full.]
+  DMA_TSF_DONE_FB1:
+    DMA_TSF_DONE_FB1_0: [0, DMA transfer is not completed.]
+    DMA_TSF_DONE_FB1_1: [1, DMA transfer is completed.]
+  DMA_TSF_DONE_FB2:
+    DMA_TSF_DONE_FB2_0: [0, DMA transfer is not completed.]
+    DMA_TSF_DONE_FB2_1: [1, DMA transfer is completed.]
+  STATFF_INT:
+    STATFF_INT_0: [0, STATFIFO is not full.]
+    STATFF_INT_1: [1, STATFIFO is full.]
+  DMA_TSF_DONE_SFF:
+    DMA_TSF_DONE_SFF_0: [0, DMA transfer is not completed.]
+    DMA_TSF_DONE_SFF_1: [1, DMA transfer is completed.]
+  RF_OR_INT:
+    RF_OR_INT_0: [0, RXFIFO has not overflowed.]
+    RF_OR_INT_1: [1, RXFIFO has overflowed.]
+  SF_OR_INT:
+    SF_OR_INT_0: [0, STATFIFO has not overflowed.]
+    SF_OR_INT_1: [1, STATFIFO has overflowed.]
+CR18:
+  DEINTERLACE_EN:
+    DEINTERLACE_EN_0: [0, Deinterlace disabled]
+    DEINTERLACE_EN_1: [1, Deinterlace enabled]
+  PARALLEL24_EN:
+    PARALLEL24_EN_0: [0, Input is disabled]
+    PARALLEL24_EN_1: [1, Input is enabled]
+  BASEADDR_SWITCH_SEL:
+    BASEADDR_SWITCH_SEL_0: [0, Switching base address at the edge of the vsync]
+    BASEADDR_SWITCH_SEL_1: [1, Switching base address at the edge of the first data of each frame]
+  FIELD0_DONE_IE:
+    FIELD0_DONE_IE_0: [0, Interrupt disabled]
+    FIELD0_DONE_IE_1: [1, Interrupt enabled]
+  DMA_FIELD1_DONE_IE:
+    DMA_FIELD1_DONE_IE_0: [0, Interrupt disabled]
+    DMA_FIELD1_DONE_IE_1: [1, Interrupt enabled]
+  LAST_DMA_REQ_SEL:
+    LAST_DMA_REQ_SEL_0: [0, fifo_full_level]
+    LAST_DMA_REQ_SEL_1: [1, hburst_length]
+  BASEADDR_CHANGE_ERROR_IE:
+    BASEADDR_CHANGE_ERROR_IE_0: [0, Interrupt disabled]
+    BASEADDR_CHANGE_ERROR_IE_1: [1, Interrupt enabled]
+  RGB888A_FORMAT_SEL:
+    RGB888A_FORMAT_SEL_0: [0, "{8'h0, data[23:0]}"]
+    RGB888A_FORMAT_SEL_1: [1, "{data[23:0], 8'h0}"]
+  MASK_OPTION:
+    MASK_OPTION_0: [0, "Writing to memory (OCRAM or external DDR) from first completely frame, when using this option, the CSI_ENABLE should be 1."]
+    MASK_OPTION_1: [1, Writing to memory when CSI_ENABLE is 1.]
+    MASK_OPTION_2: [2, "Writing to memory from second completely frame, when using this option, the CSI_ENABLE should be 1."]
+    MASK_OPTION_3: [3, "Writing to memory when data comes in, not matter the CSI_ENABLE is 1 or 0."]

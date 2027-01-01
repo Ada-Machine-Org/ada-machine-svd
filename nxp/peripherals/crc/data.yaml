@@ -1,0 +1,106 @@
+# SPDX-License-Identifier: BSD-3-Clause
+# Made by tools/import_svd.py. Do not edit: corrections go into patches/.
+_add:
+  DATA:
+    description: CRC Data register
+    alternateGroup: CRC
+    addressOffset: 0x0
+    resetValue: 0xffffffff
+    resetMask: 0xffffffff
+    fields:
+      LL: {description: CRC Low Lower Byte, bitOffset: 0, bitWidth: 8, access: read-write}
+      LU: {description: CRC Low Upper Byte, bitOffset: 8, bitWidth: 8, access: read-write}
+      HL: {description: CRC High Lower Byte, bitOffset: 16, bitWidth: 8, access: read-write}
+      HU: {description: CRC High Upper Byte, bitOffset: 24, bitWidth: 8, access: read-write}
+  DATAL:
+    description: CRC_DATAL register.
+    alternateGroup: CRC
+    addressOffset: 0x0
+    size: 16
+    resetValue: 0xffff
+    resetMask: 0xffff
+    fields:
+      DATAL: {description: DATAL stores the lower 16 bits of the 16/32 bit CRC, bitOffset: 0, bitWidth: 16, access: read-write}
+  DATALL:
+    description: CRC_DATALL register.
+    alternateGroup: CRC
+    addressOffset: 0x0
+    size: 8
+    resetValue: 0xff
+    resetMask: 0xff
+    fields:
+      DATALL: {description: CRCLL stores the first 8 bits of the 32 bit DATA, bitOffset: 0, bitWidth: 8, access: read-write}
+  DATALU:
+    description: CRC_DATALU register.
+    addressOffset: 0x1
+    size: 8
+    resetValue: 0xff
+    resetMask: 0xff
+    fields:
+      DATALU: {description: DATALL stores the second 8 bits of the 32 bit CRC, bitOffset: 0, bitWidth: 8, access: read-write}
+  DATAH:
+    description: CRC_DATAH register.
+    alternateGroup: CRC
+    addressOffset: 0x2
+    size: 16
+    resetValue: 0xffff
+    resetMask: 0xffff
+    fields:
+      DATAH: {description: DATAH stores the high 16 bits of the 16/32 bit CRC, bitOffset: 0, bitWidth: 16, access: read-write}
+  DATAHL:
+    description: CRC_DATAHL register.
+    alternateGroup: CRC
+    addressOffset: 0x2
+    size: 8
+    resetValue: 0xff
+    resetMask: 0xff
+    fields:
+      DATAHL: {description: DATAHL stores the third 8 bits of the 32 bit CRC, bitOffset: 0, bitWidth: 8, access: read-write}
+  DATAHU:
+    description: CRC_DATAHU register.
+    addressOffset: 0x3
+    size: 8
+    resetValue: 0xff
+    resetMask: 0xff
+    fields:
+      DATAHU: {description: DATAHU stores the fourth 8 bits of the 32 bit CRC, bitOffset: 0, bitWidth: 8, access: read-write}
+  GPOLY:
+    description: CRC Polynomial register
+    alternateGroup: CRC
+    addressOffset: 0x4
+    resetValue: 0x1021
+    resetMask: 0xffffffff
+    fields:
+      LOW: {description: Low Polynominal Half-word, bitOffset: 0, bitWidth: 16, access: read-write}
+      HIGH: {description: High Polynominal Half-word, bitOffset: 16, bitWidth: 16, access: read-write}
+  CTRL:
+    description: CRC Control register
+    addressOffset: 0x8
+    resetValue: 0x0
+    resetMask: 0xffffffff
+    fields:
+      TCRC: {description: Width of CRC protocol., bitOffset: 24, bitWidth: 1, access: read-write}
+      WAS: {description: Write CRC Data Register As Seed, bitOffset: 25, bitWidth: 1, access: read-write}
+      FXOR: {description: Complement Read Of CRC Data Register, bitOffset: 26, bitWidth: 1, access: read-write}
+      TOTR: {description: Type Of Transpose For Read, bitOffset: 28, bitWidth: 2, access: read-write}
+      TOT: {description: Type Of Transpose For Writes, bitOffset: 30, bitWidth: 2, access: read-write}
+CTRL:
+  TCRC:
+    V0: [0, "16-bit CRC protocol."]
+    V1: [1, "32-bit CRC protocol."]
+  WAS:
+    V0: [0, Writes to the CRC data register are data values.]
+    V1: [1, Writes to the CRC data register are seed values.]
+  FXOR:
+    V0: [0, No XOR on reading.]
+    V1: [1, Invert or complement the read value of the CRC Data register.]
+  TOTR:
+    V00: [0, No transposition.]
+    V01: [1, "Bits in bytes are transposed; bytes are not transposed."]
+    V10: [2, Both bits in bytes and bytes are transposed.]
+    V11: [3, "Only bytes are transposed; no bits in a byte are transposed."]
+  TOT:
+    V00: [0, No transposition.]
+    V01: [1, "Bits in bytes are transposed; bytes are not transposed."]
+    V10: [2, Both bits in bytes and bytes are transposed.]
+    V11: [3, "Only bytes are transposed; no bits in a byte are transposed."]

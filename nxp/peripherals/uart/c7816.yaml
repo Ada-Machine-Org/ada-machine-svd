@@ -1,0 +1,121 @@
+# SPDX-License-Identifier: BSD-3-Clause
+# Made by tools/import_svd.py. Do not edit: corrections go into patches/.
+_add:
+  C7816:
+    description: UART 7816 Control Register
+    addressOffset: 0x18
+    size: 8
+    resetValue: 0x0
+    resetMask: 0xff
+    fields:
+      ISO_7816E: {description: ISO-7816 Functionality Enabled, bitOffset: 0, bitWidth: 1, access: read-write}
+      TTYPE: {description: Transfer Type, bitOffset: 1, bitWidth: 1, access: read-write}
+      INIT: {description: Detect Initial Character, bitOffset: 2, bitWidth: 1, access: read-write}
+      ANACK: {description: Generate NACK on Error, bitOffset: 3, bitWidth: 1, access: read-write}
+      ONACK: {description: Generate NACK on Overflow, bitOffset: 4, bitWidth: 1, access: read-write}
+  IE7816:
+    description: UART 7816 Interrupt Enable Register
+    addressOffset: 0x19
+    size: 8
+    resetValue: 0x0
+    resetMask: 0xff
+    fields:
+      RXTE: {description: Receive Threshold Exceeded Interrupt Enable, bitOffset: 0, bitWidth: 1, access: read-write}
+      TXTE: {description: Transmit Threshold Exceeded Interrupt Enable, bitOffset: 1, bitWidth: 1, access: read-write}
+      GTVE: {description: Guard Timer Violated Interrupt Enable, bitOffset: 2, bitWidth: 1, access: read-write}
+      INITDE: {description: Initial Character Detected Interrupt Enable, bitOffset: 4, bitWidth: 1, access: read-write}
+      BWTE: {description: Block Wait Timer Interrupt Enable, bitOffset: 5, bitWidth: 1, access: read-write}
+      CWTE: {description: Character Wait Timer Interrupt Enable, bitOffset: 6, bitWidth: 1, access: read-write}
+      WTE: {description: Wait Timer Interrupt Enable, bitOffset: 7, bitWidth: 1, access: read-write}
+  IS7816:
+    description: UART 7816 Interrupt Status Register
+    addressOffset: 0x1a
+    size: 8
+    resetValue: 0x0
+    resetMask: 0xff
+    fields:
+      RXT: {description: Receive Threshold Exceeded Interrupt, bitOffset: 0, bitWidth: 1, access: read-write}
+      TXT: {description: Transmit Threshold Exceeded Interrupt, bitOffset: 1, bitWidth: 1, access: read-write}
+      GTV: {description: Guard Timer Violated Interrupt, bitOffset: 2, bitWidth: 1, access: read-write}
+      INITD: {description: Initial Character Detected Interrupt, bitOffset: 4, bitWidth: 1, access: read-write}
+      BWT: {description: Block Wait Timer Interrupt, bitOffset: 5, bitWidth: 1, access: read-write}
+      CWT: {description: Character Wait Timer Interrupt, bitOffset: 6, bitWidth: 1, access: read-write}
+      WT: {description: Wait Timer Interrupt, bitOffset: 7, bitWidth: 1, access: read-write}
+  WP7816T0:
+    description: UART 7816 Wait Parameter Register
+    alternateGroup: UART0
+    addressOffset: 0x1b
+    size: 8
+    resetValue: 0xa
+    resetMask: 0xff
+    fields:
+      WI: {description: "Wait Timer Interrupt (C7816[TTYPE] = 0)", bitOffset: 0, bitWidth: 8, access: read-write}
+  ET7816:
+    description: UART 7816 Error Threshold Register
+    addressOffset: 0x1e
+    size: 8
+    resetValue: 0x0
+    resetMask: 0xff
+    fields:
+      RXTHRESHOLD: {description: Receive NACK Threshold, bitOffset: 0, bitWidth: 4, access: read-write}
+      TXTHRESHOLD: {description: Transmit NACK Threshold, bitOffset: 4, bitWidth: 4, access: read-write}
+C7816:
+  ISO_7816E:
+    V0: [0, "ISO-7816 functionality is turned off / not enabled."]
+    V1: [1, "ISO-7816 functionality is turned on / enabled."]
+  TTYPE:
+    V0: [0, "T = 0 Per the ISO-7816 specification."]
+    V1: [1, "T = 1 Per the ISO-7816 specification."]
+  INIT:
+    V0: [0, Normal operating mode. Receiver does not seek to identify initial character.]
+    V1: [1, Receiver searches for initial character.]
+  ANACK:
+    V0: [0, No NACK is automatically generated.]
+    V1: [1, A NACK is automatically generated if a parity error is detected or if an invalid initial character is detected.]
+  ONACK:
+    V0: [0, The received data does not generate a NACK when the receipt of the data results in an overflow event.]
+    V1: [1, "If the receiver buffer overflows, a NACK is automatically sent on a received character."]
+IE7816:
+  RXTE:
+    V0: [0, "The assertion of the IS7816[RXT] bit will not result in the generation of an interrupt."]
+    V1: [1, "The assertion of the IS7816[RXT] bit will result in the generation of an interrupt."]
+  TXTE:
+    V0: [0, "The assertion of the IS7816[TXT] bit will not result in the generation of an interrupt."]
+    V1: [1, "The assertion of the IS7816[TXT] bit will result in the generation of an interrupt."]
+  GTVE:
+    V0: [0, "The assertion of the IS7816[GTV] bit will not result in the generation of an interrupt."]
+    V1: [1, "The assertion of the IS7816[GTV] bit will result in the generation of an interrupt."]
+  INITDE:
+    V0: [0, "The assertion of the IS7816[INITD] bit will not result in the generation of an interrupt."]
+    V1: [1, "The assertion of the IS7816[INITD] bit will result in the generation of an interrupt."]
+  BWTE:
+    V0: [0, "The assertion of the IS7816[BWT] bit will not result in the generation of an interrupt."]
+    V1: [1, "The assertion of the IS7816[BWT] bit will result in the generation of an interrupt."]
+  CWTE:
+    V0: [0, "The assertion of the IS7816[CWT] bit will not result in the generation of an interrupt."]
+    V1: [1, "The assertion of the IS7816[CWT] bit will result in the generation of an interrupt."]
+  WTE:
+    V0: [0, "The assertion of the IS7816[WT] bit will not result in the generation of an interrupt."]
+    V1: [1, "The assertion of the IS7816[WT] bit will result in the generation of an interrupt."]
+IS7816:
+  RXT:
+    V0: [0, "The number of consecutive NACKS generated as a result of parity errors and buffer overruns is less than or equal to the value in ET7816[RXTHRESHOLD]."]
+    V1: [1, "The number of consecutive NACKS generated as a result of parity errors and buffer overruns is greater than the value in ET7816[RXTHRESHOLD]."]
+  TXT:
+    V0: [0, "The number of retries and corresponding NACKS does not exceed the value in the ET7816[TXTHRESHOLD] field."]
+    V1: [1, "The number of retries and corresponding NACKS exceeds the value in the ET7816[TXTHRESHOLD] field."]
+  GTV:
+    V0: [0, "A guard time (GT, CGT or BGT) has not been violated."]
+    V1: [1, "A guard time (GT, CGT or BGT) has been violated."]
+  INITD:
+    V0: [0, A valid initial character has not been received.]
+    V1: [1, A valid initial character has been received.]
+  BWT:
+    V0: [0, Block wait time (BWT) has not been violated.]
+    V1: [1, Block wait tTime (BWT) has been violated.]
+  CWT:
+    V0: [0, Character wait time (CWT) has not been violated.]
+    V1: [1, Character wait time (CWT) has been violated.]
+  WT:
+    V0: [0, Wait time (WT) has not been violated.]
+    V1: [1, Wait time (WT) has been violated.]

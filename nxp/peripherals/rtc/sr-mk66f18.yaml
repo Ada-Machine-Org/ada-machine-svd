@@ -1,0 +1,243 @@
+# SPDX-License-Identifier: BSD-3-Clause
+# Made by tools/import_svd.py. Do not edit: corrections go into patches/.
+_add:
+  SR:
+    description: RTC Status Register
+    addressOffset: 0x14
+    resetValue: 0x1
+    resetMask: 0xffffffff
+    fields:
+      TIF: {description: Time Invalid Flag, bitOffset: 0, bitWidth: 1, access: read-only}
+      TOF: {description: Time Overflow Flag, bitOffset: 1, bitWidth: 1, access: read-only}
+      TAF: {description: Time Alarm Flag, bitOffset: 2, bitWidth: 1, access: read-only}
+      MOF: {description: Monotonic Overflow Flag, bitOffset: 3, bitWidth: 1, access: read-only}
+      TCE: {description: Time Counter Enable, bitOffset: 4, bitWidth: 1, access: read-write}
+  LR:
+    description: RTC Lock Register
+    addressOffset: 0x18
+    resetValue: 0xffff
+    resetMask: 0xffffffff
+    fields:
+      TCL: {description: Time Compensation Lock, bitOffset: 3, bitWidth: 1, access: read-write}
+      CRL: {description: Control Register Lock, bitOffset: 4, bitWidth: 1, access: read-write}
+      SRL: {description: Status Register Lock, bitOffset: 5, bitWidth: 1, access: read-write}
+      LRL: {description: Lock Register Lock, bitOffset: 6, bitWidth: 1, access: read-write}
+      TTSL: {description: Tamper Time Seconds Lock, bitOffset: 8, bitWidth: 1, access: read-write}
+      MEL: {description: Monotonic Enable Lock, bitOffset: 9, bitWidth: 1, access: read-write}
+      MCLL: {description: Monotonic Counter Low Lock, bitOffset: 10, bitWidth: 1, access: read-write}
+      MCHL: {description: Monotonic Counter High Lock, bitOffset: 11, bitWidth: 1, access: read-write}
+  IER:
+    description: RTC Interrupt Enable Register
+    addressOffset: 0x1c
+    resetValue: 0x7
+    resetMask: 0xffffffff
+    fields:
+      TIIE: {description: Time Invalid Interrupt Enable, bitOffset: 0, bitWidth: 1, access: read-write}
+      TOIE: {description: Time Overflow Interrupt Enable, bitOffset: 1, bitWidth: 1, access: read-write}
+      TAIE: {description: Time Alarm Interrupt Enable, bitOffset: 2, bitWidth: 1, access: read-write}
+      MOIE: {description: Monotonic Overflow Interrupt Enable, bitOffset: 3, bitWidth: 1, access: read-write}
+      TSIE: {description: Time Seconds Interrupt Enable, bitOffset: 4, bitWidth: 1, access: read-write}
+      WPON: {description: Wakeup Pin On, bitOffset: 7, bitWidth: 1, access: read-write}
+  TTSR:
+    description: RTC Tamper Time Seconds Register
+    addressOffset: 0x20
+    access: read-only
+    resetValue: 0x0
+    resetMask: 0x0
+    fields:
+      TTS: {description: Tamper Time Seconds, bitOffset: 0, bitWidth: 32, access: read-only}
+  MER:
+    description: RTC Monotonic Enable Register
+    addressOffset: 0x24
+    resetValue: 0x0
+    resetMask: 0xffffffff
+    fields:
+      MCE: {description: Monotonic Counter Enable, bitOffset: 4, bitWidth: 1, access: read-write}
+  MCLR:
+    description: RTC Monotonic Counter Low Register
+    addressOffset: 0x28
+    resetValue: 0x0
+    resetMask: 0xffffffff
+    fields:
+      MCL: {description: Monotonic Counter Low, bitOffset: 0, bitWidth: 32, access: read-write}
+  MCHR:
+    description: RTC Monotonic Counter High Register
+    addressOffset: 0x2c
+    resetValue: 0x0
+    resetMask: 0xffffffff
+    fields:
+      MCH: {description: Monotonic Counter High, bitOffset: 0, bitWidth: 32, access: read-write}
+  WAR:
+    description: RTC Write Access Register
+    addressOffset: 0x800
+    resetValue: 0xffff
+    resetMask: 0xffffffff
+    fields:
+      TSRW: {description: Time Seconds Register Write, bitOffset: 0, bitWidth: 1, access: read-write}
+      TPRW: {description: Time Prescaler Register Write, bitOffset: 1, bitWidth: 1, access: read-write}
+      TARW: {description: Time Alarm Register Write, bitOffset: 2, bitWidth: 1, access: read-write}
+      TCRW: {description: Time Compensation Register Write, bitOffset: 3, bitWidth: 1, access: read-write}
+      CRW: {description: Control Register Write, bitOffset: 4, bitWidth: 1, access: read-write}
+      SRW: {description: Status Register Write, bitOffset: 5, bitWidth: 1, access: read-write}
+      LRW: {description: Lock Register Write, bitOffset: 6, bitWidth: 1, access: read-write}
+      IERW: {description: Interrupt Enable Register Write, bitOffset: 7, bitWidth: 1, access: read-write}
+      TTSW: {description: Tamper Time Seconds Write, bitOffset: 8, bitWidth: 1, access: read-write}
+      MERW: {description: Monotonic Enable Register Write, bitOffset: 9, bitWidth: 1, access: read-write}
+      MCLW: {description: Monotonic Counter Low Write, bitOffset: 10, bitWidth: 1, access: read-write}
+      MCHW: {description: Monotonic Counter High Write, bitOffset: 11, bitWidth: 1, access: read-write}
+  RAR:
+    description: RTC Read Access Register
+    addressOffset: 0x804
+    resetValue: 0xffff
+    resetMask: 0xffffffff
+    fields:
+      TSRR: {description: Time Seconds Register Read, bitOffset: 0, bitWidth: 1, access: read-write}
+      TPRR: {description: Time Prescaler Register Read, bitOffset: 1, bitWidth: 1, access: read-write}
+      TARR: {description: Time Alarm Register Read, bitOffset: 2, bitWidth: 1, access: read-write}
+      TCRR: {description: Time Compensation Register Read, bitOffset: 3, bitWidth: 1, access: read-write}
+      CRR: {description: Control Register Read, bitOffset: 4, bitWidth: 1, access: read-write}
+      SRR: {description: Status Register Read, bitOffset: 5, bitWidth: 1, access: read-write}
+      LRR: {description: Lock Register Read, bitOffset: 6, bitWidth: 1, access: read-write}
+      IERR: {description: Interrupt Enable Register Read, bitOffset: 7, bitWidth: 1, access: read-write}
+      TTSR: {description: Tamper Time Seconds Read, bitOffset: 8, bitWidth: 1, access: read-write}
+      MERR: {description: Monotonic Enable Register Read, bitOffset: 9, bitWidth: 1, access: read-write}
+      MCLR: {description: Monotonic Counter Low Read, bitOffset: 10, bitWidth: 1, access: read-write}
+      MCHR: {description: Monotonic Counter High Read, bitOffset: 11, bitWidth: 1, access: read-write}
+SR:
+  TIF:
+    V0: [0, Time is valid.]
+    V1: [1, Time is invalid and time counter is read as zero.]
+  TOF:
+    V0: [0, Time overflow has not occurred.]
+    V1: [1, Time overflow has occurred and time counter is read as zero.]
+  TAF:
+    V0: [0, Time alarm has not occurred.]
+    V1: [1, Time alarm has occurred.]
+  MOF:
+    V0: [0, Monotonic counter overflow has not occurred.]
+    V1: [1, Monotonic counter overflow has occurred and monotonic counter is read as zero.]
+  TCE:
+    V0: [0, Time counter is disabled.]
+    V1: [1, Time counter is enabled.]
+LR:
+  TCL:
+    V0: [0, Time Compensation Register is locked and writes are ignored.]
+    V1: [1, Time Compensation Register is not locked and writes complete as normal.]
+  CRL:
+    V0: [0, Control Register is locked and writes are ignored.]
+    V1: [1, Control Register is not locked and writes complete as normal.]
+  SRL:
+    V0: [0, Status Register is locked and writes are ignored.]
+    V1: [1, Status Register is not locked and writes complete as normal.]
+  LRL:
+    V0: [0, Lock Register is locked and writes are ignored.]
+    V1: [1, Lock Register is not locked and writes complete as normal.]
+  TTSL:
+    V0: [0, Tamper Time Seconds Register is locked and writes are ignored.]
+    V1: [1, Tamper Time Seconds Register is not locked and writes complete as normal.]
+  MEL:
+    V0: [0, Monotonic Enable Register is locked and writes are ignored.]
+    V1: [1, Monotonic Enable Register is not locked and writes complete as normal.]
+  MCLL:
+    V0: [0, Monotonic Counter Low Register is locked and writes are ignored.]
+    V1: [1, Monotonic Counter Low Register is not locked and writes complete as normal.]
+  MCHL:
+    V0: [0, Monotonic Counter High Register is locked and writes are ignored.]
+    V1: [1, Monotonic Counter High Register is not locked and writes complete as normal.]
+IER:
+  TIIE:
+    V0: [0, Time invalid flag does not generate an interrupt.]
+    V1: [1, Time invalid flag does generate an interrupt.]
+  TOIE:
+    V0: [0, Time overflow flag does not generate an interrupt.]
+    V1: [1, Time overflow flag does generate an interrupt.]
+  TAIE:
+    V0: [0, Time alarm flag does not generate an interrupt.]
+    V1: [1, Time alarm flag does generate an interrupt.]
+  MOIE:
+    V0: [0, Monotonic overflow flag does not generate an interrupt.]
+    V1: [1, Monotonic overflow flag does generate an interrupt.]
+  TSIE:
+    V0: [0, Seconds interrupt is disabled.]
+    V1: [1, Seconds interrupt is enabled.]
+  WPON:
+    V0: [0, No effect.]
+    V1: [1, "If the wakeup pin is enabled, then the wakeup pin will assert."]
+MER:
+  MCE:
+    V0: [0, Writes to the monotonic counter load the counter with the value written.]
+    V1: [1, Writes to the monotonic counter increment the counter.]
+WAR:
+  TSRW:
+    V0: [0, Writes to the Time Seconds Register are ignored.]
+    V1: [1, Writes to the Time Seconds Register complete as normal.]
+  TPRW:
+    V0: [0, Writes to the Time Prescaler Register are ignored.]
+    V1: [1, Writes to the Time Prescaler Register complete as normal.]
+  TARW:
+    V0: [0, Writes to the Time Alarm Register are ignored.]
+    V1: [1, Writes to the Time Alarm Register complete as normal.]
+  TCRW:
+    V0: [0, Writes to the Time Compensation Register are ignored.]
+    V1: [1, Writes to the Time Compensation Register complete as normal.]
+  CRW:
+    V0: [0, Writes to the Control Register are ignored.]
+    V1: [1, Writes to the Control Register complete as normal.]
+  SRW:
+    V0: [0, Writes to the Status Register are ignored.]
+    V1: [1, Writes to the Status Register complete as normal.]
+  LRW:
+    V0: [0, Writes to the Lock Register are ignored.]
+    V1: [1, Writes to the Lock Register complete as normal.]
+  IERW:
+    V0: [0, Writes to the Interupt Enable Register are ignored.]
+    V1: [1, Writes to the Interrupt Enable Register complete as normal.]
+  TTSW:
+    V0: [0, Writes to the Tamper Time Seconds Register are ignored.]
+    V1: [1, Writes to the Tamper Time Seconds Register complete as normal.]
+  MERW:
+    V0: [0, Writes to the Monotonic Enable Register are ignored.]
+    V1: [1, Writes to the Monotonic Enable Register complete as normal.]
+  MCLW:
+    V0: [0, Writes to the Monotonic Counter Low Register are ignored.]
+    V1: [1, Writes to the Monotonic Counter Low Register complete as normal.]
+  MCHW:
+    V0: [0, Writes to the Monotonic Counter High Register are ignored.]
+    V1: [1, Writes to the Monotonic Counter High Register complete as normal.]
+RAR:
+  TSRR:
+    V0: [0, Reads to the Time Seconds Register are ignored.]
+    V1: [1, Reads to the Time Seconds Register complete as normal.]
+  TPRR:
+    V0: [0, Reads to the Time Pprescaler Register are ignored.]
+    V1: [1, Reads to the Time Prescaler Register complete as normal.]
+  TARR:
+    V0: [0, Reads to the Time Alarm Register are ignored.]
+    V1: [1, Reads to the Time Alarm Register complete as normal.]
+  TCRR:
+    V0: [0, Reads to the Time Compensation Register are ignored.]
+    V1: [1, Reads to the Time Compensation Register complete as normal.]
+  CRR:
+    V0: [0, Reads to the Control Register are ignored.]
+    V1: [1, Reads to the Control Register complete as normal.]
+  SRR:
+    V0: [0, Reads to the Status Register are ignored.]
+    V1: [1, Reads to the Status Register complete as normal.]
+  LRR:
+    V0: [0, Reads to the Lock Register are ignored.]
+    V1: [1, Reads to the Lock Register complete as normal.]
+  IERR:
+    V0: [0, Reads to the Interrupt Enable Register are ignored.]
+    V1: [1, Reads to the Interrupt Enable Register complete as normal.]
+  TTSR:
+    V0: [0, Reads to the Tamper Time Seconds Register are ignored.]
+    V1: [1, Reads to the Tamper Time Seconds Register complete as normal.]
+  MERR:
+    V0: [0, Reads to the Monotonic Enable Register are ignored.]
+    V1: [1, Reads to the Monotonic Enable Register complete as normal.]
+  MCLR:
+    V0: [0, Reads to the Monotonic Counter Low Register are ignored.]
+    V1: [1, Reads to the Monotonic Counter Low Register complete as normal.]
+  MCHR:
+    V0: [0, Reads to the Monotonic Counter High Register are ignored.]
+    V1: [1, Reads to the Monotonic Counter High Register complete as normal.]

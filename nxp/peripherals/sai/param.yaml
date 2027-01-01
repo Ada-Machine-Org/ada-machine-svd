@@ -1,0 +1,174 @@
+# SPDX-License-Identifier: BSD-3-Clause
+# Made by tools/import_svd.py. Do not edit: corrections go into patches/.
+_add:
+  PARAM:
+    description: Parameter
+    addressOffset: 0x4
+    access: read-only
+    resetValue: 0x50504
+    resetMask: 0xffffffff
+    fields:
+      DATALINE: {description: Number of Datalines, bitOffset: 0, bitWidth: 4, access: read-only}
+      FIFO: {description: FIFO Size, bitOffset: 8, bitWidth: 4, access: read-only}
+      FRAME: {description: Frame Size, bitOffset: 16, bitWidth: 4, access: read-only}
+  TCR3:
+    description: Transmit Configuration 3
+    addressOffset: 0x14
+    resetValue: 0x0
+    resetMask: 0xffffffff
+    fields:
+      WDFL: {description: Word Flag Configuration, bitOffset: 0, bitWidth: 5, access: read-write}
+      TCE: {description: Transmit Channel Enable, bitOffset: 16, bitWidth: 4, access: read-write}
+      CFR: {description: Channel FIFO Reset, bitOffset: 24, bitWidth: 4, access: read-write}
+  TCR4:
+    description: Transmit Configuration 4
+    addressOffset: 0x18
+    resetValue: 0x0
+    resetMask: 0xffffffff
+    fields:
+      FSD: {description: Frame Sync Direction, bitOffset: 0, bitWidth: 1, access: read-write}
+      FSP: {description: Frame Sync Polarity, bitOffset: 1, bitWidth: 1, access: read-write}
+      ONDEM: {description: On Demand Mode, bitOffset: 2, bitWidth: 1, access: read-write}
+      FSE: {description: Frame Sync Early, bitOffset: 3, bitWidth: 1, access: read-write}
+      MF: {description: MSB First, bitOffset: 4, bitWidth: 1, access: read-write}
+      CHMOD: {description: Channel Mode, bitOffset: 5, bitWidth: 1, access: read-write}
+      SYWD: {description: Sync Width, bitOffset: 8, bitWidth: 5, access: read-write}
+      FRSZ: {description: Frame size, bitOffset: 16, bitWidth: 5, access: read-write}
+      FPACK: {description: FIFO Packing Mode, bitOffset: 24, bitWidth: 2, access: read-write}
+      FCOMB: {description: FIFO Combine Mode, bitOffset: 26, bitWidth: 2, access: read-write}
+      FCONT: {description: FIFO Continue on Error, bitOffset: 28, bitWidth: 1, access: read-write}
+  TDR[%s]:
+    dim: 4
+    dimIncrement: 0x4
+    description: Transmit Data
+    addressOffset: 0x20
+    resetValue: 0x0
+    resetMask: 0xffffffff
+    fields:
+      TDR: {description: Transmit Data Register, bitOffset: 0, bitWidth: 32, access: read-write}
+  TFR[%s]:
+    dim: 4
+    dimIncrement: 0x4
+    description: Transmit FIFO
+    addressOffset: 0x40
+    access: read-only
+    resetValue: 0x0
+    resetMask: 0xffffffff
+    fields:
+      RFP: {description: Read FIFO Pointer, bitOffset: 0, bitWidth: 6, access: read-only}
+      WFP: {description: Write FIFO Pointer, bitOffset: 16, bitWidth: 6, access: read-only}
+      WCP: {description: Write Channel Pointer, bitOffset: 31, bitWidth: 1, access: read-only}
+  RCR3:
+    description: Receive Configuration 3
+    addressOffset: 0x94
+    resetValue: 0x0
+    resetMask: 0xffffffff
+    fields:
+      WDFL: {description: Word Flag Configuration, bitOffset: 0, bitWidth: 5, access: read-write}
+      RCE: {description: Receive Channel Enable, bitOffset: 16, bitWidth: 4, access: read-write}
+      CFR: {description: Channel FIFO Reset, bitOffset: 24, bitWidth: 4, access: read-write}
+  RCR4:
+    description: Receive Configuration 4
+    addressOffset: 0x98
+    resetValue: 0x0
+    resetMask: 0xffffffff
+    fields:
+      FSD: {description: Frame Sync Direction, bitOffset: 0, bitWidth: 1, access: read-write}
+      FSP: {description: Frame Sync Polarity, bitOffset: 1, bitWidth: 1, access: read-write}
+      ONDEM: {description: On Demand Mode, bitOffset: 2, bitWidth: 1, access: read-write}
+      FSE: {description: Frame Sync Early, bitOffset: 3, bitWidth: 1, access: read-write}
+      MF: {description: MSB First, bitOffset: 4, bitWidth: 1, access: read-write}
+      SYWD: {description: Sync Width, bitOffset: 8, bitWidth: 5, access: read-write}
+      FRSZ: {description: Frame Size, bitOffset: 16, bitWidth: 5, access: read-write}
+      FPACK: {description: FIFO Packing Mode, bitOffset: 24, bitWidth: 2, access: read-write}
+      FCOMB: {description: FIFO Combine Mode, bitOffset: 26, bitWidth: 2, access: read-write}
+      FCONT: {description: FIFO Continue on Error, bitOffset: 28, bitWidth: 1, access: read-write}
+  RDR[%s]:
+    dim: 4
+    dimIncrement: 0x4
+    description: Receive Data
+    addressOffset: 0xa0
+    access: read-only
+    resetValue: 0x0
+    resetMask: 0xffffffff
+    fields:
+      RDR: {description: Receive Data Register, bitOffset: 0, bitWidth: 32, access: read-only}
+  RFR[%s]:
+    dim: 4
+    dimIncrement: 0x4
+    description: Receive FIFO
+    addressOffset: 0xc0
+    access: read-only
+    resetValue: 0x0
+    resetMask: 0xffffffff
+    fields:
+      RFP: {description: Read FIFO Pointer, bitOffset: 0, bitWidth: 6, access: read-only}
+      RCP: {description: Receive Channel Pointer, bitOffset: 15, bitWidth: 1, access: read-only}
+      WFP: {description: Write FIFO Pointer, bitOffset: 16, bitWidth: 6, access: read-only}
+TCR4:
+  FSD:
+    EXT_IN_SLAVE_MODE: [0, Frame sync is generated externally in Slave mode.]
+    INT_IN_MASTER_MODE: [1, Frame sync is generated internally in Master mode.]
+  FSP:
+    ACTIVE_HIGH: [0, Frame sync is active high.]
+    ACTIVE_LOW: [1, Frame sync is active low.]
+  ONDEM:
+    CONTINUOUS_FRAME_SYNC: [0, Internal frame sync is generated continuously.]
+    ON_DEMAND_FRAME_SYNC: [1, Internal frame sync is generated when the FIFO warning flag is clear.]
+  FSE:
+    DISABLE: [0, Frame sync asserts with the first bit of the frame.]
+    ENABLE: [1, Frame sync asserts one bit before the first bit of the frame.]
+  MF:
+    DISABLE: [0, LSB is transmitted first.]
+    ENABLE: [1, MSB is transmitted first.]
+  CHMOD:
+    TDM_MODE: [0, "TDM mode, transmit data pins are tri-stated when slots are masked or channels are disabled."]
+    OUTPUT_MODE: [1, "Output mode, transmit data pins are never tri-stated and will output zero when slots are masked or channels are disabled."]
+  FPACK:
+    DISABLED: [0, FIFO packing is disabled.]
+    EIGHT_BIT_FIFO_PACKING: [2, "8-bit FIFO packing is enabled."]
+    SIXTEEN_BIT_FIFO_PACKING: [3, "16-bit FIFO packing is enabled."]
+  FCOMB:
+    DISABLED: [0, FIFO combine mode disabled.]
+    ENABLED_ON_FIFO_READS: [1, FIFO combine mode enabled on FIFO reads (from transmit shift registers).]
+    ENABLED_ON_FIFO_WRITES: [2, FIFO combine mode enabled on FIFO writes (by software).]
+    ENABLED_ON_FIFO_READS_WRITES: [3, FIFO combine mode enabled on FIFO reads (from transmit shift registers) and writes (by software).]
+  FCONT:
+    DISABLE: [0, "On FIFO error, the SAI will continue from the start of the next frame after the FIFO error flag has been cleared."]
+    ENABLE: [1, "On FIFO error, the SAI will continue from the same word that caused the FIFO error to set after the FIFO warning flag has been cleared."]
+"TFR[[]%s]":
+  WCP:
+    DISABLE: [0, No effect.]
+    ENABLE: [1, FIFO combine is enabled for FIFO writes and this FIFO will be written on the next FIFO write.]
+RCR4:
+  FSD:
+    EXT_SLAVE_MODE: [0, Frame Sync is generated externally in Slave mode.]
+    INT_MASTER_MODE: [1, Frame Sync is generated internally in Master mode.]
+  FSP:
+    ACTIVE_HIGH: [0, Frame sync is active high.]
+    ACTIVE_LOW: [1, Frame sync is active low.]
+  ONDEM:
+    DISABLE: [0, Internal frame sync is generated continuously.]
+    ENABLE: [1, Internal frame sync is generated when the FIFO warning flag is clear.]
+  FSE:
+    DISABLE: [0, Frame sync asserts with the first bit of the frame.]
+    ENABLE: [1, Frame sync asserts one bit before the first bit of the frame.]
+  MF:
+    DISABLE: [0, LSB is received first.]
+    ENABLE: [1, MSB is received first.]
+  FPACK:
+    DISABLED: [0, FIFO packing is disabled]
+    EIGHT_BIT_PACKING: [2, "8-bit FIFO packing is enabled"]
+    SIXTEEN_BIT_PACKING: [3, "16-bit FIFO packing is enabled"]
+  FCOMB:
+    DISABLED: [0, FIFO combine mode disabled.]
+    ENA_ON_FIFO_WRITES: [1, FIFO combine mode enabled on FIFO writes (from receive shift registers).]
+    ENA_ON_FIFO_READS: [2, FIFO combine mode enabled on FIFO reads (by software).]
+    ENA_ON_FIFO_WRITES_READS: [3, FIFO combine mode enabled on FIFO writes (from receive shift registers) and reads (by software).]
+  FCONT:
+    DISABLE: [0, "On FIFO error, the SAI will continue from the start of the next frame after the FIFO error flag has been cleared."]
+    ENABLE: [1, "On FIFO error, the SAI will continue from the same word that caused the FIFO error to set after the FIFO warning flag has been cleared."]
+"RFR[[]%s]":
+  RCP:
+    DISABLE: [0, No effect.]
+    ENABLE: [1, FIFO combine is enabled for FIFO reads and this FIFO will be read on the next FIFO read.]

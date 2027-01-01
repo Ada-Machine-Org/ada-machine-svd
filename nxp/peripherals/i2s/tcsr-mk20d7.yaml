@@ -1,0 +1,415 @@
+# SPDX-License-Identifier: BSD-3-Clause
+# Made by tools/import_svd.py. Do not edit: corrections go into patches/.
+_add:
+  TCSR:
+    description: SAI Transmit Control Register
+    addressOffset: 0x0
+    resetValue: 0x0
+    resetMask: 0xffffffff
+    fields:
+      FRDE: {description: FIFO request DMA enable, bitOffset: 0, bitWidth: 1, access: read-write}
+      FWDE: {description: FIFO warning DMA enable, bitOffset: 1, bitWidth: 1, access: read-write}
+      FRIE: {description: FIFO request interrupt enable, bitOffset: 8, bitWidth: 1, access: read-write}
+      FWIE: {description: FIFO warning interrupt enable, bitOffset: 9, bitWidth: 1, access: read-write}
+      FEIE: {description: FIFO error interrupt enable, bitOffset: 10, bitWidth: 1, access: read-write}
+      SEIE: {description: Sync error interrupt enable, bitOffset: 11, bitWidth: 1, access: read-write}
+      WSIE: {description: Word start interrupt enable, bitOffset: 12, bitWidth: 1, access: read-write}
+      FRF: {description: FIFO request flag, bitOffset: 16, bitWidth: 1, access: read-only}
+      FWF: {description: FIFO warning flag, bitOffset: 17, bitWidth: 1, access: read-only}
+      FEF: {description: FIFO error flag, bitOffset: 18, bitWidth: 1, access: read-write}
+      SEF: {description: Sync error flag, bitOffset: 19, bitWidth: 1, access: read-write}
+      WSF: {description: Word start flag, bitOffset: 20, bitWidth: 1, access: read-write}
+      SR: {description: Software reset, bitOffset: 24, bitWidth: 1, access: read-write}
+      FR: {description: FIFO reset, bitOffset: 25, bitWidth: 1, access: write-only}
+      BCE: {description: Bit Clock Enable, bitOffset: 28, bitWidth: 1, access: read-write}
+      DBGE: {description: Debug enable, bitOffset: 29, bitWidth: 1, access: read-write}
+      STOPE: {description: Stop enable, bitOffset: 30, bitWidth: 1, access: read-write}
+      TE: {description: Transmitter enable, bitOffset: 31, bitWidth: 1, access: read-write}
+  TCR1:
+    description: SAI Transmit Configuration 1 Register
+    addressOffset: 0x4
+    resetValue: 0x0
+    resetMask: 0xffffffff
+    fields:
+      TFW: {description: Transmit FIFO watermark, bitOffset: 0, bitWidth: 3, access: read-write}
+  TCR2:
+    description: SAI Transmit Configuration 2 Register
+    addressOffset: 0x8
+    resetValue: 0x0
+    resetMask: 0xffffffff
+    fields:
+      DIV: {description: Bit clock divide, bitOffset: 0, bitWidth: 8, access: read-write}
+      BCD: {description: Bit clock direction, bitOffset: 24, bitWidth: 1, access: read-write}
+      BCP: {description: Bit clock polarity, bitOffset: 25, bitWidth: 1, access: read-write}
+      MSEL: {description: MCLK Select, bitOffset: 26, bitWidth: 2, access: read-write}
+      BCI: {description: Bit Clock Input, bitOffset: 28, bitWidth: 1, access: read-write}
+      BCS: {description: Bit Clock Swap, bitOffset: 29, bitWidth: 1, access: read-write}
+      SYNC: {description: Synchronous Mode, bitOffset: 30, bitWidth: 2, access: read-write}
+  TCR3:
+    description: SAI Transmit Configuration 3 Register
+    addressOffset: 0xc
+    resetValue: 0x0
+    resetMask: 0xffffffff
+    fields:
+      WDFL: {description: Word flag configuration, bitOffset: 0, bitWidth: 5, access: read-write}
+      TCE: {description: Transmit channel enable, bitOffset: 16, bitWidth: 2, access: read-write}
+  TCR4:
+    description: SAI Transmit Configuration 4 Register
+    addressOffset: 0x10
+    resetValue: 0x0
+    resetMask: 0xffffffff
+    fields:
+      FSD: {description: Frame sync direction, bitOffset: 0, bitWidth: 1, access: read-write}
+      FSP: {description: Frame sync polarity, bitOffset: 1, bitWidth: 1, access: read-write}
+      FSE: {description: Frame sync early, bitOffset: 3, bitWidth: 1, access: read-write}
+      MF: {description: MSB first, bitOffset: 4, bitWidth: 1, access: read-write}
+      SYWD: {description: Sync width, bitOffset: 8, bitWidth: 5, access: read-write}
+      FRSZ: {description: Frame size, bitOffset: 16, bitWidth: 5, access: read-write}
+  TCR5:
+    description: SAI Transmit Configuration 5 Register
+    addressOffset: 0x14
+    resetValue: 0x0
+    resetMask: 0xffffffff
+    fields:
+      FBT: {description: First bit shifted, bitOffset: 8, bitWidth: 5, access: read-write}
+      W0W: {description: Word 0 width, bitOffset: 16, bitWidth: 5, access: read-write}
+      WNW: {description: Word N width, bitOffset: 24, bitWidth: 5, access: read-write}
+  TDR%s:
+    dim: 2
+    dimIncrement: 0x4
+    dimIndex: "0-1"
+    description: SAI Transmit Data Register
+    addressOffset: 0x20
+    access: write-only
+    resetValue: 0x0
+    resetMask: 0xffffffff
+    fields:
+      TDR: {description: Transmit data register, bitOffset: 0, bitWidth: 32, access: write-only}
+  TFR%s:
+    dim: 2
+    dimIncrement: 0x4
+    dimIndex: "0-1"
+    description: SAI Transmit FIFO Register
+    addressOffset: 0x40
+    access: read-only
+    resetValue: 0x0
+    resetMask: 0xffffffff
+    fields:
+      RFP: {description: Read FIFO pointer, bitOffset: 0, bitWidth: 4, access: read-only}
+      WFP: {description: Write FIFO pointer, bitOffset: 16, bitWidth: 4, access: read-only}
+  TMR:
+    description: SAI Transmit Mask Register
+    addressOffset: 0x60
+    resetValue: 0x0
+    resetMask: 0xffffffff
+    fields:
+      TWM: {description: Transmit word mask, bitOffset: 0, bitWidth: 32, access: read-write}
+  RCSR:
+    description: SAI Receive Control Register
+    addressOffset: 0x80
+    resetValue: 0x0
+    resetMask: 0xffffffff
+    fields:
+      FRDE: {description: FIFO request DMA enable, bitOffset: 0, bitWidth: 1, access: read-write}
+      FWDE: {description: FIFO warning DMA enable, bitOffset: 1, bitWidth: 1, access: read-write}
+      FRIE: {description: FIFO request interrupt enable, bitOffset: 8, bitWidth: 1, access: read-write}
+      FWIE: {description: FIFO warning interrupt enable, bitOffset: 9, bitWidth: 1, access: read-write}
+      FEIE: {description: FIFO error interrupt enable, bitOffset: 10, bitWidth: 1, access: read-write}
+      SEIE: {description: Sync error interrupt enable, bitOffset: 11, bitWidth: 1, access: read-write}
+      WSIE: {description: Word start interrupt enable, bitOffset: 12, bitWidth: 1, access: read-write}
+      FRF: {description: FIFO request flag, bitOffset: 16, bitWidth: 1, access: read-only}
+      FWF: {description: FIFO warning flag, bitOffset: 17, bitWidth: 1, access: read-only}
+      FEF: {description: FIFO error flag, bitOffset: 18, bitWidth: 1, access: read-write}
+      SEF: {description: Sync error flag, bitOffset: 19, bitWidth: 1, access: read-write}
+      WSF: {description: Word start flag, bitOffset: 20, bitWidth: 1, access: read-write}
+      SR: {description: Software reset, bitOffset: 24, bitWidth: 1, access: read-write}
+      FR: {description: FIFO reset, bitOffset: 25, bitWidth: 1, access: write-only}
+      BCE: {description: Bit Clock enable, bitOffset: 28, bitWidth: 1, access: read-write}
+      DBGE: {description: Debug enable, bitOffset: 29, bitWidth: 1, access: read-write}
+      STOPE: {description: Stop enable, bitOffset: 30, bitWidth: 1, access: read-write}
+      RE: {description: Receiver enable, bitOffset: 31, bitWidth: 1, access: read-write}
+  RCR1:
+    description: SAI Receive Configuration 1 Register
+    addressOffset: 0x84
+    resetValue: 0x0
+    resetMask: 0xffffffff
+    fields:
+      RFW: {description: Receive FIFO watermark, bitOffset: 0, bitWidth: 3, access: read-write}
+  RCR2:
+    description: SAI Receive Configuration 2 Register
+    addressOffset: 0x88
+    resetValue: 0x0
+    resetMask: 0xffffffff
+    fields:
+      DIV: {description: Bit clock divide, bitOffset: 0, bitWidth: 8, access: read-write}
+      BCD: {description: Bit clock direction, bitOffset: 24, bitWidth: 1, access: read-write}
+      BCP: {description: Bit clock polarity, bitOffset: 25, bitWidth: 1, access: read-write}
+      MSEL: {description: MCLK Select, bitOffset: 26, bitWidth: 2, access: read-write}
+      BCI: {description: Bit Clock Input, bitOffset: 28, bitWidth: 1, access: read-write}
+      BCS: {description: Bit Clock Swap, bitOffset: 29, bitWidth: 1, access: read-write}
+      SYNC: {description: Synchronous Mode, bitOffset: 30, bitWidth: 2, access: read-write}
+  RCR3:
+    description: SAI Receive Configuration 3 Register
+    addressOffset: 0x8c
+    resetValue: 0x0
+    resetMask: 0xffffffff
+    fields:
+      WDFL: {description: Word flag configuration, bitOffset: 0, bitWidth: 5, access: read-write}
+      RCE: {description: Receive channel enable, bitOffset: 16, bitWidth: 2, access: read-write}
+  RCR4:
+    description: SAI Receive Configuration 4 Register
+    addressOffset: 0x90
+    resetValue: 0x0
+    resetMask: 0xffffffff
+    fields:
+      FSD: {description: Frame sync direction, bitOffset: 0, bitWidth: 1, access: read-write}
+      FSP: {description: Frame sync polarity, bitOffset: 1, bitWidth: 1, access: read-write}
+      FSE: {description: Frame sync early, bitOffset: 3, bitWidth: 1, access: read-write}
+      MF: {description: MSB first, bitOffset: 4, bitWidth: 1, access: read-write}
+      SYWD: {description: Sync width, bitOffset: 8, bitWidth: 5, access: read-write}
+      FRSZ: {description: Frame size, bitOffset: 16, bitWidth: 5, access: read-write}
+  RCR5:
+    description: SAI Receive Configuration 5 Register
+    addressOffset: 0x94
+    resetValue: 0x0
+    resetMask: 0xffffffff
+    fields:
+      FBT: {description: First bit shifted, bitOffset: 8, bitWidth: 5, access: read-write}
+      W0W: {description: Word 0 width, bitOffset: 16, bitWidth: 5, access: read-write}
+      WNW: {description: Word N width, bitOffset: 24, bitWidth: 5, access: read-write}
+  RDR%s:
+    dim: 2
+    dimIncrement: 0x4
+    dimIndex: "0-1"
+    description: SAI Receive Data Register
+    addressOffset: 0xa0
+    access: read-only
+    resetValue: 0x0
+    resetMask: 0xffffffff
+    fields:
+      RDR: {description: Receive data register, bitOffset: 0, bitWidth: 32, access: read-only}
+  RFR%s:
+    dim: 2
+    dimIncrement: 0x4
+    dimIndex: "0-1"
+    description: SAI Receive FIFO Register
+    addressOffset: 0xc0
+    access: read-only
+    resetValue: 0x0
+    resetMask: 0xffffffff
+    fields:
+      RFP: {description: Read FIFO pointer, bitOffset: 0, bitWidth: 4, access: read-only}
+      WFP: {description: Write FIFO pointer, bitOffset: 16, bitWidth: 4, access: read-only}
+  RMR:
+    description: SAI Receive Mask Register
+    addressOffset: 0xe0
+    resetValue: 0x0
+    resetMask: 0xffffffff
+    fields:
+      RWM: {description: Receive word mask, bitOffset: 0, bitWidth: 32, access: read-write}
+  MCR:
+    description: SAI MCLK Control Register
+    addressOffset: 0x100
+    resetValue: 0x0
+    resetMask: 0xffffffff
+    fields:
+      MICS: {description: MCLK Input Clock Select, bitOffset: 24, bitWidth: 2, access: read-write}
+      MOE: {description: MCLK Output Enable, bitOffset: 30, bitWidth: 1, access: read-write}
+      DUF: {description: Divider Update Flag, bitOffset: 31, bitWidth: 1, access: read-only}
+  MDR:
+    description: MCLK Divide Register
+    addressOffset: 0x104
+    resetValue: 0x0
+    resetMask: 0xffffffff
+    fields:
+      DIVIDE: {description: MCLK Divide, bitOffset: 0, bitWidth: 12, access: read-write}
+      FRACT: {description: MCLK Fraction, bitOffset: 12, bitWidth: 8, access: read-write}
+TCSR:
+  FRDE:
+    V0: [0, Disables the DMA request.]
+    V1: [1, Enables the DMA request.]
+  FWDE:
+    V0: [0, Disables the DMA request.]
+    V1: [1, Enables the DMA request.]
+  FRIE:
+    V0: [0, Disables the interrupt.]
+    V1: [1, Enables the interrupt.]
+  FWIE:
+    V0: [0, Disables the interrupt.]
+    V1: [1, Enables the interrupt.]
+  FEIE:
+    V0: [0, "Disables the interrupt,"]
+    V1: [1, Enables the interrupt.]
+  SEIE:
+    V0: [0, Disables interrupt.]
+    V1: [1, Enables interrupt.]
+  WSIE:
+    V0: [0, Disables interrupt.]
+    V1: [1, Enables interrupt.]
+  FRF:
+    V0: [0, Transmit FIFO watermark not reached.]
+    V1: [1, Transmit FIFO watermark has been reached.]
+  FWF:
+    V0: [0, No enabled transmit FIFO is empty.]
+    V1: [1, Enabled transmit FIFO is empty.]
+  FEF:
+    V0: [0, Transmit underrun not detected.]
+    V1: [1, Transmit underrun detected.]
+  SEF:
+    V0: [0, Sync error not detected.]
+    V1: [1, Frame sync error detected.]
+  WSF:
+    V0: [0, Start of word not detected.]
+    V1: [1, Start of word detected.]
+  SR:
+    V0: [0, No effect.]
+    V1: [1, Software reset.]
+  FR:
+    V0: [0, No effect.]
+    V1: [1, FIFO reset.]
+  BCE:
+    V0: [0, Transmit bit clock is disabled]
+    V1: [1, Transmit bit clock is enabled]
+  DBGE:
+    V0: [0, "Transmitter is disabled in debug mode, after completing the current frame."]
+    V1: [1, Transmitter is enabled in debug mode.]
+  STOPE:
+    V0: [0, Transmitter disabled in stop mode.]
+    V1: [1, Transmitter enabled in stop mode.]
+  TE:
+    V0: [0, Transmitter is disabled.]
+    V1: [1, "Transmitter is enabled, or transmitter has been disabled and not end of frame."]
+TCR2:
+  BCD:
+    V0: [0, Bit clock is generated externally (slave mode).]
+    V1: [1, Bit clock is generated internally (master mode).]
+  BCP:
+    V0: [0, Bit Clock is active high (drive outputs on rising edge and sample inputs on falling edge).]
+    V1: [1, Bit Clock is active low (drive outputs on falling edge and sample inputs on rising edge).]
+  MSEL:
+    V00: [0, Bus Clock selected.]
+    V01: [1, Master Clock 1 selected.]
+    V10: [2, Master Clock 2 selected.]
+    V11: [3, Master Clock 3 selected.]
+  BCI:
+    V0: [0, No effect.]
+    V1: [1, Internal logic is clocked by external bit clock.]
+  BCS:
+    V0: [0, Use the normal bit clock source.]
+    V1: [1, Swap the bit clock source.]
+  SYNC:
+    V00: [0, Asynchronous mode.]
+    V01: [1, Synchronous with receiver.]
+    V10: [2, Synchronous with another SAI transmitter.]
+    V11: [3, Synchronous with another SAI receiver.]
+"TCR4,RCR4":
+  FSD:
+    V0: [0, Frame Sync is generated externally (slave mode).]
+    V1: [1, Frame Sync is generated internally (master mode).]
+  FSP:
+    V0: [0, Frame sync is active high.]
+    V1: [1, Frame sync is active low.]
+  FSE:
+    V0: [0, Frame sync asserts with the first bit of the frame.]
+    V1: [1, Frame sync asserts one bit before the first bit of the frame.]
+  MF:
+    V0: [0, LBS is transmitted/received first.]
+    V1: [1, MBS is transmitted/received first.]
+TMR:
+  TWM:
+    V0: [0, Word N is enabled.]
+    V1: [1, Word N is masked. The transmit data pins are tri-stated when masked.]
+RCSR:
+  FRDE:
+    V0: [0, Disables the DMA request.]
+    V1: [1, Enables the DMA request.]
+  FWDE:
+    V0: [0, Disables the DMA request.]
+    V1: [1, Enables the DMA request.]
+  FRIE:
+    V0: [0, Disables the interrupt.]
+    V1: [1, Enables the interrupt.]
+  FWIE:
+    V0: [0, Disables the interrupt.]
+    V1: [1, Enables the interrupt.]
+  FEIE:
+    V0: [0, "Disables the interrupt,"]
+    V1: [1, Enables the interrupt.]
+  SEIE:
+    V0: [0, Disables interrupt.]
+    V1: [1, Enables interrupt.]
+  WSIE:
+    V0: [0, Disables interrupt.]
+    V1: [1, Enables interrupt.]
+  FRF:
+    V0: [0, Receive FIFO watermark not reached.]
+    V1: [1, Receive FIFO watermark has been reached.]
+  FWF:
+    V0: [0, No enabled receive FIFO is full.]
+    V1: [1, Enabled receive FIFO is full.]
+  FEF:
+    V0: [0, Receive overflow not detected.]
+    V1: [1, Receive overflow detected.]
+  SEF:
+    V0: [0, Sync error not detected.]
+    V1: [1, Frame sync error detected.]
+  WSF:
+    V0: [0, Start of word not detected.]
+    V1: [1, Start of word detected.]
+  SR:
+    V0: [0, No effect.]
+    V1: [1, Software reset.]
+  FR:
+    V0: [0, No effect.]
+    V1: [1, FIFO reset.]
+  BCE:
+    V0: [0, Receive bit clock is disabled]
+    V1: [1, Receive bit clock is enabled]
+  DBGE:
+    V0: [0, "Receiver is disabled in debug mode, after completing the current frame."]
+    V1: [1, Receiver is enabled in debug mode.]
+  STOPE:
+    V0: [0, Receiver disabled in stop mode.]
+    V1: [1, Receiver enabled in stop mode.]
+  RE:
+    V0: [0, Receiver is disabled.]
+    V1: [1, "Receiver is enabled, or receiver has been disabled and not end of frame."]
+RCR2:
+  BCD:
+    V0: [0, Bit clock is generated externally (slave mode).]
+    V1: [1, Bit clock is generated internally (master mode).]
+  BCP:
+    V0: [0, Bit Clock is active high (drive outputs on rising edge and sample inputs on falling edge).]
+    V1: [1, Bit Clock is active low (drive outputs on falling edge and sample inputs on rising edge).]
+  MSEL:
+    V00: [0, Bus Clock selected.]
+    V01: [1, Master Clock 1 selected.]
+    V10: [2, Master Clock 2 selected.]
+    V11: [3, Master Clock 3 selected.]
+  BCI:
+    V0: [0, No effect.]
+    V1: [1, Internal logic is clocked as if bit clock was externally generated.]
+  BCS:
+    V0: [0, Use the normal bit clock source.]
+    V1: [1, Swap the bit clock source.]
+  SYNC:
+    V00: [0, Asynchronous mode.]
+    V01: [1, Synchronous with transmitter.]
+    V10: [2, Synchronous with another SAI receiver.]
+    V11: [3, Synchronous with another SAI transmitter.]
+RMR:
+  RWM:
+    V0: [0, Word N is enabled.]
+    V1: [1, Word N is masked.]
+MCR:
+  MICS:
+    V00: [0, MCLK Divider input clock 0 selected.]
+    V01: [1, MCLK Divider input clock 1 selected.]
+    V10: [2, MCLK Divider input clock 2 selected.]
+    V11: [3, MCLK Divider input clock 3 selected.]
+  MOE:
+    V0: [0, SAI_MCLK pin is configured as an input that bypasses the MCLK Divider.]
+    V1: [1, SAI_MCLK pin is configured as an output from the MCLK Divider and the MCLK Divider is enabled.]
+  DUF:
+    V0: [0, MCLK Divider ratio is not being updated currently.]
+    V1: [1, MCLK Divider ratio is updating on-the-fly. Furthur updates to the MCLK Divider ratio are blocked while this flag remains set.]

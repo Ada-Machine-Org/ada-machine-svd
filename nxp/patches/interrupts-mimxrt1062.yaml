@@ -1,0 +1,21 @@
+# SPDX-License-Identifier: BSD-3-Clause
+# source: zephyrproject-rtos hal_nxp 988839a, MIMXRT1062_COMMON.h. The SVD has these only at the NVIC, which is
+#   not described here. GINT in GPR1 raises GPR_IRQ. The others are of the cross-trigger interface, the
+#   processor and JTAG.
+# status: unverified
+# owner: Ada-Machine-Org
+# devices: mimxrt1062
+IOMUXC_GPR:
+  _add:
+    _interrupts:
+      GPR_IRQ: {description: Interrupt that software raises with GINT, value: 41}
+_add:
+  VIRTUAL:
+    description: Interrupts of what is not described here
+    groupName: VIRTUAL
+    baseAddress: 0x0000
+    interrupts:
+      CTI0_ERROR: {description: Error of cross-trigger interface 0, value: 17}
+      CTI1_ERROR: {description: Error of cross-trigger interface 1, value: 18}
+      CORE: {description: Exception of the core platform, value: 19}
+      SJC: {description: System JTAG controller, value: 54}

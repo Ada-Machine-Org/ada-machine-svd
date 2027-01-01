@@ -1,0 +1,55 @@
+# SPDX-License-Identifier: BSD-3-Clause
+# Made by tools/import_svd.py. Do not edit: corrections go into patches/.
+_add:
+  PCR20:
+    description: Pin Control Register n
+    addressOffset: 0x50
+    resetValue: 0x0
+    resetMask: 0xffffffff
+    fields:
+      PS: {description: Pull Select, bitOffset: 0, bitWidth: 1, access: read-only}
+      PE: {description: Pull Enable, bitOffset: 1, bitWidth: 1, access: read-only}
+      SRE: {description: Slew Rate Enable, bitOffset: 2, bitWidth: 1, access: read-only}
+      PFE: {description: Passive Filter Enable, bitOffset: 4, bitWidth: 1, access: read-only}
+      DSE: {description: Drive Strength Enable, bitOffset: 6, bitWidth: 1, access: read-only}
+      MUX: {description: Pin Mux Control, bitOffset: 8, bitWidth: 3, access: read-write}
+      IRQC: {description: Interrupt Configuration, bitOffset: 16, bitWidth: 4, access: read-write}
+      ISF: {description: Interrupt Status Flag, bitOffset: 24, bitWidth: 1, access: read-write}
+PCR20:
+  PS:
+    V0: [0, "Internal pulldown resistor is enabled on the corresponding pin, if the corresponding PE field is set."]
+    V1: [1, "Internal pullup resistor is enabled on the corresponding pin, if the corresponding PE field is set."]
+  PE:
+    V0: [0, Internal pullup or pulldown resistor is not enabled on the corresponding pin.]
+    V1: [1, "Internal pullup or pulldown resistor is enabled on the corresponding pin, if the pin is configured as a digital input."]
+  SRE:
+    V0: [0, "Fast slew rate is configured on the corresponding pin, if the pin is configured as a digital output."]
+    V1: [1, "Slow slew rate is configured on the corresponding pin, if the pin is configured as a digital output."]
+  PFE:
+    V0: [0, Passive input filter is disabled on the corresponding pin.]
+    V1: [1, "Passive input filter is enabled on the corresponding pin, if the pin is configured as a digital input. Refer to the device data sheet for filter characteristics."]
+  DSE:
+    V0: [0, "Low drive strength is configured on the corresponding pin, if pin is configured as a digital output."]
+    V1: [1, "High drive strength is configured on the corresponding pin, if pin is configured as a digital output."]
+  MUX:
+    V000: [0, Pin disabled (analog).]
+    V001: [1, Alternative 1 (GPIO).]
+    V010: [2, Alternative 2 (chip-specific).]
+    V011: [3, Alternative 3 (chip-specific).]
+    V100: [4, Alternative 4 (chip-specific).]
+    V101: [5, Alternative 5 (chip-specific).]
+    V110: [6, Alternative 6 (chip-specific).]
+    V111: [7, Alternative 7 (chip-specific).]
+  IRQC:
+    V0000: [0, Interrupt/DMA request disabled.]
+    V0001: [1, DMA request on rising edge.]
+    V0010: [2, DMA request on falling edge.]
+    V0011: [3, DMA request on either edge.]
+    V1000: [8, Interrupt when logic 0.]
+    V1001: [9, Interrupt on rising-edge.]
+    V1010: [10, Interrupt on falling-edge.]
+    V1011: [11, Interrupt on either edge.]
+    V1100: [12, Interrupt when logic 1.]
+  ISF:
+    V0: [0, Configured interrupt is not detected.]
+    V1: [1, "Configured interrupt is detected. If the pin is configured to generate a DMA request, then the corresponding flag will be cleared automatically at the completion of the requested DMA transfer. Otherwise, the flag remains set until a logic 1 is written to the flag. If the pin is configured for a level sensitive interrupt and the pin remains asserted, then the flag is set again immediately after it is cleared."]

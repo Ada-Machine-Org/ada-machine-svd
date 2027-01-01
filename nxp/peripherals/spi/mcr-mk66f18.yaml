@@ -1,0 +1,94 @@
+# SPDX-License-Identifier: BSD-3-Clause
+# Made by tools/import_svd.py. Do not edit: corrections go into patches/.
+_add:
+  MCR:
+    description: Module Configuration Register
+    addressOffset: 0x0
+    resetValue: 0x4001
+    resetMask: 0xffffffff
+    fields:
+      HALT: {description: Halt, bitOffset: 0, bitWidth: 1, access: read-write}
+      SMPL_PT: {description: Sample Point, bitOffset: 8, bitWidth: 2, access: read-write}
+      CLR_RXF: {description: CLR_RXF, bitOffset: 10, bitWidth: 1, access: write-only}
+      CLR_TXF: {description: Clear TX FIFO, bitOffset: 11, bitWidth: 1, access: write-only}
+      DIS_RXF: {description: Disable Receive FIFO, bitOffset: 12, bitWidth: 1, access: read-write}
+      DIS_TXF: {description: Disable Transmit FIFO, bitOffset: 13, bitWidth: 1, access: read-write}
+      MDIS: {description: Module Disable, bitOffset: 14, bitWidth: 1, access: read-write}
+      DOZE: {description: Doze Enable, bitOffset: 15, bitWidth: 1, access: read-write}
+      PCSIS0: {description: Peripheral Chip Select x Inactive State, bitOffset: 16, bitWidth: 1, access: read-write}
+      PCSIS1: {description: Peripheral Chip Select x Inactive State, bitOffset: 17, bitWidth: 1, access: read-write}
+      PCSIS2: {description: Peripheral Chip Select x Inactive State, bitOffset: 18, bitWidth: 1, access: read-write}
+      PCSIS3: {description: Peripheral Chip Select x Inactive State, bitOffset: 19, bitWidth: 1, access: read-write}
+      PCSIS4: {description: Peripheral Chip Select x Inactive State, bitOffset: 20, bitWidth: 1, access: read-write}
+      PCSIS5: {description: Peripheral Chip Select x Inactive State, bitOffset: 21, bitWidth: 1, access: read-write}
+      ROOE: {description: Receive FIFO Overflow Overwrite Enable, bitOffset: 24, bitWidth: 1, access: read-write}
+      PCSSE: {description: Peripheral Chip Select Strobe Enable, bitOffset: 25, bitWidth: 1, access: read-write}
+      MTFE: {description: Modified Transfer Format Enable, bitOffset: 26, bitWidth: 1, access: read-write}
+      FRZ: {description: Freeze, bitOffset: 27, bitWidth: 1, access: read-write}
+      DCONF: {description: SPI Configuration., bitOffset: 28, bitWidth: 2, access: read-only}
+      CONT_SCKE: {description: Continuous SCK Enable, bitOffset: 30, bitWidth: 1, access: read-write}
+      MSTR: {description: Master/Slave Mode Select, bitOffset: 31, bitWidth: 1, access: read-write}
+MCR:
+  HALT:
+    V0: [0, Start transfers.]
+    V1: [1, Stop transfers.]
+  SMPL_PT:
+    V00: [0, "0 protocol clock cycles between SCK edge and SIN sample"]
+    V01: [1, "1 protocol clock cycle between SCK edge and SIN sample"]
+    V10: [2, "2 protocol clock cycles between SCK edge and SIN sample"]
+  CLR_RXF:
+    V0: [0, Do not clear the RX FIFO counter.]
+    V1: [1, Clear the RX FIFO counter.]
+  CLR_TXF:
+    V0: [0, Do not clear the TX FIFO counter.]
+    V1: [1, Clear the TX FIFO counter.]
+  DIS_RXF:
+    V0: [0, RX FIFO is enabled.]
+    V1: [1, RX FIFO is disabled.]
+  DIS_TXF:
+    V0: [0, TX FIFO is enabled.]
+    V1: [1, TX FIFO is disabled.]
+  MDIS:
+    V0: [0, Enables the module clocks.]
+    V1: [1, Allows external logic to disable the module clocks.]
+  DOZE:
+    V0: [0, Doze mode has no effect on the module.]
+    V1: [1, Doze mode disables the module.]
+  PCSIS0:
+    V0: [0, The inactive state of PCSx is low.]
+    V1: [1, The inactive state of PCSx is high.]
+  PCSIS1:
+    V0: [0, The inactive state of PCSx is low.]
+    V1: [1, The inactive state of PCSx is high.]
+  PCSIS2:
+    V0: [0, The inactive state of PCSx is low.]
+    V1: [1, The inactive state of PCSx is high.]
+  PCSIS3:
+    V0: [0, The inactive state of PCSx is low.]
+    V1: [1, The inactive state of PCSx is high.]
+  PCSIS4:
+    V0: [0, The inactive state of PCSx is low.]
+    V1: [1, The inactive state of PCSx is high.]
+  PCSIS5:
+    V0: [0, The inactive state of PCSx is low.]
+    V1: [1, The inactive state of PCSx is high.]
+  ROOE:
+    V0: [0, Incoming data is ignored.]
+    V1: [1, Incoming data is shifted into the shift register.]
+  PCSSE:
+    V0: [0, "PCS5/ PCSS is used as the Peripheral Chip Select[5] signal."]
+    V1: [1, PCS5/ PCSS is used as an active-low PCS Strobe signal.]
+  MTFE:
+    V0: [0, Modified SPI transfer format disabled.]
+    V1: [1, Modified SPI transfer format enabled.]
+  FRZ:
+    V0: [0, Do not halt serial transfers in Debug mode.]
+    V1: [1, Halt serial transfers in Debug mode.]
+  DCONF:
+    V00: [0, SPI]
+  CONT_SCKE:
+    V0: [0, Continuous SCK disabled.]
+    V1: [1, Continuous SCK enabled.]
+  MSTR:
+    V0: [0, Enables Slave mode]
+    V1: [1, Enables Master mode]

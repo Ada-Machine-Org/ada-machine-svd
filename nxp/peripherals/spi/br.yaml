@@ -1,0 +1,144 @@
+# SPDX-License-Identifier: BSD-3-Clause
+# Made by tools/import_svd.py. Do not edit: corrections go into patches/.
+_add:
+  BR:
+    description: SPI Baud Rate Register
+    addressOffset: 0x1
+    size: 8
+    resetValue: 0x0
+    resetMask: 0xff
+    fields:
+      SPR: {description: SPI Baud Rate Divisor, bitOffset: 0, bitWidth: 4, access: read-write}
+      SPPR: {description: SPI Baud Rate Prescale Divisor, bitOffset: 4, bitWidth: 3, access: read-write}
+  C2:
+    description: SPI Control Register 2
+    addressOffset: 0x2
+    size: 8
+    resetValue: 0x0
+    resetMask: 0xff
+    fields:
+      SPC0: {description: SPI Pin Control 0, bitOffset: 0, bitWidth: 1, access: read-write}
+      SPISWAI: {description: SPI Stop in Wait Mode, bitOffset: 1, bitWidth: 1, access: read-write}
+      RXDMAE: {description: Receive DMA enable, bitOffset: 2, bitWidth: 1, access: read-write}
+      BIDIROE: {description: Bidirectional Mode Output Enable, bitOffset: 3, bitWidth: 1, access: read-write}
+      MODFEN: {description: Master Mode-Fault Function Enable, bitOffset: 4, bitWidth: 1, access: read-write}
+      TXDMAE: {description: Transmit DMA enable, bitOffset: 5, bitWidth: 1, access: read-write}
+      SPIMODE: {description: SPI 8-bit or 16-bit mode, bitOffset: 6, bitWidth: 1, access: read-write}
+      SPMIE: {description: SPI Match Interrupt Enable, bitOffset: 7, bitWidth: 1, access: read-write}
+  C1:
+    description: SPI Control Register 1
+    addressOffset: 0x3
+    size: 8
+    resetValue: 0x4
+    resetMask: 0xff
+    fields:
+      LSBFE: {description: LSB First (shifter direction), bitOffset: 0, bitWidth: 1, access: read-write}
+      SSOE: {description: Slave Select Output Enable, bitOffset: 1, bitWidth: 1, access: read-write}
+      CPHA: {description: Clock Phase, bitOffset: 2, bitWidth: 1, access: read-write}
+      CPOL: {description: Clock Polarity, bitOffset: 3, bitWidth: 1, access: read-write}
+      MSTR: {description: Master/Slave Mode Select, bitOffset: 4, bitWidth: 1, access: read-write}
+      SPTIE: {description: SPI Transmit Interrupt Enable, bitOffset: 5, bitWidth: 1, access: read-write}
+      SPE: {description: SPI System Enable, bitOffset: 6, bitWidth: 1, access: read-write}
+      SPIE: {description: "SPI Interrupt Enable: for SPRF and MODF (when FIFO is not supported or not enabled) or for read FIFO (when FIFO is supported and enabled)", bitOffset: 7, bitWidth: 1, access: read-write}
+  ML:
+    description: SPI Match Register low
+    addressOffset: 0x4
+    size: 8
+    resetValue: 0x0
+    resetMask: 0xff
+    fields:
+      Bits: {description: Hardware compare value (low byte), bitOffset: 0, bitWidth: 8, access: read-write}
+  MH:
+    description: SPI match register high
+    addressOffset: 0x5
+    size: 8
+    resetValue: 0x0
+    resetMask: 0xff
+    fields:
+      Bits: {description: Hardware compare value (high byte), bitOffset: 0, bitWidth: 8, access: read-write}
+  DL:
+    description: SPI Data Register low
+    addressOffset: 0x6
+    size: 8
+    resetValue: 0x0
+    resetMask: 0xff
+    fields:
+      Bits: {description: Data (low byte), bitOffset: 0, bitWidth: 8, access: read-write}
+  DH:
+    description: SPI data register high
+    addressOffset: 0x7
+    size: 8
+    resetValue: 0x0
+    resetMask: 0xff
+    fields:
+      Bits: {description: Data (high byte), bitOffset: 0, bitWidth: 8, access: read-write}
+BR:
+  SPR:
+    V0000: [0, Baud rate divisor is 2.]
+    V0001: [1, Baud rate divisor is 4.]
+    V0010: [2, Baud rate divisor is 8.]
+    V0011: [3, Baud rate divisor is 16.]
+    V0100: [4, Baud rate divisor is 32.]
+    V0101: [5, Baud rate divisor is 64.]
+    V0110: [6, Baud rate divisor is 128.]
+    V0111: [7, Baud rate divisor is 256.]
+    V1000: [8, Baud rate divisor is 512.]
+  SPPR:
+    V000: [0, Baud rate prescaler divisor is 1.]
+    V001: [1, Baud rate prescaler divisor is 2.]
+    V010: [2, Baud rate prescaler divisor is 3.]
+    V011: [3, Baud rate prescaler divisor is 4.]
+    V100: [4, Baud rate prescaler divisor is 5.]
+    V101: [5, Baud rate prescaler divisor is 6.]
+    V110: [6, Baud rate prescaler divisor is 7.]
+    V111: [7, Baud rate prescaler divisor is 8.]
+C2:
+  SPC0:
+    V0: [0, "SPI uses separate pins for data input and data output (pin mode is normal). In master mode of operation: MISO is master in and MOSI is master out. In slave mode of operation: MISO is slave out and MOSI is slave in."]
+    V1: [1, "SPI configured for single-wire bidirectional operation (pin mode is bidirectional). In master mode of operation: MISO is not used by SPI; MOSI is master in when BIDIROE is 0 or master I/O when BIDIROE is 1. In slave mode of operation: MISO is slave in when BIDIROE is 0 or slave I/O when BIDIROE is 1; MOSI is not used by SPI."]
+  SPISWAI:
+    V0: [0, SPI clocks continue to operate in Wait mode.]
+    V1: [1, SPI clocks stop when the MCU enters Wait mode.]
+  RXDMAE:
+    V0: [0, DMA request for receive is disabled and interrupt from SPRF is allowed]
+    V1: [1, DMA request for receive is enabled and interrupt from SPRF is disabled]
+  BIDIROE:
+    V0: [0, Output driver disabled so SPI data I/O pin acts as an input]
+    V1: [1, SPI I/O pin enabled as an output]
+  MODFEN:
+    V0: [0, "Mode fault function disabled, master SS pin reverts to general-purpose I/O not controlled by SPI"]
+    V1: [1, "Mode fault function enabled, master SS pin acts as the mode fault input or the slave select output"]
+  TXDMAE:
+    V0: [0, DMA request for transmit is disabled and interrupt from SPTEF is allowed]
+    V1: [1, DMA request for transmit is enabled and interrupt from SPTEF is disabled]
+  SPIMODE:
+    V0: [0, "8-bit SPI shift register, match register, and buffers"]
+    V1: [1, "16-bit SPI shift register, match register, and buffers"]
+  SPMIE:
+    V0: [0, Interrupts from SPMF inhibited (use polling)]
+    V1: [1, "When SPMF is 1, requests a hardware interrupt"]
+C1:
+  LSBFE:
+    V0: [0, SPI serial data transfers start with the most significant bit.]
+    V1: [1, SPI serial data transfers start with the least significant bit.]
+  SSOE:
+    V0: [0, "When C2[MODFEN] is 0: In master mode, SS pin function is general-purpose I/O (not SPI). In slave mode, SS pin function is slave select input. When C2[MODFEN] is 1: In master mode, SS pin function is SS input for mode fault. In slave mode, SS pin function is slave select input."]
+    V1: [1, "When C2[MODFEN] is 0: In master mode, SS pin function is general-purpose I/O (not SPI). In slave mode, SS pin function is slave select input. When C2[MODFEN] is 1: In master mode, SS pin function is automatic SS output. In slave mode: SS pin function is slave select input."]
+  CPHA:
+    V0: [0, First edge on SPSCK occurs at the middle of the first cycle of a data transfer.]
+    V1: [1, First edge on SPSCK occurs at the start of the first cycle of a data transfer.]
+  CPOL:
+    V0: [0, Active-high SPI clock (idles low)]
+    V1: [1, Active-low SPI clock (idles high)]
+  MSTR:
+    V0: [0, SPI module configured as a slave SPI device]
+    V1: [1, SPI module configured as a master SPI device]
+  SPTIE:
+    V0: [0, Interrupts from SPTEF inhibited (use polling)]
+    V1: [1, "When SPTEF is 1, hardware interrupt requested"]
+  SPE:
+    V0: [0, SPI system inactive]
+    V1: [1, SPI system enabled]
+  SPIE:
+    V0: [0, Interrupts from SPRF and MODF are inhibited-use polling (when FIFOMODE is not present or is 0) or Read FIFO Full Interrupts are disabled (when FIFOMODE is 1)]
+    V1: [1, Request a hardware interrupt when SPRF or MODF is 1 (when FIFOMODE is not present or is 0) or Read FIFO Full Interrupts are enabled (when FIFOMODE is 1)]

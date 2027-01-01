@@ -1,0 +1,89 @@
+# SPDX-License-Identifier: BSD-3-Clause
+# Made by tools/import_svd.py. Do not edit: corrections go into patches/.
+_add:
+  TCM_CTRL:
+    description: TCM CRTL Register
+    addressOffset: 0x0
+    resetValue: 0x0
+    resetMask: 0xffffffff
+    fields:
+      TCM_WWAIT_EN: {description: TCM Write Wait Mode Enable, bitOffset: 0, bitWidth: 1, access: read-write}
+      TCM_RWAIT_EN: {description: TCM Read Wait Mode Enable, bitOffset: 1, bitWidth: 1, access: read-write}
+      FORCE_CLK_ON: {description: Force RAM Clock Always On, bitOffset: 2, bitWidth: 1, access: read-write}
+      Reserved: {description: Reserved, bitOffset: 3, bitWidth: 29, access: read-only}
+  INT_STATUS:
+    description: Interrupt Status Register
+    addressOffset: 0x10
+    resetValue: 0x0
+    resetMask: 0xffffffff
+    fields:
+      Reserved0: {description: Reserved, bitOffset: 0, bitWidth: 1, access: read-only}
+      Reserved1: {description: Reserved, bitOffset: 1, bitWidth: 1, access: read-only}
+      Reserved2: {description: Reserved, bitOffset: 2, bitWidth: 1, access: read-only}
+      ITCM_ERR_STATUS: {description: ITCM Access Error Status, bitOffset: 3, bitWidth: 1, access: read-write, modifiedWriteValues: oneToClear}
+      DTCM_ERR_STATUS: {description: DTCM Access Error Status, bitOffset: 4, bitWidth: 1, access: read-write, modifiedWriteValues: oneToClear}
+      OCRAM_ERR_STATUS: {description: OCRAM Access Error Status, bitOffset: 5, bitWidth: 1, access: read-write, modifiedWriteValues: oneToClear}
+      Reserved: {description: Reserved, bitOffset: 6, bitWidth: 26, access: read-only}
+  INT_STAT_EN:
+    description: Interrupt Status Enable Register
+    addressOffset: 0x14
+    resetValue: 0x0
+    resetMask: 0xffffffff
+    fields:
+      Reserved0: {description: Reserved, bitOffset: 0, bitWidth: 1, access: read-only}
+      Reserved1: {description: Reserved, bitOffset: 1, bitWidth: 1, access: read-only}
+      Reserved2: {description: Reserved, bitOffset: 2, bitWidth: 1, access: read-only}
+      ITCM_ERR_STAT_EN: {description: ITCM Access Error Status Enable, bitOffset: 3, bitWidth: 1, access: read-write}
+      DTCM_ERR_STAT_EN: {description: DTCM Access Error Status Enable, bitOffset: 4, bitWidth: 1, access: read-write}
+      OCRAM_ERR_STAT_EN: {description: OCRAM Access Error Status Enable, bitOffset: 5, bitWidth: 1, access: read-write}
+      Reserved: {description: Reserved, bitOffset: 6, bitWidth: 26, access: read-only}
+  INT_SIG_EN:
+    description: Interrupt Enable Register
+    addressOffset: 0x18
+    resetValue: 0x0
+    resetMask: 0xffffffff
+    fields:
+      Reserved0: {description: Reserved, bitOffset: 0, bitWidth: 1, access: read-only}
+      Reserved1: {description: Reserved, bitOffset: 1, bitWidth: 1, access: read-only}
+      Reserved2: {description: Reserved, bitOffset: 2, bitWidth: 1, access: read-only}
+      ITCM_ERR_SIG_EN: {description: ITCM Access Error Interrupt Enable, bitOffset: 3, bitWidth: 1, access: read-write}
+      DTCM_ERR_SIG_EN: {description: DTCM Access Error Interrupt Enable, bitOffset: 4, bitWidth: 1, access: read-write}
+      OCRAM_ERR_SIG_EN: {description: OCRAM Access Error Interrupt Enable, bitOffset: 5, bitWidth: 1, access: read-write}
+      Reserved: {description: Reserved, bitOffset: 6, bitWidth: 26, access: read-only}
+TCM_CTRL:
+  TCM_WWAIT_EN:
+    TCM_WWAIT_EN_0: [0, "TCM write fast mode: Write RAM accesses are expected to be finished in 1-cycle."]
+    TCM_WWAIT_EN_1: [1, "TCM write wait mode: Write RAM accesses are expected to be finished in 2-cycles."]
+  TCM_RWAIT_EN:
+    TCM_RWAIT_EN_0: [0, "TCM read fast mode: Read RAM accesses are expected to be finished in 1-cycle."]
+    TCM_RWAIT_EN_1: [1, "TCM read wait mode: Read RAM accesses are expected to be finished in 2-cycles."]
+INT_STATUS:
+  ITCM_ERR_STATUS:
+    ITCM_ERR_STATUS_0: [0, ITCM access error does not happen]
+    ITCM_ERR_STATUS_1: [1, ITCM access error happens.]
+  DTCM_ERR_STATUS:
+    DTCM_ERR_STATUS_0: [0, DTCM access error does not happen]
+    DTCM_ERR_STATUS_1: [1, DTCM access error happens.]
+  OCRAM_ERR_STATUS:
+    OCRAM_ERR_STATUS_0: [0, OCRAM access error does not happen]
+    OCRAM_ERR_STATUS_1: [1, OCRAM access error happens.]
+INT_STAT_EN:
+  ITCM_ERR_STAT_EN:
+    ITCM_ERR_STAT_EN_0: [0, Masked]
+    ITCM_ERR_STAT_EN_1: [1, Enabled]
+  DTCM_ERR_STAT_EN:
+    DTCM_ERR_STAT_EN_0: [0, Masked]
+    DTCM_ERR_STAT_EN_1: [1, Enabled]
+  OCRAM_ERR_STAT_EN:
+    OCRAM_ERR_STAT_EN_0: [0, Masked]
+    OCRAM_ERR_STAT_EN_1: [1, Enabled]
+INT_SIG_EN:
+  ITCM_ERR_SIG_EN:
+    ITCM_ERR_SIG_EN_0: [0, Masked]
+    ITCM_ERR_SIG_EN_1: [1, Enabled]
+  DTCM_ERR_SIG_EN:
+    DTCM_ERR_SIG_EN_0: [0, Masked]
+    DTCM_ERR_SIG_EN_1: [1, Enabled]
+  OCRAM_ERR_SIG_EN:
+    OCRAM_ERR_SIG_EN_0: [0, Masked]
+    OCRAM_ERR_SIG_EN_1: [1, Enabled]

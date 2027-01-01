@@ -1,0 +1,438 @@
+# SPDX-License-Identifier: BSD-3-Clause
+# Made by tools/import_svd.py. Do not edit: corrections go into patches/.
+_add:
+  PERID:
+    description: Peripheral ID Register
+    addressOffset: 0x0
+    size: 8
+    access: read-only
+    resetValue: 0x4
+    resetMask: 0xff
+    fields:
+      ID: {description: Peripheral identification bits, bitOffset: 0, bitWidth: 6, access: read-only}
+  IDCOMP:
+    description: Peripheral ID Complement Register
+    addressOffset: 0x4
+    size: 8
+    access: read-only
+    resetValue: 0xfb
+    resetMask: 0xff
+    fields:
+      NID: {description: no description available, bitOffset: 0, bitWidth: 6, access: read-only}
+  REV:
+    description: Peripheral Revision Register
+    addressOffset: 0x8
+    size: 8
+    access: read-only
+    resetValue: 0x33
+    resetMask: 0xff
+    fields:
+      REV: {description: Revision, bitOffset: 0, bitWidth: 8, access: read-only}
+  ADDINFO:
+    description: Peripheral Additional Info Register
+    addressOffset: 0xc
+    size: 8
+    access: read-only
+    resetValue: 0x1
+    resetMask: 0xff
+    fields:
+      IEHOST: {description: no description available, bitOffset: 0, bitWidth: 1, access: read-only}
+      IRQNUM: {description: Assigned Interrupt Request Number, bitOffset: 3, bitWidth: 5, access: read-only}
+  OTGISTAT:
+    description: OTG Interrupt Status Register
+    addressOffset: 0x10
+    size: 8
+    resetValue: 0x0
+    resetMask: 0xff
+    fields:
+      AVBUSCHG: {description: no description available, bitOffset: 0, bitWidth: 1, access: read-write}
+      B_SESS_CHG: {description: no description available, bitOffset: 2, bitWidth: 1, access: read-write}
+      SESSVLDCHG: {description: no description available, bitOffset: 3, bitWidth: 1, access: read-write}
+      LINE_STATE_CHG: {description: no description available, bitOffset: 5, bitWidth: 1, access: read-write}
+      ONEMSEC: {description: no description available, bitOffset: 6, bitWidth: 1, access: read-write}
+      IDCHG: {description: no description available, bitOffset: 7, bitWidth: 1, access: read-write}
+  OTGICR:
+    description: OTG Interrupt Control Register
+    addressOffset: 0x14
+    size: 8
+    resetValue: 0x0
+    resetMask: 0xff
+    fields:
+      AVBUSEN: {description: A VBUS Valid interrupt enable, bitOffset: 0, bitWidth: 1, access: read-write}
+      BSESSEN: {description: B Session END interrupt enable, bitOffset: 2, bitWidth: 1, access: read-write}
+      SESSVLDEN: {description: Session valid interrupt enable, bitOffset: 3, bitWidth: 1, access: read-write}
+      LINESTATEEN: {description: Line State change interrupt enable, bitOffset: 5, bitWidth: 1, access: read-write}
+      ONEMSECEN: {description: "1 millisecond interrupt enable", bitOffset: 6, bitWidth: 1, access: read-write}
+      IDEN: {description: ID interrupt enable, bitOffset: 7, bitWidth: 1, access: read-write}
+  OTGSTAT:
+    description: OTG Status Register
+    addressOffset: 0x18
+    size: 8
+    resetValue: 0x0
+    resetMask: 0xff
+    fields:
+      AVBUSVLD: {description: A VBUS Valid, bitOffset: 0, bitWidth: 1, access: read-write}
+      BSESSEND: {description: B Session END, bitOffset: 2, bitWidth: 1, access: read-write}
+      SESS_VLD: {description: Session valid, bitOffset: 3, bitWidth: 1, access: read-write}
+      LINESTATESTABLE: {description: no description available, bitOffset: 5, bitWidth: 1, access: read-write}
+      ONEMSECEN: {description: no description available, bitOffset: 6, bitWidth: 1, access: read-write}
+      ID: {description: no description available, bitOffset: 7, bitWidth: 1, access: read-write}
+  OTGCTL:
+    description: OTG Control Register
+    addressOffset: 0x1c
+    size: 8
+    resetValue: 0x0
+    resetMask: 0xff
+    fields:
+      OTGEN: {description: On-The-Go pullup/pulldown resistor enable, bitOffset: 2, bitWidth: 1, access: read-write}
+      DMLOW: {description: D- Data Line pull-down resistor enable, bitOffset: 4, bitWidth: 1, access: read-write}
+      DPLOW: {description: "D+ Data Line pull-down resistor enable", bitOffset: 5, bitWidth: 1, access: read-write}
+      DPHIGH: {description: "D+ Data Line pullup resistor enable", bitOffset: 7, bitWidth: 1, access: read-write}
+  ISTAT:
+    description: Interrupt Status Register
+    addressOffset: 0x80
+    size: 8
+    resetValue: 0x0
+    resetMask: 0xff
+    fields:
+      USBRST: {description: no description available, bitOffset: 0, bitWidth: 1, access: read-write}
+      ERROR: {description: no description available, bitOffset: 1, bitWidth: 1, access: read-write}
+      SOFTOK: {description: no description available, bitOffset: 2, bitWidth: 1, access: read-write}
+      TOKDNE: {description: no description available, bitOffset: 3, bitWidth: 1, access: read-write}
+      SLEEP: {description: no description available, bitOffset: 4, bitWidth: 1, access: read-write}
+      RESUME: {description: no description available, bitOffset: 5, bitWidth: 1, access: read-write}
+      ATTACH: {description: Attach Interrupt, bitOffset: 6, bitWidth: 1, access: read-write}
+      STALL: {description: Stall Interrupt, bitOffset: 7, bitWidth: 1, access: read-write}
+  INTEN:
+    description: Interrupt Enable Register
+    addressOffset: 0x84
+    size: 8
+    resetValue: 0x0
+    resetMask: 0xff
+    fields:
+      USBRSTEN: {description: USBRST Interrupt Enable, bitOffset: 0, bitWidth: 1, access: read-write}
+      ERROREN: {description: ERROR Interrupt Enable, bitOffset: 1, bitWidth: 1, access: read-write}
+      SOFTOKEN: {description: SOFTOK Interrupt Enable, bitOffset: 2, bitWidth: 1, access: read-write}
+      TOKDNEEN: {description: TOKDNE Interrupt Enable, bitOffset: 3, bitWidth: 1, access: read-write}
+      SLEEPEN: {description: SLEEP Interrupt Enable, bitOffset: 4, bitWidth: 1, access: read-write}
+      RESUMEEN: {description: RESUME Interrupt Enable, bitOffset: 5, bitWidth: 1, access: read-write}
+      ATTACHEN: {description: ATTACH Interrupt Enable, bitOffset: 6, bitWidth: 1, access: read-write}
+      STALLEN: {description: STALL Interrupt Enable, bitOffset: 7, bitWidth: 1, access: read-write}
+  ERRSTAT:
+    description: Error Interrupt Status Register
+    addressOffset: 0x88
+    size: 8
+    resetValue: 0x0
+    resetMask: 0xff
+    fields:
+      PIDERR: {description: no description available, bitOffset: 0, bitWidth: 1, access: read-write}
+      CRC5EOF: {description: no description available, bitOffset: 1, bitWidth: 1, access: read-write}
+      CRC16: {description: no description available, bitOffset: 2, bitWidth: 1, access: read-write}
+      DFN8: {description: no description available, bitOffset: 3, bitWidth: 1, access: read-write}
+      BTOERR: {description: no description available, bitOffset: 4, bitWidth: 1, access: read-write}
+      DMAERR: {description: no description available, bitOffset: 5, bitWidth: 1, access: read-write}
+      BTSERR: {description: no description available, bitOffset: 7, bitWidth: 1, access: read-write}
+  ERREN:
+    description: Error Interrupt Enable Register
+    addressOffset: 0x8c
+    size: 8
+    resetValue: 0x0
+    resetMask: 0xff
+    fields:
+      PIDERREN: {description: PIDERR Interrupt Enable, bitOffset: 0, bitWidth: 1, access: read-write}
+      CRC5EOFEN: {description: CRC5/EOF Interrupt Enable, bitOffset: 1, bitWidth: 1, access: read-write}
+      CRC16EN: {description: CRC16 Interrupt Enable, bitOffset: 2, bitWidth: 1, access: read-write}
+      DFN8EN: {description: DFN8 Interrupt Enable, bitOffset: 3, bitWidth: 1, access: read-write}
+      BTOERREN: {description: BTOERR Interrupt Enable, bitOffset: 4, bitWidth: 1, access: read-write}
+      DMAERREN: {description: DMAERR Interrupt Enable, bitOffset: 5, bitWidth: 1, access: read-write}
+      BTSERREN: {description: BTSERR Interrupt Enable, bitOffset: 7, bitWidth: 1, access: read-write}
+  STAT:
+    description: Status Register
+    addressOffset: 0x90
+    size: 8
+    access: read-only
+    resetValue: 0x0
+    resetMask: 0xff
+    fields:
+      ODD: {description: no description available, bitOffset: 2, bitWidth: 1, access: read-only}
+      TX: {description: Transmit Indicator, bitOffset: 3, bitWidth: 1, access: read-only}
+      ENDP: {description: no description available, bitOffset: 4, bitWidth: 4, access: read-only}
+  CTL:
+    description: Control Register
+    addressOffset: 0x94
+    size: 8
+    resetValue: 0x0
+    resetMask: 0xff
+    fields:
+      USBENSOFEN: {description: USB Enable, bitOffset: 0, bitWidth: 1, access: read-write}
+      ODDRST: {description: no description available, bitOffset: 1, bitWidth: 1, access: read-write}
+      RESUME: {description: no description available, bitOffset: 2, bitWidth: 1, access: read-write}
+      HOSTMODEEN: {description: no description available, bitOffset: 3, bitWidth: 1, access: read-write}
+      RESET: {description: no description available, bitOffset: 4, bitWidth: 1, access: read-write}
+      TXSUSPENDTOKENBUSY: {description: no description available, bitOffset: 5, bitWidth: 1, access: read-write}
+      SE0: {description: Live USB Single Ended Zero signal, bitOffset: 6, bitWidth: 1, access: read-write}
+      JSTATE: {description: Live USB differential receiver JSTATE signal, bitOffset: 7, bitWidth: 1, access: read-write}
+  ADDR:
+    description: Address Register
+    addressOffset: 0x98
+    size: 8
+    resetValue: 0x0
+    resetMask: 0xff
+    fields:
+      ADDR: {description: USB address, bitOffset: 0, bitWidth: 7, access: read-write}
+      LSEN: {description: Low Speed Enable bit, bitOffset: 7, bitWidth: 1, access: read-write}
+  BDTPAGE1:
+    description: BDT Page Register 1
+    addressOffset: 0x9c
+    size: 8
+    resetValue: 0x0
+    resetMask: 0xff
+    fields:
+      BDTBA: {description: no description available, bitOffset: 1, bitWidth: 7, access: read-write}
+  FRMNUML:
+    description: Frame Number Register Low
+    addressOffset: 0xa0
+    size: 8
+    resetValue: 0x0
+    resetMask: 0xff
+    fields:
+      FRM: {description: no description available, bitOffset: 0, bitWidth: 8, access: read-write}
+  FRMNUMH:
+    description: Frame Number Register High
+    addressOffset: 0xa4
+    size: 8
+    resetValue: 0x0
+    resetMask: 0xff
+    fields:
+      FRM: {description: no description available, bitOffset: 0, bitWidth: 3, access: read-write}
+  TOKEN:
+    description: Token Register
+    addressOffset: 0xa8
+    size: 8
+    resetValue: 0x0
+    resetMask: 0xff
+    fields:
+      TOKENENDPT: {description: no description available, bitOffset: 0, bitWidth: 4, access: read-write}
+      TOKENPID: {description: no description available, bitOffset: 4, bitWidth: 4, access: read-write}
+  SOFTHLD:
+    description: SOF Threshold Register
+    addressOffset: 0xac
+    size: 8
+    resetValue: 0x0
+    resetMask: 0xff
+    fields:
+      CNT: {description: no description available, bitOffset: 0, bitWidth: 8, access: read-write}
+  BDTPAGE2:
+    description: BDT Page Register 2
+    addressOffset: 0xb0
+    size: 8
+    resetValue: 0x0
+    resetMask: 0xff
+    fields:
+      BDTBA: {description: no description available, bitOffset: 0, bitWidth: 8, access: read-write}
+  BDTPAGE3:
+    description: BDT Page Register 3
+    addressOffset: 0xb4
+    size: 8
+    resetValue: 0x0
+    resetMask: 0xff
+    fields:
+      BDTBA: {description: no description available, bitOffset: 0, bitWidth: 8, access: read-write}
+  ENDPT%s:
+    dim: 16
+    dimIncrement: 0x4
+    dimIndex: "0-15"
+    description: Endpoint Control Register
+    addressOffset: 0xc0
+    size: 8
+    resetValue: 0x0
+    resetMask: 0xff
+    fields:
+      EPHSHK: {description: no description available, bitOffset: 0, bitWidth: 1, access: read-write}
+      EPSTALL: {description: no description available, bitOffset: 1, bitWidth: 1, access: read-write}
+      EPTXEN: {description: no description available, bitOffset: 2, bitWidth: 1, access: read-write}
+      EPRXEN: {description: no description available, bitOffset: 3, bitWidth: 1, access: read-write}
+      EPCTLDIS: {description: no description available, bitOffset: 4, bitWidth: 1, access: read-write}
+      RETRYDIS: {description: no description available, bitOffset: 6, bitWidth: 1, access: read-write}
+      HOSTWOHUB: {description: no description available, bitOffset: 7, bitWidth: 1, access: read-write}
+  USBCTRL:
+    description: USB Control Register
+    addressOffset: 0x100
+    size: 8
+    resetValue: 0xc0
+    resetMask: 0xff
+    fields:
+      PDE: {description: no description available, bitOffset: 6, bitWidth: 1, access: read-write}
+      SUSP: {description: no description available, bitOffset: 7, bitWidth: 1, access: read-write}
+  OBSERVE:
+    description: USB OTG Observe Register
+    addressOffset: 0x104
+    size: 8
+    access: read-only
+    resetValue: 0x50
+    resetMask: 0xff
+    fields:
+      DMPD: {description: no description available, bitOffset: 4, bitWidth: 1, access: read-only}
+      DPPD: {description: no description available, bitOffset: 6, bitWidth: 1, access: read-only}
+      DPPU: {description: no description available, bitOffset: 7, bitWidth: 1, access: read-only}
+  CONTROL:
+    description: USB OTG Control Register
+    addressOffset: 0x108
+    size: 8
+    resetValue: 0x0
+    resetMask: 0xff
+    fields:
+      DPPULLUPNONOTG: {description: no description available, bitOffset: 4, bitWidth: 1, access: read-write}
+  USBTRC0:
+    description: USB Transceiver Control Register 0
+    addressOffset: 0x10c
+    size: 8
+    resetValue: 0x0
+    resetMask: 0xff
+    fields:
+      USB_RESUME_INT: {description: USB Asynchronous Interrupt, bitOffset: 0, bitWidth: 1, access: read-only}
+      SYNC_DET: {description: Synchronous USB Interrupt Detect, bitOffset: 1, bitWidth: 1, access: read-only}
+      USBRESMEN: {description: Asynchronous Resume Interrupt Enable, bitOffset: 5, bitWidth: 1, access: read-write}
+      USBRESET: {description: USB reset, bitOffset: 7, bitWidth: 1, access: write-only}
+OTGICR:
+  AVBUSEN:
+    V0: [0, The AVBUSCHG interrupt is disabled]
+    V1: [1, The AVBUSCHG interrupt is enabled]
+  BSESSEN:
+    V0: [0, The B_SESS_CHG interrupt is disabled]
+    V1: [1, The B_SESS_CHG interrupt is enabled]
+  SESSVLDEN:
+    V0: [0, The SESSVLDCHG interrupt is disabled.]
+    V1: [1, The SESSVLDCHG interrupt is enabled.]
+  LINESTATEEN:
+    V0: [0, The LINE_STAT_CHG interrupt is disabled.]
+    V1: [1, The LINE_STAT_CHG interrupt is enabled]
+  ONEMSECEN:
+    V0: [0, The 1msec timer interrupt is disabled.]
+    V1: [1, The 1msec timer interrupt is enabled.]
+  IDEN:
+    V0: [0, The ID interrupt is disabled]
+    V1: [1, The ID interrupt is enabled]
+OTGSTAT:
+  AVBUSVLD:
+    V0: [0, The VBUS voltage is below the A VBUS Valid threshold.]
+    V1: [1, The VBUS voltage is above the A VBUS Valid threshold.]
+  BSESSEND:
+    V0: [0, The VBUS voltage is above the B session End threshold.]
+    V1: [1, The VBUS voltage is below the B session End threshold.]
+  SESS_VLD:
+    V0: [0, The VBUS voltage is below the B session Valid threshold]
+    V1: [1, The VBUS voltage is above the B session Valid threshold.]
+  LINESTATESTABLE:
+    V0: [0, The LINE_STAT_CHG bit is not yet stable.]
+    V1: [1, The LINE_STAT_CHG bit has been debounced and is stable.]
+  ID:
+    V0: [0, Indicates a Type A cable has been plugged into the USB connector]
+    V1: [1, Indicates no cable is attached or a Type B cable has been plugged into the USB connector]
+OTGCTL:
+  OTGEN:
+    V0: [0, "If USB_EN is set and HOST_MODE is clear in the Control Register (CTL), then the D+ Data Line pull-up resistors are enabled. If HOST_MODE is set the D+ and D- Data Line pull-down resistors are engaged."]
+    V1: [1, The pull-up and pull-down controls in this register are used.]
+  DMLOW:
+    V0: [0, D- pulldown resistor is not enabled.]
+    V1: [1, D- pulldown resistor is enabled.]
+  DPLOW:
+    V0: [0, "D+ pulldown resistor is not enabled."]
+    V1: [1, "D+ pulldown resistor is enabled."]
+  DPHIGH:
+    V0: [0, "D+ pullup resistor is not enabled"]
+    V1: [1, "D+ pullup resistor is enabled"]
+INTEN:
+  USBRSTEN:
+    V0: [0, The USBRST interrupt is not enabled.]
+    V1: [1, The USBRST interrupt is enabled.]
+  ERROREN:
+    V0: [0, The ERROR interrupt is not enabled.]
+    V1: [1, The ERROR interrupt is enabled.]
+  SOFTOKEN:
+    V0: [0, The SOFTOK interrupt is not enabled.]
+    V1: [1, The SOFTOK interrupt is enabled.]
+  TOKDNEEN:
+    V0: [0, The TOKDNE interrupt is not enabled.]
+    V1: [1, The TOKDNE interrupt is enabled.]
+  SLEEPEN:
+    V0: [0, The SLEEP interrupt is not enabled.]
+    V1: [1, The SLEEP interrupt is enabled.]
+  RESUMEEN:
+    V0: [0, The RESUME interrupt is not enabled.]
+    V1: [1, The RESUME interrupt is enabled.]
+  ATTACHEN:
+    V0: [0, The ATTACH interrupt is not enabled.]
+    V1: [1, The ATTACH interrupt is enabled.]
+  STALLEN:
+    V0: [0, The STALL interrupt is not enabled.]
+    V1: [1, The STALL interrupt is enabled.]
+ERREN:
+  PIDERREN:
+    V0: [0, The PIDERR interrupt is not enabled.]
+    V1: [1, The PIDERR interrupt is enabled.]
+  CRC5EOFEN:
+    V0: [0, The CRC5/EOF interrupt is not enabled.]
+    V1: [1, The CRC5/EOF interrupt is enabled.]
+  CRC16EN:
+    V0: [0, The CRC16 interrupt is not enabled.]
+    V1: [1, The CRC16 interrupt is enabled.]
+  DFN8EN:
+    V0: [0, The DFN8 interrupt is not enabled.]
+    V1: [1, The DFN8 interrupt is enabled.]
+  BTOERREN:
+    V0: [0, The BTOERR interrupt is not enabled.]
+    V1: [1, The BTOERR interrupt is enabled.]
+  DMAERREN:
+    V0: [0, The DMAERR interrupt is not enabled.]
+    V1: [1, The DMAERR interrupt is enabled.]
+  BTSERREN:
+    V0: [0, The BTSERR interrupt is not enabled.]
+    V1: [1, The BTSERR interrupt is enabled.]
+STAT:
+  TX:
+    V0: [0, The most recent transaction was a Receive operation.]
+    V1: [1, The most recent transaction was a Transmit operation.]
+CTL:
+  USBENSOFEN:
+    V0: [0, The USB Module is disabled.]
+    V1: [1, The USB Module is enabled.]
+TOKEN:
+  TOKENPID:
+    V0001: [1, OUT Token. USB Module performs an OUT (TX) transaction.]
+    V1001: [9, IN Token. USB Module performs an In (RX) transaction.]
+    V1101: [13, SETUP Token. USB Module performs a SETUP (TX) transaction]
+USBCTRL:
+  PDE:
+    V0: [0, "Weak pulldowns are disabled on D+ and D-"]
+    V1: [1, "Weak pulldowns are enabled on D+ and D-."]
+  SUSP:
+    V0: [0, USB transceiver is not in suspend state.]
+    V1: [1, USB transceiver is in suspend state.]
+OBSERVE:
+  DMPD:
+    V0: [0, D- pulldown disabled.]
+    V1: [1, D- pulldown enabled.]
+  DPPD:
+    V0: [0, "D+ pulldown disabled."]
+    V1: [1, "D+ pulldown enabled."]
+  DPPU:
+    V0: [0, "D+ pullup disabled."]
+    V1: [1, "D+ pullup enabled."]
+CONTROL:
+  DPPULLUPNONOTG:
+    V0: [0, DP Pull up in non-OTG device mode is not enabled.]
+    V1: [1, DP Pull up in non-OTG device mode is enabled.]
+USBTRC0:
+  USB_RESUME_INT:
+    V0: [0, No interrupt was generated.]
+    V1: [1, Interrupt was generated because of the USB asynchronous interrupt.]
+  SYNC_DET:
+    V0: [0, Synchronous interrupt has not been detected.]
+    V1: [1, Synchronous interrupt has been detected.]
+  USBRESMEN:
+    V0: [0, USB asynchronous wakeup from suspend mode disabled.]
+    V1: [1, "USB asynchronous wakeup from suspend mode enabled. The asynchronous resume interrupt differs from the synchronous resume interrupt in that it asynchronously detects K-state using the unfiltered state of the D+ and D- pins. This interupt should only be enabled when the Transceiver is suspended."]
+  USBRESET:
+    V0: [0, Normal USB module operation.]
+    V1: [1, Returns the USB module to its reset state.]

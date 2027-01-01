@@ -1,0 +1,220 @@
+# SPDX-License-Identifier: BSD-3-Clause
+# Made by tools/import_svd.py. Do not edit: corrections go into patches/.
+_add:
+  HC0:
+    description: Control register for hardware triggers
+    addressOffset: 0x0
+    resetValue: 0x1f
+    resetMask: 0xffffffff
+    fields:
+      ADCH: {description: Input Channel Select, bitOffset: 0, bitWidth: 5, access: read-write}
+      AIEN: {description: Conversion Complete Interrupt Enable/Disable Control, bitOffset: 7, bitWidth: 1, access: read-write}
+  HC%s:
+    dim: 7
+    dimIncrement: 0x4
+    dimIndex: "1-7"
+    description: Control register for hardware triggers
+    addressOffset: 0x4
+    resetValue: 0x1f
+    resetMask: 0xffffffff
+    fields:
+      ADCH: {description: Input Channel Select, bitOffset: 0, bitWidth: 5, access: read-write}
+      AIEN: {description: Conversion Complete Interrupt Enable/Disable Control, bitOffset: 7, bitWidth: 1, access: read-write}
+  HS:
+    description: Status register for HW triggers
+    addressOffset: 0x20
+    access: read-only
+    resetValue: 0x0
+    resetMask: 0xffffffff
+    fields:
+      COCO0: {description: Conversion Complete Flag, bitOffset: 0, bitWidth: 1, access: read-only}
+      COCO1: {description: Conversion Complete Flag, bitOffset: 1, bitWidth: 1, access: read-only}
+      COCO2: {description: See description for COCO1., bitOffset: 2, bitWidth: 1, access: read-only}
+      COCO3: {description: See description for COCO1., bitOffset: 3, bitWidth: 1, access: read-only}
+      COCO4: {description: See description for COCO1., bitOffset: 4, bitWidth: 1, access: read-only}
+      COCO5: {description: See description for COCO1., bitOffset: 5, bitWidth: 1, access: read-only}
+      COCO6: {description: See description for COCO1., bitOffset: 6, bitWidth: 1, access: read-only}
+      COCO7: {description: See description for COCO1., bitOffset: 7, bitWidth: 1, access: read-only}
+  R0:
+    description: Data result register for HW triggers
+    addressOffset: 0x24
+    access: read-only
+    resetValue: 0x0
+    resetMask: 0xffffffff
+    fields:
+      CDATA: {description: Data (result of an ADC conversion), bitOffset: 0, bitWidth: 12, access: read-only}
+  R%s:
+    dim: 7
+    dimIncrement: 0x4
+    dimIndex: "1-7"
+    description: Data result register for HW triggers
+    addressOffset: 0x28
+    access: read-only
+    resetValue: 0x0
+    resetMask: 0xffffffff
+    fields:
+      CDATA: {description: Data (result of an ADC conversion), bitOffset: 0, bitWidth: 12, access: read-only}
+  CFG:
+    description: Configuration register
+    addressOffset: 0x44
+    resetValue: 0x200
+    resetMask: 0xffffffff
+    fields:
+      ADICLK: {description: Input Clock Select, bitOffset: 0, bitWidth: 2, access: read-write}
+      MODE: {description: Conversion Mode Selection, bitOffset: 2, bitWidth: 2, access: read-write}
+      ADLSMP: {description: Long Sample Time Configuration, bitOffset: 4, bitWidth: 1, access: read-write}
+      ADIV: {description: Clock Divide Select, bitOffset: 5, bitWidth: 2, access: read-write}
+      ADLPC: {description: Low-Power Configuration, bitOffset: 7, bitWidth: 1, access: read-write}
+      ADSTS: {description: Defines the total sample time duration in number of full cycles, bitOffset: 8, bitWidth: 2, access: read-write}
+      ADHSC: {description: High Speed Configuration, bitOffset: 10, bitWidth: 1, access: read-write}
+      REFSEL: {description: Voltage Reference Selection, bitOffset: 11, bitWidth: 2, access: read-write}
+      ADTRG: {description: Conversion Trigger Select, bitOffset: 13, bitWidth: 1, access: read-write}
+      AVGS: {description: Hardware Average select, bitOffset: 14, bitWidth: 2, access: read-write}
+      OVWREN: {description: Data Overwrite Enable, bitOffset: 16, bitWidth: 1, access: read-write}
+  GC:
+    description: General control register
+    addressOffset: 0x48
+    resetValue: 0x0
+    resetMask: 0xffffffff
+    fields:
+      ADACKEN: {description: Asynchronous clock output enable, bitOffset: 0, bitWidth: 1, access: read-write}
+      DMAEN: {description: DMA Enable, bitOffset: 1, bitWidth: 1, access: read-write}
+      ACREN: {description: Compare Function Range Enable, bitOffset: 2, bitWidth: 1, access: read-write}
+      ACFGT: {description: Compare Function Greater Than Enable, bitOffset: 3, bitWidth: 1, access: read-write}
+      ACFE: {description: Compare Function Enable, bitOffset: 4, bitWidth: 1, access: read-write}
+      AVGE: {description: Hardware average enable, bitOffset: 5, bitWidth: 1, access: read-write}
+      ADCO: {description: Continuous Conversion Enable, bitOffset: 6, bitWidth: 1, access: read-write}
+      CAL: {description: Calibration, bitOffset: 7, bitWidth: 1, access: read-write}
+  GS:
+    description: General status register
+    addressOffset: 0x4c
+    resetValue: 0x0
+    resetMask: 0xffffffff
+    fields:
+      ADACT: {description: Conversion Active, bitOffset: 0, bitWidth: 1, access: read-only}
+      CALF: {description: Calibration Failed Flag, bitOffset: 1, bitWidth: 1, access: read-write, modifiedWriteValues: oneToClear}
+      AWKST: {description: Asynchronous wakeup interrupt status, bitOffset: 2, bitWidth: 1, access: read-write, modifiedWriteValues: oneToClear}
+  CV:
+    description: Compare value register
+    addressOffset: 0x50
+    resetValue: 0x0
+    resetMask: 0xffffffff
+    fields:
+      CV1: {description: Compare Value 1, bitOffset: 0, bitWidth: 12, access: read-write}
+      CV2: {description: Compare Value 2, bitOffset: 16, bitWidth: 12, access: read-write}
+  OFS:
+    description: Offset correction value register
+    addressOffset: 0x54
+    resetValue: 0x0
+    resetMask: 0xffffffff
+    fields:
+      OFS: {description: Offset value, bitOffset: 0, bitWidth: 12, access: read-write}
+      SIGN: {description: Sign bit, bitOffset: 12, bitWidth: 1, access: read-write}
+  CAL:
+    description: Calibration value register
+    addressOffset: 0x58
+    resetValue: 0x0
+    resetMask: 0xffffffff
+    fields:
+      CAL_CODE: {description: Calibration Result Value, bitOffset: 0, bitWidth: 4, access: read-write}
+"HC0,HC%s":
+  ADCH:
+    ADCH_0: [0, External channels 0 to 15 See External Signals for more information]
+    ADCH_1: [1, External channels 0 to 15 See External Signals for more information]
+    ADCH_2: [2, External channels 0 to 15 See External Signals for more information]
+    ADCH_3: [3, External channels 0 to 15 See External Signals for more information]
+    ADCH_4: [4, External channels 0 to 15 See External Signals for more information]
+    ADCH_5: [5, External channels 0 to 15 See External Signals for more information]
+    ADCH_6: [6, External channels 0 to 15 See External Signals for more information]
+    ADCH_7: [7, External channels 0 to 15 See External Signals for more information]
+    ADCH_8: [8, External channels 0 to 15 See External Signals for more information]
+    ADCH_9: [9, External channels 0 to 15 See External Signals for more information]
+    ADCH_10: [10, External channels 0 to 15 See External Signals for more information]
+    ADCH_11: [11, External channels 0 to 15 See External Signals for more information]
+    ADCH_12: [12, External channels 0 to 15 See External Signals for more information]
+    ADCH_13: [13, External channels 0 to 15 See External Signals for more information]
+    ADCH_14: [14, External channels 0 to 15 See External Signals for more information]
+    ADCH_15: [15, External channels 0 to 15 See External Signals for more information]
+    ADCH_16: [16, External channel selection from ADC_ETC]
+    ADCH_25: [25, "VREFSH = internal channel, for ADC self-test, hard connected to VRH internally"]
+    ADCH_31: [31, Conversion Disabled. Hardware Triggers will not initiate any conversion.]
+  AIEN:
+    AIEN_0: [0, Conversion complete interrupt disabled]
+    AIEN_1: [1, Conversion complete interrupt enabled]
+CFG:
+  ADICLK:
+    ADICLK_0: [0, IPG clock]
+    ADICLK_1: [1, IPG clock divided by 2]
+    ADICLK_3: [3, Asynchronous clock (ADACK)]
+  MODE:
+    MODE_0: [0, "8-bit conversion"]
+    MODE_1: [1, "10-bit conversion"]
+    MODE_2: [2, "12-bit conversion"]
+  ADLSMP:
+    ADLSMP_0: [0, Short sample mode.]
+    ADLSMP_1: [1, Long sample mode.]
+  ADIV:
+    ADIV_0: [0, Input clock]
+    ADIV_1: [1, "Input clock / 2"]
+    ADIV_2: [2, "Input clock / 4"]
+    ADIV_3: [3, "Input clock / 8"]
+  ADLPC:
+    ADLPC_0: [0, ADC hard block not in low power mode.]
+    ADLPC_1: [1, ADC hard block in low power mode.]
+  ADSTS:
+    ADSTS_0: [0, "Sample period (ADC clocks) = 3 if ADLSMP=0b Sample period (ADC clocks) = 13 if ADLSMP=1b"]
+    ADSTS_1: [1, "Sample period (ADC clocks) = 5 if ADLSMP=0b Sample period (ADC clocks) = 17 if ADLSMP=1b"]
+    ADSTS_2: [2, "Sample period (ADC clocks) = 7 if ADLSMP=0b Sample period (ADC clocks) = 21 if ADLSMP=1b"]
+    ADSTS_3: [3, "Sample period (ADC clocks) = 9 if ADLSMP=0b Sample period (ADC clocks) = 25 if ADLSMP=1b"]
+  ADHSC:
+    ADHSC_0: [0, Normal conversion selected.]
+    ADHSC_1: [1, High speed conversion selected.]
+  REFSEL:
+    REFSEL_0: [0, Selects VREFH/VREFL as reference voltage.]
+  ADTRG:
+    ADTRG_0: [0, Software trigger selected]
+    ADTRG_1: [1, Hardware trigger selected]
+  AVGS:
+    AVGS_0: [0, "4 samples averaged"]
+    AVGS_1: [1, "8 samples averaged"]
+    AVGS_2: [2, "16 samples averaged"]
+    AVGS_3: [3, "32 samples averaged"]
+  OVWREN:
+    OVWREN_0: [0, Disable the overwriting. Existing Data in Data result register will not be overwritten by subsequent converted data.]
+    OVWREN_1: [1, Enable the overwriting.]
+GC:
+  ADACKEN:
+    ADACKEN_0: [0, "Asynchronous clock output disabled; Asynchronous clock only enabled if selected by ADICLK and a conversion is active."]
+    ADACKEN_1: [1, Asynchronous clock and clock output enabled regardless of the state of the ADC]
+  DMAEN:
+    DMAEN_0: [0, DMA disabled (default)]
+    DMAEN_1: [1, DMA enabled]
+  ACREN:
+    ACREN_0: [0, Range function disabled. Only the compare value 1 of ADC_CV register (CV1) is compared.]
+    ACREN_1: [1, Range function enabled. Both compare values of ADC_CV registers (CV1 and CV2) are compared.]
+  ACFGT:
+    ACFGT_0: [0, "Configures \"Less Than Threshold, Outside Range Not Inclusive and Inside Range Not Inclusive\" functionality based on the values placed in the ADC_CV register."]
+    ACFGT_1: [1, "Configures \"Greater Than Or Equal To Threshold, Outside Range Inclusive and Inside Range Inclusive\" functionality based on the values placed in the ADC_CV registers."]
+  ACFE:
+    ACFE_0: [0, Compare function disabled]
+    ACFE_1: [1, Compare function enabled]
+  AVGE:
+    AVGE_0: [0, Hardware average function disabled]
+    AVGE_1: [1, Hardware average function enabled]
+  ADCO:
+    ADCO_0: [0, "One conversion or one set of conversions if the hardware average function is enabled (AVGE=1) after initiating a conversion."]
+    ADCO_1: [1, "Continuous conversions or sets of conversions if the hardware average function is enabled (AVGE=1) after initiating a conversion."]
+GS:
+  ADACT:
+    ADACT_0: [0, Conversion not in progress.]
+    ADACT_1: [1, Conversion in progress.]
+  CALF:
+    CALF_0: [0, Calibration completed normally.]
+    CALF_1: [1, Calibration failed. ADC accuracy specifications are not guaranteed.]
+  AWKST:
+    AWKST_0: [0, No asynchronous interrupt.]
+    AWKST_1: [1, Asynchronous wake up interrupt occurred in stop mode.]
+OFS:
+  SIGN:
+    SIGN_0: [0, The offset value is added with the raw result]
+    SIGN_1: [1, The offset value is subtracted from the raw converted value]

@@ -1,0 +1,159 @@
+# SPDX-License-Identifier: BSD-3-Clause
+# Made by tools/import_svd.py. Do not edit: corrections go into patches/.
+_add:
+  FSTAT:
+    description: Flash Status Register
+    addressOffset: 0x0
+    size: 8
+    resetValue: 0x0
+    resetMask: 0xff
+    fields:
+      MGSTAT0: {description: Memory Controller Command Completion Status Flag, bitOffset: 0, bitWidth: 1, access: read-only}
+      FPVIOL: {description: Flash Protection Violation Flag, bitOffset: 4, bitWidth: 1, access: read-write}
+      ACCERR: {description: Flash Access Error Flag, bitOffset: 5, bitWidth: 1, access: read-write}
+      RDCOLERR: {description: FTFL Read Collision Error Flag, bitOffset: 6, bitWidth: 1, access: read-write}
+      CCIF: {description: Command Complete Interrupt Flag, bitOffset: 7, bitWidth: 1, access: read-write}
+  FCNFG:
+    description: Flash Configuration Register
+    addressOffset: 0x1
+    size: 8
+    resetValue: 0x0
+    resetMask: 0xff
+    fields:
+      EEERDY: {description: no description available, bitOffset: 0, bitWidth: 1, access: read-only}
+      RAMRDY: {description: RAM Ready, bitOffset: 1, bitWidth: 1, access: read-only}
+      PFLSH: {description: FTFL configuration, bitOffset: 2, bitWidth: 1, access: read-only}
+      SWAP: {description: Swap, bitOffset: 3, bitWidth: 1, access: read-only}
+      ERSSUSP: {description: Erase Suspend, bitOffset: 4, bitWidth: 1, access: read-write}
+      ERSAREQ: {description: Erase All Request, bitOffset: 5, bitWidth: 1, access: read-only}
+      RDCOLLIE: {description: Read Collision Error Interrupt Enable, bitOffset: 6, bitWidth: 1, access: read-write}
+      CCIE: {description: Command Complete Interrupt Enable, bitOffset: 7, bitWidth: 1, access: read-write}
+  FSEC:
+    description: Flash Security Register
+    addressOffset: 0x2
+    size: 8
+    access: read-only
+    resetValue: 0x0
+    resetMask: 0x0
+    fields:
+      SEC: {description: Flash Security, bitOffset: 0, bitWidth: 2, access: read-only}
+      FSLACC: {description: Freescale Failure Analysis Access Code, bitOffset: 2, bitWidth: 2, access: read-only}
+      MEEN: {description: Mass Erase Enable Bits, bitOffset: 4, bitWidth: 2, access: read-only}
+      KEYEN: {description: Backdoor Key Security Enable, bitOffset: 6, bitWidth: 2, access: read-only}
+  FOPT:
+    description: Flash Option Register
+    addressOffset: 0x3
+    size: 8
+    access: read-only
+    resetValue: 0x0
+    resetMask: 0x0
+    fields:
+      OPT: {description: Nonvolatile Option, bitOffset: 0, bitWidth: 8, access: read-only}
+  FCCOB%s:
+    dim: 12
+    dimIncrement: 0x1
+    dimIndex: "3,2,1,0,7,6,5,4,B,A,9,8"
+    description: Flash Common Command Object Registers
+    addressOffset: 0x4
+    size: 8
+    resetValue: 0x0
+    resetMask: 0xff
+    fields:
+      CCOBn: {description: no description available, bitOffset: 0, bitWidth: 8, access: read-write}
+  FPROT%s:
+    dim: 4
+    dimIncrement: 0x1
+    dimIndex: "3,2,1,0"
+    description: Program Flash Protection Registers
+    addressOffset: 0x10
+    size: 8
+    resetValue: 0x0
+    resetMask: 0x0
+    fields:
+      PROT: {description: Program Flash Region Protect, bitOffset: 0, bitWidth: 8, access: read-write}
+  FEPROT:
+    description: EEPROM Protection Register
+    addressOffset: 0x16
+    size: 8
+    resetValue: 0x0
+    resetMask: 0x0
+    fields:
+      EPROT: {description: EEPROM Region Protect, bitOffset: 0, bitWidth: 8, access: read-write}
+  FDPROT:
+    description: Data Flash Protection Register
+    addressOffset: 0x17
+    size: 8
+    resetValue: 0x0
+    resetMask: 0x0
+    fields:
+      DPROT: {description: Data Flash Region Protect, bitOffset: 0, bitWidth: 8, access: read-write}
+FSTAT:
+  FPVIOL:
+    V0: [0, No protection violation detected]
+    V1: [1, Protection violation detected]
+  ACCERR:
+    V0: [0, No access error detected]
+    V1: [1, Access error detected]
+  RDCOLERR:
+    V0: [0, No collision error detected]
+    V1: [1, Collision error detected]
+  CCIF:
+    V0: [0, FTFL command or EEPROM file system operation in progress]
+    V1: [1, FTFL command or EEPROM file system operation has completed]
+FCNFG:
+  EEERDY:
+    V0: [0, FlexRAM is not available for EEPROM operation.]
+    V1: [1, "FlexRAM is available for EEPROM operations where: reads from the FlexRAM return data previously written to the FlexRAM in EEPROM mode and writes to the FlexRAM clear EEERDY and launch an EEPROM operation to store the written data in the FlexRAM and EEPROM backup."]
+  RAMRDY:
+    V0: [0, FlexRAM is not available for traditional RAM access.]
+    V1: [1, "FlexRAM is available as traditional RAM only; writes to the FlexRAM do not trigger EEPROM operations."]
+  PFLSH:
+    V0: [0, FTFL configured for FlexMemory that supports data flash and/or EEPROM]
+  SWAP:
+    V0: [0, Physical program flash 0 is located at relative address 0x0000]
+    V1: [1, "If the PFLSH flag is set, physical program flash 1 is located at relative address 0x0000. If the PFLSH flag is not set, physical program flash 0 is located at relative address 0x0000"]
+  ERSSUSP:
+    V0: [0, No suspend requested]
+    V1: [1, Suspend the current Erase Flash Sector command execution.]
+  ERSAREQ:
+    V0: [0, No request or request complete]
+    V1: [1, "Request to: run the Erase All Blocks command, verify the erased state, program the security byte in the Flash Configuration Field to the unsecure state, and release MCU security by setting the FSEC[SEC] field to the unsecure state."]
+  RDCOLLIE:
+    V0: [0, Read collision error interrupt disabled]
+    V1: [1, "Read collision error interrupt enabled. An interrupt request is generated whenever an FTFL read collision error is detected (see the description of FSTAT[RDCOLERR])."]
+  CCIE:
+    V0: [0, Command complete interrupt disabled]
+    V1: [1, "Command complete interrupt enabled. An interrupt request is generated whenever the FSTAT[CCIF] flag is set."]
+FSEC:
+  SEC:
+    V00: [0, MCU security status is secure]
+    V01: [1, MCU security status is secure]
+    V10: [2, MCU security status is unsecure (The standard shipping condition of the FTFL is unsecure.)]
+    V11: [3, MCU security status is secure]
+  FSLACC:
+    V00: [0, Freescale factory access granted]
+    V01: [1, Freescale factory access denied]
+    V10: [2, Freescale factory access denied]
+    V11: [3, Freescale factory access granted]
+  MEEN:
+    V00: [0, Mass erase is enabled]
+    V01: [1, Mass erase is enabled]
+    V10: [2, Mass erase is disabled]
+    V11: [3, Mass erase is enabled]
+  KEYEN:
+    V00: [0, Backdoor key access disabled]
+    V01: [1, Backdoor key access disabled (preferred KEYEN state to disable backdoor key access)]
+    V10: [2, Backdoor key access enabled]
+    V11: [3, Backdoor key access disabled]
+FPROT%s:
+  PROT:
+    V0: [0, Program flash region is protected.]
+    V1: [1, Program flash region is not protected]
+FEPROT:
+  EPROT:
+    V0: [0, EEPROM region is protected]
+    V1: [1, EEPROM region is not protected]
+FDPROT:
+  DPROT:
+    V0: [0, Data Flash region is protected]
+    V1: [1, Data Flash region is not protected]

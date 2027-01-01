@@ -1,0 +1,53 @@
+# SPDX-License-Identifier: BSD-3-Clause
+# Made by tools/import_svd.py. Do not edit: corrections go into patches/.
+_add:
+  LR:
+    description: RTC Lock Register
+    addressOffset: 0x18
+    resetValue: 0xff
+    resetMask: 0xffffffff
+    fields:
+      TCL: {description: Time Compensation Lock, bitOffset: 3, bitWidth: 1, access: read-write}
+      CRL: {description: Control Register Lock, bitOffset: 4, bitWidth: 1, access: read-write}
+      SRL: {description: Status Register Lock, bitOffset: 5, bitWidth: 1, access: read-write}
+      LRL: {description: Lock Register Lock, bitOffset: 6, bitWidth: 1, access: read-write}
+  IER:
+    description: RTC Interrupt Enable Register
+    addressOffset: 0x1c
+    resetValue: 0x7
+    resetMask: 0xffffffff
+    fields:
+      TIIE: {description: Time Invalid Interrupt Enable, bitOffset: 0, bitWidth: 1, access: read-write}
+      TOIE: {description: Time Overflow Interrupt Enable, bitOffset: 1, bitWidth: 1, access: read-write}
+      TAIE: {description: Time Alarm Interrupt Enable, bitOffset: 2, bitWidth: 1, access: read-write}
+      TSIE: {description: Time Seconds Interrupt Enable, bitOffset: 4, bitWidth: 1, access: read-write}
+      WPON: {description: Wakeup Pin On, bitOffset: 7, bitWidth: 1, access: read-write}
+LR:
+  TCL:
+    V0: [0, Time Compensation Register is locked and writes are ignored.]
+    V1: [1, Time Compensation Register is not locked and writes complete as normal.]
+  CRL:
+    V0: [0, Control Register is locked and writes are ignored.]
+    V1: [1, Control Register is not locked and writes complete as normal.]
+  SRL:
+    V0: [0, Status Register is locked and writes are ignored.]
+    V1: [1, Status Register is not locked and writes complete as normal.]
+  LRL:
+    V0: [0, Lock Register is locked and writes are ignored.]
+    V1: [1, Lock Register is not locked and writes complete as normal.]
+IER:
+  TIIE:
+    V0: [0, Time invalid flag does not generate an interrupt.]
+    V1: [1, Time invalid flag does generate an interrupt.]
+  TOIE:
+    V0: [0, Time overflow flag does not generate an interrupt.]
+    V1: [1, Time overflow flag does generate an interrupt.]
+  TAIE:
+    V0: [0, Time alarm flag does not generate an interrupt.]
+    V1: [1, Time alarm flag does generate an interrupt.]
+  TSIE:
+    V0: [0, Seconds interrupt is disabled.]
+    V1: [1, Seconds interrupt is enabled.]
+  WPON:
+    V0: [0, No effect.]
+    V1: [1, "If the wakeup pin is enabled, then the wakeup pin will assert."]

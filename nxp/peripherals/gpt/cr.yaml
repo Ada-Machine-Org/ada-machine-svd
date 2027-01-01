@@ -1,0 +1,207 @@
+# SPDX-License-Identifier: BSD-3-Clause
+# Made by tools/import_svd.py. Do not edit: corrections go into patches/.
+_add:
+  CR:
+    description: GPT Control Register
+    addressOffset: 0x0
+    resetValue: 0x0
+    resetMask: 0xffffffff
+    fields:
+      EN: {description: GPT Enable, bitOffset: 0, bitWidth: 1, access: read-write}
+      ENMOD: {description: GPT Enable Mode, bitOffset: 1, bitWidth: 1, access: read-write}
+      DBGEN: {description: GPT Debug Mode Enable, bitOffset: 2, bitWidth: 1, access: read-write}
+      WAITEN: {description: GPT Wait Mode Enable, bitOffset: 3, bitWidth: 1, access: read-write}
+      DOZEEN: {description: GPT Doze Mode Enable, bitOffset: 4, bitWidth: 1, access: read-write}
+      STOPEN: {description: GPT Stop Mode Enable, bitOffset: 5, bitWidth: 1, access: read-write}
+      CLKSRC: {description: Clock Source Select, bitOffset: 6, bitWidth: 3, access: read-write}
+      FRR: {description: Free-Run or Restart Mode, bitOffset: 9, bitWidth: 1, access: read-write}
+      EN_24M: {description: Enable Oscillator Clock Input, bitOffset: 10, bitWidth: 1, access: read-write}
+      SWR: {description: Software Reset, bitOffset: 15, bitWidth: 1, access: read-write}
+      IM1: {description: Input Capture Operating Mode for Channel 1, bitOffset: 16, bitWidth: 2, access: read-write}
+      IM2: {description: Input Capture Operating Mode for Channel 2, bitOffset: 18, bitWidth: 2, access: read-write}
+      OM1: {description: Output Compare Operating Mode for Channel 1, bitOffset: 20, bitWidth: 3, access: read-write}
+      OM2: {description: Output Compare Operating Mode for Channel 2, bitOffset: 23, bitWidth: 3, access: read-write}
+      OM3: {description: Output Compare Operating Mode for Channel 3, bitOffset: 26, bitWidth: 3, access: read-write}
+      FO1: {description: Force Output Compare for Channel 1, bitOffset: 29, bitWidth: 1, access: read-write}
+      FO2: {description: Force Output Compare for Channel 2, bitOffset: 30, bitWidth: 1, access: read-write}
+      FO3: {description: Force Output Compare for Channel 3, bitOffset: 31, bitWidth: 1, access: read-write}
+  PR:
+    description: GPT Prescaler Register
+    addressOffset: 0x4
+    resetValue: 0x0
+    resetMask: 0xffffffff
+    fields:
+      PRESCALER: {description: Prescaler divide value, bitOffset: 0, bitWidth: 12, access: read-write}
+      PRESCALER24M: {description: Prescaler divide value for the oscillator clock, bitOffset: 12, bitWidth: 4, access: read-write}
+  SR:
+    description: GPT Status Register
+    addressOffset: 0x8
+    resetValue: 0x0
+    resetMask: 0xffffffff
+    fields:
+      OF1: {description: Output Compare Flag for Channel 1, bitOffset: 0, bitWidth: 1, access: read-write, modifiedWriteValues: oneToClear}
+      OF2: {description: Output Compare Flag for Channel 2, bitOffset: 1, bitWidth: 1, access: read-write, modifiedWriteValues: oneToClear}
+      OF3: {description: Output Compare Flag for Channel 3, bitOffset: 2, bitWidth: 1, access: read-write, modifiedWriteValues: oneToClear}
+      IF1: {description: Input Capture Flag for Channel 1, bitOffset: 3, bitWidth: 1, access: read-write, modifiedWriteValues: oneToClear}
+      IF2: {description: Input Capture Flag for Channel 2, bitOffset: 4, bitWidth: 1, access: read-write, modifiedWriteValues: oneToClear}
+      ROV: {description: Rollover Flag, bitOffset: 5, bitWidth: 1, access: read-write, modifiedWriteValues: oneToClear}
+  IR:
+    description: GPT Interrupt Register
+    addressOffset: 0xc
+    resetValue: 0x0
+    resetMask: 0xffffffff
+    fields:
+      OF1IE: {description: Output Compare Flag for Channel 1 Interrupt Enable, bitOffset: 0, bitWidth: 1, access: read-write}
+      OF2IE: {description: Output Compare Flag for Channel 2 Interrupt Enable, bitOffset: 1, bitWidth: 1, access: read-write}
+      OF3IE: {description: Output Compare Flag for Channel 3 Interrupt Enable, bitOffset: 2, bitWidth: 1, access: read-write}
+      IF1IE: {description: Input Capture Flag for Channel 1 Interrupt Enable, bitOffset: 3, bitWidth: 1, access: read-write}
+      IF2IE: {description: Input Capture Flag for Channel 2 Interrupt Enable, bitOffset: 4, bitWidth: 1, access: read-write}
+      ROVIE: {description: Rollover Interrupt Enable, bitOffset: 5, bitWidth: 1, access: read-write}
+  OCR%s:
+    dim: 3
+    dimIncrement: 0x4
+    dimIndex: "1-3"
+    description: GPT Output Compare Register
+    addressOffset: 0x10
+    resetValue: 0xffffffff
+    resetMask: 0xffffffff
+    fields:
+      COMP: {description: Compare Value, bitOffset: 0, bitWidth: 32, access: read-write}
+  ICR%s:
+    dim: 2
+    dimIncrement: 0x4
+    dimIndex: "1-2"
+    description: GPT Input Capture Register
+    addressOffset: 0x1c
+    access: read-only
+    resetValue: 0x0
+    resetMask: 0xffffffff
+    fields:
+      CAPT: {description: Capture Value, bitOffset: 0, bitWidth: 32, access: read-only}
+  CNT:
+    description: GPT Counter Register
+    addressOffset: 0x24
+    access: read-only
+    resetValue: 0x0
+    resetMask: 0xffffffff
+    fields:
+      COUNT: {description: Counter Value, bitOffset: 0, bitWidth: 32, access: read-only}
+CR:
+  EN:
+    DISABLE: [0, Disable]
+    ENABLE: [1, Enable]
+  ENMOD:
+    RESUME_COUNT: [0, "Restart counting from their frozen values after GPT is enabled (EN=1)."]
+    ZERO_COUNT: [1, "Reset counting from 0 after GPT is enabled (EN=1)."]
+  DBGEN:
+    DEBUG_DIS: [0, Disable in Debug mode]
+    DEBUG_EN: [1, Enable in Debug mode]
+  WAITEN:
+    WAIT_DIS: [0, Disable in Wait mode]
+    WAIT_EN: [1, Enable in Wait mode]
+  DOZEEN:
+    DOZE_DIS: [0, Disable in Doze mode]
+    DOZE_EN: [1, Enable in Doze mode]
+  STOPEN:
+    STOP_DIS: [0, Disable in Stop mode]
+    STOP_EN: [1, Enable in Stop mode]
+  CLKSRC:
+    NO_CLOCK: [0, No clock]
+    CLOCK_001: [1, Peripheral Clock (ipg_clk)]
+    CLOCK_010: [2, High Frequency Reference Clock (ipg_clk_highfreq)]
+    CLOCK_011: [3, External Clock]
+    CLOCK_100: [4, Low Frequency Reference Clock (ipg_clk_32k)]
+    CLOCK_101: [5, Oscillator as Reference Clock (ipg_clk_24M)]
+  FRR:
+    RESTART: [0, "Restart mode. After a compare event, the counter resets to 0x0000_0000 and resumes counting."]
+    FREE_RUN: [1, "Free-Run mode. After a compare event, the counter continues counting until 0xFFFF_FFFF and then rolls over to 0."]
+  EN_24M:
+    DISABLE: [0, Disable]
+    ENABLE: [1, Enable]
+  SWR:
+    NOT_SWRESET: [0, GPT is not in software reset state]
+    SWRESET: [1, GPT is in software reset state]
+  IM1:
+    DISABLED: [0, Capture disabled]
+    RISING: [1, Capture on rising edge only]
+    FALLING: [2, Capture on falling edge only]
+    BOTH: [3, Capture on both edges]
+  IM2:
+    DISABLED: [0, Capture disabled]
+    RISING: [1, Capture on rising edge only]
+    FALLING: [2, Capture on falling edge only]
+    BOTH: [3, Capture on both edges]
+  OM1:
+    DISABLED: [0, Output disabled. No response on pin.]
+    TOGGLE: [1, Toggle output pin]
+    CLEAR: [2, Clear output pin]
+    SET: [3, Set output pin]
+    PULSE: [4, "Generate a low pulse that is one input clock cycle wide on the output pin. When OMn is first programmed as 1xx, the output pin is set to one immediately on the next input clock (if it was not one already). \"Input clock\" here refers to the clock selected by the CLKSRC field of this register."]
+  OM2:
+    DISABLED: [0, Output disabled. No response on pin.]
+    TOGGLE: [1, Toggle output pin]
+    CLEAR: [2, Clear output pin]
+    SET: [3, Set output pin]
+    PULSE: [4, "Generate a low pulse that is one input clock cycle wide on the output pin. When OMn is first programmed as 1xx, the output pin is set to one immediately on the next input clock (if it was not one already). \"Input clock\" here refers to the clock selected by the CLKSRC field of this register."]
+  OM3:
+    DISABLED: [0, Output disabled. No response on pin.]
+    TOGGLE: [1, Toggle output pin]
+    CLEAR: [2, Clear output pin]
+    SET: [3, Set output pin]
+    PULSE: [4, "Generate a low pulse that is one input clock cycle wide on the output pin. When OMn is first programmed as 1xx, the output pin is set to one immediately on the next input clock (if it was not one already). \"Input clock\" here refers to the clock selected by the CLKSRC field of this register."]
+  FO1:
+    NO_FORCE: [0, No effect]
+    FORCE: [1, Trigger the programmed response on the pin]
+  FO2:
+    NO_FORCE: [0, No effect]
+    FORCE: [1, Trigger the programmed response on the pin]
+  FO3:
+    NO_FORCE: [0, No effect]
+    FORCE: [1, Trigger the programmed response on the pin]
+PR:
+  PRESCALER:
+    DIV_BY_1: [0, Divide by 1]
+    DIV_BY_2: [1, Divide by 2]
+    DIV_BY_4096: [4095, Divide by 4096]
+  PRESCALER24M:
+    DIV_BY_1: [0, Divide by 1]
+    DIV_BY_2: [1, Divide by 2]
+    DIV_BY_16: [15, Divide by 16]
+SR:
+  OF1:
+    NO_EVENT: [0, Compare event has not occurred.]
+    EVENT: [1, Compare event has occurred.]
+  OF2:
+    NO_EVENT: [0, Compare event has not occurred.]
+    EVENT: [1, Compare event has occurred.]
+  OF3:
+    NO_EVENT: [0, Compare event has not occurred.]
+    EVENT: [1, Compare event has occurred.]
+  IF1:
+    NO_EVENT: [0, Capture event has not occurred.]
+    EVENT: [1, Capture event has occurred.]
+  IF2:
+    NO_EVENT: [0, Capture event has not occurred.]
+    EVENT: [1, Capture event has occurred.]
+  ROV:
+    NO_ROLLOVER: [0, Rollover has not occurred.]
+    ROLLOVER: [1, Rollover has occurred.]
+IR:
+  OF1IE:
+    DISABLE: [0, Disable]
+    ENABLE: [1, Enable]
+  OF2IE:
+    DISABLE: [0, Disable]
+    ENABLE: [1, Enable]
+  OF3IE:
+    DISABLE: [0, Disable]
+    ENABLE: [1, Enable]
+  IF1IE:
+    DISABLE: [0, Disable]
+    ENABLE: [1, Enable]
+  IF2IE:
+    DISABLE: [0, Disable]
+    ENABLE: [1, Enable]
+  ROVIE:
+    DISABLE: [0, Disable]
+    ENABLE: [1, Enable]

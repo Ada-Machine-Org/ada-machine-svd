@@ -1,0 +1,62 @@
+# SPDX-License-Identifier: BSD-3-Clause
+# Made by tools/import_svd.py. Do not edit: corrections go into patches/.
+_add:
+  CHCFG%s:
+    dim: 4
+    dimIncrement: 0x1
+    dimIndex: "0-3"
+    description: Channel Configuration register
+    addressOffset: 0x0
+    size: 8
+    resetValue: 0x0
+    resetMask: 0xff
+    fields:
+      SOURCE: {description: DMA Channel Source (Slot), bitOffset: 0, bitWidth: 6, access: read-write}
+      TRIG: {description: DMA Channel Trigger Enable, bitOffset: 6, bitWidth: 1, access: read-write}
+      ENBL: {description: DMA Channel Enable, bitOffset: 7, bitWidth: 1, access: read-write}
+CHCFG%s:
+  SOURCE:
+    V0: [0, Disable_Signal]
+    V2: [2, UART0_Rx_Signal]
+    V3: [3, UART0_Tx_Signal]
+    V4: [4, UART1_Rx_Signal]
+    V5: [5, UART1_Tx_Signal]
+    V6: [6, UART2_Rx_Signal]
+    V7: [7, UART2_Tx_Signal]
+    V14: [14, I2S0_Rx_Signal]
+    V15: [15, I2S0_Tx_Signal]
+    V16: [16, SPI0_Rx_Signal]
+    V17: [17, SPI0_Tx_Signal]
+    V18: [18, SPI1_Rx_Signal]
+    V19: [19, SPI1_Tx_Signal]
+    V22: [22, I2C0_Signal]
+    V23: [23, I2C1_Signal]
+    V24: [24, TPM0_Channel0_Signal]
+    V25: [25, TPM0_Channel1_Signal]
+    V26: [26, TPM0_Channel2_Signal]
+    V27: [27, TPM0_Channel3_Signal]
+    V28: [28, TPM0_Channel4_Signal]
+    V29: [29, TPM0_Channel5_Signal]
+    V32: [32, TPM1_Channel0_Signal]
+    V33: [33, TPM1_Channel1_Signal]
+    V34: [34, TPM2_Channel0_Signal]
+    V35: [35, TPM2_Channel1_Signal]
+    V40: [40, ADC0_Signal]
+    V42: [42, CMP0_Signal]
+    V45: [45, DAC0_Signal]
+    V49: [49, PortA_Signal]
+    V51: [51, PortC_Signal]
+    V52: [52, PortD_Signal]
+    V54: [54, TPM0_Overflow_Signal]
+    V55: [55, TPM1_Overflow_Signal]
+    V56: [56, TPM2_Overflow_Signal]
+    V60: [60, AlwaysOn60_Signal]
+    V61: [61, AlwaysOn61_Signal]
+    V62: [62, AlwaysOn62_Signal]
+    V63: [63, AlwaysOn63_Signal]
+  TRIG:
+    V0: [0, "Triggering is disabled. If triggering is disabled and ENBL is set, the DMA Channel will simply route the specified source to the DMA channel. (Normal mode)"]
+    V1: [1, "Triggering is enabled. If triggering is enabled and ENBL is set, the DMAMUX is in Periodic Trigger mode."]
+  ENBL:
+    V0: [0, "DMA channel is disabled. This mode is primarily used during configuration of the DMAMux. The DMA has separate channel enables/disables, which should be used to disable or reconfigure a DMA channel."]
+    V1: [1, DMA channel is enabled]

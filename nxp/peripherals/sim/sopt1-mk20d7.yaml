@@ -1,0 +1,540 @@
+# SPDX-License-Identifier: BSD-3-Clause
+# Made by tools/import_svd.py. Do not edit: corrections go into patches/.
+_add:
+  SOPT1:
+    description: System Options Register 1
+    addressOffset: 0x0
+    resetValue: 0x80000000
+    resetMask: 0xffffffff
+    fields:
+      RAMSIZE: {description: RAM size, bitOffset: 12, bitWidth: 4, access: read-only}
+      OSC32KSEL: {description: "32K oscillator clock select", bitOffset: 18, bitWidth: 2, access: read-write}
+      USBVSTBY: {description: USB voltage regulator in standby mode during VLPR and VLPW modes, bitOffset: 29, bitWidth: 1, access: read-write}
+      USBSSTBY: {description: "USB voltage regulator in standby mode during Stop, VLPS, LLS and VLLS modes.", bitOffset: 30, bitWidth: 1, access: read-write}
+      USBREGEN: {description: USB voltage regulator enable, bitOffset: 31, bitWidth: 1, access: read-write}
+  SOPT2:
+    description: System Options Register 2
+    addressOffset: 0x1004
+    resetValue: 0x1000
+    resetMask: 0xffffffff
+    fields:
+      RTCCLKOUTSEL: {description: RTC clock out select, bitOffset: 4, bitWidth: 1, access: read-write}
+      CLKOUTSEL: {description: CLKOUT select, bitOffset: 5, bitWidth: 3, access: read-write}
+      FBSL: {description: FlexBus security level, bitOffset: 8, bitWidth: 2, access: read-write}
+      PTD7PAD: {description: PTD7 pad drive strength, bitOffset: 11, bitWidth: 1, access: read-write}
+      TRACECLKSEL: {description: Debug trace clock select, bitOffset: 12, bitWidth: 1, access: read-write}
+      PLLFLLSEL: {description: PLL/FLL clock select, bitOffset: 16, bitWidth: 1, access: read-write}
+      USBSRC: {description: USB clock source select, bitOffset: 18, bitWidth: 1, access: read-write}
+  SOPT4:
+    description: System Options Register 4
+    addressOffset: 0x100c
+    resetValue: 0x0
+    resetMask: 0xffffffff
+    fields:
+      FTM0FLT0: {description: FTM0 Fault 0 Select, bitOffset: 0, bitWidth: 1, access: read-write}
+      FTM0FLT1: {description: FTM0 Fault 1 Select, bitOffset: 1, bitWidth: 1, access: read-write}
+      FTM0FLT2: {description: FTM0 Fault 2 Select, bitOffset: 2, bitWidth: 1, access: read-write}
+      FTM1FLT0: {description: FTM1 Fault 0 Select, bitOffset: 4, bitWidth: 1, access: read-write}
+      FTM2FLT0: {description: FTM2 Fault 0 Select, bitOffset: 8, bitWidth: 1, access: read-write}
+      FTM1CH0SRC: {description: FTM1 channel 0 input capture source select, bitOffset: 18, bitWidth: 2, access: read-write}
+      FTM2CH0SRC: {description: FTM2 channel 0 input capture source select, bitOffset: 20, bitWidth: 2, access: read-write}
+      FTM0CLKSEL: {description: FlexTimer 0 External Clock Pin Select, bitOffset: 24, bitWidth: 1, access: read-write}
+      FTM1CLKSEL: {description: FTM1 External Clock Pin Select, bitOffset: 25, bitWidth: 1, access: read-write}
+      FTM2CLKSEL: {description: FlexTimer 2 External Clock Pin Select, bitOffset: 26, bitWidth: 1, access: read-write}
+      FTM0TRG0SRC: {description: FlexTimer 0 Hardware Trigger 0 Source Select, bitOffset: 28, bitWidth: 1, access: read-write}
+      FTM0TRG1SRC: {description: FlexTimer 0 Hardware Trigger 1 Source Select, bitOffset: 29, bitWidth: 1, access: read-write}
+  SOPT7:
+    description: System Options Register 7
+    addressOffset: 0x1018
+    resetValue: 0x0
+    resetMask: 0xffffffff
+    fields:
+      ADC0TRGSEL: {description: ADC0 trigger select, bitOffset: 0, bitWidth: 4, access: read-write}
+      ADC0PRETRGSEL: {description: ADC0 pretrigger select, bitOffset: 4, bitWidth: 1, access: read-write}
+      ADC0ALTTRGEN: {description: ADC0 alternate trigger enable, bitOffset: 7, bitWidth: 1, access: read-write}
+      ADC1TRGSEL: {description: ADC1 trigger select, bitOffset: 8, bitWidth: 4, access: read-write}
+      ADC1PRETRGSEL: {description: ADC1 pre-trigger select, bitOffset: 12, bitWidth: 1, access: read-write}
+      ADC1ALTTRGEN: {description: ADC1 alternate trigger enable, bitOffset: 15, bitWidth: 1, access: read-write}
+  SDID:
+    description: System Device Identification Register
+    addressOffset: 0x1024
+    access: read-only
+    resetValue: 0x0
+    resetMask: 0x0
+    fields:
+      PINID: {description: Pincount identification, bitOffset: 0, bitWidth: 4, access: read-only}
+      FAMID: {description: Kinetis family identification, bitOffset: 4, bitWidth: 3, access: read-only}
+      REVID: {description: Device revision number, bitOffset: 12, bitWidth: 4, access: read-only}
+  SCGC1:
+    description: System Clock Gating Control Register 1
+    addressOffset: 0x1028
+    resetValue: 0x0
+    resetMask: 0xffffffff
+    fields:
+      UART4: {description: UART4 Clock Gate Control, bitOffset: 10, bitWidth: 1, access: read-write}
+  SCGC2:
+    description: System Clock Gating Control Register 2
+    addressOffset: 0x102c
+    resetValue: 0x0
+    resetMask: 0xffffffff
+    fields:
+      DAC0: {description: DAC0 Clock Gate Control, bitOffset: 12, bitWidth: 1, access: read-write}
+  SCGC3:
+    description: System Clock Gating Control Register 3
+    addressOffset: 0x1030
+    resetValue: 0x0
+    resetMask: 0xffffffff
+    fields:
+      FTM2: {description: FTM2 Clock Gate Control, bitOffset: 24, bitWidth: 1, access: read-write}
+      ADC1: {description: ADC1 Clock Gate Control, bitOffset: 27, bitWidth: 1, access: read-write}
+  SCGC5:
+    description: System Clock Gating Control Register 5
+    addressOffset: 0x1038
+    resetValue: 0x40182
+    resetMask: 0xffffffff
+    fields:
+      LPTIMER: {description: Low Power Timer Access Control, bitOffset: 0, bitWidth: 1, access: read-write}
+      TSI: {description: TSI Clock Gate Control, bitOffset: 5, bitWidth: 1, access: read-write}
+      PORTA: {description: Port A Clock Gate Control, bitOffset: 9, bitWidth: 1, access: read-write}
+      PORTB: {description: Port B Clock Gate Control, bitOffset: 10, bitWidth: 1, access: read-write}
+      PORTC: {description: Port C Clock Gate Control, bitOffset: 11, bitWidth: 1, access: read-write}
+      PORTD: {description: Port D Clock Gate Control, bitOffset: 12, bitWidth: 1, access: read-write}
+      PORTE: {description: Port E Clock Gate Control, bitOffset: 13, bitWidth: 1, access: read-write}
+  SCGC6:
+    description: System Clock Gating Control Register 6
+    addressOffset: 0x103c
+    resetValue: 0x40000001
+    resetMask: 0xffffffff
+    fields:
+      FTFL: {description: Flash Memory Clock Gate Control, bitOffset: 0, bitWidth: 1, access: read-write}
+      DMAMUX: {description: DMA Mux Clock Gate Control, bitOffset: 1, bitWidth: 1, access: read-write}
+      FLEXCAN0: {description: FlexCAN0 Clock Gate Control, bitOffset: 4, bitWidth: 1, access: read-write}
+      SPI0: {description: SPI0 Clock Gate Control, bitOffset: 12, bitWidth: 1, access: read-write}
+      SPI1: {description: SPI1 Clock Gate Control, bitOffset: 13, bitWidth: 1, access: read-write}
+      I2S: {description: I2S Clock Gate Control, bitOffset: 15, bitWidth: 1, access: read-write}
+      CRC: {description: CRC Clock Gate Control, bitOffset: 18, bitWidth: 1, access: read-write}
+      USBDCD: {description: USB DCD Clock Gate Control, bitOffset: 21, bitWidth: 1, access: read-write}
+      PDB: {description: PDB Clock Gate Control, bitOffset: 22, bitWidth: 1, access: read-write}
+      PIT: {description: PIT Clock Gate Control, bitOffset: 23, bitWidth: 1, access: read-write}
+      FTM0: {description: FTM0 Clock Gate Control, bitOffset: 24, bitWidth: 1, access: read-write}
+      FTM1: {description: FTM1 Clock Gate Control, bitOffset: 25, bitWidth: 1, access: read-write}
+      ADC0: {description: ADC0 Clock Gate Control, bitOffset: 27, bitWidth: 1, access: read-write}
+      RTC: {description: RTC Access Control, bitOffset: 29, bitWidth: 1, access: read-write}
+  SCGC7:
+    description: System Clock Gating Control Register 7
+    addressOffset: 0x1040
+    resetValue: 0x7
+    resetMask: 0xffffffff
+    fields:
+      FLEXBUS: {description: FlexBus Clock Gate Control, bitOffset: 0, bitWidth: 1, access: read-write}
+      DMA: {description: DMA Clock Gate Control, bitOffset: 1, bitWidth: 1, access: read-write}
+  CLKDIV1:
+    description: System Clock Divider Register 1
+    addressOffset: 0x1044
+    resetValue: 0x0
+    resetMask: 0x0
+    fields:
+      OUTDIV4: {description: Clock 4 output divider value, bitOffset: 16, bitWidth: 4, access: read-write}
+      OUTDIV3: {description: Clock 3 output divider value, bitOffset: 20, bitWidth: 4, access: read-write}
+      OUTDIV2: {description: Clock 2 output divider value, bitOffset: 24, bitWidth: 4, access: read-write}
+      OUTDIV1: {description: Clock 1 output divider value, bitOffset: 28, bitWidth: 4, access: read-write}
+  FCFG1:
+    description: Flash Configuration Register 1
+    addressOffset: 0x104c
+    resetValue: 0x0
+    resetMask: 0x0
+    fields:
+      FLASHDIS: {description: Flash Disable, bitOffset: 0, bitWidth: 1, access: read-write}
+      FLASHDOZE: {description: Flash Doze, bitOffset: 1, bitWidth: 1, access: read-write}
+      DEPART: {description: FlexNVM partition, bitOffset: 8, bitWidth: 4, access: read-only}
+      EESIZE: {description: EEPROM size, bitOffset: 16, bitWidth: 4, access: read-only}
+      PFSIZE: {description: Program flash size, bitOffset: 24, bitWidth: 4, access: read-only}
+      NVMSIZE: {description: FlexNVM size, bitOffset: 28, bitWidth: 4, access: read-only}
+  FCFG2:
+    description: Flash Configuration Register 2
+    addressOffset: 0x1050
+    access: read-only
+    resetValue: 0x0
+    resetMask: 0x0
+    fields:
+      MAXADDR1: {description: Max address block 1, bitOffset: 16, bitWidth: 7, access: read-only}
+      PFLSH: {description: Program flash, bitOffset: 23, bitWidth: 1, access: read-only}
+      MAXADDR0: {description: Max address block 0, bitOffset: 24, bitWidth: 7, access: read-only}
+      SWAPPFLSH: {description: Swap program flash, bitOffset: 31, bitWidth: 1, access: read-only}
+  UIDH:
+    description: Unique Identification Register High
+    addressOffset: 0x1054
+    access: read-only
+    resetValue: 0x0
+    resetMask: 0x0
+    fields:
+      UID: {description: Unique Identification, bitOffset: 0, bitWidth: 32, access: read-only}
+  UIDMH:
+    description: Unique Identification Register Mid-High
+    addressOffset: 0x1058
+    access: read-only
+    resetValue: 0x0
+    resetMask: 0x0
+    fields:
+      UID: {description: Unique Identification, bitOffset: 0, bitWidth: 32, access: read-only}
+  UIDML:
+    description: Unique Identification Register Mid Low
+    addressOffset: 0x105c
+    access: read-only
+    resetValue: 0x0
+    resetMask: 0x0
+    fields:
+      UID: {description: Unique Identification, bitOffset: 0, bitWidth: 32, access: read-only}
+  UIDL:
+    description: Unique Identification Register Low
+    addressOffset: 0x1060
+    access: read-only
+    resetValue: 0x0
+    resetMask: 0x0
+    fields:
+      UID: {description: Unique Identification, bitOffset: 0, bitWidth: 32, access: read-only}
+SOPT1:
+  RAMSIZE:
+    V0000: [0, Undefined]
+    V0001: [1, "8 KBytes"]
+    V0010: [2, Undefined]
+    V0011: [3, "16 KBytes"]
+    V0100: [4, Undefined]
+    V0101: [5, "32 KBytes"]
+    V0110: [6, Undefined]
+    V0111: [7, "64 KBytes"]
+    V1000: [8, Undefined]
+    V1001: [9, Undefined]
+    V1010: [10, Undefined]
+    V1011: [11, Undefined]
+    V1100: [12, Undefined]
+    V1101: [13, Undefined]
+    V1110: [14, Undefined]
+    V1111: [15, Undefined]
+  OSC32KSEL:
+    V00: [0, System oscillator (OSC32KCLK)]
+    V10: [2, RTC 32.768kHz oscillator]
+    V11: [3, LPO 1 kHz]
+  USBVSTBY:
+    V0: [0, USB voltage regulator not in standby during VLPR and VLPW modes.]
+    V1: [1, USB voltage regulator in standby during VLPR and VLPW modes.]
+  USBSSTBY:
+    V0: [0, "USB voltage regulator not in standby during Stop, VLPS, LLS and VLLS modes."]
+    V1: [1, "USB voltage regulator in standby during Stop, VLPS, LLS and VLLS modes."]
+  USBREGEN:
+    V0: [0, USB voltage regulator is disabled.]
+    V1: [1, USB voltage regulator is enabled.]
+SOPT2:
+  RTCCLKOUTSEL:
+    V0: [0, RTC 1 Hz clock is output on the RTC_CLKOUT pin.]
+    V1: [1, RTC 32.768kHz clock is output on the RTC_CLKOUT pin.]
+  CLKOUTSEL:
+    V000: [0, FlexBus CLKOUT]
+    V010: [2, Flash clock]
+    V011: [3, LPO clock (1 kHz)]
+    V100: [4, IRCLK]
+    V101: [5, RTC 32.768kHz]
+    V110: [6, ERCLK0]
+  FBSL:
+    V00: [0, All off-chip accesses (instruction and data) via the FlexBus are disallowed.]
+    V01: [1, All off-chip accesses (instruction and data) via the FlexBus are disallowed.]
+    V10: [2, Off-chip instruction accesses are disallowed. Data accesses are allowed.]
+    V11: [3, Off-chip instruction accesses and data accesses are allowed.]
+  PTD7PAD:
+    V0: [0, Single-pad drive strength for PTD7.]
+    V1: [1, Double pad drive strength for PTD7.]
+  TRACECLKSEL:
+    V0: [0, MCGOUTCLK]
+    V1: [1, Core/system clock]
+  PLLFLLSEL:
+    V0: [0, MCGFLLCLK clock]
+    V1: [1, MCGPLLCLK clock]
+  USBSRC:
+    V0: [0, External bypass clock (USB_CLKIN).]
+    V1: [1, "MCGPLLCLK/MCGFLLCLK clock divided by the USB fractional divider. See the SIM_CLKDIV2[USBFRAC, USBDIV] descriptions."]
+SOPT4:
+  FTM0FLT0:
+    V0: [0, FTM0_FLT0 pin]
+    V1: [1, CMP0 out]
+  FTM0FLT1:
+    V0: [0, FTM0_FLT1 pin]
+    V1: [1, CMP1 out]
+  FTM0FLT2:
+    V0: [0, FTM0_FLT2 pin]
+    V1: [1, CMP2 out]
+  FTM1FLT0:
+    V0: [0, FTM1_FLT0 pin]
+    V1: [1, CMP0 out]
+  FTM2FLT0:
+    V0: [0, FTM2_FLT0 pin]
+    V1: [1, CMP0 out]
+  FTM1CH0SRC:
+    V00: [0, FTM1_CH0 signal]
+    V01: [1, CMP0 output]
+    V10: [2, CMP1 output]
+    V11: [3, USB start of frame pulse]
+  FTM2CH0SRC:
+    V00: [0, FTM2_CH0 signal]
+    V01: [1, CMP0 output]
+    V10: [2, CMP1 output]
+  FTM0CLKSEL:
+    V0: [0, FTM_CLK0 pin]
+    V1: [1, FTM_CLK1 pin]
+  FTM1CLKSEL:
+    V0: [0, FTM_CLK0 pin]
+    V1: [1, FTM_CLK1 pin]
+  FTM2CLKSEL:
+    V0: [0, FTM2 external clock driven by FTM_CLK0 pin.]
+    V1: [1, FTM2 external clock driven by FTM_CLK1 pin.]
+  FTM0TRG0SRC:
+    V0: [0, HSCMP0 output drives FTM0 hardware trigger 0]
+    V1: [1, FTM1 channel match drives FTM0 hardware trigger 0]
+  FTM0TRG1SRC:
+    V0: [0, PDB output trigger 1 drives FTM0 hardware trigger 1]
+    V1: [1, FTM2 channel match drives FTM0 hardware trigger 1]
+SOPT7:
+  ADC0TRGSEL:
+    V0000: [0, PDB external trigger pin input (PDB0_EXTRG)]
+    V0001: [1, High speed comparator 0 output]
+    V0010: [2, High speed comparator 1 output]
+    V0011: [3, High speed comparator 2 output]
+    V0100: [4, PIT trigger 0]
+    V0101: [5, PIT trigger 1]
+    V0110: [6, PIT trigger 2]
+    V0111: [7, PIT trigger 3]
+    V1000: [8, FTM0 trigger]
+    V1001: [9, FTM1 trigger]
+    V1010: [10, FTM2 trigger]
+    V1011: [11, Unused]
+    V1100: [12, RTC alarm]
+    V1101: [13, RTC seconds]
+    V1110: [14, Low-power timer trigger]
+    V1111: [15, Unused]
+  ADC0PRETRGSEL:
+    V0: [0, Pre-trigger A]
+    V1: [1, Pre-trigger B]
+  ADC0ALTTRGEN:
+    V0: [0, PDB trigger selected for ADC0.]
+    V1: [1, Alternate trigger selected for ADC0.]
+  ADC1TRGSEL:
+    V0000: [0, PDB external trigger pin input (PDB0_EXTRG)]
+    V0001: [1, High speed comparator 0 output]
+    V0010: [2, High speed comparator 1 output]
+    V0011: [3, High speed comparator 2 output]
+    V0100: [4, PIT trigger 0]
+    V0101: [5, PIT trigger 1]
+    V0110: [6, PIT trigger 2]
+    V0111: [7, PIT trigger 3]
+    V1000: [8, FTM0 trigger]
+    V1001: [9, FTM1 trigger]
+    V1010: [10, FTM2 trigger]
+    V1011: [11, Unused]
+    V1100: [12, RTC alarm]
+    V1101: [13, RTC seconds]
+    V1110: [14, Low-power timer trigger]
+    V1111: [15, Unused]
+  ADC1PRETRGSEL:
+    V0: [0, Pre-trigger A selected for ADC1.]
+    V1: [1, Pre-trigger B selected for ADC1.]
+  ADC1ALTTRGEN:
+    V0: [0, PDB trigger selected for ADC1]
+    V1: [1, Alternate trigger selected for ADC1 as defined by ADC1TRGSEL.]
+SDID:
+  PINID:
+    V0101: [5, "64-pin"]
+    V0110: [6, "80-pin"]
+    V0111: [7, "81-pin"]
+    V1000: [8, "100-pin"]
+  FAMID:
+    V000: [0, K10]
+    V001: [1, K20]
+    V010: [2, K30]
+    V011: [3, K40]
+    V110: [6, K50]
+    V111: [7, K51]
+SCGC1:
+  UART4:
+    V0: [0, Clock disabled]
+    V1: [1, Clock enabled]
+SCGC2:
+  DAC0:
+    V0: [0, Clock disabled]
+    V1: [1, Clock enabled]
+SCGC3:
+  FTM2:
+    V0: [0, Clock disabled]
+    V1: [1, Clock enabled]
+  ADC1:
+    V0: [0, Clock disabled]
+    V1: [1, Clock enabled]
+SCGC5:
+  LPTIMER:
+    V0: [0, Access disabled]
+    V1: [1, Access enabled]
+  TSI:
+    V0: [0, Clock disabled]
+    V1: [1, Clock enabled]
+  PORTA:
+    V0: [0, Clock disabled]
+    V1: [1, Clock enabled]
+  PORTB:
+    V0: [0, Clock disabled]
+    V1: [1, Clock enabled]
+  PORTC:
+    V0: [0, Clock disabled]
+    V1: [1, Clock enabled]
+  PORTD:
+    V0: [0, Clock disabled]
+    V1: [1, Clock enabled]
+  PORTE:
+    V0: [0, Clock disabled]
+    V1: [1, Clock enabled]
+SCGC6:
+  FTFL:
+    V0: [0, Clock disabled]
+    V1: [1, Clock enabled]
+  DMAMUX:
+    V0: [0, Clock disabled]
+    V1: [1, Clock enabled]
+  FLEXCAN0:
+    V0: [0, Clock disabled]
+    V1: [1, Clock enabled]
+  SPI0:
+    V0: [0, Clock disabled]
+    V1: [1, Clock enabled]
+  SPI1:
+    V0: [0, Clock disabled]
+    V1: [1, Clock enabled]
+  I2S:
+    V0: [0, Clock disabled]
+    V1: [1, Clock enabled]
+  CRC:
+    V0: [0, Clock disabled]
+    V1: [1, Clock enabled]
+  USBDCD:
+    V0: [0, Clock disabled]
+    V1: [1, Clock enabled]
+  PDB:
+    V0: [0, Clock disabled]
+    V1: [1, Clock enabled]
+  PIT:
+    V0: [0, Clock disabled]
+    V1: [1, Clock enabled]
+  FTM0:
+    V0: [0, Clock disabled]
+    V1: [1, Clock enabled]
+  FTM1:
+    V0: [0, Clock disabled]
+    V1: [1, Clock enabled]
+  ADC0:
+    V0: [0, Clock disabled]
+    V1: [1, Clock enabled]
+  RTC:
+    V0: [0, Access and interrupts disabled]
+    V1: [1, Access and interrupts enabled]
+SCGC7:
+  FLEXBUS:
+    V0: [0, Clock disabled]
+    V1: [1, Clock enabled]
+  DMA:
+    V0: [0, Clock disabled]
+    V1: [1, Clock enabled]
+CLKDIV1:
+  OUTDIV4:
+    V0000: [0, Divide-by-1.]
+    V0001: [1, Divide-by-2.]
+    V0010: [2, Divide-by-3.]
+    V0011: [3, Divide-by-4.]
+    V0100: [4, Divide-by-5.]
+    V0101: [5, Divide-by-6.]
+    V0110: [6, Divide-by-7.]
+    V0111: [7, Divide-by-8.]
+    V1000: [8, Divide-by-9.]
+    V1001: [9, Divide-by-10.]
+    V1010: [10, Divide-by-11.]
+    V1011: [11, Divide-by-12.]
+    V1100: [12, Divide-by-13.]
+    V1101: [13, Divide-by-14.]
+    V1110: [14, Divide-by-15.]
+    V1111: [15, Divide-by-16.]
+  OUTDIV3:
+    V0000: [0, Divide-by-1.]
+    V0001: [1, Divide-by-2.]
+    V0010: [2, Divide-by-3.]
+    V0011: [3, Divide-by-4.]
+    V0100: [4, Divide-by-5.]
+    V0101: [5, Divide-by-6.]
+    V0110: [6, Divide-by-7.]
+    V0111: [7, Divide-by-8.]
+    V1000: [8, Divide-by-9.]
+    V1001: [9, Divide-by-10.]
+    V1010: [10, Divide-by-11.]
+    V1011: [11, Divide-by-12.]
+    V1100: [12, Divide-by-13.]
+    V1101: [13, Divide-by-14.]
+    V1110: [14, Divide-by-15.]
+    V1111: [15, Divide-by-16.]
+  OUTDIV2:
+    V0000: [0, Divide-by-1.]
+    V0001: [1, Divide-by-2.]
+    V0010: [2, Divide-by-3.]
+    V0011: [3, Divide-by-4.]
+    V0100: [4, Divide-by-5.]
+    V0101: [5, Divide-by-6.]
+    V0110: [6, Divide-by-7.]
+    V0111: [7, Divide-by-8.]
+    V1000: [8, Divide-by-9.]
+    V1001: [9, Divide-by-10.]
+    V1010: [10, Divide-by-11.]
+    V1011: [11, Divide-by-12.]
+    V1100: [12, Divide-by-13.]
+    V1101: [13, Divide-by-14.]
+    V1110: [14, Divide-by-15.]
+    V1111: [15, Divide-by-16.]
+  OUTDIV1:
+    V0000: [0, Divide-by-1.]
+    V0001: [1, Divide-by-2.]
+    V0010: [2, Divide-by-3.]
+    V0011: [3, Divide-by-4.]
+    V0100: [4, Divide-by-5.]
+    V0101: [5, Divide-by-6.]
+    V0110: [6, Divide-by-7.]
+    V0111: [7, Divide-by-8.]
+    V1000: [8, Divide-by-9.]
+    V1001: [9, Divide-by-10.]
+    V1010: [10, Divide-by-11.]
+    V1011: [11, Divide-by-12.]
+    V1100: [12, Divide-by-13.]
+    V1101: [13, Divide-by-14.]
+    V1110: [14, Divide-by-15.]
+    V1111: [15, Divide-by-16.]
+FCFG1:
+  FLASHDIS:
+    V0: [0, Flash is enabled]
+    V1: [1, Flash is disabled]
+  FLASHDOZE:
+    V0: [0, Flash remains enabled during Wait mode]
+    V1: [1, Flash is disabled for the duration of Wait mode]
+  EESIZE:
+    V0011: [3, "2 KB"]
+    V0100: [4, "1 KB"]
+    V0101: [5, "512 Bytes"]
+    V0110: [6, "256 Bytes"]
+    V0111: [7, "128 Bytes"]
+    V1000: [8, "64 Bytes"]
+    V1001: [9, "32 Bytes"]
+    V1111: [15, "0 Bytes"]
+  PFSIZE:
+    V0101: [5, "64 KB of program flash memory, 2 KB protection region"]
+    V0111: [7, "128 KB of program flash, 4 KB protection region"]
+    V1001: [9, "256 KB of program flash, 8 KB protection region"]
+  NVMSIZE:
+    V0000: [0, "0 KB of FlexNVM"]
+    V0011: [3, "32 KB of FlexNVM, 4 KB protection region"]
+FCFG2:
+  PFLSH:
+    V0: [0, Physical flash block 1 is used as FlexNVM]
+    V1: [1, Physical flash block 1 is used as program flash]
+  SWAPPFLSH:
+    V0: [0, Swap is not active.]
+    V1: [1, Swap is active.]

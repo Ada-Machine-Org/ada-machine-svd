@@ -1,0 +1,1590 @@
+# SPDX-License-Identifier: BSD-3-Clause
+# Made by tools/import_svd.py. Do not edit: corrections go into patches/.
+_add:
+  MCR:
+    description: Module Configuration Register
+    addressOffset: 0x0
+    resetValue: 0x5980000f
+    resetMask: 0xffffffff
+    fields:
+      MAXMB: {description: Number Of The Last Message Buffer, bitOffset: 0, bitWidth: 7, access: read-write}
+      IDAM: {description: ID Acceptance Mode, bitOffset: 8, bitWidth: 2, access: read-write}
+      FDEN: {description: CAN FD operation enable, bitOffset: 11, bitWidth: 1, access: read-write}
+      AEN: {description: Abort Enable, bitOffset: 12, bitWidth: 1, access: read-write}
+      LPRIOEN: {description: Local Priority Enable, bitOffset: 13, bitWidth: 1, access: read-write}
+      DMA: {description: DMA Enable, bitOffset: 15, bitWidth: 1, access: read-write}
+      IRMQ: {description: Individual Rx Masking And Queue Enable, bitOffset: 16, bitWidth: 1, access: read-write}
+      SRXDIS: {description: Self Reception Disable, bitOffset: 17, bitWidth: 1, access: read-write}
+      DOZE: {description: Doze Mode Enable, bitOffset: 18, bitWidth: 1, access: read-write}
+      WAKSRC: {description: Wake Up Source, bitOffset: 19, bitWidth: 1, access: read-write}
+      LPMACK: {description: Low-Power Mode Acknowledge, bitOffset: 20, bitWidth: 1, access: read-only}
+      WRNEN: {description: Warning Interrupt Enable, bitOffset: 21, bitWidth: 1, access: read-write}
+      SLFWAK: {description: Self Wake Up, bitOffset: 22, bitWidth: 1, access: read-write}
+      SUPV: {description: Supervisor Mode, bitOffset: 23, bitWidth: 1, access: read-write}
+      FRZACK: {description: Freeze Mode Acknowledge, bitOffset: 24, bitWidth: 1, access: read-only}
+      SOFTRST: {description: Soft Reset, bitOffset: 25, bitWidth: 1, access: read-write}
+      WAKMSK: {description: Wake Up Interrupt Mask, bitOffset: 26, bitWidth: 1, access: read-write}
+      NOTRDY: {description: FlexCAN Not Ready, bitOffset: 27, bitWidth: 1, access: read-only}
+      HALT: {description: Halt FlexCAN, bitOffset: 28, bitWidth: 1, access: read-write}
+      RFEN: {description: Rx FIFO Enable, bitOffset: 29, bitWidth: 1, access: read-write}
+      FRZ: {description: Freeze Enable, bitOffset: 30, bitWidth: 1, access: read-write}
+      MDIS: {description: Module Disable, bitOffset: 31, bitWidth: 1, access: read-write}
+  CTRL1:
+    description: Control 1 Register
+    addressOffset: 0x4
+    resetValue: 0x0
+    resetMask: 0xffffffff
+    fields:
+      PROPSEG: {description: Propagation Segment, bitOffset: 0, bitWidth: 3, access: read-write}
+      LOM: {description: Listen-Only Mode, bitOffset: 3, bitWidth: 1, access: read-write}
+      LBUF: {description: Lowest Buffer Transmitted First, bitOffset: 4, bitWidth: 1, access: read-write}
+      TSYN: {description: Timer Sync, bitOffset: 5, bitWidth: 1, access: read-write}
+      BOFFREC: {description: Bus Off Recovery, bitOffset: 6, bitWidth: 1, access: read-write}
+      SMP: {description: CAN Bit Sampling, bitOffset: 7, bitWidth: 1, access: read-write}
+      RWRNMSK: {description: Rx Warning Interrupt Mask, bitOffset: 10, bitWidth: 1, access: read-write}
+      TWRNMSK: {description: Tx Warning Interrupt Mask, bitOffset: 11, bitWidth: 1, access: read-write}
+      LPB: {description: Loop Back Mode, bitOffset: 12, bitWidth: 1, access: read-write}
+      ERRMSK: {description: Error Interrupt Mask, bitOffset: 14, bitWidth: 1, access: read-write}
+      BOFFMSK: {description: Bus Off Interrupt Mask, bitOffset: 15, bitWidth: 1, access: read-write}
+      PSEG2: {description: Phase Segment 2, bitOffset: 16, bitWidth: 3, access: read-write}
+      PSEG1: {description: Phase Segment 1, bitOffset: 19, bitWidth: 3, access: read-write}
+      RJW: {description: Resync Jump Width, bitOffset: 22, bitWidth: 2, access: read-write}
+      PRESDIV: {description: Prescaler Division Factor, bitOffset: 24, bitWidth: 8, access: read-write}
+  RXMGMASK:
+    description: Rx Mailboxes Global Mask Register
+    addressOffset: 0x10
+    resetValue: 0x0
+    resetMask: 0x0
+    fields:
+      MG: {description: Rx Mailboxes Global Mask Bits, bitOffset: 0, bitWidth: 32, access: read-write}
+  RX14MASK:
+    description: Rx 14 Mask Register
+    addressOffset: 0x14
+    resetValue: 0x0
+    resetMask: 0x0
+    fields:
+      RX14M: {description: Rx Buffer 14 Mask Bits, bitOffset: 0, bitWidth: 32, access: read-write}
+  RX15MASK:
+    description: Rx 15 Mask Register
+    addressOffset: 0x18
+    resetValue: 0x0
+    resetMask: 0x0
+    fields:
+      RX15M: {description: Rx Buffer 15 Mask Bits, bitOffset: 0, bitWidth: 32, access: read-write}
+  ECR:
+    description: Error Counter
+    addressOffset: 0x1c
+    resetValue: 0x0
+    resetMask: 0xffffffff
+    fields:
+      TX_ERR_COUNTER: {description: Transmit Error Counter, bitOffset: 0, bitWidth: 8, access: read-write}
+      RX_ERR_COUNTER: {description: Receive Error Counter, bitOffset: 8, bitWidth: 8, access: read-write}
+      TXERRCNT_FAST: {description: Transmit Error Counter for fast bits, bitOffset: 16, bitWidth: 8, access: read-write}
+      RXERRCNT_FAST: {description: Receive Error Counter for fast bits, bitOffset: 24, bitWidth: 8, access: read-write}
+  ESR1:
+    description: Error and Status 1 Register
+    addressOffset: 0x20
+    resetValue: 0x0
+    resetMask: 0xffffffff
+    fields:
+      WAKINT: {description: Wake-Up Interrupt, bitOffset: 0, bitWidth: 1, access: read-write, modifiedWriteValues: oneToClear}
+      ERRINT: {description: Error Interrupt, bitOffset: 1, bitWidth: 1, access: read-write, modifiedWriteValues: oneToClear}
+      BOFFINT: {description: Bus Off Interrupt, bitOffset: 2, bitWidth: 1, access: read-write, modifiedWriteValues: oneToClear}
+      RX: {description: FlexCAN In Reception, bitOffset: 3, bitWidth: 1, access: read-only}
+      FLTCONF: {description: Fault Confinement State, bitOffset: 4, bitWidth: 2, access: read-only}
+      TX: {description: FlexCAN In Transmission, bitOffset: 6, bitWidth: 1, access: read-only}
+      IDLE: {description: IDLE, bitOffset: 7, bitWidth: 1, access: read-only}
+      RXWRN: {description: Rx Error Warning, bitOffset: 8, bitWidth: 1, access: read-only}
+      TXWRN: {description: TX Error Warning, bitOffset: 9, bitWidth: 1, access: read-only}
+      STFERR: {description: Stuffing Error, bitOffset: 10, bitWidth: 1, access: read-only}
+      FRMERR: {description: Form Error, bitOffset: 11, bitWidth: 1, access: read-only}
+      CRCERR: {description: Cyclic Redundancy Check Error, bitOffset: 12, bitWidth: 1, access: read-only}
+      ACKERR: {description: Acknowledge Error, bitOffset: 13, bitWidth: 1, access: read-only}
+      BIT0ERR: {description: Bit0 Error, bitOffset: 14, bitWidth: 1, access: read-only}
+      BIT1ERR: {description: Bit1 Error, bitOffset: 15, bitWidth: 1, access: read-only}
+      RWRNINT: {description: Rx Warning Interrupt Flag, bitOffset: 16, bitWidth: 1, access: read-write, modifiedWriteValues: oneToClear}
+      TWRNINT: {description: Tx Warning Interrupt Flag, bitOffset: 17, bitWidth: 1, access: read-write, modifiedWriteValues: oneToClear}
+      SYNCH: {description: CAN Synchronization Status, bitOffset: 18, bitWidth: 1, access: read-only}
+      BOFFDONEINT: {description: Bus Off Done Interrupt, bitOffset: 19, bitWidth: 1, access: read-write, modifiedWriteValues: oneToClear}
+      ERRINT_FAST: {description: Error interrupt for errors detected in Data Phase of CAN FD frames with BRS bit set, bitOffset: 20, bitWidth: 1, access: read-write, modifiedWriteValues: oneToClear}
+      ERROVR: {description: Error Overrun, bitOffset: 21, bitWidth: 1, access: read-write, modifiedWriteValues: oneToClear}
+      STFERR_FAST: {description: Stuffing Error in the Data Phase of CAN FD frames with the BRS bit set, bitOffset: 26, bitWidth: 1, access: read-only}
+      FRMERR_FAST: {description: Form Error in the Data Phase of CAN FD frames with the BRS bit set, bitOffset: 27, bitWidth: 1, access: read-only}
+      CRCERR_FAST: {description: Cyclic Redundancy Check Error in the CRC field of CAN FD frames with the BRS bit set, bitOffset: 28, bitWidth: 1, access: read-only}
+      BIT0ERR_FAST: {description: Bit0 Error in the Data Phase of CAN FD frames with the BRS bit set, bitOffset: 30, bitWidth: 1, access: read-only}
+      BIT1ERR_FAST: {description: Bit1 Error in the Data Phase of CAN FD frames with the BRS bit set, bitOffset: 31, bitWidth: 1, access: read-only}
+  IMASK2:
+    description: Interrupt Masks 2 Register
+    addressOffset: 0x24
+    resetValue: 0x0
+    resetMask: 0xffffffff
+    fields:
+      BUF63TO32M: {description: Buffer MBi Mask, bitOffset: 0, bitWidth: 32, access: read-write}
+  IMASK1:
+    description: Interrupt Masks 1 Register
+    addressOffset: 0x28
+    resetValue: 0x0
+    resetMask: 0xffffffff
+    fields:
+      BUF31TO0M: {description: Buffer MBi Mask, bitOffset: 0, bitWidth: 32, access: read-write}
+  IFLAG2:
+    description: Interrupt Flags 2 Register
+    addressOffset: 0x2c
+    resetValue: 0x0
+    resetMask: 0xffffffff
+    fields:
+      BUF63TO32I: {description: Buffer MBi Interrupt, bitOffset: 0, bitWidth: 32, access: read-write, modifiedWriteValues: oneToClear}
+  IFLAG1:
+    description: Interrupt Flags 1 Register
+    addressOffset: 0x30
+    resetValue: 0x0
+    resetMask: 0xffffffff
+    fields:
+      BUF0I: {description: Buffer MB0 Interrupt Or Clear FIFO bit, bitOffset: 0, bitWidth: 1, access: read-write, modifiedWriteValues: oneToClear}
+      BUF4TO1I: {description: Buffer MBi Interrupt Or Reserved, bitOffset: 1, bitWidth: 4, access: read-write, modifiedWriteValues: oneToClear}
+      BUF5I: {description: Buffer MB5 Interrupt Or Frames available in Rx FIFO, bitOffset: 5, bitWidth: 1, access: read-write, modifiedWriteValues: oneToClear}
+      BUF6I: {description: Buffer MB6 Interrupt Or Rx FIFO Warning, bitOffset: 6, bitWidth: 1, access: read-write, modifiedWriteValues: oneToClear}
+      BUF7I: {description: Buffer MB7 Interrupt Or Rx FIFO Overflow, bitOffset: 7, bitWidth: 1, access: read-write, modifiedWriteValues: oneToClear}
+      BUF31TO8I: {description: Buffer MBi Interrupt, bitOffset: 8, bitWidth: 24, access: read-write, modifiedWriteValues: oneToClear}
+  CTRL2:
+    description: Control 2 Register
+    addressOffset: 0x34
+    resetValue: 0x800000
+    resetMask: 0xffffffff
+    fields:
+      EDFLTDIS: {description: Edge Filter Disable, bitOffset: 11, bitWidth: 1, access: read-write}
+      ISOCANFDEN: {description: ISO CAN FD Enable, bitOffset: 12, bitWidth: 1, access: read-write}
+      PREXCEN: {description: Protocol Exception Enable, bitOffset: 14, bitWidth: 1, access: read-write}
+      TIMER_SRC: {description: Timer Source, bitOffset: 15, bitWidth: 1, access: read-write}
+      EACEN: {description: Entire Frame Arbitration Field Comparison Enable For Rx Mailboxes, bitOffset: 16, bitWidth: 1, access: read-write}
+      RRS: {description: Remote Request Storing, bitOffset: 17, bitWidth: 1, access: read-write}
+      MRP: {description: Mailboxes Reception Priority, bitOffset: 18, bitWidth: 1, access: read-write}
+      TASD: {description: Tx Arbitration Start Delay, bitOffset: 19, bitWidth: 5, access: read-write}
+      RFFN: {description: Number Of Rx FIFO Filters, bitOffset: 24, bitWidth: 4, access: read-write}
+      BOFFDONEMSK: {description: Bus Off Done Interrupt Mask, bitOffset: 30, bitWidth: 1, access: read-write}
+      ERRMSK_FAST: {description: Error Interrupt Mask for errors detected in the data phase of fast CAN FD frames, bitOffset: 31, bitWidth: 1, access: read-write}
+  ESR2:
+    description: Error and Status 2 Register
+    addressOffset: 0x38
+    access: read-only
+    resetValue: 0x0
+    resetMask: 0xffffffff
+    fields:
+      IMB: {description: Inactive Mailbox, bitOffset: 13, bitWidth: 1, access: read-only}
+      VPS: {description: Valid Priority Status, bitOffset: 14, bitWidth: 1, access: read-only}
+      LPTM: {description: Lowest Priority Tx Mailbox, bitOffset: 16, bitWidth: 7, access: read-only}
+  CRCR:
+    description: CRC Register
+    addressOffset: 0x44
+    access: read-only
+    resetValue: 0x0
+    resetMask: 0xffffffff
+    fields:
+      TXCRC: {description: Transmitted CRC value, bitOffset: 0, bitWidth: 15, access: read-only}
+      MBCRC: {description: CRC Mailbox, bitOffset: 16, bitWidth: 7, access: read-only}
+  RXFGMASK:
+    description: Rx FIFO Global Mask Register
+    addressOffset: 0x48
+    resetValue: 0x0
+    resetMask: 0x0
+    fields:
+      FGM: {description: Rx FIFO Global Mask Bits, bitOffset: 0, bitWidth: 32, access: read-write}
+  CBT:
+    description: CAN Bit Timing Register
+    addressOffset: 0x50
+    resetValue: 0x0
+    resetMask: 0xffffffff
+    fields:
+      EPSEG2: {description: Extended Phase Segment 2, bitOffset: 0, bitWidth: 5, access: read-write}
+      EPSEG1: {description: Extended Phase Segment 1, bitOffset: 5, bitWidth: 5, access: read-write}
+      EPROPSEG: {description: Extended Propagation Segment, bitOffset: 10, bitWidth: 6, access: read-write}
+      ERJW: {description: Extended Resync Jump Width, bitOffset: 16, bitWidth: 5, access: read-write}
+      EPRESDIV: {description: Extended Prescaler Division Factor, bitOffset: 21, bitWidth: 10, access: read-write}
+      BTF: {description: Bit Timing Format Enable, bitOffset: 31, bitWidth: 1, access: read-write}
+  CS%s:
+    dim: 64
+    dimIncrement: 0x10
+    dimIndex: "0-63"
+    description: "Message Buffer %s CS Register"
+    alternateGroup: MB_GROUP
+    addressOffset: 0x80
+    resetValue: 0x0
+    resetMask: 0xffffffff
+    fields:
+      TIME_STAMP: {description: "Free-Running Counter Time stamp. This 16-bit field is a copy of the Free-Running Timer, captured for Tx and Rx frames at the time when the beginning of the Identifier field appears on the CAN bus.", bitOffset: 0, bitWidth: 16, access: read-write}
+      DLC: {description: Length of the data to be stored/transmitted., bitOffset: 16, bitWidth: 4, access: read-write}
+      RTR: {description: Remote Transmission Request. One/zero for remote/data frame., bitOffset: 20, bitWidth: 1, access: read-write}
+      IDE: {description: ID Extended. One/zero for extended/standard format frame., bitOffset: 21, bitWidth: 1, access: read-write}
+      SRR: {description: Substitute Remote Request. Contains a fixed recessive bit., bitOffset: 22, bitWidth: 1, access: read-write}
+      CODE: {description: "Message Buffer Code. This 4-bit field can be accessed (read or write) by the CPU and by the FlexCAN module itself, as part of the message buffer matching and arbitration process.", bitOffset: 24, bitWidth: 4, access: read-write}
+      ESI: {description: Error State Indicator. This bit indicates if the transmitting node is error active or error passive., bitOffset: 29, bitWidth: 1, access: read-write}
+      BRS: {description: Bit Rate Switch. This bit defines whether the bit rate is switched inside a CAN FD format frame., bitOffset: 30, bitWidth: 1, access: read-write}
+      EDL: {description: Extended Data Length. This bit distinguishes between CAN format and CAN FD format frames. The EDL bit must not be set for Message Buffers configured to RANSWER with code field 0b1010., bitOffset: 31, bitWidth: 1, access: read-write}
+  MB%s_16B_CS_L:
+    dim: 21
+    dimIncrement: 0x18
+    dimIndex: "0-20"
+    description: "Message Buffer %s CS Register"
+    alternateGroup: MB_16B
+    addressOffset: 0x80
+    resetValue: 0x0
+    resetMask: 0xffffffff
+    fields:
+      TIME_STAMP: {description: "Free-Running Counter Time stamp. This 16-bit field is a copy of the Free-Running Timer, captured for Tx and Rx frames at the time when the beginning of the Identifier field appears on the CAN bus.", bitOffset: 0, bitWidth: 16, access: read-write}
+      DLC: {description: Length of the data to be stored/transmitted., bitOffset: 16, bitWidth: 4, access: read-write}
+      RTR: {description: Remote Transmission Request. One/zero for remote/data frame., bitOffset: 20, bitWidth: 1, access: read-write}
+      IDE: {description: ID Extended. One/zero for extended/standard format frame., bitOffset: 21, bitWidth: 1, access: read-write}
+      SRR: {description: Substitute Remote Request. Contains a fixed recessive bit., bitOffset: 22, bitWidth: 1, access: read-write}
+      CODE: {description: "Message Buffer Code. This 4-bit field can be accessed (read or write) by the CPU and by the FlexCAN module itself, as part of the message buffer matching and arbitration process.", bitOffset: 24, bitWidth: 4, access: read-write}
+      ESI: {description: Error State Indicator. This bit indicates if the transmitting node is error active or error passive., bitOffset: 29, bitWidth: 1, access: read-write}
+      BRS: {description: Bit Rate Switch. This bit defines whether the bit rate is switched inside a CAN FD format frame., bitOffset: 30, bitWidth: 1, access: read-write}
+      EDL: {description: Extended Data Length. This bit distinguishes between CAN format and CAN FD format frames. The EDL bit must not be set for Message Buffers configured to RANSWER with code field 0b1010., bitOffset: 31, bitWidth: 1, access: read-write}
+  MB%s_32B_CS_L:
+    dim: 12
+    dimIncrement: 0x28
+    dimIndex: "0-11"
+    description: "Message Buffer %s CS Register"
+    alternateGroup: MB_32B
+    addressOffset: 0x80
+    resetValue: 0x0
+    resetMask: 0xffffffff
+    fields:
+      TIME_STAMP: {description: "Free-Running Counter Time stamp. This 16-bit field is a copy of the Free-Running Timer, captured for Tx and Rx frames at the time when the beginning of the Identifier field appears on the CAN bus.", bitOffset: 0, bitWidth: 16, access: read-write}
+      DLC: {description: Length of the data to be stored/transmitted., bitOffset: 16, bitWidth: 4, access: read-write}
+      RTR: {description: Remote Transmission Request. One/zero for remote/data frame., bitOffset: 20, bitWidth: 1, access: read-write}
+      IDE: {description: ID Extended. One/zero for extended/standard format frame., bitOffset: 21, bitWidth: 1, access: read-write}
+      SRR: {description: Substitute Remote Request. Contains a fixed recessive bit., bitOffset: 22, bitWidth: 1, access: read-write}
+      CODE: {description: "Message Buffer Code. This 4-bit field can be accessed (read or write) by the CPU and by the FlexCAN module itself, as part of the message buffer matching and arbitration process.", bitOffset: 24, bitWidth: 4, access: read-write}
+      ESI: {description: Error State Indicator. This bit indicates if the transmitting node is error active or error passive., bitOffset: 29, bitWidth: 1, access: read-write}
+      BRS: {description: Bit Rate Switch. This bit defines whether the bit rate is switched inside a CAN FD format frame., bitOffset: 30, bitWidth: 1, access: read-write}
+      EDL: {description: Extended Data Length. This bit distinguishes between CAN format and CAN FD format frames. The EDL bit must not be set for Message Buffers configured to RANSWER with code field 0b1010., bitOffset: 31, bitWidth: 1, access: read-write}
+  MB%s_64B_CS_L:
+    dim: 7
+    dimIncrement: 0x48
+    dimIndex: "0-6"
+    description: "Message Buffer %s CS Register"
+    alternateGroup: MB_64B
+    addressOffset: 0x80
+    resetValue: 0x0
+    resetMask: 0xffffffff
+    fields:
+      TIME_STAMP: {description: "Free-Running Counter Time stamp. This 16-bit field is a copy of the Free-Running Timer, captured for Tx and Rx frames at the time when the beginning of the Identifier field appears on the CAN bus.", bitOffset: 0, bitWidth: 16, access: read-write}
+      DLC: {description: Length of the data to be stored/transmitted., bitOffset: 16, bitWidth: 4, access: read-write}
+      RTR: {description: Remote Transmission Request. One/zero for remote/data frame., bitOffset: 20, bitWidth: 1, access: read-write}
+      IDE: {description: ID Extended. One/zero for extended/standard format frame., bitOffset: 21, bitWidth: 1, access: read-write}
+      SRR: {description: Substitute Remote Request. Contains a fixed recessive bit., bitOffset: 22, bitWidth: 1, access: read-write}
+      CODE: {description: "Message Buffer Code. This 4-bit field can be accessed (read or write) by the CPU and by the FlexCAN module itself, as part of the message buffer matching and arbitration process.", bitOffset: 24, bitWidth: 4, access: read-write}
+      ESI: {description: Error State Indicator. This bit indicates if the transmitting node is error active or error passive., bitOffset: 29, bitWidth: 1, access: read-write}
+      BRS: {description: Bit Rate Switch. This bit defines whether the bit rate is switched inside a CAN FD format frame., bitOffset: 30, bitWidth: 1, access: read-write}
+      EDL: {description: Extended Data Length. This bit distinguishes between CAN format and CAN FD format frames. The EDL bit must not be set for Message Buffers configured to RANSWER with code field 0b1010., bitOffset: 31, bitWidth: 1, access: read-write}
+  MB%s_8B_CS:
+    dim: 64
+    dimIncrement: 0x10
+    dimIndex: "0-63"
+    description: "Message Buffer %s CS Register"
+    alternateGroup: MB_8B_GROUP
+    addressOffset: 0x80
+    resetValue: 0x0
+    resetMask: 0xffffffff
+    fields:
+      TIME_STAMP: {description: "Free-Running Counter Time stamp. This 16-bit field is a copy of the Free-Running Timer, captured for Tx and Rx frames at the time when the beginning of the Identifier field appears on the CAN bus.", bitOffset: 0, bitWidth: 16, access: read-write}
+      DLC: {description: Length of the data to be stored/transmitted., bitOffset: 16, bitWidth: 4, access: read-write}
+      RTR: {description: Remote Transmission Request. One/zero for remote/data frame., bitOffset: 20, bitWidth: 1, access: read-write}
+      IDE: {description: ID Extended. One/zero for extended/standard format frame., bitOffset: 21, bitWidth: 1, access: read-write}
+      SRR: {description: Substitute Remote Request. Contains a fixed recessive bit., bitOffset: 22, bitWidth: 1, access: read-write}
+      CODE: {description: "Message Buffer Code. This 4-bit field can be accessed (read or write) by the CPU and by the FlexCAN module itself, as part of the message buffer matching and arbitration process.", bitOffset: 24, bitWidth: 4, access: read-write}
+      ESI: {description: Error State Indicator. This bit indicates if the transmitting node is error active or error passive., bitOffset: 29, bitWidth: 1, access: read-write}
+      BRS: {description: Bit Rate Switch. This bit defines whether the bit rate is switched inside a CAN FD format frame., bitOffset: 30, bitWidth: 1, access: read-write}
+      EDL: {description: Extended Data Length. This bit distinguishes between CAN format and CAN FD format frames. The EDL bit must not be set for Message Buffers configured to RANSWER with code field 0b1010., bitOffset: 31, bitWidth: 1, access: read-write}
+  ID%s:
+    dim: 64
+    dimIncrement: 0x10
+    dimIndex: "0-63"
+    description: "Message Buffer %s ID Register"
+    alternateGroup: MB_GROUP
+    addressOffset: 0x84
+    resetValue: 0x0
+    resetMask: 0xffffffff
+    fields:
+      EXT: {description: Contains extended (LOW word) identifier of message buffer., bitOffset: 0, bitWidth: 18, access: read-write}
+      STD: {description: Contains standard/extended (HIGH word) identifier of message buffer., bitOffset: 18, bitWidth: 11, access: read-write}
+      PRIO: {description: Local priority. This 3-bit fieldis only used when LPRIO_EN bit is set in MCR and it only makes sense for Tx buffers. These bits are not transmitted. They are appended to the regular ID to define the transmission priority., bitOffset: 29, bitWidth: 3, access: read-write}
+  MB%s_16B_ID_L:
+    dim: 21
+    dimIncrement: 0x18
+    dimIndex: "0-20"
+    description: "Message Buffer %s ID Register"
+    alternateGroup: MB_16B
+    addressOffset: 0x84
+    resetValue: 0x0
+    resetMask: 0xffffffff
+    fields:
+      EXT: {description: Contains extended (LOW word) identifier of message buffer., bitOffset: 0, bitWidth: 18, access: read-write}
+      STD: {description: Contains standard/extended (HIGH word) identifier of message buffer., bitOffset: 18, bitWidth: 11, access: read-write}
+      PRIO: {description: Local priority. This 3-bit fieldis only used when LPRIO_EN bit is set in MCR and it only makes sense for Tx buffers. These bits are not transmitted. They are appended to the regular ID to define the transmission priority., bitOffset: 29, bitWidth: 3, access: read-write}
+  MB%s_32B_ID_L:
+    dim: 12
+    dimIncrement: 0x28
+    dimIndex: "0-11"
+    description: "Message Buffer %s ID Register"
+    alternateGroup: MB_32B
+    addressOffset: 0x84
+    resetValue: 0x0
+    resetMask: 0xffffffff
+    fields:
+      EXT: {description: Contains extended (LOW word) identifier of message buffer., bitOffset: 0, bitWidth: 18, access: read-write}
+      STD: {description: Contains standard/extended (HIGH word) identifier of message buffer., bitOffset: 18, bitWidth: 11, access: read-write}
+      PRIO: {description: Local priority. This 3-bit fieldis only used when LPRIO_EN bit is set in MCR and it only makes sense for Tx buffers. These bits are not transmitted. They are appended to the regular ID to define the transmission priority., bitOffset: 29, bitWidth: 3, access: read-write}
+  MB%s_64B_ID_L:
+    dim: 7
+    dimIncrement: 0x48
+    dimIndex: "0-6"
+    description: "Message Buffer %s ID Register"
+    alternateGroup: MB_64B
+    addressOffset: 0x84
+    resetValue: 0x0
+    resetMask: 0xffffffff
+    fields:
+      EXT: {description: Contains extended (LOW word) identifier of message buffer., bitOffset: 0, bitWidth: 18, access: read-write}
+      STD: {description: Contains standard/extended (HIGH word) identifier of message buffer., bitOffset: 18, bitWidth: 11, access: read-write}
+      PRIO: {description: Local priority. This 3-bit fieldis only used when LPRIO_EN bit is set in MCR and it only makes sense for Tx buffers. These bits are not transmitted. They are appended to the regular ID to define the transmission priority., bitOffset: 29, bitWidth: 3, access: read-write}
+  MB%s_8B_ID:
+    dim: 64
+    dimIncrement: 0x10
+    dimIndex: "0-63"
+    description: "Message Buffer %s ID Register"
+    alternateGroup: MB_8B_GROUP
+    addressOffset: 0x84
+    resetValue: 0x0
+    resetMask: 0xffffffff
+    fields:
+      EXT: {description: Contains extended (LOW word) identifier of message buffer., bitOffset: 0, bitWidth: 18, access: read-write}
+      STD: {description: Contains standard/extended (HIGH word) identifier of message buffer., bitOffset: 18, bitWidth: 11, access: read-write}
+      PRIO: {description: Local priority. This 3-bit fieldis only used when LPRIO_EN bit is set in MCR and it only makes sense for Tx buffers. These bits are not transmitted. They are appended to the regular ID to define the transmission priority., bitOffset: 29, bitWidth: 3, access: read-write}
+  MB%s_16B_WORD0_L:
+    dim: 21
+    dimIncrement: 0x18
+    dimIndex: "0-20"
+    description: "Message Buffer %s WORD_16B Register"
+    alternateGroup: MB_16B
+    addressOffset: 0x88
+    resetValue: 0x0
+    resetMask: 0xffffffff
+    fields:
+      DATA_BYTE_3: {description: Data byte 0 of Rx/Tx frame., bitOffset: 0, bitWidth: 8, access: read-write}
+      DATA_BYTE_2: {description: Data byte 1 of Rx/Tx frame., bitOffset: 8, bitWidth: 8, access: read-write}
+      DATA_BYTE_1: {description: Data byte 2 of Rx/Tx frame., bitOffset: 16, bitWidth: 8, access: read-write}
+      DATA_BYTE_0: {description: Data byte 3 of Rx/Tx frame., bitOffset: 24, bitWidth: 8, access: read-write}
+  MB%s_32B_WORD0_L:
+    dim: 12
+    dimIncrement: 0x28
+    dimIndex: "0-11"
+    description: "Message Buffer %s WORD_32B Register"
+    alternateGroup: MB_32B
+    addressOffset: 0x88
+    resetValue: 0x0
+    resetMask: 0xffffffff
+    fields:
+      DATA_BYTE_3: {description: Data byte 0 of Rx/Tx frame., bitOffset: 0, bitWidth: 8, access: read-write}
+      DATA_BYTE_2: {description: Data byte 1 of Rx/Tx frame., bitOffset: 8, bitWidth: 8, access: read-write}
+      DATA_BYTE_1: {description: Data byte 2 of Rx/Tx frame., bitOffset: 16, bitWidth: 8, access: read-write}
+      DATA_BYTE_0: {description: Data byte 3 of Rx/Tx frame., bitOffset: 24, bitWidth: 8, access: read-write}
+  MB%s_64B_WORD0_L:
+    dim: 7
+    dimIncrement: 0x48
+    dimIndex: "0-6"
+    description: "Message Buffer %s WORD_64B Register"
+    alternateGroup: MB_64B
+    addressOffset: 0x88
+    resetValue: 0x0
+    resetMask: 0xffffffff
+    fields:
+      DATA_BYTE_3: {description: Data byte 0 of Rx/Tx frame., bitOffset: 0, bitWidth: 8, access: read-write}
+      DATA_BYTE_2: {description: Data byte 1 of Rx/Tx frame., bitOffset: 8, bitWidth: 8, access: read-write}
+      DATA_BYTE_1: {description: Data byte 2 of Rx/Tx frame., bitOffset: 16, bitWidth: 8, access: read-write}
+      DATA_BYTE_0: {description: Data byte 3 of Rx/Tx frame., bitOffset: 24, bitWidth: 8, access: read-write}
+  MB%s_8B_WORD0:
+    dim: 64
+    dimIncrement: 0x10
+    dimIndex: "0-63"
+    description: "Message Buffer %s WORD_8B Register"
+    alternateGroup: MB_8B_GROUP
+    addressOffset: 0x88
+    resetValue: 0x0
+    resetMask: 0xffffffff
+    fields:
+      DATA_BYTE_3: {description: Data byte 0 of Rx/Tx frame., bitOffset: 0, bitWidth: 8, access: read-write}
+      DATA_BYTE_2: {description: Data byte 1 of Rx/Tx frame., bitOffset: 8, bitWidth: 8, access: read-write}
+      DATA_BYTE_1: {description: Data byte 2 of Rx/Tx frame., bitOffset: 16, bitWidth: 8, access: read-write}
+      DATA_BYTE_0: {description: Data byte 3 of Rx/Tx frame., bitOffset: 24, bitWidth: 8, access: read-write}
+  WORD0%s:
+    dim: 64
+    dimIncrement: 0x10
+    dimIndex: "0-63"
+    description: "Message Buffer %s WORD0 Register"
+    alternateGroup: MB_GROUP
+    addressOffset: 0x88
+    resetValue: 0x0
+    resetMask: 0xffffffff
+    fields:
+      DATA_BYTE_3: {description: Data byte 0 of Rx/Tx frame., bitOffset: 0, bitWidth: 8, access: read-write}
+      DATA_BYTE_2: {description: Data byte 1 of Rx/Tx frame., bitOffset: 8, bitWidth: 8, access: read-write}
+      DATA_BYTE_1: {description: Data byte 2 of Rx/Tx frame., bitOffset: 16, bitWidth: 8, access: read-write}
+      DATA_BYTE_0: {description: Data byte 3 of Rx/Tx frame., bitOffset: 24, bitWidth: 8, access: read-write}
+  MB%s_16B_WORD1_L:
+    dim: 21
+    dimIncrement: 0x18
+    dimIndex: "0-20"
+    description: "Message Buffer %s WORD_16B Register"
+    alternateGroup: MB_16B
+    addressOffset: 0x8c
+    resetValue: 0x0
+    resetMask: 0xffffffff
+    fields:
+      DATA_BYTE_7: {description: Data byte 0 of Rx/Tx frame., bitOffset: 0, bitWidth: 8, access: read-write}
+      DATA_BYTE_6: {description: Data byte 1 of Rx/Tx frame., bitOffset: 8, bitWidth: 8, access: read-write}
+      DATA_BYTE_5: {description: Data byte 2 of Rx/Tx frame., bitOffset: 16, bitWidth: 8, access: read-write}
+      DATA_BYTE_4: {description: Data byte 3 of Rx/Tx frame., bitOffset: 24, bitWidth: 8, access: read-write}
+  MB%s_32B_WORD1_L:
+    dim: 12
+    dimIncrement: 0x28
+    dimIndex: "0-11"
+    description: "Message Buffer %s WORD_32B Register"
+    alternateGroup: MB_32B
+    addressOffset: 0x8c
+    resetValue: 0x0
+    resetMask: 0xffffffff
+    fields:
+      DATA_BYTE_7: {description: Data byte 0 of Rx/Tx frame., bitOffset: 0, bitWidth: 8, access: read-write}
+      DATA_BYTE_6: {description: Data byte 1 of Rx/Tx frame., bitOffset: 8, bitWidth: 8, access: read-write}
+      DATA_BYTE_5: {description: Data byte 2 of Rx/Tx frame., bitOffset: 16, bitWidth: 8, access: read-write}
+      DATA_BYTE_4: {description: Data byte 3 of Rx/Tx frame., bitOffset: 24, bitWidth: 8, access: read-write}
+  MB%s_64B_WORD1_L:
+    dim: 7
+    dimIncrement: 0x48
+    dimIndex: "0-6"
+    description: "Message Buffer %s WORD_64B Register"
+    alternateGroup: MB_64B
+    addressOffset: 0x8c
+    resetValue: 0x0
+    resetMask: 0xffffffff
+    fields:
+      DATA_BYTE_7: {description: Data byte 0 of Rx/Tx frame., bitOffset: 0, bitWidth: 8, access: read-write}
+      DATA_BYTE_6: {description: Data byte 1 of Rx/Tx frame., bitOffset: 8, bitWidth: 8, access: read-write}
+      DATA_BYTE_5: {description: Data byte 2 of Rx/Tx frame., bitOffset: 16, bitWidth: 8, access: read-write}
+      DATA_BYTE_4: {description: Data byte 3 of Rx/Tx frame., bitOffset: 24, bitWidth: 8, access: read-write}
+  MB%s_8B_WORD1:
+    dim: 64
+    dimIncrement: 0x10
+    dimIndex: "0-63"
+    description: "Message Buffer %s WORD_8B Register"
+    alternateGroup: MB_8B_GROUP
+    addressOffset: 0x8c
+    resetValue: 0x0
+    resetMask: 0xffffffff
+    fields:
+      DATA_BYTE_7: {description: Data byte 0 of Rx/Tx frame., bitOffset: 0, bitWidth: 8, access: read-write}
+      DATA_BYTE_6: {description: Data byte 1 of Rx/Tx frame., bitOffset: 8, bitWidth: 8, access: read-write}
+      DATA_BYTE_5: {description: Data byte 2 of Rx/Tx frame., bitOffset: 16, bitWidth: 8, access: read-write}
+      DATA_BYTE_4: {description: Data byte 3 of Rx/Tx frame., bitOffset: 24, bitWidth: 8, access: read-write}
+  WORD1%s:
+    dim: 64
+    dimIncrement: 0x10
+    dimIndex: "0-63"
+    description: "Message Buffer %s WORD1 Register"
+    alternateGroup: MB_GROUP
+    addressOffset: 0x8c
+    resetValue: 0x0
+    resetMask: 0xffffffff
+    fields:
+      DATA_BYTE_7: {description: Data byte 0 of Rx/Tx frame., bitOffset: 0, bitWidth: 8, access: read-write}
+      DATA_BYTE_6: {description: Data byte 1 of Rx/Tx frame., bitOffset: 8, bitWidth: 8, access: read-write}
+      DATA_BYTE_5: {description: Data byte 2 of Rx/Tx frame., bitOffset: 16, bitWidth: 8, access: read-write}
+      DATA_BYTE_4: {description: Data byte 3 of Rx/Tx frame., bitOffset: 24, bitWidth: 8, access: read-write}
+  MB%s_16B_WORD2_L:
+    dim: 21
+    dimIncrement: 0x18
+    dimIndex: "0-20"
+    description: "Message Buffer %s WORD_16B Register"
+    alternateGroup: MB_16B
+    addressOffset: 0x90
+    resetValue: 0x0
+    resetMask: 0xffffffff
+    fields:
+      DATA_BYTE_11: {description: Data byte 0 of Rx/Tx frame., bitOffset: 0, bitWidth: 8, access: read-write}
+      DATA_BYTE_10: {description: Data byte 1 of Rx/Tx frame., bitOffset: 8, bitWidth: 8, access: read-write}
+      DATA_BYTE_9: {description: Data byte 2 of Rx/Tx frame., bitOffset: 16, bitWidth: 8, access: read-write}
+      DATA_BYTE_8: {description: Data byte 3 of Rx/Tx frame., bitOffset: 24, bitWidth: 8, access: read-write}
+  MB%s_32B_WORD2_L:
+    dim: 12
+    dimIncrement: 0x28
+    dimIndex: "0-11"
+    description: "Message Buffer %s WORD_32B Register"
+    alternateGroup: MB_32B
+    addressOffset: 0x90
+    resetValue: 0x0
+    resetMask: 0xffffffff
+    fields:
+      DATA_BYTE_11: {description: Data byte 0 of Rx/Tx frame., bitOffset: 0, bitWidth: 8, access: read-write}
+      DATA_BYTE_10: {description: Data byte 1 of Rx/Tx frame., bitOffset: 8, bitWidth: 8, access: read-write}
+      DATA_BYTE_9: {description: Data byte 2 of Rx/Tx frame., bitOffset: 16, bitWidth: 8, access: read-write}
+      DATA_BYTE_8: {description: Data byte 3 of Rx/Tx frame., bitOffset: 24, bitWidth: 8, access: read-write}
+  MB%s_64B_WORD2_L:
+    dim: 7
+    dimIncrement: 0x48
+    dimIndex: "0-6"
+    description: "Message Buffer %s WORD_64B Register"
+    alternateGroup: MB_64B
+    addressOffset: 0x90
+    resetValue: 0x0
+    resetMask: 0xffffffff
+    fields:
+      DATA_BYTE_11: {description: Data byte 0 of Rx/Tx frame., bitOffset: 0, bitWidth: 8, access: read-write}
+      DATA_BYTE_10: {description: Data byte 1 of Rx/Tx frame., bitOffset: 8, bitWidth: 8, access: read-write}
+      DATA_BYTE_9: {description: Data byte 2 of Rx/Tx frame., bitOffset: 16, bitWidth: 8, access: read-write}
+      DATA_BYTE_8: {description: Data byte 3 of Rx/Tx frame., bitOffset: 24, bitWidth: 8, access: read-write}
+  MB%s_16B_WORD3_L:
+    dim: 21
+    dimIncrement: 0x18
+    dimIndex: "0-20"
+    description: "Message Buffer %s WORD_16B Register"
+    alternateGroup: MB_16B
+    addressOffset: 0x94
+    resetValue: 0x0
+    resetMask: 0xffffffff
+    fields:
+      DATA_BYTE_15: {description: Data byte 0 of Rx/Tx frame., bitOffset: 0, bitWidth: 8, access: read-write}
+      DATA_BYTE_14: {description: Data byte 1 of Rx/Tx frame., bitOffset: 8, bitWidth: 8, access: read-write}
+      DATA_BYTE_13: {description: Data byte 2 of Rx/Tx frame., bitOffset: 16, bitWidth: 8, access: read-write}
+      DATA_BYTE_12: {description: Data byte 3 of Rx/Tx frame., bitOffset: 24, bitWidth: 8, access: read-write}
+  MB%s_32B_WORD3_L:
+    dim: 12
+    dimIncrement: 0x28
+    dimIndex: "0-11"
+    description: "Message Buffer %s WORD_32B Register"
+    alternateGroup: MB_32B
+    addressOffset: 0x94
+    resetValue: 0x0
+    resetMask: 0xffffffff
+    fields:
+      DATA_BYTE_15: {description: Data byte 0 of Rx/Tx frame., bitOffset: 0, bitWidth: 8, access: read-write}
+      DATA_BYTE_14: {description: Data byte 1 of Rx/Tx frame., bitOffset: 8, bitWidth: 8, access: read-write}
+      DATA_BYTE_13: {description: Data byte 2 of Rx/Tx frame., bitOffset: 16, bitWidth: 8, access: read-write}
+      DATA_BYTE_12: {description: Data byte 3 of Rx/Tx frame., bitOffset: 24, bitWidth: 8, access: read-write}
+  MB%s_64B_WORD3_L:
+    dim: 7
+    dimIncrement: 0x48
+    dimIndex: "0-6"
+    description: "Message Buffer %s WORD_64B Register"
+    alternateGroup: MB_64B
+    addressOffset: 0x94
+    resetValue: 0x0
+    resetMask: 0xffffffff
+    fields:
+      DATA_BYTE_15: {description: Data byte 0 of Rx/Tx frame., bitOffset: 0, bitWidth: 8, access: read-write}
+      DATA_BYTE_14: {description: Data byte 1 of Rx/Tx frame., bitOffset: 8, bitWidth: 8, access: read-write}
+      DATA_BYTE_13: {description: Data byte 2 of Rx/Tx frame., bitOffset: 16, bitWidth: 8, access: read-write}
+      DATA_BYTE_12: {description: Data byte 3 of Rx/Tx frame., bitOffset: 24, bitWidth: 8, access: read-write}
+  MB%s_32B_WORD4_L:
+    dim: 12
+    dimIncrement: 0x28
+    dimIndex: "0-11"
+    description: "Message Buffer %s WORD_32B Register"
+    alternateGroup: MB_32B
+    addressOffset: 0x98
+    resetValue: 0x0
+    resetMask: 0xffffffff
+    fields:
+      DATA_BYTE_19: {description: Data byte 0 of Rx/Tx frame., bitOffset: 0, bitWidth: 8, access: read-write}
+      DATA_BYTE_18: {description: Data byte 1 of Rx/Tx frame., bitOffset: 8, bitWidth: 8, access: read-write}
+      DATA_BYTE_17: {description: Data byte 2 of Rx/Tx frame., bitOffset: 16, bitWidth: 8, access: read-write}
+      DATA_BYTE_16: {description: Data byte 3 of Rx/Tx frame., bitOffset: 24, bitWidth: 8, access: read-write}
+  MB%s_64B_WORD4_L:
+    dim: 7
+    dimIncrement: 0x48
+    dimIndex: "0-6"
+    description: "Message Buffer %s WORD_64B Register"
+    alternateGroup: MB_64B
+    addressOffset: 0x98
+    resetValue: 0x0
+    resetMask: 0xffffffff
+    fields:
+      DATA_BYTE_19: {description: Data byte 0 of Rx/Tx frame., bitOffset: 0, bitWidth: 8, access: read-write}
+      DATA_BYTE_18: {description: Data byte 1 of Rx/Tx frame., bitOffset: 8, bitWidth: 8, access: read-write}
+      DATA_BYTE_17: {description: Data byte 2 of Rx/Tx frame., bitOffset: 16, bitWidth: 8, access: read-write}
+      DATA_BYTE_16: {description: Data byte 3 of Rx/Tx frame., bitOffset: 24, bitWidth: 8, access: read-write}
+  MB%s_32B_WORD5_L:
+    dim: 12
+    dimIncrement: 0x28
+    dimIndex: "0-11"
+    description: "Message Buffer %s WORD_32B Register"
+    alternateGroup: MB_32B
+    addressOffset: 0x9c
+    resetValue: 0x0
+    resetMask: 0xffffffff
+    fields:
+      DATA_BYTE_23: {description: Data byte 0 of Rx/Tx frame., bitOffset: 0, bitWidth: 8, access: read-write}
+      DATA_BYTE_22: {description: Data byte 1 of Rx/Tx frame., bitOffset: 8, bitWidth: 8, access: read-write}
+      DATA_BYTE_21: {description: Data byte 2 of Rx/Tx frame., bitOffset: 16, bitWidth: 8, access: read-write}
+      DATA_BYTE_20: {description: Data byte 3 of Rx/Tx frame., bitOffset: 24, bitWidth: 8, access: read-write}
+  MB%s_64B_WORD5_L:
+    dim: 7
+    dimIncrement: 0x48
+    dimIndex: "0-6"
+    description: "Message Buffer %s WORD_64B Register"
+    alternateGroup: MB_64B
+    addressOffset: 0x9c
+    resetValue: 0x0
+    resetMask: 0xffffffff
+    fields:
+      DATA_BYTE_23: {description: Data byte 0 of Rx/Tx frame., bitOffset: 0, bitWidth: 8, access: read-write}
+      DATA_BYTE_22: {description: Data byte 1 of Rx/Tx frame., bitOffset: 8, bitWidth: 8, access: read-write}
+      DATA_BYTE_21: {description: Data byte 2 of Rx/Tx frame., bitOffset: 16, bitWidth: 8, access: read-write}
+      DATA_BYTE_20: {description: Data byte 3 of Rx/Tx frame., bitOffset: 24, bitWidth: 8, access: read-write}
+  MB%s_32B_WORD6_L:
+    dim: 12
+    dimIncrement: 0x28
+    dimIndex: "0-11"
+    description: "Message Buffer %s WORD_32B Register"
+    alternateGroup: MB_32B
+    addressOffset: 0xa0
+    resetValue: 0x0
+    resetMask: 0xffffffff
+    fields:
+      DATA_BYTE_27: {description: Data byte 0 of Rx/Tx frame., bitOffset: 0, bitWidth: 8, access: read-write}
+      DATA_BYTE_26: {description: Data byte 1 of Rx/Tx frame., bitOffset: 8, bitWidth: 8, access: read-write}
+      DATA_BYTE_25: {description: Data byte 2 of Rx/Tx frame., bitOffset: 16, bitWidth: 8, access: read-write}
+      DATA_BYTE_24: {description: Data byte 3 of Rx/Tx frame., bitOffset: 24, bitWidth: 8, access: read-write}
+  MB%s_64B_WORD6_L:
+    dim: 7
+    dimIncrement: 0x48
+    dimIndex: "0-6"
+    description: "Message Buffer %s WORD_64B Register"
+    alternateGroup: MB_64B
+    addressOffset: 0xa0
+    resetValue: 0x0
+    resetMask: 0xffffffff
+    fields:
+      DATA_BYTE_27: {description: Data byte 0 of Rx/Tx frame., bitOffset: 0, bitWidth: 8, access: read-write}
+      DATA_BYTE_26: {description: Data byte 1 of Rx/Tx frame., bitOffset: 8, bitWidth: 8, access: read-write}
+      DATA_BYTE_25: {description: Data byte 2 of Rx/Tx frame., bitOffset: 16, bitWidth: 8, access: read-write}
+      DATA_BYTE_24: {description: Data byte 3 of Rx/Tx frame., bitOffset: 24, bitWidth: 8, access: read-write}
+  MB%s_32B_WORD7_L:
+    dim: 12
+    dimIncrement: 0x28
+    dimIndex: "0-11"
+    description: "Message Buffer %s WORD_32B Register"
+    alternateGroup: MB_32B
+    addressOffset: 0xa4
+    resetValue: 0x0
+    resetMask: 0xffffffff
+    fields:
+      DATA_BYTE_31: {description: Data byte 0 of Rx/Tx frame., bitOffset: 0, bitWidth: 8, access: read-write}
+      DATA_BYTE_30: {description: Data byte 1 of Rx/Tx frame., bitOffset: 8, bitWidth: 8, access: read-write}
+      DATA_BYTE_29: {description: Data byte 2 of Rx/Tx frame., bitOffset: 16, bitWidth: 8, access: read-write}
+      DATA_BYTE_28: {description: Data byte 3 of Rx/Tx frame., bitOffset: 24, bitWidth: 8, access: read-write}
+  MB%s_64B_WORD7_L:
+    dim: 7
+    dimIncrement: 0x48
+    dimIndex: "0-6"
+    description: "Message Buffer %s WORD_64B Register"
+    alternateGroup: MB_64B
+    addressOffset: 0xa4
+    resetValue: 0x0
+    resetMask: 0xffffffff
+    fields:
+      DATA_BYTE_31: {description: Data byte 0 of Rx/Tx frame., bitOffset: 0, bitWidth: 8, access: read-write}
+      DATA_BYTE_30: {description: Data byte 1 of Rx/Tx frame., bitOffset: 8, bitWidth: 8, access: read-write}
+      DATA_BYTE_29: {description: Data byte 2 of Rx/Tx frame., bitOffset: 16, bitWidth: 8, access: read-write}
+      DATA_BYTE_28: {description: Data byte 3 of Rx/Tx frame., bitOffset: 24, bitWidth: 8, access: read-write}
+  MB%s_64B_WORD8_L:
+    dim: 7
+    dimIncrement: 0x48
+    dimIndex: "0-6"
+    description: "Message Buffer %s WORD_64B Register"
+    alternateGroup: MB_64B
+    addressOffset: 0xa8
+    resetValue: 0x0
+    resetMask: 0xffffffff
+    fields:
+      DATA_BYTE_35: {description: Data byte 0 of Rx/Tx frame., bitOffset: 0, bitWidth: 8, access: read-write}
+      DATA_BYTE_34: {description: Data byte 1 of Rx/Tx frame., bitOffset: 8, bitWidth: 8, access: read-write}
+      DATA_BYTE_33: {description: Data byte 2 of Rx/Tx frame., bitOffset: 16, bitWidth: 8, access: read-write}
+      DATA_BYTE_32: {description: Data byte 3 of Rx/Tx frame., bitOffset: 24, bitWidth: 8, access: read-write}
+  MB%s_64B_WORD9_L:
+    dim: 7
+    dimIncrement: 0x48
+    dimIndex: "0-6"
+    description: "Message Buffer %s WORD_64B Register"
+    alternateGroup: MB_64B
+    addressOffset: 0xac
+    resetValue: 0x0
+    resetMask: 0xffffffff
+    fields:
+      DATA_BYTE_39: {description: Data byte 0 of Rx/Tx frame., bitOffset: 0, bitWidth: 8, access: read-write}
+      DATA_BYTE_38: {description: Data byte 1 of Rx/Tx frame., bitOffset: 8, bitWidth: 8, access: read-write}
+      DATA_BYTE_37: {description: Data byte 2 of Rx/Tx frame., bitOffset: 16, bitWidth: 8, access: read-write}
+      DATA_BYTE_36: {description: Data byte 3 of Rx/Tx frame., bitOffset: 24, bitWidth: 8, access: read-write}
+  MB%s_64B_WORD10_L:
+    dim: 7
+    dimIncrement: 0x48
+    dimIndex: "0-6"
+    description: "Message Buffer %s WORD_64B Register"
+    alternateGroup: MB_64B
+    addressOffset: 0xb0
+    resetValue: 0x0
+    resetMask: 0xffffffff
+    fields:
+      DATA_BYTE_43: {description: Data byte 0 of Rx/Tx frame., bitOffset: 0, bitWidth: 8, access: read-write}
+      DATA_BYTE_42: {description: Data byte 1 of Rx/Tx frame., bitOffset: 8, bitWidth: 8, access: read-write}
+      DATA_BYTE_41: {description: Data byte 2 of Rx/Tx frame., bitOffset: 16, bitWidth: 8, access: read-write}
+      DATA_BYTE_40: {description: Data byte 3 of Rx/Tx frame., bitOffset: 24, bitWidth: 8, access: read-write}
+  MB%s_64B_WORD11_L:
+    dim: 7
+    dimIncrement: 0x48
+    dimIndex: "0-6"
+    description: "Message Buffer %s WORD_64B Register"
+    alternateGroup: MB_64B
+    addressOffset: 0xb4
+    resetValue: 0x0
+    resetMask: 0xffffffff
+    fields:
+      DATA_BYTE_47: {description: Data byte 0 of Rx/Tx frame., bitOffset: 0, bitWidth: 8, access: read-write}
+      DATA_BYTE_46: {description: Data byte 1 of Rx/Tx frame., bitOffset: 8, bitWidth: 8, access: read-write}
+      DATA_BYTE_45: {description: Data byte 2 of Rx/Tx frame., bitOffset: 16, bitWidth: 8, access: read-write}
+      DATA_BYTE_44: {description: Data byte 3 of Rx/Tx frame., bitOffset: 24, bitWidth: 8, access: read-write}
+  MB%s_64B_WORD12_L:
+    dim: 7
+    dimIncrement: 0x48
+    dimIndex: "0-6"
+    description: "Message Buffer %s WORD_64B Register"
+    alternateGroup: MB_64B
+    addressOffset: 0xb8
+    resetValue: 0x0
+    resetMask: 0xffffffff
+    fields:
+      DATA_BYTE_51: {description: Data byte 0 of Rx/Tx frame., bitOffset: 0, bitWidth: 8, access: read-write}
+      DATA_BYTE_50: {description: Data byte 1 of Rx/Tx frame., bitOffset: 8, bitWidth: 8, access: read-write}
+      DATA_BYTE_49: {description: Data byte 2 of Rx/Tx frame., bitOffset: 16, bitWidth: 8, access: read-write}
+      DATA_BYTE_48: {description: Data byte 3 of Rx/Tx frame., bitOffset: 24, bitWidth: 8, access: read-write}
+  MB%s_64B_WORD13_L:
+    dim: 7
+    dimIncrement: 0x48
+    dimIndex: "0-6"
+    description: "Message Buffer %s WORD_64B Register"
+    alternateGroup: MB_64B
+    addressOffset: 0xbc
+    resetValue: 0x0
+    resetMask: 0xffffffff
+    fields:
+      DATA_BYTE_55: {description: Data byte 0 of Rx/Tx frame., bitOffset: 0, bitWidth: 8, access: read-write}
+      DATA_BYTE_54: {description: Data byte 1 of Rx/Tx frame., bitOffset: 8, bitWidth: 8, access: read-write}
+      DATA_BYTE_53: {description: Data byte 2 of Rx/Tx frame., bitOffset: 16, bitWidth: 8, access: read-write}
+      DATA_BYTE_52: {description: Data byte 3 of Rx/Tx frame., bitOffset: 24, bitWidth: 8, access: read-write}
+  MB%s_64B_WORD14_L:
+    dim: 7
+    dimIncrement: 0x48
+    dimIndex: "0-6"
+    description: "Message Buffer %s WORD_64B Register"
+    alternateGroup: MB_64B
+    addressOffset: 0xc0
+    resetValue: 0x0
+    resetMask: 0xffffffff
+    fields:
+      DATA_BYTE_59: {description: Data byte 0 of Rx/Tx frame., bitOffset: 0, bitWidth: 8, access: read-write}
+      DATA_BYTE_58: {description: Data byte 1 of Rx/Tx frame., bitOffset: 8, bitWidth: 8, access: read-write}
+      DATA_BYTE_57: {description: Data byte 2 of Rx/Tx frame., bitOffset: 16, bitWidth: 8, access: read-write}
+      DATA_BYTE_56: {description: Data byte 3 of Rx/Tx frame., bitOffset: 24, bitWidth: 8, access: read-write}
+  MB%s_64B_WORD15_L:
+    dim: 7
+    dimIncrement: 0x48
+    dimIndex: "0-6"
+    description: "Message Buffer %s WORD_64B Register"
+    alternateGroup: MB_64B
+    addressOffset: 0xc4
+    resetValue: 0x0
+    resetMask: 0xffffffff
+    fields:
+      DATA_BYTE_63: {description: Data byte 0 of Rx/Tx frame., bitOffset: 0, bitWidth: 8, access: read-write}
+      DATA_BYTE_62: {description: Data byte 1 of Rx/Tx frame., bitOffset: 8, bitWidth: 8, access: read-write}
+      DATA_BYTE_61: {description: Data byte 2 of Rx/Tx frame., bitOffset: 16, bitWidth: 8, access: read-write}
+      DATA_BYTE_60: {description: Data byte 3 of Rx/Tx frame., bitOffset: 24, bitWidth: 8, access: read-write}
+  MB%s_16B_CS_H:
+    dim: 21
+    dimIncrement: 0x18
+    dimIndex: "0-20"
+    description: "Message Buffer %s CS Register"
+    alternateGroup: MB_16B
+    addressOffset: 0x280
+    resetValue: 0x0
+    resetMask: 0xffffffff
+    fields:
+      TIME_STAMP: {description: "Free-Running Counter Time stamp. This 16-bit field is a copy of the Free-Running Timer, captured for Tx and Rx frames at the time when the beginning of the Identifier field appears on the CAN bus.", bitOffset: 0, bitWidth: 16, access: read-write}
+      DLC: {description: Length of the data to be stored/transmitted., bitOffset: 16, bitWidth: 4, access: read-write}
+      RTR: {description: Remote Transmission Request. One/zero for remote/data frame., bitOffset: 20, bitWidth: 1, access: read-write}
+      IDE: {description: ID Extended. One/zero for extended/standard format frame., bitOffset: 21, bitWidth: 1, access: read-write}
+      SRR: {description: Substitute Remote Request. Contains a fixed recessive bit., bitOffset: 22, bitWidth: 1, access: read-write}
+      CODE: {description: "Message Buffer Code. This 4-bit field can be accessed (read or write) by the CPU and by the FlexCAN module itself, as part of the message buffer matching and arbitration process.", bitOffset: 24, bitWidth: 4, access: read-write}
+      ESI: {description: Error State Indicator. This bit indicates if the transmitting node is error active or error passive., bitOffset: 29, bitWidth: 1, access: read-write}
+      BRS: {description: Bit Rate Switch. This bit defines whether the bit rate is switched inside a CAN FD format frame., bitOffset: 30, bitWidth: 1, access: read-write}
+      EDL: {description: Extended Data Length. This bit distinguishes between CAN format and CAN FD format frames. The EDL bit must not be set for Message Buffers configured to RANSWER with code field 0b1010., bitOffset: 31, bitWidth: 1, access: read-write}
+  MB%s_32B_CS_H:
+    dim: 12
+    dimIncrement: 0x28
+    dimIndex: "0-11"
+    description: "Message Buffer %s CS Register"
+    alternateGroup: MB_32B
+    addressOffset: 0x280
+    resetValue: 0x0
+    resetMask: 0xffffffff
+    fields:
+      TIME_STAMP: {description: "Free-Running Counter Time stamp. This 16-bit field is a copy of the Free-Running Timer, captured for Tx and Rx frames at the time when the beginning of the Identifier field appears on the CAN bus.", bitOffset: 0, bitWidth: 16, access: read-write}
+      DLC: {description: Length of the data to be stored/transmitted., bitOffset: 16, bitWidth: 4, access: read-write}
+      RTR: {description: Remote Transmission Request. One/zero for remote/data frame., bitOffset: 20, bitWidth: 1, access: read-write}
+      IDE: {description: ID Extended. One/zero for extended/standard format frame., bitOffset: 21, bitWidth: 1, access: read-write}
+      SRR: {description: Substitute Remote Request. Contains a fixed recessive bit., bitOffset: 22, bitWidth: 1, access: read-write}
+      CODE: {description: "Message Buffer Code. This 4-bit field can be accessed (read or write) by the CPU and by the FlexCAN module itself, as part of the message buffer matching and arbitration process.", bitOffset: 24, bitWidth: 4, access: read-write}
+      ESI: {description: Error State Indicator. This bit indicates if the transmitting node is error active or error passive., bitOffset: 29, bitWidth: 1, access: read-write}
+      BRS: {description: Bit Rate Switch. This bit defines whether the bit rate is switched inside a CAN FD format frame., bitOffset: 30, bitWidth: 1, access: read-write}
+      EDL: {description: Extended Data Length. This bit distinguishes between CAN format and CAN FD format frames. The EDL bit must not be set for Message Buffers configured to RANSWER with code field 0b1010., bitOffset: 31, bitWidth: 1, access: read-write}
+  MB%s_64B_CS_H:
+    dim: 7
+    dimIncrement: 0x48
+    dimIndex: "0-6"
+    description: "Message Buffer %s CS Register"
+    alternateGroup: MB_64B
+    addressOffset: 0x280
+    resetValue: 0x0
+    resetMask: 0xffffffff
+    fields:
+      TIME_STAMP: {description: "Free-Running Counter Time stamp. This 16-bit field is a copy of the Free-Running Timer, captured for Tx and Rx frames at the time when the beginning of the Identifier field appears on the CAN bus.", bitOffset: 0, bitWidth: 16, access: read-write}
+      DLC: {description: Length of the data to be stored/transmitted., bitOffset: 16, bitWidth: 4, access: read-write}
+      RTR: {description: Remote Transmission Request. One/zero for remote/data frame., bitOffset: 20, bitWidth: 1, access: read-write}
+      IDE: {description: ID Extended. One/zero for extended/standard format frame., bitOffset: 21, bitWidth: 1, access: read-write}
+      SRR: {description: Substitute Remote Request. Contains a fixed recessive bit., bitOffset: 22, bitWidth: 1, access: read-write}
+      CODE: {description: "Message Buffer Code. This 4-bit field can be accessed (read or write) by the CPU and by the FlexCAN module itself, as part of the message buffer matching and arbitration process.", bitOffset: 24, bitWidth: 4, access: read-write}
+      ESI: {description: Error State Indicator. This bit indicates if the transmitting node is error active or error passive., bitOffset: 29, bitWidth: 1, access: read-write}
+      BRS: {description: Bit Rate Switch. This bit defines whether the bit rate is switched inside a CAN FD format frame., bitOffset: 30, bitWidth: 1, access: read-write}
+      EDL: {description: Extended Data Length. This bit distinguishes between CAN format and CAN FD format frames. The EDL bit must not be set for Message Buffers configured to RANSWER with code field 0b1010., bitOffset: 31, bitWidth: 1, access: read-write}
+  MB%s_16B_ID_H:
+    dim: 21
+    dimIncrement: 0x18
+    dimIndex: "0-20"
+    description: "Message Buffer %s ID Register"
+    alternateGroup: MB_16B
+    addressOffset: 0x284
+    resetValue: 0x0
+    resetMask: 0xffffffff
+    fields:
+      EXT: {description: Contains extended (LOW word) identifier of message buffer., bitOffset: 0, bitWidth: 18, access: read-write}
+      STD: {description: Contains standard/extended (HIGH word) identifier of message buffer., bitOffset: 18, bitWidth: 11, access: read-write}
+      PRIO: {description: Local priority. This 3-bit fieldis only used when LPRIO_EN bit is set in MCR and it only makes sense for Tx buffers. These bits are not transmitted. They are appended to the regular ID to define the transmission priority., bitOffset: 29, bitWidth: 3, access: read-write}
+  MB%s_32B_ID_H:
+    dim: 12
+    dimIncrement: 0x28
+    dimIndex: "0-11"
+    description: "Message Buffer %s ID Register"
+    alternateGroup: MB_32B
+    addressOffset: 0x284
+    resetValue: 0x0
+    resetMask: 0xffffffff
+    fields:
+      EXT: {description: Contains extended (LOW word) identifier of message buffer., bitOffset: 0, bitWidth: 18, access: read-write}
+      STD: {description: Contains standard/extended (HIGH word) identifier of message buffer., bitOffset: 18, bitWidth: 11, access: read-write}
+      PRIO: {description: Local priority. This 3-bit fieldis only used when LPRIO_EN bit is set in MCR and it only makes sense for Tx buffers. These bits are not transmitted. They are appended to the regular ID to define the transmission priority., bitOffset: 29, bitWidth: 3, access: read-write}
+  MB%s_64B_ID_H:
+    dim: 7
+    dimIncrement: 0x48
+    dimIndex: "0-6"
+    description: "Message Buffer %s ID Register"
+    alternateGroup: MB_64B
+    addressOffset: 0x284
+    resetValue: 0x0
+    resetMask: 0xffffffff
+    fields:
+      EXT: {description: Contains extended (LOW word) identifier of message buffer., bitOffset: 0, bitWidth: 18, access: read-write}
+      STD: {description: Contains standard/extended (HIGH word) identifier of message buffer., bitOffset: 18, bitWidth: 11, access: read-write}
+      PRIO: {description: Local priority. This 3-bit fieldis only used when LPRIO_EN bit is set in MCR and it only makes sense for Tx buffers. These bits are not transmitted. They are appended to the regular ID to define the transmission priority., bitOffset: 29, bitWidth: 3, access: read-write}
+  MB%s_16B_WORD0_H:
+    dim: 21
+    dimIncrement: 0x18
+    dimIndex: "0-20"
+    description: "Message Buffer %s WORD_16B Register"
+    alternateGroup: MB_16B
+    addressOffset: 0x288
+    resetValue: 0x0
+    resetMask: 0xffffffff
+    fields:
+      DATA_BYTE_3: {description: Data byte 0 of Rx/Tx frame., bitOffset: 0, bitWidth: 8, access: read-write}
+      DATA_BYTE_2: {description: Data byte 1 of Rx/Tx frame., bitOffset: 8, bitWidth: 8, access: read-write}
+      DATA_BYTE_1: {description: Data byte 2 of Rx/Tx frame., bitOffset: 16, bitWidth: 8, access: read-write}
+      DATA_BYTE_0: {description: Data byte 3 of Rx/Tx frame., bitOffset: 24, bitWidth: 8, access: read-write}
+  MB%s_32B_WORD0_H:
+    dim: 12
+    dimIncrement: 0x28
+    dimIndex: "0-11"
+    description: "Message Buffer %s WORD_32B Register"
+    alternateGroup: MB_32B
+    addressOffset: 0x288
+    resetValue: 0x0
+    resetMask: 0xffffffff
+    fields:
+      DATA_BYTE_3: {description: Data byte 0 of Rx/Tx frame., bitOffset: 0, bitWidth: 8, access: read-write}
+      DATA_BYTE_2: {description: Data byte 1 of Rx/Tx frame., bitOffset: 8, bitWidth: 8, access: read-write}
+      DATA_BYTE_1: {description: Data byte 2 of Rx/Tx frame., bitOffset: 16, bitWidth: 8, access: read-write}
+      DATA_BYTE_0: {description: Data byte 3 of Rx/Tx frame., bitOffset: 24, bitWidth: 8, access: read-write}
+  MB%s_64B_WORD0_H:
+    dim: 7
+    dimIncrement: 0x48
+    dimIndex: "0-6"
+    description: "Message Buffer %s WORD_64B Register"
+    alternateGroup: MB_64B
+    addressOffset: 0x288
+    resetValue: 0x0
+    resetMask: 0xffffffff
+    fields:
+      DATA_BYTE_3: {description: Data byte 0 of Rx/Tx frame., bitOffset: 0, bitWidth: 8, access: read-write}
+      DATA_BYTE_2: {description: Data byte 1 of Rx/Tx frame., bitOffset: 8, bitWidth: 8, access: read-write}
+      DATA_BYTE_1: {description: Data byte 2 of Rx/Tx frame., bitOffset: 16, bitWidth: 8, access: read-write}
+      DATA_BYTE_0: {description: Data byte 3 of Rx/Tx frame., bitOffset: 24, bitWidth: 8, access: read-write}
+  MB%s_16B_WORD1_H:
+    dim: 21
+    dimIncrement: 0x18
+    dimIndex: "0-20"
+    description: "Message Buffer %s WORD_16B Register"
+    alternateGroup: MB_16B
+    addressOffset: 0x28c
+    resetValue: 0x0
+    resetMask: 0xffffffff
+    fields:
+      DATA_BYTE_7: {description: Data byte 0 of Rx/Tx frame., bitOffset: 0, bitWidth: 8, access: read-write}
+      DATA_BYTE_6: {description: Data byte 1 of Rx/Tx frame., bitOffset: 8, bitWidth: 8, access: read-write}
+      DATA_BYTE_5: {description: Data byte 2 of Rx/Tx frame., bitOffset: 16, bitWidth: 8, access: read-write}
+      DATA_BYTE_4: {description: Data byte 3 of Rx/Tx frame., bitOffset: 24, bitWidth: 8, access: read-write}
+  MB%s_32B_WORD1_H:
+    dim: 12
+    dimIncrement: 0x28
+    dimIndex: "0-11"
+    description: "Message Buffer %s WORD_32B Register"
+    alternateGroup: MB_32B
+    addressOffset: 0x28c
+    resetValue: 0x0
+    resetMask: 0xffffffff
+    fields:
+      DATA_BYTE_7: {description: Data byte 0 of Rx/Tx frame., bitOffset: 0, bitWidth: 8, access: read-write}
+      DATA_BYTE_6: {description: Data byte 1 of Rx/Tx frame., bitOffset: 8, bitWidth: 8, access: read-write}
+      DATA_BYTE_5: {description: Data byte 2 of Rx/Tx frame., bitOffset: 16, bitWidth: 8, access: read-write}
+      DATA_BYTE_4: {description: Data byte 3 of Rx/Tx frame., bitOffset: 24, bitWidth: 8, access: read-write}
+  MB%s_64B_WORD1_H:
+    dim: 7
+    dimIncrement: 0x48
+    dimIndex: "0-6"
+    description: "Message Buffer %s WORD_64B Register"
+    alternateGroup: MB_64B
+    addressOffset: 0x28c
+    resetValue: 0x0
+    resetMask: 0xffffffff
+    fields:
+      DATA_BYTE_7: {description: Data byte 0 of Rx/Tx frame., bitOffset: 0, bitWidth: 8, access: read-write}
+      DATA_BYTE_6: {description: Data byte 1 of Rx/Tx frame., bitOffset: 8, bitWidth: 8, access: read-write}
+      DATA_BYTE_5: {description: Data byte 2 of Rx/Tx frame., bitOffset: 16, bitWidth: 8, access: read-write}
+      DATA_BYTE_4: {description: Data byte 3 of Rx/Tx frame., bitOffset: 24, bitWidth: 8, access: read-write}
+  MB%s_16B_WORD2_H:
+    dim: 21
+    dimIncrement: 0x18
+    dimIndex: "0-20"
+    description: "Message Buffer %s WORD_16B Register"
+    alternateGroup: MB_16B
+    addressOffset: 0x290
+    resetValue: 0x0
+    resetMask: 0xffffffff
+    fields:
+      DATA_BYTE_11: {description: Data byte 0 of Rx/Tx frame., bitOffset: 0, bitWidth: 8, access: read-write}
+      DATA_BYTE_10: {description: Data byte 1 of Rx/Tx frame., bitOffset: 8, bitWidth: 8, access: read-write}
+      DATA_BYTE_9: {description: Data byte 2 of Rx/Tx frame., bitOffset: 16, bitWidth: 8, access: read-write}
+      DATA_BYTE_8: {description: Data byte 3 of Rx/Tx frame., bitOffset: 24, bitWidth: 8, access: read-write}
+  MB%s_32B_WORD2_H:
+    dim: 12
+    dimIncrement: 0x28
+    dimIndex: "0-11"
+    description: "Message Buffer %s WORD_32B Register"
+    alternateGroup: MB_32B
+    addressOffset: 0x290
+    resetValue: 0x0
+    resetMask: 0xffffffff
+    fields:
+      DATA_BYTE_11: {description: Data byte 0 of Rx/Tx frame., bitOffset: 0, bitWidth: 8, access: read-write}
+      DATA_BYTE_10: {description: Data byte 1 of Rx/Tx frame., bitOffset: 8, bitWidth: 8, access: read-write}
+      DATA_BYTE_9: {description: Data byte 2 of Rx/Tx frame., bitOffset: 16, bitWidth: 8, access: read-write}
+      DATA_BYTE_8: {description: Data byte 3 of Rx/Tx frame., bitOffset: 24, bitWidth: 8, access: read-write}
+  MB%s_64B_WORD2_H:
+    dim: 7
+    dimIncrement: 0x48
+    dimIndex: "0-6"
+    description: "Message Buffer %s WORD_64B Register"
+    alternateGroup: MB_64B
+    addressOffset: 0x290
+    resetValue: 0x0
+    resetMask: 0xffffffff
+    fields:
+      DATA_BYTE_11: {description: Data byte 0 of Rx/Tx frame., bitOffset: 0, bitWidth: 8, access: read-write}
+      DATA_BYTE_10: {description: Data byte 1 of Rx/Tx frame., bitOffset: 8, bitWidth: 8, access: read-write}
+      DATA_BYTE_9: {description: Data byte 2 of Rx/Tx frame., bitOffset: 16, bitWidth: 8, access: read-write}
+      DATA_BYTE_8: {description: Data byte 3 of Rx/Tx frame., bitOffset: 24, bitWidth: 8, access: read-write}
+  MB%s_16B_WORD3_H:
+    dim: 21
+    dimIncrement: 0x18
+    dimIndex: "0-20"
+    description: "Message Buffer %s WORD_16B Register"
+    alternateGroup: MB_16B
+    addressOffset: 0x294
+    resetValue: 0x0
+    resetMask: 0xffffffff
+    fields:
+      DATA_BYTE_15: {description: Data byte 0 of Rx/Tx frame., bitOffset: 0, bitWidth: 8, access: read-write}
+      DATA_BYTE_14: {description: Data byte 1 of Rx/Tx frame., bitOffset: 8, bitWidth: 8, access: read-write}
+      DATA_BYTE_13: {description: Data byte 2 of Rx/Tx frame., bitOffset: 16, bitWidth: 8, access: read-write}
+      DATA_BYTE_12: {description: Data byte 3 of Rx/Tx frame., bitOffset: 24, bitWidth: 8, access: read-write}
+  MB%s_32B_WORD3_H:
+    dim: 12
+    dimIncrement: 0x28
+    dimIndex: "0-11"
+    description: "Message Buffer %s WORD_32B Register"
+    alternateGroup: MB_32B
+    addressOffset: 0x294
+    resetValue: 0x0
+    resetMask: 0xffffffff
+    fields:
+      DATA_BYTE_15: {description: Data byte 0 of Rx/Tx frame., bitOffset: 0, bitWidth: 8, access: read-write}
+      DATA_BYTE_14: {description: Data byte 1 of Rx/Tx frame., bitOffset: 8, bitWidth: 8, access: read-write}
+      DATA_BYTE_13: {description: Data byte 2 of Rx/Tx frame., bitOffset: 16, bitWidth: 8, access: read-write}
+      DATA_BYTE_12: {description: Data byte 3 of Rx/Tx frame., bitOffset: 24, bitWidth: 8, access: read-write}
+  MB%s_64B_WORD3_H:
+    dim: 7
+    dimIncrement: 0x48
+    dimIndex: "0-6"
+    description: "Message Buffer %s WORD_64B Register"
+    alternateGroup: MB_64B
+    addressOffset: 0x294
+    resetValue: 0x0
+    resetMask: 0xffffffff
+    fields:
+      DATA_BYTE_15: {description: Data byte 0 of Rx/Tx frame., bitOffset: 0, bitWidth: 8, access: read-write}
+      DATA_BYTE_14: {description: Data byte 1 of Rx/Tx frame., bitOffset: 8, bitWidth: 8, access: read-write}
+      DATA_BYTE_13: {description: Data byte 2 of Rx/Tx frame., bitOffset: 16, bitWidth: 8, access: read-write}
+      DATA_BYTE_12: {description: Data byte 3 of Rx/Tx frame., bitOffset: 24, bitWidth: 8, access: read-write}
+  MB%s_32B_WORD4_H:
+    dim: 12
+    dimIncrement: 0x28
+    dimIndex: "0-11"
+    description: "Message Buffer %s WORD_32B Register"
+    alternateGroup: MB_32B
+    addressOffset: 0x298
+    resetValue: 0x0
+    resetMask: 0xffffffff
+    fields:
+      DATA_BYTE_19: {description: Data byte 0 of Rx/Tx frame., bitOffset: 0, bitWidth: 8, access: read-write}
+      DATA_BYTE_18: {description: Data byte 1 of Rx/Tx frame., bitOffset: 8, bitWidth: 8, access: read-write}
+      DATA_BYTE_17: {description: Data byte 2 of Rx/Tx frame., bitOffset: 16, bitWidth: 8, access: read-write}
+      DATA_BYTE_16: {description: Data byte 3 of Rx/Tx frame., bitOffset: 24, bitWidth: 8, access: read-write}
+  MB%s_64B_WORD4_H:
+    dim: 7
+    dimIncrement: 0x48
+    dimIndex: "0-6"
+    description: "Message Buffer %s WORD_64B Register"
+    alternateGroup: MB_64B
+    addressOffset: 0x298
+    resetValue: 0x0
+    resetMask: 0xffffffff
+    fields:
+      DATA_BYTE_19: {description: Data byte 0 of Rx/Tx frame., bitOffset: 0, bitWidth: 8, access: read-write}
+      DATA_BYTE_18: {description: Data byte 1 of Rx/Tx frame., bitOffset: 8, bitWidth: 8, access: read-write}
+      DATA_BYTE_17: {description: Data byte 2 of Rx/Tx frame., bitOffset: 16, bitWidth: 8, access: read-write}
+      DATA_BYTE_16: {description: Data byte 3 of Rx/Tx frame., bitOffset: 24, bitWidth: 8, access: read-write}
+  MB%s_32B_WORD5_H:
+    dim: 12
+    dimIncrement: 0x28
+    dimIndex: "0-11"
+    description: "Message Buffer %s WORD_32B Register"
+    alternateGroup: MB_32B
+    addressOffset: 0x29c
+    resetValue: 0x0
+    resetMask: 0xffffffff
+    fields:
+      DATA_BYTE_23: {description: Data byte 0 of Rx/Tx frame., bitOffset: 0, bitWidth: 8, access: read-write}
+      DATA_BYTE_22: {description: Data byte 1 of Rx/Tx frame., bitOffset: 8, bitWidth: 8, access: read-write}
+      DATA_BYTE_21: {description: Data byte 2 of Rx/Tx frame., bitOffset: 16, bitWidth: 8, access: read-write}
+      DATA_BYTE_20: {description: Data byte 3 of Rx/Tx frame., bitOffset: 24, bitWidth: 8, access: read-write}
+  MB%s_64B_WORD5_H:
+    dim: 7
+    dimIncrement: 0x48
+    dimIndex: "0-6"
+    description: "Message Buffer %s WORD_64B Register"
+    alternateGroup: MB_64B
+    addressOffset: 0x29c
+    resetValue: 0x0
+    resetMask: 0xffffffff
+    fields:
+      DATA_BYTE_23: {description: Data byte 0 of Rx/Tx frame., bitOffset: 0, bitWidth: 8, access: read-write}
+      DATA_BYTE_22: {description: Data byte 1 of Rx/Tx frame., bitOffset: 8, bitWidth: 8, access: read-write}
+      DATA_BYTE_21: {description: Data byte 2 of Rx/Tx frame., bitOffset: 16, bitWidth: 8, access: read-write}
+      DATA_BYTE_20: {description: Data byte 3 of Rx/Tx frame., bitOffset: 24, bitWidth: 8, access: read-write}
+  MB%s_32B_WORD6_H:
+    dim: 12
+    dimIncrement: 0x28
+    dimIndex: "0-11"
+    description: "Message Buffer %s WORD_32B Register"
+    alternateGroup: MB_32B
+    addressOffset: 0x2a0
+    resetValue: 0x0
+    resetMask: 0xffffffff
+    fields:
+      DATA_BYTE_27: {description: Data byte 0 of Rx/Tx frame., bitOffset: 0, bitWidth: 8, access: read-write}
+      DATA_BYTE_26: {description: Data byte 1 of Rx/Tx frame., bitOffset: 8, bitWidth: 8, access: read-write}
+      DATA_BYTE_25: {description: Data byte 2 of Rx/Tx frame., bitOffset: 16, bitWidth: 8, access: read-write}
+      DATA_BYTE_24: {description: Data byte 3 of Rx/Tx frame., bitOffset: 24, bitWidth: 8, access: read-write}
+  MB%s_64B_WORD6_H:
+    dim: 7
+    dimIncrement: 0x48
+    dimIndex: "0-6"
+    description: "Message Buffer %s WORD_64B Register"
+    alternateGroup: MB_64B
+    addressOffset: 0x2a0
+    resetValue: 0x0
+    resetMask: 0xffffffff
+    fields:
+      DATA_BYTE_27: {description: Data byte 0 of Rx/Tx frame., bitOffset: 0, bitWidth: 8, access: read-write}
+      DATA_BYTE_26: {description: Data byte 1 of Rx/Tx frame., bitOffset: 8, bitWidth: 8, access: read-write}
+      DATA_BYTE_25: {description: Data byte 2 of Rx/Tx frame., bitOffset: 16, bitWidth: 8, access: read-write}
+      DATA_BYTE_24: {description: Data byte 3 of Rx/Tx frame., bitOffset: 24, bitWidth: 8, access: read-write}
+  MB%s_32B_WORD7_H:
+    dim: 12
+    dimIncrement: 0x28
+    dimIndex: "0-11"
+    description: "Message Buffer %s WORD_32B Register"
+    alternateGroup: MB_32B
+    addressOffset: 0x2a4
+    resetValue: 0x0
+    resetMask: 0xffffffff
+    fields:
+      DATA_BYTE_31: {description: Data byte 0 of Rx/Tx frame., bitOffset: 0, bitWidth: 8, access: read-write}
+      DATA_BYTE_30: {description: Data byte 1 of Rx/Tx frame., bitOffset: 8, bitWidth: 8, access: read-write}
+      DATA_BYTE_29: {description: Data byte 2 of Rx/Tx frame., bitOffset: 16, bitWidth: 8, access: read-write}
+      DATA_BYTE_28: {description: Data byte 3 of Rx/Tx frame., bitOffset: 24, bitWidth: 8, access: read-write}
+  MB%s_64B_WORD7_H:
+    dim: 7
+    dimIncrement: 0x48
+    dimIndex: "0-6"
+    description: "Message Buffer %s WORD_64B Register"
+    alternateGroup: MB_64B
+    addressOffset: 0x2a4
+    resetValue: 0x0
+    resetMask: 0xffffffff
+    fields:
+      DATA_BYTE_31: {description: Data byte 0 of Rx/Tx frame., bitOffset: 0, bitWidth: 8, access: read-write}
+      DATA_BYTE_30: {description: Data byte 1 of Rx/Tx frame., bitOffset: 8, bitWidth: 8, access: read-write}
+      DATA_BYTE_29: {description: Data byte 2 of Rx/Tx frame., bitOffset: 16, bitWidth: 8, access: read-write}
+      DATA_BYTE_28: {description: Data byte 3 of Rx/Tx frame., bitOffset: 24, bitWidth: 8, access: read-write}
+  MB%s_64B_WORD8_H:
+    dim: 7
+    dimIncrement: 0x48
+    dimIndex: "0-6"
+    description: "Message Buffer %s WORD_64B Register"
+    alternateGroup: MB_64B
+    addressOffset: 0x2a8
+    resetValue: 0x0
+    resetMask: 0xffffffff
+    fields:
+      DATA_BYTE_35: {description: Data byte 0 of Rx/Tx frame., bitOffset: 0, bitWidth: 8, access: read-write}
+      DATA_BYTE_34: {description: Data byte 1 of Rx/Tx frame., bitOffset: 8, bitWidth: 8, access: read-write}
+      DATA_BYTE_33: {description: Data byte 2 of Rx/Tx frame., bitOffset: 16, bitWidth: 8, access: read-write}
+      DATA_BYTE_32: {description: Data byte 3 of Rx/Tx frame., bitOffset: 24, bitWidth: 8, access: read-write}
+  MB%s_64B_WORD9_H:
+    dim: 7
+    dimIncrement: 0x48
+    dimIndex: "0-6"
+    description: "Message Buffer %s WORD_64B Register"
+    alternateGroup: MB_64B
+    addressOffset: 0x2ac
+    resetValue: 0x0
+    resetMask: 0xffffffff
+    fields:
+      DATA_BYTE_39: {description: Data byte 0 of Rx/Tx frame., bitOffset: 0, bitWidth: 8, access: read-write}
+      DATA_BYTE_38: {description: Data byte 1 of Rx/Tx frame., bitOffset: 8, bitWidth: 8, access: read-write}
+      DATA_BYTE_37: {description: Data byte 2 of Rx/Tx frame., bitOffset: 16, bitWidth: 8, access: read-write}
+      DATA_BYTE_36: {description: Data byte 3 of Rx/Tx frame., bitOffset: 24, bitWidth: 8, access: read-write}
+  MB%s_64B_WORD10_H:
+    dim: 7
+    dimIncrement: 0x48
+    dimIndex: "0-6"
+    description: "Message Buffer %s WORD_64B Register"
+    alternateGroup: MB_64B
+    addressOffset: 0x2b0
+    resetValue: 0x0
+    resetMask: 0xffffffff
+    fields:
+      DATA_BYTE_43: {description: Data byte 0 of Rx/Tx frame., bitOffset: 0, bitWidth: 8, access: read-write}
+      DATA_BYTE_42: {description: Data byte 1 of Rx/Tx frame., bitOffset: 8, bitWidth: 8, access: read-write}
+      DATA_BYTE_41: {description: Data byte 2 of Rx/Tx frame., bitOffset: 16, bitWidth: 8, access: read-write}
+      DATA_BYTE_40: {description: Data byte 3 of Rx/Tx frame., bitOffset: 24, bitWidth: 8, access: read-write}
+  MB%s_64B_WORD11_H:
+    dim: 7
+    dimIncrement: 0x48
+    dimIndex: "0-6"
+    description: "Message Buffer %s WORD_64B Register"
+    alternateGroup: MB_64B
+    addressOffset: 0x2b4
+    resetValue: 0x0
+    resetMask: 0xffffffff
+    fields:
+      DATA_BYTE_47: {description: Data byte 0 of Rx/Tx frame., bitOffset: 0, bitWidth: 8, access: read-write}
+      DATA_BYTE_46: {description: Data byte 1 of Rx/Tx frame., bitOffset: 8, bitWidth: 8, access: read-write}
+      DATA_BYTE_45: {description: Data byte 2 of Rx/Tx frame., bitOffset: 16, bitWidth: 8, access: read-write}
+      DATA_BYTE_44: {description: Data byte 3 of Rx/Tx frame., bitOffset: 24, bitWidth: 8, access: read-write}
+  MB%s_64B_WORD12_H:
+    dim: 7
+    dimIncrement: 0x48
+    dimIndex: "0-6"
+    description: "Message Buffer %s WORD_64B Register"
+    alternateGroup: MB_64B
+    addressOffset: 0x2b8
+    resetValue: 0x0
+    resetMask: 0xffffffff
+    fields:
+      DATA_BYTE_51: {description: Data byte 0 of Rx/Tx frame., bitOffset: 0, bitWidth: 8, access: read-write}
+      DATA_BYTE_50: {description: Data byte 1 of Rx/Tx frame., bitOffset: 8, bitWidth: 8, access: read-write}
+      DATA_BYTE_49: {description: Data byte 2 of Rx/Tx frame., bitOffset: 16, bitWidth: 8, access: read-write}
+      DATA_BYTE_48: {description: Data byte 3 of Rx/Tx frame., bitOffset: 24, bitWidth: 8, access: read-write}
+  MB%s_64B_WORD13_H:
+    dim: 7
+    dimIncrement: 0x48
+    dimIndex: "0-6"
+    description: "Message Buffer %s WORD_64B Register"
+    alternateGroup: MB_64B
+    addressOffset: 0x2bc
+    resetValue: 0x0
+    resetMask: 0xffffffff
+    fields:
+      DATA_BYTE_55: {description: Data byte 0 of Rx/Tx frame., bitOffset: 0, bitWidth: 8, access: read-write}
+      DATA_BYTE_54: {description: Data byte 1 of Rx/Tx frame., bitOffset: 8, bitWidth: 8, access: read-write}
+      DATA_BYTE_53: {description: Data byte 2 of Rx/Tx frame., bitOffset: 16, bitWidth: 8, access: read-write}
+      DATA_BYTE_52: {description: Data byte 3 of Rx/Tx frame., bitOffset: 24, bitWidth: 8, access: read-write}
+  MB%s_64B_WORD14_H:
+    dim: 7
+    dimIncrement: 0x48
+    dimIndex: "0-6"
+    description: "Message Buffer %s WORD_64B Register"
+    alternateGroup: MB_64B
+    addressOffset: 0x2c0
+    resetValue: 0x0
+    resetMask: 0xffffffff
+    fields:
+      DATA_BYTE_59: {description: Data byte 0 of Rx/Tx frame., bitOffset: 0, bitWidth: 8, access: read-write}
+      DATA_BYTE_58: {description: Data byte 1 of Rx/Tx frame., bitOffset: 8, bitWidth: 8, access: read-write}
+      DATA_BYTE_57: {description: Data byte 2 of Rx/Tx frame., bitOffset: 16, bitWidth: 8, access: read-write}
+      DATA_BYTE_56: {description: Data byte 3 of Rx/Tx frame., bitOffset: 24, bitWidth: 8, access: read-write}
+  MB%s_64B_WORD15_H:
+    dim: 7
+    dimIncrement: 0x48
+    dimIndex: "0-6"
+    description: "Message Buffer %s WORD_64B Register"
+    alternateGroup: MB_64B
+    addressOffset: 0x2c4
+    resetValue: 0x0
+    resetMask: 0xffffffff
+    fields:
+      DATA_BYTE_63: {description: Data byte 0 of Rx/Tx frame., bitOffset: 0, bitWidth: 8, access: read-write}
+      DATA_BYTE_62: {description: Data byte 1 of Rx/Tx frame., bitOffset: 8, bitWidth: 8, access: read-write}
+      DATA_BYTE_61: {description: Data byte 2 of Rx/Tx frame., bitOffset: 16, bitWidth: 8, access: read-write}
+      DATA_BYTE_60: {description: Data byte 3 of Rx/Tx frame., bitOffset: 24, bitWidth: 8, access: read-write}
+  RXIMR[%s]:
+    dim: 64
+    dimIncrement: 0x4
+    description: Rx Individual Mask Registers
+    addressOffset: 0x880
+    resetValue: 0x0
+    resetMask: 0x0
+    fields:
+      MI: {description: Individual Mask Bits, bitOffset: 0, bitWidth: 32, access: read-write}
+  FDCTRL:
+    description: CAN FD Control Register
+    addressOffset: 0xc00
+    resetValue: 0x80000100
+    resetMask: 0xffffffff
+    fields:
+      TDCVAL: {description: Transceiver Delay Compensation Value, bitOffset: 0, bitWidth: 6, access: read-only}
+      TDCOFF: {description: Transceiver Delay Compensation Offset, bitOffset: 8, bitWidth: 5, access: read-write}
+      TDCFAIL: {description: Transceiver Delay Compensation Fail, bitOffset: 14, bitWidth: 1, access: read-write, modifiedWriteValues: oneToClear}
+      TDCEN: {description: Transceiver Delay Compensation Enable, bitOffset: 15, bitWidth: 1, access: read-write}
+      MBDSR0: {description: Message Buffer Data Size for Region 0, bitOffset: 16, bitWidth: 2, access: read-write}
+      MBDSR1: {description: Message Buffer Data Size for Region 1, bitOffset: 19, bitWidth: 2, access: read-write}
+      FDRATE: {description: Bit Rate Switch Enable, bitOffset: 31, bitWidth: 1, access: read-write}
+  FDCBT:
+    description: CAN FD Bit Timing Register
+    addressOffset: 0xc04
+    resetValue: 0x0
+    resetMask: 0xffffffff
+    fields:
+      FPSEG2: {description: Fast Phase Segment 2, bitOffset: 0, bitWidth: 3, access: read-write}
+      FPSEG1: {description: Fast Phase Segment 1, bitOffset: 5, bitWidth: 3, access: read-write}
+      FPROPSEG: {description: Fast Propagation Segment, bitOffset: 10, bitWidth: 5, access: read-write}
+      FRJW: {description: Fast Resync Jump Width, bitOffset: 16, bitWidth: 3, access: read-write}
+      FPRESDIV: {description: Fast Prescaler Division Factor, bitOffset: 20, bitWidth: 10, access: read-write}
+  FDCRC:
+    description: CAN FD CRC Register
+    addressOffset: 0xc08
+    access: read-only
+    resetValue: 0x0
+    resetMask: 0xffffffff
+    fields:
+      FD_TXCRC: {description: Extended Transmitted CRC value, bitOffset: 0, bitWidth: 21, access: read-only}
+      FD_MBCRC: {description: CRC Mailbox Number for FD_TXCRC, bitOffset: 24, bitWidth: 7, access: read-only}
+MCR:
+  IDAM:
+    one_full_ID: [0, "Format A: One full ID (standard and extended) per ID filter table element."]
+    two_full_ID: [1, "Format B: Two full standard IDs or two partial 14-bit (standard and extended) IDs per ID filter table element."]
+    four_partial_ID: [2, "Format C: Four partial 8-bit standard IDs per ID filter table element."]
+    all_frames_rejected: [3, "Format D: All frames rejected."]
+  FDEN:
+    CAN_FD_disabled: [0, CAN FD is disabled. FlexCAN is able to receive and transmit messages in CAN 2.0 format.]
+    CAN_FD_enabled: [1, CAN FD is enabled. FlexCAN is able to receive and transmit messages in both CAN FD and CAN 2.0 formats.]
+  AEN:
+    abort_disabled: [0, Abort disabled.]
+    abort_enabled: [1, Abort enabled.]
+  LPRIOEN:
+    local_priority_disabled: [0, Local Priority disabled.]
+    local_priority_enabled: [1, Local Priority enabled.]
+  DMA:
+    id2: [0, DMA feature for RX FIFO disabled.]
+    id4: [1, DMA feature for RX FIFO enabled.]
+  IRMQ:
+    individual_rx_masking_disabled: [0, "Individual Rx masking and queue feature are disabled. For backward compatibility with legacy applications, the reading of C/S word locks the MB even if it is EMPTY."]
+    individual_rx_masking_enabled: [1, Individual Rx masking and queue feature are enabled.]
+  SRXDIS:
+    self_reception_enabled: [0, Self-reception enabled.]
+    self_reception_disabled: [1, Self-reception disabled.]
+  DOZE:
+    low_power_doze_disabled: [0, FlexCAN is not enabled to enter low-power mode when Doze mode is requested.]
+    low_power_doze_enabled: [1, FlexCAN is enabled to enter low-power mode when Doze mode is requested.]
+  WAKSRC:
+    unfiltered_rx_input: [0, FlexCAN uses the unfiltered Rx input to detect recessive to dominant edges on the CAN bus.]
+    filtered_rx_input: [1, FlexCAN uses the filtered Rx input to detect recessive to dominant edges on the CAN bus.]
+  LPMACK:
+    low_power_no: [0, FlexCAN is not in a low-power mode.]
+    low_power_yes: [1, FlexCAN is in a low-power mode.]
+  WRNEN:
+    TWRNINT_RWRNINT_inactive: [0, "TWRNINT and RWRNINT bits are zero, independent of the values in the error counters."]
+    TWRNINT_RWRNINT_active: [1, TWRNINT and RWRNINT bits are set when the respective error counter transitions from less than 96 to greater than or equal to 96.]
+  SLFWAK:
+    self_wakeup_disabled: [0, FlexCAN Self Wake Up feature is disabled.]
+    self_wakeup_enabled: [1, FlexCAN Self Wake Up feature is enabled.]
+  SUPV:
+    id2: [0, FlexCAN is in User mode. Affected registers allow both Supervisor and Unrestricted accesses.]
+    id4: [1, FlexCAN is in Supervisor mode. Affected registers allow only Supervisor access. Unrestricted access behaves as though the access was done to an unimplemented register location.]
+  FRZACK:
+    freeze_mode_no: [0, "FlexCAN not in Freeze mode, prescaler running."]
+    freeze_mode_yes: [1, "FlexCAN in Freeze mode, prescaler stopped."]
+  SOFTRST:
+    SOFTRST_no_reset_request: [0, No reset request.]
+    SOFTRST_reset_registers: [1, Resets the registers affected by soft reset.]
+  WAKMSK:
+    wakeup_interrupt_disabled: [0, Wake Up interrupt is disabled.]
+    wakeup_interrupt_enabled: [1, Wake Up interrupt is enabled.]
+  NOTRDY:
+    id1: [0, "FlexCAN module is either in Normal mode, Listen-Only mode, or Loop-Back mode."]
+    id2: [1, "FlexCAN module is either in Disable mode, Doze mode, Stop mode, or Freeze mode."]
+  HALT:
+    HALT_disable: [0, No Freeze mode request.]
+    HALT_enable: [1, Enters Freeze mode if the FRZ bit is asserted.]
+  RFEN:
+    id2: [0, Rx FIFO not enabled.]
+    id4: [1, Rx FIFO enabled.]
+  FRZ:
+    freeze_mode_disabled: [0, Not enabled to enter Freeze mode.]
+    freeze_mode_enabled: [1, Enabled to enter Freeze mode.]
+  MDIS:
+    flexcan_enabled: [0, Enable the FlexCAN module.]
+    flexcan_disabled: [1, Disable the FlexCAN module.]
+CTRL1:
+  LOM:
+    listen_only_mode_disabled: [0, Listen-Only mode is deactivated.]
+    listen_only_mode_enabled: [1, FlexCAN module operates in Listen-Only mode.]
+  LBUF:
+    highest_buffer_first: [0, Buffer with highest priority is transmitted first.]
+    lowest_buffer_first: [1, Lowest number buffer is transmitted first.]
+  TSYN:
+    timer_sync_disabled: [0, Timer sync feature disabled]
+    timer_sync_enabled: [1, Timer sync feature enabled]
+  BOFFREC:
+    auto_recover_enabled: [0, Automatic recovering from Bus Off state enabled.]
+    auto_recover_disabled: [1, Automatic recovering from Bus Off state disabled.]
+  SMP:
+    one_sample: [0, Just one sample is used to determine the bit value.]
+    three_sample: [1, "Three samples are used to determine the value of the received bit: the regular one (sample point) and two preceding samples; a majority rule is used."]
+  RWRNMSK:
+    rx_warning_int_disabled: [0, Rx Warning interrupt disabled.]
+    rx_warning_int_enabled: [1, Rx Warning interrupt enabled.]
+  TWRNMSK:
+    tx_warning_int_disabled: [0, Tx Warning interrupt disabled.]
+    tx_warning_int_enabled: [1, Tx Warning interrupt enabled.]
+  LPB:
+    loopback_disabled: [0, Loop Back disabled.]
+    loopback_enabled: [1, Loop Back enabled.]
+  ERRMSK:
+    error_int_disabled: [0, Error interrupt disabled.]
+    error_int_enabled: [1, Error interrupt enabled.]
+  BOFFMSK:
+    bus_off_int_disabled: [0, Bus Off interrupt disabled.]
+    bus_off_int_enabled: [1, Bus Off interrupt enabled.]
+ESR1:
+  WAKINT:
+    DISABLE: [0, No such occurrence.]
+    ENABLE: [1, Indicates a recessive to dominant transition was received on the CAN bus.]
+  ERRINT:
+    DISABLE: [0, No such occurrence.]
+    ENABLE: [1, Indicates setting of any error bit in the Error and Status register.]
+  BOFFINT:
+    DISABLE: [0, No such occurrence.]
+    ENABLE: [1, FlexCAN module entered Bus Off state.]
+  RX:
+    DISABLE: [0, FlexCAN is not receiving a message.]
+    ENABLE: [1, FlexCAN is receiving a message.]
+  FLTCONF:
+    error_active: [0, Error Active]
+    error_passive: [1, Error Passive]
+    bus_off: [2, Bus Off]
+  TX:
+    transmit_message_no: [0, FlexCAN is not transmitting a message.]
+    transmit_message_yes: [1, FlexCAN is transmitting a message.]
+  IDLE:
+    can_bus_not_idle: [0, No such occurrence.]
+    can_bus_idle: [1, CAN bus is now IDLE.]
+  RXWRN:
+    RXERRCNT_LT_96: [0, No such occurrence.]
+    RXERRCNT_GTE_96: [1, RXERRCNT is greater than or equal to 96.]
+  TXWRN:
+    TXERRCNT_LT_96: [0, No such occurrence.]
+    TXERRCNT_GTE_96: [1, TXERRCNT is greater than or equal to 96.]
+  STFERR:
+    stuffing_error_no: [0, No such occurrence.]
+    stuffing_error_yes: [1, A stuffing error occurred since last read of this register.]
+  FRMERR:
+    form_error_no: [0, No such occurrence.]
+    form_error_yes: [1, A Form Error occurred since last read of this register.]
+  CRCERR:
+    CRC_error_no: [0, No such occurrence.]
+    CRC_error_yes: [1, A CRC error occurred since last read of this register.]
+  ACKERR:
+    ACK_error_no: [0, No such occurrence.]
+    ACK_error_yes: [1, An ACK error occurred since last read of this register.]
+  BIT0ERR:
+    bit0_error_no: [0, No such occurrence.]
+    bit0_error_yes: [1, At least one bit sent as dominant is received as recessive.]
+  BIT1ERR:
+    bit1_error_no: [0, No such occurrence.]
+    bit1_error_yes: [1, At least one bit sent as recessive is received as dominant.]
+  RWRNINT:
+    Rx_warning_int_no: [0, No such occurrence.]
+    Rx_warning_int_yes: [1, The Rx error counter transitioned from less than 96 to greater than or equal to 96.]
+  TWRNINT:
+    Tx_warning_int_no: [0, No such occurrence.]
+    Tx_warning_int_yes: [1, The Tx error counter transitioned from less than 96 to greater than or equal to 96.]
+  SYNCH:
+    CAN_bus_sync_no: [0, FlexCAN is not synchronized to the CAN bus.]
+    CAN_bus_sync_yes: [1, FlexCAN is synchronized to the CAN bus.]
+  BOFFDONEINT:
+    bus_off_not_done: [0, No such occurrence.]
+    bus_off_done: [1, FlexCAN module has completed Bus Off process.]
+  ERRINT_FAST:
+    errors_data_phase_no: [0, No such occurrence.]
+    errors_data_phase_yes: [1, Indicates setting of any error bit detected in the data phase of CAN FD frames with the BRS bit set.]
+  ERROVR:
+    overrun_not_occurred: [0, Overrun has not occurred.]
+    overrun_occurred: [1, Overrun has occurred.]
+  STFERR_FAST:
+    stuffing_error_no: [0, No such occurrence.]
+    stuffing_error_yes: [1, A stuffing error occurred since last read of this register.]
+  FRMERR_FAST:
+    form_error_no: [0, No such occurrence.]
+    form_error_yes: [1, A form error occurred since last read of this register.]
+  CRCERR_FAST:
+    CRC_error_no: [0, No such occurrence.]
+    CRC_error_yes: [1, A CRC error occurred since last read of this register.]
+  BIT0ERR_FAST:
+    bit0_error_no: [0, No such occurrence.]
+    bit0_error_yes: [1, At least one bit sent as dominant is received as recessive.]
+  BIT1ERR_FAST:
+    bit1_error_no: [0, No such occurrence.]
+    bit1_error_yes: [1, At least one bit sent as recessive is received as dominant.]
+IFLAG1:
+  BUF0I:
+    buffer_Tx_Rx_not_complete: [0, "The corresponding buffer has no occurrence of successfully completed transmission or reception when MCR[RFEN]=0."]
+    buffer_Tx_Rx_complete: [1, "The corresponding buffer has successfully completed transmission or reception when MCR[RFEN]=0."]
+  BUF5I:
+    id2: [0, "No occurrence of MB5 completing transmission/reception when MCR[RFEN]=0, or of frame(s) available in the FIFO, when MCR[RFEN]=1"]
+    id4: [1, "MB5 completed transmission/reception when MCR[RFEN]=0, or frame(s) available in the Rx FIFO when MCR[RFEN]=1. It generates a DMA request in case of MCR[RFEN] and MCR[DMA] are enabled."]
+  BUF6I:
+    id2: [0, "No occurrence of MB6 completing transmission/reception when MCR[RFEN]=0, or of Rx FIFO almost full when MCR[RFEN]=1"]
+    id4: [1, "MB6 completed transmission/reception when MCR[RFEN]=0, or Rx FIFO almost full when MCR[RFEN]=1"]
+  BUF7I:
+    id2: [0, "No occurrence of MB7 completing transmission/reception when MCR[RFEN]=0, or of Rx FIFO overflow when MCR[RFEN]=1"]
+    id4: [1, "MB7 completed transmission/reception when MCR[RFEN]=0, or Rx FIFO overflow when MCR[RFEN]=1"]
+CTRL2:
+  EDFLTDIS:
+    ENABLE: [0, Edge filter is enabled]
+    DISABLE: [1, Edge filter is disabled]
+  ISOCANFDEN:
+    non_ISO: [0, FlexCAN operates using the non-ISO CAN FD protocol.]
+    ISO: [1, FlexCAN operates using the ISO CAN FD protocol (ISO 11898-1).]
+  PREXCEN:
+    DISABLE: [0, Protocol exception is disabled.]
+    ENABLE: [1, Protocol exception is enabled.]
+  TIMER_SRC:
+    CAN_bit_clock: [0, "The free running timer is clocked by the CAN bit clock, which defines the baud rate on the CAN bus."]
+    external_clock: [1, "The free running timer is clocked by an external time tick. The period can be either adjusted to be equal to the baud rate on the CAN bus, or a different value as required. See the device-specific section for details about the external time tick."]
+  EACEN:
+    RTR_compare_no: [0, "Rx mailbox filter's IDE bit is always compared and RTR is never compared despite mask bits."]
+    RTR_compare_yes: [1, "Enables the comparison of both Rx mailbox filter's IDE and RTR bit with their corresponding bits within the incoming frame. Mask bits do apply."]
+  RRS:
+    remote_response_frame_not_generated: [0, Remote response frame is generated.]
+    remote_response_frame_generated: [1, Remote request frame is stored.]
+  MRP:
+    id2: [0, Matching starts from Rx FIFO and continues on mailboxes.]
+    id4: [1, Matching starts from mailboxes and continues on Rx FIFO.]
+  BOFFDONEMSK:
+    DISABLE: [0, Bus off done interrupt disabled.]
+    ENABLE: [1, Bus off done interrupt enabled.]
+  ERRMSK_FAST:
+    DISABLE: [0, ERRINT_FAST error interrupt disabled.]
+    ENABLE: [1, ERRINT_FAST error interrupt enabled.]
+ESR2:
+  IMB:
+    inactive_mailbox_no: [0, "If ESR2[VPS] is asserted, the ESR2[LPTM] is not an inactive mailbox."]
+    inactive_mailbox_yes: [1, "If ESR2[VPS] is asserted, there is at least one inactive mailbox. LPTM content is the number of the first one."]
+  VPS:
+    invalid: [0, Contents of IMB and LPTM are invalid.]
+    valid: [1, Contents of IMB and LPTM are valid.]
+CBT:
+  BTF:
+    DISABLE: [0, Extended bit time definitions disabled.]
+    ENABLE: [1, Extended bit time definitions enabled.]
+FDCTRL:
+  TDCFAIL:
+    in_range: [0, Measured loop delay is in range.]
+    out_of_range: [1, Measured loop delay is out of range.]
+  TDCEN:
+    DISABLE: [0, TDC is disabled]
+    ENABLE: [1, TDC is enabled]
+  MBDSR0:
+    R0_8_bytes: [0, Selects 8 bytes per message buffer.]
+    R0_16_bytes: [1, Selects 16 bytes per message buffer.]
+    R0_32_bytes: [2, Selects 32 bytes per message buffer.]
+    R0_64_bytes: [3, Selects 64 bytes per message buffer.]
+  MBDSR1:
+    R1_8_bytes: [0, Selects 8 bytes per message buffer.]
+    R1_16_bytes: [1, Selects 16 bytes per message buffer.]
+    R1_32_bytes: [2, Selects 32 bytes per message buffer.]
+    R1_64_bytes: [3, Selects 64 bytes per message buffer.]
+  FDRATE:
+    nominal: [0, Transmit a frame in nominal rate. The BRS bit in the Tx MB has no effect.]
+    bit_rate_switching: [1, Transmit a frame with bit rate switching if the BRS bit in the Tx MB is recessive.]

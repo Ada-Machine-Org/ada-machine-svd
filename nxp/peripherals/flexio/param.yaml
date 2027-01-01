@@ -1,0 +1,117 @@
+# SPDX-License-Identifier: BSD-3-Clause
+# Made by tools/import_svd.py. Do not edit: corrections go into patches/.
+_add:
+  PARAM:
+    description: Parameter Register
+    addressOffset: 0x4
+    access: read-only
+    resetValue: 0x2100808
+    resetMask: 0xffffffff
+    fields:
+      SHIFTER: {description: Shifter Number, bitOffset: 0, bitWidth: 8, access: read-only}
+      TIMER: {description: Timer Number, bitOffset: 8, bitWidth: 8, access: read-only}
+      PIN: {description: Pin Number, bitOffset: 16, bitWidth: 8, access: read-only}
+      TRIGGER: {description: Trigger Number, bitOffset: 24, bitWidth: 8, access: read-only}
+  PIN:
+    description: Pin State Register
+    addressOffset: 0xc
+    access: read-only
+    resetValue: 0x0
+    resetMask: 0xffffffff
+    fields:
+      PDI: {description: Pin Data Input, bitOffset: 0, bitWidth: 16, access: read-only}
+  SHIFTCTL[%s]:
+    dim: 8
+    dimIncrement: 0x4
+    description: Shifter Control N Register
+    addressOffset: 0x80
+    resetValue: 0x0
+    resetMask: 0xffffffff
+    fields:
+      SMOD: {description: Shifter Mode, bitOffset: 0, bitWidth: 3, access: read-write}
+      PINPOL: {description: Shifter Pin Polarity, bitOffset: 7, bitWidth: 1, access: read-write}
+      PINSEL: {description: Shifter Pin Select, bitOffset: 8, bitWidth: 4, access: read-write}
+      PINCFG: {description: Shifter Pin Configuration, bitOffset: 16, bitWidth: 2, access: read-write}
+      TIMPOL: {description: Timer Polarity, bitOffset: 23, bitWidth: 1, access: read-write}
+      TIMSEL: {description: Timer Select, bitOffset: 24, bitWidth: 3, access: read-write}
+  SHIFTCFG[%s]:
+    dim: 8
+    dimIncrement: 0x4
+    description: Shifter Configuration N Register
+    addressOffset: 0x100
+    resetValue: 0x0
+    resetMask: 0xffffffff
+    fields:
+      SSTART: {description: Shifter Start bit, bitOffset: 0, bitWidth: 2, access: read-write}
+      SSTOP: {description: Shifter Stop bit, bitOffset: 4, bitWidth: 2, access: read-write}
+      INSRC: {description: Input Source, bitOffset: 8, bitWidth: 1, access: read-write}
+      PWIDTH: {description: Parallel Width, bitOffset: 16, bitWidth: 4, access: read-write}
+  TIMCTL[%s]:
+    dim: 8
+    dimIncrement: 0x4
+    description: Timer Control N Register
+    addressOffset: 0x400
+    resetValue: 0x0
+    resetMask: 0xffffffff
+    fields:
+      TIMOD: {description: Timer Mode, bitOffset: 0, bitWidth: 2, access: read-write}
+      PINPOL: {description: Timer Pin Polarity, bitOffset: 7, bitWidth: 1, access: read-write}
+      PINSEL: {description: Timer Pin Select, bitOffset: 8, bitWidth: 4, access: read-write}
+      PINCFG: {description: Timer Pin Configuration, bitOffset: 16, bitWidth: 2, access: read-write}
+      TRGSRC: {description: Trigger Source, bitOffset: 22, bitWidth: 1, access: read-write}
+      TRGPOL: {description: Trigger Polarity, bitOffset: 23, bitWidth: 1, access: read-write}
+      TRGSEL: {description: Trigger Select, bitOffset: 24, bitWidth: 5, access: read-write}
+"SHIFTCTL[[]%s]":
+  SMOD:
+    disable: [0, Disabled.]
+    receive: [1, Receive mode. Captures the current Shifter content into the SHIFTBUF on expiration of the Timer.]
+    transmit: [2, Transmit mode. Load SHIFTBUF contents into the Shifter on expiration of the Timer.]
+    matchstore: [4, Match Store mode. Shifter data is compared to SHIFTBUF content on expiration of the Timer.]
+    matchcont: [5, Match Continuous mode. Shifter data is continuously compared to SHIFTBUF contents.]
+    state: [6, State mode. SHIFTBUF contents are used for storing programmable state attributes.]
+    logic: [7, Logic mode. SHIFTBUF contents are used for implementing programmable logic look up table.]
+  PINPOL:
+    active_high: [0, Pin is active high]
+    active_low: [1, Pin is active low]
+  PINCFG:
+    disable: [0, Shifter pin output disabled]
+    opend_bidirouten: [1, Shifter pin open drain or bidirectional output enable]
+    bidir_outdata: [2, Shifter pin bidirectional output data]
+    output: [3, Shifter pin output]
+  TIMPOL:
+    posedge: [0, Shift on posedge of Shift clock]
+    negedge: [1, Shift on negedge of Shift clock]
+"SHIFTCFG[[]%s]":
+  SSTART:
+    value00: [0, "Start bit disabled for transmitter/receiver/match store, transmitter loads data on enable"]
+    value01: [1, "Start bit disabled for transmitter/receiver/match store, transmitter loads data on first shift"]
+    value10: [2, "Transmitter outputs start bit value 0 before loading data on first shift, receiver/match store sets error flag if start bit is not 0"]
+    value11: [3, "Transmitter outputs start bit value 1 before loading data on first shift, receiver/match store sets error flag if start bit is not 1"]
+  SSTOP:
+    value00: [0, Stop bit disabled for transmitter/receiver/match store]
+    value01: [1, "Stop bit disabled for transmitter/receiver/match store, receiver/match store will store receive data on the configured shift edge when timer in stop condition"]
+    value10: [2, "Transmitter outputs stop bit value 0 on store, receiver/match store sets error flag if stop bit is not 0, receiver/match store will also store receive data on the configured shift edge when timer in stop condition"]
+    value11: [3, "Transmitter outputs stop bit value 1 on store, receiver/match store sets error flag if stop bit is not 1, receiver/match store will also store receive data on the configured shift edge when timer in stop condition"]
+  INSRC:
+    pin: [0, Pin]
+    shifter_nplus1: [1, "Shifter N+1 Output"]
+"TIMCTL[[]%s]":
+  TIMOD:
+    disable: [0, Timer Disabled.]
+    dual8bit_baud: [1, Dual 8-bit counters baud mode.]
+    dual8bit_pwm_h: [2, Dual 8-bit counters PWM high mode.]
+    single16bit: [3, Single 16-bit counter mode.]
+  PINPOL:
+    active_high: [0, Pin is active high]
+    active_low: [1, Pin is active low]
+  PINCFG:
+    outdisable: [0, Timer pin output disabled]
+    opend_bidirouten: [1, Timer pin open drain or bidirectional output enable]
+    bidir_outdata: [2, Timer pin bidirectional output data]
+    output: [3, Timer pin output]
+  TRGSRC:
+    ext_trig: [0, External trigger selected]
+    internal_trig: [1, Internal trigger selected]
+  TRGPOL:
+    active_high: [0, Trigger active high]
+    active_low: [1, Trigger active low]

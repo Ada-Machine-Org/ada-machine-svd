@@ -1,0 +1,28 @@
+# SPDX-License-Identifier: BSD-3-Clause
+# Made by tools/import_svd.py. Do not edit: corrections go into patches/.
+_add:
+  ADDINFO:
+    description: Peripheral Additional Info register
+    addressOffset: 0xc
+    size: 8
+    access: read-only
+    resetValue: 0x1
+    resetMask: 0xff
+    fields:
+      IEHOST: {description: This bit is set if host mode is enabled., bitOffset: 0, bitWidth: 1, access: read-only}
+      IRQNUM: {description: Assigned Interrupt Request Number, bitOffset: 3, bitWidth: 5, access: read-only}
+  ISTAT:
+    description: Interrupt Status register
+    addressOffset: 0x80
+    size: 8
+    resetValue: 0x0
+    resetMask: 0xff
+    fields:
+      USBRST: {description: This bit is set when the USB Module has decoded a valid USB reset, bitOffset: 0, bitWidth: 1, access: read-write}
+      ERROR: {description: This bit is set when any of the error conditions within Error Interrupt Status (ERRSTAT) register occur, bitOffset: 1, bitWidth: 1, access: read-write}
+      SOFTOK: {description: This bit is set when the USB Module receives a Start Of Frame (SOF) token, bitOffset: 2, bitWidth: 1, access: read-write}
+      TOKDNE: {description: This bit is set when the current token being processed has completed, bitOffset: 3, bitWidth: 1, access: read-write}
+      SLEEP: {description: This bit is set when the USB Module detects a constant idle on the USB bus for 3 ms, bitOffset: 4, bitWidth: 1, access: read-write}
+      RESUME: {description: This bit is set when a K-state is observed on the DP/DM signals for 2, bitOffset: 5, bitWidth: 1, access: read-write}
+      ATTACH: {description: Attach Interrupt, bitOffset: 6, bitWidth: 1, access: read-write}
+      STALL: {description: Stall Interrupt, bitOffset: 7, bitWidth: 1, access: read-write}

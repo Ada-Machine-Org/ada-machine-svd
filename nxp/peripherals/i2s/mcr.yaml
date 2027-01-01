@@ -1,0 +1,24 @@
+# SPDX-License-Identifier: BSD-3-Clause
+# Made by tools/import_svd.py. Do not edit: corrections go into patches/.
+_add:
+  MCR:
+    description: SAI MCLK Control Register
+    addressOffset: 0x100
+    resetValue: 0x0
+    resetMask: 0xffffffff
+    fields:
+      MICS: {description: MCLK Input Clock Select, bitOffset: 24, bitWidth: 2, access: read-write}
+      MOE: {description: MCLK Output Enable, bitOffset: 30, bitWidth: 1, access: read-write}
+      DUF: {description: Divider Update Flag, bitOffset: 31, bitWidth: 1, access: read-only}
+MCR:
+  MICS:
+    V00: [0, MCLK divider input clock 0 selected.]
+    V01: [1, MCLK divider input clock 1 selected.]
+    V10: [2, MCLK divider input clock 2 selected.]
+    V11: [3, MCLK divider input clock 3 selected.]
+  MOE:
+    V0: [0, MCLK signal pin is configured as an input that bypasses the MCLK divider.]
+    V1: [1, MCLK signal pin is configured as an output from the MCLK divider and the MCLK divider is enabled.]
+  DUF:
+    V0: [0, MCLK divider ratio is not being updated currently.]
+    V1: [1, MCLK divider ratio is updating on-the-fly. Further updates to the MCLK divider ratio are blocked while this flag remains set.]

@@ -1,0 +1,226 @@
+# SPDX-License-Identifier: BSD-3-Clause
+# Made by tools/import_svd.py. Do not edit: corrections go into patches/.
+_add:
+  CESR:
+    description: Control/Error Status Register
+    addressOffset: 0x0
+    resetValue: 0x815101
+    resetMask: 0xffffffff
+    fields:
+      VLD: {description: Valid, bitOffset: 0, bitWidth: 1, access: read-write}
+      NRGD: {description: Number Of Region Descriptors, bitOffset: 8, bitWidth: 4, access: read-only}
+      NSP: {description: Number Of Slave Ports, bitOffset: 12, bitWidth: 4, access: read-only}
+      HRL: {description: Hardware Revision Level, bitOffset: 16, bitWidth: 4, access: read-only}
+      SPERR: {description: Slave Port n Error, bitOffset: 27, bitWidth: 5, access: read-write}
+  EAR%s:
+    dim: 5
+    dimIncrement: 0x8
+    dimIndex: "0-4"
+    description: "Error Address Register, slave port n"
+    addressOffset: 0x10
+    access: read-only
+    resetValue: 0x0
+    resetMask: 0xffffffff
+    fields:
+      EADDR: {description: Error Address, bitOffset: 0, bitWidth: 32, access: read-only}
+  EDR%s:
+    dim: 5
+    dimIncrement: 0x8
+    dimIndex: "0-4"
+    description: "Error Detail Register, slave port n"
+    addressOffset: 0x14
+    access: read-only
+    resetValue: 0x0
+    resetMask: 0xffffffff
+    fields:
+      ERW: {description: Error Read/Write, bitOffset: 0, bitWidth: 1, access: read-only}
+      EATTR: {description: Error Attributes, bitOffset: 1, bitWidth: 3, access: read-only}
+      EMN: {description: Error Master Number, bitOffset: 4, bitWidth: 4, access: read-only}
+      EPID: {description: Error Process Identification, bitOffset: 8, bitWidth: 8, access: read-only}
+      EACD: {description: Error Access Control Detail, bitOffset: 16, bitWidth: 16, access: read-only}
+  RGD%s_WORD0:
+    dim: 12
+    dimIncrement: 0x10
+    dimIndex: "0-11"
+    description: "Region Descriptor n, Word 0"
+    addressOffset: 0x400
+    resetValue: 0x0
+    resetMask: 0xffffffff
+    fields:
+      SRTADDR: {description: Start Address, bitOffset: 5, bitWidth: 27, access: read-write}
+  RGD%s_WORD1:
+    dim: 12
+    dimIncrement: 0x10
+    dimIndex: "0-11"
+    description: "Region Descriptor n, Word 1"
+    addressOffset: 0x404
+    resetValue: 0xffffffff
+    resetMask: 0xffffffff
+    fields:
+      ENDADDR: {description: End Address, bitOffset: 5, bitWidth: 27, access: read-write}
+  RGD%s_WORD2:
+    dim: 12
+    dimIncrement: 0x10
+    dimIndex: "0-11"
+    description: "Region Descriptor n, Word 2"
+    addressOffset: 0x408
+    resetValue: 0x61f7df
+    resetMask: 0xffffffff
+    fields:
+      M0UM: {description: Bus Master 0 User Mode Access Control, bitOffset: 0, bitWidth: 3, access: read-write}
+      M0SM: {description: Bus Master 0 Supervisor Mode Access Control, bitOffset: 3, bitWidth: 2, access: read-write}
+      M0PE: {description: Bus Master 0 Process Identifier enable, bitOffset: 5, bitWidth: 1, access: read-write}
+      M1UM: {description: Bus Master 1 User Mode Access Control, bitOffset: 6, bitWidth: 3, access: read-write}
+      M1SM: {description: Bus Master 1 Supervisor Mode Access Control, bitOffset: 9, bitWidth: 2, access: read-write}
+      M1PE: {description: Bus Master 1 Process Identifier enable, bitOffset: 11, bitWidth: 1, access: read-write}
+      M2UM: {description: Bus Master 2 User Mode Access control, bitOffset: 12, bitWidth: 3, access: read-write}
+      M2SM: {description: Bus Master 2 Supervisor Mode Access Control, bitOffset: 15, bitWidth: 2, access: read-write}
+      M2PE: {description: Bus Master 2 Process Identifier Enable, bitOffset: 17, bitWidth: 1, access: read-write}
+      M3UM: {description: Bus Master 3 User Mode Access Control, bitOffset: 18, bitWidth: 3, access: read-write}
+      M3SM: {description: Bus Master 3 Supervisor Mode Access Control, bitOffset: 21, bitWidth: 2, access: read-write}
+      M3PE: {description: Bus Master 3 Process Identifier Enable, bitOffset: 23, bitWidth: 1, access: read-write}
+      M4WE: {description: Bus Master 4 Write Enable, bitOffset: 24, bitWidth: 1, access: read-write}
+      M4RE: {description: Bus Master 4 Read Enable, bitOffset: 25, bitWidth: 1, access: read-write}
+      M5WE: {description: Bus Master 5 Write Enable, bitOffset: 26, bitWidth: 1, access: read-write}
+      M5RE: {description: Bus Master 5 Read Enable, bitOffset: 27, bitWidth: 1, access: read-write}
+      M6WE: {description: Bus Master 6 Write Enable, bitOffset: 28, bitWidth: 1, access: read-write}
+      M6RE: {description: Bus Master 6 Read Enable, bitOffset: 29, bitWidth: 1, access: read-write}
+      M7WE: {description: Bus Master 7 Write Enable, bitOffset: 30, bitWidth: 1, access: read-write}
+      M7RE: {description: Bus Master 7 Read Enable, bitOffset: 31, bitWidth: 1, access: read-write}
+  RGD%s_WORD3:
+    dim: 12
+    dimIncrement: 0x10
+    dimIndex: "0-11"
+    description: "Region Descriptor n, Word 3"
+    addressOffset: 0x40c
+    resetValue: 0x1
+    resetMask: 0xffffffff
+    fields:
+      VLD: {description: Valid, bitOffset: 0, bitWidth: 1, access: read-write}
+      PIDMASK: {description: Process Identifier Mask, bitOffset: 16, bitWidth: 8, access: read-write}
+      PID: {description: Process Identifier, bitOffset: 24, bitWidth: 8, access: read-write}
+  RGDAAC%s:
+    dim: 12
+    dimIncrement: 0x4
+    dimIndex: "0-11"
+    description: Region Descriptor Alternate Access Control n
+    addressOffset: 0x800
+    resetValue: 0x61f7df
+    resetMask: 0xffffffff
+    fields:
+      M0UM: {description: Bus Master 0 User Mode Access Control, bitOffset: 0, bitWidth: 3, access: read-write}
+      M0SM: {description: Bus Master 0 Supervisor Mode Access Control, bitOffset: 3, bitWidth: 2, access: read-write}
+      M0PE: {description: Bus Master 0 Process Identifier Enable, bitOffset: 5, bitWidth: 1, access: read-write}
+      M1UM: {description: Bus Master 1 User Mode Access Control, bitOffset: 6, bitWidth: 3, access: read-write}
+      M1SM: {description: Bus Master 1 Supervisor Mode Access Control, bitOffset: 9, bitWidth: 2, access: read-write}
+      M1PE: {description: Bus Master 1 Process Identifier Enable, bitOffset: 11, bitWidth: 1, access: read-write}
+      M2UM: {description: Bus Master 2 User Mode Access Control, bitOffset: 12, bitWidth: 3, access: read-write}
+      M2SM: {description: Bus Master 2 Supervisor Mode Access Control, bitOffset: 15, bitWidth: 2, access: read-write}
+      M2PE: {description: Bus Master 2 Process Identifier Enable, bitOffset: 17, bitWidth: 1, access: read-write}
+      M3UM: {description: Bus Master 3 User Mode Access Control, bitOffset: 18, bitWidth: 3, access: read-write}
+      M3SM: {description: Bus Master 3 Supervisor Mode Access Control, bitOffset: 21, bitWidth: 2, access: read-write}
+      M3PE: {description: Bus Master 3 Process Identifier Enable, bitOffset: 23, bitWidth: 1, access: read-write}
+      M4WE: {description: Bus Master 4 Write Enable, bitOffset: 24, bitWidth: 1, access: read-write}
+      M4RE: {description: Bus Master 4 Read Enable, bitOffset: 25, bitWidth: 1, access: read-write}
+      M5WE: {description: Bus Master 5 Write Enable, bitOffset: 26, bitWidth: 1, access: read-write}
+      M5RE: {description: Bus Master 5 Read Enable, bitOffset: 27, bitWidth: 1, access: read-write}
+      M6WE: {description: Bus Master 6 Write Enable, bitOffset: 28, bitWidth: 1, access: read-write}
+      M6RE: {description: Bus Master 6 Read Enable, bitOffset: 29, bitWidth: 1, access: read-write}
+      M7WE: {description: Bus Master 7 Write Enable, bitOffset: 30, bitWidth: 1, access: read-write}
+      M7RE: {description: Bus Master 7 Read Enable, bitOffset: 31, bitWidth: 1, access: read-write}
+CESR:
+  VLD:
+    V0: [0, MPU is disabled. All accesses from all bus masters are allowed.]
+    V1: [1, MPU is enabled]
+  NRGD:
+    V0000: [0, "8 region descriptors"]
+    V0001: [1, "12 region descriptors"]
+    V0010: [2, "16 region descriptors"]
+  SPERR:
+    V0: [0, No error has occurred for slave port n.]
+    V1: [1, An error has occurred for slave port n.]
+EDR%s:
+  ERW:
+    V0: [0, Read]
+    V1: [1, Write]
+  EATTR:
+    V000: [0, "User mode, instruction access"]
+    V001: [1, "User mode, data access"]
+    V010: [2, "Supervisor mode, instruction access"]
+    V011: [3, "Supervisor mode, data access"]
+RGD%s_WORD2:
+  M3UM:
+    V0: [0, An attempted access of that mode may be terminated with an access error (if not allowed by another descriptor) and the access not performed.]
+    V1: [1, Allows the given access type to occur]
+  M3SM:
+    V00: [0, "r/w/x; read, write and execute allowed"]
+    V01: [1, "r/x; read and execute allowed, but no write"]
+    V10: [2, "r/w; read and write allowed, but no execute"]
+    V11: [3, Same as User mode defined in M3UM]
+  M3PE:
+    V0: [0, Do not include the process identifier in the evaluation]
+    V1: [1, Include the process identifier and mask (RGDn_WORD3) in the region hit evaluation]
+  M4WE:
+    V0: [0, Bus master 4 writes terminate with an access error and the write is not performed]
+    V1: [1, Bus master 4 writes allowed]
+  M4RE:
+    V0: [0, Bus master 4 reads terminate with an access error and the read is not performed]
+    V1: [1, Bus master 4 reads allowed]
+  M5WE:
+    V0: [0, Bus master 5 writes terminate with an access error and the write is not performed]
+    V1: [1, Bus master 5 writes allowed]
+  M5RE:
+    V0: [0, Bus master 5 reads terminate with an access error and the read is not performed]
+    V1: [1, Bus master 5 reads allowed]
+  M6WE:
+    V0: [0, Bus master 6 writes terminate with an access error and the write is not performed]
+    V1: [1, Bus master 6 writes allowed]
+  M6RE:
+    V0: [0, Bus master 6 reads terminate with an access error and the read is not performed]
+    V1: [1, Bus master 6 reads allowed]
+  M7WE:
+    V0: [0, Bus master 7 writes terminate with an access error and the write is not performed]
+    V1: [1, Bus master 7 writes allowed]
+  M7RE:
+    V0: [0, Bus master 7 reads terminate with an access error and the read is not performed]
+    V1: [1, Bus master 7 reads allowed]
+RGD%s_WORD3:
+  VLD:
+    V0: [0, Region descriptor is invalid]
+    V1: [1, Region descriptor is valid]
+RGDAAC%s:
+  M3UM:
+    V0: [0, An attempted access of that mode may be terminated with an access error (if not allowed by another descriptor) and the access not performed.]
+    V1: [1, Allows the given access type to occur]
+  M3SM:
+    V00: [0, "r/w/x; read, write and execute allowed"]
+    V01: [1, "r/x; read and execute allowed, but no write"]
+    V10: [2, "r/w; read and write allowed, but no execute"]
+    V11: [3, Same as User mode defined in M3UM]
+  M3PE:
+    V0: [0, Do not include the process identifier in the evaluation]
+    V1: [1, Include the process identifier and mask (RGDn.RGDAAC) in the region hit evaluation]
+  M4WE:
+    V0: [0, Bus master 4 writes terminate with an access error and the write is not performed]
+    V1: [1, Bus master 4 writes allowed]
+  M4RE:
+    V0: [0, Bus master 4 reads terminate with an access error and the read is not performed]
+    V1: [1, Bus master 4 reads allowed]
+  M5WE:
+    V0: [0, Bus master 5 writes terminate with an access error and the write is not performed]
+    V1: [1, Bus master 5 writes allowed]
+  M5RE:
+    V0: [0, Bus master 5 reads terminate with an access error and the read is not performed]
+    V1: [1, Bus master 5 reads allowed]
+  M6WE:
+    V0: [0, Bus master 6 writes terminate with an access error and the write is not performed]
+    V1: [1, Bus master 6 writes allowed]
+  M6RE:
+    V0: [0, Bus master 6 reads terminate with an access error and the read is not performed]
+    V1: [1, Bus master 6 reads allowed]
+  M7WE:
+    V0: [0, Bus master 7 writes terminate with an access error and the write is not performed]
+    V1: [1, Bus master 7 writes allowed]
+  M7RE:
+    V0: [0, Bus master 7 reads terminate with an access error and the read is not performed]
+    V1: [1, Bus master 7 reads allowed]

@@ -1,0 +1,57 @@
+# SPDX-License-Identifier: BSD-3-Clause
+# Made by tools/import_svd.py. Do not edit: corrections go into patches/.
+_add:
+  PMCTRL:
+    description: Power Mode Control register
+    addressOffset: 0x1
+    size: 8
+    resetValue: 0x0
+    resetMask: 0xff
+    fields:
+      STOPM: {description: Stop Mode Control, bitOffset: 0, bitWidth: 3, access: read-write}
+      STOPA: {description: Stop Aborted, bitOffset: 3, bitWidth: 1, access: read-only}
+      RUNM: {description: Run Mode Control, bitOffset: 5, bitWidth: 2, access: read-write}
+  STOPCTRL:
+    description: Stop Control Register
+    addressOffset: 0x2
+    size: 8
+    resetValue: 0x3
+    resetMask: 0xff
+    fields:
+      VLLSM: {description: VLLS Mode Control, bitOffset: 0, bitWidth: 3, access: read-write}
+      PORPO: {description: POR Power Option, bitOffset: 5, bitWidth: 1, access: read-write}
+      PSTOPO: {description: Partial Stop Option, bitOffset: 6, bitWidth: 2, access: read-write}
+  PMSTAT:
+    description: Power Mode Status register
+    addressOffset: 0x3
+    size: 8
+    access: read-only
+    resetValue: 0x1
+    resetMask: 0xff
+    fields:
+      PMSTAT: {description: "When debug is enabled, the PMSTAT will not update to STOP or VLPS When a PSTOP mode is enabled, the PMSTAT will not update to STOP or VLPS", bitOffset: 0, bitWidth: 7, access: read-only}
+PMCTRL:
+  STOPM:
+    V000: [0, Normal Stop (STOP)]
+    V010: [2, Very-Low-Power Stop (VLPS)]
+    V011: [3, Low-Leakage Stop (LLS)]
+    V100: [4, Very-Low-Leakage Stop (VLLSx)]
+    V110: [6, Reseved]
+  STOPA:
+    V0: [0, The previous stop mode entry was successsful.]
+    V1: [1, The previous stop mode entry was aborted.]
+  RUNM:
+    V00: [0, Normal Run mode (RUN)]
+    V10: [2, Very-Low-Power Run mode (VLPR)]
+STOPCTRL:
+  VLLSM:
+    V000: [0, VLLS0]
+    V001: [1, VLLS1]
+    V011: [3, VLLS3]
+  PORPO:
+    V0: [0, POR detect circuit is enabled in VLLS0]
+    V1: [1, POR detect circuit is disabled in VLLS0]
+  PSTOPO:
+    V00: [0, "STOP - Normal Stop mode"]
+    V01: [1, "PSTOP1 - Partial Stop with both system and bus clocks disabled"]
+    V10: [2, "PSTOP2 - Partial Stop with system clock disabled and bus clock enabled"]

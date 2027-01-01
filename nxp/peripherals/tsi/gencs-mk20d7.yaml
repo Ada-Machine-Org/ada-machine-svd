@@ -1,0 +1,291 @@
+# SPDX-License-Identifier: BSD-3-Clause
+# Made by tools/import_svd.py. Do not edit: corrections go into patches/.
+_add:
+  GENCS:
+    description: General Control and Status Register
+    addressOffset: 0x0
+    resetValue: 0x0
+    resetMask: 0xffffffff
+    fields:
+      STPE: {description: no description available, bitOffset: 0, bitWidth: 1, access: read-write}
+      STM: {description: "Scan Trigger Mode. This bit-field can only be changed if the TSI module is disabled (TSIEN bit = 0).", bitOffset: 1, bitWidth: 1, access: read-write}
+      ESOR: {description: End-of-Scan or Out-of-Range Interrupt select, bitOffset: 4, bitWidth: 1, access: read-write}
+      ERIE: {description: Error Interrupt Enable, bitOffset: 5, bitWidth: 1, access: read-write}
+      TSIIE: {description: Touch Sensing Input Interrupt Module Enable, bitOffset: 6, bitWidth: 1, access: read-write}
+      TSIEN: {description: Touch Sensing Input Module Enable, bitOffset: 7, bitWidth: 1, access: read-write}
+      SWTS: {description: Software Trigger Start, bitOffset: 8, bitWidth: 1, access: write-only}
+      SCNIP: {description: Scan In Progress status, bitOffset: 9, bitWidth: 1, access: read-only}
+      OVRF: {description: "Overrun error Flag. This flag is set when a scan trigger occurs while a scan is still in progress. Write \"1\", when this flag is set, to clear it.", bitOffset: 12, bitWidth: 1, access: read-write}
+      EXTERF: {description: External Electrode error occurred, bitOffset: 13, bitWidth: 1, access: read-write}
+      OUTRGF: {description: Out of Range Flag., bitOffset: 14, bitWidth: 1, access: read-write}
+      EOSF: {description: End of Scan Flag., bitOffset: 15, bitWidth: 1, access: read-write}
+      PS: {description: "Electrode Oscillator prescaler. .", bitOffset: 16, bitWidth: 3, access: read-write}
+      NSCN: {description: Number of Consecutive Scans per Electrode electrode., bitOffset: 19, bitWidth: 5, access: read-write}
+      LPSCNITV: {description: TSI Low Power Mode Scan Interval., bitOffset: 24, bitWidth: 4, access: read-write}
+      LPCLKS: {description: Low Power Mode Clock Source Selection., bitOffset: 28, bitWidth: 1, access: read-write}
+  SCANC:
+    description: SCAN Control Register
+    addressOffset: 0x4
+    resetValue: 0x0
+    resetMask: 0xffffffff
+    fields:
+      AMPSC: {description: Active Mode Prescaler, bitOffset: 0, bitWidth: 3, access: read-write}
+      AMCLKS: {description: Active Mode Clock Source, bitOffset: 3, bitWidth: 2, access: read-write}
+      SMOD: {description: Scan Module, bitOffset: 8, bitWidth: 8, access: read-write}
+      EXTCHRG: {description: External OSC Charge Current select, bitOffset: 16, bitWidth: 4, access: read-write}
+      REFCHRG: {description: Ref OSC Charge Current select, bitOffset: 24, bitWidth: 4, access: read-write}
+  PEN:
+    description: Pin Enable Register
+    addressOffset: 0x8
+    resetValue: 0x0
+    resetMask: 0xffffffff
+    fields:
+      PEN0: {description: Touch Sensing Input Pin Enable Register 0, bitOffset: 0, bitWidth: 1, access: read-write}
+      PEN1: {description: Touch Sensing Input Pin Enable Register 1, bitOffset: 1, bitWidth: 1, access: read-write}
+      PEN2: {description: Touch Sensing Input Pin Enable Register 2, bitOffset: 2, bitWidth: 1, access: read-write}
+      PEN3: {description: Touch Sensing Input Pin Enable Register 3, bitOffset: 3, bitWidth: 1, access: read-write}
+      PEN4: {description: Touch Sensing Input Pin Enable Register 4, bitOffset: 4, bitWidth: 1, access: read-write}
+      PEN5: {description: Touch Sensing Input Pin Enable Register 5, bitOffset: 5, bitWidth: 1, access: read-write}
+      PEN6: {description: Touch Sensing Input Pin Enable Register 6, bitOffset: 6, bitWidth: 1, access: read-write}
+      PEN7: {description: Touch Sensing Input Pin Enable Register 7, bitOffset: 7, bitWidth: 1, access: read-write}
+      PEN8: {description: Touch Sensing Input Pin Enable Register 8, bitOffset: 8, bitWidth: 1, access: read-write}
+      PEN9: {description: Touch Sensing Input Pin Enable Register 9, bitOffset: 9, bitWidth: 1, access: read-write}
+      PEN10: {description: Touch Sensing Input Pin Enable Register 10, bitOffset: 10, bitWidth: 1, access: read-write}
+      PEN11: {description: Touch Sensing Input Pin Enable Register 11, bitOffset: 11, bitWidth: 1, access: read-write}
+      PEN12: {description: Touch Sensing Input Pin Enable Register 12, bitOffset: 12, bitWidth: 1, access: read-write}
+      PEN13: {description: Touch Sensing Input Pin Enable Register 13, bitOffset: 13, bitWidth: 1, access: read-write}
+      PEN14: {description: Touch Sensing Input Pin Enable Register 14, bitOffset: 14, bitWidth: 1, access: read-write}
+      PEN15: {description: Touch Sensing Input Pin Enable Register 15, bitOffset: 15, bitWidth: 1, access: read-write}
+      LPSP: {description: Low Power Scan Pin, bitOffset: 16, bitWidth: 4, access: read-write}
+  WUCNTR:
+    description: Wake-Up Channel Counter Register
+    addressOffset: 0xc
+    access: read-only
+    resetValue: 0x0
+    resetMask: 0xffffffff
+    fields:
+      WUCNT: {description: TouchSensing wake-up Channel 16bit counter value, bitOffset: 0, bitWidth: 16, access: read-only}
+  CNTR%s:
+    dim: 8
+    dimIncrement: 0x4
+    dimIndex: "1,3,5,7,9,11,13,15"
+    description: Counter Register
+    addressOffset: 0x100
+    access: read-only
+    resetValue: 0x0
+    resetMask: 0xffffffff
+    fields:
+      CTN1: {description: TouchSensing Channel n-1 16-bit counter value, bitOffset: 0, bitWidth: 16, access: read-only}
+      CTN: {description: TouchSensing Channel n 16-bit counter value, bitOffset: 16, bitWidth: 16, access: read-only}
+  THRESHOLD:
+    description: Low Power Channel Threshold Register
+    addressOffset: 0x120
+    resetValue: 0x0
+    resetMask: 0xffffffff
+    fields:
+      HTHH: {description: Touch Sensing Channel High Threshold value, bitOffset: 0, bitWidth: 16, access: read-write}
+      LTHH: {description: Touch Sensing Channel Low Threshold value, bitOffset: 16, bitWidth: 16, access: read-write}
+GENCS:
+  STPE:
+    V0: [0, Disable TSI when MCU goes into low power modes.]
+    V1: [1, Allows TSI to continue running in all low power modes.]
+  STM:
+    V0: [0, Software trigger scan.]
+    V1: [1, Periodical Scan.]
+  ESOR:
+    V0: [0, Out-of-Range interrupt is allowed.]
+    V1: [1, End-of-Scan interrupt is allowed.]
+  ERIE:
+    V0: [0, Interrupt disabled for error.]
+    V1: [1, Interrupt enabled for error.]
+  TSIIE:
+    V0: [0, Interrupt from TSI is disabled]
+    V1: [1, Interrupt from TSI is enabled]
+  TSIEN:
+    V0: [0, TSI module is disabled]
+    V1: [1, TSI module is enabled]
+  OVRF:
+    V0: [0, No over run.]
+    V1: [1, Over Run occurred.]
+  EXTERF:
+    V0: [0, No fault happend on TSI electrodes]
+    V1: [1, Short to VDD or VSS was detected on one or more electrodes.]
+  PS:
+    V000: [0, Electrode Oscillator Frequency divided by 1]
+    V001: [1, Electrode Oscillator Frequency divided by 2]
+    V010: [2, Electrode Oscillator Frequency divided by 4]
+    V011: [3, Electrode Oscillator Frequency divided by 8]
+    V100: [4, Electrode Oscillator Frequency divided by 16]
+    V101: [5, Electrode Oscillator Frequency divided by 32]
+    V110: [6, Electrode Oscillator Frequency divided by 64]
+    V111: [7, Electrode Oscillator Frequency divided by 128]
+  NSCN:
+    V00000: [0, Once per electrode]
+    V00001: [1, Twice per electrode]
+    V00010: [2, "3 times per electrode"]
+    V00011: [3, "4 times per electrode"]
+    V00100: [4, "5 times per electrode"]
+    V00101: [5, "6 times per electrode"]
+    V00110: [6, "7 times per electrode"]
+    V00111: [7, "8 times per electrode"]
+    V01000: [8, "9 times per electrode"]
+    V01001: [9, "10 times per electrode"]
+    V01010: [10, "11 times per electrode"]
+    V01011: [11, "12 times per electrode"]
+    V01100: [12, "13 times per electrode"]
+    V01101: [13, "14 times per electrode"]
+    V01110: [14, "15 times per electrode"]
+    V01111: [15, "16 times per electrode"]
+    V10000: [16, "17 times per electrode"]
+    V10001: [17, "18 times per electrode"]
+    V10010: [18, "19 times per electrode"]
+    V10011: [19, "20 times per electrode"]
+    V10100: [20, "21 times per electrode"]
+    V10101: [21, "22 times per electrode"]
+    V10110: [22, "23 times per electrode"]
+    V10111: [23, "24 times per electrode"]
+    V11000: [24, "25 times per electrode"]
+    V11001: [25, "26 times per electrode"]
+    V11010: [26, "27 times per electrode"]
+    V11011: [27, "28 times per electrode"]
+    V11100: [28, "29 times per electrode"]
+    V11101: [29, "30 times per electrode"]
+    V11110: [30, "31 times per electrode"]
+    V11111: [31, "32 times per electrode"]
+  LPSCNITV:
+    V0000: [0, "1 ms scan interval"]
+    V0001: [1, "5 ms scan interval"]
+    V0010: [2, "10 ms scan interval"]
+    V0011: [3, "15 ms scan interval"]
+    V0100: [4, "20 ms scan interval"]
+    V0101: [5, "30 ms scan interval"]
+    V0110: [6, "40 ms scan interval"]
+    V0111: [7, "50 ms scan interval"]
+    V1000: [8, "75 ms scan interval"]
+    V1001: [9, "100 ms scan interval"]
+    V1010: [10, "125 ms scan interval"]
+    V1011: [11, "150 ms scan interval"]
+    V1100: [12, "200 ms scan interval"]
+    V1101: [13, "300 ms scan interval"]
+    V1110: [14, "400 ms scan interval"]
+    V1111: [15, "500 ms scan interval"]
+  LPCLKS:
+    V0: [0, LPOCLK is selected to determine the scan period in low power mode]
+    V1: [1, VLPOSCCLK is selected to determine the scan period in low power mode]
+SCANC:
+  AMPSC:
+    V000: [0, Input Clock Source divided by 1.]
+    V001: [1, Input Clock Source divided by 2.]
+    V010: [2, Input Clock Source divided by 4.]
+    V011: [3, Input Clock Source divided by 8.]
+    V100: [4, Input Clock Source divided by 16.]
+    V101: [5, Input Clock Source divided by 32.]
+    V110: [6, Input Clock Source divided by 64.]
+    V111: [7, Input Clock Source divided by 128.]
+  AMCLKS:
+    V00: [0, LPOSCCLK]
+    V01: [1, MCGIRCLK.]
+    V10: [2, OSCERCLK.]
+    V11: [3, Not valid.]
+  SMOD:
+    V00000000: [0, Continue Scan.]
+  EXTCHRG:
+    V0000: [0, "2 uA charge current."]
+    V0001: [1, "4 uA charge current."]
+    V0010: [2, "6 uA charge current."]
+    V0011: [3, "8 uA charge current."]
+    V0100: [4, "10 uA charge current."]
+    V0101: [5, "12 uA charge current."]
+    V0110: [6, "14 uA charge current."]
+    V0111: [7, "16 uA charge current."]
+    V1000: [8, "18 uA charge current."]
+    V1001: [9, "20 uA charge current."]
+    V1010: [10, "22 uA charge current."]
+    V1011: [11, "24 uA charge current."]
+    V1100: [12, "26 uA charge current."]
+    V1101: [13, "28 uA charge current."]
+    V1110: [14, "30 uA charge current."]
+    V1111: [15, "32 uA charge current."]
+  REFCHRG:
+    V0000: [0, "2 uA charge current."]
+    V0001: [1, "4 uA charge current."]
+    V0010: [2, "6 uA charge current."]
+    V0011: [3, "8 uA charge current."]
+    V0100: [4, "10 uA charge current."]
+    V0101: [5, "12 uA charge current."]
+    V0110: [6, "14 uA charge current."]
+    V0111: [7, "16 uA charge current."]
+    V1000: [8, "18 uA charge current."]
+    V1001: [9, "20 uA charge current."]
+    V1010: [10, "22 uA charge current."]
+    V1011: [11, "24 uA charge current."]
+    V1100: [12, "26 uA charge current."]
+    V1101: [13, "28 uA charge current."]
+    V1110: [14, "30 uA charge current."]
+    V1111: [15, "32 uA charge current."]
+PEN:
+  PEN0:
+    V0: [0, The corresponding pin is not used by TSI.]
+    V1: [1, The corresponding pin is used by TSI.]
+  PEN1:
+    V0: [0, The corresponding pin is not used by TSI.]
+    V1: [1, The corresponding pin is used by TSI.]
+  PEN2:
+    V0: [0, The corresponding pin is not used by TSI.]
+    V1: [1, The corresponding pin is used by TSI.]
+  PEN3:
+    V0: [0, The corresponding pin is not used by TSI.]
+    V1: [1, The corresponding pin is used by TSI.]
+  PEN4:
+    V0: [0, The corresponding pin is not used by TSI.]
+    V1: [1, The corresponding pin is used by TSI.]
+  PEN5:
+    V0: [0, The corresponding pin is not used by TSI.]
+    V1: [1, The corresponding pin is used by TSI.]
+  PEN6:
+    V0: [0, The corresponding pin is not used by TSI.]
+    V1: [1, The corresponding pin is used by TSI.]
+  PEN7:
+    V0: [0, The corresponding pin is not used by TSI.]
+    V1: [1, The corresponding pin is used by TSI.]
+  PEN8:
+    V0: [0, The corresponding pin is not used by TSI.]
+    V1: [1, The corresponding pin is used by TSI.]
+  PEN9:
+    V0: [0, The corresponding pin is not used by TSI.]
+    V1: [1, The corresponding pin is used by TSI.]
+  PEN10:
+    V0: [0, The corresponding pin is not used by TSI.]
+    V1: [1, The corresponding pin is used by TSI.]
+  PEN11:
+    V0: [0, The corresponding pin is not used by TSI.]
+    V1: [1, The corresponding pin is used by TSI.]
+  PEN12:
+    V0: [0, The corresponding pin is not used by TSI.]
+    V1: [1, The corresponding pin is used by TSI.]
+  PEN13:
+    V0: [0, The corresponding pin is not used by TSI.]
+    V1: [1, The corresponding pin is used by TSI.]
+  PEN14:
+    V0: [0, The corresponding pin is not used by TSI.]
+    V1: [1, The corresponding pin is used by TSI.]
+  PEN15:
+    V0: [0, The corresponding pin is not used by TSI.]
+    V1: [1, The corresponding pin is used by TSI.]
+  LPSP:
+    V0000: [0, "TSI_IN[0] is active in low power mode."]
+    V0001: [1, "TSI_IN[1] is active in low power mode."]
+    V0010: [2, "TSI_IN[2] is active in low power mode."]
+    V0011: [3, "TSI_IN[3] is active in low power mode."]
+    V0100: [4, "TSI_IN[4] is active in low power mode."]
+    V0101: [5, "TSI_IN[5] is active in low power mode."]
+    V0110: [6, "TSI_IN[6] is active in low power mode."]
+    V0111: [7, "TSI_IN[7] is active in low power mode."]
+    V1000: [8, "TSI_IN[8] is active in low power mode."]
+    V1001: [9, "TSI_IN[9] is active in low power mode."]
+    V1010: [10, "TSI_IN[10] is active in low power mode."]
+    V1011: [11, "TSI_IN[11] is active in low power mode."]
+    V1100: [12, "TSI_IN[12] is active in low power mode."]
+    V1101: [13, "TSI_IN[13] is active in low power mode."]
+    V1110: [14, "TSI_IN[14] is active in low power mode."]
+    V1111: [15, "TSI_IN[15] is active in low power mode."]

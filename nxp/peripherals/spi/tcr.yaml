@@ -1,0 +1,119 @@
+# SPDX-License-Identifier: BSD-3-Clause
+# Made by tools/import_svd.py. Do not edit: corrections go into patches/.
+_add:
+  TCR:
+    description: Transfer Count Register
+    addressOffset: 0x8
+    resetValue: 0x0
+    resetMask: 0xffffffff
+    fields:
+      SPI_TCNT: {description: SPI Transfer Counter, bitOffset: 16, bitWidth: 16, access: read-write}
+  SR:
+    description: Status Register
+    addressOffset: 0x2c
+    resetValue: 0x2000000
+    resetMask: 0xffffffff
+    fields:
+      POPNXTPTR: {description: Pop Next Pointer, bitOffset: 0, bitWidth: 4, access: read-only}
+      RXCTR: {description: RX FIFO Counter, bitOffset: 4, bitWidth: 4, access: read-only}
+      TXNXTPTR: {description: Transmit Next Pointer, bitOffset: 8, bitWidth: 4, access: read-only}
+      TXCTR: {description: TX FIFO Counter, bitOffset: 12, bitWidth: 4, access: read-only}
+      RFDF: {description: Receive FIFO Drain Flag, bitOffset: 17, bitWidth: 1, access: read-write}
+      RFOF: {description: Receive FIFO Overflow Flag, bitOffset: 19, bitWidth: 1, access: read-write}
+      TFFF: {description: Transmit FIFO Fill Flag, bitOffset: 25, bitWidth: 1, access: read-write}
+      TFUF: {description: Transmit FIFO Underflow Flag, bitOffset: 27, bitWidth: 1, access: read-write}
+      EOQF: {description: End of Queue Flag, bitOffset: 28, bitWidth: 1, access: read-write}
+      TXRXS: {description: TX and RX Status, bitOffset: 30, bitWidth: 1, access: read-write}
+      TCF: {description: Transfer Complete Flag, bitOffset: 31, bitWidth: 1, access: read-write}
+  RSER:
+    description: DMA/Interrupt Request Select and Enable Register
+    addressOffset: 0x30
+    resetValue: 0x0
+    resetMask: 0xffffffff
+    fields:
+      RFDF_DIRS: {description: Receive FIFO Drain DMA or Interrupt Request Select, bitOffset: 16, bitWidth: 1, access: read-write}
+      RFDF_RE: {description: Receive FIFO Drain Request Enable, bitOffset: 17, bitWidth: 1, access: read-write}
+      RFOF_RE: {description: Receive FIFO Overflow Request Enable, bitOffset: 19, bitWidth: 1, access: read-write}
+      TFFF_DIRS: {description: Transmit FIFO Fill DMA or Interrupt Request Select, bitOffset: 24, bitWidth: 1, access: read-write}
+      TFFF_RE: {description: Transmit FIFO Fill Request Enable, bitOffset: 25, bitWidth: 1, access: read-write}
+      TFUF_RE: {description: Transmit FIFO Underflow Request Enable, bitOffset: 27, bitWidth: 1, access: read-write}
+      EOQF_RE: {description: Finished Request Enable, bitOffset: 28, bitWidth: 1, access: read-write}
+      TCF_RE: {description: Transmission Complete Request Enable, bitOffset: 31, bitWidth: 1, access: read-write}
+  POPR:
+    description: POP RX FIFO Register
+    addressOffset: 0x38
+    access: read-only
+    resetValue: 0x0
+    resetMask: 0xffffffff
+    fields:
+      RXDATA: {description: Received Data, bitOffset: 0, bitWidth: 32, access: read-only}
+  TXFR%s:
+    dim: 4
+    dimIncrement: 0x4
+    dimIndex: "0-3"
+    description: Transmit FIFO Registers
+    addressOffset: 0x3c
+    access: read-only
+    resetValue: 0x0
+    resetMask: 0xffffffff
+    fields:
+      TXDATA: {description: Transmit Data, bitOffset: 0, bitWidth: 16, access: read-only}
+      TXCMD_TXDATA: {description: Transmit Command or Transmit Data, bitOffset: 16, bitWidth: 16, access: read-only}
+  RXFR%s:
+    dim: 4
+    dimIncrement: 0x4
+    dimIndex: "0-3"
+    description: Receive FIFO Registers
+    addressOffset: 0x7c
+    access: read-only
+    resetValue: 0x0
+    resetMask: 0xffffffff
+    fields:
+      RXDATA: {description: Receive Data, bitOffset: 0, bitWidth: 32, access: read-only}
+SR:
+  RFDF:
+    V0: [0, RX FIFO is empty.]
+    V1: [1, RX FIFO is not empty.]
+  RFOF:
+    V0: [0, No Rx FIFO overflow.]
+    V1: [1, Rx FIFO overflow has occurred.]
+  TFFF:
+    V0: [0, TX FIFO is full.]
+    V1: [1, TX FIFO is not full.]
+  TFUF:
+    V0: [0, No TX FIFO underflow.]
+    V1: [1, TX FIFO underflow has occurred.]
+  EOQF:
+    V0: [0, EOQ is not set in the executing command.]
+    V1: [1, EOQ is set in the executing SPI command.]
+  TXRXS:
+    V0: [0, Transmit and receive operations are disabled (The module is in Stopped state).]
+    V1: [1, Transmit and receive operations are enabled (The module is in Running state).]
+  TCF:
+    V0: [0, Transfer not complete.]
+    V1: [1, Transfer complete.]
+RSER:
+  RFDF_DIRS:
+    V0: [0, Interrupt request.]
+    V1: [1, DMA request.]
+  RFDF_RE:
+    V0: [0, RFDF interrupt or DMA requests are disabled.]
+    V1: [1, RFDF interrupt or DMA requests are enabled.]
+  RFOF_RE:
+    V0: [0, RFOF interrupt requests are disabled.]
+    V1: [1, RFOF interrupt requests are enabled.]
+  TFFF_DIRS:
+    V0: [0, TFFF flag generates interrupt requests.]
+    V1: [1, TFFF flag generates DMA requests.]
+  TFFF_RE:
+    V0: [0, TFFF interrupts or DMA requests are disabled.]
+    V1: [1, TFFF interrupts or DMA requests are enabled.]
+  TFUF_RE:
+    V0: [0, TFUF interrupt requests are disabled.]
+    V1: [1, TFUF interrupt requests are enabled.]
+  EOQF_RE:
+    V0: [0, EOQF interrupt requests are disabled.]
+    V1: [1, EOQF interrupt requests are enabled.]
+  TCF_RE:
+    V0: [0, TCF interrupt requests are disabled.]
+    V1: [1, TCF interrupt requests are enabled.]

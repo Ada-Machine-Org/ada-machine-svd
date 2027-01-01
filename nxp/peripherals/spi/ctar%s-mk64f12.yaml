@@ -1,0 +1,116 @@
+# SPDX-License-Identifier: BSD-3-Clause
+# Made by tools/import_svd.py. Do not edit: corrections go into patches/.
+_add:
+  CTAR%s:
+    dim: 2
+    dimIncrement: 0x4
+    dimIndex: "0-1"
+    description: Clock and Transfer Attributes Register (In Master Mode)
+    alternateGroup: SPI0
+    addressOffset: 0xc
+    resetValue: 0x78000000
+    resetMask: 0xffffffff
+    fields:
+      BR: {description: Baud Rate Scaler, bitOffset: 0, bitWidth: 4, access: read-write}
+      DT: {description: Delay After Transfer Scaler, bitOffset: 4, bitWidth: 4, access: read-write}
+      ASC: {description: After SCK Delay Scaler, bitOffset: 8, bitWidth: 4, access: read-write}
+      CSSCK: {description: PCS to SCK Delay Scaler, bitOffset: 12, bitWidth: 4, access: read-write}
+      PBR: {description: Baud Rate Prescaler, bitOffset: 16, bitWidth: 2, access: read-write}
+      PDT: {description: Delay after Transfer Prescaler, bitOffset: 18, bitWidth: 2, access: read-write}
+      PASC: {description: After SCK Delay Prescaler, bitOffset: 20, bitWidth: 2, access: read-write}
+      PCSSCK: {description: PCS to SCK Delay Prescaler, bitOffset: 22, bitWidth: 2, access: read-write}
+      LSBFE: {description: LSB First, bitOffset: 24, bitWidth: 1, access: read-write}
+      CPHA: {description: Clock Phase, bitOffset: 25, bitWidth: 1, access: read-write}
+      CPOL: {description: Clock Polarity, bitOffset: 26, bitWidth: 1, access: read-write}
+      FMSZ: {description: Frame Size, bitOffset: 27, bitWidth: 4, access: read-write}
+      DBR: {description: Double Baud Rate, bitOffset: 31, bitWidth: 1, access: read-write}
+  PUSHR:
+    description: PUSH TX FIFO Register In Master Mode
+    alternateGroup: SPI0
+    addressOffset: 0x34
+    resetValue: 0x0
+    resetMask: 0xffffffff
+    fields:
+      TXDATA: {description: Transmit Data, bitOffset: 0, bitWidth: 16, access: read-write}
+      PCS0: {description: Select which PCS signals are to be asserted for the transfer, bitOffset: 16, bitWidth: 1, access: read-write}
+      PCS1: {description: Select which PCS signals are to be asserted for the transfer, bitOffset: 17, bitWidth: 1, access: read-write}
+      PCS2: {description: Select which PCS signals are to be asserted for the transfer, bitOffset: 18, bitWidth: 1, access: read-write}
+      PCS3: {description: Select which PCS signals are to be asserted for the transfer, bitOffset: 19, bitWidth: 1, access: read-write}
+      PCS4: {description: Select which PCS signals are to be asserted for the transfer, bitOffset: 20, bitWidth: 1, access: read-write}
+      PCS5: {description: Select which PCS signals are to be asserted for the transfer, bitOffset: 21, bitWidth: 1, access: read-write}
+      CTCNT: {description: Clear Transfer Counter, bitOffset: 26, bitWidth: 1, access: read-write}
+      EOQ: {description: End Of Queue, bitOffset: 27, bitWidth: 1, access: read-write}
+      CTAS: {description: Clock and Transfer Attributes Select, bitOffset: 28, bitWidth: 3, access: read-write}
+      CONT: {description: Continuous Peripheral Chip Select Enable, bitOffset: 31, bitWidth: 1, access: read-write}
+  PUSHR_SLAVE:
+    description: PUSH TX FIFO Register In Slave Mode
+    alternateGroup: SPI0
+    addressOffset: 0x34
+    resetValue: 0x0
+    resetMask: 0xffffffff
+    fields:
+      TXDATA: {description: Transmit Data, bitOffset: 0, bitWidth: 32, access: read-write}
+CTAR%s:
+  PBR:
+    V00: [0, Baud Rate Prescaler value is 2.]
+    V01: [1, Baud Rate Prescaler value is 3.]
+    V10: [2, Baud Rate Prescaler value is 5.]
+    V11: [3, Baud Rate Prescaler value is 7.]
+  PDT:
+    V00: [0, Delay after Transfer Prescaler value is 1.]
+    V01: [1, Delay after Transfer Prescaler value is 3.]
+    V10: [2, Delay after Transfer Prescaler value is 5.]
+    V11: [3, Delay after Transfer Prescaler value is 7.]
+  PASC:
+    V00: [0, Delay after Transfer Prescaler value is 1.]
+    V01: [1, Delay after Transfer Prescaler value is 3.]
+    V10: [2, Delay after Transfer Prescaler value is 5.]
+    V11: [3, Delay after Transfer Prescaler value is 7.]
+  PCSSCK:
+    V00: [0, PCS to SCK Prescaler value is 1.]
+    V01: [1, PCS to SCK Prescaler value is 3.]
+    V10: [2, PCS to SCK Prescaler value is 5.]
+    V11: [3, PCS to SCK Prescaler value is 7.]
+  LSBFE:
+    V0: [0, Data is transferred MSB first.]
+    V1: [1, Data is transferred LSB first.]
+  CPHA:
+    V0: [0, Data is captured on the leading edge of SCK and changed on the following edge.]
+    V1: [1, Data is changed on the leading edge of SCK and captured on the following edge.]
+  CPOL:
+    V0: [0, The inactive state value of SCK is low.]
+    V1: [1, The inactive state value of SCK is high.]
+  DBR:
+    V0: [0, The baud rate is computed normally with a 50/50 duty cycle.]
+    V1: [1, The baud rate is doubled with the duty cycle depending on the Baud Rate Prescaler.]
+PUSHR:
+  PCS0:
+    V0: [0, "Negate the PCS[x] signal."]
+    V1: [1, "Assert the PCS[x] signal."]
+  PCS1:
+    V0: [0, "Negate the PCS[x] signal."]
+    V1: [1, "Assert the PCS[x] signal."]
+  PCS2:
+    V0: [0, "Negate the PCS[x] signal."]
+    V1: [1, "Assert the PCS[x] signal."]
+  PCS3:
+    V0: [0, "Negate the PCS[x] signal."]
+    V1: [1, "Assert the PCS[x] signal."]
+  PCS4:
+    V0: [0, "Negate the PCS[x] signal."]
+    V1: [1, "Assert the PCS[x] signal."]
+  PCS5:
+    V0: [0, "Negate the PCS[x] signal."]
+    V1: [1, "Assert the PCS[x] signal."]
+  CTCNT:
+    V0: [0, "Do not clear the TCR[TCNT] field."]
+    V1: [1, "Clear the TCR[TCNT] field."]
+  EOQ:
+    V0: [0, The SPI data is not the last data to transfer.]
+    V1: [1, The SPI data is the last data to transfer.]
+  CTAS:
+    V000: [0, CTAR0]
+    V001: [1, CTAR1]
+  CONT:
+    V0: [0, Return PCSn signals to their inactive state between transfers.]
+    V1: [1, Keep PCSn signals asserted between transfers.]

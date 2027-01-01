@@ -1,0 +1,814 @@
+# SPDX-License-Identifier: BSD-3-Clause
+# Made by tools/import_svd.py. Do not edit: corrections go into patches/.
+_add:
+  MCR:
+    description: Module Control Register
+    addressOffset: 0x0
+    resetValue: 0x10000002
+    resetMask: 0xffffffff
+    fields:
+      SWRST: {description: Software Reset, bitOffset: 0, bitWidth: 1, access: read-write}
+      MDIS: {description: Module Disable, bitOffset: 1, bitWidth: 1, access: read-write}
+      DQSMD: {description: DQS (read strobe) mode, bitOffset: 2, bitWidth: 1, access: read-write}
+      WPOL0: {description: WAIT/RDY polarity for SRAM/NOR, bitOffset: 6, bitWidth: 1, access: read-write}
+      WPOL1: {description: "R/B# polarity for NAND device", bitOffset: 7, bitWidth: 1, access: read-write}
+      CTO: {description: Command Execution timeout cycles, bitOffset: 16, bitWidth: 8, access: read-write}
+      BTO: {description: Bus timeout cycles, bitOffset: 24, bitWidth: 5, access: read-write}
+  IOCR:
+    description: IO MUX Control Register
+    addressOffset: 0x4
+    resetValue: 0x0
+    resetMask: 0xffffffff
+    fields:
+      MUX_A8: {description: SEMC_ADDR08 output selection, bitOffset: 0, bitWidth: 3, access: read-write}
+      MUX_CSX0: {description: SEMC_CSX0 output selection, bitOffset: 3, bitWidth: 3, access: read-write}
+      MUX_CSX1: {description: SEMC_CSX1 output selection, bitOffset: 6, bitWidth: 3, access: read-write}
+      MUX_CSX2: {description: SEMC_CSX2 output selection, bitOffset: 9, bitWidth: 3, access: read-write}
+      MUX_CSX3: {description: SEMC_CSX3 output selection, bitOffset: 12, bitWidth: 3, access: read-write}
+      MUX_RDY: {description: SEMC_RDY function selection, bitOffset: 15, bitWidth: 3, access: read-write}
+      MUX_CLKX0: {description: SEMC_CLKX0 function selection, bitOffset: 24, bitWidth: 1, access: read-write}
+      MUX_CLKX1: {description: SEMC_CLKX1 function selection, bitOffset: 25, bitWidth: 1, access: read-write}
+  BMCR0:
+    description: Bus (AXI) Master Control Register 0
+    addressOffset: 0x8
+    resetValue: 0x0
+    resetMask: 0xffffffff
+    fields:
+      WQOS: {description: Weight of QOS, bitOffset: 0, bitWidth: 4, access: read-write}
+      WAGE: {description: Weight of AGE, bitOffset: 4, bitWidth: 4, access: read-write}
+      WSH: {description: Weight of Slave Hit without read/write switch, bitOffset: 8, bitWidth: 8, access: read-write}
+      WRWS: {description: Weight of slave hit with Read/Write Switch, bitOffset: 16, bitWidth: 8, access: read-write}
+  BMCR1:
+    description: Bus (AXI) Master Control Register 1
+    addressOffset: 0xc
+    resetValue: 0x0
+    resetMask: 0xffffffff
+    fields:
+      WQOS: {description: Weight of QOS, bitOffset: 0, bitWidth: 4, access: read-write}
+      WAGE: {description: Weight of AGE, bitOffset: 4, bitWidth: 4, access: read-write}
+      WPH: {description: Weight of Page Hit, bitOffset: 8, bitWidth: 8, access: read-write}
+      WRWS: {description: Weight of slave hit without Read/Write Switch, bitOffset: 16, bitWidth: 8, access: read-write}
+      WBR: {description: Weight of Bank Rotation, bitOffset: 24, bitWidth: 8, access: read-write}
+  BR[%s]:
+    dim: 9
+    dimIncrement: 0x4
+    description: Base Register n
+    addressOffset: 0x10
+    resetValue: 0x0
+    resetMask: 0xffffffff
+    fields:
+      VLD: {description: Valid, bitOffset: 0, bitWidth: 1, access: read-write}
+      MS: {description: Memory size, bitOffset: 1, bitWidth: 5, access: read-write}
+      BA: {description: Base Address, bitOffset: 12, bitWidth: 20, access: read-write}
+  DLLCR:
+    description: DLL Control Register
+    addressOffset: 0x34
+    resetValue: 0x100
+    resetMask: 0xffffffff
+    fields:
+      DLLEN: {description: DLL calibration enable, bitOffset: 0, bitWidth: 1, access: read-write}
+      DLLRESET: {description: DLL Reset, bitOffset: 1, bitWidth: 1, access: read-write}
+      SLVDLYTARGET: {description: Delay Target for Slave, bitOffset: 3, bitWidth: 4, access: read-write}
+      OVRDEN: {description: Override Enable, bitOffset: 8, bitWidth: 1, access: read-write}
+      OVRDVAL: {description: Override Value, bitOffset: 9, bitWidth: 6, access: read-write}
+  INTEN:
+    description: Interrupt Enable Register
+    addressOffset: 0x38
+    resetValue: 0x0
+    resetMask: 0xffffffff
+    fields:
+      IPCMDDONEEN: {description: IP command done interrupt enable, bitOffset: 0, bitWidth: 1, access: read-write}
+      IPCMDERREN: {description: IP command error interrupt enable, bitOffset: 1, bitWidth: 1, access: read-write}
+      AXICMDERREN: {description: AXI command error interrupt enable, bitOffset: 2, bitWidth: 1, access: read-write}
+      AXIBUSERREN: {description: AXI bus error interrupt enable, bitOffset: 3, bitWidth: 1, access: read-write}
+      NDPAGEENDEN: {description: NAND page end interrupt enable, bitOffset: 4, bitWidth: 1, access: read-write}
+      NDNOPENDEN: {description: NAND no pending AXI access interrupt enable, bitOffset: 5, bitWidth: 1, access: read-write}
+  INTR:
+    description: Interrupt Register
+    addressOffset: 0x3c
+    resetValue: 0x0
+    resetMask: 0xffffffff
+    fields:
+      IPCMDDONE: {description: IP command normal done interrupt, bitOffset: 0, bitWidth: 1, access: read-write, modifiedWriteValues: oneToClear}
+      IPCMDERR: {description: IP command error done interrupt, bitOffset: 1, bitWidth: 1, access: read-write, modifiedWriteValues: oneToClear}
+      AXICMDERR: {description: AXI command error interrupt, bitOffset: 2, bitWidth: 1, access: read-write, modifiedWriteValues: oneToClear}
+      AXIBUSERR: {description: AXI bus error interrupt, bitOffset: 3, bitWidth: 1, access: read-write, modifiedWriteValues: oneToClear}
+      NDPAGEEND: {description: NAND page end interrupt, bitOffset: 4, bitWidth: 1, access: read-write, modifiedWriteValues: oneToClear}
+      NDNOPEND: {description: NAND no pending AXI write transaction interrupt, bitOffset: 5, bitWidth: 1, access: read-write, modifiedWriteValues: oneToClear}
+  SDRAMCR0:
+    description: SDRAM Control Register 0
+    addressOffset: 0x40
+    resetValue: 0xc26
+    resetMask: 0xffffffff
+    fields:
+      PS: {description: Port Size, bitOffset: 0, bitWidth: 1, access: read-write}
+      BL: {description: Burst Length, bitOffset: 4, bitWidth: 3, access: read-write}
+      COL8: {description: Column 8 selection, bitOffset: 7, bitWidth: 1, access: read-write}
+      COL: {description: Column address bit number, bitOffset: 8, bitWidth: 2, access: read-write}
+      CL: {description: CAS Latency, bitOffset: 10, bitWidth: 2, access: read-write}
+      BANK2: {description: "2 Bank selection bit", bitOffset: 14, bitWidth: 1, access: read-write}
+  SDRAMCR1:
+    description: SDRAM Control Register 1
+    addressOffset: 0x44
+    resetValue: 0x994934
+    resetMask: 0xffffffff
+    fields:
+      PRE2ACT: {description: PRECHARGE to ACTIVE/REFRESH command wait time, bitOffset: 0, bitWidth: 4, access: read-write}
+      ACT2RW: {description: ACTIVE to READ/WRITE delay, bitOffset: 4, bitWidth: 4, access: read-write}
+      RFRC: {description: REFRESH recovery time, bitOffset: 8, bitWidth: 5, access: read-write}
+      WRC: {description: WRITE recovery time, bitOffset: 13, bitWidth: 3, access: read-write}
+      CKEOFF: {description: CKE off minimum time, bitOffset: 16, bitWidth: 4, access: read-write}
+      ACT2PRE: {description: ACTIVE to PRECHARGE minimum time, bitOffset: 20, bitWidth: 4, access: read-write}
+  SDRAMCR2:
+    description: SDRAM Control Register 2
+    addressOffset: 0x48
+    resetValue: 0x80000eee
+    resetMask: 0xffffffff
+    fields:
+      SRRC: {description: SELF REFRESH recovery time, bitOffset: 0, bitWidth: 8, access: read-write}
+      REF2REF: {description: REFRESH to REFRESH delay, bitOffset: 8, bitWidth: 8, access: read-write}
+      ACT2ACT: {description: ACTIVE to ACTIVE delay, bitOffset: 16, bitWidth: 8, access: read-write}
+      ITO: {description: SDRAM idle timeout, bitOffset: 24, bitWidth: 8, access: read-write}
+  SDRAMCR3:
+    description: SDRAM Control Register 3
+    addressOffset: 0x4c
+    resetValue: 0x40808000
+    resetMask: 0xffffffff
+    fields:
+      REN: {description: Refresh enable, bitOffset: 0, bitWidth: 1, access: read-write}
+      REBL: {description: Refresh burst length, bitOffset: 1, bitWidth: 3, access: read-write}
+      PRESCALE: {description: Prescaler period, bitOffset: 8, bitWidth: 8, access: read-write}
+      RT: {description: Refresh timer period, bitOffset: 16, bitWidth: 8, access: read-write}
+      UT: {description: Urgent refresh threshold, bitOffset: 24, bitWidth: 8, access: read-write}
+  NANDCR0:
+    description: NAND Control Register 0
+    addressOffset: 0x50
+    resetValue: 0x0
+    resetMask: 0xffffffff
+    fields:
+      PS: {description: Port Size, bitOffset: 0, bitWidth: 1, access: read-write}
+      SYNCEN: {description: Synchronous Mode Enable, bitOffset: 1, bitWidth: 1, access: read-write}
+      BL: {description: Burst Length, bitOffset: 4, bitWidth: 3, access: read-write}
+      EDO: {description: EDO mode enabled, bitOffset: 7, bitWidth: 1, access: read-write}
+      COL: {description: Column address bit number, bitOffset: 8, bitWidth: 3, access: read-write}
+  NANDCR1:
+    description: NAND Control Register 1
+    addressOffset: 0x54
+    resetValue: 0x0
+    resetMask: 0xffffffff
+    fields:
+      CES: {description: "CE# setup time", bitOffset: 0, bitWidth: 4, access: read-write}
+      CEH: {description: "CE# hold time", bitOffset: 4, bitWidth: 4, access: read-write}
+      WEL: {description: "WE# low time", bitOffset: 8, bitWidth: 4, access: read-write}
+      WEH: {description: "WE# high time", bitOffset: 12, bitWidth: 4, access: read-write}
+      REL: {description: "RE# low time", bitOffset: 16, bitWidth: 4, access: read-write}
+      REH: {description: "RE# high time", bitOffset: 20, bitWidth: 4, access: read-write}
+      TA: {description: Turnaround time, bitOffset: 24, bitWidth: 4, access: read-write}
+      CEITV: {description: "CE# interval time", bitOffset: 28, bitWidth: 4, access: read-write}
+  NANDCR2:
+    description: NAND Control Register 2
+    addressOffset: 0x58
+    resetValue: 0x10410
+    resetMask: 0xffffffff
+    fields:
+      TWHR: {description: "WE# high to RE# low time", bitOffset: 0, bitWidth: 6, access: read-write}
+      TRHW: {description: "RE# high to WE# low time", bitOffset: 6, bitWidth: 6, access: read-write}
+      TADL: {description: Address cycle to data loading time, bitOffset: 12, bitWidth: 6, access: read-write}
+      TRR: {description: "Ready to RE# low time", bitOffset: 18, bitWidth: 6, access: read-write}
+      TWB: {description: "WE# high to busy time", bitOffset: 24, bitWidth: 6, access: read-write}
+  NANDCR3:
+    description: NAND Control Register 3
+    addressOffset: 0x5c
+    resetValue: 0x0
+    resetMask: 0xffffffff
+    fields:
+      NDOPT1: {description: NAND option bit 1, bitOffset: 0, bitWidth: 1, access: read-write}
+      NDOPT2: {description: NAND option bit 2, bitOffset: 1, bitWidth: 1, access: read-write}
+      NDOPT3: {description: NAND option bit 3, bitOffset: 2, bitWidth: 1, access: read-write}
+      RDS: {description: Read Data Setup time, bitOffset: 16, bitWidth: 4, access: read-write}
+      RDH: {description: Read Data Hold time, bitOffset: 20, bitWidth: 4, access: read-write}
+      WDS: {description: Write Data Setup time, bitOffset: 24, bitWidth: 4, access: read-write}
+      WDH: {description: Write Data Hold time, bitOffset: 28, bitWidth: 4, access: read-write}
+  NORCR0:
+    description: NOR Control Register 0
+    addressOffset: 0x60
+    resetValue: 0x0
+    resetMask: 0xffffffff
+    fields:
+      PS: {description: Port Size, bitOffset: 0, bitWidth: 1, access: read-write}
+      SYNCEN: {description: Synchronous Mode Enable, bitOffset: 1, bitWidth: 1, access: read-write}
+      BL: {description: Burst Length, bitOffset: 4, bitWidth: 3, access: read-write}
+      AM: {description: Address Mode, bitOffset: 8, bitWidth: 2, access: read-write}
+      ADVP: {description: "ADV# Polarity", bitOffset: 10, bitWidth: 1, access: read-write}
+      ADVH: {description: "ADV# level control during address hold state", bitOffset: 11, bitWidth: 1, access: read-write}
+      COL: {description: Column Address bit width, bitOffset: 12, bitWidth: 4, access: read-write}
+  NORCR1:
+    description: NOR Control Register 1
+    addressOffset: 0x64
+    resetValue: 0x0
+    resetMask: 0xffffffff
+    fields:
+      CES: {description: CE setup time, bitOffset: 0, bitWidth: 4, access: read-write}
+      CEH: {description: CE hold time, bitOffset: 4, bitWidth: 4, access: read-write}
+      AS: {description: Address setup time, bitOffset: 8, bitWidth: 4, access: read-write}
+      AH: {description: Address hold time, bitOffset: 12, bitWidth: 4, access: read-write}
+      WEL: {description: WE low time, bitOffset: 16, bitWidth: 4, access: read-write}
+      WEH: {description: WE high time, bitOffset: 20, bitWidth: 4, access: read-write}
+      REL: {description: RE low time, bitOffset: 24, bitWidth: 4, access: read-write}
+      REH: {description: RE high time, bitOffset: 28, bitWidth: 4, access: read-write}
+  NORCR2:
+    description: NOR Control Register 2
+    addressOffset: 0x68
+    resetValue: 0x0
+    resetMask: 0xffffffff
+    fields:
+      TA: {description: Turnaround time, bitOffset: 8, bitWidth: 4, access: read-write}
+      AWDH: {description: Address to write data hold time, bitOffset: 12, bitWidth: 4, access: read-write}
+      LC: {description: Latency count, bitOffset: 16, bitWidth: 4, access: read-write}
+      RD: {description: Read time, bitOffset: 20, bitWidth: 4, access: read-write}
+      CEITV: {description: "CE# interval time", bitOffset: 24, bitWidth: 4, access: read-write}
+      RDH: {description: Read hold time, bitOffset: 28, bitWidth: 4, access: read-write}
+  NORCR3:
+    description: NOR Control Register 3
+    addressOffset: 0x6c
+    resetValue: 0x0
+    resetMask: 0xffffffff
+    fields:
+      ASSR: {description: Address setup time for SYNC read, bitOffset: 0, bitWidth: 4, access: read-write}
+      AHSR: {description: Address hold time for SYNC read, bitOffset: 4, bitWidth: 4, access: read-write}
+  SRAMCR0:
+    description: SRAM Control Register 0
+    addressOffset: 0x70
+    resetValue: 0x0
+    resetMask: 0xffffffff
+    fields:
+      PS: {description: Port Size, bitOffset: 0, bitWidth: 1, access: read-write}
+      SYNCEN: {description: Synchronous Mode Enable, bitOffset: 1, bitWidth: 1, access: read-write}
+      BL: {description: Burst Length, bitOffset: 4, bitWidth: 3, access: read-write}
+      AM: {description: Address Mode, bitOffset: 8, bitWidth: 2, access: read-write}
+      ADVP: {description: "ADV# polarity", bitOffset: 10, bitWidth: 1, access: read-write}
+      ADVH: {description: "ADV# level control during address hold state", bitOffset: 11, bitWidth: 1, access: read-write}
+      COL: {description: Column Address bit width, bitOffset: 12, bitWidth: 4, access: read-write}
+  SRAMCR1:
+    description: SRAM Control Register 1
+    addressOffset: 0x74
+    resetValue: 0x0
+    resetMask: 0xffffffff
+    fields:
+      CES: {description: CE setup time, bitOffset: 0, bitWidth: 4, access: read-write}
+      CEH: {description: CE hold time, bitOffset: 4, bitWidth: 4, access: read-write}
+      AS: {description: Address setup time, bitOffset: 8, bitWidth: 4, access: read-write}
+      AH: {description: Address hold time, bitOffset: 12, bitWidth: 4, access: read-write}
+      WEL: {description: WE low time, bitOffset: 16, bitWidth: 4, access: read-write}
+      WEH: {description: WE high time, bitOffset: 20, bitWidth: 4, access: read-write}
+      REL: {description: RE low time, bitOffset: 24, bitWidth: 4, access: read-write}
+      REH: {description: RE high time, bitOffset: 28, bitWidth: 4, access: read-write}
+  SRAMCR2:
+    description: SRAM Control Register 2
+    addressOffset: 0x78
+    resetValue: 0x0
+    resetMask: 0xffffffff
+    fields:
+      WDS: {description: Write Data setup time, bitOffset: 0, bitWidth: 4, access: read-write}
+      WDH: {description: Write Data hold time, bitOffset: 4, bitWidth: 4, access: read-write}
+      TA: {description: Turnaround time, bitOffset: 8, bitWidth: 4, access: read-write}
+      AWDH: {description: Address to write data hold time, bitOffset: 12, bitWidth: 4, access: read-write}
+      LC: {description: Latency count, bitOffset: 16, bitWidth: 4, access: read-write}
+      RD: {description: Read time, bitOffset: 20, bitWidth: 4, access: read-write}
+      CEITV: {description: "CE# interval time", bitOffset: 24, bitWidth: 4, access: read-write}
+      RDH: {description: Read hold time, bitOffset: 28, bitWidth: 4, access: read-write}
+  SRAMCR3: {description: SRAM Control Register 3, addressOffset: 0x7c, resetValue: 0x0, resetMask: 0xffffffff}
+  DBICR0:
+    description: DBI-B Control Register 0
+    addressOffset: 0x80
+    resetValue: 0x0
+    resetMask: 0xffffffff
+    fields:
+      PS: {description: Port Size, bitOffset: 0, bitWidth: 1, access: read-write}
+      BL: {description: Burst Length, bitOffset: 4, bitWidth: 3, access: read-write}
+      COL: {description: Column Address bit width, bitOffset: 12, bitWidth: 4, access: read-write}
+  DBICR1:
+    description: DBI-B Control Register 1
+    addressOffset: 0x84
+    resetValue: 0x0
+    resetMask: 0xffffffff
+    fields:
+      CES: {description: CSX Setup Time, bitOffset: 0, bitWidth: 4, access: read-write}
+      CEH: {description: CSX Hold Time, bitOffset: 4, bitWidth: 4, access: read-write}
+      WEL: {description: WRX Low Time, bitOffset: 8, bitWidth: 4, access: read-write}
+      WEH: {description: WRX High Time, bitOffset: 12, bitWidth: 4, access: read-write}
+      REL: {description: "RDX Low Time bit [3:0]", bitOffset: 16, bitWidth: 4, access: read-write}
+      REH: {description: "RDX High Time bit [3:0]", bitOffset: 20, bitWidth: 4, access: read-write}
+      CEITV: {description: CSX interval time, bitOffset: 24, bitWidth: 4, access: read-write}
+      REL2: {description: "RDX Low Time bit [5:4]", bitOffset: 28, bitWidth: 2, access: read-write}
+      REH2: {description: "RDX High Time bit [5:4]", bitOffset: 30, bitWidth: 2, access: read-write}
+  IPCR0:
+    description: IP Command Control Register 0
+    addressOffset: 0x90
+    resetValue: 0x0
+    resetMask: 0xffffffff
+    fields:
+      SA: {description: Slave address, bitOffset: 0, bitWidth: 32, access: read-write}
+  IPCR1:
+    description: IP Command Control Register 1
+    addressOffset: 0x94
+    resetValue: 0x0
+    resetMask: 0xffffffff
+    fields:
+      DATSZ: {description: Data Size in Byte, bitOffset: 0, bitWidth: 3, access: read-write}
+      NAND_EXT_ADDR: {description: NAND Extended Address, bitOffset: 8, bitWidth: 8, access: read-write}
+  IPCR2:
+    description: IP Command Control Register 2
+    addressOffset: 0x98
+    resetValue: 0x0
+    resetMask: 0xffffffff
+    fields:
+      BM0: {description: "Byte Mask for Byte 0 (IPTXDAT bit 7:0)", bitOffset: 0, bitWidth: 1, access: read-write}
+      BM1: {description: "Byte Mask for Byte 1 (IPTXDAT bit 15:8)", bitOffset: 1, bitWidth: 1, access: read-write}
+      BM2: {description: "Byte Mask for Byte 2 (IPTXDAT bit 23:16)", bitOffset: 2, bitWidth: 1, access: read-write}
+      BM3: {description: "Byte Mask for Byte 3 (IPTXDAT bit 31:24)", bitOffset: 3, bitWidth: 1, access: read-write}
+  IPCMD:
+    description: IP Command Register
+    addressOffset: 0x9c
+    resetValue: 0x0
+    resetMask: 0xffffffff
+    fields:
+      CMD: {description: "SDRAM Commands: 0x8: Read 0x9: Write 0xA: Mode Register Set 0xB: Active 0xC: Auto Refresh 0xD: Self Refresh 0xE: Precharge 0xF: Precharge All Others: Reserved Self Refresh is sent to all SDRAM devices because they share the same SEMC_CLK pin", bitOffset: 0, bitWidth: 16, access: read-write}
+      KEY: {description: This field should be written with 0xA55A when trigging an IP command for all device types, bitOffset: 16, bitWidth: 16, access: write-only}
+  IPTXDAT:
+    description: TX DATA Register
+    addressOffset: 0xa0
+    resetValue: 0x0
+    resetMask: 0xffffffff
+    fields:
+      DAT: {description: Data value to use for an IP write command, bitOffset: 0, bitWidth: 32, access: read-write}
+  IPRXDAT:
+    description: RX DATA Register
+    addressOffset: 0xb0
+    access: read-only
+    resetValue: 0x0
+    resetMask: 0xffffffff
+    fields:
+      DAT: {description: Data returned by device for an IP read command., bitOffset: 0, bitWidth: 32, access: read-only}
+  STS0:
+    description: Status Register 0
+    addressOffset: 0xc0
+    access: read-only
+    resetValue: 0x1
+    resetMask: 0xffffffff
+    fields:
+      IDLE: {description: Indicating whether the SEMC is in idle state., bitOffset: 0, bitWidth: 1, access: read-only}
+      NARDY: {description: "Indicating NAND device Ready/WAIT# pin level.", bitOffset: 1, bitWidth: 1, access: read-only}
+  STS1: {description: Status Register 1, addressOffset: 0xc4, access: read-only, resetValue: 0x0, resetMask: 0xffffffff}
+  STS2:
+    description: Status Register 2
+    addressOffset: 0xc8
+    access: read-only
+    resetValue: 0x0
+    resetMask: 0xffffffff
+    fields:
+      NDWRPEND: {description: This field indicating whether there is pending AXI command (write) to NAND device., bitOffset: 3, bitWidth: 1, access: read-only}
+  STS3: {description: Status Register 3, addressOffset: 0xcc, access: read-only, resetValue: 0x0, resetMask: 0xffffffff}
+  STS4: {description: Status Register 4, addressOffset: 0xd0, access: read-only, resetValue: 0x0, resetMask: 0xffffffff}
+  STS5: {description: Status Register 5, addressOffset: 0xd4, access: read-only, resetValue: 0x0, resetMask: 0xffffffff}
+  STS6: {description: Status Register 6, addressOffset: 0xd8, access: read-only, resetValue: 0x0, resetMask: 0xffffffff}
+  STS7: {description: Status Register 7, addressOffset: 0xdc, access: read-only, resetValue: 0x0, resetMask: 0xffffffff}
+  STS8: {description: Status Register 8, addressOffset: 0xe0, access: read-only, resetValue: 0x0, resetMask: 0xffffffff}
+  STS9: {description: Status Register 9, addressOffset: 0xe4, access: read-only, resetValue: 0x0, resetMask: 0xffffffff}
+  STS10: {description: Status Register 10, addressOffset: 0xe8, access: read-only, resetValue: 0x0, resetMask: 0xffffffff}
+  STS11: {description: Status Register 11, addressOffset: 0xec, access: read-only, resetValue: 0x0, resetMask: 0xffffffff}
+  STS12:
+    description: Status Register 12
+    addressOffset: 0xf0
+    access: read-only
+    resetValue: 0x0
+    resetMask: 0xffffffff
+    fields:
+      NDADDR: {description: This field indicating the last write address (AXI command) to NAND device (without base address in SEMC_BR4)., bitOffset: 0, bitWidth: 32, access: read-only}
+  STS13:
+    description: Status Register 13
+    addressOffset: 0xf4
+    access: read-only
+    resetValue: 0x100
+    resetMask: 0xffffffff
+    fields:
+      SLVLOCK: {description: Sample clock slave delay line locked., bitOffset: 0, bitWidth: 1, access: read-only}
+      REFLOCK: {description: Sample clock reference delay line locked., bitOffset: 1, bitWidth: 1, access: read-only}
+      SLVSEL: {description: Sample clock slave delay line delay cell number selection., bitOffset: 2, bitWidth: 6, access: read-only}
+      REFSEL: {description: Sample clock reference delay line delay cell number selection., bitOffset: 8, bitWidth: 6, access: read-only}
+  STS14: {description: Status Register 14, addressOffset: 0xf8, access: read-only, resetValue: 0x0, resetMask: 0xffffffff}
+  STS15: {description: Status Register 15, addressOffset: 0xfc, access: read-only, resetValue: 0x0, resetMask: 0xffffffff}
+MCR:
+  SWRST:
+    SWRST_0: [0, No reset]
+    SWRST_1: [1, Reset]
+  MDIS:
+    MDIS_0: [0, Module enabled]
+    MDIS_1: [1, Module disabled]
+  DQSMD:
+    DQSMD_0: [0, Dummy read strobe loopbacked internally]
+    DQSMD_1: [1, Dummy read strobe loopbacked from DQS pad]
+  WPOL0:
+    WPOL0_0: [0, WAIT/RDY polarity is not changed.]
+    WPOL0_1: [1, WAIT/RDY polarity is inverted.]
+  WPOL1:
+    WPOL1_0: [0, "R/B# polarity is not changed."]
+    WPOL1_1: [1, "R/B# polarity is inverted."]
+  BTO:
+    BTO_0: [0, "255*1"]
+    BTO_1: [1, "255*2"]
+    BTO_31: [31, "255*231"]
+IOCR:
+  MUX_A8:
+    MUX_A8_0: [0, SDRAM Address bit 8 (A8) or NOR/SRAM Address bit 24 (A24) in ADMUX 16bit mode]
+    MUX_A8_1: [1, "NAND CE#"]
+    MUX_A8_2: [2, "NOR CE#"]
+    MUX_A8_3: [3, "SRAM CE#"]
+    MUX_A8_4: [4, DBI CSX]
+    MUX_A8_5: [5, SDRAM Address bit 8 (A8) or NOR/SRAM Address bit 24 (A24) in ADMUX 16bit mode]
+    MUX_A8_6: [6, SDRAM Address bit 8 (A8) or NOR/SRAM Address bit 24 (A24) in ADMUX 16bit mode]
+    MUX_A8_7: [7, SDRAM Address bit 8 (A8) or NOR/SRAM Address bit 24 (A24) in ADMUX 16bit mode]
+  MUX_CSX0:
+    MUX_CSX0_1: [1, SDRAM CS1]
+    MUX_CSX0_2: [2, SDRAM CS2]
+    MUX_CSX0_3: [3, SDRAM CS3]
+    MUX_CSX0_4: [4, "NAND CE#"]
+    MUX_CSX0_5: [5, "NOR CE#"]
+    MUX_CSX0_6: [6, "SRAM CE#"]
+    MUX_CSX0_7: [7, DBI CSX]
+  MUX_CSX1:
+    MUX_CSX1_1: [1, SDRAM CS1]
+    MUX_CSX1_2: [2, SDRAM CS2]
+    MUX_CSX1_3: [3, SDRAM CS3]
+    MUX_CSX1_4: [4, "NAND CE#"]
+    MUX_CSX1_5: [5, "NOR CE#"]
+    MUX_CSX1_6: [6, "SRAM CE#"]
+    MUX_CSX1_7: [7, DBI CSX]
+  MUX_CSX2:
+    MUX_CSX2_1: [1, SDRAM CS1]
+    MUX_CSX2_2: [2, SDRAM CS2]
+    MUX_CSX2_3: [3, SDRAM CS3]
+    MUX_CSX2_4: [4, "NAND CE#"]
+    MUX_CSX2_5: [5, "NOR CE#"]
+    MUX_CSX2_6: [6, "SRAM CE#"]
+    MUX_CSX2_7: [7, DBI CSX]
+  MUX_CSX3:
+    MUX_CSX3_1: [1, SDRAM CS1]
+    MUX_CSX3_2: [2, SDRAM CS2]
+    MUX_CSX3_3: [3, SDRAM CS3]
+    MUX_CSX3_4: [4, "NAND CE#"]
+    MUX_CSX3_5: [5, "NOR CE#"]
+    MUX_CSX3_6: [6, "SRAM CE#"]
+    MUX_CSX3_7: [7, DBI CSX]
+  MUX_RDY:
+    MUX_RDY_0: [0, "NAND R/B# input"]
+    MUX_RDY_1: [1, SDRAM CS1]
+    MUX_RDY_2: [2, SDRAM CS2]
+    MUX_RDY_3: [3, SDRAM CS3]
+    MUX_RDY_4: [4, "NOR CE#"]
+    MUX_RDY_5: [5, "SRAM CE#"]
+    MUX_RDY_6: [6, DBI CSX]
+  MUX_CLKX0:
+    MUX_CLKX0_0: [0, NOR clock]
+    MUX_CLKX0_1: [1, SRAM clock]
+  MUX_CLKX1:
+    MUX_CLKX1_0: [0, NOR clock]
+    MUX_CLKX1_1: [1, SRAM clock]
+"BR[[]%s]":
+  VLD:
+    VLD_0: [0, "The memory is invalid, can not be accessed."]
+    VLD_1: [1, "The memory is valid, can be accessed."]
+  MS:
+    MS_0: [0, "4KB"]
+    MS_1: [1, "8KB"]
+    MS_2: [2, "16KB"]
+    MS_3: [3, "32KB"]
+    MS_4: [4, "64KB"]
+    MS_5: [5, "128KB"]
+    MS_6: [6, "256KB"]
+    MS_7: [7, "512KB"]
+    MS_8: [8, "1MB"]
+    MS_9: [9, "2MB"]
+    MS_10: [10, "4MB"]
+    MS_11: [11, "8MB"]
+    MS_12: [12, "16MB"]
+    MS_13: [13, "32MB"]
+    MS_14: [14, "64MB"]
+    MS_15: [15, "128MB"]
+    MS_16: [16, "256MB"]
+    MS_17: [17, "512MB"]
+    MS_18: [18, "1GB"]
+    MS_19: [19, "2GB"]
+    MS_20: [20, "4GB"]
+    MS_21: [21, "4GB"]
+    MS_22: [22, "4GB"]
+    MS_23: [23, "4GB"]
+    MS_24: [24, "4GB"]
+    MS_25: [25, "4GB"]
+    MS_26: [26, "4GB"]
+    MS_27: [27, "4GB"]
+    MS_28: [28, "4GB"]
+    MS_29: [29, "4GB"]
+    MS_30: [30, "4GB"]
+    MS_31: [31, "4GB"]
+DLLCR:
+  DLLEN:
+    DLLEN_0: [0, DLL calibration is disabled.]
+    DLLEN_1: [1, DLL calibration is enabled.]
+  DLLRESET:
+    DLLRESET_0: [0, DLL is not reset.]
+    DLLRESET_1: [1, DLL is reset.]
+  OVRDEN:
+    OVRDEN_0: [0, The delay cell number is not overridden.]
+    OVRDEN_1: [1, The delay cell number is overridden.]
+INTEN:
+  IPCMDDONEEN:
+    IPCMDDONEEN_0: [0, Interrupt is disabled]
+    IPCMDDONEEN_1: [1, Interrupt is enabled]
+  IPCMDERREN:
+    IPCMDERREN_0: [0, Interrupt is disabled]
+    IPCMDERREN_1: [1, Interrupt is enabled]
+  AXICMDERREN:
+    AXICMDERREN_0: [0, Interrupt is disabled]
+    AXICMDERREN_1: [1, Interrupt is enabled]
+  AXIBUSERREN:
+    AXIBUSERREN_0: [0, Interrupt is disabled]
+    AXIBUSERREN_1: [1, Interrupt is enabled]
+  NDPAGEENDEN:
+    NDPAGEENDEN_0: [0, Interrupt is disabled]
+    NDPAGEENDEN_1: [1, Interrupt is enabled]
+  NDNOPENDEN:
+    NDNOPENDEN_0: [0, Interrupt is disabled]
+    NDNOPENDEN_1: [1, Interrupt is enabled]
+INTR:
+  IPCMDDONE:
+    IPCMDDONE_0: [0, IP command is not done.]
+    IPCMDDONE_1: [1, IP command is done.]
+  IPCMDERR:
+    IPCMDERR_0: [0, No IP command error.]
+    IPCMDERR_1: [1, IP command error occurs.]
+  AXICMDERR:
+    AXICMDERR_0: [0, No AXI command error.]
+    AXICMDERR_1: [1, AXI command error occurs.]
+  AXIBUSERR:
+    AXIBUSERR_0: [0, No AXI bus error.]
+    AXIBUSERR_1: [1, AXI bus error occurs.]
+  NDPAGEEND:
+    NDPAGEEND_0: [0, The last address of main space in the NAND is not written by AXI command.]
+    NDPAGEEND_1: [1, The last address of main space in the NAND is written by AXI command.]
+  NDNOPEND:
+    NDNOPEND_0: [0, At least one NAND AXI write transaction is pending or no NAND write transaction is sent to the queue.]
+    NDNOPEND_1: [1, All NAND AXI write pending transactions are finished.]
+SDRAMCR0:
+  PS:
+    PS_0: [0, "8bit"]
+    PS_1: [1, "16bit"]
+  BL:
+    BL_0: [0, "1"]
+    BL_1: [1, "2"]
+    BL_2: [2, "4"]
+    BL_3: [3, "8"]
+    BL_4: [4, "8"]
+    BL_5: [5, "8"]
+    BL_6: [6, "8"]
+    BL_7: [7, "8"]
+  COL8:
+    COL8_0: [0, Column address bit number is decided by COL field.]
+    COL8_1: [1, Column address bit number is 8. COL field is ignored.]
+  COL:
+    COL_0: [0, "12"]
+    COL_1: [1, "11"]
+    COL_2: [2, "10"]
+    COL_3: [3, "9"]
+  CL:
+    CL_0: [0, "1"]
+    CL_1: [1, "1"]
+    CL_2: [2, "2"]
+    CL_3: [3, "3"]
+  BANK2:
+    BANK2_0: [0, SDRAM device has 4 banks.]
+    BANK2_1: [1, SDRAM device has 2 banks.]
+SDRAMCR2:
+  ITO:
+    ITO_0: [0, "IDLE timeout period is 256*Prescale period."]
+    ITO_1: [1, "IDLE timeout period is ITO*Prescale period."]
+    ITO_2: [2, "IDLE timeout period is ITO*Prescale period."]
+    ITO_3: [3, "IDLE timeout period is ITO*Prescale period."]
+    ITO_4: [4, "IDLE timeout period is ITO*Prescale period."]
+    ITO_5: [5, "IDLE timeout period is ITO*Prescale period."]
+    ITO_6: [6, "IDLE timeout period is ITO*Prescale period."]
+    ITO_7: [7, "IDLE timeout period is ITO*Prescale period."]
+    ITO_8: [8, "IDLE timeout period is ITO*Prescale period."]
+    ITO_9: [9, "IDLE timeout period is ITO*Prescale period."]
+    ITO_10: [10, "IDLE timeout period is ITO*Prescale period."]
+    ITO_250: [250, "IDLE timeout period is ITO*Prescale period."]
+    ITO_251: [251, "IDLE timeout period is ITO*Prescale period."]
+    ITO_252: [252, "IDLE timeout period is ITO*Prescale period."]
+    ITO_253: [253, "IDLE timeout period is ITO*Prescale period."]
+    ITO_254: [254, "IDLE timeout period is ITO*Prescale period."]
+    ITO_255: [255, "IDLE timeout period is ITO*Prescale period."]
+SDRAMCR3:
+  REN:
+    REN_0: [0, The SEMC does not send AUTO REFRESH command automatically]
+    REN_1: [1, The SEMC sends AUTO REFRESH command automatically]
+  REBL:
+    REBL_0: [0, "1"]
+    REBL_1: [1, "2"]
+    REBL_2: [2, "3"]
+    REBL_3: [3, "4"]
+    REBL_4: [4, "5"]
+    REBL_5: [5, "6"]
+    REBL_6: [6, "7"]
+    REBL_7: [7, "8"]
+  PRESCALE:
+    PRESCALE_0: [0, "(256*16+1) clock cycles"]
+    PRESCALE_1: [1, "(PRESCALE*16+1) clock cycles"]
+    PRESCALE_2: [2, "(PRESCALE*16+1) clock cycles"]
+    PRESCALE_3: [3, "(PRESCALE*16+1) clock cycles"]
+    PRESCALE_4: [4, "(PRESCALE*16+1) clock cycles"]
+    PRESCALE_5: [5, "(PRESCALE*16+1) clock cycles"]
+    PRESCALE_6: [6, "(PRESCALE*16+1) clock cycles"]
+    PRESCALE_7: [7, "(PRESCALE*16+1) clock cycles"]
+    PRESCALE_8: [8, "(PRESCALE*16+1) clock cycles"]
+    PRESCALE_9: [9, "(PRESCALE*16+1) clock cycles"]
+    PRESCALE_10: [10, "(PRESCALE*16+1) clock cycles"]
+    PRESCALE_250: [250, "(PRESCALE*16+1) clock cycles"]
+    PRESCALE_251: [251, "(PRESCALE*16+1) clock cycles"]
+    PRESCALE_252: [252, "(PRESCALE*16+1) clock cycles"]
+    PRESCALE_253: [253, "(PRESCALE*16+1) clock cycles"]
+    PRESCALE_254: [254, "(PRESCALE*16+1) clock cycles"]
+    PRESCALE_255: [255, "(PRESCALE*16+1) clock cycles"]
+  RT:
+    RT_0: [0, "(256+1)*(Prescaler period)"]
+    RT_1: [1, "(RT+1)*(Prescaler period)"]
+    RT_2: [2, "(RT+1)*(Prescaler period)"]
+    RT_3: [3, "(RT+1)*(Prescaler period)"]
+    RT_4: [4, "(RT+1)*(Prescaler period)"]
+    RT_5: [5, "(RT+1)*(Prescaler period)"]
+    RT_6: [6, "(RT+1)*(Prescaler period)"]
+    RT_7: [7, "(RT+1)*(Prescaler period)"]
+    RT_8: [8, "(RT+1)*(Prescaler period)"]
+    RT_9: [9, "(RT+1)*(Prescaler period)"]
+    RT_10: [10, "(RT+1)*(Prescaler period)"]
+    RT_250: [250, "(RT+1)*(Prescaler period)"]
+    RT_251: [251, "(RT+1)*(Prescaler period)"]
+    RT_252: [252, "(RT+1)*(Prescaler period)"]
+    RT_253: [253, "(RT+1)*(Prescaler period)"]
+    RT_254: [254, "(RT+1)*(Prescaler period)"]
+    RT_255: [255, "(RT+1)*(Prescaler period)"]
+  UT:
+    UT_0: [0, "256*(Prescaler period)"]
+    UT_1: [1, "UT*(Prescaler period)"]
+    UT_2: [2, "UT*(Prescaler period)"]
+    UT_3: [3, "UT*(Prescaler period)"]
+    UT_4: [4, "UT*(Prescaler period)"]
+    UT_5: [5, "UT*(Prescaler period)"]
+    UT_6: [6, "UT*(Prescaler period)"]
+    UT_7: [7, "UT*(Prescaler period)"]
+    UT_8: [8, "UT*(Prescaler period)"]
+    UT_9: [9, "UT*(Prescaler period)"]
+    UT_10: [10, "UT*(Prescaler period)"]
+    UT_250: [250, "UT*(Prescaler period)"]
+    UT_251: [251, "UT*(Prescaler period)"]
+    UT_252: [252, "UT*(Prescaler period)"]
+    UT_253: [253, "UT*(Prescaler period)"]
+    UT_254: [254, "UT*(Prescaler period)"]
+    UT_255: [255, "UT*(Prescaler period)"]
+NANDCR0:
+  PS:
+    PS_0: [0, "8bit"]
+    PS_1: [1, "16bit"]
+  SYNCEN:
+    SYNCEN_0: [0, Asynchronous mode is enabled.]
+    SYNCEN_1: [1, Synchronous mode is enabled.]
+  BL:
+    BL_0: [0, "1"]
+    BL_1: [1, "2"]
+    BL_2: [2, "4"]
+    BL_3: [3, "8"]
+    BL_4: [4, "16"]
+    BL_5: [5, "32"]
+    BL_6: [6, "64"]
+    BL_7: [7, "64"]
+  EDO:
+    EDO_0: [0, EDO mode disabled]
+    EDO_1: [1, EDO mode enabled]
+  COL:
+    COL_0: [0, "16"]
+    COL_1: [1, "15"]
+    COL_2: [2, "14"]
+    COL_3: [3, "13"]
+    COL_4: [4, "12"]
+    COL_5: [5, "11"]
+    COL_6: [6, "10"]
+    COL_7: [7, "9"]
+"NORCR0,SRAMCR0":
+  PS:
+    PS_0: [0, "8bit"]
+    PS_1: [1, "16bit"]
+  SYNCEN:
+    SYNCEN_0: [0, Asynchronous mode is enabled.]
+    SYNCEN_1: [1, Synchronous mode is enabled. Only fixed latency mode is supported.]
+  BL:
+    BL_0: [0, "1"]
+    BL_1: [1, "2"]
+    BL_2: [2, "4"]
+    BL_3: [3, "8"]
+    BL_4: [4, "16"]
+    BL_5: [5, "32"]
+    BL_6: [6, "64"]
+    BL_7: [7, "64"]
+  AM:
+    AM_0: [0, Address/Data MUX mode (ADMUX)]
+    AM_1: [1, Advanced Address/Data MUX mode (AADM)]
+  ADVP:
+    ADVP_0: [0, "ADV# is active low."]
+    ADVP_1: [1, "ADV# is active high."]
+  ADVH:
+    ADVH_0: [0, "ADV# is high during address hold state."]
+    ADVH_1: [1, "ADV# is low during address hold state."]
+  COL:
+    COL_0: [0, "12 Bits"]
+    COL_1: [1, "11 Bits"]
+    COL_2: [2, "10 Bits"]
+    COL_3: [3, "9 Bits"]
+    COL_4: [4, "8 Bits"]
+    COL_5: [5, "7 Bits"]
+    COL_6: [6, "6 Bits"]
+    COL_7: [7, "5 Bits"]
+    COL_8: [8, "4 Bits"]
+    COL_9: [9, "3 Bits"]
+    COL_10: [10, "2 Bits"]
+    COL_11: [11, "12 Bits"]
+    COL_12: [12, "12 Bits"]
+    COL_13: [13, "12 Bits"]
+    COL_14: [14, "12 Bits"]
+    COL_15: [15, "12 Bits"]
+DBICR0:
+  PS:
+    PS_0: [0, "8bit"]
+    PS_1: [1, "16bit"]
+  BL:
+    BL_0: [0, "1"]
+    BL_1: [1, "2"]
+    BL_2: [2, "4"]
+    BL_3: [3, "8"]
+    BL_4: [4, "16"]
+    BL_5: [5, "32"]
+    BL_6: [6, "64"]
+    BL_7: [7, "64"]
+  COL:
+    COL_0: [0, "12 Bits"]
+    COL_1: [1, "11 Bits"]
+    COL_2: [2, "10 Bits"]
+    COL_3: [3, "9 Bits"]
+    COL_4: [4, "8 Bits"]
+    COL_5: [5, "7 Bits"]
+    COL_6: [6, "6 Bits"]
+    COL_7: [7, "5 Bits"]
+    COL_8: [8, "4 Bits"]
+    COL_9: [9, "3 Bits"]
+    COL_10: [10, "2 Bits"]
+    COL_11: [11, "12 Bits"]
+    COL_12: [12, "12 Bits"]
+    COL_13: [13, "12 Bits"]
+    COL_14: [14, "12 Bits"]
+    COL_15: [15, "12 Bits"]
+IPCR1:
+  DATSZ:
+    DATSZ_0: [0, "4"]
+    DATSZ_1: [1, "1"]
+    DATSZ_2: [2, "2"]
+    DATSZ_3: [3, "3"]
+    DATSZ_4: [4, "4"]
+    DATSZ_5: [5, "4"]
+    DATSZ_6: [6, "4"]
+    DATSZ_7: [7, "4"]
+IPCR2:
+  BM0:
+    BM0_0: [0, Byte is unmasked]
+    BM0_1: [1, Byte is masked]
+  BM1:
+    BM1_0: [0, Byte is unmasked]
+    BM1_1: [1, Byte is masked]
+  BM2:
+    BM2_0: [0, Byte is unmasked]
+    BM2_1: [1, Byte is masked]
+  BM3:
+    BM3_0: [0, Byte is unmasked]
+    BM3_1: [1, Byte is masked]
+STS0:
+  NARDY:
+    NARDY_0: [0, NAND device is not ready]
+    NARDY_1: [1, NAND device is ready]
+STS2:
+  NDWRPEND:
+    NDWRPEND_0: [0, No pending]
+    NDWRPEND_1: [1, Pending]
+STS13:
+  SLVLOCK:
+    SLVLOCK_0: [0, Slave delay line is not locked.]
+    SLVLOCK_1: [1, Slave delay line is locked.]
+  REFLOCK:
+    REFLOCK_0: [0, Reference delay line is not locked.]
+    REFLOCK_1: [1, Reference delay line is locked.]

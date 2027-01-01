@@ -1,0 +1,76 @@
+# SPDX-License-Identifier: BSD-3-Clause
+# Made by tools/import_svd.py. Do not edit: corrections go into patches/.
+_add:
+  KPCR:
+    description: Keypad Control Register
+    addressOffset: 0x0
+    size: 16
+    resetValue: 0x0
+    resetMask: 0xffff
+    fields:
+      KRE: {description: KRE, bitOffset: 0, bitWidth: 8, access: read-write}
+      KCO: {description: KCO, bitOffset: 8, bitWidth: 8, access: read-write}
+  KPSR:
+    description: Keypad Status Register
+    addressOffset: 0x2
+    size: 16
+    resetValue: 0x2
+    resetMask: 0xffff
+    fields:
+      KPKD: {description: KPKD, bitOffset: 0, bitWidth: 1, access: read-write, modifiedWriteValues: oneToClear}
+      KPKR: {description: KPKR, bitOffset: 1, bitWidth: 1, access: read-write, modifiedWriteValues: oneToClear}
+      KDSC: {description: KDSC, bitOffset: 2, bitWidth: 1, access: read-write}
+      KRSS: {description: KRSS, bitOffset: 3, bitWidth: 1, access: read-write}
+      KDIE: {description: KDIE, bitOffset: 8, bitWidth: 1, access: read-write}
+      KRIE: {description: KRIE, bitOffset: 9, bitWidth: 1, access: read-write}
+  KDDR:
+    description: Keypad Data Direction Register
+    addressOffset: 0x4
+    size: 16
+    resetValue: 0x0
+    resetMask: 0xffff
+    fields:
+      KRDD: {description: KRDD, bitOffset: 0, bitWidth: 8, access: read-write}
+      KCDD: {description: KCDD, bitOffset: 8, bitWidth: 8, access: read-write}
+  KPDR:
+    description: Keypad Data Register
+    addressOffset: 0x6
+    size: 16
+    resetValue: 0x0
+    resetMask: 0xffff
+    fields:
+      KRD: {description: KRD, bitOffset: 0, bitWidth: 8, access: read-write}
+      KCD: {description: KCD, bitOffset: 8, bitWidth: 8, access: read-write}
+KPCR:
+  KRE:
+    KRE_0: [0, Row is not included in the keypad key press detect.]
+    KRE_1: [1, Row is included in the keypad key press detect.]
+  KCO:
+    TOTEM_POLE: [0, Column strobe output is totem pole drive.]
+    OPEN_DRAIN: [1, Column strobe output is open drain.]
+KPSR:
+  KPKD:
+    KPKD_0: [0, No key presses detected]
+    KPKD_1: [1, A key has been depressed]
+  KPKR:
+    KPKR_0: [0, No key release detected]
+    KPKR_1: [1, All keys have been released]
+  KDSC:
+    KDSC_0: [0, No effect]
+    KDSC_1: [1, Set bits that clear the keypad depress synchronizer chain]
+  KRSS:
+    KRSS_0: [0, No effect]
+    KRSS_1: [1, Set bits which sets keypad release synchronizer chain]
+  KDIE:
+    KDIE_0: [0, No interrupt request is generated when KPKD is set.]
+    KDIE_1: [1, An interrupt request is generated when KPKD is set.]
+  KRIE:
+    KRIE_0: [0, No interrupt request is generated when KPKR is set.]
+    KRIE_1: [1, An interrupt request is generated when KPKR is set.]
+KDDR:
+  KRDD:
+    INPUT: [0, ROWn pin configured as an input.]
+    OUTPUT: [1, ROWn pin configured as an output.]
+  KCDD:
+    INPUT: [0, COLn pin is configured as an input.]
+    OUTPUT: [1, COLn pin is configured as an output.]

@@ -1,0 +1,32 @@
+# SPDX-License-Identifier: BSD-3-Clause
+# Made by tools/import_svd.py. Do not edit: corrections go into patches/.
+_add:
+  C2:
+    description: I2C Control Register 2
+    addressOffset: 0x5
+    size: 8
+    resetValue: 0x0
+    resetMask: 0xff
+    fields:
+      AD: {description: Slave Address, bitOffset: 0, bitWidth: 3, access: read-write}
+      RMEN: {description: Range Address Matching Enable, bitOffset: 3, bitWidth: 1, access: read-write}
+      SBRC: {description: Slave Baud Rate Control, bitOffset: 4, bitWidth: 1, access: read-write}
+      HDRS: {description: High Drive Select, bitOffset: 5, bitWidth: 1, access: read-write}
+      ADEXT: {description: Address Extension, bitOffset: 6, bitWidth: 1, access: read-write}
+      GCAEN: {description: General Call Address Enable, bitOffset: 7, bitWidth: 1, access: read-write}
+C2:
+  RMEN:
+    V0: [0, Range mode disabled. No address match occurs for an address within the range of values of the A1 and RA registers.]
+    V1: [1, Range mode enabled. Address matching occurs when a slave receives an address within the range of values of the A1 and RA registers.]
+  SBRC:
+    V0: [0, The slave baud rate follows the master baud rate and clock stretching may occur]
+    V1: [1, Slave baud rate is independent of the master baud rate]
+  HDRS:
+    V0: [0, Normal drive mode]
+    V1: [1, High drive mode]
+  ADEXT:
+    V0: [0, "7-bit address scheme"]
+    V1: [1, "10-bit address scheme"]
+  GCAEN:
+    V0: [0, Disabled]
+    V1: [1, Enabled]

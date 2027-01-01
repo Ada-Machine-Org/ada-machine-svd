@@ -1,0 +1,73 @@
+# SPDX-License-Identifier: BSD-3-Clause
+# Made by tools/import_svd.py. Do not edit: corrections go into patches/.
+_add:
+  C2:
+    description: MCG Control 2 Register
+    addressOffset: 0x1
+    size: 8
+    resetValue: 0x80
+    resetMask: 0xff
+    fields:
+      IRCS: {description: Internal Reference Clock Select, bitOffset: 0, bitWidth: 1, access: read-write}
+      LP: {description: Low Power Select, bitOffset: 1, bitWidth: 1, access: read-write}
+      EREFS: {description: External Reference Select, bitOffset: 2, bitWidth: 1, access: read-write}
+      HGO: {description: High Gain Oscillator Select, bitOffset: 3, bitWidth: 1, access: read-write}
+      RANGE: {description: Frequency Range Select, bitOffset: 4, bitWidth: 2, access: read-write}
+      FCFTRIM: {description: Fast Internal Reference Clock Fine Trim, bitOffset: 6, bitWidth: 1, access: read-write}
+      LOCRE0: {description: Loss of Clock Reset Enable, bitOffset: 7, bitWidth: 1, access: read-write}
+  C7:
+    description: MCG Control 7 Register
+    addressOffset: 0xc
+    size: 8
+    resetValue: 0x0
+    resetMask: 0xff
+    fields:
+      OSCSEL: {description: MCG OSC Clock Select, bitOffset: 0, bitWidth: 2, access: read-write}
+  C8:
+    description: MCG Control 8 Register
+    addressOffset: 0xd
+    size: 8
+    resetValue: 0x80
+    resetMask: 0xff
+    fields:
+      LOCS1: {description: RTC Loss of Clock Status, bitOffset: 0, bitWidth: 1, access: read-write}
+      CME1: {description: Clock Monitor Enable1, bitOffset: 5, bitWidth: 1, access: read-write}
+      LOLRE: {description: PLL Loss of Lock Reset Enable, bitOffset: 6, bitWidth: 1, access: read-write}
+      LOCRE1: {description: Loss of Clock Reset Enable, bitOffset: 7, bitWidth: 1, access: read-write}
+C2:
+  IRCS:
+    V0: [0, Slow internal reference clock selected.]
+    V1: [1, Fast internal reference clock selected.]
+  LP:
+    V0: [0, FLL or PLL is not disabled in bypass modes.]
+    V1: [1, FLL or PLL is disabled in bypass modes (lower power)]
+  EREFS:
+    V0: [0, External reference clock requested.]
+    V1: [1, Oscillator requested.]
+  HGO:
+    V0: [0, Configure crystal oscillator for low-power operation.]
+    V1: [1, Configure crystal oscillator for high-gain operation.]
+  RANGE:
+    V00: [0, "Encoding 0 - Low frequency range selected for the crystal oscillator ."]
+    V01: [1, "Encoding 1 - High frequency range selected for the crystal oscillator ."]
+  LOCRE0:
+    V0: [0, Interrupt request is generated on a loss of OSC0 external reference clock.]
+    V1: [1, Generate a reset request on a loss of OSC0 external reference clock.]
+C7:
+  OSCSEL:
+    V00: [0, Selects Oscillator (OSCCLK0).]
+    V01: [1, Selects 32 kHz RTC Oscillator.]
+    V10: [2, Selects Oscillator (OSCCLK1).]
+C8:
+  LOCS1:
+    V0: [0, Loss of RTC has not occur.]
+    V1: [1, Loss of RTC has occur]
+  CME1:
+    V0: [0, External clock monitor is disabled for RTC clock.]
+    V1: [1, External clock monitor is enabled for RTC clock.]
+  LOLRE:
+    V0: [0, Interrupt request is generated on a PLL loss of lock indication. The PLL loss of lock interrupt enable bit must also be set to generate the interrupt request.]
+    V1: [1, Generate a reset request on a PLL loss of lock indication.]
+  LOCRE1:
+    V0: [0, Interrupt request is generated on a loss of RTC external reference clock.]
+    V1: [1, Generate a reset request on a loss of RTC external reference clock]

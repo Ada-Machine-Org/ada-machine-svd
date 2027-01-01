@@ -1,0 +1,249 @@
+# SPDX-License-Identifier: BSD-3-Clause
+# Made by tools/import_svd.py. Do not edit: corrections go into patches/.
+_add:
+  BASIC_SETTING:
+    description: Basic Setting
+    addressOffset: 0x0
+    resetValue: 0x0
+    resetMask: 0xffffffff
+    fields:
+      AUTO_MEASURE: {description: Auto Measure, bitOffset: 0, bitWidth: 1, access: read-write}
+      WIRE_4_5: {description: "4/5 Wire detection", bitOffset: 4, bitWidth: 1, access: read-write}
+      MEASURE_DELAY_TIME: {description: Measure Delay Time, bitOffset: 8, bitWidth: 24, access: read-write}
+  PRE_CHARGE_TIME:
+    description: Pre-charge Time
+    addressOffset: 0x10
+    resetValue: 0x0
+    resetMask: 0xffffffff
+    fields:
+      PRE_CHARGE_TIME: {description: "Before detection, the top screen needs some time before being pulled up to a high voltage.", bitOffset: 0, bitWidth: 32, access: read-write}
+  FLOW_CONTROL:
+    description: Flow Control
+    addressOffset: 0x20
+    resetValue: 0x0
+    resetMask: 0xffffffff
+    fields:
+      SW_RST: {description: Soft Reset, bitOffset: 0, bitWidth: 1, access: read-write}
+      START_MEASURE: {description: Start Measure, bitOffset: 4, bitWidth: 1, access: read-write}
+      DROP_MEASURE: {description: Drop Measure, bitOffset: 8, bitWidth: 1, access: read-write}
+      START_SENSE: {description: Start Sense, bitOffset: 12, bitWidth: 1, access: read-write}
+      DISABLE: {description: This bit is for SW disable registers, bitOffset: 16, bitWidth: 1, access: read-write}
+  MEASEURE_VALUE:
+    description: Measure Value
+    addressOffset: 0x30
+    access: read-only
+    resetValue: 0x0
+    resetMask: 0xffffffff
+    fields:
+      Y_VALUE: {description: Y Value, bitOffset: 0, bitWidth: 12, access: read-only}
+      X_VALUE: {description: X Value, bitOffset: 16, bitWidth: 12, access: read-only}
+  INT_EN:
+    description: Interrupt Enable
+    addressOffset: 0x40
+    resetValue: 0x0
+    resetMask: 0xffffffff
+    fields:
+      MEASURE_INT_EN: {description: Measure Interrupt Enable, bitOffset: 0, bitWidth: 1, access: read-write}
+      DETECT_INT_EN: {description: Detect Interrupt Enable, bitOffset: 4, bitWidth: 1, access: read-write}
+      IDLE_SW_INT_EN: {description: Idle Software Interrupt Enable, bitOffset: 12, bitWidth: 1, access: read-write}
+  INT_SIG_EN:
+    description: Interrupt Signal Enable
+    addressOffset: 0x50
+    resetValue: 0x0
+    resetMask: 0xffffffff
+    fields:
+      MEASURE_SIG_EN: {description: Measure Signal Enable, bitOffset: 0, bitWidth: 1, access: read-write}
+      DETECT_SIG_EN: {description: Detect Signal Enable, bitOffset: 4, bitWidth: 1, access: read-write}
+      VALID_SIG_EN: {description: Valid Signal Enable, bitOffset: 8, bitWidth: 1, access: read-write}
+      IDLE_SW_SIG_EN: {description: Idle Software Signal Enable, bitOffset: 12, bitWidth: 1, access: read-write}
+  INT_STATUS:
+    description: Intterrupt Status
+    addressOffset: 0x60
+    resetValue: 0x0
+    resetMask: 0xffffffff
+    fields:
+      MEASURE: {description: Measure Signal, bitOffset: 0, bitWidth: 1, access: read-write}
+      DETECT: {description: Detect Signal, bitOffset: 4, bitWidth: 1, access: read-write}
+      VALID: {description: Valid Signal, bitOffset: 8, bitWidth: 1, access: read-write}
+      IDLE_SW: {description: Idle Software, bitOffset: 12, bitWidth: 1, access: read-write}
+  DEBUG_MODE:
+    description: Debug Mode Register
+    addressOffset: 0x70
+    resetValue: 0x0
+    resetMask: 0xffffffff
+    fields:
+      ADC_CONV_VALUE: {description: ADC Conversion Value, bitOffset: 0, bitWidth: 12, access: read-only}
+      ADC_COCO: {description: ADC COCO Signal, bitOffset: 12, bitWidth: 1, access: read-only}
+      EXT_HWTS: {description: Hardware Trigger Select Signal, bitOffset: 16, bitWidth: 5, access: read-write}
+      TRIGGER: {description: Trigger, bitOffset: 24, bitWidth: 1, access: read-write}
+      ADC_COCO_CLEAR: {description: ADC Coco Clear, bitOffset: 25, bitWidth: 1, access: read-write}
+      ADC_COCO_CLEAR_DISABLE: {description: ADC COCO Clear Disable, bitOffset: 26, bitWidth: 1, access: read-write}
+      DEBUG_EN: {description: Debug Enable, bitOffset: 28, bitWidth: 1, access: read-write}
+  DEBUG_MODE2:
+    description: Debug Mode Register 2
+    addressOffset: 0x80
+    resetValue: 0x0
+    resetMask: 0xffffffff
+    fields:
+      XPUL_PULL_DOWN: {description: XPUL Wire Pull Down Switch, bitOffset: 0, bitWidth: 1, access: read-write}
+      XPUL_PULL_UP: {description: XPUL Wire Pull Up Switch, bitOffset: 1, bitWidth: 1, access: read-write}
+      XPUL_200K_PULL_UP: {description: XPUL Wire 200K Pull Up Switch, bitOffset: 2, bitWidth: 1, access: read-write}
+      XNUR_PULL_DOWN: {description: XNUR Wire Pull Down Switch, bitOffset: 3, bitWidth: 1, access: read-write}
+      XNUR_PULL_UP: {description: XNUR Wire Pull Up Switch, bitOffset: 4, bitWidth: 1, access: read-write}
+      XNUR_200K_PULL_UP: {description: XNUR Wire 200K Pull Up Switch, bitOffset: 5, bitWidth: 1, access: read-write}
+      YPLL_PULL_DOWN: {description: YPLL Wire Pull Down Switch, bitOffset: 6, bitWidth: 1, access: read-write}
+      YPLL_PULL_UP: {description: YPLL Wire Pull Up Switch, bitOffset: 7, bitWidth: 1, access: read-write}
+      YPLL_200K_PULL_UP: {description: YPLL Wire 200K Pull Up Switch, bitOffset: 8, bitWidth: 1, access: read-write}
+      YNLR_PULL_DOWN: {description: YNLR Wire Pull Down Switch, bitOffset: 9, bitWidth: 1, access: read-write}
+      YNLR_PULL_UP: {description: YNLR Wire Pull Up Switch, bitOffset: 10, bitWidth: 1, access: read-write}
+      YNLR_200K_PULL_UP: {description: YNLR Wire 200K Pull Up Switch, bitOffset: 11, bitWidth: 1, access: read-write}
+      WIPER_PULL_DOWN: {description: Wiper Wire Pull Down Switch, bitOffset: 12, bitWidth: 1, access: read-write}
+      WIPER_PULL_UP: {description: Wiper Wire Pull Up Switch, bitOffset: 13, bitWidth: 1, access: read-write}
+      WIPER_200K_PULL_UP: {description: Wiper Wire 200K Pull Up Switch, bitOffset: 14, bitWidth: 1, access: read-write}
+      DETECT_FOUR_WIRE: {description: Detect Four Wire, bitOffset: 16, bitWidth: 1, access: read-only}
+      DETECT_FIVE_WIRE: {description: Detect Five Wire, bitOffset: 17, bitWidth: 1, access: read-only}
+      STATE_MACHINE: {description: State Machine, bitOffset: 20, bitWidth: 3, access: read-only}
+      INTERMEDIATE: {description: Intermediate State, bitOffset: 23, bitWidth: 1, access: read-only}
+      DETECT_ENABLE_FOUR_WIRE: {description: Detect Enable Four Wire, bitOffset: 24, bitWidth: 1, access: read-write}
+      DETECT_ENABLE_FIVE_WIRE: {description: Detect Enable Five Wire, bitOffset: 28, bitWidth: 1, access: read-write}
+      DE_GLITCH: {description: This field indicates glitch threshold, bitOffset: 29, bitWidth: 2, access: read-only}
+BASIC_SETTING:
+  AUTO_MEASURE:
+    AUTO_MEASURE_0: [0, Disable Auto Measure]
+    AUTO_MEASURE_1: [1, Auto Measure]
+  WIRE_4_5:
+    WIRE_4_5_0: [0, "4-Wire Detection Mode"]
+    WIRE_4_5_1: [1, "5-Wire Detection Mode"]
+FLOW_CONTROL:
+  START_MEASURE:
+    START_MEASURE_0: [0, Do not start measure for now]
+    START_MEASURE_1: [1, Start measure the X/Y coordinate value]
+  DROP_MEASURE:
+    DROP_MEASURE_0: [0, Do not drop measure for now]
+    DROP_MEASURE_1: [1, Drop the measure and controller return to idle status]
+  START_SENSE:
+    START_SENSE_0: [0, Stay at idle status]
+    START_SENSE_1: [1, Start sense detection and (if auto_measure set to 1) measure after detect a touch]
+  DISABLE:
+    DISABLE_0: [0, Leave HW state machine control]
+    DISABLE_1: [1, SW set to idle status]
+INT_EN:
+  MEASURE_INT_EN:
+    MEASURE_INT_EN_0: [0, Disable measure interrupt]
+    MEASURE_INT_EN_1: [1, Enable measure interrupt]
+  DETECT_INT_EN:
+    DETECT_INT_EN_0: [0, Disable detect interrupt]
+    DETECT_INT_EN_1: [1, Enable detect interrupt]
+  IDLE_SW_INT_EN:
+    IDLE_SW_INT_EN_0: [0, Disable idle software interrupt]
+    IDLE_SW_INT_EN_1: [1, Enable idle software interrupt]
+INT_SIG_EN:
+  DETECT_SIG_EN:
+    DETECT_SIG_EN_0: [0, Disable detect signal]
+    DETECT_SIG_EN_1: [1, Enable detect signal]
+  VALID_SIG_EN:
+    VALID_SIG_EN_0: [0, Disable valid signal]
+    VALID_SIG_EN_1: [1, Enable valid signal]
+  IDLE_SW_SIG_EN:
+    IDLE_SW_SIG_EN_0: [0, Disable idle software signal]
+    IDLE_SW_SIG_EN_1: [1, Enable idle software signal]
+INT_STATUS:
+  MEASURE:
+    MEASURE_0: [0, Does not exist a measure signal]
+    MEASURE_1: [1, Exist a measure signal]
+  DETECT:
+    DETECT_0: [0, Does not exist a detect signal]
+    DETECT_1: [1, Exist detect signal]
+  VALID:
+    VALID_0: [0, "There is no touch detected after measurement, indicates that the measured value is not valid"]
+    VALID_1: [1, "There is touch detection after measurement, indicates that the measure is valid"]
+  IDLE_SW:
+    IDLE_SW_0: [0, "Haven't return to idle status"]
+    IDLE_SW_1: [1, Already return to idle status]
+DEBUG_MODE:
+  TRIGGER:
+    TRIGGER_0: [0, No hardware trigger signal]
+    TRIGGER_1: [1, "Hardware trigger signal, the signal must last at least 1 ips clock period"]
+  ADC_COCO_CLEAR:
+    ADC_COCO_CLEAR_0: [0, No ADC COCO clear]
+    ADC_COCO_CLEAR_1: [1, Set ADC COCO clear]
+  ADC_COCO_CLEAR_DISABLE:
+    ADC_COCO_CLEAR_DISABLE_0: [0, Allow TSC hardware generates ADC COCO clear]
+    ADC_COCO_CLEAR_DISABLE_1: [1, Prevent TSC from generate ADC COCO clear signal]
+  DEBUG_EN:
+    DEBUG_EN_0: [0, Enable debug mode]
+    DEBUG_EN_1: [1, Disable debug mode]
+DEBUG_MODE2:
+  XPUL_PULL_DOWN:
+    XPUL_PULL_DOWN_0: [0, Close the switch]
+    XPUL_PULL_DOWN_1: [1, Open up the switch]
+  XPUL_PULL_UP:
+    XPUL_PULL_UP_0: [0, Close the switch]
+    XPUL_PULL_UP_1: [1, Open up the switch]
+  XPUL_200K_PULL_UP:
+    XPUL_200K_PULL_UP_0: [0, Close the switch]
+    XPUL_200K_PULL_UP_1: [1, Open up the switch]
+  XNUR_PULL_DOWN:
+    XNUR_PULL_DOWN_0: [0, Close the switch]
+    XNUR_PULL_DOWN_1: [1, Open up the switch]
+  XNUR_PULL_UP:
+    XNUR_PULL_UP_0: [0, Close the switch]
+    XNUR_PULL_UP_1: [1, Open up the switch]
+  XNUR_200K_PULL_UP:
+    XNUR_200K_PULL_UP_0: [0, Close the switch]
+    XNUR_200K_PULL_UP_1: [1, Open up the switch]
+  YPLL_PULL_DOWN:
+    YPLL_PULL_DOWN_0: [0, Close the switch]
+    YPLL_PULL_DOWN_1: [1, Open up the switch]
+  YPLL_PULL_UP:
+    YPLL_PULL_UP_0: [0, Close the switch]
+    YPLL_PULL_UP_1: [1, Open the switch]
+  YPLL_200K_PULL_UP:
+    YPLL_200K_PULL_UP_0: [0, Close the switch]
+    YPLL_200K_PULL_UP_1: [1, Open up the switch]
+  YNLR_PULL_DOWN:
+    YNLR_PULL_DOWN_0: [0, Close the switch]
+    YNLR_PULL_DOWN_1: [1, Open up the switch]
+  YNLR_PULL_UP:
+    YNLR_PULL_UP_0: [0, Close the switch]
+    YNLR_PULL_UP_1: [1, Open up the switch]
+  YNLR_200K_PULL_UP:
+    YNLR_200K_PULL_UP_0: [0, Close the switch]
+    YNLR_200K_PULL_UP_1: [1, Open up the switch]
+  WIPER_PULL_DOWN:
+    WIPER_PULL_DOWN_0: [0, Close the switch]
+    WIPER_PULL_DOWN_1: [1, Open up the switch]
+  WIPER_PULL_UP:
+    WIPER_PULL_UP_0: [0, Close the switch]
+    WIPER_PULL_UP_1: [1, Open up the switch]
+  WIPER_200K_PULL_UP:
+    WIPER_200K_PULL_UP_0: [0, Close the switch]
+    WIPER_200K_PULL_UP_1: [1, Open up the switch]
+  DETECT_FOUR_WIRE:
+    DETECT_FOUR_WIRE_0: [0, No detect signal]
+    DETECT_FOUR_WIRE_1: [1, "Yes, there is a detect on the touch screen."]
+  DETECT_FIVE_WIRE:
+    DETECT_FIVE_WIRE_0: [0, No detect signal]
+    DETECT_FIVE_WIRE_1: [1, "Yes, there is a detect on the touch screen."]
+  STATE_MACHINE:
+    STATE_MACHINE_0: [0, Idle]
+    STATE_MACHINE_1: [1, Pre-charge]
+    STATE_MACHINE_2: [2, Detect]
+    STATE_MACHINE_3: [3, X-measure]
+    STATE_MACHINE_4: [4, Y-measure]
+    STATE_MACHINE_5: [5, Pre-charge]
+    STATE_MACHINE_6: [6, Detect]
+  INTERMEDIATE:
+    INTERMEDIATE_0: [0, Not in intermedia]
+    INTERMEDIATE_1: [1, Intermedia]
+  DETECT_ENABLE_FOUR_WIRE:
+    DETECT_ENABLE_FOUR_WIRE_0: [0, "Do not read four wire detect value, read default value from analogue"]
+    DETECT_ENABLE_FOUR_WIRE_1: [1, Read four wire detect status from analogue]
+  DETECT_ENABLE_FIVE_WIRE:
+    DETECT_ENABLE_FIVE_WIRE_0: [0, "Do not read five wire detect value, read default value from analogue"]
+    DETECT_ENABLE_FIVE_WIRE_1: [1, Read five wire detect status from analogue]
+  DE_GLITCH:
+    DE_GLITCH_0: [0, "Normal function: 0x1fff ipg clock cycles; Low power mode: 0x9 low power clock cycles"]
+    DE_GLITCH_1: [1, "Normal function: 0xfff ipg clock cycles; Low power mode: :0x7 low power clock cycles"]
+    DE_GLITCH_2: [2, "Normal function: 0x7ff ipg clock cycles; Low power mode:0x5 low power clock cycles"]
+    DE_GLITCH_3: [3, "Normal function: 0x3 ipg clock cycles; Low power mode:0x3 low power clock cycles"]

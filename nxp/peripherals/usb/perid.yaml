@@ -1,0 +1,288 @@
+# SPDX-License-Identifier: BSD-3-Clause
+# Made by tools/import_svd.py. Do not edit: corrections go into patches/.
+_add:
+  PERID:
+    description: Peripheral ID register
+    addressOffset: 0x0
+    size: 8
+    access: read-only
+    resetValue: 0x4
+    resetMask: 0xff
+    fields:
+      ID: {description: Peripheral Identification, bitOffset: 0, bitWidth: 6, access: read-only}
+  REV:
+    description: Peripheral Revision register
+    addressOffset: 0x8
+    size: 8
+    access: read-only
+    resetValue: 0x33
+    resetMask: 0xff
+    fields:
+      REV: {description: Revision, bitOffset: 0, bitWidth: 8, access: read-only}
+  OTGICR:
+    description: OTG Interrupt Control register
+    addressOffset: 0x14
+    size: 8
+    resetValue: 0x0
+    resetMask: 0xff
+    fields:
+      AVBUSEN: {description: A VBUS Valid Interrupt Enable, bitOffset: 0, bitWidth: 1, access: read-write}
+      BSESSEN: {description: B Session END Interrupt Enable, bitOffset: 2, bitWidth: 1, access: read-write}
+      SESSVLDEN: {description: Session Valid Interrupt Enable, bitOffset: 3, bitWidth: 1, access: read-write}
+      LINESTATEEN: {description: Line State Change Interrupt Enable, bitOffset: 5, bitWidth: 1, access: read-write}
+      ONEMSECEN: {description: One Millisecond Interrupt Enable, bitOffset: 6, bitWidth: 1, access: read-write}
+      IDEN: {description: ID Interrupt Enable, bitOffset: 7, bitWidth: 1, access: read-write}
+  OTGCTL:
+    description: OTG Control register
+    addressOffset: 0x1c
+    size: 8
+    resetValue: 0x0
+    resetMask: 0xff
+    fields:
+      OTGEN: {description: On-The-Go pullup/pulldown resistor enable, bitOffset: 2, bitWidth: 1, access: read-write}
+      DMLOW: {description: D- Data Line pull-down resistor enable, bitOffset: 4, bitWidth: 1, access: read-write}
+      DPLOW: {description: "D+ Data Line pull-down resistor enable", bitOffset: 5, bitWidth: 1, access: read-write}
+      DPHIGH: {description: "D+ Data Line pullup resistor enable", bitOffset: 7, bitWidth: 1, access: read-write}
+  INTEN:
+    description: Interrupt Enable register
+    addressOffset: 0x84
+    size: 8
+    resetValue: 0x0
+    resetMask: 0xff
+    fields:
+      USBRSTEN: {description: USBRST Interrupt Enable, bitOffset: 0, bitWidth: 1, access: read-write}
+      ERROREN: {description: ERROR Interrupt Enable, bitOffset: 1, bitWidth: 1, access: read-write}
+      SOFTOKEN: {description: SOFTOK Interrupt Enable, bitOffset: 2, bitWidth: 1, access: read-write}
+      TOKDNEEN: {description: TOKDNE Interrupt Enable, bitOffset: 3, bitWidth: 1, access: read-write}
+      SLEEPEN: {description: SLEEP Interrupt Enable, bitOffset: 4, bitWidth: 1, access: read-write}
+      RESUMEEN: {description: RESUME Interrupt Enable, bitOffset: 5, bitWidth: 1, access: read-write}
+      ATTACHEN: {description: ATTACH Interrupt Enable, bitOffset: 6, bitWidth: 1, access: read-write}
+      STALLEN: {description: STALL Interrupt Enable, bitOffset: 7, bitWidth: 1, access: read-write}
+  ERRSTAT:
+    description: Error Interrupt Status register
+    addressOffset: 0x88
+    size: 8
+    resetValue: 0x0
+    resetMask: 0xff
+    fields:
+      PIDERR: {description: This bit is set when the PID check field fails., bitOffset: 0, bitWidth: 1, access: read-write}
+      CRC5EOF: {description: This error interrupt has two functions, bitOffset: 1, bitWidth: 1, access: read-write}
+      CRC16: {description: This bit is set when a data packet is rejected due to a CRC16 error., bitOffset: 2, bitWidth: 1, access: read-write}
+      DFN8: {description: This bit is set if the data field received was not 8 bits in length, bitOffset: 3, bitWidth: 1, access: read-write}
+      BTOERR: {description: This bit is set when a bus turnaround timeout error occurs, bitOffset: 4, bitWidth: 1, access: read-write}
+      DMAERR: {description: This bit is set if the USB Module has requested a DMA access to read a new BDT but has not been given the bus before it needs to receive or transmit data, bitOffset: 5, bitWidth: 1, access: read-write}
+      BTSERR: {description: This bit is set when a bit stuff error is detected, bitOffset: 7, bitWidth: 1, access: read-write}
+  ERREN:
+    description: Error Interrupt Enable register
+    addressOffset: 0x8c
+    size: 8
+    resetValue: 0x0
+    resetMask: 0xff
+    fields:
+      PIDERREN: {description: PIDERR Interrupt Enable, bitOffset: 0, bitWidth: 1, access: read-write}
+      CRC5EOFEN: {description: CRC5/EOF Interrupt Enable, bitOffset: 1, bitWidth: 1, access: read-write}
+      CRC16EN: {description: CRC16 Interrupt Enable, bitOffset: 2, bitWidth: 1, access: read-write}
+      DFN8EN: {description: DFN8 Interrupt Enable, bitOffset: 3, bitWidth: 1, access: read-write}
+      BTOERREN: {description: BTOERR Interrupt Enable, bitOffset: 4, bitWidth: 1, access: read-write}
+      DMAERREN: {description: DMAERR Interrupt Enable, bitOffset: 5, bitWidth: 1, access: read-write}
+      BTSERREN: {description: BTSERR Interrupt Enable, bitOffset: 7, bitWidth: 1, access: read-write}
+  STAT:
+    description: Status register
+    addressOffset: 0x90
+    size: 8
+    access: read-only
+    resetValue: 0x0
+    resetMask: 0xff
+    fields:
+      ODD: {description: This bit is set if the last buffer descriptor updated was in the odd bank of the BDT., bitOffset: 2, bitWidth: 1, access: read-only}
+      TX: {description: Transmit Indicator, bitOffset: 3, bitWidth: 1, access: read-only}
+      ENDP: {description: This four-bit field encodes the endpoint address that received or transmitted the previous token, bitOffset: 4, bitWidth: 4, access: read-only}
+  CTL:
+    description: Control register
+    addressOffset: 0x94
+    size: 8
+    resetValue: 0x0
+    resetMask: 0xff
+    fields:
+      USBENSOFEN: {description: USB Enable, bitOffset: 0, bitWidth: 1, access: read-write}
+      ODDRST: {description: "Setting this bit to 1 resets all the BDT ODD ping/pong fields to 0, which then specifies the EVEN BDT bank", bitOffset: 1, bitWidth: 1, access: read-write}
+      RESUME: {description: When set to 1 this bit enables the USB Module to execute resume signaling, bitOffset: 2, bitWidth: 1, access: read-write}
+      HOSTMODEEN: {description: "When set to 1, this bit enables the USB Module to operate in Host mode", bitOffset: 3, bitWidth: 1, access: read-write}
+      RESET: {description: Setting this bit enables the USB Module to generate USB reset signaling, bitOffset: 4, bitWidth: 1, access: read-write}
+      TXSUSPENDTOKENBUSY: {description: "In Host mode, TOKEN_BUSY is set when the USB module is busy executing a USB token", bitOffset: 5, bitWidth: 1, access: read-write}
+      SE0: {description: Live USB Single Ended Zero signal, bitOffset: 6, bitWidth: 1, access: read-write}
+      JSTATE: {description: Live USB differential receiver JSTATE signal, bitOffset: 7, bitWidth: 1, access: read-write}
+  ADDR:
+    description: Address register
+    addressOffset: 0x98
+    size: 8
+    resetValue: 0x0
+    resetMask: 0xff
+    fields:
+      ADDR: {description: USB Address, bitOffset: 0, bitWidth: 7, access: read-write}
+      LSEN: {description: Low Speed Enable bit, bitOffset: 7, bitWidth: 1, access: read-write}
+  BDTPAGE1:
+    description: BDT Page register 1
+    addressOffset: 0x9c
+    size: 8
+    resetValue: 0x0
+    resetMask: 0xff
+    fields:
+      BDTBA: {description: Provides address bits 15 through 9 of the BDT base address., bitOffset: 1, bitWidth: 7, access: read-write}
+  FRMNUML:
+    description: Frame Number register Low
+    addressOffset: 0xa0
+    size: 8
+    resetValue: 0x0
+    resetMask: 0xff
+    fields:
+      FRM: {description: This 8-bit field and the 3-bit field in the Frame Number Register High are used to compute the address where the current Buffer Descriptor Table (BDT) resides in system memory, bitOffset: 0, bitWidth: 8, access: read-write}
+  FRMNUMH:
+    description: Frame Number register High
+    addressOffset: 0xa4
+    size: 8
+    resetValue: 0x0
+    resetMask: 0xff
+    fields:
+      FRM: {description: This 3-bit field and the 8-bit field in the Frame Number Register Low are used to compute the address where the current Buffer Descriptor Table (BDT) resides in system memory, bitOffset: 0, bitWidth: 3, access: read-write}
+  TOKEN:
+    description: Token register
+    addressOffset: 0xa8
+    size: 8
+    resetValue: 0x0
+    resetMask: 0xff
+    fields:
+      TOKENENDPT: {description: Holds the Endpoint address for the token command, bitOffset: 0, bitWidth: 4, access: read-write}
+      TOKENPID: {description: Contains the token type executed by the USB module., bitOffset: 4, bitWidth: 4, access: read-write}
+  SOFTHLD:
+    description: SOF Threshold register
+    addressOffset: 0xac
+    size: 8
+    resetValue: 0x0
+    resetMask: 0xff
+    fields:
+      CNT: {description: Represents the SOF count threshold in byte times., bitOffset: 0, bitWidth: 8, access: read-write}
+  BDTPAGE2:
+    description: BDT Page Register 2
+    addressOffset: 0xb0
+    size: 8
+    resetValue: 0x0
+    resetMask: 0xff
+    fields:
+      BDTBA: {description: Provides address bits 23 through 16 of the BDT base address that defines the location of Buffer Descriptor Table resides in system memory, bitOffset: 0, bitWidth: 8, access: read-write}
+  BDTPAGE3:
+    description: BDT Page Register 3
+    addressOffset: 0xb4
+    size: 8
+    resetValue: 0x0
+    resetMask: 0xff
+    fields:
+      BDTBA: {description: Provides address bits 31 through 24 of the BDT base address that defines the location of Buffer Descriptor Table resides in system memory, bitOffset: 0, bitWidth: 8, access: read-write}
+  USBCTRL:
+    description: USB Control register
+    addressOffset: 0x100
+    size: 8
+    resetValue: 0xc0
+    resetMask: 0xff
+    fields:
+      PDE: {description: Enables the weak pulldowns on the USB transceiver., bitOffset: 6, bitWidth: 1, access: read-write}
+      SUSP: {description: Places the USB transceiver into the suspend state., bitOffset: 7, bitWidth: 1, access: read-write}
+OTGICR:
+  AVBUSEN:
+    V0: [0, Disables the AVBUSCHG interrupt.]
+    V1: [1, Enables the AVBUSCHG interrupt.]
+  BSESSEN:
+    V0: [0, Disables the B_SESS_CHG interrupt.]
+    V1: [1, Enables the B_SESS_CHG interrupt.]
+  SESSVLDEN:
+    V0: [0, Disables the SESSVLDCHG interrupt.]
+    V1: [1, Enables the SESSVLDCHG interrupt.]
+  LINESTATEEN:
+    V0: [0, Disables the LINE_STAT_CHG interrupt.]
+    V1: [1, Enables the LINE_STAT_CHG interrupt.]
+  ONEMSECEN:
+    V0: [0, Diables the 1ms timer interrupt.]
+    V1: [1, Enables the 1ms timer interrupt.]
+  IDEN:
+    V0: [0, The ID interrupt is disabled]
+    V1: [1, The ID interrupt is enabled]
+OTGCTL:
+  OTGEN:
+    V0: [0, "If USB_EN is 1 and HOST_MODE is 0 in the Control Register (CTL), then the D+ Data Line pull-up resistors are enabled. If HOST_MODE is 1 the D+ and D- Data Line pull-down resistors are engaged."]
+    V1: [1, The pull-up and pull-down controls in this register are used.]
+  DMLOW:
+    V0: [0, D- pulldown resistor is not enabled.]
+    V1: [1, D- pulldown resistor is enabled.]
+  DPLOW:
+    V0: [0, "D+ pulldown resistor is not enabled."]
+    V1: [1, "D+ pulldown resistor is enabled."]
+  DPHIGH:
+    V0: [0, "D+ pullup resistor is not enabled"]
+    V1: [1, "D+ pullup resistor is enabled"]
+INTEN:
+  USBRSTEN:
+    V0: [0, Disables the USBRST interrupt.]
+    V1: [1, Enables the USBRST interrupt.]
+  ERROREN:
+    V0: [0, Disables the ERROR interrupt.]
+    V1: [1, Enables the ERROR interrupt.]
+  SOFTOKEN:
+    V0: [0, Disbles the SOFTOK interrupt.]
+    V1: [1, Enables the SOFTOK interrupt.]
+  TOKDNEEN:
+    V0: [0, Disables the TOKDNE interrupt.]
+    V1: [1, Enables the TOKDNE interrupt.]
+  SLEEPEN:
+    V0: [0, Disables the SLEEP interrupt.]
+    V1: [1, Enables the SLEEP interrupt.]
+  RESUMEEN:
+    V0: [0, Disables the RESUME interrupt.]
+    V1: [1, Enables the RESUME interrupt.]
+  ATTACHEN:
+    V0: [0, Disables the ATTACH interrupt.]
+    V1: [1, Enables the ATTACH interrupt.]
+  STALLEN:
+    V0: [0, Diasbles the STALL interrupt.]
+    V1: [1, Enables the STALL interrupt.]
+ERREN:
+  PIDERREN:
+    V0: [0, Disables the PIDERR interrupt.]
+    V1: [1, Enters the PIDERR interrupt.]
+  CRC5EOFEN:
+    V0: [0, Disables the CRC5/EOF interrupt.]
+    V1: [1, Enables the CRC5/EOF interrupt.]
+  CRC16EN:
+    V0: [0, Disables the CRC16 interrupt.]
+    V1: [1, Enables the CRC16 interrupt.]
+  DFN8EN:
+    V0: [0, Disables the DFN8 interrupt.]
+    V1: [1, Enables the DFN8 interrupt.]
+  BTOERREN:
+    V0: [0, Disables the BTOERR interrupt.]
+    V1: [1, Enables the BTOERR interrupt.]
+  DMAERREN:
+    V0: [0, Disables the DMAERR interrupt.]
+    V1: [1, Enables the DMAERR interrupt.]
+  BTSERREN:
+    V0: [0, Disables the BTSERR interrupt.]
+    V1: [1, Enables the BTSERR interrupt.]
+STAT:
+  TX:
+    V0: [0, The most recent transaction was a receive operation.]
+    V1: [1, The most recent transaction was a transmit operation.]
+CTL:
+  USBENSOFEN:
+    V0: [0, Disables the USB Module.]
+    V1: [1, Enables the USB Module.]
+TOKEN:
+  TOKENPID:
+    V0001: [1, OUT Token. USB Module performs an OUT (TX) transaction.]
+    V1001: [9, IN Token. USB Module performs an In (RX) transaction.]
+    V1101: [13, SETUP Token. USB Module performs a SETUP (TX) transaction]
+USBCTRL:
+  PDE:
+    V0: [0, "Weak pulldowns are disabled on D+ and D-."]
+    V1: [1, "Weak pulldowns are enabled on D+ and D-."]
+  SUSP:
+    V0: [0, USB transceiver is not in suspend state.]
+    V1: [1, USB transceiver is in suspend state.]

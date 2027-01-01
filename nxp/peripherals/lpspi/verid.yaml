@@ -1,0 +1,362 @@
+# SPDX-License-Identifier: BSD-3-Clause
+# Made by tools/import_svd.py. Do not edit: corrections go into patches/.
+_add:
+  VERID:
+    description: Version ID
+    addressOffset: 0x0
+    access: read-only
+    resetValue: 0x1020004
+    resetMask: 0xffffffff
+    fields:
+      FEATURE: {description: Module Identification Number, bitOffset: 0, bitWidth: 16, access: read-only}
+      MINOR: {description: Minor Version Number, bitOffset: 16, bitWidth: 8, access: read-only}
+      MAJOR: {description: Major Version Number, bitOffset: 24, bitWidth: 8, access: read-only}
+  PARAM:
+    description: Parameter
+    addressOffset: 0x4
+    access: read-only
+    resetValue: 0x40404
+    resetMask: 0xffffffff
+    fields:
+      TXFIFO: {description: Transmit FIFO Size, bitOffset: 0, bitWidth: 8, access: read-only}
+      RXFIFO: {description: Receive FIFO Size, bitOffset: 8, bitWidth: 8, access: read-only}
+      PCSNUM: {description: PCS Number, bitOffset: 16, bitWidth: 8, access: read-only}
+  CR:
+    description: Control
+    addressOffset: 0x10
+    resetValue: 0x0
+    resetMask: 0xffffffff
+    fields:
+      MEN: {description: Module Enable, bitOffset: 0, bitWidth: 1, access: read-write}
+      RST: {description: Software Reset, bitOffset: 1, bitWidth: 1, access: read-write}
+      DOZEN: {description: Doze Mode Enable, bitOffset: 2, bitWidth: 1, access: read-write}
+      DBGEN: {description: Debug Enable, bitOffset: 3, bitWidth: 1, access: read-write}
+      RTF: {description: Reset Transmit FIFO, bitOffset: 8, bitWidth: 1, access: write-only}
+      RRF: {description: Reset Receive FIFO, bitOffset: 9, bitWidth: 1, access: write-only}
+  SR:
+    description: Status
+    addressOffset: 0x14
+    resetValue: 0x1
+    resetMask: 0xffffffff
+    fields:
+      TDF: {description: Transmit Data Flag, bitOffset: 0, bitWidth: 1, access: read-only}
+      RDF: {description: Receive Data Flag, bitOffset: 1, bitWidth: 1, access: read-only}
+      WCF: {description: Word Complete Flag, bitOffset: 8, bitWidth: 1, access: read-write, modifiedWriteValues: oneToClear}
+      FCF: {description: Frame Complete Flag, bitOffset: 9, bitWidth: 1, access: read-write, modifiedWriteValues: oneToClear}
+      TCF: {description: Transfer Complete Flag, bitOffset: 10, bitWidth: 1, access: read-write, modifiedWriteValues: oneToClear}
+      TEF: {description: Transmit Error Flag, bitOffset: 11, bitWidth: 1, access: read-write, modifiedWriteValues: oneToClear}
+      REF: {description: Receive Error Flag, bitOffset: 12, bitWidth: 1, access: read-write, modifiedWriteValues: oneToClear}
+      DMF: {description: Data Match Flag, bitOffset: 13, bitWidth: 1, access: read-write, modifiedWriteValues: oneToClear}
+      MBF: {description: Module Busy Flag, bitOffset: 24, bitWidth: 1, access: read-only}
+  IER:
+    description: Interrupt Enable
+    addressOffset: 0x18
+    resetValue: 0x0
+    resetMask: 0xffffffff
+    fields:
+      TDIE: {description: Transmit Data Interrupt Enable, bitOffset: 0, bitWidth: 1, access: read-write}
+      RDIE: {description: Receive Data Interrupt Enable, bitOffset: 1, bitWidth: 1, access: read-write}
+      WCIE: {description: Word Complete Interrupt Enable, bitOffset: 8, bitWidth: 1, access: read-write}
+      FCIE: {description: Frame Complete Interrupt Enable, bitOffset: 9, bitWidth: 1, access: read-write}
+      TCIE: {description: Transfer Complete Interrupt Enable, bitOffset: 10, bitWidth: 1, access: read-write}
+      TEIE: {description: Transmit Error Interrupt Enable, bitOffset: 11, bitWidth: 1, access: read-write}
+      REIE: {description: Receive Error Interrupt Enable, bitOffset: 12, bitWidth: 1, access: read-write}
+      DMIE: {description: Data Match Interrupt Enable, bitOffset: 13, bitWidth: 1, access: read-write}
+  DER:
+    description: DMA Enable
+    addressOffset: 0x1c
+    resetValue: 0x0
+    resetMask: 0xffffffff
+    fields:
+      TDDE: {description: Transmit Data DMA Enable, bitOffset: 0, bitWidth: 1, access: read-write}
+      RDDE: {description: Receive Data DMA Enable, bitOffset: 1, bitWidth: 1, access: read-write}
+  CFGR0:
+    description: Configuration 0
+    addressOffset: 0x20
+    resetValue: 0x0
+    resetMask: 0xffffffff
+    fields:
+      HREN: {description: Host Request Enable, bitOffset: 0, bitWidth: 1, access: read-write}
+      HRPOL: {description: Host Request Polarity, bitOffset: 1, bitWidth: 1, access: read-write}
+      HRSEL: {description: Host Request Select, bitOffset: 2, bitWidth: 1, access: read-write}
+      CIRFIFO: {description: Circular FIFO Enable, bitOffset: 8, bitWidth: 1, access: read-write}
+      RDMO: {description: Receive Data Match Only, bitOffset: 9, bitWidth: 1, access: read-write}
+  CFGR1:
+    description: Configuration 1
+    addressOffset: 0x24
+    resetValue: 0x0
+    resetMask: 0xffffffff
+    fields:
+      MASTER: {description: Master Mode, bitOffset: 0, bitWidth: 1, access: read-write}
+      SAMPLE: {description: Sample Point, bitOffset: 1, bitWidth: 1, access: read-write}
+      AUTOPCS: {description: Automatic PCS, bitOffset: 2, bitWidth: 1, access: read-write}
+      NOSTALL: {description: No Stall, bitOffset: 3, bitWidth: 1, access: read-write}
+      PCSPOL: {description: Peripheral Chip Select Polarity, bitOffset: 8, bitWidth: 4, access: read-write}
+      MATCFG: {description: Match Configuration, bitOffset: 16, bitWidth: 3, access: read-write}
+      PINCFG: {description: Pin Configuration, bitOffset: 24, bitWidth: 2, access: read-write}
+      OUTCFG: {description: Output Configuration, bitOffset: 26, bitWidth: 1, access: read-write}
+      PCSCFG: {description: Peripheral Chip Select Configuration, bitOffset: 27, bitWidth: 1, access: read-write}
+  DMR0:
+    description: Data Match 0
+    addressOffset: 0x30
+    resetValue: 0x0
+    resetMask: 0xffffffff
+    fields:
+      MATCH0: {description: Match 0 Value, bitOffset: 0, bitWidth: 32, access: read-write}
+  DMR1:
+    description: Data Match 1
+    addressOffset: 0x34
+    resetValue: 0x0
+    resetMask: 0xffffffff
+    fields:
+      MATCH1: {description: Match 1 Value, bitOffset: 0, bitWidth: 32, access: read-write}
+  CCR:
+    description: Clock Configuration
+    addressOffset: 0x40
+    resetValue: 0x0
+    resetMask: 0xffffffff
+    fields:
+      SCKDIV: {description: SCK Divider, bitOffset: 0, bitWidth: 8, access: read-write}
+      DBT: {description: Delay Between Transfers, bitOffset: 8, bitWidth: 8, access: read-write}
+      PCSSCK: {description: PCS-to-SCK Delay, bitOffset: 16, bitWidth: 8, access: read-write}
+      SCKPCS: {description: SCK-to-PCS Delay, bitOffset: 24, bitWidth: 8, access: read-write}
+  FCR:
+    description: FIFO Control
+    addressOffset: 0x58
+    resetValue: 0x0
+    resetMask: 0xffffffff
+    fields:
+      TXWATER: {description: Transmit FIFO Watermark, bitOffset: 0, bitWidth: 4, access: read-write}
+      RXWATER: {description: Receive FIFO Watermark, bitOffset: 16, bitWidth: 4, access: read-write}
+  FSR:
+    description: FIFO Status
+    addressOffset: 0x5c
+    access: read-only
+    resetValue: 0x0
+    resetMask: 0xffffffff
+    fields:
+      TXCOUNT: {description: Transmit FIFO Count, bitOffset: 0, bitWidth: 5, access: read-only}
+      RXCOUNT: {description: Receive FIFO Count, bitOffset: 16, bitWidth: 5, access: read-only}
+  TCR:
+    description: Transmit Command
+    addressOffset: 0x60
+    resetValue: 0x1f
+    resetMask: 0xffffffff
+    fields:
+      FRAMESZ: {description: Frame Size, bitOffset: 0, bitWidth: 12, access: read-write}
+      WIDTH: {description: Transfer Width, bitOffset: 16, bitWidth: 2, access: read-write}
+      TXMSK: {description: Transmit Data Mask, bitOffset: 18, bitWidth: 1, access: read-write}
+      RXMSK: {description: Receive Data Mask, bitOffset: 19, bitWidth: 1, access: read-write}
+      CONTC: {description: Continuing Command, bitOffset: 20, bitWidth: 1, access: read-write}
+      CONT: {description: Continuous Transfer, bitOffset: 21, bitWidth: 1, access: read-write}
+      BYSW: {description: Byte Swap, bitOffset: 22, bitWidth: 1, access: read-write}
+      LSBF: {description: LSB First, bitOffset: 23, bitWidth: 1, access: read-write}
+      PCS: {description: Peripheral Chip Select, bitOffset: 24, bitWidth: 2, access: read-write}
+      PRESCALE: {description: Prescaler Value, bitOffset: 27, bitWidth: 3, access: read-write}
+      CPHA: {description: Clock Phase, bitOffset: 30, bitWidth: 1, access: read-write}
+      CPOL: {description: Clock Polarity, bitOffset: 31, bitWidth: 1, access: read-write}
+  TDR:
+    description: Transmit Data
+    addressOffset: 0x64
+    access: write-only
+    resetValue: 0x0
+    resetMask: 0xffffffff
+    fields:
+      DATA: {description: Transmit Data, bitOffset: 0, bitWidth: 32, access: write-only}
+  RSR:
+    description: Receive Status
+    addressOffset: 0x70
+    access: read-only
+    resetValue: 0x2
+    resetMask: 0xffffffff
+    fields:
+      SOF: {description: Start Of Frame, bitOffset: 0, bitWidth: 1, access: read-only}
+      RXEMPTY: {description: RX FIFO Empty, bitOffset: 1, bitWidth: 1, access: read-only}
+  RDR:
+    description: Receive Data
+    addressOffset: 0x74
+    access: read-only
+    resetValue: 0x0
+    resetMask: 0xffffffff
+    fields:
+      DATA: {description: Receive Data, bitOffset: 0, bitWidth: 32, access: read-only}
+VERID:
+  FEATURE:
+    STANDARD: [4, Standard feature set supporting a 32-bit shift register.]
+CR:
+  MEN:
+    DISABLED: [0, Module is disabled]
+    ENABLED: [1, Module is enabled]
+  RST:
+    NOT_RESET: [0, Module is not reset]
+    RESET: [1, Module is reset]
+  DOZEN:
+    ENABLED: [0, LPSPI module is enabled in Doze mode]
+    DISABLED: [1, LPSPI module is disabled in Doze mode]
+  DBGEN:
+    DISABLED: [0, "LPSPI module is disabled when the CPU is halted. When LPSPI is disabled, the PCS will be negated once the transmit FIFO is empty regardless of the state of TCR register."]
+    ENABLED: [1, LPSPI module is enabled in debug mode]
+  RTF:
+    NO_EFFECT: [0, No effect]
+    TXFIFO_RST: [1, Reset the Transmit FIFO. The register bit always reads zero.]
+  RRF:
+    NO_EFFECT: [0, No effect]
+    RXFIFO_RST: [1, Reset the Receive FIFO. The register bit always reads zero.]
+SR:
+  TDF:
+    TXDATA_NOT_REQST: [0, Transmit data not requested]
+    TXDATA_REQST: [1, Transmit data is requested]
+  RDF:
+    NOTREADY: [0, Receive Data is not ready]
+    READY: [1, Receive data is ready]
+  WCF:
+    NOT_COMPLETED: [0, Transfer of a received word has not yet completed]
+    COMPLETED: [1, Transfer of a received word has completed]
+  FCF:
+    NOT_COMPLETED: [0, Frame transfer has not completed]
+    COMPLETED: [1, Frame transfer has completed]
+  TCF:
+    NOT_COMPLETED: [0, All transfers have not completed]
+    COMPLETED: [1, All transfers have completed]
+  TEF:
+    NO_UNDERRUN: [0, Transmit FIFO underrun has not occurred]
+    UNDERRUN: [1, Transmit FIFO underrun has occurred]
+  REF:
+    NOT_OVERFLOWED: [0, Receive FIFO has not overflowed]
+    OVERFLOWED: [1, Receive FIFO has overflowed]
+  DMF:
+    NO_MATCH: [0, Have not received matching data]
+    MATCH: [1, Have received matching data]
+  MBF:
+    IDLE: [0, LPSPI is idle]
+    BUSY: [1, LPSPI is busy]
+IER:
+  TDIE:
+    DISABLED: [0, Disabled]
+    ENABLED: [1, Enabled]
+  RDIE:
+    DISABLED: [0, Disabled]
+    ENABLED: [1, Enabled]
+  WCIE:
+    DISABLED: [0, Disabled]
+    ENABLED: [1, Enabled]
+  FCIE:
+    DISABLED: [0, Disabled]
+    ENABLED: [1, Enabled]
+  TCIE:
+    DISABLED: [0, Disabled]
+    ENABLED: [1, Enabled]
+  TEIE:
+    DISABLED: [0, Disabled]
+    ENABLED: [1, Enabled]
+  REIE:
+    DISABLED: [0, Disabled]
+    ENABLED: [1, Enabled]
+  DMIE:
+    DISABLED: [0, Disabled]
+    ENABLED: [1, Enabled]
+DER:
+  TDDE:
+    DISABLED: [0, DMA request is disabled]
+    ENABLED: [1, DMA request is enabled]
+  RDDE:
+    DISABLED: [0, DMA request is disabled]
+    ENABLED: [1, DMA request is enabled]
+CFGR0:
+  HREN:
+    DISABLED: [0, Host request is disabled]
+    ENABLED: [1, Host request is enabled]
+  HRPOL:
+    DISABLED: [0, "HREQ pin is active high provided PCSPOL[1] is clear"]
+    ENABLED: [1, "HREQ pin is active low provided PCSPOL[1] is clear"]
+  HRSEL:
+    HREQPIN: [0, Host request input is the HREQ pin]
+    INPUT_TRIGGER: [1, Host request input is the input trigger]
+  CIRFIFO:
+    DISABLED: [0, Circular FIFO is disabled]
+    ENABLED: [1, Circular FIFO is enabled]
+  RDMO:
+    STORED: [0, Received data is stored in the receive FIFO as in normal operations]
+    DISCARDED: [1, "Received data is discarded unless the SR[DMF] = 1"]
+CFGR1:
+  MASTER:
+    SLAVE_MODE: [0, Slave mode]
+    MASTER_MODE: [1, Master mode]
+  SAMPLE:
+    ON_SCK_EDGE: [0, Input data is sampled on SCK edge]
+    ON_DELAYED_SCK_EDGE: [1, Input data is sampled on delayed SCK edge]
+  AUTOPCS:
+    DISABLED: [0, Automatic PCS generation is disabled]
+    ENABLED: [1, Automatic PCS generation is enabled]
+  NOSTALL:
+    DISABLED: [0, Transfers stall when the transmit FIFO is empty]
+    ENABLED: [1, "Transfers do not stall, allowing transmit FIFO underruns to occur"]
+  MATCFG:
+    DISABLED: [0, Match is disabled]
+    ENABLED_FIRSTDATAMATCH: [2, Match is enabled is 1st data word is MATCH0 or MATCH1]
+    ENABLED_ANYDATAMATCH: [3, Match is enabled on any data word equal MATCH0 or MATCH1]
+    ENABLED_DATAMATCH_100: [4, Match is enabled on data match sequence]
+    ENABLED_DATAMATCH_101: [5, Match is enabled on data match sequence]
+    ENABLED_DATAMATCH_110: [6, Match is enabled]
+    ENABLED_DATAMATCH_111: [7, Match is enabled]
+  PINCFG:
+    SIN_IN_SOUT_OUT: [0, SIN is used for input data and SOUT is used for output data]
+    SIN_BOTH_IN_OUT: [1, "SIN is used for both input and output data, only half-duplex serial transfers are supported"]
+    SOUT_BOTH_IN_OUT: [2, "SOUT is used for both input and output data, only half-duplex serial transfers are supported"]
+    SOUT_IN_SIN_OUT: [3, SOUT is used for input data and SIN is used for output data]
+  OUTCFG:
+    RETAIN_LASTVALUE: [0, Output data retains last value when chip select is negated]
+    TRISTATED: [1, Output data is tristated when chip select is negated]
+  PCSCFG:
+    CHIP_SELECT: [0, "PCS[3:2] are configured for chip select function"]
+    HALFDUPLEX4BIT: [1, "PCS[3:2] are configured for half-duplex 4-bit transfers (PCS[3:2] = DATA[3:2])"]
+TCR:
+  WIDTH:
+    ONEBIT: [0, "1 bit transfer"]
+    TWOBIT: [1, "2 bit transfer"]
+    FOURBIT: [2, "4 bit transfer"]
+  TXMSK:
+    NORMAL: [0, Normal transfer]
+    MASK: [1, Mask transmit data]
+  RXMSK:
+    NORMAL: [0, Normal transfer]
+    MASK: [1, Receive data is masked]
+  CONTC:
+    START: [0, Command word for start of new transfer]
+    CONTINUE: [1, Command word for continuing transfer]
+  CONT:
+    DISABLED: [0, Continuous transfer is disabled]
+    ENABLED: [1, Continuous transfer is enabled]
+  BYSW:
+    DISABLED: [0, Byte swap is disabled]
+    ENABLED: [1, Byte swap is enabled]
+  LSBF:
+    MSB_FIRST: [0, Data is transferred MSB first]
+    LSB_FIRST: [1, Data is transferred LSB first]
+  PCS:
+    TX_PCS0: [0, "Transfer using PCS[0]"]
+    TX_PCS1: [1, "Transfer using PCS[1]"]
+    TX_PCS2: [2, "Transfer using PCS[2]"]
+    TX_PCS3: [3, "Transfer using PCS[3]"]
+  PRESCALE:
+    DIVIDEBY1: [0, Divide by 1]
+    DIVIDEBY2: [1, Divide by 2]
+    DIVIDEBY4: [2, Divide by 4]
+    DIVIDEBY8: [3, Divide by 8]
+    DIVIDEBY16: [4, Divide by 16]
+    DIVIDEBY32: [5, Divide by 32]
+    DIVIDEBY64: [6, Divide by 64]
+    DIVIDEBY128: [7, Divide by 128]
+  CPHA:
+    CAPTURED: [0, Captured]
+    CHANGED: [1, Changed]
+  CPOL:
+    INACTIVE_LOW: [0, The inactive state value of SCK is low]
+    INACTIVE_HIGH: [1, The inactive state value of SCK is high]
+RSR:
+  SOF:
+    NEXT_DATAWORD: [0, Subsequent data word received after PCS assertion]
+    FIRST_DATAWORD: [1, First data word received after PCS assertion]
+  RXEMPTY:
+    NOT_EMPTY: [0, RX FIFO is not empty]
+    EMPTY: [1, RX FIFO is empty]

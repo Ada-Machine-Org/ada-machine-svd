@@ -1,0 +1,853 @@
+# SPDX-License-Identifier: BSD-3-Clause
+# Made by tools/import_svd.py. Do not edit: corrections go into patches/.
+_svd: ../device.svd
+_modify:
+  name: MIMXRT1062
+  version: "1.0"
+  description: MIMXRT1062DVL6A
+  cpu: {name: CM7, revision: r0p1, endian: little, mpuPresent: true, fpuPresent: true, vtorPresent: true, nvicPrioBits: 4, vendorSystickConfig: false}
+_add:
+  AIPSTZ1: {description: AIPSTZ Control Registers, groupName: AIPSTZ, baseAddress: 0x4007c000, addressBlock: {offset: 0x0, size: 0x54, usage: registers}}
+  AIPSTZ2: {description: AIPSTZ Control Registers, groupName: AIPSTZ, derivedFrom: AIPSTZ1, baseAddress: 0x4017c000}
+  AIPSTZ3: {description: AIPSTZ Control Registers, groupName: AIPSTZ, derivedFrom: AIPSTZ1, baseAddress: 0x4027c000}
+  AIPSTZ4: {description: AIPSTZ Control Registers, groupName: AIPSTZ, derivedFrom: AIPSTZ1, baseAddress: 0x4037c000}
+  DCDC:
+    description: DCDC
+    groupName: DCDC
+    baseAddress: 0x40080000
+    addressBlock: {offset: 0x0, size: 0x1000, usage: registers}
+    interrupts:
+      DCDC: {value: 69}
+  PIT:
+    description: PIT
+    groupName: PIT
+    baseAddress: 0x40084000
+    addressBlock: {offset: 0x0, size: 0x140, usage: registers}
+    interrupts:
+      PIT: {value: 122}
+  CMP1:
+    description: "High-Speed Comparator (CMP), Voltage Reference (VREF) Digital-to-Analog Converter (DAC), and Analog Mux (ANMUX)"
+    groupName: ACMP
+    baseAddress: 0x40094000
+    addressBlock: {offset: 0x0, size: 0x6, usage: registers}
+    interrupts:
+      ACMP1: {value: 123}
+  CMP2:
+    description: "High-Speed Comparator (CMP), Voltage Reference (VREF) Digital-to-Analog Converter (DAC), and Analog Mux (ANMUX)"
+    groupName: ACMP
+    derivedFrom: CMP1
+    baseAddress: 0x40094008
+    interrupts:
+      ACMP2: {value: 124}
+  CMP3:
+    description: "High-Speed Comparator (CMP), Voltage Reference (VREF) Digital-to-Analog Converter (DAC), and Analog Mux (ANMUX)"
+    groupName: ACMP
+    derivedFrom: CMP1
+    baseAddress: 0x40094010
+    interrupts:
+      ACMP3: {value: 125}
+  CMP4:
+    description: "High-Speed Comparator (CMP), Voltage Reference (VREF) Digital-to-Analog Converter (DAC), and Analog Mux (ANMUX)"
+    groupName: ACMP
+    derivedFrom: CMP1
+    baseAddress: 0x40094018
+    interrupts:
+      ACMP4: {value: 126}
+  IOMUXC_SNVS_GPR: {description: IOMUXC, groupName: IOMUXC_SNVS_GPR, baseAddress: 0x400a4000, addressBlock: {offset: 0x0, size: 0x10, usage: registers}}
+  IOMUXC_SNVS: {description: IOMUXC_SNVS, groupName: IOMUXC_SNVS, baseAddress: 0x400a8000, addressBlock: {offset: 0x0, size: 0x24, usage: registers}}
+  IOMUXC_GPR: {description: IOMUXC_GPR, groupName: IOMUXC_GPR, baseAddress: 0x400ac000, addressBlock: {offset: 0x0, size: 0x8c, usage: registers}}
+  FLEXRAM:
+    description: FLEXRAM
+    groupName: FLEXRAM
+    baseAddress: 0x400b0000
+    addressBlock: {offset: 0x0, size: 0x1000, usage: registers}
+    interrupts:
+      FLEXRAM: {value: 38}
+  EWM:
+    description: EWM
+    groupName: EWM
+    baseAddress: 0x400b4000
+    addressBlock: {offset: 0x0, size: 0x6, usage: registers}
+    interrupts:
+      EWM: {value: 94}
+  WDOG1:
+    description: WDOG
+    groupName: WDOG
+    baseAddress: 0x400b8000
+    addressBlock: {offset: 0x0, size: 0xa, usage: registers}
+    interrupts:
+      WDOG1: {value: 92}
+  WDOG2:
+    description: WDOG
+    groupName: WDOG
+    derivedFrom: WDOG1
+    baseAddress: 0x400d0000
+    interrupts:
+      WDOG2: {value: 45}
+  RTWDOG:
+    description: WDOG
+    groupName: RTWDOG
+    baseAddress: 0x400bc000
+    addressBlock: {offset: 0x0, size: 0x10, usage: registers}
+    interrupts:
+      RTWDOG: {value: 93}
+  GPIO5: {description: GPIO, groupName: GPIO, baseAddress: 0x400c0000, addressBlock: {offset: 0x0, size: 0x90, usage: registers}}
+  GPIO1:
+    description: GPIO
+    groupName: GPIO
+    derivedFrom: GPIO5
+    baseAddress: 0x401b8000
+    interrupts:
+      GPIO1_INT0: {value: 72}
+      GPIO1_INT1: {value: 73}
+      GPIO1_INT2: {value: 74}
+      GPIO1_INT3: {value: 75}
+      GPIO1_INT4: {value: 76}
+      GPIO1_INT5: {value: 77}
+      GPIO1_INT6: {value: 78}
+      GPIO1_INT7: {value: 79}
+      GPIO1_Combined_0_15: {value: 80}
+      GPIO1_Combined_16_31: {value: 81}
+  GPIO2:
+    description: GPIO
+    groupName: GPIO
+    derivedFrom: GPIO5
+    baseAddress: 0x401bc000
+    interrupts:
+      GPIO2_Combined_0_15: {value: 82}
+      GPIO2_Combined_16_31: {value: 83}
+  GPIO3:
+    description: GPIO
+    groupName: GPIO
+    derivedFrom: GPIO5
+    baseAddress: 0x401c0000
+    interrupts:
+      GPIO3_Combined_0_15: {value: 84}
+      GPIO3_Combined_16_31: {value: 85}
+  GPIO4:
+    description: GPIO
+    groupName: GPIO
+    derivedFrom: GPIO5
+    baseAddress: 0x401c4000
+    interrupts:
+      GPIO4_Combined_0_15: {value: 86}
+      GPIO4_Combined_16_31: {value: 87}
+  GPIO10:
+    description: GPIO
+    groupName: GPIO
+    derivedFrom: GPIO5
+    baseAddress: 0x401c8000
+    interrupts:
+      GPIO10_Combined_0_31: {value: 71}
+  GPIO6:
+    description: GPIO
+    groupName: GPIO
+    derivedFrom: GPIO5
+    baseAddress: 0x42000000
+    interrupts:
+      GPIO6_7_8_9: {value: 157}
+  GPIO7:
+    description: GPIO
+    groupName: GPIO
+    derivedFrom: GPIO5
+    baseAddress: 0x42004000
+    interrupts:
+      GPIO6_7_8_9: {value: 157}
+  GPIO8:
+    description: GPIO
+    groupName: GPIO
+    derivedFrom: GPIO5
+    baseAddress: 0x42008000
+    interrupts:
+      GPIO6_7_8_9: {value: 157}
+  GPIO9:
+    description: GPIO
+    groupName: GPIO
+    derivedFrom: GPIO5
+    baseAddress: 0x4200c000
+    interrupts:
+      GPIO6_7_8_9: {value: 157}
+  ADC1:
+    description: Analog-to-Digital Converter
+    groupName: ADC
+    baseAddress: 0x400c4000
+    addressBlock: {offset: 0x0, size: 0x5c, usage: registers}
+    interrupts:
+      ADC1: {value: 67}
+  ADC2:
+    description: Analog-to-Digital Converter
+    groupName: ADC
+    derivedFrom: ADC1
+    baseAddress: 0x400c8000
+    interrupts:
+      ADC2: {value: 68}
+  TRNG:
+    description: TRNG
+    groupName: TRNG
+    baseAddress: 0x400cc000
+    addressBlock: {offset: 0x0, size: 0xff, usage: registers}
+    interrupts:
+      TRNG: {value: 53}
+  SNVS: {description: SNVS, groupName: SNVS, baseAddress: 0x400d4000, addressBlock: {offset: 0x0, size: 0x10000, usage: registers}}
+  CCM_ANALOG: {description: CCM_ANALOG, groupName: CCM_ANALOG, baseAddress: 0x400d8000, addressBlock: {offset: 0x0, size: 0x180, usage: registers}}
+  PMU:
+    description: PMU
+    groupName: PMU
+    baseAddress: 0x400d8000
+    addressBlock: {offset: 0x0, size: 0x180, usage: registers}
+    interrupts:
+      PMU_EVENT: {value: 61}
+  TEMPMON: {description: Temperature Monitor, groupName: TEMPMON, baseAddress: 0x400d8000, addressBlock: {offset: 0x0, size: 0x2a0, usage: registers}}
+  USB_ANALOG: {description: USB Analog, groupName: USB_ANALOG, baseAddress: 0x400d8000, addressBlock: {offset: 0x0, size: 0x264, usage: registers}}
+  XTALOSC24M: {description: XTALOSC24M, groupName: XTALOSC24M, baseAddress: 0x400d8000, addressBlock: {offset: 0x0, size: 0x2d0, usage: registers}}
+  USBPHY1:
+    description: USBPHY Register Reference Index
+    groupName: USBPHY
+    baseAddress: 0x400d9000
+    addressBlock: {offset: 0x0, size: 0x84, usage: registers}
+    interrupts:
+      USB_PHY1: {value: 65}
+  USBPHY2:
+    description: USBPHY Register Reference Index
+    groupName: USBPHY
+    derivedFrom: USBPHY1
+    baseAddress: 0x400da000
+    interrupts:
+      USB_PHY2: {value: 66}
+  CSU:
+    description: CSU registers
+    groupName: CSU
+    baseAddress: 0x400dc000
+    addressBlock: {offset: 0x0, size: 0x35c, usage: registers}
+    interrupts:
+      CSU: {value: 49}
+  TSC:
+    description: Touch Screen Controller
+    groupName: TSC
+    baseAddress: 0x400e0000
+    addressBlock: {offset: 0x0, size: 0x84, usage: registers}
+    interrupts:
+      TSC_DIG: {value: 40}
+  DMA0: {description: DMA, groupName: DMA, baseAddress: 0x400e8000, addressBlock: {offset: 0x0, size: 0x1400, usage: registers}}
+  DMAMUX: {description: DMAMUX, groupName: DMAMUX, baseAddress: 0x400ec000, addressBlock: {offset: 0x0, size: 0x80, usage: registers}}
+  GPC:
+    description: GPC
+    groupName: GPC
+    baseAddress: 0x400f4000
+    addressBlock: {offset: 0x0, size: 0x3c, usage: registers}
+    interrupts:
+      GPC: {value: 97}
+  PGC: {description: PGC, groupName: PGC, baseAddress: 0x400f4000, addressBlock: {offset: 0x0, size: 0x2b0, usage: registers}}
+  SRC:
+    description: SRC
+    groupName: SRC
+    baseAddress: 0x400f8000
+    addressBlock: {offset: 0x0, size: 0x48, usage: registers}
+    interrupts:
+      SRC: {value: 98}
+  CCM: {description: CCM, groupName: CCM, baseAddress: 0x400fc000, addressBlock: {offset: 0x0, size: 0x8c, usage: registers}}
+  ROMC: {description: ROMC, groupName: ROMC, baseAddress: 0x40180000, addressBlock: {offset: 0x0, size: 0x20c, usage: registers}}
+  LPUART1:
+    description: LPUART
+    groupName: LPUART
+    baseAddress: 0x40184000
+    addressBlock: {offset: 0x0, size: 0x30, usage: registers}
+    interrupts:
+      LPUART1: {value: 20}
+  LPUART2:
+    description: LPUART
+    groupName: LPUART
+    derivedFrom: LPUART1
+    baseAddress: 0x40188000
+    interrupts:
+      LPUART2: {value: 21}
+  LPUART3:
+    description: LPUART
+    groupName: LPUART
+    derivedFrom: LPUART1
+    baseAddress: 0x4018c000
+    interrupts:
+      LPUART3: {value: 22}
+  LPUART4:
+    description: LPUART
+    groupName: LPUART
+    derivedFrom: LPUART1
+    baseAddress: 0x40190000
+    interrupts:
+      LPUART4: {value: 23}
+  LPUART5:
+    description: LPUART
+    groupName: LPUART
+    derivedFrom: LPUART1
+    baseAddress: 0x40194000
+    interrupts:
+      LPUART5: {value: 24}
+  LPUART6:
+    description: LPUART
+    groupName: LPUART
+    derivedFrom: LPUART1
+    baseAddress: 0x40198000
+    interrupts:
+      LPUART6: {value: 25}
+  LPUART7:
+    description: LPUART
+    groupName: LPUART
+    derivedFrom: LPUART1
+    baseAddress: 0x4019c000
+    interrupts:
+      LPUART7: {value: 26}
+  LPUART8:
+    description: LPUART
+    groupName: LPUART
+    derivedFrom: LPUART1
+    baseAddress: 0x401a0000
+    interrupts:
+      LPUART8: {value: 27}
+  FLEXIO1:
+    description: FLEXIO
+    groupName: FLEXIO
+    baseAddress: 0x401ac000
+    addressBlock: {offset: 0x0, size: 0x7a0, usage: registers}
+    interrupts:
+      FLEXIO1: {value: 90}
+  FLEXIO2:
+    description: FLEXIO
+    groupName: FLEXIO
+    baseAddress: 0x401b0000
+    addressBlock: {offset: 0x0, size: 0x7a0, usage: registers}
+    interrupts:
+      FLEXIO2: {value: 91}
+  FLEXIO3:
+    description: FLEXIO
+    groupName: FLEXIO
+    derivedFrom: FLEXIO2
+    baseAddress: 0x42020000
+    interrupts:
+      FLEXIO3: {value: 156}
+  CAN1:
+    description: FLEXCAN
+    groupName: CAN
+    baseAddress: 0x401d0000
+    addressBlock: {offset: 0x0, size: 0x9e4, usage: registers}
+    interrupts:
+      CAN1: {value: 36}
+  CAN2:
+    description: FLEXCAN
+    groupName: CAN
+    derivedFrom: CAN1
+    baseAddress: 0x401d4000
+    interrupts:
+      CAN2: {value: 37}
+  CAN3:
+    description: CAN
+    groupName: CAN
+    baseAddress: 0x401d8000
+    addressBlock: {offset: 0x0, size: 0xc0c, usage: registers}
+    interrupts:
+      CAN3: {value: 154}
+  TMR1:
+    description: TMR
+    groupName: TMR
+    baseAddress: 0x401dc000
+    addressBlock: {offset: 0x0, size: 0x7a, usage: registers}
+    interrupts:
+      TMR1: {value: 133}
+  TMR2:
+    description: TMR
+    groupName: TMR
+    derivedFrom: TMR1
+    baseAddress: 0x401e0000
+    interrupts:
+      TMR2: {value: 134}
+  TMR3:
+    description: TMR
+    groupName: TMR
+    derivedFrom: TMR1
+    baseAddress: 0x401e4000
+    interrupts:
+      TMR3: {value: 135}
+  TMR4:
+    description: TMR
+    groupName: TMR
+    derivedFrom: TMR1
+    baseAddress: 0x401e8000
+    interrupts:
+      TMR4: {value: 136}
+  GPT1:
+    description: GPT
+    groupName: GPT
+    baseAddress: 0x401ec000
+    addressBlock: {offset: 0x0, size: 0x28, usage: registers}
+    interrupts:
+      GPT1: {value: 100}
+  GPT2:
+    description: GPT
+    groupName: GPT
+    derivedFrom: GPT1
+    baseAddress: 0x401f0000
+    interrupts:
+      GPT2: {value: 101}
+  OCOTP: {description: OCOTP, groupName: OCOTP, baseAddress: 0x401f4000, addressBlock: {offset: 0x0, size: 0x8f4, usage: registers}}
+  IOMUXC: {description: IOMUXC, groupName: IOMUXC, baseAddress: 0x401f8000, addressBlock: {offset: 0x0, size: 0x790, usage: registers}}
+  KPP:
+    description: KPP
+    groupName: KPP
+    baseAddress: 0x401fc000
+    addressBlock: {offset: 0x0, size: 0x8, usage: registers}
+    interrupts:
+      KPP: {value: 39}
+  FLEXSPI2:
+    description: FlexSPI
+    groupName: FlexSPI
+    baseAddress: 0x402a4000
+    addressBlock: {offset: 0x0, size: 0x300, usage: registers}
+    interrupts:
+      FLEXSPI2: {value: 107}
+  FLEXSPI:
+    description: FlexSPI
+    groupName: FlexSPI
+    derivedFrom: FLEXSPI2
+    baseAddress: 0x402a8000
+    interrupts:
+      FLEXSPI: {value: 108}
+  PXP:
+    description: PXP v2.0 Register Reference Index
+    groupName: PXP
+    baseAddress: 0x402b4000
+    addressBlock: {offset: 0x0, size: 0x444, usage: registers}
+    interrupts:
+      PXP: {value: 44}
+  LCDIF:
+    description: LCDIF Register Reference Index
+    groupName: LCDIF
+    baseAddress: 0x402b8000
+    addressBlock: {offset: 0x0, size: 0xb44, usage: registers}
+    interrupts:
+      LCDIF: {value: 42}
+  CSI:
+    description: CSI
+    groupName: CSI
+    baseAddress: 0x402bc000
+    addressBlock: {offset: 0x0, size: 0x50, usage: registers}
+    interrupts:
+      CSI: {value: 43}
+  USDHC1:
+    description: uSDHC
+    groupName: USDHC
+    baseAddress: 0x402c0000
+    addressBlock: {offset: 0x0, size: 0xd0, usage: registers}
+    interrupts:
+      USDHC1: {value: 110}
+  USDHC2:
+    description: uSDHC
+    groupName: USDHC
+    derivedFrom: USDHC1
+    baseAddress: 0x402c4000
+    interrupts:
+      USDHC2: {value: 111}
+  ENET2: {description: ENET, groupName: ENET, baseAddress: 0x402d4000, addressBlock: {offset: 0x0, size: 0x628, usage: registers}}
+  ENET:
+    description: ENET
+    groupName: ENET
+    derivedFrom: ENET2
+    baseAddress: 0x402d8000
+    interrupts:
+      ENET: {value: 114}
+      ENET_1588_Timer: {value: 115}
+  USB1:
+    description: USB
+    groupName: USB
+    baseAddress: 0x402e0000
+    addressBlock: {offset: 0x0, size: 0x1e0, usage: registers}
+    interrupts:
+      USB_OTG1: {value: 113}
+  USB2:
+    description: USB
+    groupName: USB
+    derivedFrom: USB1
+    baseAddress: 0x402e0200
+    interrupts:
+      USB_OTG2: {value: 112}
+  USBNC1: {description: USB, groupName: USBNC, baseAddress: 0x402e0000, addressBlock: {offset: 0x0, size: 0x81c, usage: registers}}
+  USBNC2: {description: USB, groupName: USBNC, baseAddress: 0x402e0004, addressBlock: {offset: 0x0, size: 0x81c, usage: registers}}
+  SEMC:
+    description: SEMC
+    groupName: SEMC
+    baseAddress: 0x402f0000
+    addressBlock: {offset: 0x0, size: 0x1000, usage: registers}
+    interrupts:
+      SEMC: {value: 109}
+  DCP: {description: DCP register reference index, groupName: DCP, baseAddress: 0x402fc000, addressBlock: {offset: 0x0, size: 0x434, usage: registers}}
+  SPDIF:
+    description: SPDIF
+    groupName: SPDIF
+    baseAddress: 0x40380000
+    addressBlock: {offset: 0x0, size: 0x54, usage: registers}
+    interrupts:
+      SPDIF: {value: 60}
+  SAI1:
+    description: SAI
+    groupName: SAI
+    baseAddress: 0x40384000
+    addressBlock: {offset: 0x0, size: 0xe4, usage: registers}
+    interrupts:
+      SAI1: {value: 56}
+  SAI2:
+    description: SAI
+    groupName: SAI
+    baseAddress: 0x40388000
+    addressBlock: {offset: 0x0, size: 0xe4, usage: registers}
+    interrupts:
+      SAI2: {value: 57}
+  SAI3:
+    description: SAI
+    groupName: SAI
+    derivedFrom: SAI2
+    baseAddress: 0x4038c000
+    interrupts:
+      SAI3_RX: {value: 58}
+      SAI3_TX: {value: 59}
+  LPSPI1:
+    description: LPSPI
+    groupName: LPSPI
+    baseAddress: 0x40394000
+    addressBlock: {offset: 0x0, size: 0x78, usage: registers}
+    interrupts:
+      LPSPI1: {value: 32}
+  LPSPI2:
+    description: LPSPI
+    groupName: LPSPI
+    derivedFrom: LPSPI1
+    baseAddress: 0x40398000
+    interrupts:
+      LPSPI2: {value: 33}
+  LPSPI3:
+    description: LPSPI
+    groupName: LPSPI
+    derivedFrom: LPSPI1
+    baseAddress: 0x4039c000
+    interrupts:
+      LPSPI3: {value: 34}
+  LPSPI4:
+    description: LPSPI
+    groupName: LPSPI
+    derivedFrom: LPSPI1
+    baseAddress: 0x403a0000
+    interrupts:
+      LPSPI4: {value: 35}
+  ADC_ETC: {description: ADC_ETC, groupName: ADC_ETC, baseAddress: 0x403b0000, addressBlock: {offset: 0x0, size: 0x150, usage: registers}}
+  AOI1: {description: AOI, groupName: AOI, baseAddress: 0x403b4000, addressBlock: {offset: 0x0, size: 0x10, usage: registers}}
+  AOI2: {description: AOI, groupName: AOI, derivedFrom: AOI1, baseAddress: 0x403b8000}
+  XBARA1: {description: Crossbar Switch, groupName: XBARA, baseAddress: 0x403bc000, addressBlock: {offset: 0x0, size: 0x88, usage: registers}}
+  XBARB2: {description: Crossbar Switch, groupName: XBARA, baseAddress: 0x403c0000, addressBlock: {offset: 0x0, size: 0x10, usage: registers}}
+  XBARB3: {description: Crossbar Switch, groupName: XBARA, derivedFrom: XBARB2, baseAddress: 0x403c4000}
+  ENC1:
+    description: QDC
+    groupName: ENC
+    baseAddress: 0x403c8000
+    addressBlock: {offset: 0x0, size: 0x28, usage: registers}
+    interrupts:
+      ENC1: {value: 129}
+  ENC2:
+    description: QDC
+    groupName: ENC
+    derivedFrom: ENC1
+    baseAddress: 0x403cc000
+    interrupts:
+      ENC2: {value: 130}
+  ENC3:
+    description: QDC
+    groupName: ENC
+    derivedFrom: ENC1
+    baseAddress: 0x403d0000
+    interrupts:
+      ENC3: {value: 131}
+  ENC4:
+    description: QDC
+    groupName: ENC
+    derivedFrom: ENC1
+    baseAddress: 0x403d4000
+    interrupts:
+      ENC4: {value: 132}
+  PWM1: {description: PWM, groupName: PWM, baseAddress: 0x403dc000, addressBlock: {offset: 0x0, size: 0x196, usage: registers}}
+  PWM2:
+    description: PWM
+    groupName: PWM
+    derivedFrom: PWM1
+    baseAddress: 0x403e0000
+    interrupts:
+      PWM2_0: {value: 137}
+      PWM2_1: {value: 138}
+      PWM2_2: {value: 139}
+      PWM2_3: {value: 140}
+      PWM2_FAULT: {value: 141}
+  PWM3:
+    description: PWM
+    groupName: PWM
+    derivedFrom: PWM1
+    baseAddress: 0x403e4000
+    interrupts:
+      PWM3_0: {value: 142}
+      PWM3_1: {value: 143}
+      PWM3_2: {value: 144}
+      PWM3_3: {value: 145}
+      PWM3_FAULT: {value: 146}
+  PWM4:
+    description: PWM
+    groupName: PWM
+    derivedFrom: PWM1
+    baseAddress: 0x403e8000
+    interrupts:
+      PWM4_0: {value: 147}
+      PWM4_1: {value: 148}
+      PWM4_2: {value: 149}
+      PWM4_3: {value: 150}
+      PWM4_FAULT: {value: 151}
+  BEE:
+    description: Bus Encryption Engine
+    groupName: BEE
+    baseAddress: 0x403ec000
+    addressBlock: {offset: 0x0, size: 0x48, usage: registers}
+    interrupts:
+      BEE: {value: 55}
+  LPI2C1:
+    description: LPI2C
+    groupName: LPI2C
+    baseAddress: 0x403f0000
+    addressBlock: {offset: 0x0, size: 0x174, usage: registers}
+    interrupts:
+      LPI2C1: {value: 28}
+  LPI2C2:
+    description: LPI2C
+    groupName: LPI2C
+    derivedFrom: LPI2C1
+    baseAddress: 0x403f4000
+    interrupts:
+      LPI2C2: {value: 29}
+  LPI2C3:
+    description: LPI2C
+    groupName: LPI2C
+    derivedFrom: LPI2C1
+    baseAddress: 0x403f8000
+    interrupts:
+      LPI2C3: {value: 30}
+  LPI2C4:
+    description: LPI2C
+    groupName: LPI2C
+    derivedFrom: LPI2C1
+    baseAddress: 0x403fc000
+    interrupts:
+      LPI2C4: {value: 31}
+  CM7_MCM: {description: CM7_MCM, groupName: CM7_MCM, baseAddress: 0xe0080000, addressBlock: {offset: 0x0, size: 0x1000, usage: registers}}
+AIPSTZ1:
+  _include:
+    - ../peripherals/aipstz/mpr.yaml
+DCDC:
+  _include:
+    - ../peripherals/dcdc/reg0.yaml
+PIT:
+  _include:
+    - ../peripherals/pit/ltmr64h.yaml
+    - ../peripherals/pit/mcr-mimxrt1062.yaml
+CMP1:
+  _include:
+    - ../peripherals/acmp/cr0.yaml
+IOMUXC_SNVS_GPR:
+  _include:
+    - ../peripherals/iomuxc_snvs_gpr/gpr0.yaml
+IOMUXC_SNVS:
+  _include:
+    - ../peripherals/iomuxc_snvs/sw_mux_ctl_pad_wakeup.yaml
+IOMUXC_GPR:
+  _include:
+    - ../peripherals/iomuxc_gpr/gpr0.yaml
+FLEXRAM:
+  _include:
+    - ../peripherals/flexram/tcm_ctrl.yaml
+EWM:
+  _include:
+    - ../peripherals/ewm/ctrl-mimxrt1062.yaml
+WDOG1:
+  _include:
+    - ../peripherals/wdog/wcr.yaml
+RTWDOG:
+  _include:
+    - ../peripherals/rtwdog/cs.yaml
+GPIO5:
+  _include:
+    - ../peripherals/gpio/dr.yaml
+    - ../peripherals/gpio/interrupts.yaml
+ADC1:
+  _include:
+    - ../peripherals/adc/hc0.yaml
+TRNG:
+  _include:
+    - ../peripherals/trng/mctl.yaml
+SNVS:
+  _include:
+    - ../peripherals/snvs/hplr.yaml
+    - ../peripherals/snvs/interrupts.yaml
+CCM_ANALOG:
+  _include:
+    - ../peripherals/ccm_analog/pll_arm.yaml
+PMU:
+  _include:
+    - ../peripherals/pmu/reg_1p1.yaml
+TEMPMON:
+  _include:
+    - ../peripherals/tempmon/tempsense0.yaml
+    - ../peripherals/tempmon/interrupts.yaml
+USB_ANALOG:
+  _include:
+    - ../peripherals/usb_analog/usb1_vbus_detect.yaml
+XTALOSC24M:
+  _include:
+    - ../peripherals/xtalosc24m/misc0.yaml
+USBPHY1:
+  _include:
+    - ../peripherals/usbphy/debug0_status.yaml
+    - ../peripherals/usbphy/pwd-mimxrt1062.yaml
+CSU:
+  _include:
+    - ../peripherals/csu/csl%s.yaml
+TSC:
+  _include:
+    - ../peripherals/tsc/basic_setting.yaml
+DMA0:
+  _include:
+    - ../peripherals/dma/cr-mimxrt1062.yaml
+    - ../peripherals/dma/interrupts-mimxrt1062.yaml
+DMAMUX:
+  _include:
+    - ../peripherals/dmamux/chcfg.yaml
+GPC:
+  _include:
+    - ../peripherals/gpc/cntr.yaml
+PGC:
+  _include:
+    - ../peripherals/pgc/mega_ctrl.yaml
+SRC:
+  _include:
+    - ../peripherals/src/scr.yaml
+CCM:
+  _include:
+    - ../peripherals/ccm/ccr.yaml
+    - ../peripherals/ccm/interrupts.yaml
+ROMC:
+  _include:
+    - ../peripherals/romc/rompatch%sd.yaml
+LPUART1:
+  _include:
+    - ../peripherals/lpuart/verid.yaml
+FLEXIO1:
+  _include:
+    - ../peripherals/flexio/verid.yaml
+    - ../peripherals/flexio/param.yaml
+FLEXIO2:
+  _include:
+    - ../peripherals/flexio/verid.yaml
+    - ../peripherals/flexio/param-mimxrt1062.yaml
+CAN1:
+  _include:
+    - ../peripherals/can/mcr-mimxrt1062.yaml
+CAN3:
+  _include:
+    - ../peripherals/can/rxfir.yaml
+    - ../peripherals/can/timer.yaml
+    - ../peripherals/can/mcr-mimxrt1062-can3.yaml
+TMR1:
+  _include:
+    - ../peripherals/tmr/comp10.yaml
+GPT1:
+  _include:
+    - ../peripherals/gpt/cr.yaml
+OCOTP:
+  _include:
+    - ../peripherals/ocotp/ctrl.yaml
+IOMUXC:
+  _include:
+    - ../peripherals/iomuxc/sw_mux_ctl_pad_gpio_emc_00.yaml
+KPP:
+  _include:
+    - ../peripherals/kpp/kpcr.yaml
+FLEXSPI2:
+  _include:
+    - ../peripherals/flexspi/mcr0.yaml
+PXP:
+  _include:
+    - ../peripherals/pxp/ctrl.yaml
+LCDIF:
+  _include:
+    - ../peripherals/lcdif/ctrl.yaml
+CSI:
+  _include:
+    - ../peripherals/csi/cr1.yaml
+USDHC1:
+  _include:
+    - ../peripherals/usdhc/ds_addr.yaml
+ENET2:
+  _include:
+    - ../peripherals/enet/palr.yaml
+    - ../peripherals/enet/mmfr-mk66f18.yaml
+    - ../peripherals/enet/eir-mimxrt1062.yaml
+    - ../peripherals/enet/interrupts-mimxrt1062.yaml
+USB1:
+  _include:
+    - ../peripherals/usb/id.yaml
+USBNC1:
+  _include:
+    - ../peripherals/usbnc/usb_otg1_ctrl.yaml
+USBNC2:
+  _include:
+    - ../peripherals/usbnc/usb_otg2_ctrl.yaml
+SEMC:
+  _include:
+    - ../peripherals/semc/mcr.yaml
+DCP:
+  _include:
+    - ../peripherals/dcp/ctrl.yaml
+    - ../peripherals/dcp/interrupts.yaml
+SPDIF:
+  _include:
+    - ../peripherals/spdif/scr.yaml
+SAI1:
+  _include:
+    - ../peripherals/sai/verid.yaml
+    - ../peripherals/sai/param.yaml
+SAI2:
+  _include:
+    - ../peripherals/sai/verid.yaml
+    - ../peripherals/sai/param-mimxrt1062.yaml
+LPSPI1:
+  _include:
+    - ../peripherals/lpspi/verid.yaml
+ADC_ETC:
+  _include:
+    - ../peripherals/adc_etc/ctrl.yaml
+    - ../peripherals/adc_etc/interrupts.yaml
+AOI1:
+  _include:
+    - ../peripherals/aoi/bfcrt010.yaml
+XBARA1:
+  _include:
+    - ../peripherals/xbara/sel0.yaml
+    - ../peripherals/xbara/interrupts.yaml
+XBARB2:
+  _include:
+    - ../peripherals/xbara/sel0-mimxrt1062.yaml
+ENC1:
+  _include:
+    - ../peripherals/enc/ctrl.yaml
+PWM1:
+  _include:
+    - ../peripherals/pwm/sm.yaml
+    - ../peripherals/pwm/interrupts.yaml
+BEE:
+  _include:
+    - ../peripherals/bee/ctrl.yaml
+LPI2C1:
+  _include:
+    - ../peripherals/lpi2c/verid.yaml
+CM7_MCM:
+  _include:
+    - ../peripherals/cm7_mcm/iscr.yaml

@@ -1,0 +1,81 @@
+# SPDX-License-Identifier: BSD-3-Clause
+# Made by tools/import_svd.py. Do not edit: corrections go into patches/.
+_add:
+  PLAMC:
+    description: Crossbar Switch (AXBS) Master Configuration
+    addressOffset: 0xa
+    size: 16
+    access: read-only
+    resetValue: 0x7f
+    resetMask: 0xffff
+    fields:
+      AMC: {description: Each bit in the AMC field indicates whether there is a corresponding connection to the AXBS master input port., bitOffset: 0, bitWidth: 8, access: read-only}
+  FADR:
+    description: Fault address register
+    addressOffset: 0x20
+    access: read-only
+    resetValue: 0x0
+    resetMask: 0x0
+    fields:
+      ADDRESS: {description: Fault address, bitOffset: 0, bitWidth: 32, access: read-only}
+  FATR:
+    description: Fault attributes register
+    addressOffset: 0x24
+    access: read-only
+    resetValue: 0x0
+    resetMask: 0x0
+    fields:
+      BEDA: {description: Bus error access type, bitOffset: 0, bitWidth: 1, access: read-only}
+      BEMD: {description: Bus error privilege level, bitOffset: 1, bitWidth: 1, access: read-only}
+      BESZ: {description: Bus error size, bitOffset: 4, bitWidth: 2, access: read-only}
+      BEWT: {description: Bus error write, bitOffset: 7, bitWidth: 1, access: read-only}
+      BEMN: {description: Bus error master number, bitOffset: 8, bitWidth: 4, access: read-only}
+      BEOVR: {description: Bus error overrun, bitOffset: 31, bitWidth: 1, access: read-only}
+  FDR:
+    description: Fault data register
+    addressOffset: 0x28
+    access: read-only
+    resetValue: 0x0
+    resetMask: 0x0
+    fields:
+      DATA: {description: Fault data, bitOffset: 0, bitWidth: 32, access: read-only}
+  CPO:
+    description: Compute Operation Control Register
+    addressOffset: 0x40
+    resetValue: 0x0
+    resetMask: 0xffffffff
+    fields:
+      CPOREQ: {description: Compute Operation request, bitOffset: 0, bitWidth: 1, access: read-write}
+      CPOACK: {description: Compute Operation acknowledge, bitOffset: 1, bitWidth: 1, access: read-only}
+      CPOWOI: {description: Compute Operation wakeup on interrupt, bitOffset: 2, bitWidth: 1, access: read-write}
+PLAMC:
+  AMC:
+    V0: [0, A bus master connection to AXBS input port n is absent]
+    V1: [1, A bus master connection to AXBS input port n is present]
+FATR:
+  BEDA:
+    V0: [0, Instruction]
+    V1: [1, Data]
+  BEMD:
+    V0: [0, User mode]
+    V1: [1, Supervisor/privileged mode]
+  BESZ:
+    V00: [0, "8-bit access"]
+    V01: [1, "16-bit access"]
+    V10: [2, "32-bit access"]
+  BEWT:
+    V0: [0, Read access]
+    V1: [1, Write access]
+  BEOVR:
+    V0: [0, No bus error overrun]
+    V1: [1, Bus error overrun occurred. The FADR and FDR registers and the other FATR bits are not updated to reflect this new bus error.]
+CPO:
+  CPOREQ:
+    V0: [0, Request is cleared.]
+    V1: [1, Request Compute Operation.]
+  CPOACK:
+    V0: [0, Compute operation entry has not completed or compute operation exit has completed.]
+    V1: [1, Compute operation entry has completed or compute operation exit has not completed.]
+  CPOWOI:
+    V0: [0, No effect.]
+    V1: [1, "When set, the CPOREQ is cleared on any interrupt or exception vector fetch."]

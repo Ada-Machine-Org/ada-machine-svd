@@ -1,0 +1,46 @@
+# SPDX-License-Identifier: BSD-3-Clause
+# Made by tools/import_svd.py. Do not edit: corrections go into patches/.
+_add:
+  FLT:
+    description: I2C Programmable Input Glitch Filter register
+    addressOffset: 0x6
+    size: 8
+    resetValue: 0x0
+    resetMask: 0xff
+    fields:
+      FLT: {description: I2C Programmable Filter Factor, bitOffset: 0, bitWidth: 4, access: read-write}
+      STARTF: {description: I2C Bus Start Detect Flag, bitOffset: 4, bitWidth: 1, access: read-write}
+      SSIE: {description: I2C Bus Stop or Start Interrupt Enable, bitOffset: 5, bitWidth: 1, access: read-write}
+      STOPF: {description: I2C Bus Stop Detect Flag, bitOffset: 6, bitWidth: 1, access: read-write}
+      SHEN: {description: Stop Hold Enable, bitOffset: 7, bitWidth: 1, access: read-write}
+  SLTH:
+    description: I2C SCL Low Timeout Register High
+    addressOffset: 0xa
+    size: 8
+    resetValue: 0x0
+    resetMask: 0xff
+    fields:
+      SSLT: {description: Most significant byte of SCL low timeout value that determines the timeout period of SCL low., bitOffset: 0, bitWidth: 8, access: read-write}
+  SLTL:
+    description: I2C SCL Low Timeout Register Low
+    addressOffset: 0xb
+    size: 8
+    resetValue: 0x0
+    resetMask: 0xff
+    fields:
+      SSLT: {description: Least significant byte of SCL low timeout value that determines the timeout period of SCL low., bitOffset: 0, bitWidth: 8, access: read-write}
+FLT:
+  FLT:
+    V0: [0, No filter/bypass]
+  STARTF:
+    V0: [0, No start happens on I2C bus]
+    V1: [1, Start detected on I2C bus]
+  SSIE:
+    V0: [0, Stop or start detection interrupt is disabled]
+    V1: [1, Stop or start detection interrupt is enabled]
+  STOPF:
+    V0: [0, No stop happens on I2C bus]
+    V1: [1, Stop detected on I2C bus]
+  SHEN:
+    V0: [0, "Stop holdoff is disabled. The MCU's entry to stop mode is not gated."]
+    V1: [1, Stop holdoff is enabled.]

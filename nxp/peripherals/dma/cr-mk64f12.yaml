@@ -1,0 +1,407 @@
+# SPDX-License-Identifier: BSD-3-Clause
+# Made by tools/import_svd.py. Do not edit: corrections go into patches/.
+_add:
+  CR:
+    description: Control Register
+    addressOffset: 0x0
+    resetValue: 0x0
+    resetMask: 0xffffffff
+    fields:
+      EDBG: {description: Enable Debug, bitOffset: 1, bitWidth: 1, access: read-write}
+      ERCA: {description: Enable Round Robin Channel Arbitration, bitOffset: 2, bitWidth: 1, access: read-write}
+      HOE: {description: Halt On Error, bitOffset: 4, bitWidth: 1, access: read-write}
+      HALT: {description: Halt DMA Operations, bitOffset: 5, bitWidth: 1, access: read-write}
+      CLM: {description: Continuous Link Mode, bitOffset: 6, bitWidth: 1, access: read-write}
+      EMLM: {description: Enable Minor Loop Mapping, bitOffset: 7, bitWidth: 1, access: read-write}
+      ECX: {description: Error Cancel Transfer, bitOffset: 16, bitWidth: 1, access: read-write}
+      CX: {description: Cancel Transfer, bitOffset: 17, bitWidth: 1, access: read-write}
+  ES:
+    description: Error Status Register
+    addressOffset: 0x4
+    access: read-only
+    resetValue: 0x0
+    resetMask: 0xffffffff
+    fields:
+      DBE: {description: Destination Bus Error, bitOffset: 0, bitWidth: 1, access: read-only}
+      SBE: {description: Source Bus Error, bitOffset: 1, bitWidth: 1, access: read-only}
+      SGE: {description: Scatter/Gather Configuration Error, bitOffset: 2, bitWidth: 1, access: read-only}
+      NCE: {description: NBYTES/CITER Configuration Error, bitOffset: 3, bitWidth: 1, access: read-only}
+      DOE: {description: Destination Offset Error, bitOffset: 4, bitWidth: 1, access: read-only}
+      DAE: {description: Destination Address Error, bitOffset: 5, bitWidth: 1, access: read-only}
+      SOE: {description: Source Offset Error, bitOffset: 6, bitWidth: 1, access: read-only}
+      SAE: {description: Source Address Error, bitOffset: 7, bitWidth: 1, access: read-only}
+      ERRCHN: {description: Error Channel Number or Canceled Channel Number, bitOffset: 8, bitWidth: 4, access: read-only}
+      CPE: {description: Channel Priority Error, bitOffset: 14, bitWidth: 1, access: read-only}
+      ECX: {description: Transfer Canceled, bitOffset: 16, bitWidth: 1, access: read-only}
+      VLD: {description: Logical OR of all ERR status bits, bitOffset: 31, bitWidth: 1, access: read-only}
+  CEEI:
+    description: Clear Enable Error Interrupt Register
+    addressOffset: 0x18
+    size: 8
+    access: write-only
+    resetValue: 0x0
+    resetMask: 0xff
+    fields:
+      CEEI: {description: Clear Enable Error Interrupt, bitOffset: 0, bitWidth: 4, access: write-only}
+      CAEE: {description: Clear All Enable Error Interrupts, bitOffset: 6, bitWidth: 1, access: write-only}
+      NOP: {description: No Op enable, bitOffset: 7, bitWidth: 1, access: write-only}
+  SEEI:
+    description: Set Enable Error Interrupt Register
+    addressOffset: 0x19
+    size: 8
+    access: write-only
+    resetValue: 0x0
+    resetMask: 0xff
+    fields:
+      SEEI: {description: Set Enable Error Interrupt, bitOffset: 0, bitWidth: 4, access: write-only}
+      SAEE: {description: Sets All Enable Error Interrupts, bitOffset: 6, bitWidth: 1, access: write-only}
+      NOP: {description: No Op enable, bitOffset: 7, bitWidth: 1, access: write-only}
+  CERQ:
+    description: Clear Enable Request Register
+    addressOffset: 0x1a
+    size: 8
+    access: write-only
+    resetValue: 0x0
+    resetMask: 0xff
+    fields:
+      CERQ: {description: Clear Enable Request, bitOffset: 0, bitWidth: 4, access: write-only}
+      CAER: {description: Clear All Enable Requests, bitOffset: 6, bitWidth: 1, access: write-only}
+      NOP: {description: No Op enable, bitOffset: 7, bitWidth: 1, access: write-only}
+  SERQ:
+    description: Set Enable Request Register
+    addressOffset: 0x1b
+    size: 8
+    access: write-only
+    resetValue: 0x0
+    resetMask: 0xff
+    fields:
+      SERQ: {description: Set enable request, bitOffset: 0, bitWidth: 4, access: write-only}
+      SAER: {description: Set All Enable Requests, bitOffset: 6, bitWidth: 1, access: write-only}
+      NOP: {description: No Op enable, bitOffset: 7, bitWidth: 1, access: write-only}
+  CDNE:
+    description: Clear DONE Status Bit Register
+    addressOffset: 0x1c
+    size: 8
+    access: write-only
+    resetValue: 0x0
+    resetMask: 0xff
+    fields:
+      CDNE: {description: Clear DONE Bit, bitOffset: 0, bitWidth: 4, access: write-only}
+      CADN: {description: Clears All DONE Bits, bitOffset: 6, bitWidth: 1, access: write-only}
+      NOP: {description: No Op enable, bitOffset: 7, bitWidth: 1, access: write-only}
+  SSRT:
+    description: Set START Bit Register
+    addressOffset: 0x1d
+    size: 8
+    access: write-only
+    resetValue: 0x0
+    resetMask: 0xff
+    fields:
+      SSRT: {description: Set START Bit, bitOffset: 0, bitWidth: 4, access: write-only}
+      SAST: {description: Set All START Bits (activates all channels), bitOffset: 6, bitWidth: 1, access: write-only}
+      NOP: {description: No Op enable, bitOffset: 7, bitWidth: 1, access: write-only}
+  CERR:
+    description: Clear Error Register
+    addressOffset: 0x1e
+    size: 8
+    access: write-only
+    resetValue: 0x0
+    resetMask: 0xff
+    fields:
+      CERR: {description: Clear Error Indicator, bitOffset: 0, bitWidth: 4, access: write-only}
+      CAEI: {description: Clear All Error Indicators, bitOffset: 6, bitWidth: 1, access: write-only}
+      NOP: {description: No Op enable, bitOffset: 7, bitWidth: 1, access: write-only}
+  CINT:
+    description: Clear Interrupt Request Register
+    addressOffset: 0x1f
+    size: 8
+    access: write-only
+    resetValue: 0x0
+    resetMask: 0xff
+    fields:
+      CINT: {description: Clear Interrupt Request, bitOffset: 0, bitWidth: 4, access: write-only}
+      CAIR: {description: Clear All Interrupt Requests, bitOffset: 6, bitWidth: 1, access: write-only}
+      NOP: {description: No Op enable, bitOffset: 7, bitWidth: 1, access: write-only}
+  HRS:
+    description: Hardware Request Status Register
+    addressOffset: 0x34
+    access: read-only
+    resetValue: 0x0
+    resetMask: 0xffffffff
+    fields:
+      HRS0: {description: Hardware Request Status Channel 0, bitOffset: 0, bitWidth: 1, access: read-only}
+      HRS1: {description: Hardware Request Status Channel 1, bitOffset: 1, bitWidth: 1, access: read-only}
+      HRS2: {description: Hardware Request Status Channel 2, bitOffset: 2, bitWidth: 1, access: read-only}
+      HRS3: {description: Hardware Request Status Channel 3, bitOffset: 3, bitWidth: 1, access: read-only}
+      HRS4: {description: Hardware Request Status Channel 4, bitOffset: 4, bitWidth: 1, access: read-only}
+      HRS5: {description: Hardware Request Status Channel 5, bitOffset: 5, bitWidth: 1, access: read-only}
+      HRS6: {description: Hardware Request Status Channel 6, bitOffset: 6, bitWidth: 1, access: read-only}
+      HRS7: {description: Hardware Request Status Channel 7, bitOffset: 7, bitWidth: 1, access: read-only}
+      HRS8: {description: Hardware Request Status Channel 8, bitOffset: 8, bitWidth: 1, access: read-only}
+      HRS9: {description: Hardware Request Status Channel 9, bitOffset: 9, bitWidth: 1, access: read-only}
+      HRS10: {description: Hardware Request Status Channel 10, bitOffset: 10, bitWidth: 1, access: read-only}
+      HRS11: {description: Hardware Request Status Channel 11, bitOffset: 11, bitWidth: 1, access: read-only}
+      HRS12: {description: Hardware Request Status Channel 12, bitOffset: 12, bitWidth: 1, access: read-only}
+      HRS13: {description: Hardware Request Status Channel 13, bitOffset: 13, bitWidth: 1, access: read-only}
+      HRS14: {description: Hardware Request Status Channel 14, bitOffset: 14, bitWidth: 1, access: read-only}
+      HRS15: {description: Hardware Request Status Channel 15, bitOffset: 15, bitWidth: 1, access: read-only}
+  DCHPRI%s:
+    dim: 16
+    dimIncrement: 0x1
+    dimIndex: "3,2,1,0,7,6,5,4,11,10,9,8,15,14,13,12"
+    description: Channel n Priority Register
+    addressOffset: 0x100
+    size: 8
+    resetValue: 0x0
+    resetMask: 0xff
+    fields:
+      CHPRI: {description: Channel n Arbitration Priority, bitOffset: 0, bitWidth: 4, access: read-write}
+      DPA: {description: Disable Preempt Ability, bitOffset: 6, bitWidth: 1, access: read-write}
+      ECP: {description: Enable Channel Preemption, bitOffset: 7, bitWidth: 1, access: read-write}
+  TCD%s_ATTR:
+    dim: 16
+    dimIncrement: 0x20
+    dimIndex: "0-15"
+    description: TCD Transfer Attributes
+    addressOffset: 0x1006
+    size: 16
+    resetValue: 0x0
+    resetMask: 0x0
+    fields:
+      DSIZE: {description: Destination Data Transfer Size, bitOffset: 0, bitWidth: 3, access: read-write}
+      DMOD: {description: Destination Address Modulo, bitOffset: 3, bitWidth: 5, access: read-write}
+      SSIZE: {description: Source data transfer size, bitOffset: 8, bitWidth: 3, access: read-write}
+      SMOD: {description: Source Address Modulo., bitOffset: 11, bitWidth: 5, access: read-write}
+  TCD%s_DLASTSGA:
+    dim: 16
+    dimIncrement: 0x20
+    dimIndex: "0-15"
+    description: TCD Last Destination Address Adjustment/Scatter Gather Address
+    addressOffset: 0x1018
+    resetValue: 0x0
+    resetMask: 0x0
+    fields:
+      DLASTSGA: {description: Destination last address adjustment or the memory address for the next transfer control descriptor to be loaded into this channel (scatter/gather), bitOffset: 0, bitWidth: 32, access: read-write}
+  TCD%s_CSR:
+    dim: 16
+    dimIncrement: 0x20
+    dimIndex: "0-15"
+    description: TCD Control and Status
+    addressOffset: 0x101c
+    size: 16
+    resetValue: 0x0
+    resetMask: 0xc1
+    fields:
+      START: {description: Channel Start, bitOffset: 0, bitWidth: 1, access: read-write}
+      INTMAJOR: {description: Enable an interrupt when major iteration count completes, bitOffset: 1, bitWidth: 1, access: read-write}
+      INTHALF: {description: Enable an interrupt when major counter is half complete., bitOffset: 2, bitWidth: 1, access: read-write}
+      DREQ: {description: Disable Request, bitOffset: 3, bitWidth: 1, access: read-write}
+      ESG: {description: Enable Scatter/Gather Processing, bitOffset: 4, bitWidth: 1, access: read-write}
+      MAJORELINK: {description: Enable channel-to-channel linking on major loop complete, bitOffset: 5, bitWidth: 1, access: read-write}
+      ACTIVE: {description: Channel Active, bitOffset: 6, bitWidth: 1, access: read-write}
+      DONE: {description: Channel Done, bitOffset: 7, bitWidth: 1, access: read-write}
+      MAJORLINKCH: {description: Link Channel Number, bitOffset: 8, bitWidth: 4, access: read-write}
+      BWC: {description: Bandwidth Control, bitOffset: 14, bitWidth: 2, access: read-write}
+CR:
+  EDBG:
+    V0: [0, "When in debug mode, the DMA continues to operate."]
+    V1: [1, "When in debug mode, the DMA stalls the start of a new channel. Executing channels are allowed to complete. Channel execution resumes when the system exits debug mode or the EDBG bit is cleared."]
+  ERCA:
+    V0: [0, "Fixed priority arbitration is used for channel selection ."]
+    V1: [1, "Round robin arbitration is used for channel selection ."]
+  HOE:
+    V0: [0, Normal operation]
+    V1: [1, "Any error causes the HALT bit to set. Subsequently, all service requests are ignored until the HALT bit is cleared."]
+  HALT:
+    V0: [0, Normal operation]
+    V1: [1, Stall the start of any new channels. Executing channels are allowed to complete. Channel execution resumes when this bit is cleared.]
+  CLM:
+    V0: [0, A minor loop channel link made to itself goes through channel arbitration before being activated again.]
+    V1: [1, "A minor loop channel link made to itself does not go through channel arbitration before being activated again. Upon minor loop completion, the channel activates again if that channel has a minor loop channel link enabled and the link channel is itself. This effectively applies the minor loop offsets and restarts the next minor loop."]
+  EMLM:
+    V0: [0, Disabled. TCDn.word2 is defined as a 32-bit NBYTES field.]
+    V1: [1, "Enabled. TCDn.word2 is redefined to include individual enable fields, an offset field, and the NBYTES field. The individual enable fields allow the minor loop offset to be applied to the source address, the destination address, or both. The NBYTES field is reduced when either offset is enabled."]
+  ECX:
+    V0: [0, Normal operation]
+    V1: [1, "Cancel the remaining data transfer in the same fashion as the CX bit. Stop the executing channel and force the minor loop to finish. The cancel takes effect after the last write of the current read/write sequence. The ECX bit clears itself after the cancel is honored. In addition to cancelling the transfer, ECX treats the cancel as an error condition, thus updating the Error Status register (DMAx_ES) and generating an optional error interrupt."]
+  CX:
+    V0: [0, Normal operation]
+    V1: [1, Cancel the remaining data transfer. Stop the executing channel and force the minor loop to finish. The cancel takes effect after the last write of the current read/write sequence. The CX bit clears itself after the cancel has been honored. This cancel retires the channel normally as if the minor loop was completed.]
+ES:
+  DBE:
+    V0: [0, No destination bus error]
+    V1: [1, The last recorded error was a bus error on a destination write]
+  SBE:
+    V0: [0, No source bus error]
+    V1: [1, The last recorded error was a bus error on a source read]
+  SGE:
+    V0: [0, No scatter/gather configuration error]
+    V1: [1, "The last recorded error was a configuration error detected in the TCDn_DLASTSGA field. This field is checked at the beginning of a scatter/gather operation after major loop completion if TCDn_CSR[ESG] is enabled. TCDn_DLASTSGA is not on a 32 byte boundary."]
+  NCE:
+    V0: [0, No NBYTES/CITER configuration error]
+    V1: [1, "The last recorded error was a configuration error detected in the TCDn_NBYTES or TCDn_CITER fields. TCDn_NBYTES is not a multiple of TCDn_ATTR[SSIZE] and TCDn_ATTR[DSIZE], or TCDn_CITER[CITER] is equal to zero, or TCDn_CITER[ELINK] is not equal to TCDn_BITER[ELINK]"]
+  DOE:
+    V0: [0, No destination offset configuration error]
+    V1: [1, "The last recorded error was a configuration error detected in the TCDn_DOFF field. TCDn_DOFF is inconsistent with TCDn_ATTR[DSIZE]."]
+  DAE:
+    V0: [0, No destination address configuration error]
+    V1: [1, "The last recorded error was a configuration error detected in the TCDn_DADDR field. TCDn_DADDR is inconsistent with TCDn_ATTR[DSIZE]."]
+  SOE:
+    V0: [0, No source offset configuration error]
+    V1: [1, "The last recorded error was a configuration error detected in the TCDn_SOFF field. TCDn_SOFF is inconsistent with TCDn_ATTR[SSIZE]."]
+  SAE:
+    V0: [0, No source address configuration error.]
+    V1: [1, "The last recorded error was a configuration error detected in the TCDn_SADDR field. TCDn_SADDR is inconsistent with TCDn_ATTR[SSIZE]."]
+  CPE:
+    V0: [0, No channel priority error]
+    V1: [1, "The last recorded error was a configuration error in the channel priorities . Channel priorities are not unique."]
+  ECX:
+    V0: [0, No canceled transfers]
+    V1: [1, The last recorded entry was a canceled transfer by the error cancel transfer input]
+  VLD:
+    V0: [0, No ERR bits are set]
+    V1: [1, At least one ERR bit is set indicating a valid error exists that has not been cleared]
+CEEI:
+  CAEE:
+    V0: [0, Clear only the EEI bit specified in the CEEI field]
+    V1: [1, Clear all bits in EEI]
+  NOP:
+    V0: [0, Normal operation]
+    V1: [1, "No operation, ignore the other bits in this register"]
+SEEI:
+  SAEE:
+    V0: [0, Set only the EEI bit specified in the SEEI field.]
+    V1: [1, Sets all bits in EEI]
+  NOP:
+    V0: [0, Normal operation]
+    V1: [1, "No operation, ignore the other bits in this register"]
+CERQ:
+  CAER:
+    V0: [0, Clear only the ERQ bit specified in the CERQ field]
+    V1: [1, Clear all bits in ERQ]
+  NOP:
+    V0: [0, Normal operation]
+    V1: [1, "No operation, ignore the other bits in this register"]
+SERQ:
+  SAER:
+    V0: [0, Set only the ERQ bit specified in the SERQ field]
+    V1: [1, Set all bits in ERQ]
+  NOP:
+    V0: [0, Normal operation]
+    V1: [1, "No operation, ignore the other bits in this register"]
+CDNE:
+  CADN:
+    V0: [0, "Clears only the TCDn_CSR[DONE] bit specified in the CDNE field"]
+    V1: [1, "Clears all bits in TCDn_CSR[DONE]"]
+  NOP:
+    V0: [0, Normal operation]
+    V1: [1, "No operation, ignore the other bits in this register"]
+SSRT:
+  SAST:
+    V0: [0, "Set only the TCDn_CSR[START] bit specified in the SSRT field"]
+    V1: [1, "Set all bits in TCDn_CSR[START]"]
+  NOP:
+    V0: [0, Normal operation]
+    V1: [1, "No operation, ignore the other bits in this register"]
+CERR:
+  CAEI:
+    V0: [0, Clear only the ERR bit specified in the CERR field]
+    V1: [1, Clear all bits in ERR]
+  NOP:
+    V0: [0, Normal operation]
+    V1: [1, "No operation, ignore the other bits in this register"]
+CINT:
+  CAIR:
+    V0: [0, Clear only the INT bit specified in the CINT field]
+    V1: [1, Clear all bits in INT]
+  NOP:
+    V0: [0, Normal operation]
+    V1: [1, "No operation, ignore the other bits in this register"]
+HRS:
+  HRS0:
+    V0: [0, A hardware service request for channel 0 is not present]
+    V1: [1, A hardware service request for channel 0 is present]
+  HRS1:
+    V0: [0, A hardware service request for channel 1 is not present]
+    V1: [1, A hardware service request for channel 1 is present]
+  HRS2:
+    V0: [0, A hardware service request for channel 2 is not present]
+    V1: [1, A hardware service request for channel 2 is present]
+  HRS3:
+    V0: [0, A hardware service request for channel 3 is not present]
+    V1: [1, A hardware service request for channel 3 is present]
+  HRS4:
+    V0: [0, A hardware service request for channel 4 is not present]
+    V1: [1, A hardware service request for channel 4 is present]
+  HRS5:
+    V0: [0, A hardware service request for channel 5 is not present]
+    V1: [1, A hardware service request for channel 5 is present]
+  HRS6:
+    V0: [0, A hardware service request for channel 6 is not present]
+    V1: [1, A hardware service request for channel 6 is present]
+  HRS7:
+    V0: [0, A hardware service request for channel 7 is not present]
+    V1: [1, A hardware service request for channel 7 is present]
+  HRS8:
+    V0: [0, A hardware service request for channel 8 is not present]
+    V1: [1, A hardware service request for channel 8 is present]
+  HRS9:
+    V0: [0, A hardware service request for channel 9 is not present]
+    V1: [1, A hardware service request for channel 9 is present]
+  HRS10:
+    V0: [0, A hardware service request for channel 10 is not present]
+    V1: [1, A hardware service request for channel 10 is present]
+  HRS11:
+    V0: [0, A hardware service request for channel 11 is not present]
+    V1: [1, A hardware service request for channel 11 is present]
+  HRS12:
+    V0: [0, A hardware service request for channel 12 is not present]
+    V1: [1, A hardware service request for channel 12 is present]
+  HRS13:
+    V0: [0, A hardware service request for channel 13 is not present]
+    V1: [1, A hardware service request for channel 13 is present]
+  HRS14:
+    V0: [0, A hardware service request for channel 14 is not present]
+    V1: [1, A hardware service request for channel 14 is present]
+  HRS15:
+    V0: [0, A hardware service request for channel 15 is not present]
+    V1: [1, A hardware service request for channel 15 is present]
+DCHPRI%s:
+  DPA:
+    V0: [0, Channel n can suspend a lower priority channel]
+    V1: [1, "Channel n cannot suspend any channel, regardless of channel priority"]
+  ECP:
+    V0: [0, "Channel n cannot be suspended by a higher priority channel's service request"]
+    V1: [1, Channel n can be temporarily suspended by the service request of a higher priority channel]
+TCD%s_ATTR:
+  SSIZE:
+    V000: [0, "8-bit"]
+    V001: [1, "16-bit"]
+    V010: [2, "32-bit"]
+    V100: [4, "16-byte"]
+    V101: [5, "32-byte"]
+  SMOD:
+    V0: [0, Source address modulo feature is disabled]
+TCD%s_CSR:
+  START:
+    V0: [0, The channel is not explicitly started]
+    V1: [1, The channel is explicitly started via a software initiated service request]
+  INTMAJOR:
+    V0: [0, The end-of-major loop interrupt is disabled]
+    V1: [1, The end-of-major loop interrupt is enabled]
+  INTHALF:
+    V0: [0, The half-point interrupt is disabled]
+    V1: [1, The half-point interrupt is enabled]
+  DREQ:
+    V0: [0, "The channel's ERQ bit is not affected"]
+    V1: [1, "The channel's ERQ bit is cleared when the major loop is complete"]
+  ESG:
+    V0: [0, "The current channel's TCD is normal format."]
+    V1: [1, "The current channel's TCD specifies a scatter gather format. The DLASTSGA field provides a memory pointer to the next TCD to be loaded into this channel after the major loop completes its execution."]
+  MAJORELINK:
+    V0: [0, The channel-to-channel linking is disabled]
+    V1: [1, The channel-to-channel linking is enabled]
+  BWC:
+    V00: [0, No eDMA engine stalls]
+    V10: [2, eDMA engine stalls for 4 cycles after each r/w]
+    V11: [3, eDMA engine stalls for 8 cycles after each r/w]

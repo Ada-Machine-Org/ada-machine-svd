@@ -1,0 +1,208 @@
+# SPDX-License-Identifier: BSD-3-Clause
+# Made by tools/import_svd.py. Do not edit: corrections go into patches/.
+_add:
+  PFB0CR:
+    description: Flash Bank 0 Control Register
+    addressOffset: 0x4
+    resetValue: 0x3002001f
+    resetMask: 0xffffffff
+    fields:
+      B0SEBE: {description: Bank 0 Single Entry Buffer Enable, bitOffset: 0, bitWidth: 1, access: read-write}
+      B0IPE: {description: Bank 0 Instruction Prefetch Enable, bitOffset: 1, bitWidth: 1, access: read-write}
+      B0DPE: {description: Bank 0 Data Prefetch Enable, bitOffset: 2, bitWidth: 1, access: read-write}
+      B0ICE: {description: Bank 0 Instruction Cache Enable, bitOffset: 3, bitWidth: 1, access: read-write}
+      B0DCE: {description: Bank 0 Data Cache Enable, bitOffset: 4, bitWidth: 1, access: read-write}
+      CRC: {description: Cache Replacement Control, bitOffset: 5, bitWidth: 3, access: read-write}
+      B0MW: {description: Bank 0 Memory Width, bitOffset: 17, bitWidth: 2, access: read-only}
+      S_B_INV: {description: Invalidate Prefetch Speculation Buffer, bitOffset: 19, bitWidth: 1, access: write-only}
+      CINV_WAY: {description: Cache Invalidate Way x, bitOffset: 20, bitWidth: 4, access: write-only}
+      CLCK_WAY: {description: Cache Lock Way x, bitOffset: 24, bitWidth: 4, access: read-write}
+      B0RWSC: {description: Bank 0 Read Wait State Control, bitOffset: 28, bitWidth: 4, access: read-only}
+  PFB1CR:
+    description: Flash Bank 1 Control Register
+    addressOffset: 0x8
+    resetValue: 0x3002001f
+    resetMask: 0xffffffff
+    fields:
+      B1SEBE: {description: Bank 1 Single Entry Buffer Enable, bitOffset: 0, bitWidth: 1, access: read-write}
+      B1IPE: {description: Bank 1 Instruction Prefetch Enable, bitOffset: 1, bitWidth: 1, access: read-write}
+      B1DPE: {description: Bank 1 Data Prefetch Enable, bitOffset: 2, bitWidth: 1, access: read-write}
+      B1ICE: {description: Bank 1 Instruction Cache Enable, bitOffset: 3, bitWidth: 1, access: read-write}
+      B1DCE: {description: Bank 1 Data Cache Enable, bitOffset: 4, bitWidth: 1, access: read-write}
+      B1MW: {description: Bank 1 Memory Width, bitOffset: 17, bitWidth: 2, access: read-only}
+      B1RWSC: {description: Bank 1 Read Wait State Control, bitOffset: 28, bitWidth: 4, access: read-only}
+  TAGVDW0S%s:
+    dim: 8
+    dimIncrement: 0x4
+    dimIndex: "0-7"
+    description: Cache Tag Storage
+    addressOffset: 0x100
+    resetValue: 0x0
+    resetMask: 0xffffffff
+    fields:
+      valid: {description: "1-bit valid for cache entry", bitOffset: 0, bitWidth: 1, access: read-write}
+      tag: {description: "13-bit tag for cache entry", bitOffset: 6, bitWidth: 13, access: read-write}
+  TAGVDW1S%s:
+    dim: 8
+    dimIncrement: 0x4
+    dimIndex: "0-7"
+    description: Cache Tag Storage
+    addressOffset: 0x120
+    resetValue: 0x0
+    resetMask: 0xffffffff
+    fields:
+      valid: {description: "1-bit valid for cache entry", bitOffset: 0, bitWidth: 1, access: read-write}
+      tag: {description: "13-bit tag for cache entry", bitOffset: 6, bitWidth: 13, access: read-write}
+  TAGVDW2S%s:
+    dim: 8
+    dimIncrement: 0x4
+    dimIndex: "0-7"
+    description: Cache Tag Storage
+    addressOffset: 0x140
+    resetValue: 0x0
+    resetMask: 0xffffffff
+    fields:
+      valid: {description: "1-bit valid for cache entry", bitOffset: 0, bitWidth: 1, access: read-write}
+      tag: {description: "13-bit tag for cache entry", bitOffset: 6, bitWidth: 13, access: read-write}
+  TAGVDW3S%s:
+    dim: 8
+    dimIncrement: 0x4
+    dimIndex: "0-7"
+    description: Cache Tag Storage
+    addressOffset: 0x160
+    resetValue: 0x0
+    resetMask: 0xffffffff
+    fields:
+      valid: {description: "1-bit valid for cache entry", bitOffset: 0, bitWidth: 1, access: read-write}
+      tag: {description: "13-bit tag for cache entry", bitOffset: 6, bitWidth: 13, access: read-write}
+  DATAW0S%sU:
+    dim: 8
+    dimIncrement: 0x8
+    dimIndex: "0-7"
+    description: Cache Data Storage (upper word)
+    addressOffset: 0x200
+    resetValue: 0x0
+    resetMask: 0xffffffff
+    fields:
+      data: {description: "Bits [63:32] of data entry", bitOffset: 0, bitWidth: 32, access: read-write}
+  DATAW0S%sL:
+    dim: 8
+    dimIncrement: 0x8
+    dimIndex: "0-7"
+    description: Cache Data Storage (lower word)
+    addressOffset: 0x204
+    resetValue: 0x0
+    resetMask: 0xffffffff
+    fields:
+      data: {description: "Bits [31:0] of data entry", bitOffset: 0, bitWidth: 32, access: read-write}
+  DATAW1S%sU:
+    dim: 8
+    dimIncrement: 0x8
+    dimIndex: "0-7"
+    description: Cache Data Storage (upper word)
+    addressOffset: 0x240
+    resetValue: 0x0
+    resetMask: 0xffffffff
+    fields:
+      data: {description: "Bits [63:32] of data entry", bitOffset: 0, bitWidth: 32, access: read-write}
+  DATAW1S%sL:
+    dim: 8
+    dimIncrement: 0x8
+    dimIndex: "0-7"
+    description: Cache Data Storage (lower word)
+    addressOffset: 0x244
+    resetValue: 0x0
+    resetMask: 0xffffffff
+    fields:
+      data: {description: "Bits [31:0] of data entry", bitOffset: 0, bitWidth: 32, access: read-write}
+  DATAW2S%sU:
+    dim: 8
+    dimIncrement: 0x8
+    dimIndex: "0-7"
+    description: Cache Data Storage (upper word)
+    addressOffset: 0x280
+    resetValue: 0x0
+    resetMask: 0xffffffff
+    fields:
+      data: {description: "Bits [63:32] of data entry", bitOffset: 0, bitWidth: 32, access: read-write}
+  DATAW2S%sL:
+    dim: 8
+    dimIncrement: 0x8
+    dimIndex: "0-7"
+    description: Cache Data Storage (lower word)
+    addressOffset: 0x284
+    resetValue: 0x0
+    resetMask: 0xffffffff
+    fields:
+      data: {description: "Bits [31:0] of data entry", bitOffset: 0, bitWidth: 32, access: read-write}
+  DATAW3S%sU:
+    dim: 8
+    dimIncrement: 0x8
+    dimIndex: "0-7"
+    description: Cache Data Storage (upper word)
+    addressOffset: 0x2c0
+    resetValue: 0x0
+    resetMask: 0xffffffff
+    fields:
+      data: {description: "Bits [63:32] of data entry", bitOffset: 0, bitWidth: 32, access: read-write}
+  DATAW3S%sL:
+    dim: 8
+    dimIncrement: 0x8
+    dimIndex: "0-7"
+    description: Cache Data Storage (lower word)
+    addressOffset: 0x2c4
+    resetValue: 0x0
+    resetMask: 0xffffffff
+    fields:
+      data: {description: "Bits [31:0] of data entry", bitOffset: 0, bitWidth: 32, access: read-write}
+PFB0CR:
+  B0SEBE:
+    V0: [0, Single entry buffer is disabled.]
+    V1: [1, Single entry buffer is enabled.]
+  B0IPE:
+    V0: [0, Do not prefetch in response to instruction fetches.]
+    V1: [1, Enable prefetches in response to instruction fetches.]
+  B0DPE:
+    V0: [0, Do not prefetch in response to data references.]
+    V1: [1, Enable prefetches in response to data references.]
+  B0ICE:
+    V0: [0, Do not cache instruction fetches.]
+    V1: [1, Cache instruction fetches.]
+  B0DCE:
+    V0: [0, Do not cache data references.]
+    V1: [1, Cache data references.]
+  CRC:
+    V000: [0, LRU replacement algorithm per set across all four ways]
+    V010: [2, "Independent LRU with ways [0-1] for ifetches, [2-3] for data"]
+    V011: [3, "Independent LRU with ways [0-2] for ifetches, [3] for data"]
+  B0MW:
+    V00: [0, "32 bits"]
+    V01: [1, "64 bits"]
+  S_B_INV:
+    V0: [0, Speculation buffer and single entry buffer are not affected.]
+    V1: [1, Invalidate (clear) speculation buffer and single entry buffer.]
+  CINV_WAY:
+    V0: [0, No cache way invalidation for the corresponding cache]
+    V1: [1, "Invalidate cache way for the corresponding cache: clear the tag, data, and vld bits of ways selected"]
+  CLCK_WAY:
+    V0: [0, Cache way is unlocked and may be displaced]
+    V1: [1, Cache way is locked and its contents are not displaced]
+PFB1CR:
+  B1SEBE:
+    V0: [0, Single entry buffer is disabled.]
+    V1: [1, Single entry buffer is enabled.]
+  B1IPE:
+    V0: [0, Do not prefetch in response to instruction fetches.]
+    V1: [1, Enable prefetches in response to instruction fetches.]
+  B1DPE:
+    V0: [0, Do not prefetch in response to data references.]
+    V1: [1, Enable prefetches in response to data references.]
+  B1ICE:
+    V0: [0, Do not cache instruction fetches.]
+    V1: [1, Cache instruction fetches.]
+  B1DCE:
+    V0: [0, Do not cache data references.]
+    V1: [1, Cache data references.]
+  B1MW:
+    V00: [0, "32 bits"]
+    V01: [1, "64 bits"]

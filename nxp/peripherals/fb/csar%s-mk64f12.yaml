@@ -1,0 +1,67 @@
+# SPDX-License-Identifier: BSD-3-Clause
+# Made by tools/import_svd.py. Do not edit: corrections go into patches/.
+_add:
+  CSAR%s:
+    dim: 6
+    dimIncrement: 0xc
+    dimIndex: "0-5"
+    description: Chip Select Address Register
+    addressOffset: 0x0
+    resetValue: 0x0
+    resetMask: 0xffffffff
+    fields:
+      BA: {description: Base Address, bitOffset: 16, bitWidth: 16, access: read-write}
+  CSMR%s:
+    dim: 6
+    dimIncrement: 0xc
+    dimIndex: "0-5"
+    description: Chip Select Mask Register
+    addressOffset: 0x4
+    resetValue: 0x0
+    resetMask: 0xffffffff
+    fields:
+      V: {description: Valid, bitOffset: 0, bitWidth: 1, access: read-write}
+      WP: {description: Write Protect, bitOffset: 8, bitWidth: 1, access: read-write}
+      BAM: {description: Base Address Mask, bitOffset: 16, bitWidth: 16, access: read-write}
+  CSPMCR:
+    description: Chip Select port Multiplexing Control Register
+    addressOffset: 0x60
+    resetValue: 0x0
+    resetMask: 0xffffffff
+    fields:
+      GROUP5: {description: FlexBus Signal Group 5 Multiplex control, bitOffset: 12, bitWidth: 4, access: read-write}
+      GROUP4: {description: FlexBus Signal Group 4 Multiplex control, bitOffset: 16, bitWidth: 4, access: read-write}
+      GROUP3: {description: FlexBus Signal Group 3 Multiplex control, bitOffset: 20, bitWidth: 4, access: read-write}
+      GROUP2: {description: FlexBus Signal Group 2 Multiplex control, bitOffset: 24, bitWidth: 4, access: read-write}
+      GROUP1: {description: FlexBus Signal Group 1 Multiplex control, bitOffset: 28, bitWidth: 4, access: read-write}
+CSMR%s:
+  V:
+    V0: [0, Chip-select is invalid.]
+    V1: [1, Chip-select is valid.]
+  WP:
+    V0: [0, Write accesses are allowed.]
+    V1: [1, Write accesses are not allowed. Attempting to write to the range of addresses for which the WP bit is set results in a bus error termination of the internal cycle and no external cycle.]
+  BAM:
+    V0: [0, The corresponding address bit in CSAR is used in the chip-select decode.]
+    V1: [1, "The corresponding address bit in CSAR is a don't care in the chip-select decode."]
+CSPMCR:
+  GROUP5:
+    V0000: [0, FB_TA]
+    V0001: [1, "FB_CS3 . You must also write 1b to CSCR[AA]."]
+    V0010: [2, "FB_BE_7_0 . You must also write 1b to CSCR[AA]."]
+  GROUP4:
+    V0000: [0, FB_TBST]
+    V0001: [1, FB_CS2]
+    V0010: [2, FB_BE_15_8]
+  GROUP3:
+    V0000: [0, FB_CS5]
+    V0001: [1, FB_TSIZ1]
+    V0010: [2, FB_BE_23_16]
+  GROUP2:
+    V0000: [0, FB_CS4]
+    V0001: [1, FB_TSIZ0]
+    V0010: [2, FB_BE_31_24]
+  GROUP1:
+    V0000: [0, FB_ALE]
+    V0001: [1, FB_CS1]
+    V0010: [2, FB_TS]

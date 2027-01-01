@@ -1,0 +1,84 @@
+# SPDX-License-Identifier: BSD-3-Clause
+# Made by tools/import_svd.py. Do not edit: corrections go into patches/.
+_add:
+  CR:
+    description: RNGA Control Register
+    addressOffset: 0x0
+    resetValue: 0x0
+    resetMask: 0xffffffff
+    fields:
+      GO: {description: Go, bitOffset: 0, bitWidth: 1, access: read-write}
+      HA: {description: High Assurance, bitOffset: 1, bitWidth: 1, access: read-write}
+      INTM: {description: Interrupt Mask, bitOffset: 2, bitWidth: 1, access: read-write}
+      CLRI: {description: Clear Interrupt, bitOffset: 3, bitWidth: 1, access: write-only}
+      SLP: {description: Sleep, bitOffset: 4, bitWidth: 1, access: read-write}
+  SR:
+    description: RNGA Status Register
+    addressOffset: 0x4
+    access: read-only
+    resetValue: 0x10000
+    resetMask: 0xffffffff
+    fields:
+      SECV: {description: Security Violation, bitOffset: 0, bitWidth: 1, access: read-only}
+      LRS: {description: Last Read Status, bitOffset: 1, bitWidth: 1, access: read-only}
+      ORU: {description: Output Register Underflow, bitOffset: 2, bitWidth: 1, access: read-only}
+      ERRI: {description: Error Interrupt, bitOffset: 3, bitWidth: 1, access: read-only}
+      SLP: {description: Sleep, bitOffset: 4, bitWidth: 1, access: read-only}
+      OREG_LVL: {description: Output Register Level, bitOffset: 8, bitWidth: 8, access: read-only}
+      OREG_SIZE: {description: Output Register Size, bitOffset: 16, bitWidth: 8, access: read-only}
+  ER:
+    description: RNGA Entropy Register
+    addressOffset: 0x8
+    access: write-only
+    resetValue: 0x0
+    resetMask: 0xffffffff
+    fields:
+      EXT_ENT: {description: External Entropy, bitOffset: 0, bitWidth: 32, access: write-only}
+  OR:
+    description: RNGA Output Register
+    addressOffset: 0xc
+    access: read-only
+    resetValue: 0x0
+    resetMask: 0xffffffff
+    fields:
+      RANDOUT: {description: Random Output, bitOffset: 0, bitWidth: 32, access: read-only}
+CR:
+  GO:
+    V0: [0, Disabled]
+    V1: [1, Enabled]
+  HA:
+    V0: [0, Disabled]
+    V1: [1, Enabled]
+  INTM:
+    V0: [0, Not masked]
+    V1: [1, Masked]
+  CLRI:
+    V0: [0, Do not clear the interrupt.]
+    V1: [1, "Clear the interrupt. When you write 1 to this field, RNGA then resets the error-interrupt indicator (SR[ERRI]). This bit always reads as 0."]
+  SLP:
+    V0: [0, Normal mode]
+    V1: [1, Sleep (low-power) mode]
+SR:
+  SECV:
+    V0: [0, No security violation]
+    V1: [1, Security violation]
+  LRS:
+    V0: [0, No underflow]
+    V1: [1, Underflow]
+  ORU:
+    V0: [0, No underflow]
+    V1: [1, Underflow]
+  ERRI:
+    V0: [0, No underflow]
+    V1: [1, Underflow]
+  SLP:
+    V0: [0, Normal mode]
+    V1: [1, Sleep (low-power) mode]
+  OREG_LVL:
+    V0: [0, No words (empty)]
+    V1: [1, One word (valid)]
+  OREG_SIZE:
+    V1: [1, One word (this value is fixed)]
+OR:
+  RANDOUT:
+    V0: [0, "Invalid data (if you read this field when it is 0 and SR[OREG_LVL] is 0, RNGA then writes 1 to SR[ERRI], SR[ORU], and SR[LRS]; when the error interrupt is not masked (CR[INTM]=0), RNGA also asserts an error interrupt request to the interrupt controller)."]

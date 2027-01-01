@@ -1,0 +1,52 @@
+# SPDX-License-Identifier: BSD-3-Clause
+# source: zephyrproject-rtos hal_nxp 988839a, mcux/mcux-sdk-ng/drivers: LLWU_ClearExternalWakeupPinFlag,
+#   LPUART_ClearStatusFlags, RCM_ClearStickyResetSources, TPM_ClearStatusFlags and TSI_ClearStatusFlags
+#   (tsi_v4) write 1. That TOF and CHF of a TPM are the flags of STATUS is general knowledge.
+#   usb_device_ehci.c in mcux/middleware/mcux-sdk-middleware-usb writes 1 to USBSTS, OTGSC, EPSETUPSR and
+#   EPCOMPLETE. That CSC, PEC and OCC in PORTSC1 and ENDPTNAK are the same is in the texts of this
+#   controller in the SVD of the MIMXRT1062 ("R/WC"). The SVD has none of this.
+# status: unverified
+# owner: Ada-Machine-Org
+# devices: mk66f18
+LLWU:
+  PF?:
+    _modify:
+      "*": {modifiedWriteValues: oneToClear}
+LPUART0:
+  STAT:
+    _modify:
+      "MA2F,MA1F,PF,FE,NF,OR,IDLE,RXEDGIF,LBKDIF": {modifiedWriteValues: oneToClear}
+RCM:
+  SSRS?:
+    _modify:
+      "*": {modifiedWriteValues: oneToClear}
+"TPM?":
+  SC:
+    _modify:
+      TOF: {modifiedWriteValues: oneToClear}
+  "C%sSC":
+    _modify:
+      CHF: {modifiedWriteValues: oneToClear}
+  STATUS:
+    _modify:
+      "*": {modifiedWriteValues: oneToClear}
+TSI0:
+  GENCS:
+    _modify:
+      "EOSF,OUTRGF": {modifiedWriteValues: oneToClear}
+USBHS:
+  USBSTS:
+    _modify:
+      "UI,UEI,PCI,FRI,SEI,AAI,URI,SRI,SLI,UAI,UPI,TI0,TI1": {modifiedWriteValues: oneToClear}
+  ENDPTNAK:
+    _modify:
+      "*": {modifiedWriteValues: oneToClear}
+  PORTSC1:
+    _modify:
+      "CSC,PEC,OCC": {modifiedWriteValues: oneToClear}
+  OTGSC:
+    _modify:
+      "IDIS,AVVIS,ASVIS,BSVIS,BSEIS,MSS,DPIS": {modifiedWriteValues: oneToClear}
+  "EPSETUPSR,EPCOMPLETE":
+    _modify:
+      "*": {modifiedWriteValues: oneToClear}

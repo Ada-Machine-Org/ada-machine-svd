@@ -1,0 +1,75 @@
+# SPDX-License-Identifier: BSD-3-Clause
+# Made by tools/import_svd.py. Do not edit: corrections go into patches/.
+_add:
+  LVDSC1:
+    description: Low Voltage Detect Status and Control 1 Register
+    addressOffset: 0x0
+    size: 8
+    resetValue: 0x10
+    resetMask: 0xff
+    fields:
+      LVDV: {description: Low-Voltage Detect Voltage Select, bitOffset: 0, bitWidth: 2, access: read-write}
+      LVDRE: {description: Low-Voltage Detect Reset Enable, bitOffset: 4, bitWidth: 1, access: read-write}
+      LVDIE: {description: Low-Voltage Detect Interrupt Enable, bitOffset: 5, bitWidth: 1, access: read-write}
+      LVDACK: {description: Low-Voltage Detect Acknowledge, bitOffset: 6, bitWidth: 1, access: write-only}
+      LVDF: {description: Low-Voltage Detect Flag, bitOffset: 7, bitWidth: 1, access: read-only}
+  LVDSC2:
+    description: Low Voltage Detect Status and Control 2 Register
+    addressOffset: 0x1
+    size: 8
+    resetValue: 0x0
+    resetMask: 0xff
+    fields:
+      LVWV: {description: Low-Voltage Warning Voltage Select, bitOffset: 0, bitWidth: 2, access: read-write}
+      LVWIE: {description: Low-Voltage Warning Interrupt Enable, bitOffset: 5, bitWidth: 1, access: read-write}
+      LVWACK: {description: Low-Voltage Warning Acknowledge, bitOffset: 6, bitWidth: 1, access: write-only}
+      LVWF: {description: Low-Voltage Warning Flag, bitOffset: 7, bitWidth: 1, access: read-only}
+  REGSC:
+    description: Regulator Status and Control Register
+    addressOffset: 0x2
+    size: 8
+    resetValue: 0x4
+    resetMask: 0xff
+    fields:
+      BGBE: {description: Bandgap Buffer Enable, bitOffset: 0, bitWidth: 1, access: read-write}
+      REGONS: {description: Regulator in Run Regulation Status, bitOffset: 2, bitWidth: 1, access: read-only}
+      ACKISO: {description: Acknowledge Isolation, bitOffset: 3, bitWidth: 1, access: read-write}
+      BGEN: {description: Bandgap enable in VLPx operation, bitOffset: 4, bitWidth: 1, access: read-write}
+LVDSC1:
+  LVDV:
+    V00: [0, "Low trip point selected (V LVD = V LVDL )"]
+    V01: [1, "High trip point selected (V LVD = V LVDH )"]
+  LVDRE:
+    V0: [0, LVDF does not generate hardware resets]
+    V1: [1, "Force an MCU reset when LVDF = 1"]
+  LVDIE:
+    V0: [0, Hardware interrupt disabled (use polling)]
+    V1: [1, "Request a hardware interrupt when LVDF = 1."]
+  LVDF:
+    V0: [0, Low-voltage event not detected]
+    V1: [1, Low-voltage event detected]
+LVDSC2:
+  LVWV:
+    V00: [0, "Low trip point selected (V LVW = V LVW1 )"]
+    V01: [1, "Mid 1 trip point selected (V LVW = V LVW2 )"]
+    V10: [2, "Mid 2 trip point selected (V LVW = V LVW3 )"]
+    V11: [3, "High trip point selected (V LVW = V LVW4 )"]
+  LVWIE:
+    V0: [0, Hardware interrupt disabled (use polling)]
+    V1: [1, "Request a hardware interrupt when LVWF = 1."]
+  LVWF:
+    V0: [0, Low-voltage warning event not detected]
+    V1: [1, Low-voltage warning event detected]
+REGSC:
+  BGBE:
+    V0: [0, Bandgap buffer not enabled]
+    V1: [1, Bandgap buffer enabled]
+  REGONS:
+    V0: [0, Regulator is in stop regulation or in transition to/from it]
+    V1: [1, Regulator is in run regulation]
+  ACKISO:
+    V0: [0, Peripherals and I/O pads are in normal run state]
+    V1: [1, Certain peripherals and I/O pads are in an isolated and latched state]
+  BGEN:
+    V0: [0, "Bandgap voltage reference is disabled in VLPx , LLS and VLLSx modes"]
+    V1: [1, "Bandgap voltage reference is enabled in VLPx , LLS and VLLSx modes"]

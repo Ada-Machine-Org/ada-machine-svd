@@ -1,0 +1,49 @@
+# SPDX-License-Identifier: BSD-3-Clause
+# Made by tools/import_svd.py. Do not edit: corrections go into patches/.
+_add:
+  LDVAL%s:
+    dim: 4
+    dimIncrement: 0x10
+    dimIndex: "0-3"
+    description: Timer Load Value Register
+    addressOffset: 0x100
+    resetValue: 0x0
+    resetMask: 0xffffffff
+    fields:
+      TSV: {description: Timer Start Value, bitOffset: 0, bitWidth: 32, access: read-write}
+  TCTRL%s:
+    dim: 4
+    dimIncrement: 0x10
+    dimIndex: "0-3"
+    description: Timer Control Register
+    addressOffset: 0x108
+    resetValue: 0x0
+    resetMask: 0xffffffff
+    fields:
+      TEN: {description: Timer Enable, bitOffset: 0, bitWidth: 1, access: read-write}
+      TIE: {description: Timer Interrupt Enable, bitOffset: 1, bitWidth: 1, access: read-write}
+      CHN: {description: Chain Mode, bitOffset: 2, bitWidth: 1, access: read-write}
+  TFLG%s:
+    dim: 4
+    dimIncrement: 0x10
+    dimIndex: "0-3"
+    description: Timer Flag Register
+    addressOffset: 0x10c
+    resetValue: 0x0
+    resetMask: 0xffffffff
+    fields:
+      TIF: {description: Timer Interrupt Flag, bitOffset: 0, bitWidth: 1, access: read-write}
+TCTRL%s:
+  TEN:
+    V0: [0, Timer n is disabled.]
+    V1: [1, Timer n is enabled.]
+  TIE:
+    V0: [0, Interrupt requests from Timer n are disabled.]
+    V1: [1, Interrupt will be requested whenever TIF is set.]
+  CHN:
+    V0: [0, Timer is not chained.]
+    V1: [1, "Timer is chained to previous timer. For example, for Channel 2, if this field is set, Timer 2 is chained to Timer 1."]
+TFLG%s:
+  TIF:
+    V0: [0, Timeout has not yet occurred.]
+    V1: [1, Timeout has occurred.]

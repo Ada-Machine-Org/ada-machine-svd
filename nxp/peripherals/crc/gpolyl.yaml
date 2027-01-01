@@ -1,0 +1,87 @@
+# SPDX-License-Identifier: BSD-3-Clause
+# Made by tools/import_svd.py. Do not edit: corrections go into patches/.
+_add:
+  GPOLYL:
+    description: CRC_GPOLYL register.
+    alternateGroup: CRC
+    addressOffset: 0x4
+    size: 16
+    resetValue: 0xffff
+    resetMask: 0xffff
+    fields:
+      GPOLYL: {description: POLYL stores the lower 16 bits of the 16/32 bit CRC polynomial value, bitOffset: 0, bitWidth: 16, access: read-write}
+  GPOLYLL:
+    description: CRC_GPOLYLL register.
+    alternateGroup: CRC
+    addressOffset: 0x4
+    size: 8
+    resetValue: 0xff
+    resetMask: 0xff
+    fields:
+      GPOLYLL: {description: POLYLL stores the first 8 bits of the 32 bit CRC, bitOffset: 0, bitWidth: 8, access: read-write}
+  GPOLYLU:
+    description: CRC_GPOLYLU register.
+    addressOffset: 0x5
+    size: 8
+    resetValue: 0xff
+    resetMask: 0xff
+    fields:
+      GPOLYLU: {description: POLYLL stores the second 8 bits of the 32 bit CRC, bitOffset: 0, bitWidth: 8, access: read-write}
+  GPOLYH:
+    description: CRC_GPOLYH register.
+    alternateGroup: CRC
+    addressOffset: 0x6
+    size: 16
+    resetValue: 0xffff
+    resetMask: 0xffff
+    fields:
+      GPOLYH: {description: POLYH stores the high 16 bits of the 16/32 bit CRC polynomial value, bitOffset: 0, bitWidth: 16, access: read-write}
+  GPOLYHL:
+    description: CRC_GPOLYHL register.
+    alternateGroup: CRC
+    addressOffset: 0x6
+    size: 8
+    resetValue: 0xff
+    resetMask: 0xff
+    fields:
+      GPOLYHL: {description: POLYHL stores the third 8 bits of the 32 bit CRC, bitOffset: 0, bitWidth: 8, access: read-write}
+  GPOLYHU:
+    description: CRC_GPOLYHU register.
+    addressOffset: 0x7
+    size: 8
+    resetValue: 0xff
+    resetMask: 0xff
+    fields:
+      GPOLYHU: {description: POLYHU stores the fourth 8 bits of the 32 bit CRC, bitOffset: 0, bitWidth: 8, access: read-write}
+  CTRLHU:
+    description: CRC_CTRLHU register.
+    addressOffset: 0xb
+    size: 8
+    resetValue: 0x0
+    resetMask: 0xff
+    fields:
+      TCRC: {description: no description available, bitOffset: 0, bitWidth: 1, access: read-write}
+      WAS: {description: no description available, bitOffset: 1, bitWidth: 1, access: read-write}
+      FXOR: {description: no description available, bitOffset: 2, bitWidth: 1, access: read-write}
+      TOTR: {description: no description available, bitOffset: 4, bitWidth: 2, access: read-write}
+      TOT: {description: no description available, bitOffset: 6, bitWidth: 2, access: read-write}
+CTRLHU:
+  TCRC:
+    V0: [0, "16-bit CRC protocol."]
+    V1: [1, "32-bit CRC protocol."]
+  WAS:
+    V0: [0, Writes to CRC data register are data values.]
+    V1: [1, Writes to CRC data reguster are seed values.]
+  FXOR:
+    V0: [0, No XOR on reading.]
+    V1: [1, Invert or complement the read value of CRC data register.]
+  TOTR:
+    V00: [0, No Transposition.]
+    V01: [1, "Bits in bytes are transposed, bytes are not transposed."]
+    V10: [2, Both bits in bytes and bytes are transposed.]
+    V11: [3, "Only bytes are transposed; no bits in a byte are transposed."]
+  TOT:
+    V00: [0, No Transposition.]
+    V01: [1, "Bits in bytes are transposed, bytes are not transposed."]
+    V10: [2, Both bits in bytes and bytes are transposed.]
+    V11: [3, "Only bytes are transposed; no bits in a byte are transposed."]

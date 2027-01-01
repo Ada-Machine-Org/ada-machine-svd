@@ -1,0 +1,109 @@
+# SPDX-License-Identifier: BSD-3-Clause
+# Made by tools/import_svd.py. Do not edit: corrections go into patches/.
+_add:
+  TCR3:
+    description: SAI Transmit Configuration 3 Register
+    addressOffset: 0xc
+    resetValue: 0x0
+    resetMask: 0xffffffff
+    fields:
+      WDFL: {description: Word Flag Configuration, bitOffset: 0, bitWidth: 5, access: read-write}
+      TCE0: {description: Transmit Channel Enable, bitOffset: 16, bitWidth: 1, access: read-write}
+      TCE1: {description: Transmit Channel Enable, bitOffset: 17, bitWidth: 1, access: read-write}
+  TCR4:
+    description: SAI Transmit Configuration 4 Register
+    addressOffset: 0x10
+    resetValue: 0x0
+    resetMask: 0xffffffff
+    fields:
+      FSD: {description: Frame Sync Direction, bitOffset: 0, bitWidth: 1, access: read-write}
+      FSP: {description: Frame Sync Polarity, bitOffset: 1, bitWidth: 1, access: read-write}
+      FSE: {description: Frame Sync Early, bitOffset: 3, bitWidth: 1, access: read-write}
+      MF: {description: MSB First, bitOffset: 4, bitWidth: 1, access: read-write}
+      SYWD: {description: Sync Width, bitOffset: 8, bitWidth: 5, access: read-write}
+      FRSZ: {description: Frame size, bitOffset: 16, bitWidth: 5, access: read-write}
+  TFR%s:
+    dim: 2
+    dimIncrement: 0x4
+    dimIndex: "0-1"
+    description: SAI Transmit FIFO Register
+    addressOffset: 0x40
+    access: read-only
+    resetValue: 0x0
+    resetMask: 0xffffffff
+    fields:
+      RFP: {description: Read FIFO Pointer, bitOffset: 0, bitWidth: 4, access: read-only}
+      WFP: {description: Write FIFO Pointer, bitOffset: 16, bitWidth: 4, access: read-only}
+  RCR3:
+    description: SAI Receive Configuration 3 Register
+    addressOffset: 0x8c
+    resetValue: 0x0
+    resetMask: 0xffffffff
+    fields:
+      WDFL: {description: Word Flag Configuration, bitOffset: 0, bitWidth: 5, access: read-write}
+      RCE0: {description: Receive Channel Enable, bitOffset: 16, bitWidth: 1, access: read-write}
+      RCE1: {description: Receive Channel Enable, bitOffset: 17, bitWidth: 1, access: read-write}
+  RCR4:
+    description: SAI Receive Configuration 4 Register
+    addressOffset: 0x90
+    resetValue: 0x0
+    resetMask: 0xffffffff
+    fields:
+      FSD: {description: Frame Sync Direction, bitOffset: 0, bitWidth: 1, access: read-write}
+      FSP: {description: Frame Sync Polarity, bitOffset: 1, bitWidth: 1, access: read-write}
+      FSE: {description: Frame Sync Early, bitOffset: 3, bitWidth: 1, access: read-write}
+      MF: {description: MSB First, bitOffset: 4, bitWidth: 1, access: read-write}
+      SYWD: {description: Sync Width, bitOffset: 8, bitWidth: 5, access: read-write}
+      FRSZ: {description: Frame Size, bitOffset: 16, bitWidth: 5, access: read-write}
+  RFR%s:
+    dim: 2
+    dimIncrement: 0x4
+    dimIndex: "0-1"
+    description: SAI Receive FIFO Register
+    addressOffset: 0xc0
+    access: read-only
+    resetValue: 0x0
+    resetMask: 0xffffffff
+    fields:
+      RFP: {description: Read FIFO Pointer, bitOffset: 0, bitWidth: 4, access: read-only}
+      WFP: {description: Write FIFO Pointer, bitOffset: 16, bitWidth: 4, access: read-only}
+TCR3:
+  TCE0:
+    V0: [0, Transmit data channel N is disabled.]
+    V1: [1, Transmit data channel N is enabled.]
+  TCE1:
+    V0: [0, Transmit data channel N is disabled.]
+    V1: [1, Transmit data channel N is enabled.]
+TCR4:
+  FSD:
+    V0: [0, Frame sync is generated externally in Slave mode.]
+    V1: [1, Frame sync is generated internally in Master mode.]
+  FSP:
+    V0: [0, Frame sync is active high.]
+    V1: [1, Frame sync is active low.]
+  FSE:
+    V0: [0, Frame sync asserts with the first bit of the frame.]
+    V1: [1, Frame sync asserts one bit before the first bit of the frame.]
+  MF:
+    V0: [0, LSB is transmitted first.]
+    V1: [1, MSB is transmitted first.]
+RCR3:
+  RCE0:
+    V0: [0, Receive data channel N is disabled.]
+    V1: [1, Receive data channel N is enabled.]
+  RCE1:
+    V0: [0, Receive data channel N is disabled.]
+    V1: [1, Receive data channel N is enabled.]
+RCR4:
+  FSD:
+    V0: [0, Frame Sync is generated externally in Slave mode.]
+    V1: [1, Frame Sync is generated internally in Master mode.]
+  FSP:
+    V0: [0, Frame sync is active high.]
+    V1: [1, Frame sync is active low.]
+  FSE:
+    V0: [0, Frame sync asserts with the first bit of the frame.]
+    V1: [1, Frame sync asserts one bit before the first bit of the frame.]
+  MF:
+    V0: [0, LSB is received first.]
+    V1: [1, MSB is received first.]

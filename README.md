@@ -10,6 +10,7 @@ for those whose vendor publishes no SVD. Register packages in Ada are generated 
 | `avr` | 208 ATmega and ATtiny | 196 from the device files (ATDF) of Microchip, 12 by hand |
 | `cortexm` | the processors Cortex-M0+, M4, M7 and M33 | by hand, after the C headers of Arm |
 | `nrf52` | nRF52832, nRF52833 and nRF52840 | the SVDs in nrfx of Nordic |
+| `nxp` | MKL26Z4, MK20D7, MK64F12, MK66F18 and MIMXRT1062: the chips of the Teensy LC, 3.1/3.2, 3.5, 3.6 and 4.0/4.1 | the SVDs of NXP |
 | `rp` | RP2040 and RP2350 | the SVDs in the SDK of Raspberry Pi |
 | `stm32` | STM32F401, F407, F411 and F446 | the SVDs of ST with the corrections of [stm32-rs](https://github.com/stm32-rs/stm32-rs) |
 | `samd` | 46: SAMD21 (A, B and D), SAMD51, SAME51, SAME53 and SAME54 | the SVDs in the packs of Microchip |
@@ -158,6 +159,15 @@ the header of each patch says what. The core peripherals of the Cortex-M, such a
 they are the same for every vendor, those in the packs have mistakes, and the family
 `cortexm` has them. The SAMD21 C, L and the WLCSP variants (ending in `U`) are not here.
 
+For the NXPs, CI compares address, size, access and name of every register, the bits of every field and the
+interrupts in both directions with the C headers of NXP, but no reset values and not the meaning of values. Those of the
+MK64F12, MK66F18 and MIMXRT1062 come from [hal_nxp](https://github.com/zephyrproject-rtos/hal_nxp), and hardly differ. Those
+of the MKL26Z4 and MK20D7 are the old ones in [Mbed OS](https://github.com/ARMmbed/mbed-os), whose licence does not allow
+copying: CI reads them, and only what differs is in `nxp/differences.txt`. The one for the MK20D7 lacks a part of the chip,
+so nothing checks that part. Which flags are cleared by writing, what a read changes, and the fields for the
+tightly coupled memories of the MIMXRT1062, which NXP no longer describes, are in `nxp/patches`. The peripherals of the
+processor (SysTick, NVIC, MPU and SCB) are left out: the family `cortexm` has them.
+
 A change of a SVD can also break the packages made from it, so CI makes and compiles those of every
 chip.
 
@@ -212,7 +222,7 @@ alr publish --skip-build --for-private-index https://github.com/Ada-Machine-Org/
 
 ## Licence
 
-Apache-2.0, see `LICENSE`, except for the data in `nrf52` and `rp`. Sources of the data:
+Apache-2.0, see `LICENSE`, except where the table says something else. Sources of the data:
 
 | Part | From | Licence |
 |---|---|---|
@@ -221,7 +231,12 @@ Apache-2.0, see `LICENSE`, except for the data in `nrf52` and `rp`. Sources of t
 | `avr/patches` | what the header of each file names | Apache-2.0 |
 | `cortexm` | CMSIS_6 of Arm, and a few fields from packs of Microchip, versions and SHA-256 in `cortexm/sources.json`. Names and positions of the bits of ACTLR in the Cortex-M33 after the SVD of the RP2350 (BSD-3-Clause) | Apache-2.0 |
 | `nrf52` | nrfx of Nordic, commit and SHA-256 in `nrf52/sources.json` | BSD-3-Clause, see `nrf52/LICENSE` |
+| `nxp` | SVDs of NXP from [mcux-soc-svd](https://github.com/nxp-mcuxpresso/mcux-soc-svd) (MIMXRT1062) and the mirror [cmsis-svd-data](https://github.com/cmsis-svd/cmsis-svd-data) (the others), commits and SHA-256 in `nxp/sources.json` | BSD-3-Clause, see `nxp/LICENSE` and below |
 | `rp` | pico-sdk of Raspberry Pi, commit and SHA-256 in `rp/sources.json` | BSD-3-Clause, see `rp/LICENSE` |
 | `stm32` | SVDs of ST, corrected by stm32-rs (MIT or Apache-2.0), commit in `stm32/sources.json` | Apache-2.0 |
 | `samd` | SAMD21_DFP, SAMD51_DFP, SAME51_DFP, SAME53_DFP and SAME54_DFP of Microchip, versions and SHA-256 in `samd/sources.json`; patches after what the header of each file names | Apache-2.0 |
 | `schema/CMSIS-SVD.xsd` | Arm, CMSIS 1.3.9 | Apache-2.0 |
+
+The SVD of the MK20D7 has the text of the BSD-3-Clause licence in itself. Its directory in the mirror also has a
+licence agreement of Freescale, which allows less, and the README of the mirror says: "if the file itself has a
+license specified, that applies". So the licence in the file is taken here.

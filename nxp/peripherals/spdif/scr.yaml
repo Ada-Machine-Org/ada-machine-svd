@@ -1,0 +1,292 @@
+# SPDX-License-Identifier: BSD-3-Clause
+# Made by tools/import_svd.py. Do not edit: corrections go into patches/.
+_add:
+  SCR:
+    description: SPDIF Configuration Register
+    addressOffset: 0x0
+    resetValue: 0x400
+    resetMask: 0xffffffff
+    fields:
+      USrc_Sel: {description: USrc_Sel, bitOffset: 0, bitWidth: 2, access: read-write}
+      TxSel: {description: TxSel, bitOffset: 2, bitWidth: 3, access: read-write}
+      ValCtrl: {description: ValCtrl, bitOffset: 5, bitWidth: 1, access: read-write}
+      InputSrcSel: {description: InputSrcSel, bitOffset: 6, bitWidth: 2, access: read-write}
+      DMA_TX_En: {description: DMA_TX_En, bitOffset: 8, bitWidth: 1, access: read-write}
+      DMA_Rx_En: {description: DMA_Rx_En, bitOffset: 9, bitWidth: 1, access: read-write}
+      TxFIFO_Ctrl: {description: TxFIFO_Ctrl, bitOffset: 10, bitWidth: 2, access: read-write}
+      soft_reset: {description: soft_reset, bitOffset: 12, bitWidth: 1, access: read-write}
+      LOW_POWER: {description: LOW_POWER, bitOffset: 13, bitWidth: 1, access: read-write}
+      TxFIFOEmpty_Sel: {description: TxFIFOEmpty_Sel, bitOffset: 15, bitWidth: 2, access: read-write}
+      TxAutoSync: {description: TxAutoSync, bitOffset: 17, bitWidth: 1, access: read-write}
+      RxAutoSync: {description: RxAutoSync, bitOffset: 18, bitWidth: 1, access: read-write}
+      RxFIFOFull_Sel: {description: RxFIFOFull_Sel, bitOffset: 19, bitWidth: 2, access: read-write}
+      RxFIFO_Rst: {description: RxFIFO_Rst, bitOffset: 21, bitWidth: 1, access: read-write}
+      RxFIFO_Off_On: {description: RxFIFO_Off_On, bitOffset: 22, bitWidth: 1, access: read-write}
+      RxFIFO_Ctrl: {description: RxFIFO_Ctrl, bitOffset: 23, bitWidth: 1, access: read-write}
+  SRCD:
+    description: CDText Control Register
+    addressOffset: 0x4
+    resetValue: 0x0
+    resetMask: 0xffffffff
+    fields:
+      USyncMode: {description: USyncMode, bitOffset: 1, bitWidth: 1, access: read-write}
+  SRPC:
+    description: PhaseConfig Register
+    addressOffset: 0x8
+    resetValue: 0x0
+    resetMask: 0xffffffff
+    fields:
+      GainSel: {description: GainSel, bitOffset: 3, bitWidth: 3, access: read-write}
+      LOCK: {description: LOCK, bitOffset: 6, bitWidth: 1, access: read-only}
+      ClkSrc_Sel: {description: ClkSrc_Sel, bitOffset: 7, bitWidth: 4, access: read-write}
+  SIE:
+    description: InterruptEn Register
+    addressOffset: 0xc
+    resetValue: 0x0
+    resetMask: 0xffffffff
+    fields:
+      RxFIFOFul: {description: RxFIFOFul, bitOffset: 0, bitWidth: 1, access: read-write}
+      TxEm: {description: TxEm, bitOffset: 1, bitWidth: 1, access: read-write}
+      LockLoss: {description: LockLoss, bitOffset: 2, bitWidth: 1, access: read-write}
+      RxFIFOResyn: {description: RxFIFOResyn, bitOffset: 3, bitWidth: 1, access: read-write}
+      RxFIFOUnOv: {description: RxFIFOUnOv, bitOffset: 4, bitWidth: 1, access: read-write}
+      UQErr: {description: UQErr, bitOffset: 5, bitWidth: 1, access: read-write}
+      UQSync: {description: UQSync, bitOffset: 6, bitWidth: 1, access: read-write}
+      QRxOv: {description: QRxOv, bitOffset: 7, bitWidth: 1, access: read-write}
+      QRxFul: {description: QRxFul, bitOffset: 8, bitWidth: 1, access: read-write}
+      URxOv: {description: URxOv, bitOffset: 9, bitWidth: 1, access: read-write}
+      URxFul: {description: URxFul, bitOffset: 10, bitWidth: 1, access: read-write}
+      BitErr: {description: BitErr, bitOffset: 14, bitWidth: 1, access: read-write}
+      SymErr: {description: SymErr, bitOffset: 15, bitWidth: 1, access: read-write}
+      ValNoGood: {description: ValNoGood, bitOffset: 16, bitWidth: 1, access: read-write}
+      CNew: {description: CNew, bitOffset: 17, bitWidth: 1, access: read-write}
+      TxResyn: {description: TxResyn, bitOffset: 18, bitWidth: 1, access: read-write}
+      TxUnOv: {description: TxUnOv, bitOffset: 19, bitWidth: 1, access: read-write}
+      Lock: {description: Lock, bitOffset: 20, bitWidth: 1, access: read-write}
+  SIC:
+    description: InterruptClear Register
+    alternateGroup: SIC
+    addressOffset: 0x10
+    access: write-only
+    resetValue: 0x0
+    resetMask: 0xffffffff
+    fields:
+      LockLoss: {description: LockLoss, bitOffset: 2, bitWidth: 1, access: write-only}
+      RxFIFOResyn: {description: RxFIFOResyn, bitOffset: 3, bitWidth: 1, access: write-only}
+      RxFIFOUnOv: {description: RxFIFOUnOv, bitOffset: 4, bitWidth: 1, access: write-only}
+      UQErr: {description: UQErr, bitOffset: 5, bitWidth: 1, access: write-only}
+      UQSync: {description: UQSync, bitOffset: 6, bitWidth: 1, access: write-only}
+      QRxOv: {description: QRxOv, bitOffset: 7, bitWidth: 1, access: write-only}
+      URxOv: {description: URxOv, bitOffset: 9, bitWidth: 1, access: write-only}
+      BitErr: {description: BitErr, bitOffset: 14, bitWidth: 1, access: write-only}
+      SymErr: {description: SymErr, bitOffset: 15, bitWidth: 1, access: write-only}
+      ValNoGood: {description: ValNoGood, bitOffset: 16, bitWidth: 1, access: write-only}
+      CNew: {description: CNew, bitOffset: 17, bitWidth: 1, access: write-only}
+      TxResyn: {description: TxResyn, bitOffset: 18, bitWidth: 1, access: write-only}
+      TxUnOv: {description: TxUnOv, bitOffset: 19, bitWidth: 1, access: write-only}
+      Lock: {description: Lock, bitOffset: 20, bitWidth: 1, access: write-only}
+  SIS:
+    description: InterruptStat Register
+    alternateGroup: SIS
+    addressOffset: 0x10
+    access: read-only
+    resetValue: 0x2
+    resetMask: 0xffffffff
+    fields:
+      RxFIFOFul: {description: RxFIFOFul, bitOffset: 0, bitWidth: 1, access: read-only}
+      TxEm: {description: TxEm, bitOffset: 1, bitWidth: 1, access: read-only}
+      LockLoss: {description: LockLoss, bitOffset: 2, bitWidth: 1, access: read-only}
+      RxFIFOResyn: {description: RxFIFOResyn, bitOffset: 3, bitWidth: 1, access: read-only}
+      RxFIFOUnOv: {description: RxFIFOUnOv, bitOffset: 4, bitWidth: 1, access: read-only}
+      UQErr: {description: UQErr, bitOffset: 5, bitWidth: 1, access: read-only}
+      UQSync: {description: UQSync, bitOffset: 6, bitWidth: 1, access: read-only}
+      QRxOv: {description: QRxOv, bitOffset: 7, bitWidth: 1, access: read-only}
+      QRxFul: {description: QRxFul, bitOffset: 8, bitWidth: 1, access: read-only}
+      URxOv: {description: URxOv, bitOffset: 9, bitWidth: 1, access: read-only}
+      URxFul: {description: URxFul, bitOffset: 10, bitWidth: 1, access: read-only}
+      BitErr: {description: BitErr, bitOffset: 14, bitWidth: 1, access: read-only}
+      SymErr: {description: SymErr, bitOffset: 15, bitWidth: 1, access: read-only}
+      ValNoGood: {description: ValNoGood, bitOffset: 16, bitWidth: 1, access: read-only}
+      CNew: {description: CNew, bitOffset: 17, bitWidth: 1, access: read-only}
+      TxResyn: {description: TxResyn, bitOffset: 18, bitWidth: 1, access: read-only}
+      TxUnOv: {description: TxUnOv, bitOffset: 19, bitWidth: 1, access: read-only}
+      Lock: {description: Lock, bitOffset: 20, bitWidth: 1, access: read-only}
+  SRL:
+    description: SPDIFRxLeft Register
+    addressOffset: 0x14
+    access: read-only
+    resetValue: 0x0
+    resetMask: 0xffffffff
+    fields:
+      RxDataLeft: {description: RxDataLeft, bitOffset: 0, bitWidth: 24, access: read-only}
+  SRR:
+    description: SPDIFRxRight Register
+    addressOffset: 0x18
+    access: read-only
+    resetValue: 0x0
+    resetMask: 0xffffffff
+    fields:
+      RxDataRight: {description: RxDataRight, bitOffset: 0, bitWidth: 24, access: read-only}
+  SRCSH:
+    description: SPDIFRxCChannel_h Register
+    addressOffset: 0x1c
+    access: read-only
+    resetValue: 0x0
+    resetMask: 0xffffffff
+    fields:
+      RxCChannel_h: {description: RxCChannel_h, bitOffset: 0, bitWidth: 24, access: read-only}
+  SRCSL:
+    description: SPDIFRxCChannel_l Register
+    addressOffset: 0x20
+    access: read-only
+    resetValue: 0x0
+    resetMask: 0xffffffff
+    fields:
+      RxCChannel_l: {description: RxCChannel_l, bitOffset: 0, bitWidth: 24, access: read-only}
+  SRU:
+    description: UchannelRx Register
+    addressOffset: 0x24
+    access: read-only
+    resetValue: 0x0
+    resetMask: 0xffffffff
+    fields:
+      RxUChannel: {description: RxUChannel, bitOffset: 0, bitWidth: 24, access: read-only}
+  SRQ:
+    description: QchannelRx Register
+    addressOffset: 0x28
+    access: read-only
+    resetValue: 0x0
+    resetMask: 0xffffffff
+    fields:
+      RxQChannel: {description: RxQChannel, bitOffset: 0, bitWidth: 24, access: read-only}
+  STL:
+    description: SPDIFTxLeft Register
+    addressOffset: 0x2c
+    access: write-only
+    resetValue: 0x0
+    resetMask: 0xffffffff
+    fields:
+      TxDataLeft: {description: TxDataLeft, bitOffset: 0, bitWidth: 24, access: write-only}
+  STR:
+    description: SPDIFTxRight Register
+    addressOffset: 0x30
+    access: write-only
+    resetValue: 0x0
+    resetMask: 0xffffffff
+    fields:
+      TxDataRight: {description: TxDataRight, bitOffset: 0, bitWidth: 24, access: write-only}
+  STCSCH:
+    description: SPDIFTxCChannelCons_h Register
+    addressOffset: 0x34
+    resetValue: 0x0
+    resetMask: 0xffffffff
+    fields:
+      TxCChannelCons_h: {description: TxCChannelCons_h, bitOffset: 0, bitWidth: 24, access: read-write}
+  STCSCL:
+    description: SPDIFTxCChannelCons_l Register
+    addressOffset: 0x38
+    resetValue: 0x0
+    resetMask: 0xffffffff
+    fields:
+      TxCChannelCons_l: {description: TxCChannelCons_l, bitOffset: 0, bitWidth: 24, access: read-write}
+  SRFM:
+    description: FreqMeas Register
+    addressOffset: 0x44
+    access: read-only
+    resetValue: 0x0
+    resetMask: 0xffffffff
+    fields:
+      FreqMeas: {description: FreqMeas, bitOffset: 0, bitWidth: 24, access: read-only}
+  STC:
+    description: SPDIFTxClk Register
+    addressOffset: 0x50
+    resetValue: 0x20f00
+    resetMask: 0xffffffff
+    fields:
+      TxClk_DF: {description: TxClk_DF, bitOffset: 0, bitWidth: 7, access: read-write}
+      tx_all_clk_en: {description: tx_all_clk_en, bitOffset: 7, bitWidth: 1, access: read-write}
+      TxClk_Source: {description: TxClk_Source, bitOffset: 8, bitWidth: 3, access: read-write}
+      SYSCLK_DF: {description: SYSCLK_DF, bitOffset: 11, bitWidth: 9, access: read-write}
+SCR:
+  USrc_Sel:
+    none: [0, No embedded U channel]
+    spdif_rxblock: [1, U channel from SPDIF receive block (CD mode)]
+    chip_transmit: [3, U channel from on chip transmitter]
+  TxSel:
+    off_out0: [0, Off and output 0]
+    feedthru: [1, Feed-through SPDIFIN]
+    normal_op: [5, Tx Normal operation]
+  ValCtrl:
+    always_set: [0, Outgoing Validity always set]
+    always_clear: [1, Outgoing Validity always clear]
+  InputSrcSel:
+    spdif_in: [0, SPDIF_IN]
+    none_sel_1: [1, None]
+    none_sel_2: [2, None]
+    none_sel_3: [3, None]
+  TxFIFO_Ctrl:
+    send_zero: [0, Send out digital zero on SPDIF Tx]
+    normal: [1, Tx Normal operation]
+    reset_one: [2, Reset to 1 sample remaining]
+  TxFIFOEmpty_Sel:
+    empty_int_0: [0, Empty interrupt if 0 sample in Tx left and right FIFOs]
+    empty_int_4: [1, Empty interrupt if at most 4 sample in Tx left and right FIFOs]
+    empty_int_8: [2, Empty interrupt if at most 8 sample in Tx left and right FIFOs]
+    empty_int_12: [3, Empty interrupt if at most 12 sample in Tx left and right FIFOs]
+  TxAutoSync:
+    "off": [0, Tx FIFO auto sync off]
+    "on": [1, Tx FIFO auto sync on]
+  RxAutoSync:
+    "off": [0, Rx FIFO auto sync off]
+    "on": [1, RxFIFO auto sync on]
+  RxFIFOFull_Sel:
+    full_int_1: [0, Full interrupt if at least 1 sample in Rx left and right FIFOs]
+    full_int_4: [1, Full interrupt if at least 4 sample in Rx left and right FIFOs]
+    full_int_8: [2, Full interrupt if at least 8 sample in Rx left and right FIFOs]
+    full_int_16: [3, Full interrupt if at least 16 sample in Rx left and right FIFO]
+  RxFIFO_Rst:
+    normal: [0, Normal operation]
+    reset_one: [1, Reset register to 1 sample remaining]
+  RxFIFO_Off_On:
+    on_0: [0, SPDIF Rx FIFO is on]
+    off_1: [1, SPDIF Rx FIFO is off. Does not accept data from interface]
+  RxFIFO_Ctrl:
+    normal: [0, Normal operation]
+    always_zero: [1, Always read zero from Rx data register]
+SRCD:
+  USyncMode:
+    non_cddata: [0, Non-CD data]
+    cduser_chsubcode: [1, CD user channel subcode]
+SRPC:
+  GainSel:
+    gainsel_0b000: [0, "24*(2**10)"]
+    gainsel_0b001: [1, "16*(2**10)"]
+    gainsel_0b010: [2, "12*(2**10)"]
+    gainsel_0b011: [3, "8*(2**10)"]
+    gainsel_0b100: [4, "6*(2**10)"]
+    gainsel_0b101: [5, "4*(2**10)"]
+    gainsel_0b110: [6, "3*(2**10)"]
+  ClkSrc_Sel:
+    clksrc_0b0000: [0, if (DPLL Locked) SPDIF_RxClk else REF_CLK_32K (XTALOSC)]
+    clksrc_0b0001: [1, if (DPLL Locked) SPDIF_RxClk else tx_clk (SPDIF0_CLK_ROOT)]
+    clksrc_0b0011: [3, if (DPLL Locked) SPDIF_RxClk else SPDIF_EXT_CLK]
+    clksrc_0b0101: [5, REF_CLK_32K (XTALOSC)]
+    clksrc_0b0110: [6, tx_clk (SPDIF0_CLK_ROOT)]
+    clksrc_0b1000: [8, SPDIF_EXT_CLK]
+STC:
+  TxClk_DF:
+    div1: [0, divider factor is 1]
+    div2: [1, divider factor is 2]
+    div128: [127, divider factor is 128]
+  tx_all_clk_en:
+    disable: [0, disable transfer clock.]
+    enable: [1, enable transfer clock.]
+  TxClk_Source:
+    txclk_src_0b000: [0, REF_CLK_32K input (XTALOSC 32 kHz clock)]
+    txclk_src_0b001: [1, tx_clk input (from SPDIF0_CLK_ROOT. See clock control block for more information.)]
+    txclk_src_0b011: [3, "SPDIF_EXT_CLK, from pads"]
+    txclk_src_0b101: [5, ipg_clk input (frequency divided)]
+  SYSCLK_DF:
+    no_clk: [0, no clock signal]
+    div2: [1, divider factor is 2]
+    div512: [511, divider factor is 512]

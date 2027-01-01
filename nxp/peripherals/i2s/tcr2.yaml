@@ -1,0 +1,101 @@
+# SPDX-License-Identifier: BSD-3-Clause
+# Made by tools/import_svd.py. Do not edit: corrections go into patches/.
+_add:
+  TCR2:
+    description: SAI Transmit Configuration 2 Register
+    addressOffset: 0x8
+    resetValue: 0x0
+    resetMask: 0xffffffff
+    fields:
+      DIV: {description: Bit Clock Divide, bitOffset: 0, bitWidth: 8, access: read-write}
+      BCD: {description: Bit Clock Direction, bitOffset: 24, bitWidth: 1, access: read-write}
+      BCP: {description: Bit Clock Polarity, bitOffset: 25, bitWidth: 1, access: read-write}
+      MSEL: {description: MCLK Select, bitOffset: 26, bitWidth: 2, access: read-write}
+      BCI: {description: Bit Clock Input, bitOffset: 28, bitWidth: 1, access: read-write}
+      BCS: {description: Bit Clock Swap, bitOffset: 29, bitWidth: 1, access: read-write}
+      SYNC: {description: Synchronous Mode, bitOffset: 30, bitWidth: 2, access: read-write}
+  TCR5:
+    description: SAI Transmit Configuration 5 Register
+    addressOffset: 0x14
+    resetValue: 0x0
+    resetMask: 0xffffffff
+    fields:
+      FBT: {description: First Bit Shifted, bitOffset: 8, bitWidth: 5, access: read-write}
+      W0W: {description: Word 0 Width, bitOffset: 16, bitWidth: 5, access: read-write}
+      WNW: {description: Word N Width, bitOffset: 24, bitWidth: 5, access: read-write}
+  RCR2:
+    description: SAI Receive Configuration 2 Register
+    addressOffset: 0x88
+    resetValue: 0x0
+    resetMask: 0xffffffff
+    fields:
+      DIV: {description: Bit Clock Divide, bitOffset: 0, bitWidth: 8, access: read-write}
+      BCD: {description: Bit Clock Direction, bitOffset: 24, bitWidth: 1, access: read-write}
+      BCP: {description: Bit Clock Polarity, bitOffset: 25, bitWidth: 1, access: read-write}
+      MSEL: {description: MCLK Select, bitOffset: 26, bitWidth: 2, access: read-write}
+      BCI: {description: Bit Clock Input, bitOffset: 28, bitWidth: 1, access: read-write}
+      BCS: {description: Bit Clock Swap, bitOffset: 29, bitWidth: 1, access: read-write}
+      SYNC: {description: Synchronous Mode, bitOffset: 30, bitWidth: 2, access: read-write}
+  RCR5:
+    description: SAI Receive Configuration 5 Register
+    addressOffset: 0x94
+    resetValue: 0x0
+    resetMask: 0xffffffff
+    fields:
+      FBT: {description: First Bit Shifted, bitOffset: 8, bitWidth: 5, access: read-write}
+      W0W: {description: Word 0 Width, bitOffset: 16, bitWidth: 5, access: read-write}
+      WNW: {description: Word N Width, bitOffset: 24, bitWidth: 5, access: read-write}
+  MDR:
+    description: SAI MCLK Divide Register
+    addressOffset: 0x104
+    resetValue: 0x0
+    resetMask: 0xffffffff
+    fields:
+      DIVIDE: {description: MCLK Divide, bitOffset: 0, bitWidth: 12, access: read-write}
+      FRACT: {description: MCLK Fraction, bitOffset: 12, bitWidth: 8, access: read-write}
+TCR2:
+  BCD:
+    V0: [0, Bit clock is generated externally in Slave mode.]
+    V1: [1, Bit clock is generated internally in Master mode.]
+  BCP:
+    V0: [0, Bit clock is active high with drive outputs on rising edge and sample inputs on falling edge.]
+    V1: [1, Bit clock is active low with drive outputs on falling edge and sample inputs on rising edge.]
+  MSEL:
+    V00: [0, Bus Clock selected.]
+    V01: [1, Master Clock (MCLK) 1 option selected.]
+    V10: [2, Master Clock (MCLK) 2 option selected.]
+    V11: [3, Master Clock (MCLK) 3 option selected.]
+  BCI:
+    V0: [0, No effect.]
+    V1: [1, Internal logic is clocked as if bit clock was externally generated.]
+  BCS:
+    V0: [0, Use the normal bit clock source.]
+    V1: [1, Swap the bit clock source.]
+  SYNC:
+    V00: [0, Asynchronous mode.]
+    V01: [1, Synchronous with receiver.]
+    V10: [2, Synchronous with another SAI transmitter.]
+    V11: [3, Synchronous with another SAI receiver.]
+RCR2:
+  BCD:
+    V0: [0, Bit clock is generated externally in Slave mode.]
+    V1: [1, Bit clock is generated internally in Master mode.]
+  BCP:
+    V0: [0, Bit Clock is active high with drive outputs on rising edge and sample inputs on falling edge.]
+    V1: [1, Bit Clock is active low with drive outputs on falling edge and sample inputs on rising edge.]
+  MSEL:
+    V00: [0, Bus Clock selected.]
+    V01: [1, Master Clock (MCLK) 1 option selected.]
+    V10: [2, Master Clock (MCLK) 2 option selected.]
+    V11: [3, Master Clock (MCLK) 3 option selected.]
+  BCI:
+    V0: [0, No effect.]
+    V1: [1, Internal logic is clocked as if bit clock was externally generated.]
+  BCS:
+    V0: [0, Use the normal bit clock source.]
+    V1: [1, Swap the bit clock source.]
+  SYNC:
+    V00: [0, Asynchronous mode.]
+    V01: [1, Synchronous with transmitter.]
+    V10: [2, Synchronous with another SAI receiver.]
+    V11: [3, Synchronous with another SAI transmitter.]

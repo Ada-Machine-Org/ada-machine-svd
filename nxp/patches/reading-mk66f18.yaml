@@ -1,0 +1,15 @@
+# SPDX-License-Identifier: BSD-3-Clause
+# source: zephyrproject-rtos hal_nxp 988839a, mcux/mcux-sdk-ng/drivers: LPUART_ReadByte and
+#   LPUART_ReadBlocking take the character from DATA. PIT_GetLifetimeTimerCount: "LTMR64H should be read
+#   before LTMR64L"; that reading it latches the low half is general knowledge. The SVD has no readAction.
+# status: unverified
+# owner: Ada-Machine-Org
+# devices: mk66f18
+LPUART0:
+  DATA:
+    _modify:
+      "*": {readAction: modifyExternal}
+PIT:
+  LTMR64H:
+    _modify:
+      LTH: {readAction: modifyExternal}

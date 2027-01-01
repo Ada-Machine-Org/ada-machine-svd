@@ -1,0 +1,224 @@
+# SPDX-License-Identifier: BSD-3-Clause
+# Made by tools/import_svd.py. Do not edit: corrections go into patches/.
+_add:
+  SOPT1:
+    description: System Options Register 1
+    addressOffset: 0x0
+    resetValue: 0x80000000
+    resetMask: 0xffff0fc0
+    fields:
+      RAMSIZE: {description: RAM size, bitOffset: 12, bitWidth: 4, access: read-only}
+      OSC32KSEL: {description: "32K oscillator clock select", bitOffset: 18, bitWidth: 2, access: read-write}
+      USBVSTBY: {description: USB voltage regulator in standby mode during VLPR and VLPW modes, bitOffset: 29, bitWidth: 1, access: read-write}
+      USBSSTBY: {description: "USB voltage regulator in standby mode during Stop, VLPS, LLS and VLLS modes.", bitOffset: 30, bitWidth: 1, access: read-write}
+      USBREGEN: {description: USB voltage regulator enable, bitOffset: 31, bitWidth: 1, access: read-write}
+  SOPT1CFG:
+    description: SOPT1 Configuration Register
+    addressOffset: 0x4
+    resetValue: 0x0
+    resetMask: 0xffffffff
+    fields:
+      URWE: {description: USB voltage regulator enable write enable, bitOffset: 24, bitWidth: 1, access: read-write}
+      UVSWE: {description: USB voltage regulator VLP standby write enable, bitOffset: 25, bitWidth: 1, access: read-write}
+      USSWE: {description: USB voltage regulator stop standby write enable, bitOffset: 26, bitWidth: 1, access: read-write}
+  SCGC6:
+    description: System Clock Gating Control Register 6
+    addressOffset: 0x103c
+    resetValue: 0x40000001
+    resetMask: 0xffffffff
+    fields:
+      FTF: {description: Flash Memory Clock Gate Control, bitOffset: 0, bitWidth: 1, access: read-write}
+      DMAMUX: {description: DMA Mux Clock Gate Control, bitOffset: 1, bitWidth: 1, access: read-write}
+      FLEXCAN0: {description: FlexCAN0 Clock Gate Control, bitOffset: 4, bitWidth: 1, access: read-write}
+      RNGA: {description: RNGA Clock Gate Control, bitOffset: 9, bitWidth: 1, access: read-write}
+      SPI0: {description: SPI0 Clock Gate Control, bitOffset: 12, bitWidth: 1, access: read-write}
+      SPI1: {description: SPI1 Clock Gate Control, bitOffset: 13, bitWidth: 1, access: read-write}
+      I2S: {description: I2S Clock Gate Control, bitOffset: 15, bitWidth: 1, access: read-write}
+      CRC: {description: CRC Clock Gate Control, bitOffset: 18, bitWidth: 1, access: read-write}
+      USBDCD: {description: USB DCD Clock Gate Control, bitOffset: 21, bitWidth: 1, access: read-write}
+      PDB: {description: PDB Clock Gate Control, bitOffset: 22, bitWidth: 1, access: read-write}
+      PIT: {description: PIT Clock Gate Control, bitOffset: 23, bitWidth: 1, access: read-write}
+      FTM0: {description: FTM0 Clock Gate Control, bitOffset: 24, bitWidth: 1, access: read-write}
+      FTM1: {description: FTM1 Clock Gate Control, bitOffset: 25, bitWidth: 1, access: read-write}
+      FTM2: {description: FTM2 Clock Gate Control, bitOffset: 26, bitWidth: 1, access: read-write}
+      ADC0: {description: ADC0 Clock Gate Control, bitOffset: 27, bitWidth: 1, access: read-write}
+      RTC: {description: RTC Access Control, bitOffset: 29, bitWidth: 1, access: read-write}
+      DAC0: {description: DAC0 Clock Gate Control, bitOffset: 31, bitWidth: 1, access: read-write}
+  CLKDIV1:
+    description: System Clock Divider Register 1
+    addressOffset: 0x1044
+    resetValue: 0x110000
+    resetMask: 0xffffffff
+    fields:
+      OUTDIV4: {description: Clock 4 output divider value, bitOffset: 16, bitWidth: 4, access: read-write}
+      OUTDIV3: {description: Clock 3 output divider value, bitOffset: 20, bitWidth: 4, access: read-write}
+      OUTDIV2: {description: Clock 2 output divider value, bitOffset: 24, bitWidth: 4, access: read-write}
+      OUTDIV1: {description: Clock 1 output divider value, bitOffset: 28, bitWidth: 4, access: read-write}
+  UIDH:
+    description: Unique Identification Register High
+    addressOffset: 0x1054
+    access: read-only
+    resetValue: 0x0
+    resetMask: 0xffffffff
+    fields:
+      UID: {description: Unique Identification, bitOffset: 0, bitWidth: 32, access: read-only}
+  UIDMH:
+    description: Unique Identification Register Mid-High
+    addressOffset: 0x1058
+    access: read-only
+    resetValue: 0x0
+    resetMask: 0xffffffff
+    fields:
+      UID: {description: Unique Identification, bitOffset: 0, bitWidth: 32, access: read-only}
+SOPT1:
+  RAMSIZE:
+    V0001: [1, "8 KB"]
+    V0011: [3, "16 KB"]
+    V0100: [4, "24 KB"]
+    V0101: [5, "32 KB"]
+    V0110: [6, "48 KB"]
+    V0111: [7, "64 KB"]
+    V1000: [8, "96 KB"]
+    V1001: [9, "128 KB"]
+    V1011: [11, "256 KB"]
+  OSC32KSEL:
+    V00: [0, System oscillator (OSC32KCLK)]
+    V10: [2, RTC 32.768kHz oscillator]
+    V11: [3, LPO 1 kHz]
+  USBVSTBY:
+    V0: [0, USB voltage regulator not in standby during VLPR and VLPW modes.]
+    V1: [1, USB voltage regulator in standby during VLPR and VLPW modes.]
+  USBSSTBY:
+    V0: [0, "USB voltage regulator not in standby during Stop, VLPS, LLS and VLLS modes."]
+    V1: [1, "USB voltage regulator in standby during Stop, VLPS, LLS and VLLS modes."]
+  USBREGEN:
+    V0: [0, USB voltage regulator is disabled.]
+    V1: [1, USB voltage regulator is enabled.]
+SOPT1CFG:
+  URWE:
+    V0: [0, SOPT1 USBREGEN cannot be written.]
+    V1: [1, SOPT1 USBREGEN can be written.]
+  UVSWE:
+    V0: [0, SOPT1 USBVSTBY cannot be written.]
+    V1: [1, SOPT1 USBVSTBY can be written.]
+  USSWE:
+    V0: [0, SOPT1 USBSSTBY cannot be written.]
+    V1: [1, SOPT1 USBSSTBY can be written.]
+SCGC6:
+  FTF:
+    V0: [0, Clock disabled]
+    V1: [1, Clock enabled]
+  DMAMUX:
+    V0: [0, Clock disabled]
+    V1: [1, Clock enabled]
+  FLEXCAN0:
+    V0: [0, Clock disabled]
+    V1: [1, Clock enabled]
+  SPI0:
+    V0: [0, Clock disabled]
+    V1: [1, Clock enabled]
+  SPI1:
+    V0: [0, Clock disabled]
+    V1: [1, Clock enabled]
+  I2S:
+    V0: [0, Clock disabled]
+    V1: [1, Clock enabled]
+  CRC:
+    V0: [0, Clock disabled]
+    V1: [1, Clock enabled]
+  USBDCD:
+    V0: [0, Clock disabled]
+    V1: [1, Clock enabled]
+  PDB:
+    V0: [0, Clock disabled]
+    V1: [1, Clock enabled]
+  PIT:
+    V0: [0, Clock disabled]
+    V1: [1, Clock enabled]
+  FTM0:
+    V0: [0, Clock disabled]
+    V1: [1, Clock enabled]
+  FTM1:
+    V0: [0, Clock disabled]
+    V1: [1, Clock enabled]
+  FTM2:
+    V0: [0, Clock disabled]
+    V1: [1, Clock enabled]
+  ADC0:
+    V0: [0, Clock disabled]
+    V1: [1, Clock enabled]
+  RTC:
+    V0: [0, Access and interrupts disabled]
+    V1: [1, Access and interrupts enabled]
+  DAC0:
+    V0: [0, Clock disabled]
+    V1: [1, Clock enabled]
+CLKDIV1:
+  OUTDIV4:
+    V0000: [0, Divide-by-1.]
+    V0001: [1, Divide-by-2.]
+    V0010: [2, Divide-by-3.]
+    V0011: [3, Divide-by-4.]
+    V0100: [4, Divide-by-5.]
+    V0101: [5, Divide-by-6.]
+    V0110: [6, Divide-by-7.]
+    V0111: [7, Divide-by-8.]
+    V1000: [8, Divide-by-9.]
+    V1001: [9, Divide-by-10.]
+    V1010: [10, Divide-by-11.]
+    V1011: [11, Divide-by-12.]
+    V1100: [12, Divide-by-13.]
+    V1101: [13, Divide-by-14.]
+    V1110: [14, Divide-by-15.]
+    V1111: [15, Divide-by-16.]
+  OUTDIV3:
+    V0000: [0, Divide-by-1.]
+    V0001: [1, Divide-by-2.]
+    V0010: [2, Divide-by-3.]
+    V0011: [3, Divide-by-4.]
+    V0100: [4, Divide-by-5.]
+    V0101: [5, Divide-by-6.]
+    V0110: [6, Divide-by-7.]
+    V0111: [7, Divide-by-8.]
+    V1000: [8, Divide-by-9.]
+    V1001: [9, Divide-by-10.]
+    V1010: [10, Divide-by-11.]
+    V1011: [11, Divide-by-12.]
+    V1100: [12, Divide-by-13.]
+    V1101: [13, Divide-by-14.]
+    V1110: [14, Divide-by-15.]
+    V1111: [15, Divide-by-16.]
+  OUTDIV2:
+    V0000: [0, Divide-by-1.]
+    V0001: [1, Divide-by-2.]
+    V0010: [2, Divide-by-3.]
+    V0011: [3, Divide-by-4.]
+    V0100: [4, Divide-by-5.]
+    V0101: [5, Divide-by-6.]
+    V0110: [6, Divide-by-7.]
+    V0111: [7, Divide-by-8.]
+    V1000: [8, Divide-by-9.]
+    V1001: [9, Divide-by-10.]
+    V1010: [10, Divide-by-11.]
+    V1011: [11, Divide-by-12.]
+    V1100: [12, Divide-by-13.]
+    V1101: [13, Divide-by-14.]
+    V1110: [14, Divide-by-15.]
+    V1111: [15, Divide-by-16.]
+  OUTDIV1:
+    V0000: [0, Divide-by-1.]
+    V0001: [1, Divide-by-2.]
+    V0010: [2, Divide-by-3.]
+    V0011: [3, Divide-by-4.]
+    V0100: [4, Divide-by-5.]
+    V0101: [5, Divide-by-6.]
+    V0110: [6, Divide-by-7.]
+    V0111: [7, Divide-by-8.]
+    V1000: [8, Divide-by-9.]
+    V1001: [9, Divide-by-10.]
+    V1010: [10, Divide-by-11.]
+    V1011: [11, Divide-by-12.]
+    V1100: [12, Divide-by-13.]
+    V1101: [13, Divide-by-14.]
+    V1110: [14, Divide-by-15.]
+    V1111: [15, Divide-by-16.]

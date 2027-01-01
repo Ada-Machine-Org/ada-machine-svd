@@ -1,0 +1,171 @@
+# SPDX-License-Identifier: BSD-3-Clause
+# Made by tools/import_svd.py. Do not edit: corrections go into patches/.
+_add:
+  REG0:
+    description: DCDC Register 0
+    addressOffset: 0x0
+    resetValue: 0x14030111
+    resetMask: 0xffffffff
+    fields:
+      PWD_ZCD: {description: Power Down Zero Cross Detection, bitOffset: 0, bitWidth: 1, access: read-write}
+      DISABLE_AUTO_CLK_SWITCH: {description: Disable Auto Clock Switch, bitOffset: 1, bitWidth: 1, access: read-write}
+      SEL_CLK: {description: Select Clock, bitOffset: 2, bitWidth: 1, access: read-write}
+      PWD_OSC_INT: {description: Power down internal osc, bitOffset: 3, bitWidth: 1, access: read-write}
+      PWD_CUR_SNS_CMP: {description: Power down signal of the current detector., bitOffset: 4, bitWidth: 1, access: read-write}
+      CUR_SNS_THRSH: {description: Current Sense (detector) Threshold, bitOffset: 5, bitWidth: 3, access: read-write}
+      PWD_OVERCUR_DET: {description: Power down overcurrent detection comparator, bitOffset: 8, bitWidth: 1, access: read-write}
+      OVERCUR_TRIG_ADJ: {description: Overcurrent Trigger Adjust, bitOffset: 9, bitWidth: 2, access: read-write}
+      PWD_CMP_BATT_DET: {description: Power Down Battery Detection Comparator, bitOffset: 11, bitWidth: 1, access: read-write}
+      EN_LP_OVERLOAD_SNS: {description: Low Power Overload Sense Enable, bitOffset: 16, bitWidth: 1, access: read-write}
+      PWD_HIGH_VOLT_DET: {description: Power Down High Voltage Detection, bitOffset: 17, bitWidth: 1, access: read-write}
+      LP_OVERLOAD_THRSH: {description: Low Power Overload Threshold, bitOffset: 18, bitWidth: 2, access: read-write}
+      LP_OVERLOAD_FREQ_SEL: {description: Low Power Overload Frequency Select, bitOffset: 20, bitWidth: 1, access: read-write}
+      LP_HIGH_HYS: {description: Low Power High Hysteric Value, bitOffset: 21, bitWidth: 1, access: read-write}
+      PWD_CMP_OFFSET: {description: Power down output range comparator, bitOffset: 26, bitWidth: 1, access: read-write}
+      XTALOK_DISABLE: {description: Disable xtalok detection circuit, bitOffset: 27, bitWidth: 1, access: read-write}
+      CURRENT_ALERT_RESET: {description: Reset Current Alert Signal, bitOffset: 28, bitWidth: 1, access: read-write}
+      XTAL_24M_OK: {description: "24M XTAL OK", bitOffset: 29, bitWidth: 1, access: read-write}
+      STS_DC_OK: {description: DCDC Output OK, bitOffset: 31, bitWidth: 1, access: read-only}
+  REG1:
+    description: DCDC Register 1
+    addressOffset: 0x4
+    resetValue: 0x111ba29c
+    resetMask: 0xffffffff
+    fields:
+      REG_FBK_SEL: {description: Select the feedback point of the internal regulator, bitOffset: 7, bitWidth: 2, access: read-write}
+      REG_RLOAD_SW: {description: This controls the load resistor of the internal regulator of DCDC, bitOffset: 9, bitWidth: 1, access: read-write}
+      LP_CMP_ISRC_SEL: {description: Low Power Comparator Current Bias, bitOffset: 12, bitWidth: 2, access: read-write}
+      LOOPCTRL_HST_THRESH: {description: Increase Threshold Detection, bitOffset: 21, bitWidth: 1, access: read-write}
+      LOOPCTRL_EN_HYST: {description: Enable Hysteresis, bitOffset: 23, bitWidth: 1, access: read-write}
+      VBG_TRIM: {description: Trim Bandgap Voltage, bitOffset: 24, bitWidth: 5, access: read-write}
+  REG2:
+    description: DCDC Register 2
+    addressOffset: 0x8
+    resetValue: 0x2
+    resetMask: 0xffffffff
+    fields:
+      LOOPCTRL_DC_FF: {description: "Two's complement feed forward step in duty cycle in the switching DC-DC converter", bitOffset: 6, bitWidth: 3, access: read-write}
+      LOOPCTRL_EN_RCSCALE: {description: Enable RC Scale, bitOffset: 9, bitWidth: 3, access: read-write}
+      LOOPCTRL_RCSCALE_THRSH: {description: Increase the threshold detection for RC scale circuit., bitOffset: 12, bitWidth: 1, access: read-write}
+      LOOPCTRL_HYST_SIGN: {description: Invert the sign of the hysteresis in DC-DC analog comparators., bitOffset: 13, bitWidth: 1, access: read-write}
+      DISABLE_PULSE_SKIP: {description: Disable Pulse Skip, bitOffset: 27, bitWidth: 1, access: read-write}
+      DCM_SET_CTRL: {description: DCM Set Control, bitOffset: 28, bitWidth: 1, access: read-write}
+  REG3:
+    description: DCDC Register 3
+    addressOffset: 0xc
+    resetValue: 0x10e
+    resetMask: 0xffffffff
+    fields:
+      TRG: {description: Target value of VDD_SOC, bitOffset: 0, bitWidth: 5, access: read-write}
+      TARGET_LP: {description: Low Power Target Value, bitOffset: 8, bitWidth: 3, access: read-write}
+      MINPWR_DC_HALFCLK: {description: Set DCDC clock to half frequency for continuous mode, bitOffset: 24, bitWidth: 1, access: read-write}
+      DISABLE_STEP: {description: Disable Step, bitOffset: 30, bitWidth: 1, access: read-write}
+REG0:
+  PWD_ZCD:
+    powered_up: [0, Zero cross detetion function powered up]
+    powered_down: [1, Zero cross detetion function powered down]
+  DISABLE_AUTO_CLK_SWITCH:
+    xtal_clk: [0, "If DISABLE_AUTO_CLK_SWITCH is set to 0 and 24M xtal is OK, the clock source will switch from internal ring OSC to 24M xtal automatically"]
+    sel_clk: [1, "If DISABLE_AUTO_CLK_SWITCH is set to 1, SEL_CLK will determine which clock source the DCDC uses"]
+  SEL_CLK:
+    int_rng_osc: [0, DCDC uses internal ring oscillator]
+    xtal_24M: [1, DCDC uses 24M xtal]
+  PWD_OSC_INT:
+    powered_up: [0, Internal oscillator powered up]
+    powered_down: [1, Internal oscillator powered down]
+  PWD_CUR_SNS_CMP:
+    powered_up: [0, Current Detector powered up]
+    powered_down: [1, Current Detector powered down]
+  CUR_SNS_THRSH:
+    select_zero: [0, "150 mA"]
+    select_one: [1, "250 mA"]
+    select_two: [2, "350 mA"]
+    select_three: [3, "450 mA"]
+    select_four: [4, "550 mA"]
+    select_five: [5, "650 mA"]
+  PWD_OVERCUR_DET:
+    enabled: [0, Overcurrent detection comparator is enabled]
+    disabled: [1, Overcurrent detection comparator is disabled]
+  OVERCUR_TRIG_ADJ:
+    select_zero: [0, "In Run Mode, 1 A. In Power Save Mode, 0.25 A"]
+    select_one: [1, "In Run Mode, 2 A. In Power Save Mode, 0.25 A"]
+    select_two: [2, "In Run Mode, 1 A. In Power Save Mode, 0.2 A"]
+    select_three: [3, "In Run Mode, 2 A. In Power Save Mode, 0.2 A"]
+  PWD_CMP_BATT_DET:
+    enabled: [0, Low voltage detection comparator is enabled]
+    disabled: [1, Low voltage detection comparator is disabled]
+  EN_LP_OVERLOAD_SNS:
+    disabled: [0, Overload Detection in power save mode disabled]
+    enabled: [1, Overload Detection in power save mode enabled]
+  PWD_HIGH_VOLT_DET:
+    enabled: [0, Overvoltage detection comparator is enabled]
+    disabled: [1, Overvoltage detection comparator is disabled]
+  LP_OVERLOAD_THRSH:
+    thrsh_32: [0, "32"]
+    thrsh_64: [1, "64"]
+    thrsh_16: [2, "16"]
+    thrsh_8: [3, "8"]
+  LP_OVERLOAD_FREQ_SEL:
+    eight_32k_cycle: [0, eight 32k cycle]
+    sixteen_32k_cycle: [1, sixteen 32k cycle]
+  LP_HIGH_HYS:
+    lp_12p5mV: [0, Adjust hysteretic value in low power to 12.5mV]
+    lp_25mV: [1, Adjust hysteretic value in low power to 25mV]
+  PWD_CMP_OFFSET:
+    powered_up: [0, Output range comparator powered up]
+    powered_down: [1, Output range comparator powered down]
+  XTALOK_DISABLE:
+    enabled: [0, Enable xtalok detection circuit]
+    disabled: [1, "Disable xtalok detection circuit and always outputs OK signal \"1\""]
+  CURRENT_ALERT_RESET:
+    not_reset: [0, Current Alert Signal not reset]
+    reset: [1, Current Alert Signal reset]
+  XTAL_24M_OK:
+    int_rng_osc: [0, DCDC uses internal ring OSC]
+    xtal_24M: [1, DCDC uses xtal 24M]
+  STS_DC_OK:
+    not_settled: [0, DCDC is settling]
+    settled: [1, DCDC already settled]
+REG1:
+  REG_FBK_SEL:
+    reg_fbk_sel0: [0, The regulator outputs 1.0V with 1.2V reference voltage]
+    reg_fbk_sel1: [1, The regulator outputs 1.1V with 1.2V reference voltage]
+    reg_fbk_sel2: [2, The regulator outputs 1.0V with 1.3V reference voltage]
+    reg_fbk_sel3: [3, The regulator outputs 1.1V with 1.3V reference voltage]
+  REG_RLOAD_SW:
+    loadR_disconnect: [0, Load resistor disconnected]
+    loadR_connect: [1, Load resistor connected]
+  LP_CMP_ISRC_SEL:
+    sel0: [0, "50 nA"]
+    sel1: [1, "100 nA"]
+    sel2: [2, "200 nA"]
+    sel3: [3, "400 nA"]
+  LOOPCTRL_HST_THRESH:
+    low_hyst_thresh: [0, "Lower hysteresis threshold (about 2.5mV in typical, but this value can vary with PVT corners"]
+    high_hyst_thresh: [1, Higher hysteresis threshold (about 5mV in typical)]
+  LOOPCTRL_EN_HYST:
+    disable: [0, Disable hysteresis in switching converter common mode analog comparators]
+    enable: [1, Enable hysteresis in switching converter common mode analog comparators]
+REG2:
+  LOOPCTRL_RCSCALE_THRSH:
+    no_increase_thrsh: [0, Do not increase the threshold detection for RC scale circuit.]
+    increase_thrsh: [1, Increase the threshold detection for RC scale circuit.]
+  LOOPCTRL_HYST_SIGN:
+    noinvert: [0, Do not invert sign of the hysteresis]
+    invert: [1, Invert sign of the hysteresis]
+  DISABLE_PULSE_SKIP:
+    idle: [0, DCDC will be idle to save current dissipation when the duty cycle get to the low limit which is set by NEGLIMIT_IN.]
+    not_idle: [1, DCDC will keep working with the low limited duty cycle NEGLIMIT_IN.]
+REG3:
+  TARGET_LP:
+    sel0: [0, "0.9 V"]
+    sel1: [1, "0.925 V"]
+    sel2: [2, "0.95 V"]
+    sel3: [3, "0.975 V"]
+    sel4: [4, "1.0 V"]
+  MINPWR_DC_HALFCLK:
+    fullfreq: [0, DCDC clock remains at full frequency for continuous mode]
+    halffreq: [1, DCDC clock set to half frequency for continuous mode]
+  DISABLE_STEP:
+    enable: [0, Enable stepping for the output of VDD_SOC of DCDC]
+    disable: [1, Disable stepping for the output of VDD_SOC of DCDC]

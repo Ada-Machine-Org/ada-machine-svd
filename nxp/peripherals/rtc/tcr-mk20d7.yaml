@@ -1,0 +1,191 @@
+# SPDX-License-Identifier: BSD-3-Clause
+# Made by tools/import_svd.py. Do not edit: corrections go into patches/.
+_add:
+  TCR:
+    description: RTC Time Compensation Register
+    addressOffset: 0xc
+    resetValue: 0x0
+    resetMask: 0xffffffff
+    fields:
+      TCR: {description: Time Compensation Register, bitOffset: 0, bitWidth: 8, access: read-write}
+      CIR: {description: Compensation Interval Register, bitOffset: 8, bitWidth: 8, access: read-write}
+      TCV: {description: Time Compensation Value, bitOffset: 16, bitWidth: 8, access: read-only}
+      CIC: {description: Compensation Interval Counter, bitOffset: 24, bitWidth: 8, access: read-only}
+  CR:
+    description: RTC Control Register
+    addressOffset: 0x10
+    resetValue: 0x0
+    resetMask: 0xffffffff
+    fields:
+      SWR: {description: Software Reset, bitOffset: 0, bitWidth: 1, access: read-write}
+      WPE: {description: Wakeup Pin Enable, bitOffset: 1, bitWidth: 1, access: read-write}
+      SUP: {description: Supervisor Access, bitOffset: 2, bitWidth: 1, access: read-write}
+      UM: {description: Update Mode, bitOffset: 3, bitWidth: 1, access: read-write}
+      OSCE: {description: Oscillator Enable, bitOffset: 8, bitWidth: 1, access: read-write}
+      CLKO: {description: Clock Output, bitOffset: 9, bitWidth: 1, access: read-write}
+      SC16P: {description: Oscillator 16pF load configure, bitOffset: 10, bitWidth: 1, access: read-write}
+      SC8P: {description: Oscillator 8pF load configure, bitOffset: 11, bitWidth: 1, access: read-write}
+      SC4P: {description: Oscillator 4pF load configure, bitOffset: 12, bitWidth: 1, access: read-write}
+      SC2P: {description: Oscillator 2pF load configure, bitOffset: 13, bitWidth: 1, access: read-write}
+  LR:
+    description: RTC Lock Register
+    addressOffset: 0x18
+    resetValue: 0xff
+    resetMask: 0xffffffff
+    fields:
+      TCL: {description: Time Compensation Lock, bitOffset: 3, bitWidth: 1, access: read-write}
+      CRL: {description: Control Register Lock, bitOffset: 4, bitWidth: 1, access: read-write}
+      SRL: {description: Status Register Lock, bitOffset: 5, bitWidth: 1, access: read-write}
+      LRL: {description: Lock Register Lock, bitOffset: 6, bitWidth: 1, access: read-write}
+  IER:
+    description: RTC Interrupt Enable Register
+    addressOffset: 0x1c
+    resetValue: 0x7
+    resetMask: 0xffffffff
+    fields:
+      TIIE: {description: Time Invalid Interrupt Enable, bitOffset: 0, bitWidth: 1, access: read-write}
+      TOIE: {description: Time Overflow Interrupt Enable, bitOffset: 1, bitWidth: 1, access: read-write}
+      TAIE: {description: Time Alarm Interrupt Enable, bitOffset: 2, bitWidth: 1, access: read-write}
+      TSIE: {description: Time Seconds Interrupt Enable, bitOffset: 4, bitWidth: 1, access: read-write}
+  WAR:
+    description: RTC Write Access Register
+    addressOffset: 0x800
+    resetValue: 0xff
+    resetMask: 0xffffffff
+    fields:
+      TSRW: {description: Time Seconds Register Write, bitOffset: 0, bitWidth: 1, access: read-write}
+      TPRW: {description: Time Prescaler Register Write, bitOffset: 1, bitWidth: 1, access: read-write}
+      TARW: {description: Time Alarm Register Write, bitOffset: 2, bitWidth: 1, access: read-write}
+      TCRW: {description: Time Compensation Register Write, bitOffset: 3, bitWidth: 1, access: read-write}
+      CRW: {description: Control Register Write, bitOffset: 4, bitWidth: 1, access: read-write}
+      SRW: {description: Status Register Write, bitOffset: 5, bitWidth: 1, access: read-write}
+      LRW: {description: Lock Register Write, bitOffset: 6, bitWidth: 1, access: read-write}
+      IERW: {description: Interrupt Enable Register Write, bitOffset: 7, bitWidth: 1, access: read-write}
+  RAR:
+    description: RTC Read Access Register
+    addressOffset: 0x804
+    resetValue: 0xff
+    resetMask: 0xffffffff
+    fields:
+      TSRR: {description: Time Seconds Register Read, bitOffset: 0, bitWidth: 1, access: read-write}
+      TPRR: {description: Time Prescaler Register Read, bitOffset: 1, bitWidth: 1, access: read-write}
+      TARR: {description: Time Alarm Register Read, bitOffset: 2, bitWidth: 1, access: read-write}
+      TCRR: {description: Time Compensation Register Read, bitOffset: 3, bitWidth: 1, access: read-write}
+      CRR: {description: Control Register Read, bitOffset: 4, bitWidth: 1, access: read-write}
+      SRR: {description: Status Register Read, bitOffset: 5, bitWidth: 1, access: read-write}
+      LRR: {description: Lock Register Read, bitOffset: 6, bitWidth: 1, access: read-write}
+      IERR: {description: Interrupt Enable Register Read, bitOffset: 7, bitWidth: 1, access: read-write}
+TCR:
+  TCR:
+    V10000000: [128, Time prescaler register overflows every 32896 clock cycles.]
+    V11111111: [255, Time prescaler register overflows every 32769 clock cycles.]
+    V0: [0, Time prescaler register overflows every 32768 clock cycles.]
+    V1: [1, Time prescaler register overflows every 32767 clock cycles.]
+    V1111111: [127, Time prescaler register overflows every 32641 clock cycles.]
+CR:
+  SWR:
+    V0: [0, No effect]
+    V1: [1, Resets all RTC registers except for the SWR bit and the RTC_WAR and RTC_RAR registers. The SWR bit is cleared after VBAT POR and by software explicitly clearing it.]
+  WPE:
+    V0: [0, Wakeup pin is disabled.]
+    V1: [1, Wakeup pin is enabled and wakeup pin asserts if the RTC interrupt asserts and the chip is powered down.]
+  SUP:
+    V0: [0, Non-supervisor mode write accesses are not supported and generate a bus error.]
+    V1: [1, Non-supervisor mode write accesses are supported.]
+  UM:
+    V0: [0, Registers cannot be written when locked.]
+    V1: [1, Registers can be written when locked under limited conditions.]
+  OSCE:
+    V0: [0, "32.768 kHz oscillator is disabled."]
+    V1: [1, "32.768 kHz oscillator is enabled. After setting this bit, wait the oscillator startup time before enabling the time counter to allow the 32.768 kHz clock time to stabilize."]
+  CLKO:
+    V0: [0, The 32kHz clock is output to other peripherals]
+    V1: [1, The 32kHz clock is not output to other peripherals]
+  SC16P:
+    V0: [0, Disable the load.]
+    V1: [1, Enable the additional load.]
+  SC8P:
+    V0: [0, Disable the load.]
+    V1: [1, Enable the additional load.]
+  SC4P:
+    V0: [0, Disable the load.]
+    V1: [1, Enable the additional load.]
+  SC2P:
+    V0: [0, Disable the load.]
+    V1: [1, Enable the additional load.]
+LR:
+  TCL:
+    V0: [0, Time compensation register is locked and writes are ignored.]
+    V1: [1, Time compensation register is not locked and writes complete as normal.]
+  CRL:
+    V0: [0, Control register is locked and writes are ignored.]
+    V1: [1, Control register is not locked and writes complete as normal.]
+  SRL:
+    V0: [0, Status register is locked and writes are ignored.]
+    V1: [1, Status register is not locked and writes complete as normal.]
+  LRL:
+    V0: [0, Lock register is locked and writes are ignored.]
+    V1: [1, Lock register is not locked and writes complete as normal.]
+IER:
+  TIIE:
+    V0: [0, Time invalid flag does not generate an interrupt.]
+    V1: [1, Time invalid flag does generate an interrupt.]
+  TOIE:
+    V0: [0, Time overflow flag does not generate an interrupt.]
+    V1: [1, Time overflow flag does generate an interrupt.]
+  TAIE:
+    V0: [0, Time alarm flag does not generate an interrupt.]
+    V1: [1, Time alarm flag does generate an interrupt.]
+  TSIE:
+    V0: [0, Seconds interrupt is disabled.]
+    V1: [1, Seconds interrupt is enabled.]
+WAR:
+  TSRW:
+    V0: [0, Writes to the time seconds register are ignored.]
+    V1: [1, Writes to the time seconds register complete as normal.]
+  TPRW:
+    V0: [0, Writes to the time prescaler register are ignored.]
+    V1: [1, Writes to the time prescaler register complete as normal.]
+  TARW:
+    V0: [0, Writes to the time alarm register are ignored.]
+    V1: [1, Writes to the time alarm register complete as normal.]
+  TCRW:
+    V0: [0, Writes to the time compensation register are ignored.]
+    V1: [1, Writes to the time compensation register complete as normal.]
+  CRW:
+    V0: [0, Writes to the control register are ignored.]
+    V1: [1, Writes to the control register complete as normal.]
+  SRW:
+    V0: [0, Writes to the status register are ignored.]
+    V1: [1, Writes to the status register complete as normal.]
+  LRW:
+    V0: [0, Writes to the lock register are ignored.]
+    V1: [1, Writes to the lock register complete as normal.]
+  IERW:
+    V0: [0, Writes to the interupt enable register are ignored.]
+    V1: [1, Writes to the interrupt enable register complete as normal.]
+RAR:
+  TSRR:
+    V0: [0, Reads to the time seconds register are ignored.]
+    V1: [1, Reads to the time seconds register complete as normal.]
+  TPRR:
+    V0: [0, Reads to the time prescaler register are ignored.]
+    V1: [1, Reads to the time prescaler register complete as normal.]
+  TARR:
+    V0: [0, Reads to the time alarm register are ignored.]
+    V1: [1, Reads to the time alarm register complete as normal.]
+  TCRR:
+    V0: [0, Reads to the time compensation register are ignored.]
+    V1: [1, Reads to the time compensation register complete as normal.]
+  CRR:
+    V0: [0, Reads to the control register are ignored.]
+    V1: [1, Reads to the control register complete as normal.]
+  SRR:
+    V0: [0, Reads to the status register are ignored.]
+    V1: [1, Reads to the status register complete as normal.]
+  LRR:
+    V0: [0, Reads to the lock register are ignored.]
+    V1: [1, Reads to the lock register complete as normal.]
+  IERR:
+    V0: [0, Reads to the interrupt enable register are ignored.]
+    V1: [1, Reads to the interrupt enable register complete as normal.]

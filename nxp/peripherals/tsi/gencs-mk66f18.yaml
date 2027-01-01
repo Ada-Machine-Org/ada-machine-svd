@@ -1,0 +1,123 @@
+# SPDX-License-Identifier: BSD-3-Clause
+# Made by tools/import_svd.py. Do not edit: corrections go into patches/.
+_add:
+  GENCS:
+    description: TSI General Control and Status Register
+    addressOffset: 0x0
+    resetValue: 0x0
+    resetMask: 0xffffffff
+    fields:
+      EOSDMEO: {description: End-of-Scan DMA Transfer Request Enable Only, bitOffset: 0, bitWidth: 1, access: read-write}
+      CURSW: {description: CURSW, bitOffset: 1, bitWidth: 1, access: read-write}
+      EOSF: {description: End of Scan Flag, bitOffset: 2, bitWidth: 1, access: read-write}
+      SCNIP: {description: Scan In Progress Status, bitOffset: 3, bitWidth: 1, access: read-only}
+      STM: {description: Scan Trigger Mode, bitOffset: 4, bitWidth: 1, access: read-write}
+      STPE: {description: TSI STOP Enable, bitOffset: 5, bitWidth: 1, access: read-write}
+      TSIIEN: {description: Touch Sensing Input Interrupt Enable, bitOffset: 6, bitWidth: 1, access: read-write}
+      TSIEN: {description: Touch Sensing Input Module Enable, bitOffset: 7, bitWidth: 1, access: read-write}
+      NSCN: {description: NSCN, bitOffset: 8, bitWidth: 5, access: read-write}
+      PS: {description: PS, bitOffset: 13, bitWidth: 3, access: read-write}
+      EXTCHRG: {description: EXTCHRG, bitOffset: 16, bitWidth: 3, access: read-write}
+      DVOLT: {description: DVOLT, bitOffset: 19, bitWidth: 2, access: read-write}
+      REFCHRG: {description: REFCHRG, bitOffset: 21, bitWidth: 3, access: read-write}
+      MODE: {description: TSI analog modes setup and status bits., bitOffset: 24, bitWidth: 4, access: read-write}
+      ESOR: {description: End-of-scan or Out-of-Range Interrupt Selection, bitOffset: 28, bitWidth: 1, access: read-write}
+      OUTRGF: {description: Out of Range Flag., bitOffset: 31, bitWidth: 1, access: read-write}
+GENCS:
+  EOSDMEO:
+    V0: [0, "Do not enable the End-of-Scan DMA transfer request only. Depending on ESOR state, either Out-of-Range or End-of-Scan can trigger a DMA transfer request and interrupt."]
+    V1: [1, Only the End-of-Scan event can trigger a DMA transfer request. The Out-of-Range event only and always triggers an interrupt if TSIIE is set.]
+  CURSW:
+    V0: [0, The current source pair are not swapped.]
+    V1: [1, The current source pair are swapped.]
+  EOSF:
+    V0: [0, Scan not complete.]
+    V1: [1, Scan complete.]
+  SCNIP:
+    V0: [0, No scan in progress.]
+    V1: [1, Scan in progress.]
+  STM:
+    V0: [0, Software trigger scan.]
+    V1: [1, Hardware trigger scan.]
+  STPE:
+    V0: [0, TSI is disabled when MCU goes into low power mode.]
+    V1: [1, Allows TSI to continue running in all low power modes.]
+  TSIIEN:
+    V0: [0, TSI interrupt is disabled.]
+    V1: [1, TSI interrupt is enabled.]
+  TSIEN:
+    V0: [0, TSI module disabled.]
+    V1: [1, TSI module enabled.]
+  NSCN:
+    V00000: [0, Once per electrode]
+    V00001: [1, Twice per electrode]
+    V00010: [2, "3 times per electrode"]
+    V00011: [3, "4 times per electrode"]
+    V00100: [4, "5 times per electrode"]
+    V00101: [5, "6 times per electrode"]
+    V00110: [6, "7 times per electrode"]
+    V00111: [7, "8 times per electrode"]
+    V01000: [8, "9 times per electrode"]
+    V01001: [9, "10 times per electrode"]
+    V01010: [10, "11 times per electrode"]
+    V01011: [11, "12 times per electrode"]
+    V01100: [12, "13 times per electrode"]
+    V01101: [13, "14 times per electrode"]
+    V01110: [14, "15 times per electrode"]
+    V01111: [15, "16 times per electrode"]
+    V10000: [16, "17 times per electrode"]
+    V10001: [17, "18 times per electrode"]
+    V10010: [18, "19 times per electrode"]
+    V10011: [19, "20 times per electrode"]
+    V10100: [20, "21 times per electrode"]
+    V10101: [21, "22 times per electrode"]
+    V10110: [22, "23 times per electrode"]
+    V10111: [23, "24 times per electrode"]
+    V11000: [24, "25 times per electrode"]
+    V11001: [25, "26 times per electrode"]
+    V11010: [26, "27 times per electrode"]
+    V11011: [27, "28 times per electrode"]
+    V11100: [28, "29 times per electrode"]
+    V11101: [29, "30 times per electrode"]
+    V11110: [30, "31 times per electrode"]
+    V11111: [31, "32 times per electrode"]
+  PS:
+    V000: [0, Electrode Oscillator Frequency divided by 1]
+    V001: [1, Electrode Oscillator Frequency divided by 2]
+    V010: [2, Electrode Oscillator Frequency divided by 4]
+    V011: [3, Electrode Oscillator Frequency divided by 8]
+    V100: [4, Electrode Oscillator Frequency divided by 16]
+    V101: [5, Electrode Oscillator Frequency divided by 32]
+    V110: [6, Electrode Oscillator Frequency divided by 64]
+    V111: [7, Electrode Oscillator Frequency divided by 128]
+  EXTCHRG:
+    V000: [0, "500 nA."]
+    V001: [1, "1 uA."]
+    V010: [2, "2 uA."]
+    V011: [3, "4 uA."]
+    V100: [4, "8 uA."]
+    V101: [5, "16 uA."]
+    V110: [6, "32 uA."]
+    V111: [7, "64 uA."]
+  DVOLT:
+    V00: [0, "DV = 1.026 V; VP = 1.328 V; Vm = 0.302 V."]
+    V01: [1, "DV = 0.592 V; VP = 1.111 V; Vm = 0.519 V."]
+    V10: [2, "DV = 0.342 V; VP = 0.986 V; Vm = 0.644 V."]
+    V11: [3, "DV = 0.197 V; VP = 0.914 V; Vm = 0.716 V."]
+  REFCHRG:
+    V000: [0, "500 nA."]
+    V001: [1, "1 uA."]
+    V010: [2, "2 uA."]
+    V011: [3, "4 uA."]
+    V100: [4, "8 uA."]
+    V101: [5, "16 uA."]
+    V110: [6, "32 uA."]
+    V111: [7, "64 uA."]
+  MODE:
+    V0000: [0, Set TSI in capacitive sensing(non-noise detection) mode.]
+    V0100: [4, Set TSI analog to work in single threshold noise detection mode and the frequency limitation circuit is disabled.]
+    V1000: [8, Set TSI analog to work in single threshold noise detection mode and the frequency limitation circuit is enabled to work in higher frequencies operations.]
+    V1100: [12, Set TSI analog to work in automatic noise detection mode.]
+  ESOR:
+    V0: [0, Out-of-range interrupt is allowed.]
+    V1: [1, End-of-scan interrupt is allowed.]

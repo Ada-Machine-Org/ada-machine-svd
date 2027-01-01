@@ -1,0 +1,295 @@
+# SPDX-License-Identifier: BSD-3-Clause
+# Made by tools/import_svd.py. Do not edit: corrections go into patches/.
+_add:
+  CTRL:
+    description: Control Register
+    addressOffset: 0x0
+    size: 16
+    resetValue: 0x0
+    resetMask: 0xffff
+    fields:
+      CMPIE: {description: Compare Interrupt Enable, bitOffset: 0, bitWidth: 1, access: read-write}
+      CMPIRQ: {description: Compare Interrupt Request, bitOffset: 1, bitWidth: 1, access: read-write, modifiedWriteValues: oneToClear}
+      WDE: {description: Watchdog Enable, bitOffset: 2, bitWidth: 1, access: read-write}
+      DIE: {description: Watchdog Timeout Interrupt Enable, bitOffset: 3, bitWidth: 1, access: read-write}
+      DIRQ: {description: Watchdog Timeout Interrupt Request, bitOffset: 4, bitWidth: 1, access: read-write, modifiedWriteValues: oneToClear}
+      XNE: {description: Use Negative Edge of INDEX Pulse, bitOffset: 5, bitWidth: 1, access: read-write}
+      XIP: {description: INDEX Triggered Initialization of Position Counters UPOS and LPOS, bitOffset: 6, bitWidth: 1, access: read-write}
+      XIE: {description: INDEX Pulse Interrupt Enable, bitOffset: 7, bitWidth: 1, access: read-write}
+      XIRQ: {description: INDEX Pulse Interrupt Request, bitOffset: 8, bitWidth: 1, access: read-write, modifiedWriteValues: oneToClear}
+      PH1: {description: Enable Signal Phase Count Mode, bitOffset: 9, bitWidth: 1, access: read-write}
+      REV: {description: Enable Reverse Direction Counting, bitOffset: 10, bitWidth: 1, access: read-write}
+      SWIP: {description: Software-Triggered Initialization of Position Counters UPOS and LPOS, bitOffset: 11, bitWidth: 1, access: read-write}
+      HNE: {description: Use Negative Edge of HOME Input, bitOffset: 12, bitWidth: 1, access: read-write}
+      HIP: {description: Enable HOME to Initialize Position Counters UPOS and LPOS, bitOffset: 13, bitWidth: 1, access: read-write}
+      HIE: {description: HOME Interrupt Enable, bitOffset: 14, bitWidth: 1, access: read-write}
+      HIRQ: {description: HOME Signal Transition Interrupt Request, bitOffset: 15, bitWidth: 1, access: read-write, modifiedWriteValues: oneToClear}
+  FILT:
+    description: Input Filter Register
+    addressOffset: 0x2
+    size: 16
+    resetValue: 0x0
+    resetMask: 0xffff
+    fields:
+      FILT_PER: {description: Input Filter Sample Period, bitOffset: 0, bitWidth: 8, access: read-write}
+      FILT_CNT: {description: Input Filter Sample Count, bitOffset: 8, bitWidth: 3, access: read-write}
+      FILT_PRSC: {description: prescaler divide IPbus clock to FILT clk, bitOffset: 13, bitWidth: 3, access: read-write}
+  WTR:
+    description: Watchdog Timeout Register
+    addressOffset: 0x4
+    size: 16
+    resetValue: 0x0
+    resetMask: 0xffff
+    fields:
+      WDOG: {description: WDOG, bitOffset: 0, bitWidth: 16, access: read-write}
+  POSD:
+    description: Position Difference Counter Register
+    addressOffset: 0x6
+    size: 16
+    resetValue: 0x0
+    resetMask: 0xffff
+    fields:
+      POSD: {description: POSD, bitOffset: 0, bitWidth: 16, access: read-write}
+  POSDH:
+    description: Position Difference Hold Register
+    addressOffset: 0x8
+    size: 16
+    access: read-only
+    resetValue: 0x0
+    resetMask: 0xffff
+    fields:
+      POSDH: {description: POSDH, bitOffset: 0, bitWidth: 16, access: read-only}
+  REV:
+    description: Revolution Counter Register
+    addressOffset: 0xa
+    size: 16
+    resetValue: 0x0
+    resetMask: 0xffff
+    fields:
+      REV: {description: REV, bitOffset: 0, bitWidth: 16, access: read-write}
+  REVH:
+    description: Revolution Hold Register
+    addressOffset: 0xc
+    size: 16
+    access: read-only
+    resetValue: 0x0
+    resetMask: 0xffff
+    fields:
+      REVH: {description: REVH, bitOffset: 0, bitWidth: 16, access: read-only}
+  UPOS:
+    description: Upper Position Counter Register
+    addressOffset: 0xe
+    size: 16
+    resetValue: 0x0
+    resetMask: 0xffff
+    fields:
+      POS: {description: POS, bitOffset: 0, bitWidth: 16, access: read-write}
+  LPOS:
+    description: Lower Position Counter Register
+    addressOffset: 0x10
+    size: 16
+    resetValue: 0x0
+    resetMask: 0xffff
+    fields:
+      POS: {description: POS, bitOffset: 0, bitWidth: 16, access: read-write}
+  UPOSH:
+    description: Upper Position Hold Register
+    addressOffset: 0x12
+    size: 16
+    access: read-only
+    resetValue: 0x0
+    resetMask: 0xffff
+    fields:
+      POSH: {description: POSH, bitOffset: 0, bitWidth: 16, access: read-only}
+  LPOSH:
+    description: Lower Position Hold Register
+    addressOffset: 0x14
+    size: 16
+    access: read-only
+    resetValue: 0x0
+    resetMask: 0xffff
+    fields:
+      POSH: {description: POSH, bitOffset: 0, bitWidth: 16, access: read-only}
+  UINIT:
+    description: Upper Initialization Register
+    addressOffset: 0x16
+    size: 16
+    resetValue: 0x0
+    resetMask: 0xffff
+    fields:
+      INIT: {description: INIT, bitOffset: 0, bitWidth: 16, access: read-write}
+  LINIT:
+    description: Lower Initialization Register
+    addressOffset: 0x18
+    size: 16
+    resetValue: 0x0
+    resetMask: 0xffff
+    fields:
+      INIT: {description: INIT, bitOffset: 0, bitWidth: 16, access: read-write}
+  IMR:
+    description: Input Monitor Register
+    addressOffset: 0x1a
+    size: 16
+    access: read-only
+    resetValue: 0x0
+    resetMask: 0xffff
+    fields:
+      HOME: {description: HOME, bitOffset: 0, bitWidth: 1, access: read-only}
+      INDEX: {description: INDEX, bitOffset: 1, bitWidth: 1, access: read-only}
+      PHB: {description: PHB, bitOffset: 2, bitWidth: 1, access: read-only}
+      PHA: {description: PHA, bitOffset: 3, bitWidth: 1, access: read-only}
+      FHOM: {description: FHOM, bitOffset: 4, bitWidth: 1, access: read-only}
+      FIND: {description: FIND, bitOffset: 5, bitWidth: 1, access: read-only}
+      FPHB: {description: FPHB, bitOffset: 6, bitWidth: 1, access: read-only}
+      FPHA: {description: FPHA, bitOffset: 7, bitWidth: 1, access: read-only}
+  TST:
+    description: Test Register
+    addressOffset: 0x1c
+    size: 16
+    resetValue: 0x0
+    resetMask: 0xffff
+    fields:
+      TEST_COUNT: {description: TEST_COUNT, bitOffset: 0, bitWidth: 8, access: read-write}
+      TEST_PERIOD: {description: TEST_PERIOD, bitOffset: 8, bitWidth: 5, access: read-write}
+      QDN: {description: Quadrature Decoder Negative Signal, bitOffset: 13, bitWidth: 1, access: read-write}
+      TCE: {description: Test Counter Enable, bitOffset: 14, bitWidth: 1, access: read-write}
+      TEN: {description: Test Mode Enable, bitOffset: 15, bitWidth: 1, access: read-write}
+  CTRL2:
+    description: Control 2 Register
+    addressOffset: 0x1e
+    size: 16
+    resetValue: 0x0
+    resetMask: 0xffff
+    fields:
+      UPDHLD: {description: Update Hold Registers, bitOffset: 0, bitWidth: 1, access: read-write}
+      UPDPOS: {description: Update Position Registers, bitOffset: 1, bitWidth: 1, access: read-write}
+      MOD: {description: Enable Modulo Counting, bitOffset: 2, bitWidth: 1, access: read-write}
+      DIR: {description: Count Direction Flag, bitOffset: 3, bitWidth: 1, access: read-only}
+      RUIE: {description: Roll-under Interrupt Enable, bitOffset: 4, bitWidth: 1, access: read-write}
+      RUIRQ: {description: Roll-under Interrupt Request, bitOffset: 5, bitWidth: 1, access: read-write, modifiedWriteValues: oneToClear}
+      ROIE: {description: Roll-over Interrupt Enable, bitOffset: 6, bitWidth: 1, access: read-write}
+      ROIRQ: {description: Roll-over Interrupt Request, bitOffset: 7, bitWidth: 1, access: read-write, modifiedWriteValues: oneToClear}
+      REVMOD: {description: Revolution Counter Modulus Enable, bitOffset: 8, bitWidth: 1, access: read-write}
+      OUTCTL: {description: Output Control, bitOffset: 9, bitWidth: 1, access: read-write}
+  UMOD:
+    description: Upper Modulus Register
+    addressOffset: 0x20
+    size: 16
+    resetValue: 0x0
+    resetMask: 0xffff
+    fields:
+      MOD: {description: MOD, bitOffset: 0, bitWidth: 16, access: read-write}
+  LMOD:
+    description: Lower Modulus Register
+    addressOffset: 0x22
+    size: 16
+    resetValue: 0x0
+    resetMask: 0xffff
+    fields:
+      MOD: {description: MOD, bitOffset: 0, bitWidth: 16, access: read-write}
+  UCOMP:
+    description: Upper Position Compare Register
+    addressOffset: 0x24
+    size: 16
+    resetValue: 0xffff
+    resetMask: 0xffff
+    fields:
+      COMP: {description: COMP, bitOffset: 0, bitWidth: 16, access: read-write}
+  LCOMP:
+    description: Lower Position Compare Register
+    addressOffset: 0x26
+    size: 16
+    resetValue: 0xffff
+    resetMask: 0xffff
+    fields:
+      COMP: {description: COMP, bitOffset: 0, bitWidth: 16, access: read-write}
+CTRL:
+  CMPIE:
+    CMPIE_0: [0, Disabled]
+    CMPIE_1: [1, Enabled]
+  CMPIRQ:
+    CMPIRQ_0: [0, No match has occurred (the counter does not match the COMP value)]
+    CMPIRQ_1: [1, COMP match has occurred (the counter matches the COMP value)]
+  WDE:
+    WDE_0: [0, Disabled]
+    WDE_1: [1, Enabled]
+  DIE:
+    DIE_0: [0, Disabled]
+    DIE_1: [1, Enabled]
+  DIRQ:
+    DIRQ_0: [0, No Watchdog timeout interrupt has occurred]
+    DIRQ_1: [1, Watchdog timeout interrupt has occurred]
+  XNE:
+    XNE_0: [0, Use positive edge of INDEX pulse]
+    XNE_1: [1, Use negative edge of INDEX pulse]
+  XIP:
+    XIP_0: [0, INDEX pulse does not initialize the position counter]
+    XIP_1: [1, INDEX pulse initializes the position counter]
+  XIE:
+    XIE_0: [0, Disabled]
+    XIE_1: [1, Enabled]
+  XIRQ:
+    XIRQ_0: [0, INDEX pulse has not occurred]
+    XIRQ_1: [1, INDEX pulse has occurred]
+  PH1:
+    PH1_0: [0, "Use the standard quadrature decoder, where PHASEA and PHASEB represent a two-phase quadrature signal."]
+    PH1_1: [1, "Bypass the quadrature decoder. A positive transition of the PHASEA input generates a count signal. The PHASEB input and the REV bit control the counter direction: If CTRL[REV] = 0, PHASEB = 0, then count up If CTRL[REV] = 1, PHASEB = 1, then count up If CTRL[REV] = 0, PHASEB = 1, then count down If CTRL[REV] = 1, PHASEB = 0, then count down"]
+  REV:
+    REV_0: [0, Count normally]
+    REV_1: [1, Count in the reverse direction]
+  SWIP:
+    SWIP_0: [0, No action]
+    SWIP_1: [1, "Initialize position counter (using upper and lower initialization registers, UINIT and LINIT)"]
+  HNE:
+    HNE_0: [0, Use positive-going edge-to-trigger initialization of position counters UPOS and LPOS]
+    HNE_1: [1, Use negative-going edge-to-trigger initialization of position counters UPOS and LPOS]
+  HIP:
+    HIP_0: [0, No action]
+    HIP_1: [1, HOME signal initializes the position counter]
+  HIE:
+    HIE_0: [0, Disabled]
+    HIE_1: [1, Enabled]
+  HIRQ:
+    HIRQ_0: [0, No transition on the HOME signal has occurred]
+    HIRQ_1: [1, A transition on the HOME signal has occurred]
+TST:
+  QDN:
+    QDN_0: [0, Generates a positive quadrature decoder signal]
+    QDN_1: [1, Generates a negative quadrature decoder signal]
+  TCE:
+    TCE_0: [0, Disabled]
+    TCE_1: [1, Enabled]
+  TEN:
+    TEN_0: [0, Disabled]
+    TEN_1: [1, Enabled]
+CTRL2:
+  UPDHLD:
+    UPDHLD_0: [0, Disable updates of hold registers on the rising edge of TRIGGER input signal]
+    UPDHLD_1: [1, Enable updates of hold registers on the rising edge of TRIGGER input signal]
+  UPDPOS:
+    UPDPOS_0: [0, "No action for POSD, REV, UPOS and LPOS registers on rising edge of TRIGGER"]
+    UPDPOS_1: [1, "Clear POSD, REV, UPOS and LPOS registers on rising edge of TRIGGER"]
+  MOD:
+    MOD_0: [0, Disable modulo counting]
+    MOD_1: [1, Enable modulo counting]
+  DIR:
+    DIR_0: [0, Last count was in the down direction]
+    DIR_1: [1, Last count was in the up direction]
+  RUIE:
+    RUIE_0: [0, Disabled]
+    RUIE_1: [1, Enabled]
+  RUIRQ:
+    RUIRQ_0: [0, No roll-under has occurred]
+    RUIRQ_1: [1, Roll-under has occurred]
+  ROIE:
+    ROIE_0: [0, Disabled]
+    ROIE_1: [1, Enabled]
+  ROIRQ:
+    ROIRQ_0: [0, No roll-over has occurred]
+    ROIRQ_1: [1, Roll-over has occurred]
+  REVMOD:
+    REVMOD_0: [0, Use INDEX pulse to increment/decrement revolution counter (REV)]
+    REVMOD_1: [1, Use modulus counting roll-over/under to increment/decrement revolution counter (REV)]
+  OUTCTL:
+    OUTCTL_0: [0, "POSMATCH pulses when a match occurs between the position counters (POS) and the corresponding compare value (COMP )"]
+    OUTCTL_1: [1, "POSMATCH pulses when the UPOS, LPOS, REV, or POSD registers are read"]

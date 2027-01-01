@@ -1,0 +1,71 @@
+# SPDX-License-Identifier: BSD-3-Clause
+# Made by tools/import_svd.py. Do not edit: corrections go into patches/.
+_add:
+  MEGA_CTRL:
+    description: PGC Mega Control Register
+    addressOffset: 0x220
+    resetValue: 0x0
+    resetMask: 0xffffffff
+    fields:
+      PCR: {description: Power Control PCR must not change from power-down request (pdn_req) assertion until the target subsystem is completely powered up, bitOffset: 0, bitWidth: 1, access: read-write}
+  MEGA_PUPSCR:
+    description: PGC Mega Power Up Sequence Control Register
+    addressOffset: 0x224
+    resetValue: 0xf01
+    resetMask: 0xffffffff
+    fields:
+      SW: {description: "After a power-up request (pup_req assertion), the PGC waits a number of IPG clocks equal to the value of SW before asserting power toggle on/off signal (switch_b) to switch on power", bitOffset: 0, bitWidth: 6, access: read-write}
+      SW2ISO: {description: "After asserting power toggle on/off signal (switch_b) to switch on power, the PGC waits a number of IPG clocks equal to the value of SW2ISO before negating isolation", bitOffset: 8, bitWidth: 6, access: read-write}
+  MEGA_PDNSCR:
+    description: PGC Mega Pull Down Sequence Control Register
+    addressOffset: 0x228
+    resetValue: 0x101
+    resetMask: 0xffffffff
+    fields:
+      ISO: {description: "After a power-down request (pdn_req assertion), the PGC waits a number of IPG clocks equal to the value of ISO before asserting isolation", bitOffset: 0, bitWidth: 6, access: read-write}
+      ISO2SW: {description: "After asserting isolation, the PGC waits a number of IPG clocks equal to the value of ISO2SW before negating power toggle on/off signal (switch_b) to switch off power", bitOffset: 8, bitWidth: 6, access: read-write}
+  MEGA_SR:
+    description: PGC Mega Power Gating Controller Status Register
+    addressOffset: 0x22c
+    resetValue: 0x0
+    resetMask: 0xffffffff
+    fields:
+      PSR: {description: Power status, bitOffset: 0, bitWidth: 1, access: read-write}
+  CPU_CTRL:
+    description: PGC CPU Control Register
+    addressOffset: 0x2a0
+    resetValue: 0x0
+    resetMask: 0xffffffff
+    fields:
+      PCR: {description: Power Control PCR must not change from power-down request (pdn_req) assertion until the target subsystem is completely powered up, bitOffset: 0, bitWidth: 1, access: read-write}
+  CPU_PUPSCR:
+    description: PGC CPU Power Up Sequence Control Register
+    addressOffset: 0x2a4
+    resetValue: 0xf01
+    resetMask: 0xffffffff
+    fields:
+      SW: {description: "After a power-up request (pup_req assertion), the PGC waits a number of IPG clocks equal to the value of SW before asserting power toggle on/off signal (switch_b) to switch on power", bitOffset: 0, bitWidth: 6, access: read-write}
+      SW2ISO: {description: "After asserting power toggle on/off signal (switch_b) to switch on power, the PGC waits a number of IPG clocks equal to the value of SW2ISO before negating isolation", bitOffset: 8, bitWidth: 6, access: read-write}
+  CPU_PDNSCR:
+    description: PGC CPU Pull Down Sequence Control Register
+    addressOffset: 0x2a8
+    resetValue: 0x101
+    resetMask: 0xffffffff
+    fields:
+      ISO: {description: "After a power-down request (pdn_req assertion), the PGC waits a number of IPG clocks equal to the value of ISO before asserting isolation", bitOffset: 0, bitWidth: 6, access: read-write}
+      ISO2SW: {description: "After asserting isolation, the PGC waits a number of IPG clocks equal to the value of ISO2SW before negating power toggle on/off signal (switch_b) to switch off power", bitOffset: 8, bitWidth: 6, access: read-write}
+  CPU_SR:
+    description: PGC CPU Power Gating Controller Status Register
+    addressOffset: 0x2ac
+    resetValue: 0x0
+    resetMask: 0xffffffff
+    fields:
+      PSR: {description: Power status, bitOffset: 0, bitWidth: 1, access: read-write}
+"MEGA_CTRL,CPU_CTRL":
+  PCR:
+    PCR_0: [0, Do not switch off power even if pdn_req is asserted.]
+    PCR_1: [1, Switch off power when pdn_req is asserted.]
+"MEGA_SR,CPU_SR":
+  PSR:
+    PSR_0: [0, The target subsystem was not powered down for the previous power-down request.]
+    PSR_1: [1, The target subsystem was powered down for the previous power-down request.]

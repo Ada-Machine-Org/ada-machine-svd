@@ -1,0 +1,128 @@
+# SPDX-License-Identifier: BSD-3-Clause
+# Made by tools/import_svd.py. Do not edit: corrections go into patches/.
+_add:
+  OC:
+    description: CMT Output Control Register
+    addressOffset: 0x4
+    size: 8
+    resetValue: 0x0
+    resetMask: 0xff
+    fields:
+      IROPEN: {description: IRO Pin Enable, bitOffset: 5, bitWidth: 1, access: read-write}
+      CMTPOL: {description: CMT Output Polarity, bitOffset: 6, bitWidth: 1, access: read-write}
+      IROL: {description: IRO Latch Control, bitOffset: 7, bitWidth: 1, access: read-write}
+  MSC:
+    description: CMT Modulator Status and Control Register
+    addressOffset: 0x5
+    size: 8
+    resetValue: 0x0
+    resetMask: 0xff
+    fields:
+      MCGEN: {description: Modulator and Carrier Generator Enable, bitOffset: 0, bitWidth: 1, access: read-write}
+      EOCIE: {description: End of Cycle Interrupt Enable, bitOffset: 1, bitWidth: 1, access: read-write}
+      FSK: {description: FSK Mode Select, bitOffset: 2, bitWidth: 1, access: read-write}
+      BASE: {description: Baseband Enable, bitOffset: 3, bitWidth: 1, access: read-write}
+      EXSPC: {description: Extended Space Enable, bitOffset: 4, bitWidth: 1, access: read-write}
+      CMTDIV: {description: CMT Clock Divide Prescaler, bitOffset: 5, bitWidth: 2, access: read-write}
+      EOCF: {description: End Of Cycle Status Flag, bitOffset: 7, bitWidth: 1, access: read-only}
+  CMD1:
+    description: CMT Modulator Data Register Mark High
+    addressOffset: 0x6
+    size: 8
+    resetValue: 0x0
+    resetMask: 0x0
+    fields:
+      MB: {description: no description available, bitOffset: 0, bitWidth: 8, access: read-write}
+  CMD2:
+    description: CMT Modulator Data Register Mark Low
+    addressOffset: 0x7
+    size: 8
+    resetValue: 0x0
+    resetMask: 0x0
+    fields:
+      MB: {description: no description available, bitOffset: 0, bitWidth: 8, access: read-write}
+  CMD3:
+    description: CMT Modulator Data Register Space High
+    addressOffset: 0x8
+    size: 8
+    resetValue: 0x0
+    resetMask: 0x0
+    fields:
+      SB: {description: no description available, bitOffset: 0, bitWidth: 8, access: read-write}
+  CMD4:
+    description: CMT Modulator Data Register Space Low
+    addressOffset: 0x9
+    size: 8
+    resetValue: 0x0
+    resetMask: 0x0
+    fields:
+      SB: {description: no description available, bitOffset: 0, bitWidth: 8, access: read-write}
+  PPS:
+    description: CMT Primary Prescaler Register
+    addressOffset: 0xa
+    size: 8
+    resetValue: 0x0
+    resetMask: 0xff
+    fields:
+      PPSDIV: {description: Primary Prescaler Divider, bitOffset: 0, bitWidth: 4, access: read-write}
+  DMA:
+    description: CMT Direct Memory Access
+    addressOffset: 0xb
+    size: 8
+    resetValue: 0x0
+    resetMask: 0xff
+    fields:
+      DMA: {description: DMA Enable, bitOffset: 0, bitWidth: 1, access: read-write}
+OC:
+  IROPEN:
+    V0: [0, CMT_IRO signal disabled]
+    V1: [1, CMT_IRO signal enabled as output]
+  CMTPOL:
+    V0: [0, CMT_IRO signal is active low]
+    V1: [1, CMT_IRO signal is active high]
+MSC:
+  MCGEN:
+    V0: [0, Modulator and carrier generator disabled]
+    V1: [1, Modulator and carrier generator enabled]
+  EOCIE:
+    V0: [0, CPU interrupt disabled]
+    V1: [1, CPU interrupt enabled]
+  FSK:
+    V0: [0, CMT operates in Time or Baseband mode]
+    V1: [1, CMT operates in FSK mode]
+  BASE:
+    V0: [0, Baseband mode disabled]
+    V1: [1, Baseband mode enabled]
+  EXSPC:
+    V0: [0, Extended space disabled]
+    V1: [1, Extended space enabled]
+  CMTDIV:
+    V00: [0, "IF * 1"]
+    V01: [1, "IF * 2"]
+    V10: [2, "IF * 4"]
+    V11: [3, "IF * 8"]
+  EOCF:
+    V0: [0, No end of modulation cycle occurrence since flag last cleared]
+    V1: [1, End of modulator cycle has occurred]
+PPS:
+  PPSDIV:
+    V0000: [0, "Bus Clock * 1"]
+    V0001: [1, "Bus Clock * 2"]
+    V0010: [2, "Bus Clock * 3"]
+    V0011: [3, "Bus Clock * 4"]
+    V0100: [4, "Bus Clock * 5"]
+    V0101: [5, "Bus Clock * 6"]
+    V0110: [6, "Bus Clock * 7"]
+    V0111: [7, "Bus Clock * 8"]
+    V1000: [8, "Bus Clock * 9"]
+    V1001: [9, "Bus Clock * 10"]
+    V1010: [10, "Bus Clock * 11"]
+    V1011: [11, "Bus Clock * 12"]
+    V1100: [12, "Bus Clock * 13"]
+    V1101: [13, "Bus Clock * 14"]
+    V1110: [14, "Bus Clock * 15"]
+    V1111: [15, "Bus Clock * 16"]
+DMA:
+  DMA:
+    V0: [0, DMA transfer request and done are disabled]
+    V1: [1, DMA transfer request and done are enabled]

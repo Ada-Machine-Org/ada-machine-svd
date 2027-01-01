@@ -1,0 +1,39 @@
+# SPDX-License-Identifier: BSD-3-Clause
+# Made by tools/import_svd.py. Do not edit: corrections go into patches/.
+_add:
+  C1:
+    description: MCG Control 1 Register
+    addressOffset: 0x0
+    size: 8
+    resetValue: 0x4
+    resetMask: 0xff
+    fields:
+      IREFSTEN: {description: Internal Reference Stop Enable, bitOffset: 0, bitWidth: 1, access: read-write}
+      IRCLKEN: {description: Internal Reference Clock Enable, bitOffset: 1, bitWidth: 1, access: read-write}
+      IREFS: {description: Internal Reference Select, bitOffset: 2, bitWidth: 1, access: read-write}
+      FRDIV: {description: FLL External Reference Divider, bitOffset: 3, bitWidth: 3, access: read-write}
+      CLKS: {description: Clock Source Select, bitOffset: 6, bitWidth: 2, access: read-write}
+C1:
+  IREFSTEN:
+    V0: [0, Internal reference clock is disabled in Stop mode.]
+    V1: [1, "Internal reference clock is enabled in Stop mode if IRCLKEN is set or if MCG is in FEI, FBI, or BLPI modes before entering Stop mode."]
+  IRCLKEN:
+    V0: [0, MCGIRCLK inactive.]
+    V1: [1, MCGIRCLK active.]
+  IREFS:
+    V0: [0, External reference clock is selected.]
+    V1: [1, The slow internal reference clock is selected.]
+  FRDIV:
+    V000: [0, "If RANGE = 0 or OSCSEL=1 , Divide Factor is 1; for all other RANGE values, Divide Factor is 32."]
+    V001: [1, "If RANGE = 0 or OSCSEL=1 , Divide Factor is 2; for all other RANGE values, Divide Factor is 64."]
+    V010: [2, "If RANGE = 0 or OSCSEL=1 , Divide Factor is 4; for all other RANGE values, Divide Factor is 128."]
+    V011: [3, "If RANGE = 0 or OSCSEL=1 , Divide Factor is 8; for all other RANGE values, Divide Factor is 256."]
+    V100: [4, "If RANGE = 0 or OSCSEL=1 , Divide Factor is 16; for all other RANGE values, Divide Factor is 512."]
+    V101: [5, "If RANGE = 0 or OSCSEL=1 , Divide Factor is 32; for all other RANGE values, Divide Factor is 1024."]
+    V110: [6, "If RANGE = 0 or OSCSEL=1 , Divide Factor is 64; for all other RANGE values, Divide Factor is 1280 ."]
+    V111: [7, "If RANGE = 0 or OSCSEL=1 , Divide Factor is 128; for all other RANGE values, Divide Factor is 1536 ."]
+  CLKS:
+    V00: [0, "Encoding 0 - Output of FLL or PLL is selected (depends on PLLS control bit)."]
+    V01: [1, "Encoding 1 - Internal reference clock is selected."]
+    V10: [2, "Encoding 2 - External reference clock is selected."]
+    V11: [3, "Encoding 3 - Reserved."]

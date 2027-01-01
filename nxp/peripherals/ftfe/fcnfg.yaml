@@ -1,0 +1,43 @@
+# SPDX-License-Identifier: BSD-3-Clause
+# Made by tools/import_svd.py. Do not edit: corrections go into patches/.
+_add:
+  FCNFG:
+    description: Flash Configuration Register
+    addressOffset: 0x1
+    size: 8
+    resetValue: 0x0
+    resetMask: 0xff
+    fields:
+      EEERDY: {description: "For devices with FlexNVM: This flag indicates if the EEPROM backup data has been copied to the FlexRAM and is therefore available for read access", bitOffset: 0, bitWidth: 1, access: read-only}
+      RAMRDY: {description: RAM Ready, bitOffset: 1, bitWidth: 1, access: read-only}
+      PFLSH: {description: FTFE configuration, bitOffset: 2, bitWidth: 1, access: read-only}
+      SWAP: {description: Swap, bitOffset: 3, bitWidth: 1, access: read-only}
+      ERSSUSP: {description: Erase Suspend, bitOffset: 4, bitWidth: 1, access: read-write}
+      ERSAREQ: {description: Erase All Request, bitOffset: 5, bitWidth: 1, access: read-only}
+      RDCOLLIE: {description: Read Collision Error Interrupt Enable, bitOffset: 6, bitWidth: 1, access: read-write}
+      CCIE: {description: Command Complete Interrupt Enable, bitOffset: 7, bitWidth: 1, access: read-write}
+FCNFG:
+  EEERDY:
+    V0: [0, "For devices with FlexNVM: FlexRAM is not available for EEPROM operation."]
+    V1: [1, "For devices with FlexNVM: FlexRAM is available for EEPROM operations where: reads from the FlexRAM return data previously written to the FlexRAM in EEPROM mode and writes launch an EEPROM operation to store the written data in the FlexRAM and EEPROM backup."]
+  RAMRDY:
+    V0: [0, "For devices with FlexNVM: FlexRAM is not available for traditional RAM access. For devices without FlexNVM: Programming acceleration RAM is not available."]
+    V1: [1, "For devices with FlexNVM: FlexRAM is available as traditional RAM only; writes to the FlexRAM do not trigger EEPROM operations. For devices without FlexNVM: Programming acceleration RAM is available."]
+  PFLSH:
+    V0: [0, "For devices with FlexNVM: FTFE configuration supports two program flash blocks and two FlexNVM blocks For devices with program flash only: Reserved"]
+    V1: [1, "For devices with FlexNVM: Reserved For devices with program flash only: FTFE configuration supports four program flash blocks"]
+  SWAP:
+    V0: [0, "For devices with FlexNVM: Program flash 0 block is located at relative address 0x0000 For devices with program flash only: Program flash 0 block is located at relative address 0x0000"]
+    V1: [1, "For devices with FlexNVM: Reserved For devices with program flash only: Program flash 1 block is located at relative address 0x0000"]
+  ERSSUSP:
+    V0: [0, No suspend requested]
+    V1: [1, Suspend the current Erase Flash Sector command execution.]
+  ERSAREQ:
+    V0: [0, No request or request complete]
+    V1: [1, "Request to: run the Erase All Blocks command, verify the erased state, program the security byte in the Flash Configuration Field to the unsecure state, and release MCU security by setting the FSEC[SEC] field to the unsecure state."]
+  RDCOLLIE:
+    V0: [0, Read collision error interrupt disabled]
+    V1: [1, "Read collision error interrupt enabled. An interrupt request is generated whenever an FTFE read collision error is detected (see the description of FSTAT[RDCOLERR])."]
+  CCIE:
+    V0: [0, Command complete interrupt disabled]
+    V1: [1, "Command complete interrupt enabled. An interrupt request is generated whenever the FSTAT[CCIF] flag is set."]

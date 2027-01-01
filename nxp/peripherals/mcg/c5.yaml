@@ -1,0 +1,142 @@
+# SPDX-License-Identifier: BSD-3-Clause
+# Made by tools/import_svd.py. Do not edit: corrections go into patches/.
+_add:
+  C5:
+    description: MCG Control 5 Register
+    addressOffset: 0x4
+    size: 8
+    resetValue: 0x0
+    resetMask: 0xff
+    fields:
+      PRDIV0: {description: PLL External Reference Divider, bitOffset: 0, bitWidth: 5, access: read-write}
+      PLLSTEN0: {description: PLL Stop Enable, bitOffset: 5, bitWidth: 1, access: read-write}
+      PLLCLKEN0: {description: PLL Clock Enable, bitOffset: 6, bitWidth: 1, access: read-write}
+  C6:
+    description: MCG Control 6 Register
+    addressOffset: 0x5
+    size: 8
+    resetValue: 0x0
+    resetMask: 0xff
+    fields:
+      VDIV0: {description: VCO 0 Divider, bitOffset: 0, bitWidth: 5, access: read-write}
+      CME0: {description: Clock Monitor Enable, bitOffset: 5, bitWidth: 1, access: read-write}
+      PLLS: {description: PLL Select, bitOffset: 6, bitWidth: 1, access: read-write}
+      LOLIE0: {description: Loss of Lock Interrrupt Enable, bitOffset: 7, bitWidth: 1, access: read-write}
+  S:
+    description: MCG Status Register
+    addressOffset: 0x6
+    size: 8
+    resetValue: 0x10
+    resetMask: 0xff
+    fields:
+      IRCST: {description: Internal Reference Clock Status, bitOffset: 0, bitWidth: 1, access: read-only}
+      OSCINIT0: {description: OSC Initialization, bitOffset: 1, bitWidth: 1, access: read-only}
+      CLKST: {description: Clock Mode Status, bitOffset: 2, bitWidth: 2, access: read-only}
+      IREFST: {description: Internal Reference Status, bitOffset: 4, bitWidth: 1, access: read-only}
+      PLLST: {description: PLL Select Status, bitOffset: 5, bitWidth: 1, access: read-only}
+      LOCK0: {description: Lock Status, bitOffset: 6, bitWidth: 1, access: read-only}
+      LOLS0: {description: Loss of Lock Status, bitOffset: 7, bitWidth: 1, access: read-write}
+C5:
+  PRDIV0:
+    V0: [0, Divide Factor is 1]
+    V1: [1, Divide Factor is 2]
+    V2: [2, Divide Factor is 3]
+    V3: [3, Divide Factor is 4]
+    V4: [4, Divide Factor is 5]
+    V5: [5, Divide Factor is 6]
+    V6: [6, Divide Factor is 7]
+    V7: [7, Divide Factor is 8]
+    V8: [8, Divide Factor is 9]
+    V9: [9, Divide Factor is 10]
+    V10: [10, Divide Factor is 11]
+    V11: [11, Divide Factor is 12]
+    V12: [12, Divide Factor is 13]
+    V13: [13, Divide Factor is 14]
+    V14: [14, Divide Factor is 15]
+    V15: [15, Divide Factor is 16]
+    V16: [16, Divide Factor is 17]
+    V17: [17, Divide Factor is 18]
+    V18: [18, Divide Factor is 19]
+    V19: [19, Divide Factor is 20]
+    V20: [20, Divide Factor is 21]
+    V21: [21, Divide Factor is 22]
+    V22: [22, Divide Factor is 23]
+    V23: [23, Divide Factor is 24]
+    V24: [24, Divide Factor is 25]
+    V25: [25, Divide Factor is 26]
+    V26: [26, Divide Factor is 27]
+    V27: [27, Divide Factor is 28]
+    V28: [28, Divide Factor is 29]
+    V29: [29, Divide Factor is 30]
+    V30: [30, Divide Factor is 31]
+    V31: [31, Divide Factor is 32]
+  PLLSTEN0:
+    V0: [0, MCGPLLCLK is disabled in any of the Stop modes.]
+    V1: [1, MCGPLLCLK is enabled if system is in Normal Stop mode.]
+  PLLCLKEN0:
+    V0: [0, MCGPLLCLK is inactive.]
+    V1: [1, MCGPLLCLK is active.]
+C6:
+  VDIV0:
+    V0: [0, Multiply Factor is 24]
+    V1: [1, Multiply Factor is 25]
+    V2: [2, Multiply Factor is 26]
+    V3: [3, Multiply Factor is 27]
+    V4: [4, Multiply Factor is 28]
+    V5: [5, Multiply Factor is 29]
+    V6: [6, Multiply Factor is 30]
+    V7: [7, Multiply Factor is 31]
+    V8: [8, Multiply Factor is 32]
+    V9: [9, Multiply Factor is 33]
+    V10: [10, Multiply Factor is 34]
+    V11: [11, Multiply Factor is 35]
+    V12: [12, Multiply Factor is 36]
+    V13: [13, Multiply Factor is 37]
+    V14: [14, Multiply Factor is 38]
+    V15: [15, Multiply Factor is 39]
+    V16: [16, Multiply Factor is 40]
+    V17: [17, Multiply Factor is 41]
+    V18: [18, Multiply Factor is 42]
+    V19: [19, Multiply Factor is 43]
+    V20: [20, Multiply Factor is 44]
+    V21: [21, Multiply Factor is 45]
+    V22: [22, Multiply Factor is 46]
+    V23: [23, Multiply Factor is 47]
+    V24: [24, Multiply Factor is 48]
+    V25: [25, Multiply Factor is 49]
+    V26: [26, Multiply Factor is 50]
+    V27: [27, Multiply Factor is 51]
+    V28: [28, Multiply Factor is 52]
+    V29: [29, Multiply Factor is 53]
+    V30: [30, Multiply Factor is 54]
+    V31: [31, Multiply Factor is 55]
+  CME0:
+    V0: [0, External clock monitor is disabled for OSC0.]
+    V1: [1, External clock monitor is enabled for OSC0.]
+  PLLS:
+    V0: [0, FLL is selected.]
+    V1: [1, PLL is selected (PRDIV 0 need to be programmed to the correct divider to generate a PLL reference clock in the range of 2-4 MHz prior to setting the PLLS bit).]
+  LOLIE0:
+    V0: [0, No interrupt request is generated on loss of lock.]
+    V1: [1, Generate an interrupt request on loss of lock.]
+S:
+  IRCST:
+    V0: [0, Source of internal reference clock is the slow clock (32 kHz IRC).]
+    V1: [1, Source of internal reference clock is the fast clock (4 MHz IRC).]
+  CLKST:
+    V00: [0, "Encoding 0 - Output of the FLL is selected (reset default)."]
+    V01: [1, "Encoding 1 - Internal reference clock is selected."]
+    V10: [2, "Encoding 2 - External reference clock is selected."]
+    V11: [3, "Encoding 3 - Output of the PLL is selected."]
+  IREFST:
+    V0: [0, Source of FLL reference clock is the external reference clock.]
+    V1: [1, Source of FLL reference clock is the internal reference clock.]
+  PLLST:
+    V0: [0, Source of PLLS clock is FLL clock.]
+    V1: [1, Source of PLLS clock is PLL output clock.]
+  LOCK0:
+    V0: [0, PLL is currently unlocked.]
+    V1: [1, PLL is currently locked.]
+  LOLS0:
+    V0: [0, PLL has not lost lock since LOLS 0 was last cleared.]
+    V1: [1, PLL has lost lock since LOLS 0 was last cleared.]

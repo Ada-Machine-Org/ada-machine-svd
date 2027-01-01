@@ -1,0 +1,773 @@
+# SPDX-License-Identifier: BSD-3-Clause
+# Made by tools/import_svd.py. Do not edit: corrections go into patches/.
+_add:
+  ID:
+    description: Identification Register
+    addressOffset: 0x0
+    access: read-only
+    resetValue: 0xe461fa05
+    resetMask: 0xffffffff
+    fields:
+      ID: {description: Configuration number, bitOffset: 0, bitWidth: 6, access: read-only}
+      NID: {description: Ones complement version of ID., bitOffset: 8, bitWidth: 6, access: read-only}
+      TAG: {description: Tag, bitOffset: 16, bitWidth: 5, access: read-only}
+      REVISION: {description: Revision, bitOffset: 21, bitWidth: 4, access: read-only}
+      VERSION: {description: Version, bitOffset: 25, bitWidth: 4, access: read-only}
+      VERSIONID: {description: Version ID, bitOffset: 29, bitWidth: 3, access: read-only}
+  HWGENERAL:
+    description: General Hardware Parameters Register
+    addressOffset: 0x4
+    access: read-only
+    resetValue: 0x15
+    resetMask: 0xffffffff
+    fields:
+      PHYW: {description: PHY Width, bitOffset: 4, bitWidth: 2, access: read-only}
+      PHYM: {description: PHY Mode, bitOffset: 6, bitWidth: 3, access: read-only}
+      SM: {description: Serial mode, bitOffset: 9, bitWidth: 2, access: read-only}
+  HWHOST:
+    description: Host Hardware Parameters Register
+    addressOffset: 0x8
+    access: read-only
+    resetValue: 0x10020001
+    resetMask: 0xffffffff
+    fields:
+      HC: {description: Host Capable, bitOffset: 0, bitWidth: 1, access: read-only}
+      NPORT: {description: Number of Ports, bitOffset: 1, bitWidth: 3, access: read-only}
+      TTASY: {description: Transaction translator contexts., bitOffset: 16, bitWidth: 8, access: read-only}
+      TTPER: {description: Transaction translator periodic contexts., bitOffset: 24, bitWidth: 8, access: read-only}
+  HWDEVICE:
+    description: Device Hardware Parameters Register
+    addressOffset: 0xc
+    access: read-only
+    resetValue: 0x9
+    resetMask: 0xffffffff
+    fields:
+      DC: {description: Device Capable, bitOffset: 0, bitWidth: 1, access: read-only}
+      DEVEP: {description: Device endpoints., bitOffset: 1, bitWidth: 5, access: read-only}
+  HWTXBUF:
+    description: Transmit Buffer Hardware Parameters Register
+    addressOffset: 0x10
+    access: read-only
+    resetValue: 0x80070908
+    resetMask: 0xffffffff
+    fields:
+      TXBURST: {description: Transmit Burst., bitOffset: 0, bitWidth: 8, access: read-only}
+      TXADD: {description: Transmit Address., bitOffset: 8, bitWidth: 8, access: read-only}
+      TXCHANADD: {description: Transmit Channel Address, bitOffset: 16, bitWidth: 8, access: read-only}
+      TXLC: {description: Transmit local Context Registers, bitOffset: 31, bitWidth: 1, access: read-only}
+  HWRXBUF:
+    description: Receive Buffer Hardware Parameters Register
+    addressOffset: 0x14
+    access: read-only
+    resetValue: 0x808
+    resetMask: 0xffffffff
+    fields:
+      RXBURST: {description: Receive Burst., bitOffset: 0, bitWidth: 8, access: read-only}
+      RXADD: {description: Receive Address., bitOffset: 8, bitWidth: 8, access: read-only}
+  GPTIMER%sLD:
+    dim: 2
+    dimIncrement: 0x8
+    dimIndex: "0-1"
+    description: General Purpose Timer n Load Register
+    addressOffset: 0x80
+    resetValue: 0x0
+    resetMask: 0xffffffff
+    fields:
+      GPTLD: {description: Specifies the value to be loaded into the countdown timer on a reset, bitOffset: 0, bitWidth: 24, access: read-write}
+  GPTIMER%sCTL:
+    dim: 2
+    dimIncrement: 0x8
+    dimIndex: "0-1"
+    description: General Purpose Timer n Control Register
+    addressOffset: 0x84
+    resetValue: 0x0
+    resetMask: 0xffffffff
+    fields:
+      GPTCNT: {description: Timer Count, bitOffset: 0, bitWidth: 24, access: read-only}
+      MODE: {description: Timer Mode, bitOffset: 24, bitWidth: 1, access: read-write}
+      RST: {description: Timer Reset, bitOffset: 30, bitWidth: 1, access: write-only}
+      RUN: {description: Timer Run, bitOffset: 31, bitWidth: 1, access: read-write}
+  USB_SBUSCFG:
+    description: System Bus Interface Configuration Register
+    addressOffset: 0x90
+    resetValue: 0x0
+    resetMask: 0xffffffff
+    fields:
+      BURSTMODE: {description: Burst mode, bitOffset: 0, bitWidth: 3, access: read-write}
+  HCIVERSION:
+    description: Host Controller Interface Version and Capability Registers Length Register
+    addressOffset: 0x100
+    access: read-only
+    resetValue: 0x1000040
+    resetMask: 0xffffffff
+    fields:
+      CAPLENGTH: {description: Capability registers length, bitOffset: 0, bitWidth: 8, access: read-only}
+      HCIVERSION: {description: EHCI revision number, bitOffset: 16, bitWidth: 16, access: read-only}
+  HCSPARAMS:
+    description: Host Controller Structural Parameters Register
+    addressOffset: 0x104
+    access: read-only
+    resetValue: 0x10011
+    resetMask: 0xffffffff
+    fields:
+      N_PORTS: {description: Number of Ports, bitOffset: 0, bitWidth: 4, access: read-only}
+      PPC: {description: Power Port Control, bitOffset: 4, bitWidth: 1, access: read-only}
+      N_PCC: {description: Number Ports per CC, bitOffset: 8, bitWidth: 4, access: read-only}
+      N_CC: {description: Number of Companion Controllers, bitOffset: 12, bitWidth: 4, access: read-only}
+      PI: {description: Port Indicators, bitOffset: 16, bitWidth: 1, access: read-only}
+      N_PTT: {description: Ports per Transaction Translator, bitOffset: 20, bitWidth: 4, access: read-only}
+      N_TT: {description: Number of Transaction Translators., bitOffset: 24, bitWidth: 4, access: read-only}
+  HCCPARAMS:
+    description: Host Controller Capability Parameters Register
+    addressOffset: 0x108
+    access: read-only
+    resetValue: 0x6
+    resetMask: 0xffffffff
+    fields:
+      ADC: {description: "64-bit addressing capability.", bitOffset: 0, bitWidth: 1, access: read-only}
+      PFL: {description: Programmable Frame List flag, bitOffset: 1, bitWidth: 1, access: read-only}
+      ASP: {description: Asynchronous Schedule Park capability, bitOffset: 2, bitWidth: 1, access: read-only}
+      IST: {description: Isochronous Scheduling Threshold, bitOffset: 4, bitWidth: 4, access: read-only}
+      EECP: {description: EHCI Extended Capabilities Pointer, bitOffset: 8, bitWidth: 8, access: read-only}
+  DCIVERSION:
+    description: Device Controller Interface Version
+    addressOffset: 0x122
+    size: 16
+    access: read-only
+    resetValue: 0x1
+    resetMask: 0xffff
+    fields:
+      DCIVERSION: {description: Device interface revision number., bitOffset: 0, bitWidth: 16, access: read-only}
+  DCCPARAMS:
+    description: Device Controller Capability Parameters
+    addressOffset: 0x124
+    access: read-only
+    resetValue: 0x184
+    resetMask: 0xffffffff
+    fields:
+      DEN: {description: Device Endpoint Number, bitOffset: 0, bitWidth: 5, access: read-only}
+      DC: {description: Device Capable, bitOffset: 7, bitWidth: 1, access: read-only}
+      HC: {description: Host Capable, bitOffset: 8, bitWidth: 1, access: read-only}
+  USBCMD:
+    description: USB Command Register
+    addressOffset: 0x140
+    resetValue: 0x80000
+    resetMask: 0xffffffff
+    fields:
+      RS: {description: Run/Stop, bitOffset: 0, bitWidth: 1, access: read-write}
+      RST: {description: Controller Reset, bitOffset: 1, bitWidth: 1, access: read-write}
+      FS: {description: Frame list Size, bitOffset: 2, bitWidth: 2, access: read-write}
+      PSE: {description: Periodic Schedule Enable, bitOffset: 4, bitWidth: 1, access: read-write}
+      ASE: {description: Asynchronous Schedule Enable, bitOffset: 5, bitWidth: 1, access: read-write}
+      IAA: {description: Interrupt on Async Advance doorbell, bitOffset: 6, bitWidth: 1, access: read-write}
+      ASP: {description: Asynchronous Schedule Park mode count, bitOffset: 8, bitWidth: 2, access: read-write}
+      ASPE: {description: Asynchronous Schedule Park mode Enable, bitOffset: 11, bitWidth: 1, access: read-write}
+      SUTW: {description: Setup TripWire, bitOffset: 13, bitWidth: 1, access: read-write}
+      ATDTW: {description: Add dTD TripWire, bitOffset: 14, bitWidth: 1, access: read-write}
+      FS2: {description: Frame list Size 2, bitOffset: 15, bitWidth: 1, access: read-write}
+      ITC: {description: Interrupt Threshold Control, bitOffset: 16, bitWidth: 8, access: read-write}
+  USBSTS:
+    description: USB Status Register
+    addressOffset: 0x144
+    resetValue: 0x0
+    resetMask: 0xffffffff
+    fields:
+      UI: {description: USB Interrupt (USBINT), bitOffset: 0, bitWidth: 1, access: read-write}
+      UEI: {description: USB Error Interrupt, bitOffset: 1, bitWidth: 1, access: read-write}
+      PCI: {description: Port Change detect, bitOffset: 2, bitWidth: 1, access: read-write}
+      FRI: {description: Frame-list Rollover, bitOffset: 3, bitWidth: 1, access: read-write}
+      SEI: {description: System Error, bitOffset: 4, bitWidth: 1, access: read-write}
+      AAI: {description: Interrupt on Async Advance, bitOffset: 5, bitWidth: 1, access: read-write}
+      URI: {description: USB Reset received, bitOffset: 6, bitWidth: 1, access: read-write}
+      SRI: {description: SOF Received, bitOffset: 7, bitWidth: 1, access: read-write}
+      SLI: {description: Device-controller suspend, bitOffset: 8, bitWidth: 1, access: read-write}
+      HCH: {description: Host Controller Halted, bitOffset: 12, bitWidth: 1, access: read-only}
+      RCL: {description: Reclamation, bitOffset: 13, bitWidth: 1, access: read-only}
+      PS: {description: Periodic schedule Status, bitOffset: 14, bitWidth: 1, access: read-only}
+      AS: {description: Asynchronous schedule Status, bitOffset: 15, bitWidth: 1, access: read-only}
+      NAKI: {description: NAK Interrupt, bitOffset: 16, bitWidth: 1, access: read-only}
+      UAI: {description: USB host Asynchronous Interrupt, bitOffset: 18, bitWidth: 1, access: read-write}
+      UPI: {description: USB host Periodic Interrupt, bitOffset: 19, bitWidth: 1, access: read-write}
+      TI0: {description: General purpose Timer 0 Interrupt, bitOffset: 24, bitWidth: 1, access: read-write}
+      TI1: {description: General purpose Timer 1 Interrupt, bitOffset: 25, bitWidth: 1, access: read-write}
+  USBINTR:
+    description: USB Interrupt Enable Register
+    addressOffset: 0x148
+    resetValue: 0x0
+    resetMask: 0xffffffff
+    fields:
+      UE: {description: USB interrupt Enable, bitOffset: 0, bitWidth: 1, access: read-write}
+      UEE: {description: USB Error interrupt Enable, bitOffset: 1, bitWidth: 1, access: read-write}
+      PCE: {description: Port Change detect Enable, bitOffset: 2, bitWidth: 1, access: read-write}
+      FRE: {description: Frame list Rollover Enable, bitOffset: 3, bitWidth: 1, access: read-write}
+      SEE: {description: System Error Enable, bitOffset: 4, bitWidth: 1, access: read-write}
+      AAE: {description: Interrupt on Async advance Enable, bitOffset: 5, bitWidth: 1, access: read-write}
+      URE: {description: USB-Reset Enable, bitOffset: 6, bitWidth: 1, access: read-write}
+      SRE: {description: SOF-Received Enable, bitOffset: 7, bitWidth: 1, access: read-write}
+      SLE: {description: Sleep (DC suspend) Enable, bitOffset: 8, bitWidth: 1, access: read-write}
+      NAKE: {description: NAK Interrupt Enable, bitOffset: 16, bitWidth: 1, access: read-write}
+      UAIE: {description: USB host Asynchronous Interrupt Enable, bitOffset: 18, bitWidth: 1, access: read-write}
+      UPIE: {description: USB host Periodic Interrupt Enable, bitOffset: 19, bitWidth: 1, access: read-write}
+      TIE0: {description: General purpose Timer 0 Interrupt Enable, bitOffset: 24, bitWidth: 1, access: read-write}
+      TIE1: {description: General purpose Timer 1 Interrupt Enable, bitOffset: 25, bitWidth: 1, access: read-write}
+  FRINDEX:
+    description: Frame Index Register
+    addressOffset: 0x14c
+    resetValue: 0x0
+    resetMask: 0xffffffff
+    fields:
+      FRINDEX: {description: Frame Index, bitOffset: 0, bitWidth: 14, access: read-write}
+      Reerved: {description: Reserved, bitOffset: 14, bitWidth: 18, access: read-only}
+  DEVICEADDR:
+    description: Device Address Register
+    alternateGroup: USBHS
+    addressOffset: 0x154
+    resetValue: 0x0
+    resetMask: 0xffffffff
+    fields:
+      USBADRA: {description: Device Address Advance, bitOffset: 24, bitWidth: 1, access: read-write}
+      USBADR: {description: Device Address, bitOffset: 25, bitWidth: 7, access: read-write}
+  PERIODICLISTBASE:
+    description: Periodic Frame List Base Address Register
+    alternateGroup: USBHS
+    addressOffset: 0x154
+    resetValue: 0x0
+    resetMask: 0xffffffff
+    fields:
+      PERBASE: {description: Base address, bitOffset: 12, bitWidth: 20, access: read-write}
+  ASYNCLISTADDR:
+    description: Current Asynchronous List Address Register
+    alternateGroup: USBHS
+    addressOffset: 0x158
+    resetValue: 0x0
+    resetMask: 0xffffffff
+    fields:
+      ASYBASE: {description: Link pointer low (LPL), bitOffset: 5, bitWidth: 27, access: read-write}
+  EPLISTADDR:
+    description: Endpoint List Address Register
+    alternateGroup: USBHS
+    addressOffset: 0x158
+    resetValue: 0x0
+    resetMask: 0xffffffff
+    fields:
+      EPBASE: {description: Endpoint list address, bitOffset: 11, bitWidth: 21, access: read-write}
+  TTCTRL:
+    description: Host TT Asynchronous Buffer Control
+    addressOffset: 0x15c
+    access: read-only
+    resetValue: 0x0
+    resetMask: 0xffffffff
+    fields:
+      TTHA: {description: TT Hub Address, bitOffset: 24, bitWidth: 7, access: read-only}
+      Reerved: {description: Reserved, bitOffset: 31, bitWidth: 1, access: read-only}
+  BURSTSIZE:
+    description: Master Interface Data Burst Size Register
+    addressOffset: 0x160
+    resetValue: 0x808
+    resetMask: 0xffffffff
+    fields:
+      RXPBURST: {description: Programable RX Burst length, bitOffset: 0, bitWidth: 8, access: read-write}
+      TXPBURST: {description: Programable TX Burst length, bitOffset: 8, bitWidth: 8, access: read-write}
+  TXFILLTUNING:
+    description: Transmit FIFO Tuning Control Register
+    addressOffset: 0x164
+    resetValue: 0x0
+    resetMask: 0xffffffff
+    fields:
+      TXSCHOH: {description: Scheduler Overhead, bitOffset: 0, bitWidth: 7, access: read-write}
+      TXSCHHEALTH: {description: Scheduler Health counter, bitOffset: 8, bitWidth: 5, access: read-write}
+      TXFIFOTHRES: {description: FIFO burst Threshold, bitOffset: 16, bitWidth: 6, access: read-write}
+  ENDPTNAK:
+    description: Endpoint NAK Register
+    addressOffset: 0x178
+    resetValue: 0x0
+    resetMask: 0xffffffff
+    fields:
+      EPRN: {description: RX Endpoint NAK, bitOffset: 0, bitWidth: 4, access: read-write}
+      EPTN: {description: TX Endpoint NAK, bitOffset: 16, bitWidth: 4, access: read-write}
+  ENDPTNAKEN:
+    description: Endpoint NAK Enable Register
+    addressOffset: 0x17c
+    resetValue: 0x0
+    resetMask: 0xffffffff
+    fields:
+      EPRNE: {description: RX Endpoint NAK, bitOffset: 0, bitWidth: 4, access: read-write}
+      EPTNE: {description: TX Endpoint NAK, bitOffset: 16, bitWidth: 4, access: read-write}
+  CONFIGFLAG: {description: Configure Flag Register, addressOffset: 0x180, access: read-only, resetValue: 0x1, resetMask: 0xffffffff}
+  PORTSC1:
+    description: Port Status and Control Registers
+    addressOffset: 0x184
+    resetValue: 0x0
+    resetMask: 0xffffffff
+    fields:
+      CCS: {description: Current Connect Status, bitOffset: 0, bitWidth: 1, access: read-only}
+      CSC: {description: Connect Change Status, bitOffset: 1, bitWidth: 1, access: read-write}
+      PE: {description: Port Enabled/disabled, bitOffset: 2, bitWidth: 1, access: read-write}
+      PEC: {description: Port Enable/disable Change, bitOffset: 3, bitWidth: 1, access: read-write}
+      OCA: {description: Over-current active, bitOffset: 4, bitWidth: 1, access: read-only}
+      OCC: {description: Over-Current Change, bitOffset: 5, bitWidth: 1, access: read-write}
+      FPR: {description: Force Port Resume, bitOffset: 6, bitWidth: 1, access: read-write}
+      SUSP: {description: Suspend, bitOffset: 7, bitWidth: 1, access: read-write}
+      PR: {description: Port Reset, bitOffset: 8, bitWidth: 1, access: read-write}
+      HSP: {description: High Speed Port., bitOffset: 9, bitWidth: 1, access: read-only}
+      LS: {description: Line Status, bitOffset: 10, bitWidth: 2, access: read-only}
+      PP: {description: Port Power, bitOffset: 12, bitWidth: 1, access: read-write}
+      PO: {description: Port Owner, bitOffset: 13, bitWidth: 1, access: read-write}
+      PIC: {description: Port Indicator Control, bitOffset: 14, bitWidth: 2, access: read-write}
+      PTC: {description: Port Test Control, bitOffset: 16, bitWidth: 4, access: read-write}
+      WKCN: {description: Wake on Connect enable, bitOffset: 20, bitWidth: 1, access: read-write}
+      WKDS: {description: Wake on Disconnect enable, bitOffset: 21, bitWidth: 1, access: read-write}
+      WKOC: {description: Wake on Over-Current enable, bitOffset: 22, bitWidth: 1, access: read-write}
+      PHCD: {description: PHY low power suspend, bitOffset: 23, bitWidth: 1, access: read-write}
+      PFSC: {description: Port force Full-Speed Connect, bitOffset: 24, bitWidth: 1, access: read-write}
+      PTS2: {description: "Port Transceiver Select [2]", bitOffset: 25, bitWidth: 1, access: read-only}
+      PSPD: {description: Port Speed, bitOffset: 26, bitWidth: 2, access: read-only}
+      PTS: {description: "Port Transceiver Select [1:0]", bitOffset: 30, bitWidth: 2, access: read-only}
+  OTGSC:
+    description: On-the-Go Status and Control Register
+    addressOffset: 0x1a4
+    resetValue: 0x1020
+    resetMask: 0xffffffff
+    fields:
+      VD: {description: VBUS Discharge, bitOffset: 0, bitWidth: 1, access: read-write}
+      VC: {description: VBUS Charge, bitOffset: 1, bitWidth: 1, access: read-write}
+      HAAR: {description: Hardware Assist Auto-Reset, bitOffset: 2, bitWidth: 1, access: read-write}
+      OT: {description: OTG Termination, bitOffset: 3, bitWidth: 1, access: read-write}
+      DP: {description: Data Pulsing, bitOffset: 4, bitWidth: 1, access: read-write}
+      IDPU: {description: ID Pull-Up, bitOffset: 5, bitWidth: 1, access: read-write}
+      HABA: {description: Hardware Assist B-Disconnect to A-connect, bitOffset: 7, bitWidth: 1, access: read-write}
+      ID: {description: USB ID, bitOffset: 8, bitWidth: 1, access: read-only}
+      AVV: {description: A VBus Valid, bitOffset: 9, bitWidth: 1, access: read-only}
+      ASV: {description: A Session Valid, bitOffset: 10, bitWidth: 1, access: read-only}
+      BSV: {description: B Session Valid, bitOffset: 11, bitWidth: 1, access: read-only}
+      BSE: {description: B Session End, bitOffset: 12, bitWidth: 1, access: read-only}
+      MST: {description: "1 Milli-Second timer Toggle", bitOffset: 13, bitWidth: 1, access: read-only}
+      DPS: {description: Data bus Pulsing Status, bitOffset: 14, bitWidth: 1, access: read-only}
+      IDIS: {description: USB ID Interrupt Status, bitOffset: 16, bitWidth: 1, access: read-write}
+      AVVIS: {description: A VBUS Valid Interrupt Status, bitOffset: 17, bitWidth: 1, access: read-write}
+      ASVIS: {description: A Session Valid Interrupt Status, bitOffset: 18, bitWidth: 1, access: read-write}
+      BSVIS: {description: B Session Valid Interrupt Status, bitOffset: 19, bitWidth: 1, access: read-write}
+      BSEIS: {description: B Session End Interrupt Status, bitOffset: 20, bitWidth: 1, access: read-write}
+      MSS: {description: "1 Milli-Second timer interrupt Status", bitOffset: 21, bitWidth: 1, access: read-write}
+      DPIS: {description: Data Pulse interrupt Status, bitOffset: 22, bitWidth: 1, access: read-write}
+      IDIE: {description: USB ID Interrupt Enable, bitOffset: 24, bitWidth: 1, access: read-write}
+      AVVIE: {description: A VBUS Valid Interrupt Enable, bitOffset: 25, bitWidth: 1, access: read-write}
+      ASVIE: {description: A Session Valid Interrupt Enable, bitOffset: 26, bitWidth: 1, access: read-write}
+      BSVIE: {description: B Session Valid Interrupt Enable, bitOffset: 27, bitWidth: 1, access: read-write}
+      BSEIE: {description: B Session End Interrupt Enable, bitOffset: 28, bitWidth: 1, access: read-write}
+      MSE: {description: "1 Milli-Second timer interrupt Enable", bitOffset: 29, bitWidth: 1, access: read-write}
+      DPIE: {description: Data Pulse Interrupt Enable, bitOffset: 30, bitWidth: 1, access: read-write}
+  USBMODE:
+    description: USB Mode Register
+    addressOffset: 0x1a8
+    resetValue: 0x5000
+    resetMask: 0xffffffff
+    fields:
+      CM: {description: Controller Mode, bitOffset: 0, bitWidth: 2, access: read-write}
+      ES: {description: Endian Select, bitOffset: 2, bitWidth: 1, access: read-write}
+      SLOM: {description: Setup Lock-Out Mode, bitOffset: 3, bitWidth: 1, access: read-write}
+      SDIS: {description: Stream DISable, bitOffset: 4, bitWidth: 1, access: read-write}
+      TXHSD: {description: Tx to Tx HS Delay, bitOffset: 12, bitWidth: 3, access: read-write}
+  EPSETUPSR:
+    description: Endpoint Setup Status Register
+    addressOffset: 0x1ac
+    resetValue: 0x0
+    resetMask: 0xffffffff
+    fields:
+      EPSETUPSTAT: {description: Setup Endpoint Status, bitOffset: 0, bitWidth: 4, access: read-write}
+  EPPRIME:
+    description: Endpoint Initialization Register
+    addressOffset: 0x1b0
+    resetValue: 0x0
+    resetMask: 0xffffffff
+    fields:
+      PERB: {description: Prime Endpoint Receive Buffer, bitOffset: 0, bitWidth: 4, access: read-write}
+      PETB: {description: Prime Endpoint tTansmit Buffer, bitOffset: 16, bitWidth: 4, access: read-write}
+  EPFLUSH:
+    description: Endpoint Flush Register
+    addressOffset: 0x1b4
+    resetValue: 0x0
+    resetMask: 0xffffffff
+    fields:
+      FERB: {description: Flush Endpoint Receive Buffer, bitOffset: 0, bitWidth: 4, access: read-write}
+      FETB: {description: Flush Endpoint Transmit Buffer, bitOffset: 16, bitWidth: 4, access: read-write}
+  EPSR:
+    description: Endpoint Status Register
+    addressOffset: 0x1b8
+    access: read-only
+    resetValue: 0x0
+    resetMask: 0xffffffff
+    fields:
+      ERBR: {description: Endpoint Receive Buffer Ready, bitOffset: 0, bitWidth: 4, access: read-only}
+      ETBR: {description: Endpoint Transmit Buffer Ready, bitOffset: 16, bitWidth: 4, access: read-only}
+  EPCOMPLETE:
+    description: Endpoint Complete Register
+    addressOffset: 0x1bc
+    resetValue: 0x0
+    resetMask: 0xffffffff
+    fields:
+      ERCE: {description: Endpoint Receive Complete Event, bitOffset: 0, bitWidth: 4, access: read-write}
+      ETCE: {description: Endpoint Transmit Complete Event, bitOffset: 16, bitWidth: 4, access: read-write}
+  EPCR0:
+    description: Endpoint Control Register 0
+    addressOffset: 0x1c0
+    resetValue: 0x800080
+    resetMask: 0xffffffff
+    fields:
+      RXS: {description: RX endpoint Stall, bitOffset: 0, bitWidth: 1, access: read-write}
+      RXT: {description: RX endpoint Type, bitOffset: 2, bitWidth: 2, access: read-only}
+      RXE: {description: RX endpoint Enable, bitOffset: 7, bitWidth: 1, access: read-only}
+      TXS: {description: TX Endpoint Stall, bitOffset: 16, bitWidth: 1, access: read-write}
+      TXT: {description: TX Endpoint Type, bitOffset: 18, bitWidth: 2, access: read-only}
+      TXE: {description: TX Endpoint Enable, bitOffset: 23, bitWidth: 1, access: read-only}
+  EPCR%s:
+    dim: 7
+    dimIncrement: 0x4
+    dimIndex: "1-7"
+    description: Endpoint Control Register n
+    addressOffset: 0x1c4
+    resetValue: 0x0
+    resetMask: 0xffffffff
+    fields:
+      RXS: {description: RX endpoint Stall, bitOffset: 0, bitWidth: 1, access: read-write}
+      RXD: {description: RX endpoint Data sink, bitOffset: 1, bitWidth: 1, access: read-write}
+      RXT: {description: RX endpoint Type, bitOffset: 2, bitWidth: 2, access: read-write}
+      RXI: {description: RX data toggle Inhibit, bitOffset: 5, bitWidth: 1, access: read-write}
+      RXR: {description: RX data toggle Reset, bitOffset: 6, bitWidth: 1, access: write-only}
+      RXE: {description: RX endpoint Enable, bitOffset: 7, bitWidth: 1, access: read-write}
+      TXS: {description: TX endpoint Stall, bitOffset: 16, bitWidth: 1, access: read-write}
+      TXD: {description: TX endpoint Data source, bitOffset: 17, bitWidth: 1, access: read-write}
+      TXT: {description: TX endpoint Type, bitOffset: 18, bitWidth: 2, access: read-write}
+      TXI: {description: TX data toggle Inhibit, bitOffset: 21, bitWidth: 1, access: read-write}
+      TXR: {description: TX data toggle Reset, bitOffset: 22, bitWidth: 1, access: write-only}
+      TXE: {description: TX endpoint Enable, bitOffset: 23, bitWidth: 1, access: read-write}
+  USBGENCTRL:
+    description: USB General Control Register
+    addressOffset: 0x200
+    resetValue: 0x0
+    resetMask: 0xffffffff
+    fields:
+      WU_IE: {description: Wakeup Interrupt Enable, bitOffset: 0, bitWidth: 1, access: read-write}
+      WU_INT_CLR: {description: Wakeup Interrupt Clear, bitOffset: 5, bitWidth: 1, access: read-write}
+HWGENERAL:
+  PHYW:
+    V01: [1, "16 bit wide data bus"]
+  PHYM:
+    V000: [0, "Controller configured for UTMI/UTMI+ interface."]
+  SM:
+    V00: [0, "No Serial Engine, always use parallel signaling."]
+HWTXBUF:
+  TXLC:
+    V0: [0, Store device transmit contexts in the TX FIFO]
+    V1: [1, Store device transmit contexts in a register file]
+GPTIMER%sCTL:
+  MODE:
+    V0: [0, One shot]
+    V1: [1, Repeat]
+  RST:
+    V0: [0, No action]
+    V1: [1, Load counter value]
+  RUN:
+    V0: [0, Timer stop]
+    V1: [1, Timer run]
+USB_SBUSCFG:
+  BURSTMODE:
+    V000: [0, INCR burst of unspecified length]
+    V001: [1, "INCR4, non-multiple transfers of INCR4 is decomposed into singles."]
+    V010: [2, "INCR8, non-multiple transfers of INCR8, is decomposed into INCR4 or singles."]
+    V011: [3, "INCR16, non-multiple transfers of INCR16, is decomposed into INCR8, INCR4 or singles."]
+    V100: [4, "Reserved, do not use."]
+    V101: [5, "INCR4, non-multiple transfers of INCR4 is decomposed into smaller unspecified length bursts."]
+    V110: [6, "INCR8, non-multiple transfers of INCR8 is decomposed into smaller unspecified length bursts."]
+    V111: [7, "INCR16, non-multiple transfers of INCR16 is decomposed into smaller unspecified length bursts."]
+HCSPARAMS:
+  PPC:
+    V1: [1, Ports have power port switches]
+  PI:
+    V0: [0, No port indicator fields]
+    V1: [1, The port status and control registers include a R/W field for controlling the state of the port indicator]
+HCCPARAMS:
+  ASP:
+    V0: [0, Park not supported.]
+    V1: [1, Park supported.]
+  IST:
+    V0: [0, The value of the least significant 3 bits indicates the number of microframes a host controller can hold a set of isochronous data structures (one or more) before flushing the state]
+  EECP:
+    V0: [0, No extended capabilities are implemented]
+USBCMD:
+  FS:
+    V00: [0, "When FS2 = 0, the size is 1024 elements (4096 bytes). When FS2 = 1, the size is 64 elements (256 bytes)."]
+    V01: [1, "When FS2 = 0, the size is 512 elements (2048 bytes). When FS2 = 1, the size is 32 elements (128 bytes)."]
+    V10: [2, "When FS2 = 0, the size is 256 elements (1024 bytes). When FS2 = 1, the size is 16 elements (64 bytes)."]
+    V11: [3, "When FS2 = 0, the size is 128 elements (512 bytes). When FS2 = 1, the size is 8 elements (32 bytes)."]
+  PSE:
+    V0: [0, Do not process periodic schedule.]
+    V1: [1, Use the PERIODICLISTBASE register to access the periodic schedule.]
+  ASE:
+    V0: [0, Do not process asynchronous schedule.]
+    V1: [1, Use the ASYNCLISTADDR register to access asynchronous schedule.]
+  ASPE:
+    V0: [0, Park mode disabled]
+    V1: [1, Park mode enabled]
+  ITC:
+    V0: [0, Immediate (no threshold)]
+    V1: [1, "1 microframe"]
+    V10: [2, "2 microframes"]
+    V100: [4, "4 microframes"]
+    V1000: [8, "8 microframes"]
+    V10000: [16, "16 microframes"]
+    V100000: [32, "32 microframes"]
+    V1000000: [64, "64 microframes"]
+USBSTS:
+  UEI:
+    V0: [0, No error]
+    V1: [1, Error detected]
+  SEI:
+    V0: [0, Normal operation]
+    V1: [1, Error]
+  AAI:
+    V0: [0, No async advance interrupt]
+    V1: [1, Async advance interrupt]
+  URI:
+    V0: [0, No reset received]
+    V1: [1, Reset received]
+  SLI:
+    V0: [0, Active]
+    V1: [1, Suspended]
+  HCH:
+    V0: [0, Running]
+    V1: [1, Halted]
+  RCL:
+    V0: [0, Non-empty asynchronous schedule]
+    V1: [1, Empty asynchronous schedule]
+  PS:
+    V0: [0, Disabled]
+    V1: [1, Enabled]
+  AS:
+    V0: [0, Disabled]
+    V1: [1, Enabled]
+  TI0:
+    V0: [0, No interrupt]
+    V1: [1, Interrupt occurred]
+  TI1:
+    V0: [0, No interrupt]
+    V1: [1, Interrupt occurred]
+USBINTR:
+  UE:
+    V0: [0, Disabled]
+    V1: [1, Enabled]
+  UEE:
+    V0: [0, Disabled]
+    V1: [1, Enabled]
+  PCE:
+    V0: [0, Disabled]
+    V1: [1, Enabled]
+  FRE:
+    V0: [0, Disabled]
+    V1: [1, Enabled]
+  SEE:
+    V0: [0, Disabled]
+    V1: [1, Enabled]
+  AAE:
+    V0: [0, Disabled]
+    V1: [1, Enabled]
+  URE:
+    V0: [0, Disabled]
+    V1: [1, Enabled]
+  SRE:
+    V0: [0, Disabled]
+    V1: [1, Enabled]
+  SLE:
+    V0: [0, Disabled]
+    V1: [1, Enabled]
+  NAKE:
+    V0: [0, Disabled]
+    V1: [1, Enabled]
+  TIE0:
+    V0: [0, Disabled]
+    V1: [1, Enabled]
+  TIE1:
+    V0: [0, Disabled]
+    V1: [1, Enabled]
+DEVICEADDR:
+  USBADRA:
+    V0: [0, Writes to USBADR are instantaneous.]
+    V1: [1, "When this bit is written to a 1 at the same time or before USBADR is written, the write to the USBADR field is staged and held in a hidden register. After an IN occurs on endpoint 0 and is ACKed, USBADR is loaded from the holding register."]
+PORTSC1:
+  CCS:
+    V0: [0, No device present (host mode) or attached (device mode)]
+    V1: [1, Device is present (host mode) or attached (device mode)]
+  CSC:
+    V0: [0, No change]
+    V1: [1, Connect status has changed]
+  PEC:
+    V0: [0, No change]
+    V1: [1, Port disabled]
+  OCA:
+    V0: [0, Port not in over-current condition]
+    V1: [1, Port currently in over-current condition]
+  OCC:
+    V0: [0, No over-current]
+    V1: [1, Over-current detect]
+  FPR:
+    V0: [0, No resume (K-state) detected/driven on port]
+    V1: [1, Resume detected/driven on port]
+  SUSP:
+    V0: [0, Port not in suspend state]
+    V1: [1, Port in suspend state]
+  PR:
+    V0: [0, Port is not in reset]
+    V1: [1, Port is in reset]
+  HSP:
+    V0: [0, FS or LS]
+    V1: [1, HS]
+  LS:
+    V00: [0, SE0]
+    V01: [1, J-state]
+    V10: [2, K-state]
+    V11: [3, Undefined]
+  PTC:
+    V0000: [0, Not enabled]
+    V0001: [1, J_STATE]
+    V0010: [2, K_STATE]
+    V0011: [3, SE0_NAK]
+    V0100: [4, Packet]
+    V0101: [5, FORCE_ENABLE_HS]
+    V0110: [6, FORCE_ENABLE_FS]
+    V0111: [7, FORCE_ENABLE_LS]
+  PFSC:
+    V0: [0, Allow the port to identify itself as high speed]
+    V1: [1, Force the port to only connect at full speed]
+  PSPD:
+    V00: [0, Full speed]
+    V01: [1, Low speed]
+    V10: [2, High speed]
+    V11: [3, Undefined]
+  PTS:
+    V000: [0, Use UTMI transceiver interface.]
+OTGSC:
+  HAAR:
+    V0: [0, Disabled.]
+    V1: [1, Enable automatic reset after connect on host port.]
+  OT:
+    V0: [0, Disable pull-down on DM]
+    V1: [1, Enable pull-down on DM]
+  DP:
+    V0: [0, The pull-up on DP is not asserted]
+    V1: [1, The pull-up on DP is asserted for data pulsing during SRP]
+  IDPU:
+    V0: [0, Disable pull-up. ID input not sampled.]
+    V1: [1, Enable pull-up]
+  HABA:
+    V0: [0, Disabled.]
+    V1: [1, Enable automatic B-disconnect to A-connect sequence.]
+  ID:
+    V0: [0, A device]
+    V1: [1, B device]
+  AVV:
+    V0: [0, VBus is below A VBus valid threshold]
+    V1: [1, VBus is above A VBus valid threshold]
+  ASV:
+    V0: [0, VBus is below A session valid threshold]
+    V1: [1, VBus is above A session valid threshold]
+  BSV:
+    V0: [0, VBus is below B session valid threshold]
+    V1: [1, VBus is above B session valid threshold]
+  BSE:
+    V0: [0, VBus is above B session end threshold]
+    V1: [1, VBus is below B session end threshold]
+  DPS:
+    V0: [0, No pulsing on port]
+    V1: [1, Pulsing detected on port]
+  IDIE:
+    V0: [0, Disable]
+    V1: [1, Enable]
+  AVVIE:
+    V0: [0, Disable]
+    V1: [1, Enable]
+  ASVIE:
+    V0: [0, Disable]
+    V1: [1, Enable]
+  BSVIE:
+    V0: [0, Disable]
+    V1: [1, Enable]
+  BSEIE:
+    V0: [0, Disable]
+    V1: [1, Enable]
+  MSE:
+    V0: [0, Disable]
+    V1: [1, Enable]
+  DPIE:
+    V0: [0, Disable]
+    V1: [1, Enable]
+USBMODE:
+  CM:
+    V00: [0, Idle (default for the USBHS module)]
+    V10: [2, Device controller]
+    V11: [3, Host controller]
+  ES:
+    V0: [0, Little endian. First byte referenced in least significant byte of 32-bit word.]
+    V1: [1, Big endian. First byte referenced in most significant byte of 32-bit word.]
+  SDIS:
+    V0: [0, Inactive]
+    V1: [1, Active]
+  TXHSD:
+    V000: [0, "10"]
+    V001: [1, "11"]
+    V010: [2, "12"]
+    V011: [3, "13"]
+    V100: [4, "14"]
+    V101: [5, "15"]
+    V110: [6, "16"]
+    V111: [7, "17"]
+EPCR0:
+  RXS:
+    V0: [0, Endpoint OK]
+    V1: [1, Endpoint stalled]
+  RXT:
+    V00: [0, Control]
+  RXE:
+    V1: [1, Enabled]
+  TXS:
+    V0: [0, Endpoint OK]
+    V1: [1, Endpoint stalled]
+  TXT:
+    V00: [0, Control]
+  TXE:
+    V1: [1, Enable]
+EPCR%s:
+  RXS:
+    V0: [0, Endpoint OK]
+    V1: [1, Endpoint stalled]
+  RXT:
+    V00: [0, Control]
+    V01: [1, Isochronous]
+    V10: [2, Bulk]
+    V11: [3, Interrupt]
+  RXI:
+    V0: [0, PID sequencing enabled]
+    V1: [1, PID sequencing disabled]
+  RXE:
+    V0: [0, Disabled]
+    V1: [1, Enabled]
+  TXS:
+    V0: [0, Endpoint OK]
+    V1: [1, Endpoint stalled]
+  TXT:
+    V00: [0, Control]
+    V01: [1, Isochronous]
+    V10: [2, Bulk]
+    V11: [3, Interrupt]
+  TXI:
+    V0: [0, PID sequencing enabled]
+    V1: [1, PID sequencing disabled]
+  TXE:
+    V0: [0, Disabled]
+    V1: [1, Enabled]
+USBGENCTRL:
+  WU_IE:
+    V0: [0, Disabled]
+    V1: [1, Enabled]
+  WU_INT_CLR:
+    V0: [0, "Default, no action."]
+    V1: [1, Clear the wake-up interrupt.]

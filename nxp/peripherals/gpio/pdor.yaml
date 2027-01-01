@@ -1,0 +1,61 @@
+# SPDX-License-Identifier: BSD-3-Clause
+# Made by tools/import_svd.py. Do not edit: corrections go into patches/.
+_add:
+  PDOR:
+    description: Port Data Output Register
+    addressOffset: 0x0
+    resetValue: 0x0
+    resetMask: 0xffffffff
+    fields:
+      PDO: {description: Port Data Output, bitOffset: 0, bitWidth: 32, access: read-write}
+  PSOR:
+    description: Port Set Output Register
+    addressOffset: 0x4
+    access: write-only
+    resetValue: 0x0
+    resetMask: 0xffffffff
+    fields:
+      PTSO: {description: Port Set Output, bitOffset: 0, bitWidth: 32, access: write-only}
+  PCOR:
+    description: Port Clear Output Register
+    addressOffset: 0x8
+    access: write-only
+    resetValue: 0x0
+    resetMask: 0xffffffff
+    fields:
+      PTCO: {description: Port Clear Output, bitOffset: 0, bitWidth: 32, access: write-only}
+  PDIR:
+    description: Port Data Input Register
+    addressOffset: 0x10
+    access: read-only
+    resetValue: 0x0
+    resetMask: 0xffffffff
+    fields:
+      PDI: {description: Port Data Input, bitOffset: 0, bitWidth: 32, access: read-only}
+  PDDR:
+    description: Port Data Direction Register
+    addressOffset: 0x14
+    resetValue: 0x0
+    resetMask: 0xffffffff
+    fields:
+      PDD: {description: Port Data Direction, bitOffset: 0, bitWidth: 32, access: read-write}
+PDOR:
+  PDO:
+    V0: [0, "Logic level 0 is driven on pin, provided pin is configured for general-purpose output."]
+    V1: [1, "Logic level 1 is driven on pin, provided pin is configured for general-purpose output."]
+PSOR:
+  PTSO:
+    V0: [0, Corresponding bit in PDORn does not change.]
+    V1: [1, Corresponding bit in PDORn is set to logic 1.]
+PCOR:
+  PTCO:
+    V0: [0, Corresponding bit in PDORn does not change.]
+    V1: [1, Corresponding bit in PDORn is cleared to logic 0.]
+PDIR:
+  PDI:
+    V0: [0, "Pin logic level is logic 0, or is not configured for use by digital function."]
+    V1: [1, Pin logic level is logic 1.]
+PDDR:
+  PDD:
+    V0: [0, "Pin is configured as general-purpose input, for the GPIO function."]
+    V1: [1, "Pin is configured as general-purpose output, for the GPIO function."]

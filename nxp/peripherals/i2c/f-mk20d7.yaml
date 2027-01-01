@@ -1,0 +1,206 @@
+# SPDX-License-Identifier: BSD-3-Clause
+# Made by tools/import_svd.py. Do not edit: corrections go into patches/.
+_add:
+  F:
+    description: I2C Frequency Divider register
+    addressOffset: 0x1
+    size: 8
+    resetValue: 0x0
+    resetMask: 0xff
+    fields:
+      ICR: {description: Clock rate, bitOffset: 0, bitWidth: 6, access: read-write}
+      MULT: {description: no description available, bitOffset: 6, bitWidth: 2, access: read-write}
+  C1:
+    description: I2C Control Register 1
+    addressOffset: 0x2
+    size: 8
+    resetValue: 0x0
+    resetMask: 0xff
+    fields:
+      DMAEN: {description: DMA enable, bitOffset: 0, bitWidth: 1, access: read-write}
+      WUEN: {description: Wakeup enable, bitOffset: 1, bitWidth: 1, access: read-write}
+      RSTA: {description: Repeat START, bitOffset: 2, bitWidth: 1, access: write-only}
+      TXAK: {description: Transmit acknowledge enable, bitOffset: 3, bitWidth: 1, access: read-write}
+      TX: {description: Transmit mode select, bitOffset: 4, bitWidth: 1, access: read-write}
+      MST: {description: Master mode select, bitOffset: 5, bitWidth: 1, access: read-write}
+      IICIE: {description: I2C interrupt enable, bitOffset: 6, bitWidth: 1, access: read-write}
+      IICEN: {description: I2C enable, bitOffset: 7, bitWidth: 1, access: read-write}
+  S:
+    description: I2C Status Register
+    addressOffset: 0x3
+    size: 8
+    resetValue: 0x80
+    resetMask: 0xff
+    fields:
+      RXAK: {description: Receive acknowledge, bitOffset: 0, bitWidth: 1, access: read-only}
+      IICIF: {description: Interrupt flag, bitOffset: 1, bitWidth: 1, access: read-write}
+      SRW: {description: Slave read/write, bitOffset: 2, bitWidth: 1, access: read-only}
+      RAM: {description: Range address match, bitOffset: 3, bitWidth: 1, access: read-write}
+      ARBL: {description: Arbitration lost, bitOffset: 4, bitWidth: 1, access: read-write}
+      BUSY: {description: Bus busy, bitOffset: 5, bitWidth: 1, access: read-only}
+      IAAS: {description: Addressed as a slave, bitOffset: 6, bitWidth: 1, access: read-write}
+      TCF: {description: Transfer complete flag, bitOffset: 7, bitWidth: 1, access: read-only}
+  C2:
+    description: I2C Control Register 2
+    addressOffset: 0x5
+    size: 8
+    resetValue: 0x0
+    resetMask: 0xff
+    fields:
+      AD: {description: Slave address, bitOffset: 0, bitWidth: 3, access: read-write}
+      RMEN: {description: Range address matching enable, bitOffset: 3, bitWidth: 1, access: read-write}
+      SBRC: {description: Slave baud rate control, bitOffset: 4, bitWidth: 1, access: read-write}
+      HDRS: {description: High drive select, bitOffset: 5, bitWidth: 1, access: read-write}
+      ADEXT: {description: Address extension, bitOffset: 6, bitWidth: 1, access: read-write}
+      GCAEN: {description: General call address enable, bitOffset: 7, bitWidth: 1, access: read-write}
+  FLT:
+    description: I2C Programmable Input Glitch Filter register
+    addressOffset: 0x6
+    size: 8
+    resetValue: 0x0
+    resetMask: 0xff
+    fields:
+      FLT: {description: I2C programmable filter factor, bitOffset: 0, bitWidth: 5, access: read-write}
+  RA:
+    description: I2C Range Address register
+    addressOffset: 0x7
+    size: 8
+    resetValue: 0x0
+    resetMask: 0xff
+    fields:
+      RAD: {description: Range slave address, bitOffset: 1, bitWidth: 7, access: read-write}
+  SMB:
+    description: I2C SMBus Control and Status register
+    addressOffset: 0x8
+    size: 8
+    resetValue: 0x0
+    resetMask: 0xff
+    fields:
+      SHTF2IE: {description: SHTF2 interrupt enable, bitOffset: 0, bitWidth: 1, access: read-write}
+      SHTF2: {description: SCL high timeout flag 2, bitOffset: 1, bitWidth: 1, access: read-write}
+      SHTF1: {description: SCL high timeout flag 1, bitOffset: 2, bitWidth: 1, access: read-only}
+      SLTF: {description: SCL low timeout flag, bitOffset: 3, bitWidth: 1, access: read-write}
+      TCKSEL: {description: Timeout counter clock select, bitOffset: 4, bitWidth: 1, access: read-write}
+      SIICAEN: {description: Second I2C address enable, bitOffset: 5, bitWidth: 1, access: read-write}
+      ALERTEN: {description: SMBus alert response address enable, bitOffset: 6, bitWidth: 1, access: read-write}
+      FACK: {description: Fast NACK/ACK enable, bitOffset: 7, bitWidth: 1, access: read-write}
+  A2:
+    description: I2C Address Register 2
+    addressOffset: 0x9
+    size: 8
+    resetValue: 0xc2
+    resetMask: 0xff
+    fields:
+      SAD: {description: SMBus address, bitOffset: 1, bitWidth: 7, access: read-write}
+  SLTH:
+    description: I2C SCL Low Timeout Register High
+    addressOffset: 0xa
+    size: 8
+    resetValue: 0x0
+    resetMask: 0xff
+    fields:
+      SSLT: {description: no description available, bitOffset: 0, bitWidth: 8, access: read-write}
+  SLTL:
+    description: I2C SCL Low Timeout Register Low
+    addressOffset: 0xb
+    size: 8
+    resetValue: 0x0
+    resetMask: 0xff
+    fields:
+      SSLT: {description: no description available, bitOffset: 0, bitWidth: 8, access: read-write}
+F:
+  MULT:
+    V00: [0, "mul = 1"]
+    V01: [1, "mul = 2"]
+    V10: [2, "mul = 4"]
+C1:
+  DMAEN:
+    V0: [0, All DMA signalling disabled.]
+    V1: [1, "DMA transfer is enabled and the following conditions trigger the DMA request: While FACK = 0, a data byte is received, either address or data is transmitted. (ACK/NACK automatic) While FACK = 0, the first byte received matches the A1 register or is general call address. If any address matching occurs, IAAS and TCF are set. If the direction of transfer is known from master to slave, then it is not required to check the SRW. With this assumption, DMA can also be used in this case. In other cases, if the master reads data from the slave, then it is required to rewrite the C1 register operation. With this assumption, DMA cannot be used. When FACK = 1, an address or a data byte is transmitted."]
+  WUEN:
+    V0: [0, Normal operation. No interrupt generated when address matching in low power mode.]
+    V1: [1, Enables the wakeup function in low power mode.]
+  TXAK:
+    V0: [0, An acknowledge signal is sent to the bus on the following (if FACK is cleared) or current (if FACK is set) receiving byte.]
+    V1: [1, No acknowledge signal is sent to the bus on the following (if FACK is cleared) or current (if FACK is set) receiving data byte.SCL is held low until TXAK is written.]
+  TX:
+    V0: [0, Receive]
+    V1: [1, Transmit]
+  MST:
+    V0: [0, Slave mode]
+    V1: [1, Master mode]
+  IICIE:
+    V0: [0, Disabled]
+    V1: [1, Enabled]
+  IICEN:
+    V0: [0, Disabled]
+    V1: [1, Enabled]
+S:
+  RXAK:
+    V0: [0, Acknowledge signal was received after the completion of one byte of data transmission on the bus]
+    V1: [1, No acknowledge signal detected]
+  IICIF:
+    V0: [0, No interrupt pending]
+    V1: [1, Interrupt pending]
+  SRW:
+    V0: [0, "Slave receive, master writing to slave"]
+    V1: [1, "Slave transmit, master reading from slave"]
+  RAM:
+    V0: [0, Not addressed]
+    V1: [1, Addressed as a slave]
+  ARBL:
+    V0: [0, Standard bus operation.]
+    V1: [1, Loss of arbitration.]
+  BUSY:
+    V0: [0, Bus is idle]
+    V1: [1, Bus is busy]
+  IAAS:
+    V0: [0, Not addressed]
+    V1: [1, Addressed as a slave]
+  TCF:
+    V0: [0, Transfer in progress]
+    V1: [1, Transfer complete]
+C2:
+  RMEN:
+    V0: [0, Range mode disabled. No address match occurs for an address within the range of values of the A1 and RA registers.]
+    V1: [1, Range mode enabled. Address matching occurs when a slave receives an address within the range of values of the A1 and RA registers.]
+  SBRC:
+    V0: [0, The slave baud rate follows the master baud rate and clock stretching may occur]
+    V1: [1, Slave baud rate is independent of the master baud rate]
+  HDRS:
+    V0: [0, Normal drive mode]
+    V1: [1, High drive mode]
+  ADEXT:
+    V0: [0, "7-bit address scheme"]
+    V1: [1, "10-bit address scheme"]
+  GCAEN:
+    V0: [0, Disabled]
+    V1: [1, Enabled]
+FLT:
+  FLT:
+    V0: [0, No filter/bypass]
+SMB:
+  SHTF2IE:
+    V0: [0, SHTF2 interrupt is disabled]
+    V1: [1, SHTF2 interrupt is enabled]
+  SHTF2:
+    V0: [0, No SCL high and SDA low timeout occurs]
+    V1: [1, SCL high and SDA low timeout occurs]
+  SHTF1:
+    V0: [0, No SCL high and SDA high timeout occurs]
+    V1: [1, SCL high and SDA high timeout occurs]
+  SLTF:
+    V0: [0, No low timeout occurs]
+    V1: [1, Low timeout occurs]
+  TCKSEL:
+    V0: [0, "Timeout counter counts at the frequency of the bus clock / 64"]
+    V1: [1, Timeout counter counts at the frequency of the bus clock]
+  SIICAEN:
+    V0: [0, I2C address register 2 matching is disabled]
+    V1: [1, I2C address register 2 matching is enabled]
+  ALERTEN:
+    V0: [0, SMBus alert response address matching is disabled]
+    V1: [1, SMBus alert response address matching is enabled]
+  FACK:
+    V0: [0, An ACK or NACK is sent on the following receiving data byte]
+    V1: [1, Writing 0 to TXAK after receiving a data byte generates an ACK. Writing 1 to TXAK after receiving a data byte generates a NACK.]

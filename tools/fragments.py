@@ -36,8 +36,8 @@ ELEMENTS = {
     'interrupt': 'name description value',
     'registers': 'register cluster',
     'cluster': 'name description addressOffset register cluster dim dimIncrement dimIndex',
-    'register': 'name displayName description alternateRegister addressOffset size access resetValue resetMask fields '
-                'modifiedWriteValues readAction writeConstraint dim dimIncrement dimIndex',
+    'register': 'name displayName description alternateGroup alternateRegister addressOffset size access resetValue '
+                'resetMask fields modifiedWriteValues readAction writeConstraint dim dimIncrement dimIndex',
     'fields': 'field',
     'field': 'name description bitOffset bitWidth bitRange access modifiedWriteValues readAction writeConstraint '
              'enumeratedValues dim dimIncrement dimIndex',
@@ -121,7 +121,7 @@ def register(r, root):
             'access': f.findtext('access'), **actions(f), **dims(f), 'writeConstraint': constraint(f),
             'values': values(f, 'read-write'), '_read': values(f, 'read'), '_write': values(f, 'write')}
     return {'description': r.findtext('description'),
-            'alternateRegister': r.findtext('alternateRegister'),
+            'alternateGroup': r.findtext('alternateGroup'), 'alternateRegister': r.findtext('alternateRegister'),
             'addressOffset': number(r.findtext('addressOffset')),
             'size': number(r.findtext('size') or root.findtext('size')),
             'access': r.findtext('access') or root.findtext('access'),
@@ -216,8 +216,8 @@ def array(x):
 
 
 def head(r, size):
-    return {**array(r), 'description': text(r['description']), 'alternateRegister': r['alternateRegister'],
-            'addressOffset': hex(r['addressOffset']),
+    return {**array(r), 'description': text(r['description']), 'alternateGroup': text(r['alternateGroup']),
+            'alternateRegister': r['alternateRegister'], 'addressOffset': hex(r['addressOffset']),
             'size': None if r['size'] == size else r['size'],
             'access': None if r['access'] == 'read-write' else r['access'],
             **{k: None if r[k] is None else hex(r[k]) for k in ('resetValue', 'resetMask')},
@@ -251,7 +251,9 @@ def add_values(registers, pad):
         if v:
             same.setdefault(str(v), (v, []))[1].append(n)
     for lists, names in same.values():
-        out.append(f'{pad}{spec(names)}:')
+        key = spec(names)
+        #  Without the question mark, YAML takes no key with more than 1024 characters
+        out += [f'{pad}{key}:'] if len(key) < 1000 else [f'{pad}? {key}', f'{pad}:']
         for n, values in lists.items():
             out.append(f'{pad}  {spec([n])}:')
             for usage, one in values.items():

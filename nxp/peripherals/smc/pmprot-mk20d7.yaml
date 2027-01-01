@@ -1,0 +1,68 @@
+# SPDX-License-Identifier: BSD-3-Clause
+# Made by tools/import_svd.py. Do not edit: corrections go into patches/.
+_add:
+  PMPROT:
+    description: Power Mode Protection Register
+    addressOffset: 0x0
+    size: 8
+    resetValue: 0x0
+    resetMask: 0xff
+    fields:
+      AVLLS: {description: Allow very low leakage stop mode, bitOffset: 1, bitWidth: 1, access: read-write}
+      ALLS: {description: Allow low leakage stop mode, bitOffset: 3, bitWidth: 1, access: read-write}
+      AVLP: {description: Allow very low power modes, bitOffset: 5, bitWidth: 1, access: read-write}
+  PMCTRL:
+    description: Power Mode Control Register
+    addressOffset: 0x1
+    size: 8
+    resetValue: 0x0
+    resetMask: 0xff
+    fields:
+      STOPM: {description: Stop Mode Control, bitOffset: 0, bitWidth: 3, access: read-write}
+      STOPA: {description: Stop Aborted, bitOffset: 3, bitWidth: 1, access: read-only}
+      RUNM: {description: Run Mode Control, bitOffset: 5, bitWidth: 2, access: read-write}
+  VLLSCTRL:
+    description: VLLS Control Register
+    addressOffset: 0x2
+    size: 8
+    resetValue: 0x3
+    resetMask: 0xff
+    fields:
+      VLLSM: {description: VLLS Mode Control, bitOffset: 0, bitWidth: 3, access: read-write}
+  PMSTAT:
+    description: Power Mode Status Register
+    addressOffset: 0x3
+    size: 8
+    access: read-only
+    resetValue: 0x1
+    resetMask: 0xff
+    fields:
+      PMSTAT: {description: no description available, bitOffset: 0, bitWidth: 7, access: read-only}
+PMPROT:
+  AVLLS:
+    V0: [0, Any VLLSx mode is not allowed]
+    V1: [1, Any VLLSx mode is allowed]
+  ALLS:
+    V0: [0, LLS is not allowed]
+    V1: [1, LLS is allowed]
+  AVLP:
+    V0: [0, "VLPR, VLPW and VLPS are not allowed"]
+    V1: [1, "VLPR, VLPW and VLPS are allowed"]
+PMCTRL:
+  STOPM:
+    V000: [0, Normal stop (STOP)]
+    V010: [2, Very low power stop (VLPS)]
+    V011: [3, Low leakage stop (LLS)]
+    V100: [4, Very low leakage stop (VLLSx)]
+    V110: [6, Reseved]
+  STOPA:
+    V0: [0, The previous stop mode entry was successsful.]
+    V1: [1, The previous stop mode entry was aborted.]
+  RUNM:
+    V00: [0, Normal run mode (RUN)]
+    V10: [2, Very low power run mode (VLPR)]
+VLLSCTRL:
+  VLLSM:
+    V001: [1, VLLS1]
+    V010: [2, VLLS2]
+    V011: [3, VLLS3]

@@ -1,0 +1,206 @@
+# SPDX-License-Identifier: BSD-3-Clause
+# Made by tools/import_svd.py. Do not edit: corrections go into patches/.
+_add:
+  C1:
+    description: MCG Control 1 Register
+    addressOffset: 0x0
+    size: 8
+    resetValue: 0x4
+    resetMask: 0xff
+    fields:
+      IREFSTEN: {description: Internal Reference Stop Enable, bitOffset: 0, bitWidth: 1, access: read-write}
+      IRCLKEN: {description: Internal Reference Clock Enable, bitOffset: 1, bitWidth: 1, access: read-write}
+      IREFS: {description: Internal Reference Select, bitOffset: 2, bitWidth: 1, access: read-write}
+      FRDIV: {description: FLL External Reference Divider, bitOffset: 3, bitWidth: 3, access: read-write}
+      CLKS: {description: Clock Source Select, bitOffset: 6, bitWidth: 2, access: read-write}
+  C2:
+    description: MCG Control 2 Register
+    addressOffset: 0x1
+    size: 8
+    resetValue: 0x80
+    resetMask: 0xff
+    fields:
+      IRCS: {description: Internal Reference Clock Select, bitOffset: 0, bitWidth: 1, access: read-write}
+      LP: {description: Low Power Select, bitOffset: 1, bitWidth: 1, access: read-write}
+      EREFS0: {description: External Reference Select, bitOffset: 2, bitWidth: 1, access: read-write}
+      HGO0: {description: High Gain Oscillator Select, bitOffset: 3, bitWidth: 1, access: read-write}
+      RANGE0: {description: Frequency Range Select, bitOffset: 4, bitWidth: 2, access: read-write}
+      LOCRE0: {description: Loss of Clock Reset Enable, bitOffset: 7, bitWidth: 1, access: read-write}
+  C5:
+    description: MCG Control 5 Register
+    addressOffset: 0x4
+    size: 8
+    resetValue: 0x0
+    resetMask: 0xff
+    fields:
+      PRDIV0: {description: PLL External Reference Divider, bitOffset: 0, bitWidth: 5, access: read-write}
+      PLLSTEN0: {description: PLL Stop Enable, bitOffset: 5, bitWidth: 1, access: read-write}
+      PLLCLKEN0: {description: PLL Clock Enable, bitOffset: 6, bitWidth: 1, access: read-write}
+  C6:
+    description: MCG Control 6 Register
+    addressOffset: 0x5
+    size: 8
+    resetValue: 0x0
+    resetMask: 0xff
+    fields:
+      VDIV0: {description: VCO 0 Divider, bitOffset: 0, bitWidth: 5, access: read-write}
+      CME0: {description: Clock Monitor Enable, bitOffset: 5, bitWidth: 1, access: read-write}
+      PLLS: {description: PLL Select, bitOffset: 6, bitWidth: 1, access: read-write}
+      LOLIE0: {description: Loss of Lock Interrrupt Enable, bitOffset: 7, bitWidth: 1, access: read-write}
+  S:
+    description: MCG Status Register
+    addressOffset: 0x6
+    size: 8
+    resetValue: 0x10
+    resetMask: 0xff
+    fields:
+      IRCST: {description: Internal Reference Clock Status, bitOffset: 0, bitWidth: 1, access: read-only}
+      OSCINIT0: {description: OSC Initialization, bitOffset: 1, bitWidth: 1, access: read-only}
+      CLKST: {description: Clock Mode Status, bitOffset: 2, bitWidth: 2, access: read-only}
+      IREFST: {description: Internal Reference Status, bitOffset: 4, bitWidth: 1, access: read-only}
+      PLLST: {description: PLL Select Status, bitOffset: 5, bitWidth: 1, access: read-only}
+      LOCK0: {description: Lock Status, bitOffset: 6, bitWidth: 1, access: read-only}
+      LOLS0: {description: Loss of Lock Status, bitOffset: 7, bitWidth: 1, access: read-write}
+  SC:
+    description: MCG Status and Control Register
+    addressOffset: 0x8
+    size: 8
+    resetValue: 0x2
+    resetMask: 0xff
+    fields:
+      LOCS0: {description: OSC0 Loss of Clock Status, bitOffset: 0, bitWidth: 1, access: read-write}
+      FCRDIV: {description: Fast Clock Internal Reference Divider, bitOffset: 1, bitWidth: 3, access: read-write}
+      FLTPRSRV: {description: FLL Filter Preserve Enable, bitOffset: 4, bitWidth: 1, access: read-write}
+      ATMF: {description: Automatic Trim machine Fail Flag, bitOffset: 5, bitWidth: 1, access: read-write}
+      ATMS: {description: Automatic Trim Machine Select, bitOffset: 6, bitWidth: 1, access: read-write}
+      ATME: {description: Automatic Trim Machine Enable, bitOffset: 7, bitWidth: 1, access: read-write}
+  C8:
+    description: MCG Control 8 Register
+    addressOffset: 0xd
+    size: 8
+    resetValue: 0x80
+    resetMask: 0xff
+    fields:
+      LOCS1: {description: RTC Loss of Clock Status, bitOffset: 0, bitWidth: 1, access: read-write}
+      CME1: {description: Clock Monitor Enable1, bitOffset: 5, bitWidth: 1, access: read-write}
+      LOLRE: {description: no description available, bitOffset: 6, bitWidth: 1, access: read-write}
+      LOCRE1: {description: Loss of Clock Reset Enable, bitOffset: 7, bitWidth: 1, access: read-write}
+C1:
+  IREFSTEN:
+    V0: [0, Internal reference clock is disabled in Stop mode.]
+    V1: [1, "Internal reference clock is enabled in Stop mode if IRCLKEN is set or if MCG is in FEI, FBI, or BLPI modes before entering Stop mode."]
+  IRCLKEN:
+    V0: [0, MCGIRCLK inactive.]
+    V1: [1, MCGIRCLK active.]
+  IREFS:
+    V0: [0, External reference clock is selected.]
+    V1: [1, The slow internal reference clock is selected.]
+  FRDIV:
+    V000: [0, "If RANGE 0 = 0 or OSCSEL=1 , Divide Factor is 1; for all other RANGE 0 values, Divide Factor is 32."]
+    V001: [1, "If RANGE 0 = 0 or OSCSEL=1 , Divide Factor is 2; for all other RANGE 0 values, Divide Factor is 64."]
+    V010: [2, "If RANGE 0 = 0 or OSCSEL=1 , Divide Factor is 4; for all other RANGE 0 values, Divide Factor is 128."]
+    V011: [3, "If RANGE 0 = 0 or OSCSEL=1 , Divide Factor is 8; for all other RANGE 0 values, Divide Factor is 256."]
+    V100: [4, "If RANGE 0 = 0 or OSCSEL=1 , Divide Factor is 16; for all other RANGE 0 values, Divide Factor is 512."]
+    V101: [5, "If RANGE 0 = 0 or OSCSEL=1 , Divide Factor is 32; for all other RANGE 0 values, Divide Factor is 1024."]
+    V110: [6, "If RANGE 0 = 0 or OSCSEL=1 , Divide Factor is 64; for all other RANGE 0 values, Divide Factor is 1280 ."]
+    V111: [7, "If RANGE 0 = 0 or OSCSEL=1 , Divide Factor is 128; for all other RANGE 0 values, Divide Factor is 1536 ."]
+  CLKS:
+    V00: [0, "Encoding 0 - Output of FLL or PLL is selected (depends on PLLS control bit)."]
+    V01: [1, "Encoding 1 - Internal reference clock is selected."]
+    V10: [2, "Encoding 2 - External reference clock is selected."]
+    V11: [3, "Encoding 3 - Reserved, defaults to 00."]
+C2:
+  IRCS:
+    V0: [0, Slow internal reference clock selected.]
+    V1: [1, Fast internal reference clock selected.]
+  LP:
+    V0: [0, FLL (or PLL) is not disabled in bypass modes.]
+    V1: [1, FLL (or PLL) is disabled in bypass modes (lower power)]
+  EREFS0:
+    V0: [0, External reference clock requested.]
+    V1: [1, Oscillator requested.]
+  HGO0:
+    V0: [0, Configure crystal oscillator for low-power operation.]
+    V1: [1, Configure crystal oscillator for high-gain operation.]
+  RANGE0:
+    V00: [0, "Encoding 0 - Low frequency range selected for the crystal oscillator ."]
+    V01: [1, "Encoding 1 - High frequency range selected for the crystal oscillator ."]
+  LOCRE0:
+    V0: [0, Interrupt request is generated on a loss of OSC0 external reference clock.]
+    V1: [1, Generate a reset request on a loss of OSC0 external reference clock]
+C5:
+  PLLSTEN0:
+    V0: [0, MCGPLLCLK is disabled in any of the Stop modes.]
+    V1: [1, MCGPLLCLK is enabled if system is in Normal Stop mode.]
+  PLLCLKEN0:
+    V0: [0, MCGPLLCLK is inactive.]
+    V1: [1, MCGPLLCLK is active.]
+C6:
+  CME0:
+    V0: [0, External clock monitor is disabled for OSC0.]
+    V1: [1, External clock monitor is enabled for OSC0.]
+  PLLS:
+    V0: [0, FLL is selected.]
+    V1: [1, "PLL is selected (PRDIV 0 need to be programmed to the correct divider to generate a PLL reference clock in the range of 2 - 4 MHz prior to setting the PLLS bit)."]
+  LOLIE0:
+    V0: [0, No interrupt request is generated on loss of lock.]
+    V1: [1, Generate an interrupt request on loss of lock.]
+S:
+  IRCST:
+    V0: [0, Source of internal reference clock is the slow clock (32 kHz IRC).]
+    V1: [1, Source of internal reference clock is the fast clock (2 MHz IRC).]
+  CLKST:
+    V00: [0, "Encoding 0 - Output of the FLL is selected (reset default)."]
+    V01: [1, "Encoding 1 - Internal reference clock is selected."]
+    V10: [2, "Encoding 2 - External reference clock is selected."]
+    V11: [3, "Encoding 3 - Output of the PLL is selected."]
+  IREFST:
+    V0: [0, Source of FLL reference clock is the external reference clock.]
+    V1: [1, Source of FLL reference clock is the internal reference clock.]
+  PLLST:
+    V0: [0, Source of PLLS clock is FLL clock.]
+    V1: [1, Source of PLLS clock is PLL clock.]
+  LOCK0:
+    V0: [0, PLL is currently unlocked.]
+    V1: [1, PLL is currently locked.]
+  LOLS0:
+    V0: [0, PLL has not lost lock since LOLS 0 was last cleared.]
+    V1: [1, PLL has lost lock since LOLS 0 was last cleared.]
+SC:
+  LOCS0:
+    V0: [0, Loss of OSC0 has not occurred.]
+    V1: [1, Loss of OSC0 has occurred.]
+  FCRDIV:
+    V000: [0, Divide Factor is 1]
+    V001: [1, Divide Factor is 2.]
+    V010: [2, Divide Factor is 4.]
+    V011: [3, Divide Factor is 8.]
+    V100: [4, Divide Factor is 16]
+    V101: [5, Divide Factor is 32]
+    V110: [6, Divide Factor is 64]
+    V111: [7, Divide Factor is 128.]
+  FLTPRSRV:
+    V0: [0, FLL filter and FLL frequency will reset on changes to currect clock mode.]
+    V1: [1, Fll filter and FLL frequency retain their previous values during new clock mode change.]
+  ATMF:
+    V0: [0, Automatic Trim Machine completed normally.]
+    V1: [1, Automatic Trim Machine failed.]
+  ATMS:
+    V0: [0, "32 kHz Internal Reference Clock selected."]
+    V1: [1, "4 MHz Internal Reference Clock selected."]
+  ATME:
+    V0: [0, Auto Trim Machine disabled.]
+    V1: [1, Auto Trim Machine enabled.]
+C8:
+  LOCS1:
+    V0: [0, Loss of RTC has not occur.]
+    V1: [1, Loss of RTC has occur]
+  CME1:
+    V0: [0, External clock monitor is disabled for RTC clock.]
+    V1: [1, External clock monitor is enabled for RTC clock.]
+  LOLRE:
+    V0: [0, Interrupt request is generated on a PLL loss of lock indication. The PLL loss of lock interrupt enable bit must also be set to generate the interrupt request.]
+    V1: [1, Generate a reset request on a PLL loss of lock indication.]
+  LOCRE1:
+    V0: [0, Interrupt request is generated on a loss of RTC external reference clock.]
+    V1: [1, Generate a reset request on a loss of RTC external reference clock]

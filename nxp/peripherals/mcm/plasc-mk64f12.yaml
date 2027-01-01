@@ -1,0 +1,155 @@
+# SPDX-License-Identifier: BSD-3-Clause
+# Made by tools/import_svd.py. Do not edit: corrections go into patches/.
+_add:
+  PLASC:
+    description: Crossbar Switch (AXBS) Slave Configuration
+    addressOffset: 0x8
+    size: 16
+    access: read-only
+    resetValue: 0x1f
+    resetMask: 0xffff
+    fields:
+      ASC: {description: "Each bit in the ASC field indicates whether there is a corresponding connection to the crossbar switch's slave input port.", bitOffset: 0, bitWidth: 8, access: read-only}
+  CR:
+    description: Control Register
+    addressOffset: 0xc
+    resetValue: 0x0
+    resetMask: 0xffffffff
+    fields:
+      SRAMUAP: {description: SRAM_U arbitration priority, bitOffset: 24, bitWidth: 2, access: read-write}
+      SRAMUWP: {description: SRAM_U write protect, bitOffset: 26, bitWidth: 1, access: read-write}
+      SRAMLAP: {description: SRAM_L arbitration priority, bitOffset: 28, bitWidth: 2, access: read-write}
+      SRAMLWP: {description: SRAM_L Write Protect, bitOffset: 30, bitWidth: 1, access: read-write}
+  ISCR:
+    description: Interrupt Status Register
+    addressOffset: 0x10
+    resetValue: 0x0
+    resetMask: 0xffffffff
+    fields:
+      IRQ: {description: Normal Interrupt Pending, bitOffset: 1, bitWidth: 1, access: read-write}
+      NMI: {description: Non-maskable Interrupt Pending, bitOffset: 2, bitWidth: 1, access: read-write}
+      DHREQ: {description: Debug Halt Request Indicator, bitOffset: 3, bitWidth: 1, access: read-only}
+      FIOC: {description: FPU invalid operation interrupt status, bitOffset: 8, bitWidth: 1, access: read-only}
+      FDZC: {description: FPU divide-by-zero interrupt status, bitOffset: 9, bitWidth: 1, access: read-only}
+      FOFC: {description: FPU overflow interrupt status, bitOffset: 10, bitWidth: 1, access: read-only}
+      FUFC: {description: FPU underflow interrupt status, bitOffset: 11, bitWidth: 1, access: read-only}
+      FIXC: {description: FPU inexact interrupt status, bitOffset: 12, bitWidth: 1, access: read-only}
+      FIDC: {description: FPU input denormal interrupt status, bitOffset: 15, bitWidth: 1, access: read-only}
+      FIOCE: {description: FPU invalid operation interrupt enable, bitOffset: 24, bitWidth: 1, access: read-write}
+      FDZCE: {description: FPU divide-by-zero interrupt enable, bitOffset: 25, bitWidth: 1, access: read-write}
+      FOFCE: {description: FPU overflow interrupt enable, bitOffset: 26, bitWidth: 1, access: read-write}
+      FUFCE: {description: FPU underflow interrupt enable, bitOffset: 27, bitWidth: 1, access: read-write}
+      FIXCE: {description: FPU inexact interrupt enable, bitOffset: 28, bitWidth: 1, access: read-write}
+      FIDCE: {description: FPU input denormal interrupt enable, bitOffset: 31, bitWidth: 1, access: read-write}
+  ETBCC:
+    description: ETB Counter Control register
+    addressOffset: 0x14
+    resetValue: 0x0
+    resetMask: 0xffffffff
+    fields:
+      CNTEN: {description: Counter Enable, bitOffset: 0, bitWidth: 1, access: read-write}
+      RSPT: {description: Response Type, bitOffset: 1, bitWidth: 2, access: read-write}
+      RLRQ: {description: Reload Request, bitOffset: 3, bitWidth: 1, access: read-write}
+      ETDIS: {description: ETM-To-TPIU Disable, bitOffset: 4, bitWidth: 1, access: read-write}
+      ITDIS: {description: ITM-To-TPIU Disable, bitOffset: 5, bitWidth: 1, access: read-write}
+  ETBRL:
+    description: ETB Reload register
+    addressOffset: 0x18
+    resetValue: 0x0
+    resetMask: 0xffffffff
+    fields:
+      RELOAD: {description: Byte Count Reload Value, bitOffset: 0, bitWidth: 11, access: read-write}
+  ETBCNT:
+    description: ETB Counter Value register
+    addressOffset: 0x1c
+    access: read-only
+    resetValue: 0x0
+    resetMask: 0xffffffff
+    fields:
+      COUNTER: {description: Byte Count Counter Value, bitOffset: 0, bitWidth: 11, access: read-only}
+  PID:
+    description: Process ID register
+    addressOffset: 0x30
+    resetValue: 0x0
+    resetMask: 0xffffffff
+    fields:
+      PID: {description: M0_PID And M1_PID For MPU, bitOffset: 0, bitWidth: 8, access: read-write}
+PLASC:
+  ASC:
+    V0: [0, A bus slave connection to AXBS input port n is absent]
+    V1: [1, A bus slave connection to AXBS input port n is present]
+CR:
+  SRAMUAP:
+    V00: [0, Round robin]
+    V01: [1, Special round robin (favors SRAM backoor accesses over the processor)]
+    V10: [2, "Fixed priority. Processor has highest, backdoor has lowest"]
+    V11: [3, "Fixed priority. Backdoor has highest, processor has lowest"]
+  SRAMLAP:
+    V00: [0, Round robin]
+    V01: [1, Special round robin (favors SRAM backoor accesses over the processor)]
+    V10: [2, "Fixed priority. Processor has highest, backdoor has lowest"]
+    V11: [3, "Fixed priority. Backdoor has highest, processor has lowest"]
+ISCR:
+  IRQ:
+    V0: [0, No pending interrupt]
+    V1: [1, "Due to the ETB counter expiring, a normal interrupt is pending"]
+  NMI:
+    V0: [0, No pending NMI]
+    V1: [1, "Due to the ETB counter expiring, an NMI is pending"]
+  DHREQ:
+    V0: [0, No debug halt request]
+    V1: [1, Debug halt request initiated]
+  FIOC:
+    V0: [0, No interrupt]
+    V1: [1, Interrupt occurred]
+  FDZC:
+    V0: [0, No interrupt]
+    V1: [1, Interrupt occurred]
+  FOFC:
+    V0: [0, No interrupt]
+    V1: [1, Interrupt occurred]
+  FUFC:
+    V0: [0, No interrupt]
+    V1: [1, Interrupt occurred]
+  FIXC:
+    V0: [0, No interrupt]
+    V1: [1, Interrupt occurred]
+  FIDC:
+    V0: [0, No interrupt]
+    V1: [1, Interrupt occurred]
+  FIOCE:
+    V0: [0, Disable interrupt]
+    V1: [1, Enable interrupt]
+  FDZCE:
+    V0: [0, Disable interrupt]
+    V1: [1, Enable interrupt]
+  FOFCE:
+    V0: [0, Disable interrupt]
+    V1: [1, Enable interrupt]
+  FUFCE:
+    V0: [0, Disable interrupt]
+    V1: [1, Enable interrupt]
+  FIXCE:
+    V0: [0, Disable interrupt]
+    V1: [1, Enable interrupt]
+  FIDCE:
+    V0: [0, Disable interrupt]
+    V1: [1, Enable interrupt]
+ETBCC:
+  CNTEN:
+    V0: [0, ETB counter disabled]
+    V1: [1, ETB counter enabled]
+  RSPT:
+    V00: [0, No response when the ETB count expires]
+    V01: [1, Generate a normal interrupt when the ETB count expires]
+    V10: [2, Generate an NMI when the ETB count expires]
+    V11: [3, Generate a debug halt when the ETB count expires]
+  RLRQ:
+    V0: [0, No effect]
+    V1: [1, "Clears pending debug halt, NMI, or IRQ interrupt requests"]
+  ETDIS:
+    V0: [0, ETM-to-TPIU trace path enabled]
+    V1: [1, ETM-to-TPIU trace path disabled]
+  ITDIS:
+    V0: [0, ITM-to-TPIU trace path enabled]
+    V1: [1, ITM-to-TPIU trace path disabled]

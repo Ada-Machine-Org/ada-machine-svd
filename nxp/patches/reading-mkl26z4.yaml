@@ -1,0 +1,24 @@
+# SPDX-License-Identifier: BSD-3-Clause
+# source: zephyrproject-rtos hal_nxp 988839a, mcux/mcux-sdk-ng/drivers: SPI_ReadData reads DL and DH, and
+#   that clears SPRF. UART_ClearStatusFlags: "Read base->S1 and base->D to clear the flags".
+#   PIT_GetLifetimeTimerCount: "LTMR64H should be read before LTMR64L"; that reading it latches the low half
+#   is general knowledge, and also that SPRF and MODF go away only when S has been read before. The SVD has
+#   no readAction.
+# status: unverified
+# owner: Ada-Machine-Org
+# devices: mkl26z4
+PIT:
+  LTMR64H:
+    _modify:
+      LTH: {readAction: modifyExternal}
+"SPI?":
+  D?:
+    _modify:
+      "*": {readAction: modifyExternal}
+  S:
+    _modify:
+      "MODF,SPRF": {readAction: modifyExternal}
+"UART[12]":
+  S1:
+    _modify:
+      "PF,FE,NF,OR,IDLE": {readAction: modifyExternal}

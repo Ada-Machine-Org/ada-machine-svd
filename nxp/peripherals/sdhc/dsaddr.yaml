@@ -1,0 +1,721 @@
+# SPDX-License-Identifier: BSD-3-Clause
+# Made by tools/import_svd.py. Do not edit: corrections go into patches/.
+_add:
+  DSADDR:
+    description: DMA System Address register
+    addressOffset: 0x0
+    resetValue: 0x0
+    resetMask: 0xffffffff
+    fields:
+      DSADDR: {description: DMA System Address, bitOffset: 2, bitWidth: 30, access: read-write}
+  BLKATTR:
+    description: Block Attributes register
+    addressOffset: 0x4
+    resetValue: 0x0
+    resetMask: 0xffffffff
+    fields:
+      BLKSIZE: {description: Transfer Block Size, bitOffset: 0, bitWidth: 13, access: read-write}
+      BLKCNT: {description: Blocks Count For Current Transfer, bitOffset: 16, bitWidth: 16, access: read-write}
+  CMDARG:
+    description: Command Argument register
+    addressOffset: 0x8
+    resetValue: 0x0
+    resetMask: 0xffffffff
+    fields:
+      CMDARG: {description: Command Argument, bitOffset: 0, bitWidth: 32, access: read-write}
+  XFERTYP:
+    description: Transfer Type register
+    addressOffset: 0xc
+    resetValue: 0x0
+    resetMask: 0xffffffff
+    fields:
+      DMAEN: {description: DMA Enable, bitOffset: 0, bitWidth: 1, access: read-write}
+      BCEN: {description: Block Count Enable, bitOffset: 1, bitWidth: 1, access: read-write}
+      AC12EN: {description: Auto CMD12 Enable, bitOffset: 2, bitWidth: 1, access: read-write}
+      DTDSEL: {description: Data Transfer Direction Select, bitOffset: 4, bitWidth: 1, access: read-write}
+      MSBSEL: {description: Multi/Single Block Select, bitOffset: 5, bitWidth: 1, access: read-write}
+      RSPTYP: {description: Response Type Select, bitOffset: 16, bitWidth: 2, access: read-write}
+      CCCEN: {description: Command CRC Check Enable, bitOffset: 19, bitWidth: 1, access: read-write}
+      CICEN: {description: Command Index Check Enable, bitOffset: 20, bitWidth: 1, access: read-write}
+      DPSEL: {description: Data Present Select, bitOffset: 21, bitWidth: 1, access: read-write}
+      CMDTYP: {description: Command Type, bitOffset: 22, bitWidth: 2, access: read-write}
+      CMDINX: {description: Command Index, bitOffset: 24, bitWidth: 6, access: read-write}
+  CMDRSP0:
+    description: Command Response 0
+    addressOffset: 0x10
+    access: read-only
+    resetValue: 0x0
+    resetMask: 0xffffffff
+    fields:
+      CMDRSP0: {description: Command Response 0, bitOffset: 0, bitWidth: 32, access: read-only}
+  CMDRSP1:
+    description: Command Response 1
+    addressOffset: 0x14
+    access: read-only
+    resetValue: 0x0
+    resetMask: 0xffffffff
+    fields:
+      CMDRSP1: {description: Command Response 1, bitOffset: 0, bitWidth: 32, access: read-only}
+  CMDRSP2:
+    description: Command Response 2
+    addressOffset: 0x18
+    access: read-only
+    resetValue: 0x0
+    resetMask: 0xffffffff
+    fields:
+      CMDRSP2: {description: Command Response 2, bitOffset: 0, bitWidth: 32, access: read-only}
+  CMDRSP3:
+    description: Command Response 3
+    addressOffset: 0x1c
+    access: read-only
+    resetValue: 0x0
+    resetMask: 0xffffffff
+    fields:
+      CMDRSP3: {description: Command Response 3, bitOffset: 0, bitWidth: 32, access: read-only}
+  DATPORT:
+    description: Buffer Data Port register
+    addressOffset: 0x20
+    resetValue: 0x0
+    resetMask: 0xffffffff
+    fields:
+      DATCONT: {description: Data Content, bitOffset: 0, bitWidth: 32, access: read-write}
+  PRSSTAT:
+    description: Present State register
+    addressOffset: 0x24
+    access: read-only
+    resetValue: 0x0
+    resetMask: 0xffffffff
+    fields:
+      CIHB: {description: Command Inhibit (CMD), bitOffset: 0, bitWidth: 1, access: read-only}
+      CDIHB: {description: Command Inhibit (DAT), bitOffset: 1, bitWidth: 1, access: read-only}
+      DLA: {description: Data Line Active, bitOffset: 2, bitWidth: 1, access: read-only}
+      SDSTB: {description: SD Clock Stable, bitOffset: 3, bitWidth: 1, access: read-only}
+      IPGOFF: {description: Bus Clock Gated Off Internally, bitOffset: 4, bitWidth: 1, access: read-only}
+      HCKOFF: {description: System Clock Gated Off Internally, bitOffset: 5, bitWidth: 1, access: read-only}
+      PEROFF: {description: SDHC clock Gated Off Internally, bitOffset: 6, bitWidth: 1, access: read-only}
+      SDOFF: {description: SD Clock Gated Off Internally, bitOffset: 7, bitWidth: 1, access: read-only}
+      WTA: {description: Write Transfer Active, bitOffset: 8, bitWidth: 1, access: read-only}
+      RTA: {description: Read Transfer Active, bitOffset: 9, bitWidth: 1, access: read-only}
+      BWEN: {description: Buffer Write Enable, bitOffset: 10, bitWidth: 1, access: read-only}
+      BREN: {description: Buffer Read Enable, bitOffset: 11, bitWidth: 1, access: read-only}
+      CINS: {description: Card Inserted, bitOffset: 16, bitWidth: 1, access: read-only}
+      CLSL: {description: CMD Line Signal Level, bitOffset: 23, bitWidth: 1, access: read-only}
+      DLSL: {description: DAT Line Signal Level, bitOffset: 24, bitWidth: 8, access: read-only}
+  PROCTL:
+    description: Protocol Control register
+    addressOffset: 0x28
+    resetValue: 0x20
+    resetMask: 0xffffffff
+    fields:
+      LCTL: {description: LED Control, bitOffset: 0, bitWidth: 1, access: read-write}
+      DTW: {description: Data Transfer Width, bitOffset: 1, bitWidth: 2, access: read-write}
+      D3CD: {description: DAT3 As Card Detection Pin, bitOffset: 3, bitWidth: 1, access: read-write}
+      EMODE: {description: Endian Mode, bitOffset: 4, bitWidth: 2, access: read-write}
+      CDTL: {description: Card Detect Test Level, bitOffset: 6, bitWidth: 1, access: read-write}
+      CDSS: {description: Card Detect Signal Selection, bitOffset: 7, bitWidth: 1, access: read-write}
+      DMAS: {description: DMA Select, bitOffset: 8, bitWidth: 2, access: read-write}
+      SABGREQ: {description: Stop At Block Gap Request, bitOffset: 16, bitWidth: 1, access: read-write}
+      CREQ: {description: Continue Request, bitOffset: 17, bitWidth: 1, access: read-write}
+      RWCTL: {description: Read Wait Control, bitOffset: 18, bitWidth: 1, access: read-write}
+      IABG: {description: Interrupt At Block Gap, bitOffset: 19, bitWidth: 1, access: read-write}
+      WECINT: {description: Wakeup Event Enable On Card Interrupt, bitOffset: 24, bitWidth: 1, access: read-write}
+      WECINS: {description: Wakeup Event Enable On SD Card Insertion, bitOffset: 25, bitWidth: 1, access: read-write}
+      WECRM: {description: Wakeup Event Enable On SD Card Removal, bitOffset: 26, bitWidth: 1, access: read-write}
+  SYSCTL:
+    description: System Control register
+    addressOffset: 0x2c
+    resetValue: 0x8008
+    resetMask: 0xffffffff
+    fields:
+      IPGEN: {description: IPG Clock Enable, bitOffset: 0, bitWidth: 1, access: read-write}
+      HCKEN: {description: System Clock Enable, bitOffset: 1, bitWidth: 1, access: read-write}
+      PEREN: {description: Peripheral Clock Enable, bitOffset: 2, bitWidth: 1, access: read-write}
+      SDCLKEN: {description: SD Clock Enable, bitOffset: 3, bitWidth: 1, access: read-write}
+      DVS: {description: Divisor, bitOffset: 4, bitWidth: 4, access: read-write}
+      SDCLKFS: {description: SDCLK Frequency Select, bitOffset: 8, bitWidth: 8, access: read-write}
+      DTOCV: {description: Data Timeout Counter Value, bitOffset: 16, bitWidth: 4, access: read-write}
+      RSTA: {description: Software Reset For ALL, bitOffset: 24, bitWidth: 1, access: write-only}
+      RSTC: {description: Software Reset For CMD Line, bitOffset: 25, bitWidth: 1, access: write-only}
+      RSTD: {description: Software Reset For DAT Line, bitOffset: 26, bitWidth: 1, access: write-only}
+      INITA: {description: Initialization Active, bitOffset: 27, bitWidth: 1, access: read-write}
+  IRQSTAT:
+    description: Interrupt Status register
+    addressOffset: 0x30
+    resetValue: 0x0
+    resetMask: 0xffffffff
+    fields:
+      CC: {description: Command Complete, bitOffset: 0, bitWidth: 1, access: read-write}
+      TC: {description: Transfer Complete, bitOffset: 1, bitWidth: 1, access: read-write}
+      BGE: {description: Block Gap Event, bitOffset: 2, bitWidth: 1, access: read-write}
+      DINT: {description: DMA Interrupt, bitOffset: 3, bitWidth: 1, access: read-write}
+      BWR: {description: Buffer Write Ready, bitOffset: 4, bitWidth: 1, access: read-write}
+      BRR: {description: Buffer Read Ready, bitOffset: 5, bitWidth: 1, access: read-write}
+      CINS: {description: Card Insertion, bitOffset: 6, bitWidth: 1, access: read-write}
+      CRM: {description: Card Removal, bitOffset: 7, bitWidth: 1, access: read-write}
+      CINT: {description: Card Interrupt, bitOffset: 8, bitWidth: 1, access: read-write}
+      CTOE: {description: Command Timeout Error, bitOffset: 16, bitWidth: 1, access: read-write}
+      CCE: {description: Command CRC Error, bitOffset: 17, bitWidth: 1, access: read-write}
+      CEBE: {description: Command End Bit Error, bitOffset: 18, bitWidth: 1, access: read-write}
+      CIE: {description: Command Index Error, bitOffset: 19, bitWidth: 1, access: read-write}
+      DTOE: {description: Data Timeout Error, bitOffset: 20, bitWidth: 1, access: read-write}
+      DCE: {description: Data CRC Error, bitOffset: 21, bitWidth: 1, access: read-write}
+      DEBE: {description: Data End Bit Error, bitOffset: 22, bitWidth: 1, access: read-write}
+      AC12E: {description: Auto CMD12 Error, bitOffset: 24, bitWidth: 1, access: read-write}
+      DMAE: {description: DMA Error, bitOffset: 28, bitWidth: 1, access: read-write}
+  IRQSTATEN:
+    description: Interrupt Status Enable register
+    addressOffset: 0x34
+    resetValue: 0x117f013f
+    resetMask: 0xffffffff
+    fields:
+      CCSEN: {description: Command Complete Status Enable, bitOffset: 0, bitWidth: 1, access: read-write}
+      TCSEN: {description: Transfer Complete Status Enable, bitOffset: 1, bitWidth: 1, access: read-write}
+      BGESEN: {description: Block Gap Event Status Enable, bitOffset: 2, bitWidth: 1, access: read-write}
+      DINTSEN: {description: DMA Interrupt Status Enable, bitOffset: 3, bitWidth: 1, access: read-write}
+      BWRSEN: {description: Buffer Write Ready Status Enable, bitOffset: 4, bitWidth: 1, access: read-write}
+      BRRSEN: {description: Buffer Read Ready Status Enable, bitOffset: 5, bitWidth: 1, access: read-write}
+      CINSEN: {description: Card Insertion Status Enable, bitOffset: 6, bitWidth: 1, access: read-write}
+      CRMSEN: {description: Card Removal Status Enable, bitOffset: 7, bitWidth: 1, access: read-write}
+      CINTSEN: {description: Card Interrupt Status Enable, bitOffset: 8, bitWidth: 1, access: read-write}
+      CTOESEN: {description: Command Timeout Error Status Enable, bitOffset: 16, bitWidth: 1, access: read-write}
+      CCESEN: {description: Command CRC Error Status Enable, bitOffset: 17, bitWidth: 1, access: read-write}
+      CEBESEN: {description: Command End Bit Error Status Enable, bitOffset: 18, bitWidth: 1, access: read-write}
+      CIESEN: {description: Command Index Error Status Enable, bitOffset: 19, bitWidth: 1, access: read-write}
+      DTOESEN: {description: Data Timeout Error Status Enable, bitOffset: 20, bitWidth: 1, access: read-write}
+      DCESEN: {description: Data CRC Error Status Enable, bitOffset: 21, bitWidth: 1, access: read-write}
+      DEBESEN: {description: Data End Bit Error Status Enable, bitOffset: 22, bitWidth: 1, access: read-write}
+      AC12ESEN: {description: Auto CMD12 Error Status Enable, bitOffset: 24, bitWidth: 1, access: read-write}
+      DMAESEN: {description: DMA Error Status Enable, bitOffset: 28, bitWidth: 1, access: read-write}
+  IRQSIGEN:
+    description: Interrupt Signal Enable register
+    addressOffset: 0x38
+    resetValue: 0x0
+    resetMask: 0xffffffff
+    fields:
+      CCIEN: {description: Command Complete Interrupt Enable, bitOffset: 0, bitWidth: 1, access: read-write}
+      TCIEN: {description: Transfer Complete Interrupt Enable, bitOffset: 1, bitWidth: 1, access: read-write}
+      BGEIEN: {description: Block Gap Event Interrupt Enable, bitOffset: 2, bitWidth: 1, access: read-write}
+      DINTIEN: {description: DMA Interrupt Enable, bitOffset: 3, bitWidth: 1, access: read-write}
+      BWRIEN: {description: Buffer Write Ready Interrupt Enable, bitOffset: 4, bitWidth: 1, access: read-write}
+      BRRIEN: {description: Buffer Read Ready Interrupt Enable, bitOffset: 5, bitWidth: 1, access: read-write}
+      CINSIEN: {description: Card Insertion Interrupt Enable, bitOffset: 6, bitWidth: 1, access: read-write}
+      CRMIEN: {description: Card Removal Interrupt Enable, bitOffset: 7, bitWidth: 1, access: read-write}
+      CINTIEN: {description: Card Interrupt Enable, bitOffset: 8, bitWidth: 1, access: read-write}
+      CTOEIEN: {description: Command Timeout Error Interrupt Enable, bitOffset: 16, bitWidth: 1, access: read-write}
+      CCEIEN: {description: Command CRC Error Interrupt Enable, bitOffset: 17, bitWidth: 1, access: read-write}
+      CEBEIEN: {description: Command End Bit Error Interrupt Enable, bitOffset: 18, bitWidth: 1, access: read-write}
+      CIEIEN: {description: Command Index Error Interrupt Enable, bitOffset: 19, bitWidth: 1, access: read-write}
+      DTOEIEN: {description: Data Timeout Error Interrupt Enable, bitOffset: 20, bitWidth: 1, access: read-write}
+      DCEIEN: {description: Data CRC Error Interrupt Enable, bitOffset: 21, bitWidth: 1, access: read-write}
+      DEBEIEN: {description: Data End Bit Error Interrupt Enable, bitOffset: 22, bitWidth: 1, access: read-write}
+      AC12EIEN: {description: Auto CMD12 Error Interrupt Enable, bitOffset: 24, bitWidth: 1, access: read-write}
+      DMAEIEN: {description: DMA Error Interrupt Enable, bitOffset: 28, bitWidth: 1, access: read-write}
+  AC12ERR:
+    description: Auto CMD12 Error Status Register
+    addressOffset: 0x3c
+    access: read-only
+    resetValue: 0x0
+    resetMask: 0xffffffff
+    fields:
+      AC12NE: {description: Auto CMD12 Not Executed, bitOffset: 0, bitWidth: 1, access: read-only}
+      AC12TOE: {description: Auto CMD12 Timeout Error, bitOffset: 1, bitWidth: 1, access: read-only}
+      AC12EBE: {description: Auto CMD12 End Bit Error, bitOffset: 2, bitWidth: 1, access: read-only}
+      AC12CE: {description: Auto CMD12 CRC Error, bitOffset: 3, bitWidth: 1, access: read-only}
+      AC12IE: {description: Auto CMD12 Index Error, bitOffset: 4, bitWidth: 1, access: read-only}
+      CNIBAC12E: {description: Command Not Issued By Auto CMD12 Error, bitOffset: 7, bitWidth: 1, access: read-only}
+  HTCAPBLT:
+    description: Host Controller Capabilities
+    addressOffset: 0x40
+    access: read-only
+    resetValue: 0x7f30000
+    resetMask: 0xffffffff
+    fields:
+      MBL: {description: Max Block Length, bitOffset: 16, bitWidth: 3, access: read-only}
+      ADMAS: {description: ADMA Support, bitOffset: 20, bitWidth: 1, access: read-only}
+      HSS: {description: High Speed Support, bitOffset: 21, bitWidth: 1, access: read-only}
+      DMAS: {description: DMA Support, bitOffset: 22, bitWidth: 1, access: read-only}
+      SRS: {description: Suspend/Resume Support, bitOffset: 23, bitWidth: 1, access: read-only}
+      VS33: {description: Voltage Support 3.3 V, bitOffset: 24, bitWidth: 1, access: read-only}
+  WML:
+    description: Watermark Level Register
+    addressOffset: 0x44
+    resetValue: 0x100010
+    resetMask: 0xffffffff
+    fields:
+      RDWML: {description: Read Watermark Level, bitOffset: 0, bitWidth: 8, access: read-write}
+      WRWML: {description: Write Watermark Level, bitOffset: 16, bitWidth: 8, access: read-write}
+  FEVT:
+    description: Force Event register
+    addressOffset: 0x50
+    access: write-only
+    resetValue: 0x0
+    resetMask: 0xffffffff
+    fields:
+      AC12NE: {description: Force Event Auto Command 12 Not Executed, bitOffset: 0, bitWidth: 1, access: write-only}
+      AC12TOE: {description: Force Event Auto Command 12 Time Out Error, bitOffset: 1, bitWidth: 1, access: write-only}
+      AC12CE: {description: Force Event Auto Command 12 CRC Error, bitOffset: 2, bitWidth: 1, access: write-only}
+      AC12EBE: {description: Force Event Auto Command 12 End Bit Error, bitOffset: 3, bitWidth: 1, access: write-only}
+      AC12IE: {description: Force Event Auto Command 12 Index Error, bitOffset: 4, bitWidth: 1, access: write-only}
+      CNIBAC12E: {description: Force Event Command Not Executed By Auto Command 12 Error, bitOffset: 7, bitWidth: 1, access: write-only}
+      CTOE: {description: Force Event Command Time Out Error, bitOffset: 16, bitWidth: 1, access: write-only}
+      CCE: {description: Force Event Command CRC Error, bitOffset: 17, bitWidth: 1, access: write-only}
+      CEBE: {description: Force Event Command End Bit Error, bitOffset: 18, bitWidth: 1, access: write-only}
+      CIE: {description: Force Event Command Index Error, bitOffset: 19, bitWidth: 1, access: write-only}
+      DTOE: {description: Force Event Data Time Out Error, bitOffset: 20, bitWidth: 1, access: write-only}
+      DCE: {description: Force Event Data CRC Error, bitOffset: 21, bitWidth: 1, access: write-only}
+      DEBE: {description: Force Event Data End Bit Error, bitOffset: 22, bitWidth: 1, access: write-only}
+      AC12E: {description: Force Event Auto Command 12 Error, bitOffset: 24, bitWidth: 1, access: write-only}
+      DMAE: {description: Force Event DMA Error, bitOffset: 28, bitWidth: 1, access: write-only}
+      CINT: {description: Force Event Card Interrupt, bitOffset: 31, bitWidth: 1, access: write-only}
+  ADMAES:
+    description: ADMA Error Status register
+    addressOffset: 0x54
+    access: read-only
+    resetValue: 0x0
+    resetMask: 0xffffffff
+    fields:
+      ADMAES: {description: ADMA Error State (When ADMA Error Is Occurred.), bitOffset: 0, bitWidth: 2, access: read-only}
+      ADMALME: {description: ADMA Length Mismatch Error, bitOffset: 2, bitWidth: 1, access: read-only}
+      ADMADCE: {description: ADMA Descriptor Error, bitOffset: 3, bitWidth: 1, access: read-only}
+  ADSADDR:
+    description: ADMA System Addressregister
+    addressOffset: 0x58
+    resetValue: 0x0
+    resetMask: 0xffffffff
+    fields:
+      ADSADDR: {description: ADMA System Address, bitOffset: 2, bitWidth: 30, access: read-write}
+  MMCBOOT:
+    description: MMC Boot register
+    addressOffset: 0xc4
+    resetValue: 0x0
+    resetMask: 0xffffffff
+    fields:
+      DTOCVACK: {description: Boot ACK Time Out Counter Value, bitOffset: 0, bitWidth: 4, access: read-write}
+      BOOTACK: {description: Boot Ack Mode Select, bitOffset: 4, bitWidth: 1, access: read-write}
+      BOOTMODE: {description: Boot Mode Select, bitOffset: 5, bitWidth: 1, access: read-write}
+      BOOTEN: {description: Boot Mode Enable, bitOffset: 6, bitWidth: 1, access: read-write}
+      AUTOSABGEN: {description: "When boot, enable auto stop at block gap function", bitOffset: 7, bitWidth: 1, access: read-write}
+      BOOTBLKCNT: {description: Defines the stop at block gap value of automatic mode, bitOffset: 16, bitWidth: 16, access: read-write}
+  HOSTVER:
+    description: Host Controller Version
+    addressOffset: 0xfc
+    access: read-only
+    resetValue: 0x1201
+    resetMask: 0xffffffff
+    fields:
+      SVN: {description: Specification Version Number, bitOffset: 0, bitWidth: 8, access: read-only}
+      VVN: {description: Vendor Version Number, bitOffset: 8, bitWidth: 8, access: read-only}
+BLKATTR:
+  BLKSIZE:
+    V0: [0, No data transfer.]
+    V1: [1, "1 Byte"]
+    V10: [2, "2 Bytes"]
+    V11: [3, "3 Bytes"]
+    V100: [4, "4 Bytes"]
+    V111111111: [511, "511 Bytes"]
+    V1000000000: [512, "512 Bytes"]
+    V100000000000: [2048, "2048 Bytes"]
+    V1000000000000: [4096, "4096 Bytes"]
+  BLKCNT:
+    V0: [0, Stop count.]
+    V1: [1, "1 block"]
+    V10: [2, "2 blocks"]
+    V1111111111111111: [65535, "65535 blocks"]
+XFERTYP:
+  DMAEN:
+    V0: [0, Disable]
+    V1: [1, Enable]
+  BCEN:
+    V0: [0, Disable]
+    V1: [1, Enable]
+  AC12EN:
+    V0: [0, Disable]
+    V1: [1, Enable]
+  DTDSEL:
+    V0: [0, Write host to card.]
+    V1: [1, Read card to host.]
+  MSBSEL:
+    V0: [0, Single block.]
+    V1: [1, Multiple blocks.]
+  RSPTYP:
+    V00: [0, No response.]
+    V01: [1, Response length 136.]
+    V10: [2, Response length 48.]
+    V11: [3, "Response length 48, check busy after response."]
+  CCCEN:
+    V0: [0, Disable]
+    V1: [1, Enable]
+  CICEN:
+    V0: [0, Disable]
+    V1: [1, Enable]
+  DPSEL:
+    V0: [0, No data present.]
+    V1: [1, Data present.]
+  CMDTYP:
+    V00: [0, Normal other commands.]
+    V01: [1, Suspend CMD52 for writing bus suspend in CCCR.]
+    V10: [2, Resume CMD52 for writing function select in CCCR.]
+    V11: [3, "Abort CMD12, CMD52 for writing I/O abort in CCCR."]
+PRSSTAT:
+  CIHB:
+    V0: [0, Can issue command using only CMD line.]
+    V1: [1, Cannot issue command.]
+  CDIHB:
+    V0: [0, Can issue command which uses the DAT line.]
+    V1: [1, Cannot issue command which uses the DAT line.]
+  DLA:
+    V0: [0, DAT line inactive.]
+    V1: [1, DAT line active.]
+  SDSTB:
+    V0: [0, Clock is changing frequency and not stable.]
+    V1: [1, Clock is stable.]
+  IPGOFF:
+    V0: [0, Bus clock is active.]
+    V1: [1, Bus clock is gated off.]
+  HCKOFF:
+    V0: [0, System clock is active.]
+    V1: [1, System clock is gated off.]
+  PEROFF:
+    V0: [0, SDHC clock is active.]
+    V1: [1, SDHC clock is gated off.]
+  SDOFF:
+    V0: [0, SD clock is active.]
+    V1: [1, SD clock is gated off.]
+  WTA:
+    V0: [0, No valid data.]
+    V1: [1, Transferring data.]
+  RTA:
+    V0: [0, No valid data.]
+    V1: [1, Transferring data.]
+  BWEN:
+    V0: [0, "Write disable, the buffer can hold valid data less than the write watermark level."]
+    V1: [1, "Write enable, the buffer can hold valid data greater than the write watermark level."]
+  BREN:
+    V0: [0, "Read disable, valid data less than the watermark level exist in the buffer."]
+    V1: [1, "Read enable, valid data greater than the watermark level exist in the buffer."]
+  CINS:
+    V0: [0, Power on reset or no card.]
+    V1: [1, Card inserted.]
+PROCTL:
+  LCTL:
+    V0: [0, LED off.]
+    V1: [1, LED on.]
+  DTW:
+    V00: [0, "1-bit mode"]
+    V01: [1, "4-bit mode"]
+    V10: [2, "8-bit mode"]
+  D3CD:
+    V0: [0, DAT3 does not monitor card Insertion.]
+    V1: [1, DAT3 as card detection pin.]
+  EMODE:
+    V00: [0, Big endian mode]
+    V01: [1, Half word big endian mode]
+    V10: [2, Little endian mode]
+  CDTL:
+    V0: [0, "Card detect test level is 0, no card inserted."]
+    V1: [1, "Card detect test level is 1, card inserted."]
+  CDSS:
+    V0: [0, Card detection level is selected for normal purpose.]
+    V1: [1, Card detection test level is selected for test purpose.]
+  DMAS:
+    V00: [0, No DMA or simple DMA is selected.]
+    V01: [1, ADMA1 is selected.]
+    V10: [2, ADMA2 is selected.]
+  SABGREQ:
+    V0: [0, Transfer]
+    V1: [1, Stop]
+  CREQ:
+    V0: [0, No effect.]
+    V1: [1, Restart]
+  RWCTL:
+    V0: [0, "Disable read wait control, and stop SD clock at block gap when SABGREQ is set."]
+    V1: [1, "Enable read wait control, and assert read wait without stopping SD clock at block gap when SABGREQ bit is set."]
+  IABG:
+    V0: [0, Disabled]
+    V1: [1, Enabled]
+  WECINT:
+    V0: [0, Disabled]
+    V1: [1, Enabled]
+  WECINS:
+    V0: [0, Disabled]
+    V1: [1, Enabled]
+  WECRM:
+    V0: [0, Disabled]
+    V1: [1, Enabled]
+SYSCTL:
+  IPGEN:
+    V0: [0, Bus clock will be internally gated off.]
+    V1: [1, Bus clock will not be automatically gated off.]
+  HCKEN:
+    V0: [0, System clock will be internally gated off.]
+    V1: [1, System clock will not be automatically gated off.]
+  PEREN:
+    V0: [0, SDHC clock will be internally gated off.]
+    V1: [1, SDHC clock will not be automatically gated off.]
+  DVS:
+    V0: [0, Divisor by 1.]
+    V1: [1, Divisor by 2.]
+    V1110: [14, Divisor by 15.]
+    V1111: [15, Divisor by 16.]
+  SDCLKFS:
+    V1: [1, Base clock divided by 2.]
+    V10: [2, Base clock divided by 4.]
+    V100: [4, Base clock divided by 8.]
+    V1000: [8, Base clock divided by 16.]
+    V10000: [16, Base clock divided by 32.]
+    V100000: [32, Base clock divided by 64.]
+    V1000000: [64, Base clock divided by 128.]
+    V10000000: [128, Base clock divided by 256.]
+  DTOCV:
+    V0000: [0, SDCLK x 2 13]
+    V0001: [1, SDCLK x 2 14]
+    V1110: [14, SDCLK x 2 27]
+  RSTA:
+    V0: [0, No reset.]
+    V1: [1, Reset.]
+  RSTC:
+    V0: [0, No reset.]
+    V1: [1, Reset.]
+  RSTD:
+    V0: [0, No reset.]
+    V1: [1, Reset.]
+IRQSTAT:
+  CC:
+    V0: [0, Command not complete.]
+    V1: [1, Command complete.]
+  TC:
+    V0: [0, Transfer not complete.]
+    V1: [1, Transfer complete.]
+  BGE:
+    V0: [0, No block gap event.]
+    V1: [1, Transaction stopped at block gap.]
+  DINT:
+    V0: [0, No DMA Interrupt.]
+    V1: [1, DMA Interrupt is generated.]
+  BWR:
+    V0: [0, Not ready to write buffer.]
+    V1: [1, Ready to write buffer.]
+  BRR:
+    V0: [0, Not ready to read buffer.]
+    V1: [1, Ready to read buffer.]
+  CINS:
+    V0: [0, Card state unstable or removed.]
+    V1: [1, Card inserted.]
+  CRM:
+    V0: [0, Card state unstable or inserted.]
+    V1: [1, Card removed.]
+  CINT:
+    V0: [0, No Card Interrupt.]
+    V1: [1, Generate Card Interrupt.]
+  CTOE:
+    V0: [0, No error.]
+    V1: [1, Time out.]
+  CCE:
+    V0: [0, No error.]
+    V1: [1, CRC Error generated.]
+  CEBE:
+    V0: [0, No error.]
+    V1: [1, End Bit Error generated.]
+  CIE:
+    V0: [0, No error.]
+    V1: [1, Error.]
+  DTOE:
+    V0: [0, No error.]
+    V1: [1, Time out.]
+  DCE:
+    V0: [0, No error.]
+    V1: [1, Error.]
+  DEBE:
+    V0: [0, No error.]
+    V1: [1, Error.]
+  AC12E:
+    V0: [0, No error.]
+    V1: [1, Error.]
+  DMAE:
+    V0: [0, No error.]
+    V1: [1, Error.]
+IRQSTATEN:
+  CCSEN:
+    V0: [0, Masked]
+    V1: [1, Enabled]
+  TCSEN:
+    V0: [0, Masked]
+    V1: [1, Enabled]
+  BGESEN:
+    V0: [0, Masked]
+    V1: [1, Enabled]
+  DINTSEN:
+    V0: [0, Masked]
+    V1: [1, Enabled]
+  BWRSEN:
+    V0: [0, Masked]
+    V1: [1, Enabled]
+  BRRSEN:
+    V0: [0, Masked]
+    V1: [1, Enabled]
+  CINSEN:
+    V0: [0, Masked]
+    V1: [1, Enabled]
+  CRMSEN:
+    V0: [0, Masked]
+    V1: [1, Enabled]
+  CINTSEN:
+    V0: [0, Masked]
+    V1: [1, Enabled]
+  CTOESEN:
+    V0: [0, Masked]
+    V1: [1, Enabled]
+  CCESEN:
+    V0: [0, Masked]
+    V1: [1, Enabled]
+  CEBESEN:
+    V0: [0, Masked]
+    V1: [1, Enabled]
+  CIESEN:
+    V0: [0, Masked]
+    V1: [1, Enabled]
+  DTOESEN:
+    V0: [0, Masked]
+    V1: [1, Enabled]
+  DCESEN:
+    V0: [0, Masked]
+    V1: [1, Enabled]
+  DEBESEN:
+    V0: [0, Masked]
+    V1: [1, Enabled]
+  AC12ESEN:
+    V0: [0, Masked]
+    V1: [1, Enabled]
+  DMAESEN:
+    V0: [0, Masked]
+    V1: [1, Enabled]
+IRQSIGEN:
+  CCIEN:
+    V0: [0, Masked]
+    V1: [1, Enabled]
+  TCIEN:
+    V0: [0, Masked]
+    V1: [1, Enabled]
+  BGEIEN:
+    V0: [0, Masked]
+    V1: [1, Enabled]
+  DINTIEN:
+    V0: [0, Masked]
+    V1: [1, Enabled]
+  BWRIEN:
+    V0: [0, Masked]
+    V1: [1, Enabled]
+  BRRIEN:
+    V0: [0, Masked]
+    V1: [1, Enabled]
+  CINSIEN:
+    V0: [0, Masked]
+    V1: [1, Enabled]
+  CRMIEN:
+    V0: [0, Masked]
+    V1: [1, Enabled]
+  CINTIEN:
+    V0: [0, Masked]
+    V1: [1, Enabled]
+  CTOEIEN:
+    V0: [0, Masked]
+    V1: [1, Enabled]
+  CCEIEN:
+    V0: [0, Masked]
+    V1: [1, Enabled]
+  CEBEIEN:
+    V0: [0, Masked]
+    V1: [1, Enabled]
+  CIEIEN:
+    V0: [0, Masked]
+    V1: [1, Enabled]
+  DTOEIEN:
+    V0: [0, Masked]
+    V1: [1, Enabled]
+  DCEIEN:
+    V0: [0, Masked]
+    V1: [1, Enabled]
+  DEBEIEN:
+    V0: [0, Masked]
+    V1: [1, Enabled]
+  AC12EIEN:
+    V0: [0, Masked]
+    V1: [1, Enabled]
+  DMAEIEN:
+    V0: [0, Masked]
+    V1: [1, Enabled]
+AC12ERR:
+  AC12NE:
+    V0: [0, Executed.]
+    V1: [1, Not executed.]
+  AC12TOE:
+    V0: [0, No error.]
+    V1: [1, Time out.]
+  AC12EBE:
+    V0: [0, No error.]
+    V1: [1, End bit error generated.]
+  AC12CE:
+    V0: [0, No CRC error.]
+    V1: [1, CRC error met in Auto CMD12 response.]
+  AC12IE:
+    V0: [0, No error.]
+    V1: [1, "Error, the CMD index in response is not CMD12."]
+  CNIBAC12E:
+    V0: [0, No error.]
+    V1: [1, Not issued.]
+HTCAPBLT:
+  MBL:
+    V000: [0, "512 bytes"]
+    V001: [1, "1024 bytes"]
+    V010: [2, "2048 bytes"]
+    V011: [3, "4096 bytes"]
+  ADMAS:
+    V0: [0, Advanced DMA not supported.]
+    V1: [1, Advanced DMA supported.]
+  HSS:
+    V0: [0, High speed not supported.]
+    V1: [1, High speed supported.]
+  DMAS:
+    V0: [0, DMA not supported.]
+    V1: [1, DMA supported.]
+  SRS:
+    V0: [0, Not supported.]
+    V1: [1, Supported.]
+  VS33:
+    V0: [0, "3.3 V not supported."]
+    V1: [1, "3.3 V supported."]
+ADMAES:
+  ADMALME:
+    V0: [0, No error.]
+    V1: [1, Error.]
+  ADMADCE:
+    V0: [0, No error.]
+    V1: [1, Error.]
+MMCBOOT:
+  DTOCVACK:
+    V0000: [0, "SDCLK x 2^8"]
+    V0001: [1, "SDCLK x 2^9"]
+    V0010: [2, "SDCLK x 2^10"]
+    V0011: [3, "SDCLK x 2^11"]
+    V0100: [4, "SDCLK x 2^12"]
+    V0101: [5, "SDCLK x 2^13"]
+    V0110: [6, "SDCLK x 2^14"]
+    V0111: [7, "SDCLK x 2^15"]
+    V1110: [14, "SDCLK x 2^22"]
+  BOOTACK:
+    V0: [0, No ack.]
+    V1: [1, Ack.]
+  BOOTMODE:
+    V0: [0, Normal boot.]
+    V1: [1, Alternative boot.]
+  BOOTEN:
+    V0: [0, Fast boot disable.]
+    V1: [1, Fast boot enable.]
+HOSTVER:
+  SVN:
+    V1: [1, "SD host specification version 2.0, supports test event register and ADMA."]
+  VVN:
+    V0: [0, Freescale SDHC version 1.0]
+    V10000: [16, Freescale SDHC version 2.0]
+    V10001: [17, Freescale SDHC version 2.1]
+    V10010: [18, Freescale SDHC version 2.2]

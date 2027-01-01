@@ -1,0 +1,75 @@
+# SPDX-License-Identifier: BSD-3-Clause
+# Made by tools/import_svd.py. Do not edit: corrections go into patches/.
+_add:
+  CTRL:
+    description: Control Register
+    addressOffset: 0x42
+    size: 16
+    resetValue: 0x0
+    resetMask: 0x0
+    fields:
+      RC: {description: Refresh count, bitOffset: 0, bitWidth: 9, access: read-write}
+      RTIM: {description: Refresh timing, bitOffset: 9, bitWidth: 2, access: read-write}
+      IS: {description: Initiate self-refresh command., bitOffset: 11, bitWidth: 1, access: read-write}
+  AC%s:
+    dim: 2
+    dimIncrement: 0x8
+    dimIndex: "0-1"
+    description: Address and Control Register
+    addressOffset: 0x48
+    resetValue: 0x0
+    resetMask: 0x8040
+    fields:
+      IP: {description: Initiate precharge all (pall) command., bitOffset: 3, bitWidth: 1, access: read-write}
+      PS: {description: Port size., bitOffset: 4, bitWidth: 2, access: read-write}
+      IMRS: {description: Initiate mode register set (mrs) command., bitOffset: 6, bitWidth: 1, access: read-write}
+      CBM: {description: Command bit location, bitOffset: 8, bitWidth: 3, access: read-write}
+      CASL: {description: CAS Latency, bitOffset: 12, bitWidth: 2, access: read-write}
+      RE: {description: Refresh enable, bitOffset: 15, bitWidth: 1, access: read-write}
+      BA: {description: Base address register., bitOffset: 18, bitWidth: 14, access: read-write}
+  CM%s:
+    dim: 2
+    dimIncrement: 0x8
+    dimIndex: "0-1"
+    description: Control Mask
+    addressOffset: 0x4c
+    resetValue: 0x0
+    resetMask: 0x1
+    fields:
+      V: {description: Valid., bitOffset: 0, bitWidth: 1, access: read-write}
+      WP: {description: Write protect., bitOffset: 8, bitWidth: 1, access: read-write}
+      BAM: {description: Base address mask., bitOffset: 18, bitWidth: 14, access: read-write}
+CTRL:
+  RTIM:
+    V00: [0, "3 clocks"]
+    V01: [1, "6 clocks"]
+    V10: [2, "9 clocks"]
+    V11: [3, "9 clocks"]
+  IS:
+    V0: [0, Take no action or issue a selfx command to exit self refresh.]
+    V1: [1, "SDRAM controller sends a self command to both SDRAM blocks to put them in low-power, self-refresh state where they remain until IS is cleared. When IS is cleared, the controller sends a selfx command for the SDRAMs to exit self-refresh. The refresh counter is suspended while the SDRAMs are in self-refresh; the SDRAM controls the refresh period."]
+AC%s:
+  IP:
+    V0: [0, Take no action.]
+    V1: [1, "A pall command is sent to the associated SDRAM block. During initialization, this command is executed after all DRAM controller registers are programmed. After IP is set, the next write to an appropriate SDRAM address generates the pall command to the SDRAM block."]
+  PS:
+    V00: [0, "32-bit port"]
+    V01: [1, "8-bit port"]
+    V10: [2, "16-bit port"]
+    V11: [3, "16-bit port"]
+  IMRS:
+    V0: [0, Take no action]
+    V1: [1, Initiate mrs command]
+  RE:
+    V0: [0, Do not refresh associated DRAM block]
+    V1: [1, Refresh associated DRAM block]
+CM%s:
+  V:
+    V0: [0, Do not decode DRAM accesses.]
+    V1: [1, "Registers controlling the DRAM block are initialized; DRAM accesses can be decoded"]
+  WP:
+    V0: [0, Allow write accesses]
+    V1: [1, "Ignore write accesses. The DRAM controller ignores write accesses to the memory block and an address exception occurs. Write accesses to a write-protected DRAM region are compared in the chip select module for a hit. If no hit occurs, an external bus cycle is generated. If this external bus cycle is not acknowledged, an access exception occurs."]
+  BAM:
+    V0: [0, The associated address bit is used in decoding the DRAM hit to a memory block]
+    V1: [1, The associated address bit is not used in the DRAM hit decode]

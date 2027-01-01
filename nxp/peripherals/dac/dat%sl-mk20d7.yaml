@@ -1,0 +1,121 @@
+# SPDX-License-Identifier: BSD-3-Clause
+# Made by tools/import_svd.py. Do not edit: corrections go into patches/.
+_add:
+  DAT%sL:
+    dim: 16
+    dimIncrement: 0x2
+    dimIndex: "0-15"
+    description: DAC Data Low Register
+    addressOffset: 0x0
+    size: 8
+    resetValue: 0x0
+    resetMask: 0xff
+    fields:
+      DATA: {description: no description available, bitOffset: 0, bitWidth: 8, access: read-write}
+  DAT%sH:
+    dim: 16
+    dimIncrement: 0x2
+    dimIndex: "0-15"
+    description: DAC Data High Register
+    addressOffset: 0x1
+    size: 8
+    resetValue: 0x0
+    resetMask: 0xff
+    fields:
+      DATA: {description: no description available, bitOffset: 0, bitWidth: 4, access: read-write}
+  SR:
+    description: DAC Status Register
+    addressOffset: 0x20
+    size: 8
+    resetValue: 0x2
+    resetMask: 0xff
+    fields:
+      DACBFRPBF: {description: DAC buffer read pointer bottom position flag, bitOffset: 0, bitWidth: 1, access: read-write}
+      DACBFRPTF: {description: DAC buffer read pointer top position flag, bitOffset: 1, bitWidth: 1, access: read-write}
+      DACBFWMF: {description: DAC buffer watermark flag, bitOffset: 2, bitWidth: 1, access: read-write}
+  C0:
+    description: DAC Control Register
+    addressOffset: 0x21
+    size: 8
+    resetValue: 0x0
+    resetMask: 0xff
+    fields:
+      DACBBIEN: {description: DAC buffer read pointer bottom flag interrupt enable, bitOffset: 0, bitWidth: 1, access: read-write}
+      DACBTIEN: {description: DAC buffer read pointer top flag interrupt enable, bitOffset: 1, bitWidth: 1, access: read-write}
+      DACBWIEN: {description: DAC buffer watermark interrupt enable, bitOffset: 2, bitWidth: 1, access: read-write}
+      LPEN: {description: DAC low power control, bitOffset: 3, bitWidth: 1, access: read-write}
+      DACSWTRG: {description: DAC software trigger, bitOffset: 4, bitWidth: 1, access: write-only}
+      DACTRGSEL: {description: DAC trigger select, bitOffset: 5, bitWidth: 1, access: read-write}
+      DACRFS: {description: DAC Reference Select, bitOffset: 6, bitWidth: 1, access: read-write}
+      DACEN: {description: DAC enable, bitOffset: 7, bitWidth: 1, access: read-write}
+  C1:
+    description: DAC Control Register 1
+    addressOffset: 0x22
+    size: 8
+    resetValue: 0x0
+    resetMask: 0xff
+    fields:
+      DACBFEN: {description: DAC buffer enable, bitOffset: 0, bitWidth: 1, access: read-write}
+      DACBFMD: {description: DAC buffer work mode select, bitOffset: 1, bitWidth: 2, access: read-write}
+      DACBFWM: {description: DAC buffer watermark select, bitOffset: 3, bitWidth: 2, access: read-write}
+      DMAEN: {description: DMA enable select, bitOffset: 7, bitWidth: 1, access: read-write}
+  C2:
+    description: DAC Control Register 2
+    addressOffset: 0x23
+    size: 8
+    resetValue: 0xf
+    resetMask: 0xff
+    fields:
+      DACBFUP: {description: DAC buffer upper limit, bitOffset: 0, bitWidth: 4, access: read-write}
+      DACBFRP: {description: DAC buffer read pointer, bitOffset: 4, bitWidth: 4, access: read-write}
+SR:
+  DACBFRPBF:
+    V0: [0, The DAC buffer read pointer is not equal to the DACBFUP.]
+    V1: [1, The DAC buffer read pointer is equal to the DACBFUP.]
+  DACBFRPTF:
+    V0: [0, The DAC buffer read pointer is not zero.]
+    V1: [1, The DAC buffer read pointer is zero.]
+  DACBFWMF:
+    V0: [0, The DAC buffer read pointer has not reached the watermark level.]
+    V1: [1, The DAC buffer read pointer has reached the watermark level.]
+C0:
+  DACBBIEN:
+    V0: [0, The DAC buffer read pointer bottom flag interrupt is disabled.]
+    V1: [1, The DAC buffer read pointer bottom flag interrupt is enabled.]
+  DACBTIEN:
+    V0: [0, The DAC buffer read pointer top flag interrupt is disabled.]
+    V1: [1, The DAC buffer read pointer top flag interrupt is enabled.]
+  DACBWIEN:
+    V0: [0, The DAC buffer watermark interrupt is disabled.]
+    V1: [1, The DAC buffer watermark interrupt is enabled.]
+  LPEN:
+    V0: [0, high power mode.]
+    V1: [1, low power mode.]
+  DACSWTRG:
+    V0: [0, The DAC soft trigger is not valid.]
+    V1: [1, The DAC soft trigger is valid.]
+  DACTRGSEL:
+    V0: [0, The DAC hardware trigger is selected.]
+    V1: [1, The DAC software trigger is selected.]
+  DACRFS:
+    V0: [0, The DAC selets DACREF_1 as the reference voltage.]
+    V1: [1, The DAC selets DACREF_2 as the reference voltage.]
+  DACEN:
+    V0: [0, The DAC system is disabled.]
+    V1: [1, The DAC system is enabled.]
+C1:
+  DACBFEN:
+    V0: [0, Buffer read pointer disabled. The converted data is always the first word of the buffer.]
+    V1: [1, Buffer read pointer enabled. The converted data is the word that the read pointer points to. It means converted data can be from any word of the buffer.]
+  DACBFMD:
+    V00: [0, Normal Mode]
+    V01: [1, Swing Mode]
+    V10: [2, One-Time Scan Mode]
+  DACBFWM:
+    V00: [0, "1 word"]
+    V01: [1, "2 words"]
+    V10: [2, "3 words"]
+    V11: [3, "4 words"]
+  DMAEN:
+    V0: [0, DMA disabled.]
+    V1: [1, "DMA enabled. When DMA enabled, DMA request will be generated by original interrupts. And interrupts will not be presented on this module at the same time."]

@@ -1,0 +1,384 @@
+# SPDX-License-Identifier: BSD-3-Clause
+# Made by tools/import_svd.py. Do not edit: corrections go into patches/.
+_add:
+  MCR:
+    description: Module Configuration Register
+    addressOffset: 0x0
+    resetValue: 0xd890000f
+    resetMask: 0xffffffff
+    fields:
+      MAXMB: {description: Number of the Last Message Buffer, bitOffset: 0, bitWidth: 7, access: read-write}
+      IDAM: {description: ID Acceptance Mode, bitOffset: 8, bitWidth: 2, access: read-write}
+      AEN: {description: Abort Enable, bitOffset: 12, bitWidth: 1, access: read-write}
+      LPRIOEN: {description: Local Priority Enable, bitOffset: 13, bitWidth: 1, access: read-write}
+      IRMQ: {description: Individual Rx Masking and Queue Enable, bitOffset: 16, bitWidth: 1, access: read-write}
+      SRXDIS: {description: Self Reception Disable, bitOffset: 17, bitWidth: 1, access: read-write}
+      LPMACK: {description: Low Power Mode Acknowledge, bitOffset: 20, bitWidth: 1, access: read-only}
+      WRNEN: {description: Warning Interrupt Enable, bitOffset: 21, bitWidth: 1, access: read-write}
+      SLFWAK: {description: Self Wake Up, bitOffset: 22, bitWidth: 1, access: read-write}
+      SUPV: {description: Supervisor Mode, bitOffset: 23, bitWidth: 1, access: read-write}
+      FRZACK: {description: Freeze Mode Acknowledge, bitOffset: 24, bitWidth: 1, access: read-only}
+      SOFTRST: {description: Soft Reset, bitOffset: 25, bitWidth: 1, access: read-write}
+      WAKMSK: {description: Wake Up Interrupt Mask, bitOffset: 26, bitWidth: 1, access: read-write}
+      NOTRDY: {description: FlexCAN Not Ready, bitOffset: 27, bitWidth: 1, access: read-only}
+      HALT: {description: Halt FlexCAN, bitOffset: 28, bitWidth: 1, access: read-write}
+      RFEN: {description: Rx FIFO Enable, bitOffset: 29, bitWidth: 1, access: read-write}
+      FRZ: {description: Freeze Enable, bitOffset: 30, bitWidth: 1, access: read-write}
+      MDIS: {description: Module Disable, bitOffset: 31, bitWidth: 1, access: read-write}
+  CTRL1:
+    description: Control 1 Register
+    addressOffset: 0x4
+    resetValue: 0x0
+    resetMask: 0xffffffff
+    fields:
+      PROPSEG: {description: Propagation Segment, bitOffset: 0, bitWidth: 3, access: read-write}
+      LOM: {description: Listen-Only Mode, bitOffset: 3, bitWidth: 1, access: read-write}
+      LBUF: {description: Lowest Buffer Transmitted First, bitOffset: 4, bitWidth: 1, access: read-write}
+      TSYN: {description: Timer Sync, bitOffset: 5, bitWidth: 1, access: read-write}
+      BOFFREC: {description: Bus Off Recovery, bitOffset: 6, bitWidth: 1, access: read-write}
+      SMP: {description: CAN Bit Sampling, bitOffset: 7, bitWidth: 1, access: read-write}
+      RWRNMSK: {description: Rx Warning Interrupt Mask, bitOffset: 10, bitWidth: 1, access: read-write}
+      TWRNMSK: {description: Tx Warning Interrupt Mask, bitOffset: 11, bitWidth: 1, access: read-write}
+      LPB: {description: Loop Back Mode, bitOffset: 12, bitWidth: 1, access: read-write}
+      CLKSRC: {description: CAN Engine Clock Source, bitOffset: 13, bitWidth: 1, access: read-write}
+      ERRMSK: {description: Error Mask, bitOffset: 14, bitWidth: 1, access: read-write}
+      BOFFMSK: {description: Bus Off Mask, bitOffset: 15, bitWidth: 1, access: read-write}
+      PSEG2: {description: Phase Segment 2, bitOffset: 16, bitWidth: 3, access: read-write}
+      PSEG1: {description: Phase Segment 1, bitOffset: 19, bitWidth: 3, access: read-write}
+      RJW: {description: Resync Jump Width, bitOffset: 22, bitWidth: 2, access: read-write}
+      PRESDIV: {description: Prescaler Division Factor, bitOffset: 24, bitWidth: 8, access: read-write}
+  TIMER:
+    description: Free Running Timer
+    addressOffset: 0x8
+    resetValue: 0x0
+    resetMask: 0xffffffff
+    fields:
+      TIMER: {description: Timer value, bitOffset: 0, bitWidth: 16, access: read-write}
+  RXMGMASK:
+    description: Rx Mailboxes Global Mask Register
+    addressOffset: 0x10
+    resetValue: 0xffffffff
+    resetMask: 0xffffffff
+    fields:
+      MG: {description: Rx Mailboxes Global Mask Bits, bitOffset: 0, bitWidth: 32, access: read-write}
+  RX14MASK:
+    description: Rx 14 Mask Register
+    addressOffset: 0x14
+    resetValue: 0xffffffff
+    resetMask: 0xffffffff
+    fields:
+      RX14M: {description: Rx Buffer 14 Mask Bits, bitOffset: 0, bitWidth: 32, access: read-write}
+  RX15MASK:
+    description: Rx 15 Mask Register
+    addressOffset: 0x18
+    resetValue: 0xffffffff
+    resetMask: 0xffffffff
+    fields:
+      RX15M: {description: Rx Buffer 15 Mask Bits, bitOffset: 0, bitWidth: 32, access: read-write}
+  ESR1:
+    description: Error and Status 1 Register
+    addressOffset: 0x20
+    resetValue: 0x0
+    resetMask: 0xffffffff
+    fields:
+      WAKINT: {description: Wake-Up Interrupt, bitOffset: 0, bitWidth: 1, access: read-write}
+      ERRINT: {description: Error Interrupt, bitOffset: 1, bitWidth: 1, access: read-write}
+      BOFFINT: {description: "'Bus Off' Interrupt", bitOffset: 2, bitWidth: 1, access: read-write}
+      RX: {description: FlexCAN in Reception, bitOffset: 3, bitWidth: 1, access: read-only}
+      FLTCONF: {description: Fault Confinement State, bitOffset: 4, bitWidth: 2, access: read-only}
+      TX: {description: FlexCAN in Transmission, bitOffset: 6, bitWidth: 1, access: read-only}
+      IDLE: {description: no description available, bitOffset: 7, bitWidth: 1, access: read-only}
+      RXWRN: {description: Rx Error Warning, bitOffset: 8, bitWidth: 1, access: read-only}
+      TXWRN: {description: TX Error Warning, bitOffset: 9, bitWidth: 1, access: read-only}
+      STFERR: {description: Stuffing Error, bitOffset: 10, bitWidth: 1, access: read-only}
+      FRMERR: {description: Form Error, bitOffset: 11, bitWidth: 1, access: read-only}
+      CRCERR: {description: Cyclic Redundancy Check Error, bitOffset: 12, bitWidth: 1, access: read-only}
+      ACKERR: {description: Acknowledge Error, bitOffset: 13, bitWidth: 1, access: read-only}
+      BIT0ERR: {description: Bit0 Error, bitOffset: 14, bitWidth: 1, access: read-only}
+      BIT1ERR: {description: Bit1 Error, bitOffset: 15, bitWidth: 1, access: read-only}
+      RWRNINT: {description: Rx Warning Interrupt Flag, bitOffset: 16, bitWidth: 1, access: read-write}
+      TWRNINT: {description: Tx Warning Interrupt Flag, bitOffset: 17, bitWidth: 1, access: read-write}
+      SYNCH: {description: CAN Synchronization Status, bitOffset: 18, bitWidth: 1, access: read-only}
+  IMASK2:
+    description: Interrupt Masks 2 Register
+    addressOffset: 0x24
+    resetValue: 0x0
+    resetMask: 0xffffffff
+    fields:
+      BUFHM: {description: Buffer MBi Mask, bitOffset: 0, bitWidth: 32, access: read-write}
+  IMASK1:
+    description: Interrupt Masks 1 Register
+    addressOffset: 0x28
+    resetValue: 0x0
+    resetMask: 0xffffffff
+    fields:
+      BUFLM: {description: Buffer MBi Mask, bitOffset: 0, bitWidth: 32, access: read-write}
+  IFLAG2:
+    description: Interrupt Flags 2 Register
+    addressOffset: 0x2c
+    resetValue: 0x0
+    resetMask: 0xffffffff
+    fields:
+      BUFHI: {description: Buffer MBi Interrupt, bitOffset: 0, bitWidth: 32, access: read-write}
+  IFLAG1:
+    description: Interrupt Flags 1 Register
+    addressOffset: 0x30
+    resetValue: 0x0
+    resetMask: 0xffffffff
+    fields:
+      BUF4TO0I: {description: "Buffer MBi Interrupt or \"reserved\"", bitOffset: 0, bitWidth: 5, access: read-write}
+      BUF5I: {description: "Buffer MB5 Interrupt or \"Frames available in Rx FIFO\"", bitOffset: 5, bitWidth: 1, access: read-write}
+      BUF6I: {description: "Buffer MB6 Interrupt or \"Rx FIFO Warning\"", bitOffset: 6, bitWidth: 1, access: read-write}
+      BUF7I: {description: "Buffer MB7 Interrupt or \"Rx FIFO Overflow\"", bitOffset: 7, bitWidth: 1, access: read-write}
+      BUF31TO8I: {description: Buffer MBi Interrupt, bitOffset: 8, bitWidth: 24, access: read-write}
+  CTRL2:
+    description: Control 2 Register
+    addressOffset: 0x34
+    resetValue: 0xb00000
+    resetMask: 0xffffffff
+    fields:
+      EACEN: {description: Entire Frame Arbitration Field Comparison Enable for Rx Mailboxes, bitOffset: 16, bitWidth: 1, access: read-write}
+      RRS: {description: Remote Request Storing, bitOffset: 17, bitWidth: 1, access: read-write}
+      MRP: {description: Mailboxes Reception Priority, bitOffset: 18, bitWidth: 1, access: read-write}
+      TASD: {description: Tx Arbitration Start Delay, bitOffset: 19, bitWidth: 5, access: read-write}
+      RFFN: {description: Number of Rx FIFO Filters, bitOffset: 24, bitWidth: 4, access: read-write}
+      WRMFRZ: {description: Write-Access to Memory in Freeze mode, bitOffset: 28, bitWidth: 1, access: read-write}
+  ESR2:
+    description: Error and Status 2 Register
+    addressOffset: 0x38
+    access: read-only
+    resetValue: 0x0
+    resetMask: 0xffffffff
+    fields:
+      IMB: {description: Inactive Mailbox, bitOffset: 13, bitWidth: 1, access: read-only}
+      VPS: {description: Valid Priority Status, bitOffset: 14, bitWidth: 1, access: read-only}
+      LPTM: {description: Lowest Priority Tx Mailbox, bitOffset: 16, bitWidth: 7, access: read-only}
+  RXFGMASK:
+    description: Rx FIFO Global Mask Register
+    addressOffset: 0x48
+    resetValue: 0xffffffff
+    resetMask: 0xffffffff
+    fields:
+      FGM: {description: Rx FIFO Global Mask Bits, bitOffset: 0, bitWidth: 32, access: read-write}
+  RXIMR%s:
+    dim: 16
+    dimIncrement: 0x4
+    dimIndex: "0-15"
+    description: Rx Individual Mask Registers
+    addressOffset: 0x880
+    resetValue: 0x0
+    resetMask: 0x0
+    fields:
+      MI: {description: Individual Mask Bits, bitOffset: 0, bitWidth: 32, access: read-write}
+MCR:
+  IDAM:
+    V00: [0, "Format A: One full ID (standard and extended) per ID Filter Table element."]
+    V01: [1, "Format B: Two full standard IDs or two partial 14-bit (standard and extended) IDs per ID Filter Table element."]
+    V10: [2, "Format C: Four partial 8-bit Standard IDs per ID Filter Table element."]
+    V11: [3, "Format D: All frames rejected."]
+  AEN:
+    V0: [0, Abort disabled]
+    V1: [1, Abort enabled]
+  LPRIOEN:
+    V0: [0, Local Priority disabled]
+    V1: [1, Local Priority enabled]
+  IRMQ:
+    V0: [0, "Individual Rx masking and queue feature are disabled. For backward compatibility, the reading of C/S word locks the MB even if it is EMPTY."]
+    V1: [1, Individual Rx masking and queue feature are enabled.]
+  SRXDIS:
+    V0: [0, Self reception enabled]
+    V1: [1, Self reception disabled]
+  LPMACK:
+    V0: [0, FlexCAN is not in a low power mode.]
+    V1: [1, FlexCAN is in a low power mode.]
+  WRNEN:
+    V0: [0, "TWRNINT and RWRNINT bits are zero, independent of the values in the error counters."]
+    V1: [1, TWRNINT and RWRNINT bits are set when the respective error counter transitions from less than 96 to greater than or equal to 96.]
+  SLFWAK:
+    V0: [0, FlexCAN Self Wake Up feature is disabled.]
+    V1: [1, FlexCAN Self Wake Up feature is enabled.]
+  SUPV:
+    V0: [0, FlexCAN is in User Mode. Affected registers allow both Supervisor and Unrestricted accesses.]
+    V1: [1, FlexCAN is in Supervisor Mode. Affected registers allow only Supervisor access. Unrestricted access behaves as though the access was done to an unimplemented register location.]
+  FRZACK:
+    V0: [0, "FlexCAN not in Freeze Mode, prescaler running"]
+    V1: [1, "FlexCAN in Freeze Mode, prescaler stopped"]
+  SOFTRST:
+    V0: [0, No reset request]
+    V1: [1, Resets the registers affected by soft reset.]
+  WAKMSK:
+    V0: [0, Wake Up Interrupt is disabled.]
+    V1: [1, Wake Up Interrupt is enabled.]
+  NOTRDY:
+    V0: [0, "FlexCAN module is either in Normal Mode, Listen-Only Mode or Loop-Back Mode."]
+    V1: [1, "FlexCAN module is either in Disable Mode, Stop Mode or Freeze Mode."]
+  HALT:
+    V0: [0, No Freeze Mode request.]
+    V1: [1, Enters Freeze Mode if the FRZ bit is asserted.]
+  RFEN:
+    V0: [0, Rx FIFO not enabled]
+    V1: [1, Rx FIFO enabled]
+  FRZ:
+    V0: [0, Not enabled to enter Freeze Mode]
+    V1: [1, Enabled to enter Freeze Mode]
+  MDIS:
+    V0: [0, Enable the FlexCAN module.]
+    V1: [1, Disable the FlexCAN module.]
+CTRL1:
+  LOM:
+    V0: [0, Listen-Only Mode is deactivated.]
+    V1: [1, FlexCAN module operates in Listen-Only Mode.]
+  LBUF:
+    V0: [0, Buffer with highest priority is transmitted first.]
+    V1: [1, Lowest number buffer is transmitted first.]
+  TSYN:
+    V0: [0, Timer Sync feature disabled]
+    V1: [1, Timer Sync feature enabled]
+  BOFFREC:
+    V0: [0, "Automatic recovering from Bus Off state enabled, according to CAN Spec 2.0 part B"]
+    V1: [1, Automatic recovering from Bus Off state disabled]
+  SMP:
+    V0: [0, Just one sample is used to determine the bit value.]
+    V1: [1, "Three samples are used to determine the value of the received bit: the regular one (sample point) and 2 preceding samples; a majority rule is used."]
+  RWRNMSK:
+    V0: [0, Rx Warning Interrupt disabled]
+    V1: [1, Rx Warning Interrupt enabled]
+  TWRNMSK:
+    V0: [0, Tx Warning Interrupt disabled]
+    V1: [1, Tx Warning Interrupt enabled]
+  LPB:
+    V0: [0, Loop Back disabled]
+    V1: [1, Loop Back enabled]
+  CLKSRC:
+    V0: [0, "The CAN engine clock source is the oscillator clock. Under this condition, the oscillator clock frequency must be lower than the bus clock."]
+    V1: [1, The CAN engine clock source is the peripheral clock.]
+  ERRMSK:
+    V0: [0, Error interrupt disabled]
+    V1: [1, Error interrupt enabled]
+  BOFFMSK:
+    V0: [0, Bus Off interrupt disabled]
+    V1: [1, Bus Off interrupt enabled]
+RXMGMASK:
+  MG:
+    V0: [0, "The corresponding bit in the filter is \"don't care.\""]
+    V1: [1, The corresponding bit in the filter is checked.]
+RX14MASK:
+  RX14M:
+    V0: [0, "The corresponding bit in the filter is \"don't care.\""]
+    V1: [1, The corresponding bit in the filter is checked.]
+RX15MASK:
+  RX15M:
+    V0: [0, "The corresponding bit in the filter is \"don't care.\""]
+    V1: [1, The corresponding bit in the filter is checked.]
+ESR1:
+  WAKINT:
+    V0: [0, No such occurrence]
+    V1: [1, Indicates a recessive to dominant transition was received on the CAN bus]
+  ERRINT:
+    V0: [0, No such occurrence]
+    V1: [1, Indicates setting of any Error Bit in the Error and Status Register]
+  BOFFINT:
+    V0: [0, No such occurrence]
+    V1: [1, "FlexCAN module entered 'Bus Off' state"]
+  RX:
+    V0: [0, FlexCAN is not receiving a message.]
+    V1: [1, FlexCAN is receiving a message.]
+  FLTCONF:
+    V00: [0, Error Active]
+    V01: [1, Error Passive]
+    V1x: [2, Bus Off]
+  TX:
+    V0: [0, FlexCAN is not transmitting a message.]
+    V1: [1, FlexCAN is transmitting a message.]
+  IDLE:
+    V0: [0, No such occurrence]
+    V1: [1, CAN bus is now IDLE.]
+  RXWRN:
+    V0: [0, No such occurrence]
+    V1: [1, RXERRCNT is greater than or equal to 96.]
+  TXWRN:
+    V0: [0, No such occurrence]
+    V1: [1, TXERRCNT is greater than or equal to 96.]
+  STFERR:
+    V0: [0, No such occurrence]
+    V1: [1, A Stuffing Error occurred since last read of this register.]
+  FRMERR:
+    V0: [0, No such occurrence]
+    V1: [1, A Form Error occurred since last read of this register.]
+  CRCERR:
+    V0: [0, No such occurrence]
+    V1: [1, A CRC error occurred since last read of this register.]
+  ACKERR:
+    V0: [0, No such occurrence]
+    V1: [1, An ACK error occurred since last read of this register.]
+  BIT0ERR:
+    V0: [0, No such occurrence]
+    V1: [1, At least one bit sent as dominant is received as recessive.]
+  BIT1ERR:
+    V0: [0, No such occurrence]
+    V1: [1, At least one bit sent as recessive is received as dominant.]
+  RWRNINT:
+    V0: [0, No such occurrence]
+    V1: [1, The Rx error counter transitioned from less than 96 to greater than or equal to 96.]
+  TWRNINT:
+    V0: [0, No such occurrence]
+    V1: [1, The Tx error counter transitioned from less than 96 to greater than or equal to 96.]
+  SYNCH:
+    V0: [0, FlexCAN is not synchronized to the CAN bus.]
+    V1: [1, FlexCAN is synchronized to the CAN bus.]
+IMASK2:
+  BUFHM:
+    V0: [0, The corresponding buffer Interrupt is disabled.]
+    V1: [1, The corresponding buffer Interrupt is enabled.]
+IMASK1:
+  BUFLM:
+    V0: [0, The corresponding buffer Interrupt is disabled.]
+    V1: [1, The corresponding buffer Interrupt is enabled.]
+IFLAG2:
+  BUFHI:
+    V0: [0, The corresponding buffer has no occurrence of successfully completed transmission or reception.]
+    V1: [1, The corresponding buffer has successfully completed transmission or reception.]
+IFLAG1:
+  BUF4TO0I:
+    V0: [0, "The corresponding buffer has no occurrence of successfully completed transmission or reception (when MCR[RFEN]=0)."]
+    V1: [1, "The corresponding buffer has successfully completed transmission or reception (when MCR[RFEN]=0)."]
+  BUF5I:
+    V0: [0, "No occurrence of MB5 completing transmission/reception (when MCR[RFEN]=0) or of frame(s) available in the Rx FIFO (when MCR[RFEN]=1)"]
+    V1: [1, "MB5 completed transmission/reception (when MCR[RFEN]=0) or frame(s) available in the Rx FIFO (when MCR[RFEN]=1)"]
+  BUF6I:
+    V0: [0, "No occurrence of MB6 completing transmission/reception (when MCR[RFEN]=0) or of Rx FIFO almost full (when MCR[RFEN]=1)"]
+    V1: [1, "MB6 completed transmission/reception (when MCR[RFEN]=0) or Rx FIFO almost full (when MCR[RFEN]=1)"]
+  BUF7I:
+    V0: [0, "No occurrence of MB7 completing transmission/reception (when MCR[RFEN]=0) or of Rx FIFO overflow (when MCR[RFEN]=1)"]
+    V1: [1, "MB7 completed transmission/reception (when MCR[RFEN]=0) or Rx FIFO overflow (when MCR[RFEN]=1)"]
+  BUF31TO8I:
+    V0: [0, The corresponding buffer has no occurrence of successfully completed transmission or reception.]
+    V1: [1, The corresponding buffer has successfully completed transmission or reception.]
+CTRL2:
+  EACEN:
+    V0: [0, "Rx Mailbox filter's IDE bit is always compared and RTR is never compared despite mask bits."]
+    V1: [1, "Enables the comparison of both Rx Mailbox filter's IDE and RTR bit with their corresponding bits within the incoming frame. Mask bits do apply."]
+  RRS:
+    V0: [0, Remote Response Frame is generated.]
+    V1: [1, Remote Request Frame is stored.]
+  MRP:
+    V0: [0, Matching starts from Rx FIFO and continues on Mailboxes.]
+    V1: [1, Matching starts from Mailboxes and continues on Rx FIFO.]
+  WRMFRZ:
+    V0: [0, Maintain the write access restrictions.]
+    V1: [1, Enable unrestricted write access to FlexCAN memory.]
+ESR2:
+  IMB:
+    V0: [0, "If ESR2[VPS] is asserted, the ESR2[LPTM] is not an inactive Mailbox."]
+    V1: [1, "If ESR2[VPS] is asserted, there is at least one inactive Mailbox. LPTM content is the number of the first one."]
+  VPS:
+    V0: [0, Contents of IMB and LPTM are invalid.]
+    V1: [1, Contents of IMB and LPTM are valid.]
+RXFGMASK:
+  FGM:
+    V0: [0, "The corresponding bit in the filter is \"don't care.\""]
+    V1: [1, The corresponding bit in the filter is checked.]
+RXIMR%s:
+  MI:
+    V0: [0, "The corresponding bit in the filter is \"don't care.\""]
+    V1: [1, The corresponding bit in the filter is checked.]

@@ -1,0 +1,190 @@
+# SPDX-License-Identifier: BSD-3-Clause
+# Made by tools/import_svd.py. Do not edit: corrections go into patches/.
+_add:
+  MCR:
+    description: DSPI Module Configuration Register
+    addressOffset: 0x0
+    resetValue: 0x4001
+    resetMask: 0xffffffff
+    fields:
+      HALT: {description: Halt, bitOffset: 0, bitWidth: 1, access: read-write}
+      SMPL_PT: {description: Sample Point, bitOffset: 8, bitWidth: 2, access: read-write}
+      CLR_RXF: {description: no description available, bitOffset: 10, bitWidth: 1, access: write-only}
+      CLR_TXF: {description: Clear TX FIFO, bitOffset: 11, bitWidth: 1, access: write-only}
+      DIS_RXF: {description: Disable Receive FIFO, bitOffset: 12, bitWidth: 1, access: read-write}
+      DIS_TXF: {description: Disable Transmit FIFO, bitOffset: 13, bitWidth: 1, access: read-write}
+      MDIS: {description: Module Disable, bitOffset: 14, bitWidth: 1, access: read-write}
+      DOZE: {description: Doze Enable, bitOffset: 15, bitWidth: 1, access: read-write}
+      PCSIS: {description: Peripheral Chip Select x Inactive State, bitOffset: 16, bitWidth: 6, access: read-write}
+      ROOE: {description: Receive FIFO Overflow Overwrite Enable, bitOffset: 24, bitWidth: 1, access: read-write}
+      PCSSE: {description: Peripheral Chip Select Strobe Enable, bitOffset: 25, bitWidth: 1, access: read-write}
+      MTFE: {description: Modified Timing Format Enable, bitOffset: 26, bitWidth: 1, access: read-write}
+      FRZ: {description: Freeze, bitOffset: 27, bitWidth: 1, access: read-write}
+      DCONF: {description: DSPI Configuration, bitOffset: 28, bitWidth: 2, access: read-write}
+      CONT_SCKE: {description: Continuous SCK Enable, bitOffset: 30, bitWidth: 1, access: read-write}
+      MSTR: {description: Master/Slave Mode Select, bitOffset: 31, bitWidth: 1, access: read-write}
+  TCR:
+    description: DSPI Transfer Count Register
+    addressOffset: 0x8
+    resetValue: 0x0
+    resetMask: 0xffffffff
+    fields:
+      SPI_TCNT: {description: SPI Transfer Counter, bitOffset: 16, bitWidth: 16, access: read-write}
+  SR:
+    description: DSPI Status Register
+    addressOffset: 0x2c
+    resetValue: 0x2000000
+    resetMask: 0xffffffff
+    fields:
+      POPNXTPTR: {description: Pop Next Pointer, bitOffset: 0, bitWidth: 4, access: read-only}
+      RXCTR: {description: RX FIFO Counter, bitOffset: 4, bitWidth: 4, access: read-only}
+      TXNXTPTR: {description: Transmit Next Pointer, bitOffset: 8, bitWidth: 4, access: read-only}
+      TXCTR: {description: TX FIFO Counter, bitOffset: 12, bitWidth: 4, access: read-only}
+      RFDF: {description: Receive FIFO Drain Flag, bitOffset: 17, bitWidth: 1, access: read-write}
+      RFOF: {description: Receive FIFO Overflow Flag, bitOffset: 19, bitWidth: 1, access: read-write}
+      TFFF: {description: Transmit FIFO Fill Flag, bitOffset: 25, bitWidth: 1, access: read-write}
+      TFUF: {description: Transmit FIFO Underflow Flag, bitOffset: 27, bitWidth: 1, access: read-write}
+      EOQF: {description: End of Queue Flag, bitOffset: 28, bitWidth: 1, access: read-write}
+      TXRXS: {description: TX and RX Status, bitOffset: 30, bitWidth: 1, access: read-write}
+      TCF: {description: Transfer Complete Flag, bitOffset: 31, bitWidth: 1, access: read-write}
+  RSER:
+    description: DSPI DMA/Interrupt Request Select and Enable Register
+    addressOffset: 0x30
+    resetValue: 0x0
+    resetMask: 0xffffffff
+    fields:
+      RFDF_DIRS: {description: Receive FIFO Drain DMA or Interrupt Request Select., bitOffset: 16, bitWidth: 1, access: read-write}
+      RFDF_RE: {description: Receive FIFO Drain Request Enable, bitOffset: 17, bitWidth: 1, access: read-write}
+      RFOF_RE: {description: Receive FIFO Overflow Request Enable, bitOffset: 19, bitWidth: 1, access: read-write}
+      TFFF_DIRS: {description: Transmit FIFO Fill DMA or Interrupt Request Select, bitOffset: 24, bitWidth: 1, access: read-write}
+      TFFF_RE: {description: Transmit FIFO Fill Request Enable, bitOffset: 25, bitWidth: 1, access: read-write}
+      TFUF_RE: {description: Transmit FIFO Underflow Request Enable, bitOffset: 27, bitWidth: 1, access: read-write}
+      EOQF_RE: {description: DSPI Finished Request Enable, bitOffset: 28, bitWidth: 1, access: read-write}
+      TCF_RE: {description: Transmission Complete Request Enable, bitOffset: 31, bitWidth: 1, access: read-write}
+  POPR:
+    description: DSPI POP RX FIFO Register
+    addressOffset: 0x38
+    access: read-only
+    resetValue: 0x0
+    resetMask: 0xffffffff
+    fields:
+      RXDATA: {description: Received Data, bitOffset: 0, bitWidth: 32, access: read-only}
+  TXFR%s:
+    dim: 4
+    dimIncrement: 0x4
+    dimIndex: "0-3"
+    description: DSPI Transmit FIFO Registers
+    addressOffset: 0x3c
+    access: read-only
+    resetValue: 0x0
+    resetMask: 0xffffffff
+    fields:
+      TXDATA: {description: Transmit Data, bitOffset: 0, bitWidth: 16, access: read-only}
+      TXCMD_TXDATA: {description: Transmit Command or Transmit Data, bitOffset: 16, bitWidth: 16, access: read-only}
+  RXFR%s:
+    dim: 4
+    dimIncrement: 0x4
+    dimIndex: "0-3"
+    description: DSPI Receive FIFO Registers
+    addressOffset: 0x7c
+    access: read-only
+    resetValue: 0x0
+    resetMask: 0xffffffff
+    fields:
+      RXDATA: {description: Receive Data, bitOffset: 0, bitWidth: 32, access: read-only}
+MCR:
+  HALT:
+    V0: [0, Start transfers.]
+    V1: [1, Stop transfers.]
+  SMPL_PT:
+    V00: [0, "0 system clocks between SCK edge and SIN sample"]
+    V01: [1, "1 system clock between SCK edge and SIN sample"]
+    V10: [2, "2 system clocks between SCK edge and SIN sample"]
+  CLR_RXF:
+    V0: [0, Do not clear the Rx FIFO counter.]
+    V1: [1, Clear the Rx FIFO counter.]
+  CLR_TXF:
+    V0: [0, Do not clear the Tx FIFO counter.]
+    V1: [1, Clear the Tx FIFO counter.]
+  DIS_RXF:
+    V0: [0, Rx FIFO is enabled.]
+    V1: [1, Rx FIFO is disabled.]
+  DIS_TXF:
+    V0: [0, Tx FIFO is enabled.]
+    V1: [1, Tx FIFO is disabled.]
+  MDIS:
+    V0: [0, Enable DSPI clocks.]
+    V1: [1, Allow external logic to disable DSPI clocks.]
+  DOZE:
+    V0: [0, Doze mode has no effect on DSPI.]
+    V1: [1, Doze mode disables DSPI.]
+  PCSIS:
+    V0: [0, The inactive state of PCSx is low.]
+    V1: [1, The inactive state of PCSx is high.]
+  ROOE:
+    V0: [0, Incoming data is ignored.]
+    V1: [1, Incoming data is shifted into the shift register.]
+  PCSSE:
+    V0: [0, "PCS[5]/PCSS is used as the Peripheral Chip Select[5] signal."]
+    V1: [1, "PCS[5]/PCSS is used as an active-low PCS Strobe signal."]
+  MTFE:
+    V0: [0, Modified SPI transfer format disabled.]
+    V1: [1, Modified SPI transfer format enabled.]
+  FRZ:
+    V0: [0, Do not halt serial transfers in debug mode.]
+    V1: [1, Halt serial transfers in debug mode.]
+  DCONF:
+    V00: [0, SPI]
+  CONT_SCKE:
+    V0: [0, Continuous SCK disabled.]
+    V1: [1, Continuous SCK enabled.]
+  MSTR:
+    V0: [0, DSPI is in slave mode.]
+    V1: [1, DSPI is in master mode.]
+SR:
+  RFDF:
+    V0: [0, Rx FIFO is empty.]
+    V1: [1, Rx FIFO is not empty.]
+  RFOF:
+    V0: [0, No Rx FIFO overflow.]
+    V1: [1, Rx FIFO overflow has occurred.]
+  TFFF:
+    V0: [0, Tx FIFO is full.]
+    V1: [1, Tx FIFO is not full.]
+  TFUF:
+    V0: [0, No Tx FIFO underflow.]
+    V1: [1, Tx FIFO underflow has occurred.]
+  EOQF:
+    V0: [0, EOQ is not set in the executing command.]
+    V1: [1, EOQ is set in the executing SPI command.]
+  TXRXS:
+    V0: [0, Transmit and receive operations are disabled (DSPI is in stopped state).]
+    V1: [1, Transmit and receive operations are enabled (DSPI is in running state).]
+  TCF:
+    V0: [0, Transfer not complete.]
+    V1: [1, Transfer complete.]
+RSER:
+  RFDF_DIRS:
+    V0: [0, Interrupt request.]
+    V1: [1, DMA request.]
+  RFDF_RE:
+    V0: [0, RFDF interrupt or DMA requests are disabled]
+    V1: [1, RFDF interrupt or DMA requests are enabled]
+  RFOF_RE:
+    V0: [0, RFOF interrupt requests are disabled.]
+    V1: [1, RFOF interrupt requests are enabled.]
+  TFFF_DIRS:
+    V0: [0, TFFF flag generates interrupt requests.]
+    V1: [1, TFFF flag generates DMA requests.]
+  TFFF_RE:
+    V0: [0, TFFF interrupts or DMA requests are disabled.]
+    V1: [1, TFFF interrupts or DMA requests are enabled.]
+  TFUF_RE:
+    V0: [0, TFUF interrupt requests are disabled.]
+    V1: [1, TFUF interrupt requests are enabled.]
+  EOQF_RE:
+    V0: [0, EOQF interrupt requests are disabled.]
+    V1: [1, EOQF interrupt requests are enabled.]
+  TCF_RE:
+    V0: [0, TCF interrupt requests are disabled.]
+    V1: [1, TCF interrupt requests are enabled.]

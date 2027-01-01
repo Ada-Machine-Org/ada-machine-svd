@@ -1,0 +1,585 @@
+# SPDX-License-Identifier: BSD-3-Clause
+# Made by tools/import_svd.py. Do not edit: corrections go into patches/.
+_add:
+  EIR:
+    description: Interrupt Event Register
+    addressOffset: 0x4
+    resetValue: 0x0
+    resetMask: 0xffffffff
+    fields:
+      TS_TIMER: {description: Timestamp Timer, bitOffset: 15, bitWidth: 1, access: read-write, modifiedWriteValues: oneToClear}
+      TS_AVAIL: {description: Transmit Timestamp Available, bitOffset: 16, bitWidth: 1, access: read-write, modifiedWriteValues: oneToClear}
+      WAKEUP: {description: Node Wakeup Request Indication, bitOffset: 17, bitWidth: 1, access: read-write, modifiedWriteValues: oneToClear}
+      PLR: {description: Payload Receive Error, bitOffset: 18, bitWidth: 1, access: read-write, modifiedWriteValues: oneToClear}
+      UN: {description: Transmit FIFO Underrun, bitOffset: 19, bitWidth: 1, access: read-write, modifiedWriteValues: oneToClear}
+      RL: {description: Collision Retry Limit, bitOffset: 20, bitWidth: 1, access: read-write, modifiedWriteValues: oneToClear}
+      LC: {description: Late Collision, bitOffset: 21, bitWidth: 1, access: read-write, modifiedWriteValues: oneToClear}
+      EBERR: {description: Ethernet Bus Error, bitOffset: 22, bitWidth: 1, access: read-write, modifiedWriteValues: oneToClear}
+      MII: {description: MII Interrupt., bitOffset: 23, bitWidth: 1, access: read-write, modifiedWriteValues: oneToClear}
+      RXB: {description: Receive Buffer Interrupt, bitOffset: 24, bitWidth: 1, access: read-write, modifiedWriteValues: oneToClear}
+      RXF: {description: Receive Frame Interrupt, bitOffset: 25, bitWidth: 1, access: read-write, modifiedWriteValues: oneToClear}
+      TXB: {description: Transmit Buffer Interrupt, bitOffset: 26, bitWidth: 1, access: read-write, modifiedWriteValues: oneToClear}
+      TXF: {description: Transmit Frame Interrupt, bitOffset: 27, bitWidth: 1, access: read-write, modifiedWriteValues: oneToClear}
+      GRA: {description: Graceful Stop Complete, bitOffset: 28, bitWidth: 1, access: read-write, modifiedWriteValues: oneToClear}
+      BABT: {description: Babbling Transmit Error, bitOffset: 29, bitWidth: 1, access: read-write, modifiedWriteValues: oneToClear}
+      BABR: {description: Babbling Receive Error, bitOffset: 30, bitWidth: 1, access: read-write, modifiedWriteValues: oneToClear}
+  EIMR:
+    description: Interrupt Mask Register
+    addressOffset: 0x8
+    resetValue: 0x0
+    resetMask: 0xffffffff
+    fields:
+      TS_TIMER: {description: TS_TIMER Interrupt Mask, bitOffset: 15, bitWidth: 1, access: read-write}
+      TS_AVAIL: {description: TS_AVAIL Interrupt Mask, bitOffset: 16, bitWidth: 1, access: read-write}
+      WAKEUP: {description: WAKEUP Interrupt Mask, bitOffset: 17, bitWidth: 1, access: read-write}
+      PLR: {description: PLR Interrupt Mask, bitOffset: 18, bitWidth: 1, access: read-write}
+      UN: {description: UN Interrupt Mask, bitOffset: 19, bitWidth: 1, access: read-write}
+      RL: {description: RL Interrupt Mask, bitOffset: 20, bitWidth: 1, access: read-write}
+      LC: {description: LC Interrupt Mask, bitOffset: 21, bitWidth: 1, access: read-write}
+      EBERR: {description: EBERR Interrupt Mask, bitOffset: 22, bitWidth: 1, access: read-write}
+      MII: {description: MII Interrupt Mask, bitOffset: 23, bitWidth: 1, access: read-write}
+      RXB: {description: RXB Interrupt Mask, bitOffset: 24, bitWidth: 1, access: read-write}
+      RXF: {description: RXF Interrupt Mask, bitOffset: 25, bitWidth: 1, access: read-write}
+      TXB: {description: TXB Interrupt Mask, bitOffset: 26, bitWidth: 1, access: read-write}
+      TXF: {description: TXF Interrupt Mask, bitOffset: 27, bitWidth: 1, access: read-write}
+      GRA: {description: GRA Interrupt Mask, bitOffset: 28, bitWidth: 1, access: read-write}
+      BABT: {description: BABT Interrupt Mask, bitOffset: 29, bitWidth: 1, access: read-write}
+      BABR: {description: BABR Interrupt Mask, bitOffset: 30, bitWidth: 1, access: read-write}
+  RDAR:
+    description: "Receive Descriptor Active Register - Ring 0"
+    addressOffset: 0x10
+    resetValue: 0x0
+    resetMask: 0xffffffff
+    fields:
+      RDAR: {description: Receive Descriptor Active, bitOffset: 24, bitWidth: 1, access: read-write}
+  TDAR:
+    description: "Transmit Descriptor Active Register - Ring 0"
+    addressOffset: 0x14
+    resetValue: 0x0
+    resetMask: 0xffffffff
+    fields:
+      TDAR: {description: Transmit Descriptor Active, bitOffset: 24, bitWidth: 1, access: read-write}
+  ECR:
+    description: Ethernet Control Register
+    addressOffset: 0x24
+    resetValue: 0x70000000
+    resetMask: 0xffffffff
+    fields:
+      RESET: {description: Ethernet MAC Reset, bitOffset: 0, bitWidth: 1, access: read-write}
+      ETHEREN: {description: Ethernet Enable, bitOffset: 1, bitWidth: 1, access: read-write}
+      MAGICEN: {description: Magic Packet Detection Enable, bitOffset: 2, bitWidth: 1, access: read-write}
+      SLEEP: {description: Sleep Mode Enable, bitOffset: 3, bitWidth: 1, access: read-write}
+      EN1588: {description: EN1588 Enable, bitOffset: 4, bitWidth: 1, access: read-write}
+      DBGEN: {description: Debug Enable, bitOffset: 6, bitWidth: 1, access: read-write}
+      DBSWP: {description: Descriptor Byte Swapping Enable, bitOffset: 8, bitWidth: 1, access: read-write}
+  MSCR:
+    description: MII Speed Control Register
+    addressOffset: 0x44
+    resetValue: 0x0
+    resetMask: 0xffffffff
+    fields:
+      MII_SPEED: {description: MII Speed, bitOffset: 1, bitWidth: 6, access: read-write}
+      DIS_PRE: {description: Disable Preamble, bitOffset: 7, bitWidth: 1, access: read-write}
+      HOLDTIME: {description: Hold time On MDIO Output, bitOffset: 8, bitWidth: 3, access: read-write}
+  MIBC:
+    description: MIB Control Register
+    addressOffset: 0x64
+    resetValue: 0xc0000000
+    resetMask: 0xffffffff
+    fields:
+      MIB_CLEAR: {description: MIB Clear, bitOffset: 29, bitWidth: 1, access: read-write}
+      MIB_IDLE: {description: MIB Idle, bitOffset: 30, bitWidth: 1, access: read-only}
+      MIB_DIS: {description: Disable MIB Logic, bitOffset: 31, bitWidth: 1, access: read-write}
+  RCR:
+    description: Receive Control Register
+    addressOffset: 0x84
+    resetValue: 0x5ee0001
+    resetMask: 0xffffffff
+    fields:
+      LOOP: {description: Internal Loopback, bitOffset: 0, bitWidth: 1, access: read-write}
+      DRT: {description: Disable Receive On Transmit, bitOffset: 1, bitWidth: 1, access: read-write}
+      MII_MODE: {description: Media Independent Interface Mode, bitOffset: 2, bitWidth: 1, access: read-write}
+      PROM: {description: Promiscuous Mode, bitOffset: 3, bitWidth: 1, access: read-write}
+      BC_REJ: {description: Broadcast Frame Reject, bitOffset: 4, bitWidth: 1, access: read-write}
+      FCE: {description: Flow Control Enable, bitOffset: 5, bitWidth: 1, access: read-write}
+      RMII_MODE: {description: RMII Mode Enable, bitOffset: 8, bitWidth: 1, access: read-write}
+      RMII_10T: {description: "Enables 10-Mbit/s mode of the RMII .", bitOffset: 9, bitWidth: 1, access: read-write}
+      PADEN: {description: Enable Frame Padding Remove On Receive, bitOffset: 12, bitWidth: 1, access: read-write}
+      PAUFWD: {description: Terminate/Forward Pause Frames, bitOffset: 13, bitWidth: 1, access: read-write}
+      CRCFWD: {description: Terminate/Forward Received CRC, bitOffset: 14, bitWidth: 1, access: read-write}
+      CFEN: {description: MAC Control Frame Enable, bitOffset: 15, bitWidth: 1, access: read-write}
+      MAX_FL: {description: Maximum Frame Length, bitOffset: 16, bitWidth: 14, access: read-write}
+      NLC: {description: Payload Length Check Disable, bitOffset: 30, bitWidth: 1, access: read-write}
+      GRS: {description: Graceful Receive Stopped, bitOffset: 31, bitWidth: 1, access: read-only}
+  TCR:
+    description: Transmit Control Register
+    addressOffset: 0xc4
+    resetValue: 0x0
+    resetMask: 0xffffffff
+    fields:
+      GTS: {description: Graceful Transmit Stop, bitOffset: 0, bitWidth: 1, access: read-write}
+      FDEN: {description: Full-Duplex Enable, bitOffset: 2, bitWidth: 1, access: read-write}
+      TFC_PAUSE: {description: Transmit Frame Control Pause, bitOffset: 3, bitWidth: 1, access: read-write}
+      RFC_PAUSE: {description: Receive Frame Control Pause, bitOffset: 4, bitWidth: 1, access: read-only}
+      ADDSEL: {description: Source MAC Address Select On Transmit, bitOffset: 5, bitWidth: 3, access: read-write}
+      ADDINS: {description: Set MAC Address On Transmit, bitOffset: 8, bitWidth: 1, access: read-write}
+      CRCFWD: {description: Forward Frame From Application With CRC, bitOffset: 9, bitWidth: 1, access: read-write}
+  TXIC0:
+    description: Transmit Interrupt Coalescing Register
+    addressOffset: 0xf0
+    resetValue: 0x0
+    resetMask: 0xffffffff
+    fields:
+      ICTT: {description: Interrupt coalescing timer threshold, bitOffset: 0, bitWidth: 16, access: read-write}
+      ICFT: {description: Interrupt coalescing frame count threshold, bitOffset: 20, bitWidth: 8, access: read-write}
+      ICCS: {description: Interrupt Coalescing Timer Clock Source Select, bitOffset: 30, bitWidth: 1, access: read-write}
+      ICEN: {description: Interrupt Coalescing Enable, bitOffset: 31, bitWidth: 1, access: read-write}
+  RXIC0:
+    description: Receive Interrupt Coalescing Register
+    addressOffset: 0x100
+    resetValue: 0x0
+    resetMask: 0xffffffff
+    fields:
+      ICTT: {description: Interrupt coalescing timer threshold, bitOffset: 0, bitWidth: 16, access: read-write}
+      ICFT: {description: Interrupt coalescing frame count threshold, bitOffset: 20, bitWidth: 8, access: read-write}
+      ICCS: {description: Interrupt Coalescing Timer Clock Source Select, bitOffset: 30, bitWidth: 1, access: read-write}
+      ICEN: {description: Interrupt Coalescing Enable, bitOffset: 31, bitWidth: 1, access: read-write}
+  TFWR:
+    description: Transmit FIFO Watermark Register
+    addressOffset: 0x144
+    resetValue: 0x0
+    resetMask: 0xffffffff
+    fields:
+      TFWR: {description: Transmit FIFO Write, bitOffset: 0, bitWidth: 6, access: read-write}
+      STRFWD: {description: Store And Forward Enable, bitOffset: 8, bitWidth: 1, access: read-write}
+  RDSR:
+    description: Receive Descriptor Ring 0 Start Register
+    addressOffset: 0x180
+    resetValue: 0x0
+    resetMask: 0xffffffff
+    fields:
+      R_DES_START: {description: Pointer to the beginning of the receive buffer descriptor queue., bitOffset: 3, bitWidth: 29, access: read-write}
+  TDSR:
+    description: Transmit Buffer Descriptor Ring 0 Start Register
+    addressOffset: 0x184
+    resetValue: 0x0
+    resetMask: 0xffffffff
+    fields:
+      X_DES_START: {description: Pointer to the beginning of the transmit buffer descriptor queue., bitOffset: 3, bitWidth: 29, access: read-write}
+  MRBR:
+    description: "Maximum Receive Buffer Size Register - Ring 0"
+    addressOffset: 0x188
+    resetValue: 0x0
+    resetMask: 0xffffffff
+    fields:
+      R_BUF_SIZE: {description: Receive buffer size in bytes, bitOffset: 4, bitWidth: 10, access: read-write}
+  TACC:
+    description: Transmit Accelerator Function Configuration
+    addressOffset: 0x1c0
+    resetValue: 0x0
+    resetMask: 0xffffffff
+    fields:
+      SHIFT16: {description: TX FIFO Shift-16, bitOffset: 0, bitWidth: 1, access: read-write}
+      IPCHK: {description: Enables insertion of IP header checksum., bitOffset: 3, bitWidth: 1, access: read-write}
+      PROCHK: {description: Enables insertion of protocol checksum., bitOffset: 4, bitWidth: 1, access: read-write}
+  RACC:
+    description: Receive Accelerator Function Configuration
+    addressOffset: 0x1c4
+    resetValue: 0x0
+    resetMask: 0xffffffff
+    fields:
+      PADREM: {description: Enable Padding Removal For Short IP Frames, bitOffset: 0, bitWidth: 1, access: read-write}
+      IPDIS: {description: Enable Discard Of Frames With Wrong IPv4 Header Checksum, bitOffset: 1, bitWidth: 1, access: read-write}
+      PRODIS: {description: Enable Discard Of Frames With Wrong Protocol Checksum, bitOffset: 2, bitWidth: 1, access: read-write}
+      LINEDIS: {description: Enable Discard Of Frames With MAC Layer Errors, bitOffset: 6, bitWidth: 1, access: read-write}
+      SHIFT16: {description: RX FIFO Shift-16, bitOffset: 7, bitWidth: 1, access: read-write}
+  RMON_T_BC_PKT:
+    description: Tx Broadcast Packets Statistic Register
+    addressOffset: 0x208
+    access: read-only
+    resetValue: 0x0
+    resetMask: 0xffffffff
+    fields:
+      TXPKTS: {description: Number of broadcast packets, bitOffset: 0, bitWidth: 16, access: read-only}
+  RMON_T_MC_PKT:
+    description: Tx Multicast Packets Statistic Register
+    addressOffset: 0x20c
+    access: read-only
+    resetValue: 0x0
+    resetMask: 0xffffffff
+    fields:
+      TXPKTS: {description: Number of multicast packets, bitOffset: 0, bitWidth: 16, access: read-only}
+  RMON_T_CRC_ALIGN:
+    description: Tx Packets with CRC/Align Error Statistic Register
+    addressOffset: 0x210
+    access: read-only
+    resetValue: 0x0
+    resetMask: 0xffffffff
+    fields:
+      TXPKTS: {description: Number of packets with CRC/align error, bitOffset: 0, bitWidth: 16, access: read-only}
+  IEEE_T_SQE:
+    description: Reserved Statistic Register
+    addressOffset: 0x26c
+    access: read-only
+    resetValue: 0x0
+    resetMask: 0xffffffff
+    fields:
+      COUNT: {description: This read-only field is reserved and always has the value 0, bitOffset: 0, bitWidth: 16, access: read-only}
+  ATCR:
+    description: Adjustable Timer Control Register
+    addressOffset: 0x400
+    resetValue: 0x0
+    resetMask: 0xffffffff
+    fields:
+      EN: {description: Enable Timer, bitOffset: 0, bitWidth: 1, access: read-write}
+      OFFEN: {description: Enable One-Shot Offset Event, bitOffset: 2, bitWidth: 1, access: read-write}
+      OFFRST: {description: Reset Timer On Offset Event, bitOffset: 3, bitWidth: 1, access: read-write}
+      PEREN: {description: Enable Periodical Event, bitOffset: 4, bitWidth: 1, access: read-write}
+      PINPER: {description: Enables event signal output external pin frc_evt_period assertion on period event, bitOffset: 7, bitWidth: 1, access: read-write}
+      RESTART: {description: Reset Timer, bitOffset: 9, bitWidth: 1, access: read-write}
+      CAPTURE: {description: Capture Timer Value, bitOffset: 11, bitWidth: 1, access: read-write}
+      SLAVE: {description: Enable Timer Slave Mode, bitOffset: 13, bitWidth: 1, access: read-write}
+  ATSTMP:
+    description: Timestamp of Last Transmitted Frame
+    addressOffset: 0x418
+    access: read-only
+    resetValue: 0x0
+    resetMask: 0xffffffff
+    fields:
+      TIMESTAMP: {description: "Timestamp of the last frame transmitted by the core that had TxBD[TS] set the ff_tx_ts_frm signal asserted from the user application", bitOffset: 0, bitWidth: 32, access: read-only}
+  TGSR:
+    description: Timer Global Status Register
+    addressOffset: 0x604
+    resetValue: 0x0
+    resetMask: 0xffffffff
+    fields:
+      TF0: {description: Copy Of Timer Flag For Channel 0, bitOffset: 0, bitWidth: 1, access: read-write, modifiedWriteValues: oneToClear}
+      TF1: {description: Copy Of Timer Flag For Channel 1, bitOffset: 1, bitWidth: 1, access: read-write, modifiedWriteValues: oneToClear}
+      TF2: {description: Copy Of Timer Flag For Channel 2, bitOffset: 2, bitWidth: 1, access: read-write, modifiedWriteValues: oneToClear}
+      TF3: {description: Copy Of Timer Flag For Channel 3, bitOffset: 3, bitWidth: 1, access: read-write, modifiedWriteValues: oneToClear}
+  TCSR0:
+    description: Timer Control Status Register
+    addressOffset: 0x608
+    resetValue: 0x0
+    resetMask: 0xffffffff
+    fields:
+      TDRE: {description: Timer DMA Request Enable, bitOffset: 0, bitWidth: 1, access: read-write}
+      TMODE: {description: Timer Mode, bitOffset: 2, bitWidth: 4, access: read-write}
+      TIE: {description: Timer Interrupt Enable, bitOffset: 6, bitWidth: 1, access: read-write}
+      TF: {description: Timer Flag, bitOffset: 7, bitWidth: 1, access: read-write, modifiedWriteValues: oneToClear}
+      TPWC: {description: Timer PulseWidth Control, bitOffset: 11, bitWidth: 5, access: read-write}
+  TCCR0:
+    description: Timer Compare Capture Register
+    addressOffset: 0x60c
+    resetValue: 0x0
+    resetMask: 0xffffffff
+    fields:
+      TCC: {description: Timer Capture Compare, bitOffset: 0, bitWidth: 32, access: read-write}
+  TCSR1:
+    description: Timer Control Status Register
+    addressOffset: 0x610
+    resetValue: 0x0
+    resetMask: 0xffffffff
+    fields:
+      TDRE: {description: Timer DMA Request Enable, bitOffset: 0, bitWidth: 1, access: read-write}
+      TMODE: {description: Timer Mode, bitOffset: 2, bitWidth: 4, access: read-write}
+      TIE: {description: Timer Interrupt Enable, bitOffset: 6, bitWidth: 1, access: read-write}
+      TF: {description: Timer Flag, bitOffset: 7, bitWidth: 1, access: read-write, modifiedWriteValues: oneToClear}
+      TPWC: {description: Timer PulseWidth Control, bitOffset: 11, bitWidth: 5, access: read-write}
+  TCCR1:
+    description: Timer Compare Capture Register
+    addressOffset: 0x614
+    resetValue: 0x0
+    resetMask: 0xffffffff
+    fields:
+      TCC: {description: Timer Capture Compare, bitOffset: 0, bitWidth: 32, access: read-write}
+  TCSR2:
+    description: Timer Control Status Register
+    addressOffset: 0x618
+    resetValue: 0x0
+    resetMask: 0xffffffff
+    fields:
+      TDRE: {description: Timer DMA Request Enable, bitOffset: 0, bitWidth: 1, access: read-write}
+      TMODE: {description: Timer Mode, bitOffset: 2, bitWidth: 4, access: read-write}
+      TIE: {description: Timer Interrupt Enable, bitOffset: 6, bitWidth: 1, access: read-write}
+      TF: {description: Timer Flag, bitOffset: 7, bitWidth: 1, access: read-write, modifiedWriteValues: oneToClear}
+      TPWC: {description: Timer PulseWidth Control, bitOffset: 11, bitWidth: 5, access: read-write}
+  TCCR2:
+    description: Timer Compare Capture Register
+    addressOffset: 0x61c
+    resetValue: 0x0
+    resetMask: 0xffffffff
+    fields:
+      TCC: {description: Timer Capture Compare, bitOffset: 0, bitWidth: 32, access: read-write}
+  TCSR3:
+    description: Timer Control Status Register
+    addressOffset: 0x620
+    resetValue: 0x0
+    resetMask: 0xffffffff
+    fields:
+      TDRE: {description: Timer DMA Request Enable, bitOffset: 0, bitWidth: 1, access: read-write}
+      TMODE: {description: Timer Mode, bitOffset: 2, bitWidth: 4, access: read-write}
+      TIE: {description: Timer Interrupt Enable, bitOffset: 6, bitWidth: 1, access: read-write}
+      TF: {description: Timer Flag, bitOffset: 7, bitWidth: 1, access: read-write, modifiedWriteValues: oneToClear}
+      TPWC: {description: Timer PulseWidth Control, bitOffset: 11, bitWidth: 5, access: read-write}
+  TCCR3:
+    description: Timer Compare Capture Register
+    addressOffset: 0x624
+    resetValue: 0x0
+    resetMask: 0xffffffff
+    fields:
+      TCC: {description: Timer Capture Compare, bitOffset: 0, bitWidth: 32, access: read-write}
+EIMR:
+  TS_TIMER:
+    ZERO: [0, The corresponding interrupt source is masked.]
+    ONE: [1, The corresponding interrupt source is not masked.]
+  TS_AVAIL:
+    ZERO: [0, The corresponding interrupt source is masked.]
+    ONE: [1, The corresponding interrupt source is not masked.]
+  WAKEUP:
+    ZERO: [0, The corresponding interrupt source is masked.]
+    ONE: [1, The corresponding interrupt source is not masked.]
+  PLR:
+    ZERO: [0, The corresponding interrupt source is masked.]
+    ONE: [1, The corresponding interrupt source is not masked.]
+  UN:
+    ZERO: [0, The corresponding interrupt source is masked.]
+    ONE: [1, The corresponding interrupt source is not masked.]
+  RL:
+    ZERO: [0, The corresponding interrupt source is masked.]
+    ONE: [1, The corresponding interrupt source is not masked.]
+  LC:
+    ZERO: [0, The corresponding interrupt source is masked.]
+    ONE: [1, The corresponding interrupt source is not masked.]
+  EBERR:
+    ZERO: [0, The corresponding interrupt source is masked.]
+    ONE: [1, The corresponding interrupt source is not masked.]
+  MII:
+    ZERO: [0, The corresponding interrupt source is masked.]
+    ONE: [1, The corresponding interrupt source is not masked.]
+  RXB:
+    ZERO: [0, The corresponding interrupt source is masked.]
+    ONE: [1, The corresponding interrupt source is not masked.]
+  RXF:
+    ZERO: [0, The corresponding interrupt source is masked.]
+    ONE: [1, The corresponding interrupt source is not masked.]
+  TXB:
+    MASKED: [0, The corresponding interrupt source is masked.]
+    UNMASKED: [1, The corresponding interrupt source is not masked.]
+  TXF:
+    MASKED: [0, The corresponding interrupt source is masked.]
+    UNMASKED: [1, The corresponding interrupt source is not masked.]
+  GRA:
+    MASKED: [0, The corresponding interrupt source is masked.]
+    UMASKED: [1, The corresponding interrupt source is not masked.]
+  BABT:
+    ZERO: [0, The corresponding interrupt source is masked.]
+    ONE: [1, The corresponding interrupt source is not masked.]
+  BABR:
+    ZERO: [0, The corresponding interrupt source is masked.]
+    ONE: [1, The corresponding interrupt source is not masked.]
+ECR:
+  ETHEREN:
+    ZERO: [0, Reception immediately stops and transmission stops after a bad CRC is appended to any currently transmitted frame.]
+    ONE: [1, "MAC is enabled, and reception and transmission are possible."]
+  MAGICEN:
+    ZERO: [0, Magic detection logic disabled.]
+    ONE: [1, "The MAC core detects magic packets and asserts EIR[WAKEUP] when a frame is detected."]
+  SLEEP:
+    ZERO: [0, Normal operating mode.]
+    ONE: [1, Sleep mode.]
+  EN1588:
+    ZERO: [0, Legacy FEC buffer descriptors and functions enabled.]
+    ONE: [1, Enhanced frame time-stamping functions enabled. Has no effect within the MAC besides controlling the DMA control bit ena_1588.]
+  DBGEN:
+    ZERO: [0, MAC continues operation in debug mode.]
+    ONE: [1, MAC enters hardware freeze mode when the processor is in debug mode.]
+  DBSWP:
+    ZERO: [0, The buffer descriptor bytes are not swapped to support big-endian devices.]
+    ONE: [1, The buffer descriptor bytes are swapped to support little-endian devices.]
+MSCR:
+  DIS_PRE:
+    ZERO: [0, Preamble enabled.]
+    ONE: [1, Preamble (32 ones) is not prepended to the MII management frame.]
+  HOLDTIME:
+    VAL_1: [0, "1 internal module clock cycle"]
+    VAL2: [1, "2 internal module clock cycles"]
+    VAL3: [2, "3 internal module clock cycles"]
+    VAL8: [7, "8 internal module clock cycles"]
+MIBC:
+  MIB_CLEAR:
+    ZERO: [0, See note above.]
+    ONE: [1, All statistics counters are reset to 0.]
+  MIB_IDLE:
+    ZERO: [0, The MIB block is updating MIB counters.]
+    ONE: [1, The MIB block is not currently updating any MIB counters.]
+  MIB_DIS:
+    ZERO: [0, MIB logic is enabled.]
+    ONE: [1, MIB logic is disabled. The MIB logic halts and does not update any MIB counters.]
+RCR:
+  LOOP:
+    ZERO: [0, Loopback disabled.]
+    ONE: [1, Transmitted frames are looped back internal to the device and transmit MII output signals are not asserted. DRT must be cleared.]
+  DRT:
+    ZERO: [0, "Receive path operates independently of transmit (i.e., full-duplex mode). Can also be used to monitor transmit activity in half-duplex mode."]
+    ONE: [1, Disable reception of frames while transmitting. (Normally used for half-duplex mode.)]
+  MII_MODE:
+    ONE: [1, "MII or RMII mode, as indicated by the RMII_MODE field."]
+  PROM:
+    ZERO: [0, Disabled.]
+    ONE: [1, Enabled.]
+  BC_REJ:
+    ZERO: [0, Will not reject frames as described above]
+    ONE: [1, Will reject frames as described above]
+  FCE:
+    ZERO: [0, Disable flow control]
+    ONE: [1, Enable flow control]
+  RMII_MODE:
+    ZERO: [0, MAC configured for MII mode.]
+    ONE: [1, MAC configured for RMII operation.]
+  RMII_10T:
+    ZERO: [0, "100-Mbit/s operation."]
+    ONE: [1, "10-Mbit/s operation."]
+  PADEN:
+    ZERO: [0, No padding is removed on receive by the MAC.]
+    ONE: [1, Padding is removed from received frames.]
+  PAUFWD:
+    ZERO: [0, Pause frames are terminated and discarded in the MAC.]
+    ONE: [1, Pause frames are forwarded to the user application.]
+  CRCFWD:
+    ZERO: [0, The CRC field of received frames is transmitted to the user application.]
+    ONE: [1, The CRC field is stripped from the frame.]
+  CFEN:
+    ZERO: [0, MAC control frames with any opcode other than 0x0001 (pause frame) are accepted and forwarded to the client interface.]
+    ONE: [1, MAC control frames with any opcode other than 0x0001 (pause frame) are silently discarded.]
+  NLC:
+    ZERO: [0, The payload length check is disabled.]
+    ONE: [1, "The core checks the frame's payload length with the frame length/type field. Errors are indicated in the EIR[PLR] field."]
+  GRS:
+    ZERO: [0, Receive not stopped]
+    ONE: [1, Receive stopped]
+TCR:
+  GTS:
+    ZERO: [0, Disable graceful transmit stop]
+    ONE: [1, Enable graceful transmit stop]
+  FDEN:
+    ZERO: [0, Disable full-duplex]
+    ONE: [1, Enable full-duplex]
+  TFC_PAUSE:
+    ZERO: [0, No PAUSE frame transmitted.]
+    ONE: [1, The MAC stops transmission of data frames after the current transmission is complete.]
+  ADDSEL:
+    VAL_MAC: [0, Node MAC address programmed on PADDR1/2 registers.]
+  ADDINS:
+    ZERO: [0, The source MAC address is not modified by the MAC.]
+    ONE: [1, The MAC overwrites the source MAC address with the programmed MAC address according to ADDSEL.]
+  CRCFWD:
+    ZERO: [0, "TxBD[TC] controls whether the frame has a CRC from the application."]
+    ONE: [1, "The transmitter does not append any CRC to transmitted frames, as it is expecting a frame with CRC from the application."]
+"TXIC0,RXIC0":
+  ICCS:
+    ZERO: [0, Use MII/GMII TX clocks.]
+    ONE: [1, Use ENET system clock.]
+  ICEN:
+    ZERO: [0, Disable Interrupt coalescing.]
+    ONE: [1, Enable Interrupt coalescing.]
+TFWR:
+  TFWR:
+    VAL64_0: [0, "64 bytes written."]
+    VAL64_1: [1, "64 bytes written."]
+    VAL128: [2, "128 bytes written."]
+    VAL192: [3, "192 bytes written."]
+    VAL1984: [31, "1984 bytes written."]
+  STRFWD:
+    ZERO: [0, "Reset. The transmission start threshold is programmed in TFWR[TFWR]."]
+    ONE: [1, Enabled.]
+TACC:
+  SHIFT16:
+    ZERO: [0, Disabled.]
+    ONE: [1, "Indicates to the transmit data FIFO that the written frames contain two additional octets before the frame data. This means the actual frame begins at bit 16 of the first word written into the FIFO. This function allows putting the frame payload on a 32-bit boundary in memory, as the 14-byte Ethernet header is extended to a 16-byte header."]
+  IPCHK:
+    ZERO: [0, Checksum is not inserted.]
+    ONE: [1, "If an IP frame is transmitted, the checksum is inserted automatically. The IP header checksum field must be cleared. If a non-IP frame is transmitted the frame is not modified."]
+  PROCHK:
+    ZERO: [0, Checksum not inserted.]
+    ONE: [1, "If an IP frame with a known protocol is transmitted, the checksum is inserted automatically into the frame. The checksum field must be cleared. The other frames are not modified."]
+RACC:
+  PADREM:
+    ZERO: [0, Padding not removed.]
+    ONE: [1, Any bytes following the IP payload section of the frame are removed from the frame.]
+  IPDIS:
+    ZERO: [0, Frames with wrong IPv4 header checksum are not discarded.]
+    ONE: [1, "If an IPv4 frame is received with a mismatching header checksum, the frame is discarded. IPv6 has no header checksum and is not affected by this setting. Discarding is only available when the RX FIFO operates in store and forward mode (RSFL cleared)."]
+  PRODIS:
+    ZERO: [0, Frames with wrong checksum are not discarded.]
+    ONE: [1, "If a TCP/IP, UDP/IP, or ICMP/IP frame is received that has a wrong TCP, UDP, or ICMP checksum, the frame is discarded. Discarding is only available when the RX FIFO operates in store and forward mode (RSFL cleared)."]
+  LINEDIS:
+    ZERO: [0, Frames with errors are not discarded.]
+    ONE: [1, "Any frame received with a CRC, length, or PHY error is automatically discarded and not forwarded to the user application interface."]
+  SHIFT16:
+    ZERO: [0, Disabled.]
+    ONE: [1, Instructs the MAC to write two additional bytes in front of each frame received into the RX FIFO.]
+ATCR:
+  EN:
+    ZERO: [0, The timer stops at the current value.]
+    ONE: [1, The timer starts incrementing.]
+  OFFEN:
+    ZERO: [0, Disable.]
+    ONE: [1, "The timer can be reset to zero when the given offset time is reached (offset event). The field is cleared when the offset event is reached, so no further event occurs until the field is set again. The timer offset value must be set before setting this field."]
+  OFFRST:
+    ZERO: [0, "The timer is not affected and no action occurs, besides clearing OFFEN, when the offset is reached."]
+    ONE: [1, "If OFFEN is set, the timer resets to zero when the offset setting is reached. The offset event does not cause a timer interrupt."]
+  PEREN:
+    ZERO: [0, Disable.]
+    ONE: [1, "A period event interrupt can be generated (EIR[TS_TIMER]) and the event signal output is asserted when the timer wraps around according to the periodic setting ATPER. The timer period value must be set before setting this bit. Not all devices contain the event signal output. See the chip configuration details."]
+  PINPER:
+    ZERO: [0, Disable.]
+    ONE: [1, Enable.]
+  CAPTURE:
+    ZERO: [0, No effect.]
+    ONE: [1, The current time is captured and can be read from the ATVR register.]
+  SLAVE:
+    ZERO: [0, The timer is active and all configuration fields in this register are relevant.]
+    ONE: [1, "The internal timer is disabled and the externally provided timer value is used. All other fields, except CAPTURE, in this register have no effect. CAPTURE can still be used to capture the current timer value."]
+TGSR:
+  TF0:
+    ZERO: [0, Timer Flag for Channel 0 is clear]
+    ONE: [1, Timer Flag for Channel 0 is set]
+  TF1:
+    ZERO: [0, Timer Flag for Channel 1 is clear]
+    ONE: [1, Timer Flag for Channel 1 is set]
+  TF2:
+    ZERO: [0, Timer Flag for Channel 2 is clear]
+    ONE: [1, Timer Flag for Channel 2 is set]
+  TF3:
+    ZERO: [0, Timer Flag for Channel 3 is clear]
+    ONE: [1, Timer Flag for Channel 3 is set]
+"TCSR0,TCSR1,TCSR2,TCSR3":
+  TDRE:
+    ZERO: [0, DMA request is disabled]
+    ONE: [1, DMA request is enabled]
+  TMODE:
+    TMR_DIS: [0, Timer Channel is disabled.]
+    TMR_RE: [1, Timer Channel is configured for Input Capture on rising edge.]
+    TMR_FE: [2, Timer Channel is configured for Input Capture on falling edge.]
+    TMR_BE: [3, Timer Channel is configured for Input Capture on both edges.]
+    TMR_OUT: [4, "Timer Channel is configured for Output Compare - software only."]
+    TMR_TOGGLE: [5, "Timer Channel is configured for Output Compare - toggle output on compare."]
+    TMR_CLR: [6, "Timer Channel is configured for Output Compare - clear output on compare."]
+    TMR_SET_OUT: [7, "Timer Channel is configured for Output Compare - set output on compare."]
+    TMR_CLR_SET1: [9, "Timer Channel is configured for Output Compare - set output on compare, clear output on overflow."]
+    TMR_CLR_SET: [10, "Timer Channel is configured for Output Compare - clear output on compare, set output on overflow."]
+    TMR_OUT_CMP_LOW: [14, "Timer Channel is configured for Output Compare - pulse output low on compare for 1 to 32 1588-clock cycles as specified by TPWC."]
+    TMR_OUT_CMP_HIGH: [15, "Timer Channel is configured for Output Compare - pulse output high on compare for 1 to 32 1588-clock cycles as specified by TPWC."]
+  TIE:
+    ZERO: [0, Interrupt is disabled]
+    ONE: [1, Interrupt is enabled]
+  TF:
+    ZERO: [0, Input Capture or Output Compare has not occurred.]
+    ONE: [1, Input Capture or Output Compare has occurred.]
+  TPWC:
+    VALW1: [0, Pulse width is one 1588-clock cycle.]
+    VALW2: [1, Pulse width is two 1588-clock cycles.]
+    VALW3: [2, Pulse width is three 1588-clock cycles.]
+    VALW4: [3, Pulse width is four 1588-clock cycles.]
+    VALW32: [31, Pulse width is 32 1588-clock cycles.]

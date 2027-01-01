@@ -1,0 +1,37 @@
+# SPDX-License-Identifier: BSD-3-Clause
+# Made by tools/import_svd.py. Do not edit: corrections go into patches/.
+_add:
+  MODE:
+    description: Features Mode Selection
+    addressOffset: 0x54
+    resetValue: 0x4
+    resetMask: 0xffffffff
+    fields:
+      FTMEN: {description: FTM Enable, bitOffset: 0, bitWidth: 1, access: read-write}
+      INIT: {description: Initialize The Channels Output, bitOffset: 1, bitWidth: 1, access: read-write}
+      WPDIS: {description: Write Protection Disable, bitOffset: 2, bitWidth: 1, access: read-write}
+      PWMSYNC: {description: PWM Synchronization Mode, bitOffset: 3, bitWidth: 1, access: read-write}
+      CAPTEST: {description: Capture Test Mode Enable, bitOffset: 4, bitWidth: 1, access: read-write}
+      FAULTM: {description: Fault Control Mode, bitOffset: 5, bitWidth: 2, access: read-write}
+      FAULTIE: {description: Fault Interrupt Enable, bitOffset: 7, bitWidth: 1, access: read-write}
+MODE:
+  FTMEN:
+    V0: [0, TPM compatibility. Free running counter and synchronization compatible with TPM.]
+    V1: [1, Free running counter and synchronization are different from TPM behavior.]
+  WPDIS:
+    V0: [0, Write protection is enabled.]
+    V1: [1, Write protection is disabled.]
+  PWMSYNC:
+    V0: [0, "No restrictions. Software and hardware triggers can be used by MOD, CnV, OUTMASK, and FTM counter synchronization."]
+    V1: [1, "Software trigger can only be used by MOD and CnV synchronization, and hardware triggers can only be used by OUTMASK and FTM counter synchronization."]
+  CAPTEST:
+    V0: [0, Capture test mode is disabled.]
+    V1: [1, Capture test mode is enabled.]
+  FAULTM:
+    V00: [0, Fault control is disabled for all channels.]
+    V01: [1, "Fault control is enabled for even channels only (channels 0, 2, 4, and 6), and the selected mode is the manual fault clearing."]
+    V10: [2, "Fault control is enabled for all channels, and the selected mode is the manual fault clearing."]
+    V11: [3, "Fault control is enabled for all channels, and the selected mode is the automatic fault clearing."]
+  FAULTIE:
+    V0: [0, Fault control interrupt is disabled.]
+    V1: [1, Fault control interrupt is enabled.]

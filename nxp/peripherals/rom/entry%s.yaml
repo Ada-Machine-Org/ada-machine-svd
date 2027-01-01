@@ -1,0 +1,52 @@
+# SPDX-License-Identifier: BSD-3-Clause
+# Made by tools/import_svd.py. Do not edit: corrections go into patches/.
+_add:
+  ENTRY%s:
+    dim: 3
+    dimIncrement: 0x4
+    dimIndex: "0-2"
+    description: Entry
+    addressOffset: 0x0
+    access: read-only
+    resetValue: 0x0
+    resetMask: 0x0
+    fields:
+      ENTRY: {description: ENTRY, bitOffset: 0, bitWidth: 32, access: read-only}
+  TABLEMARK:
+    description: End of Table Marker Register
+    addressOffset: 0xc
+    access: read-only
+    resetValue: 0x0
+    resetMask: 0xffffffff
+    fields:
+      MARK: {description: Hardwired to 0x0000_0000, bitOffset: 0, bitWidth: 32, access: read-only}
+  SYSACCESS:
+    description: System Access Register
+    addressOffset: 0xfcc
+    access: read-only
+    resetValue: 0x1
+    resetMask: 0xffffffff
+    fields:
+      SYSACCESS: {description: Hardwired to 0x0000_0001, bitOffset: 0, bitWidth: 32, access: read-only}
+  PERIPHID%s:
+    dim: 8
+    dimIncrement: 0x4
+    dimIndex: "4,5,6,7,0,1,2,3"
+    description: Peripheral ID Register
+    addressOffset: 0xfd0
+    access: read-only
+    resetValue: 0x0
+    resetMask: 0x0
+    fields:
+      PERIPHID: {description: "Peripheral ID1 is hardwired to 0x0000_00E0; ID2 to 0x0000_0008; and all the others to 0x0000_0000.", bitOffset: 0, bitWidth: 32, access: read-only}
+  COMPID%s:
+    dim: 4
+    dimIncrement: 0x4
+    dimIndex: "0-3"
+    description: Component ID Register
+    addressOffset: 0xff0
+    access: read-only
+    resetValue: 0x0
+    resetMask: 0x0
+    fields:
+      COMPID: {description: Component ID, bitOffset: 0, bitWidth: 32, access: read-only}

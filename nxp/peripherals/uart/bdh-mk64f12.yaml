@@ -1,0 +1,116 @@
+# SPDX-License-Identifier: BSD-3-Clause
+# Made by tools/import_svd.py. Do not edit: corrections go into patches/.
+_add:
+  BDH:
+    description: "UART Baud Rate Registers: High"
+    addressOffset: 0x0
+    size: 8
+    resetValue: 0x0
+    resetMask: 0xff
+    fields:
+      SBR: {description: UART Baud Rate Bits, bitOffset: 0, bitWidth: 5, access: read-write}
+      SBNS: {description: Stop Bit Number Select, bitOffset: 5, bitWidth: 1, access: read-write}
+      RXEDGIE: {description: RxD Input Active Edge Interrupt Enable, bitOffset: 6, bitWidth: 1, access: read-write}
+      LBKDIE: {description: LIN Break Detect Interrupt or DMA Request Enable, bitOffset: 7, bitWidth: 1, access: read-write}
+  C2:
+    description: UART Control Register 2
+    addressOffset: 0x3
+    size: 8
+    resetValue: 0x0
+    resetMask: 0xff
+    fields:
+      SBK: {description: Send Break, bitOffset: 0, bitWidth: 1, access: read-write}
+      RWU: {description: Receiver Wakeup Control, bitOffset: 1, bitWidth: 1, access: read-write}
+      RE: {description: Receiver Enable, bitOffset: 2, bitWidth: 1, access: read-write}
+      TE: {description: Transmitter Enable, bitOffset: 3, bitWidth: 1, access: read-write}
+      ILIE: {description: Idle Line Interrupt DMA Transfer Enable, bitOffset: 4, bitWidth: 1, access: read-write}
+      RIE: {description: Receiver Full Interrupt or DMA Transfer Enable, bitOffset: 5, bitWidth: 1, access: read-write}
+      TCIE: {description: Transmission Complete Interrupt or DMA Transfer Enable, bitOffset: 6, bitWidth: 1, access: read-write}
+      TIE: {description: Transmitter Interrupt or DMA Transfer Enable., bitOffset: 7, bitWidth: 1, access: read-write}
+  C5:
+    description: UART Control Register 5
+    addressOffset: 0xb
+    size: 8
+    resetValue: 0x0
+    resetMask: 0xff
+    fields:
+      LBKDDMAS: {description: LIN Break Detect DMA Select Bit, bitOffset: 3, bitWidth: 1, access: read-write}
+      ILDMAS: {description: Idle Line DMA Select, bitOffset: 4, bitWidth: 1, access: read-write}
+      RDMAS: {description: Receiver Full DMA Select, bitOffset: 5, bitWidth: 1, access: read-write}
+      TCDMAS: {description: Transmission Complete DMA Select, bitOffset: 6, bitWidth: 1, access: read-write}
+      TDMAS: {description: Transmitter DMA Select, bitOffset: 7, bitWidth: 1, access: read-write}
+  MODEM:
+    description: UART Modem Register
+    addressOffset: 0xd
+    size: 8
+    resetValue: 0x0
+    resetMask: 0xff
+    fields:
+      TXCTSE: {description: Transmitter clear-to-send enable, bitOffset: 0, bitWidth: 1, access: read-write}
+      TXRTSE: {description: Transmitter request-to-send enable, bitOffset: 1, bitWidth: 1, access: read-write}
+      TXRTSPOL: {description: Transmitter request-to-send polarity, bitOffset: 2, bitWidth: 1, access: read-write}
+      RXRTSE: {description: Receiver request-to-send enable, bitOffset: 3, bitWidth: 1, access: read-write}
+BDH:
+  SBNS:
+    V0: [0, Data frame consists of a single stop bit.]
+    V1: [1, Data frame consists of two stop bits.]
+  RXEDGIE:
+    V0: [0, Hardware interrupts from RXEDGIF disabled using polling.]
+    V1: [1, RXEDGIF interrupt request enabled.]
+  LBKDIE:
+    V0: [0, LBKDIF interrupt and DMA transfer requests disabled.]
+    V1: [1, LBKDIF interrupt or DMA transfer requests enabled.]
+C2:
+  SBK:
+    V0: [0, Normal transmitter operation.]
+    V1: [1, Queue break characters to be sent.]
+  RWU:
+    V0: [0, Normal operation.]
+    V1: [1, "RWU enables the wakeup function and inhibits further receiver interrupt requests. Normally, hardware wakes the receiver by automatically clearing RWU."]
+  RE:
+    V0: [0, Receiver off.]
+    V1: [1, Receiver on.]
+  TE:
+    V0: [0, Transmitter off.]
+    V1: [1, Transmitter on.]
+  ILIE:
+    V0: [0, IDLE interrupt requests disabled. and DMA transfer]
+    V1: [1, IDLE interrupt requests enabled. or DMA transfer]
+  RIE:
+    V0: [0, RDRF interrupt and DMA transfer requests disabled.]
+    V1: [1, RDRF interrupt or DMA transfer requests enabled.]
+  TCIE:
+    V0: [0, TC interrupt and DMA transfer requests disabled.]
+    V1: [1, TC interrupt or DMA transfer requests enabled.]
+  TIE:
+    V0: [0, TDRE interrupt and DMA transfer requests disabled.]
+    V1: [1, TDRE interrupt or DMA transfer requests enabled.]
+C5:
+  LBKDDMAS:
+    V0: [0, "If BDH[LBKDIE] and S2[LBKDIF] are set, the LBKDIF interrupt signal is asserted to request an interrupt service."]
+    V1: [1, "If BDH[LBKDIE] and S2[LBKDIF] are set, the LBKDIF DMA request signal is asserted to request a DMA transfer."]
+  ILDMAS:
+    V0: [0, "If C2[ILIE] and S1[IDLE] are set, the IDLE interrupt request signal is asserted to request an interrupt service."]
+    V1: [1, "If C2[ILIE] and S1[IDLE] are set, the IDLE DMA request signal is asserted to request a DMA transfer."]
+  RDMAS:
+    V0: [0, "If C2[RIE] and S1[RDRF] are set, the RDFR interrupt request signal is asserted to request an interrupt service."]
+    V1: [1, "If C2[RIE] and S1[RDRF] are set, the RDRF DMA request signal is asserted to request a DMA transfer."]
+  TCDMAS:
+    V0: [0, "If C2[TCIE] is set and the S1[TC] flag is set, the TC interrupt request signal is asserted to request an interrupt service."]
+    V1: [1, "If C2[TCIE] is set and the S1[TC] flag is set, the TC DMA request signal is asserted to request a DMA transfer."]
+  TDMAS:
+    V0: [0, "If C2[TIE] is set and the S1[TDRE] flag is set, the TDRE interrupt request signal is asserted to request interrupt service."]
+    V1: [1, "If C2[TIE] is set and the S1[TDRE] flag is set, the TDRE DMA request signal is asserted to request a DMA transfer."]
+MODEM:
+  TXCTSE:
+    V0: [0, CTS has no effect on the transmitter.]
+    V1: [1, "Enables clear-to-send operation. The transmitter checks the state of CTS each time it is ready to send a character. If CTS is asserted, the character is sent. If CTS is deasserted, the signal TXD remains in the mark state and transmission is delayed until CTS is asserted. Changes in CTS as a character is being sent do not affect its transmission."]
+  TXRTSE:
+    V0: [0, The transmitter has no effect on RTS.]
+    V1: [1, "When a character is placed into an empty transmitter data buffer , RTS asserts one bit time before the start bit is transmitted. RTS deasserts one bit time after all characters in the transmitter data buffer and shift register are completely sent, including the last stop bit. (FIFO) (FIFO)"]
+  TXRTSPOL:
+    V0: [0, Transmitter RTS is active low.]
+    V1: [1, Transmitter RTS is active high.]
+  RXRTSE:
+    V0: [0, The receiver has no effect on RTS.]
+    V1: [1, "RTS is deasserted if the number of characters in the receiver data register (FIFO) is equal to or greater than RWFIFO[RXWATER]. RTS is asserted when the number of characters in the receiver data register (FIFO) is less than RWFIFO[RXWATER]."]

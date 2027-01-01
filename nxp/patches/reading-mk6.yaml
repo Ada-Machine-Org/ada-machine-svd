@@ -1,0 +1,18 @@
+# SPDX-License-Identifier: BSD-3-Clause
+# source: zephyrproject-rtos hal_nxp 988839a, mcux/mcux-sdk-ng/drivers: SDHC_ReadData takes a word from the
+#   buffer, rnga_ReadEntropy waits for a new number before each read of OR. That reading SR clears LRS and
+#   ORU is general knowledge. The SVDs have no readAction.
+# status: unverified
+# owner: Ada-Machine-Org
+# devices: mk6*
+RNG:
+  OR:
+    _modify:
+      "*": {readAction: modifyExternal}
+  SR:
+    _modify:
+      "LRS,ORU": {readAction: modifyExternal}
+SDHC:
+  DATPORT:
+    _modify:
+      "*": {readAction: modifyExternal}

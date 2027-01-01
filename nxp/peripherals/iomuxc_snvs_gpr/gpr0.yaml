@@ -1,0 +1,40 @@
+# SPDX-License-Identifier: BSD-3-Clause
+# Made by tools/import_svd.py. Do not edit: corrections go into patches/.
+_add:
+  GPR0: {description: GPR0 General Purpose Register, addressOffset: 0x0, access: read-only, resetValue: 0x0, resetMask: 0xffffffff}
+  GPR1: {description: GPR1 General Purpose Register, addressOffset: 0x4, access: read-only, resetValue: 0x0, resetMask: 0xffffffff}
+  GPR2: {description: GPR2 General Purpose Register, addressOffset: 0x8, access: read-only, resetValue: 0x0, resetMask: 0xffffffff}
+  GPR3:
+    description: GPR3 General Purpose Register
+    addressOffset: 0xc
+    resetValue: 0x0
+    resetMask: 0xffffffff
+    fields:
+      LPSR_MODE_ENABLE: {description: Set to enable LPSR mode., bitOffset: 0, bitWidth: 1, access: read-write}
+      DCDC_STATUS_CAPT_CLR: {description: DCDC captured status clear, bitOffset: 1, bitWidth: 1, access: read-write}
+      POR_PULL_TYPE: {description: POR_B pad control, bitOffset: 2, bitWidth: 2, access: read-write}
+      DCDC_IN_LOW_VOL: {description: DCDC_IN low voltage detect., bitOffset: 16, bitWidth: 1, access: read-only}
+      DCDC_OVER_CUR: {description: DCDC output over current alert, bitOffset: 17, bitWidth: 1, access: read-only}
+      DCDC_OVER_VOL: {description: DCDC output over voltage alert, bitOffset: 18, bitWidth: 1, access: read-only}
+      DCDC_STS_DC_OK: {description: DCDC status OK, bitOffset: 19, bitWidth: 1, access: read-only}
+GPR3:
+  LPSR_MODE_ENABLE:
+    LPSR_MODE_ENABLE_0: [0, SNVS domain will reset when system reset happens]
+    LPSR_MODE_ENABLE_1: [1, SNVS domain will only reset with SNVS POR]
+  POR_PULL_TYPE:
+    POR_PULL_TYPE_0: [0, "100 Ohm pull up enabled for POR_B always"]
+    POR_PULL_TYPE_1: [1, "Disable pull in SNVS mode, 100 Ohm pull up enabled otherwise"]
+    POR_PULL_TYPE_2: [2, Disable pull of POR_B always]
+    POR_PULL_TYPE_3: [3, "100 Ohm pull down enabled in SNVS mode, 100 Ohm pull up enabled otherwise"]
+  DCDC_IN_LOW_VOL:
+    DCDC_IN_LOW_VOL_0: [0, DCDC_IN is ok]
+    DCDC_IN_LOW_VOL_1: [1, DCDC_IN is too low]
+  DCDC_OVER_CUR:
+    DCDC_OVER_CUR_0: [0, No over current detected]
+    DCDC_OVER_CUR_1: [1, Over current detected]
+  DCDC_OVER_VOL:
+    DCDC_OVER_VOL_0: [0, No over voltage detected]
+    DCDC_OVER_VOL_1: [1, Over voltage detected]
+  DCDC_STS_DC_OK:
+    DCDC_STS_DC_OK_0: [0, DCDC is ramping up and not ready]
+    DCDC_STS_DC_OK_1: [1, DCDC is ready]

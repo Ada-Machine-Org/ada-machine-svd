@@ -1,0 +1,36 @@
+# SPDX-License-Identifier: BSD-3-Clause
+# source: Each pin enables its interrupt in the PCR of PORTx (IRQC), so it is not of PTx, which the SVD calls
+#   GPIO. MCG and the software interrupt are in MK20DX256.h of ARMmbed mbed-os 5.15.9 (TARGET_TEENSY3_1); LOLIE0
+#   in MCG_C6 enables the one. The header has nothing for 79, which the SVD calls Reserved95.
+# status: unverified
+# owner: Ada-Machine-Org
+# devices: mk20d7
+PTA:
+  _delete:
+    _interrupts: [PORTA]
+PTB:
+  _delete:
+    _interrupts: [PORTB]
+PTC:
+  _delete:
+    _interrupts: [PORTC]
+PTD:
+  _delete:
+    _interrupts: [PORTD]
+PTE:
+  _delete:
+    _interrupts: [PORTE]
+I2S0:
+  _delete:
+    _interrupts: [Reserved95]
+MCG:
+  _add:
+    _interrupts:
+      MCG: {description: Loss of lock or of a clock, value: 84}
+_add:
+  VIRTUAL:
+    description: Interrupts of what is not described here
+    groupName: VIRTUAL
+    baseAddress: 0x0000
+    interrupts:
+      SWI: {description: Only software can raise it, value: 94}

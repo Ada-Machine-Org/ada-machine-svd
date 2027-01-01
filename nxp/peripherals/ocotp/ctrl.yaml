@@ -1,0 +1,531 @@
+# SPDX-License-Identifier: BSD-3-Clause
+# Made by tools/import_svd.py. Do not edit: corrections go into patches/.
+_add:
+  CTRL:
+    description: OTP Controller Control and Status Register
+    addressOffset: 0x0
+    resetValue: 0x0
+    resetMask: 0xffffffff
+    fields:
+      ADDR: {description: OTP write and read access address register, bitOffset: 0, bitWidth: 6, access: read-write}
+      BUSY: {description: OTP controller status bit, bitOffset: 8, bitWidth: 1, access: read-only}
+      ERROR: {description: Locked Region Access Error, bitOffset: 9, bitWidth: 1, access: read-write}
+      RELOAD_SHADOWS: {description: Reload Shadow Registers, bitOffset: 10, bitWidth: 1, access: read-write}
+      WR_UNLOCK: {description: Write Unlock, bitOffset: 16, bitWidth: 16, access: read-write}
+  CTRL_SET:
+    description: OTP Controller Control and Status Register
+    addressOffset: 0x4
+    resetValue: 0x0
+    resetMask: 0xffffffff
+    fields:
+      ADDR: {description: OTP write and read access address register, bitOffset: 0, bitWidth: 6, access: read-write, modifiedWriteValues: oneToSet}
+      BUSY: {description: OTP controller status bit, bitOffset: 8, bitWidth: 1, access: read-only, modifiedWriteValues: oneToSet}
+      ERROR: {description: Locked Region Access Error, bitOffset: 9, bitWidth: 1, access: read-write, modifiedWriteValues: oneToSet}
+      RELOAD_SHADOWS: {description: Reload Shadow Registers, bitOffset: 10, bitWidth: 1, access: read-write, modifiedWriteValues: oneToSet}
+      WR_UNLOCK: {description: Write Unlock, bitOffset: 16, bitWidth: 16, access: read-write, modifiedWriteValues: oneToSet}
+  CTRL_CLR:
+    description: OTP Controller Control and Status Register
+    addressOffset: 0x8
+    resetValue: 0x0
+    resetMask: 0xffffffff
+    fields:
+      ADDR: {description: OTP write and read access address register, bitOffset: 0, bitWidth: 6, access: read-write, modifiedWriteValues: oneToClear}
+      BUSY: {description: OTP controller status bit, bitOffset: 8, bitWidth: 1, access: read-only, modifiedWriteValues: oneToClear}
+      ERROR: {description: Locked Region Access Error, bitOffset: 9, bitWidth: 1, access: read-write, modifiedWriteValues: oneToClear}
+      RELOAD_SHADOWS: {description: Reload Shadow Registers, bitOffset: 10, bitWidth: 1, access: read-write, modifiedWriteValues: oneToClear}
+      WR_UNLOCK: {description: Write Unlock, bitOffset: 16, bitWidth: 16, access: read-write, modifiedWriteValues: oneToClear}
+  CTRL_TOG:
+    description: OTP Controller Control and Status Register
+    addressOffset: 0xc
+    resetValue: 0x0
+    resetMask: 0xffffffff
+    fields:
+      ADDR: {description: OTP write and read access address register, bitOffset: 0, bitWidth: 6, access: read-write, modifiedWriteValues: oneToToggle}
+      BUSY: {description: OTP controller status bit, bitOffset: 8, bitWidth: 1, access: read-only, modifiedWriteValues: oneToToggle}
+      ERROR: {description: Locked Region Access Error, bitOffset: 9, bitWidth: 1, access: read-write, modifiedWriteValues: oneToToggle}
+      RELOAD_SHADOWS: {description: Reload Shadow Registers, bitOffset: 10, bitWidth: 1, access: read-write, modifiedWriteValues: oneToToggle}
+      WR_UNLOCK: {description: Write Unlock, bitOffset: 16, bitWidth: 16, access: read-write, modifiedWriteValues: oneToToggle}
+  TIMING:
+    description: OTP Controller Timing Register
+    addressOffset: 0x10
+    resetValue: 0xc0d9755
+    resetMask: 0xffffffff
+    fields:
+      STROBE_PROG: {description: Write Strobe Period, bitOffset: 0, bitWidth: 12, access: read-write}
+      RELAX: {description: Relax Count Value, bitOffset: 12, bitWidth: 4, access: read-write}
+      STROBE_READ: {description: Read Strobe Period, bitOffset: 16, bitWidth: 6, access: read-write}
+      WAIT: {description: Wait Interval, bitOffset: 22, bitWidth: 6, access: read-write}
+  DATA:
+    description: OTP Controller Write Data Register
+    addressOffset: 0x20
+    resetValue: 0x0
+    resetMask: 0xffffffff
+    fields:
+      DATA: {description: Used to initiate a write to OTP. See the section for operating details., bitOffset: 0, bitWidth: 32, access: read-write}
+  READ_CTRL:
+    description: OTP Controller Write Data Register
+    addressOffset: 0x30
+    resetValue: 0x0
+    resetMask: 0xffffffff
+    fields:
+      READ_FUSE: {description: READ_FUSE, bitOffset: 0, bitWidth: 1, access: read-write}
+  READ_FUSE_DATA:
+    description: OTP Controller Read Data Register
+    addressOffset: 0x40
+    resetValue: 0x0
+    resetMask: 0xffffffff
+    fields:
+      DATA: {description: The data read from OTP. See the section for operating details., bitOffset: 0, bitWidth: 32, access: read-write}
+  SW_STICKY:
+    description: Sticky bit Register
+    addressOffset: 0x50
+    resetValue: 0x0
+    resetMask: 0xffffffff
+    fields:
+      SRK_REVOKE_LOCK: {description: SRK Revoke Lock, bitOffset: 1, bitWidth: 1, access: read-write}
+      FIELD_RETURN_LOCK: {description: Field Return Lock, bitOffset: 2, bitWidth: 1, access: read-write}
+  SCS:
+    description: Software Controllable Signals Register
+    addressOffset: 0x60
+    resetValue: 0x0
+    resetMask: 0xffffffff
+    fields:
+      HAB_JDE: {description: HAB JTAG Debug Enable, bitOffset: 0, bitWidth: 1, access: read-write}
+      SPARE: {description: Unallocated read/write bits for implementation specific software use., bitOffset: 1, bitWidth: 30, access: read-write}
+      LOCK: {description: Lock, bitOffset: 31, bitWidth: 1, access: read-write}
+  SCS_SET:
+    description: Software Controllable Signals Register
+    addressOffset: 0x64
+    resetValue: 0x0
+    resetMask: 0xffffffff
+    fields:
+      HAB_JDE: {description: HAB JTAG Debug Enable, bitOffset: 0, bitWidth: 1, access: read-write, modifiedWriteValues: oneToSet}
+      SPARE: {description: Unallocated read/write bits for implementation specific software use., bitOffset: 1, bitWidth: 30, access: read-write, modifiedWriteValues: oneToSet}
+      LOCK: {description: Lock, bitOffset: 31, bitWidth: 1, access: read-write, modifiedWriteValues: oneToSet}
+  SCS_CLR:
+    description: Software Controllable Signals Register
+    addressOffset: 0x68
+    resetValue: 0x0
+    resetMask: 0xffffffff
+    fields:
+      HAB_JDE: {description: HAB JTAG Debug Enable, bitOffset: 0, bitWidth: 1, access: read-write, modifiedWriteValues: oneToClear}
+      SPARE: {description: Unallocated read/write bits for implementation specific software use., bitOffset: 1, bitWidth: 30, access: read-write, modifiedWriteValues: oneToClear}
+      LOCK: {description: Lock, bitOffset: 31, bitWidth: 1, access: read-write, modifiedWriteValues: oneToClear}
+  SCS_TOG:
+    description: Software Controllable Signals Register
+    addressOffset: 0x6c
+    resetValue: 0x0
+    resetMask: 0xffffffff
+    fields:
+      HAB_JDE: {description: HAB JTAG Debug Enable, bitOffset: 0, bitWidth: 1, access: read-write, modifiedWriteValues: oneToToggle}
+      SPARE: {description: Unallocated read/write bits for implementation specific software use., bitOffset: 1, bitWidth: 30, access: read-write, modifiedWriteValues: oneToToggle}
+      LOCK: {description: Lock, bitOffset: 31, bitWidth: 1, access: read-write, modifiedWriteValues: oneToToggle}
+  VERSION:
+    description: OTP Controller Version Register
+    addressOffset: 0x90
+    access: read-only
+    resetValue: 0x3000000
+    resetMask: 0xffffffff
+    fields:
+      STEP: {description: RTL Version Steping, bitOffset: 0, bitWidth: 16, access: read-only}
+      MINOR: {description: Minor RTL Version, bitOffset: 16, bitWidth: 8, access: read-only}
+      MAJOR: {description: Major RTL Version, bitOffset: 24, bitWidth: 8, access: read-only}
+  TIMING2:
+    description: OTP Controller Timing Register 2
+    addressOffset: 0x100
+    resetValue: 0x1c30092
+    resetMask: 0xffffffff
+    fields:
+      RELAX_PROG: {description: Relax Prog. count value, bitOffset: 0, bitWidth: 12, access: read-write}
+      RELAX_READ: {description: Relax Read count value, bitOffset: 16, bitWidth: 6, access: read-write}
+  LOCK:
+    description: Value of OTP Bank0 Word0 (Lock controls)
+    addressOffset: 0x400
+    resetValue: 0x40128003
+    resetMask: 0xffffffff
+    fields:
+      BOOT_CFG: {description: BOOT_CFG Write Lock Status, bitOffset: 2, bitWidth: 2, access: read-only}
+      SJC_RESP: {description: SJC_RESP Lock Status, bitOffset: 6, bitWidth: 1, access: read-only}
+      GP4_RLOCK: {description: GP4 Read Lock Status, bitOffset: 7, bitWidth: 1, access: read-only}
+      MAC_ADDR: {description: MAC_ADDR Write Lock Status, bitOffset: 8, bitWidth: 2, access: read-only}
+      GP1: {description: GP1 Write Lock Status, bitOffset: 10, bitWidth: 2, access: read-only}
+      GP2: {description: GP2 Write Lock Status, bitOffset: 12, bitWidth: 2, access: read-only}
+      SW_GP1: {description: SW_GP1 Write Lock Status, bitOffset: 16, bitWidth: 1, access: read-only}
+      ANALOG: {description: ANALOG Write Lock Status, bitOffset: 18, bitWidth: 2, access: read-only}
+      SW_GP2_LOCK: {description: SW_GP2 Write Lock Status, bitOffset: 21, bitWidth: 1, access: read-only}
+      MISC_CONF: {description: MISC_CONF Write Lock Status, bitOffset: 22, bitWidth: 1, access: read-only}
+      SW_GP2_RLOCK: {description: SW_GP2 Read Lock Status, bitOffset: 23, bitWidth: 1, access: read-only}
+      GP4: {description: GP4 Write Lock Status, bitOffset: 24, bitWidth: 2, access: read-only}
+      GP3: {description: GP3 Write Lock Status, bitOffset: 26, bitWidth: 2, access: read-only}
+      FIELD_RETURN: {description: FIELD RETURN Status, bitOffset: 31, bitWidth: 1, access: read-write}
+  CFG0:
+    description: Value of OTP Bank0 Word1 (Configuration and Manufacturing Info.)
+    addressOffset: 0x410
+    resetValue: 0x0
+    resetMask: 0xffffffff
+    fields:
+      BITS: {description: BITS, bitOffset: 0, bitWidth: 32, access: read-write}
+  CFG1:
+    description: Value of OTP Bank0 Word2 (Configuration and Manufacturing Info.)
+    addressOffset: 0x420
+    resetValue: 0x0
+    resetMask: 0xffffffff
+    fields:
+      BITS: {description: BITS, bitOffset: 0, bitWidth: 32, access: read-write}
+  CFG2:
+    description: Value of OTP Bank0 Word3 (Configuration and Manufacturing Info.)
+    addressOffset: 0x430
+    resetValue: 0x0
+    resetMask: 0xffffffff
+    fields:
+      BITS: {description: BITS, bitOffset: 0, bitWidth: 32, access: read-write}
+  CFG3:
+    description: Value of OTP Bank0 Word4 (Configuration and Manufacturing Info.)
+    addressOffset: 0x440
+    resetValue: 0x0
+    resetMask: 0xffffffff
+    fields:
+      BITS: {description: BITS, bitOffset: 0, bitWidth: 32, access: read-write}
+  CFG4:
+    description: Value of OTP Bank0 Word5 (Configuration and Manufacturing Info.)
+    addressOffset: 0x450
+    resetValue: 0x0
+    resetMask: 0xffffffff
+    fields:
+      BITS: {description: BITS, bitOffset: 0, bitWidth: 32, access: read-write}
+  CFG5:
+    description: Value of OTP Bank0 Word6 (Configuration and Manufacturing Info.)
+    addressOffset: 0x460
+    resetValue: 0x0
+    resetMask: 0xffffffff
+    fields:
+      BITS: {description: BITS, bitOffset: 0, bitWidth: 32, access: read-write}
+  CFG6:
+    description: Value of OTP Bank0 Word7 (Configuration and Manufacturing Info.)
+    addressOffset: 0x470
+    resetValue: 0x0
+    resetMask: 0xffffffff
+    fields:
+      BITS: {description: BITS, bitOffset: 0, bitWidth: 32, access: read-write}
+  MEM0:
+    description: Value of OTP Bank1 Word0 (Memory Related Info.)
+    addressOffset: 0x480
+    resetValue: 0x0
+    resetMask: 0xffffffff
+    fields:
+      BITS: {description: BITS, bitOffset: 0, bitWidth: 32, access: read-write}
+  MEM1:
+    description: Value of OTP Bank1 Word1 (Memory Related Info.)
+    addressOffset: 0x490
+    resetValue: 0x0
+    resetMask: 0xffffffff
+    fields:
+      BITS: {description: BITS, bitOffset: 0, bitWidth: 32, access: read-write}
+  MEM2:
+    description: Value of OTP Bank1 Word2 (Memory Related Info.)
+    addressOffset: 0x4a0
+    resetValue: 0x0
+    resetMask: 0xffffffff
+    fields:
+      BITS: {description: BITS, bitOffset: 0, bitWidth: 32, access: read-write}
+  MEM3:
+    description: Value of OTP Bank1 Word3 (Memory Related Info.)
+    addressOffset: 0x4b0
+    resetValue: 0x0
+    resetMask: 0xffffffff
+    fields:
+      BITS: {description: BITS, bitOffset: 0, bitWidth: 32, access: read-write}
+  MEM4:
+    description: Value of OTP Bank1 Word4 (Memory Related Info.)
+    addressOffset: 0x4c0
+    resetValue: 0x0
+    resetMask: 0xffffffff
+    fields:
+      BITS: {description: BITS, bitOffset: 0, bitWidth: 32, access: read-write}
+  ANA0:
+    description: Value of OTP Bank1 Word5 (Analog Info.)
+    addressOffset: 0x4d0
+    resetValue: 0x0
+    resetMask: 0xffffffff
+    fields:
+      BITS: {description: BITS, bitOffset: 0, bitWidth: 32, access: read-write}
+  ANA1:
+    description: Value of OTP Bank1 Word6 (Analog Info.)
+    addressOffset: 0x4e0
+    resetValue: 0x0
+    resetMask: 0xffffffff
+    fields:
+      BITS: {description: BITS, bitOffset: 0, bitWidth: 32, access: read-write}
+  ANA2:
+    description: Value of OTP Bank1 Word7 (Analog Info.)
+    addressOffset: 0x4f0
+    resetValue: 0x0
+    resetMask: 0xffffffff
+    fields:
+      BITS: {description: BITS, bitOffset: 0, bitWidth: 32, access: read-write}
+  SRK0:
+    description: Shadow Register for OTP Bank3 Word0 (SRK Hash)
+    addressOffset: 0x580
+    resetValue: 0x0
+    resetMask: 0xffffffff
+    fields:
+      BITS: {description: BITS, bitOffset: 0, bitWidth: 32, access: read-write}
+  SRK1:
+    description: Shadow Register for OTP Bank3 Word1 (SRK Hash)
+    addressOffset: 0x590
+    resetValue: 0x0
+    resetMask: 0xffffffff
+    fields:
+      BITS: {description: BITS, bitOffset: 0, bitWidth: 32, access: read-write}
+  SRK2:
+    description: Shadow Register for OTP Bank3 Word2 (SRK Hash)
+    addressOffset: 0x5a0
+    resetValue: 0x0
+    resetMask: 0xffffffff
+    fields:
+      BITS: {description: BITS, bitOffset: 0, bitWidth: 32, access: read-write}
+  SRK3:
+    description: Shadow Register for OTP Bank3 Word3 (SRK Hash)
+    addressOffset: 0x5b0
+    resetValue: 0x0
+    resetMask: 0xffffffff
+    fields:
+      BITS: {description: BITS, bitOffset: 0, bitWidth: 32, access: read-write}
+  SRK4:
+    description: Shadow Register for OTP Bank3 Word4 (SRK Hash)
+    addressOffset: 0x5c0
+    resetValue: 0x0
+    resetMask: 0xffffffff
+    fields:
+      BITS: {description: BITS, bitOffset: 0, bitWidth: 32, access: read-write}
+  SRK5:
+    description: Shadow Register for OTP Bank3 Word5 (SRK Hash)
+    addressOffset: 0x5d0
+    resetValue: 0x0
+    resetMask: 0xffffffff
+    fields:
+      BITS: {description: BITS, bitOffset: 0, bitWidth: 32, access: read-write}
+  SRK6:
+    description: Shadow Register for OTP Bank3 Word6 (SRK Hash)
+    addressOffset: 0x5e0
+    resetValue: 0x0
+    resetMask: 0xffffffff
+    fields:
+      BITS: {description: BITS, bitOffset: 0, bitWidth: 32, access: read-write}
+  SRK7:
+    description: Shadow Register for OTP Bank3 Word7 (SRK Hash)
+    addressOffset: 0x5f0
+    resetValue: 0x0
+    resetMask: 0xffffffff
+    fields:
+      BITS: {description: BITS, bitOffset: 0, bitWidth: 32, access: read-write}
+  SJC_RESP0:
+    description: Value of OTP Bank4 Word0 (Secure JTAG Response Field)
+    addressOffset: 0x600
+    resetValue: 0x0
+    resetMask: 0xffffffff
+    fields:
+      BITS: {description: BITS, bitOffset: 0, bitWidth: 32, access: read-write}
+  SJC_RESP1:
+    description: Value of OTP Bank4 Word1 (Secure JTAG Response Field)
+    addressOffset: 0x610
+    resetValue: 0x0
+    resetMask: 0xffffffff
+    fields:
+      BITS: {description: BITS, bitOffset: 0, bitWidth: 32, access: read-write}
+  MAC0:
+    description: Value of OTP Bank4 Word2 (MAC Address)
+    addressOffset: 0x620
+    resetValue: 0x0
+    resetMask: 0xffffffff
+    fields:
+      BITS: {description: BITS, bitOffset: 0, bitWidth: 32, access: read-write}
+  MAC1:
+    description: Value of OTP Bank4 Word3 (MAC Address)
+    addressOffset: 0x630
+    resetValue: 0x0
+    resetMask: 0xffffffff
+    fields:
+      BITS: {description: BITS, bitOffset: 0, bitWidth: 32, access: read-write}
+  MAC2:
+    description: Value of OTP Bank4 Word4 (MAC2 Address)
+    addressOffset: 0x640
+    resetValue: 0x0
+    resetMask: 0xffffffff
+    fields:
+      BITS: {description: BITS, bitOffset: 0, bitWidth: 32, access: read-write}
+  GP1:
+    description: Value of OTP Bank4 Word6 (General Purpose Customer Defined Info)
+    addressOffset: 0x660
+    resetValue: 0x0
+    resetMask: 0xffffffff
+    fields:
+      BITS: {description: BITS, bitOffset: 0, bitWidth: 32, access: read-write}
+  GP2:
+    description: Value of OTP Bank4 Word7 (General Purpose Customer Defined Info)
+    addressOffset: 0x670
+    resetValue: 0x0
+    resetMask: 0xffffffff
+    fields:
+      BITS: {description: BITS, bitOffset: 0, bitWidth: 32, access: read-write}
+  SW_GP1:
+    description: Value of OTP Bank5 Word0 (SW GP1)
+    addressOffset: 0x680
+    resetValue: 0x0
+    resetMask: 0xffffffff
+    fields:
+      BITS: {description: BITS, bitOffset: 0, bitWidth: 32, access: read-write}
+  SW_GP20:
+    description: Value of OTP Bank5 Word1 (SW GP2)
+    addressOffset: 0x690
+    resetValue: 0x0
+    resetMask: 0xffffffff
+    fields:
+      BITS: {description: BITS, bitOffset: 0, bitWidth: 32, access: read-write}
+  SW_GP21:
+    description: Value of OTP Bank5 Word2 (SW GP2)
+    addressOffset: 0x6a0
+    resetValue: 0x0
+    resetMask: 0xffffffff
+    fields:
+      BITS: {description: BITS, bitOffset: 0, bitWidth: 32, access: read-write}
+  SW_GP22:
+    description: Value of OTP Bank5 Word3 (SW GP2)
+    addressOffset: 0x6b0
+    resetValue: 0x0
+    resetMask: 0xffffffff
+    fields:
+      BITS: {description: BITS, bitOffset: 0, bitWidth: 32, access: read-write}
+  SW_GP23:
+    description: Value of OTP Bank5 Word4 (SW GP2)
+    addressOffset: 0x6c0
+    resetValue: 0x0
+    resetMask: 0xffffffff
+    fields:
+      BITS: {description: BITS, bitOffset: 0, bitWidth: 32, access: read-write}
+  MISC_CONF0:
+    description: Value of OTP Bank5 Word5 (Misc Conf)
+    addressOffset: 0x6d0
+    resetValue: 0x0
+    resetMask: 0xffffffff
+    fields:
+      BITS: {description: BITS, bitOffset: 0, bitWidth: 32, access: read-write}
+  MISC_CONF1:
+    description: Value of OTP Bank5 Word6 (Misc Conf)
+    addressOffset: 0x6e0
+    resetValue: 0x0
+    resetMask: 0xffffffff
+    fields:
+      BITS: {description: BITS, bitOffset: 0, bitWidth: 32, access: read-write}
+  SRK_REVOKE:
+    description: Value of OTP Bank5 Word7 (SRK Revoke)
+    addressOffset: 0x6f0
+    resetValue: 0x0
+    resetMask: 0xffffffff
+    fields:
+      BITS: {description: BITS, bitOffset: 0, bitWidth: 32, access: read-write}
+  GP30:
+    description: Value of OTP Bank7 Word0 (GP3)
+    addressOffset: 0x880
+    resetValue: 0x0
+    resetMask: 0xffffffff
+    fields:
+      BITS: {description: BITS, bitOffset: 0, bitWidth: 32, access: read-write}
+  GP31:
+    description: Value of OTP Bank7 Word1 (GP3)
+    addressOffset: 0x890
+    resetValue: 0x0
+    resetMask: 0xffffffff
+    fields:
+      BITS: {description: BITS, bitOffset: 0, bitWidth: 32, access: read-write}
+  GP32:
+    description: Value of OTP Bank7 Word2 (GP3)
+    addressOffset: 0x8a0
+    resetValue: 0x0
+    resetMask: 0xffffffff
+    fields:
+      BITS: {description: BITS, bitOffset: 0, bitWidth: 32, access: read-write}
+  GP33:
+    description: Value of OTP Bank7 Word3 (GP3)
+    addressOffset: 0x8b0
+    resetValue: 0x0
+    resetMask: 0xffffffff
+    fields:
+      BITS: {description: BITS, bitOffset: 0, bitWidth: 32, access: read-write}
+  GP40:
+    description: Value of OTP Bank7 Word4 (GP4)
+    addressOffset: 0x8c0
+    resetValue: 0x0
+    resetMask: 0xffffffff
+    fields:
+      BITS: {description: BITS, bitOffset: 0, bitWidth: 32, access: read-write}
+  GP41:
+    description: Value of OTP Bank7 Word5 (GP4)
+    addressOffset: 0x8d0
+    resetValue: 0x0
+    resetMask: 0xffffffff
+    fields:
+      BITS: {description: BITS, bitOffset: 0, bitWidth: 32, access: read-write}
+  GP42:
+    description: Value of OTP Bank7 Word6 (GP4)
+    addressOffset: 0x8e0
+    resetValue: 0x0
+    resetMask: 0xffffffff
+    fields:
+      BITS: {description: BITS, bitOffset: 0, bitWidth: 32, access: read-write}
+  GP43:
+    description: Value of OTP Bank7 Word7 (GP4)
+    addressOffset: 0x8f0
+    resetValue: 0x0
+    resetMask: 0xffffffff
+    fields:
+      BITS: {description: BITS, bitOffset: 0, bitWidth: 32, access: read-write}
+CTRL:
+  BUSY:
+    NOT_BUSY: [0, No write or read access to OTP started.]
+    BUSY: [1, Write or read access to OTP started.]
+  ERROR:
+    NO_ERROR: [0, No error.]
+    ERROR: [1, "Error - access to a locked region requested."]
+  RELOAD_SHADOWS:
+    SHADOW_NOFORCE_RELOAD: [0, Do not force shadow register re-load.]
+    SHADOW_FORCE_RELOAD: [1, Force shadow register re-load. This bit is cleared automatically after shadow registers are re-loaded.]
+  WR_UNLOCK:
+    NO_KEY: [0, OTP write access is locked.]
+    KEY: [15991, OTP write access is unlocked.]
+SW_STICKY:
+  SRK_REVOKE_LOCK:
+    notblocked: [0, "The writing of this region's shadow register and OTP fuse word are not blocked."]
+    blocked: [1, "The writing of this region's shadow register and OTP fuse word are blocked. Once this bit is set, it is always high unless a POR is issued."]
+  FIELD_RETURN_LOCK:
+    notblocked: [0, "Writing to this region's shadow register and OTP fuse word are not blocked."]
+    blocked: [1, "Writing to this region's shadow register and OTP fuse word are blocked. Once this bit is set, it is always high unless a POR is issued."]
+SCS:
+  HAB_JDE:
+    jtag_dbg_dis: [0, JTAG debugging is not enabled by the HAB (it may still be enabled by other mechanisms).]
+    jtag_dbg_en: [1, JTAG debugging is enabled by the HAB (though this signal may be gated off).]
+  LOCK:
+    unlocked: [0, Bits in this register are unlocked.]
+    locked: [1, "Bits in this register are locked. When set, all of the bits in this register are locked and can not be changed through SW programming. After this bit is set, it can only be cleared by a POR."]
+LOCK:
+  SJC_RESP:
+    notblocked: [0, "The writing or reading of this region's shadow register and OTP fuse word are not blocked."]
+    blocked: [1, "When set, the writing of this region's shadow register and OTP fuse word are blocked. The read of this region's shadow register and OTP fuse word are also blocked"]
+  GP4_RLOCK:
+    notblocked: [0, "Reading of this region's shadow register and OTP fuse word are not blocked."]
+    blocked: [1, "When set, the reading of this region's shadow register and OTP fuse word are blocked."]
+  SW_GP1:
+    notblocked: [0, "Writing of this region's shadow register and OTP fuse word are not blocked."]
+    blocked: [1, "When set, the writing of this region's shadow register and OTP fuse word are blocked."]
+  SW_GP2_LOCK:
+    notblocked: [0, "Writing of this region's shadow register and OTP fuse word are not blocked."]
+    blocked: [1, "When set, the writing of this region's shadow register and OTP fuse word are blocked."]
+  MISC_CONF:
+    notblocked: [0, "Writing of this region's shadow register and OTP fuse word are not blocked."]
+    blocked: [1, "When set, the writing of this region's shadow register and OTP fuse word are blocked."]
+  SW_GP2_RLOCK:
+    notblocked: [0, "The reading of this region's shadow register and OTP fuse word are not blocked."]
+    blocked: [1, "When set, the reading of this region's shadow register and OTP fuse word are blocked."]
+  FIELD_RETURN:
+    functional: [0, The device is a functional part.]
+    field_returned: [1, The device is a field returned part.]

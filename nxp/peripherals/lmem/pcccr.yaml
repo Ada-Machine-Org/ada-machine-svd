@@ -1,0 +1,199 @@
+# SPDX-License-Identifier: BSD-3-Clause
+# Made by tools/import_svd.py. Do not edit: corrections go into patches/.
+_add:
+  PCCCR:
+    description: Cache control register
+    addressOffset: 0x0
+    resetValue: 0x0
+    resetMask: 0xffffffff
+    fields:
+      ENCACHE: {description: Cache enable, bitOffset: 0, bitWidth: 1, access: read-write}
+      ENWRBUF: {description: Enable Write Buffer, bitOffset: 1, bitWidth: 1, access: read-write}
+      PCCR2: {description: Forces all cacheable spaces to write through, bitOffset: 2, bitWidth: 1, access: read-write}
+      PCCR3: {description: Forces no allocation on cache misses (must also have PCCR2 asserted), bitOffset: 3, bitWidth: 1, access: read-write}
+      INVW0: {description: Invalidate Way 0, bitOffset: 24, bitWidth: 1, access: read-write}
+      PUSHW0: {description: Push Way 0, bitOffset: 25, bitWidth: 1, access: read-write}
+      INVW1: {description: Invalidate Way 1, bitOffset: 26, bitWidth: 1, access: read-write}
+      PUSHW1: {description: Push Way 1, bitOffset: 27, bitWidth: 1, access: read-write}
+      GO: {description: Initiate Cache Command, bitOffset: 31, bitWidth: 1, access: read-write}
+  PCCLCR:
+    description: Cache line control register
+    addressOffset: 0x4
+    resetValue: 0x0
+    resetMask: 0xffffffff
+    fields:
+      LGO: {description: Initiate Cache Line Command, bitOffset: 0, bitWidth: 1, access: read-write}
+      CACHEADDR: {description: Cache address, bitOffset: 2, bitWidth: 10, access: read-write}
+      WSEL: {description: Way select, bitOffset: 14, bitWidth: 1, access: read-write}
+      TDSEL: {description: Tag/Data Select, bitOffset: 16, bitWidth: 1, access: read-write}
+      LCIVB: {description: Line Command Initial Valid Bit, bitOffset: 20, bitWidth: 1, access: read-only}
+      LCIMB: {description: Line Command Initial Modified Bit, bitOffset: 21, bitWidth: 1, access: read-only}
+      LCWAY: {description: Line Command Way, bitOffset: 22, bitWidth: 1, access: read-only}
+      LCMD: {description: Line Command, bitOffset: 24, bitWidth: 2, access: read-write}
+      LADSEL: {description: Line Address Select, bitOffset: 26, bitWidth: 1, access: read-write}
+      LACC: {description: Line access type, bitOffset: 27, bitWidth: 1, access: read-write}
+  PCCSAR:
+    description: Cache search address register
+    addressOffset: 0x8
+    resetValue: 0x0
+    resetMask: 0xffffffff
+    fields:
+      LGO: {description: Initiate Cache Line Command, bitOffset: 0, bitWidth: 1, access: read-write}
+      PHYADDR: {description: Physical Address, bitOffset: 2, bitWidth: 30, access: read-write}
+  PCCCVR:
+    description: Cache read/write value register
+    addressOffset: 0xc
+    resetValue: 0x0
+    resetMask: 0xffffffff
+    fields:
+      DATA: {description: Cache read/write Data, bitOffset: 0, bitWidth: 32, access: read-write}
+  PCCRMR:
+    description: Cache regions mode register
+    addressOffset: 0x20
+    resetValue: 0xaa0fa000
+    resetMask: 0xffffffff
+    fields:
+      R15: {description: Region 15 mode, bitOffset: 0, bitWidth: 2, access: read-write}
+      R14: {description: Region 14 mode, bitOffset: 2, bitWidth: 2, access: read-write}
+      R13: {description: Region 13 mode, bitOffset: 4, bitWidth: 2, access: read-write}
+      R12: {description: Region 12 mode, bitOffset: 6, bitWidth: 2, access: read-write}
+      R11: {description: Region 11 mode, bitOffset: 8, bitWidth: 2, access: read-write}
+      R10: {description: Region 10 mode, bitOffset: 10, bitWidth: 2, access: read-write}
+      R9: {description: Region 9 mode, bitOffset: 12, bitWidth: 2, access: read-write}
+      R8: {description: Region 8 mode, bitOffset: 14, bitWidth: 2, access: read-write}
+      R7: {description: Region 7 mode, bitOffset: 16, bitWidth: 2, access: read-write}
+      R6: {description: Region 6 mode, bitOffset: 18, bitWidth: 2, access: read-write}
+      R5: {description: Region 5 mode, bitOffset: 20, bitWidth: 2, access: read-write}
+      R4: {description: Region 4 mode, bitOffset: 22, bitWidth: 2, access: read-write}
+      R3: {description: Region 3 mode, bitOffset: 24, bitWidth: 2, access: read-write}
+      R2: {description: Region 2 mode, bitOffset: 26, bitWidth: 2, access: read-write}
+      R1: {description: Region 1 mode, bitOffset: 28, bitWidth: 2, access: read-write}
+      R0: {description: Region 0 mode, bitOffset: 30, bitWidth: 2, access: read-write}
+PCCCR:
+  ENCACHE:
+    V0: [0, Cache disabled]
+    V1: [1, Cache enabled]
+  ENWRBUF:
+    V0: [0, Write buffer disabled]
+    V1: [1, Write buffer enabled]
+  INVW0:
+    V0: [0, No operation]
+    V1: [1, "When setting the GO bit, invalidate all lines in way 0."]
+  PUSHW0:
+    V0: [0, No operation]
+    V1: [1, "When setting the GO bit, push all modified lines in way 0"]
+  INVW1:
+    V0: [0, No operation]
+    V1: [1, "When setting the GO bit, invalidate all lines in way 1"]
+  PUSHW1:
+    V0: [0, No operation]
+    V1: [1, "When setting the GO bit, push all modified lines in way 1"]
+  GO:
+    V0: [0, "Write: no effect. Read: no cache command active."]
+    V1: [1, "Write: initiate command indicated by bits 27-24. Read: cache command active."]
+PCCLCR:
+  LGO:
+    V0: [0, "Write: no effect. Read: no line command active."]
+    V1: [1, "Write: initiate line command indicated by bits 27-24. Read: line command active."]
+  WSEL:
+    V0: [0, Way 0]
+    V1: [1, Way 1]
+  TDSEL:
+    V0: [0, Data]
+    V1: [1, Tag]
+  LCMD:
+    V00: [0, Search and read or write]
+    V01: [1, Invalidate]
+    V10: [2, Push]
+    V11: [3, Clear]
+  LADSEL:
+    V0: [0, Cache address]
+    V1: [1, Physical address]
+  LACC:
+    V0: [0, Read]
+    V1: [1, Write]
+PCCSAR:
+  LGO:
+    V0: [0, "Write: no effect. Read: no line command active."]
+    V1: [1, "Write: initiate line command indicated by bits CLCR[27:24]. Read: line command active."]
+PCCRMR:
+  R15:
+    V00: [0, Non-cacheable]
+    V01: [1, Non-cacheable]
+    V10: [2, Write-through]
+    V11: [3, Write-back]
+  R14:
+    V00: [0, Non-cacheable]
+    V01: [1, Non-cacheable]
+    V10: [2, Write-through]
+    V11: [3, Write-back]
+  R13:
+    V00: [0, Non-cacheable]
+    V01: [1, Non-cacheable]
+    V10: [2, Write-through]
+    V11: [3, Write-back]
+  R12:
+    V00: [0, Non-cacheable]
+    V01: [1, Non-cacheable]
+    V10: [2, Write-through]
+    V11: [3, Write-back]
+  R11:
+    V00: [0, Non-cacheable]
+    V01: [1, Non-cacheable]
+    V10: [2, Write-through]
+    V11: [3, Write-back]
+  R10:
+    V00: [0, Non-cacheable]
+    V01: [1, Non-cacheable]
+    V10: [2, Write-through]
+    V11: [3, Write-back]
+  R9:
+    V00: [0, Non-cacheable]
+    V01: [1, Non-cacheable]
+    V10: [2, Write-through]
+    V11: [3, Write-back]
+  R8:
+    V00: [0, Non-cacheable]
+    V01: [1, Non-cacheable]
+    V10: [2, Write-through]
+    V11: [3, Write-back]
+  R7:
+    V00: [0, Non-cacheable]
+    V01: [1, Non-cacheable]
+    V10: [2, Write-through]
+    V11: [3, Write-back]
+  R6:
+    V00: [0, Non-cacheable]
+    V01: [1, Non-cacheable]
+    V10: [2, Write-through]
+    V11: [3, Write-back]
+  R5:
+    V00: [0, Non-cacheable]
+    V01: [1, Non-cacheable]
+    V10: [2, Write-through]
+    V11: [3, Write-back]
+  R4:
+    V00: [0, Non-cacheable]
+    V01: [1, Non-cacheable]
+    V10: [2, Write-through]
+    V11: [3, Write-back]
+  R3:
+    V00: [0, Non-cacheable]
+    V01: [1, Non-cacheable]
+    V10: [2, Write-through]
+    V11: [3, Write-back]
+  R2:
+    V00: [0, Non-cacheable]
+    V01: [1, Non-cacheable]
+    V10: [2, Write-through]
+    V11: [3, Write-back]
+  R1:
+    V00: [0, Non-cacheable]
+    V01: [1, Non-cacheable]
+    V10: [2, Write-through]
+    V11: [3, Write-back]
+  R0:
+    V00: [0, Non-cacheable]
+    V01: [1, Non-cacheable]
+    V10: [2, Write-through]
+    V11: [3, Write-back]

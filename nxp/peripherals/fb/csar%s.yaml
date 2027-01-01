@@ -1,0 +1,131 @@
+# SPDX-License-Identifier: BSD-3-Clause
+# Made by tools/import_svd.py. Do not edit: corrections go into patches/.
+_add:
+  CSAR%s:
+    dim: 6
+    dimIncrement: 0xc
+    dimIndex: "0-5"
+    description: Chip select address register
+    addressOffset: 0x0
+    resetValue: 0x0
+    resetMask: 0xffffffff
+    fields:
+      BA: {description: Base address, bitOffset: 16, bitWidth: 16, access: read-write}
+  CSMR%s:
+    dim: 6
+    dimIncrement: 0xc
+    dimIndex: "0-5"
+    description: Chip select mask register
+    addressOffset: 0x4
+    resetValue: 0x0
+    resetMask: 0xffffffff
+    fields:
+      V: {description: Valid, bitOffset: 0, bitWidth: 1, access: read-write}
+      WP: {description: Write protect, bitOffset: 8, bitWidth: 1, access: read-write}
+      BAM: {description: Base address mask, bitOffset: 16, bitWidth: 16, access: read-write}
+  CSCR%s:
+    dim: 6
+    dimIncrement: 0xc
+    dimIndex: "0-5"
+    description: Chip select control register
+    addressOffset: 0x8
+    resetValue: 0x3ffc00
+    resetMask: 0xffffffff
+    fields:
+      BSTW: {description: Burst-write enable, bitOffset: 3, bitWidth: 1, access: read-write}
+      BSTR: {description: Burst-read enable, bitOffset: 4, bitWidth: 1, access: read-write}
+      BEM: {description: Byte-enable mode, bitOffset: 5, bitWidth: 1, access: read-write}
+      PS: {description: Port size, bitOffset: 6, bitWidth: 2, access: read-write}
+      AA: {description: Auto-acknowledge enable, bitOffset: 8, bitWidth: 1, access: read-write}
+      BLS: {description: Byte-lane shift, bitOffset: 9, bitWidth: 1, access: read-write}
+      WS: {description: Wait states, bitOffset: 10, bitWidth: 6, access: read-write}
+      WRAH: {description: Write address hold or deselect, bitOffset: 16, bitWidth: 2, access: read-write}
+      RDAH: {description: Read address hold or deselect, bitOffset: 18, bitWidth: 2, access: read-write}
+      ASET: {description: Address setup, bitOffset: 20, bitWidth: 2, access: read-write}
+      EXTS: {description: no description available, bitOffset: 22, bitWidth: 1, access: read-write}
+      SWSEN: {description: Secondary wait state enable, bitOffset: 23, bitWidth: 1, access: read-write}
+      SWS: {description: Secondary wait states, bitOffset: 26, bitWidth: 6, access: read-write}
+  CSPMCR:
+    description: Chip select port multiplexing control register
+    addressOffset: 0x60
+    resetValue: 0x0
+    resetMask: 0xffffffff
+    fields:
+      GROUP5: {description: FlexBus signal group 5 multiplex control, bitOffset: 12, bitWidth: 4, access: read-write}
+      GROUP4: {description: FlexBus signal group 4 multiplex control, bitOffset: 16, bitWidth: 4, access: read-write}
+      GROUP3: {description: FlexBus signal group 3 multiplex control, bitOffset: 20, bitWidth: 4, access: read-write}
+      GROUP2: {description: FlexBus signal group 2 multiplex control, bitOffset: 24, bitWidth: 4, access: read-write}
+      GROUP1: {description: FlexBus signal group 1 multiplex control, bitOffset: 28, bitWidth: 4, access: read-write}
+CSMR%s:
+  V:
+    V0: [0, Chip select invalid]
+    V1: [1, Chip select valid]
+  WP:
+    V0: [0, Read and write accesses are allowed]
+    V1: [1, Only read accesses are allowed]
+  BAM:
+    V0: [0, Corresponding address bit is used in chip-select decode]
+    V1: [1, "Corresponding address bit is a don't care in chip-select decode."]
+CSCR%s:
+  BSTW:
+    V0: [0, "Break data larger than the specified port size into individual, port-sized, non-burst writes. For example, a longword write to an 8-bit port takes four byte writes."]
+    V1: [1, "Enables burst write of data larger than the specified port size, including longword writes to 8 and 16-bit ports, word writes to 8-bit ports, and line writes to 8-, 16-, and 32-bit ports."]
+  BSTR:
+    V0: [0, "Data exceeding the specified port size is broken into individual, port-sized, non-burst reads. For example, a longword read from an 8-bit port is broken into four 8-bit reads."]
+    V1: [1, "Enables data burst reads larger than the specified port size, including longword reads from 8- and 16-bit ports, word reads from 8-bit ports, and line reads from 8, 16-, and 32-bit ports."]
+  BEM:
+    V0: [0, The FB_BE n signals are not asserted for reads. The FB_BE n signals are asserted for data write only.]
+    V1: [1, The FB_BE n signals are asserted for read and write accesses]
+  PS:
+    V00: [0, "32-bit port size. Valid data sampled and driven on FB_D[31:0]"]
+    V01: [1, "8-bit port size. Valid data sampled and driven on FB_D[31:24] if BLS = 0 or FB_D[7:0] if BLS = 1"]
+    V10: [2, "16-bit port size. Valid data sampled and driven on FB_D[31:16] if BLS = 0 or FB_D[15:0] if BLS = 1"]
+    V11: [3, "16-bit port size. Valid data sampled and driven on FB_D[31:16] if BLS = 0 or FB_D[15:0] if BLS = 1"]
+  AA:
+    V0: [0, No internal FB_TA is asserted. Cycle is terminated externally]
+    V1: [1, Internal transfer acknowledge is asserted as specified by WS]
+  BLS:
+    V0: [0, Not shifted. Data is left-justfied on FB_AD.]
+    V1: [1, Shifted. Data is right justified on FB_AD.]
+  WRAH:
+    V00: [0, Hold address and attributes one cycle after FB_CSn negates on writes. (Default FB_CSn)]
+    V01: [1, Hold address and attributes two cycles after FB_CSn negates on writes.]
+    V10: [2, Hold address and attributes three cycles after FB_CSn negates on writes.]
+    V11: [3, Hold address and attributes four cycles after FB_CSn negates on writes. (Default FB_CS0)]
+  RDAH:
+    V00: [0, "If AA is cleared, 1 cycle. If AA is set, 0 cycles."]
+    V01: [1, "If AA is cleared, 2 cycles. If AA is set, 1 cycle."]
+    V10: [2, "If AA is cleared, 3 cycles. If AA is set, 2 cycles."]
+    V11: [3, "If AA is cleared, 4 cycles. If AA is set, 3 cycles."]
+  ASET:
+    V00: [0, Assert FB_CSn on first rising clock edge after address is asserted. (Default FB_CSn)]
+    V01: [1, Assert FB_CSn on second rising clock edge after address is asserted.]
+    V10: [2, Assert FB_CSn on third rising clock edge after address is asserted.]
+    V11: [3, Assert FB_CSn on fourth rising clock edge after address is asserted. (Default FB_CS0)]
+  EXTS:
+    V0: [0, "FB_TS /FB_ALE asserts for one bus clock cycle"]
+    V1: [1, "FB_TS /FB_ALE remains asserted until the first positive clock edge after FB_CSn asserts"]
+  SWSEN:
+    V0: [0, The WS value inserts wait states before an internal transfer acknowledge is generated for all transfers]
+    V1: [1, The SWS value inserts wait states before an internal transfer acknowledge is generated for burst transfer secondary terminations]
+CSPMCR:
+  GROUP5:
+    V0000: [0, FB_TA]
+    V0001: [1, "FB_CS3. You must also set CSCRn[AA]."]
+    V0010: [2, "FB_BE_7_0. You must also set CSCRn[AA]."]
+  GROUP4:
+    V0000: [0, FB_TBST]
+    V0001: [1, FB_CS2]
+    V0010: [2, FB_BE_15_8]
+  GROUP3:
+    V0000: [0, FB_CS5]
+    V0001: [1, FB_TSIZ1]
+    V0010: [2, FB_BE_23_16]
+  GROUP2:
+    V0000: [0, FB_CS4]
+    V0001: [1, FB_TSIZ0]
+    V0010: [2, FB_BE_31_24]
+  GROUP1:
+    V0000: [0, FB_ALE]
+    V0001: [1, FB_CS1]
+    V0010: [2, FB_TS]

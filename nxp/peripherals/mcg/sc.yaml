@@ -1,0 +1,41 @@
+# SPDX-License-Identifier: BSD-3-Clause
+# Made by tools/import_svd.py. Do not edit: corrections go into patches/.
+_add:
+  SC:
+    description: MCG Status and Control Register
+    addressOffset: 0x8
+    size: 8
+    resetValue: 0x2
+    resetMask: 0xff
+    fields:
+      LOCS0: {description: OSC0 Loss of Clock Status, bitOffset: 0, bitWidth: 1, access: read-write}
+      FCRDIV: {description: Fast Clock Internal Reference Divider, bitOffset: 1, bitWidth: 3, access: read-write}
+      FLTPRSRV: {description: FLL Filter Preserve Enable, bitOffset: 4, bitWidth: 1, access: read-write}
+      ATMF: {description: Automatic Trim Machine Fail Flag, bitOffset: 5, bitWidth: 1, access: read-write}
+      ATMS: {description: Automatic Trim Machine Select, bitOffset: 6, bitWidth: 1, access: read-write}
+      ATME: {description: Automatic Trim Machine Enable, bitOffset: 7, bitWidth: 1, access: read-write}
+SC:
+  LOCS0:
+    V0: [0, Loss of OSC0 has not occurred.]
+    V1: [1, Loss of OSC0 has occurred.]
+  FCRDIV:
+    V000: [0, Divide Factor is 1]
+    V001: [1, Divide Factor is 2.]
+    V010: [2, Divide Factor is 4.]
+    V011: [3, Divide Factor is 8.]
+    V100: [4, Divide Factor is 16]
+    V101: [5, Divide Factor is 32]
+    V110: [6, Divide Factor is 64]
+    V111: [7, Divide Factor is 128.]
+  FLTPRSRV:
+    V0: [0, FLL filter and FLL frequency will reset on changes to currect clock mode.]
+    V1: [1, Fll filter and FLL frequency retain their previous values during new clock mode change.]
+  ATMF:
+    V0: [0, Automatic Trim Machine completed normally.]
+    V1: [1, Automatic Trim Machine failed.]
+  ATMS:
+    V0: [0, "32 kHz Internal Reference Clock selected."]
+    V1: [1, "4 MHz Internal Reference Clock selected."]
+  ATME:
+    V0: [0, Auto Trim Machine disabled.]
+    V1: [1, Auto Trim Machine enabled.]

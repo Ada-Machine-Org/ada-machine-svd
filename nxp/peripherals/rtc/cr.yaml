@@ -1,0 +1,54 @@
+# SPDX-License-Identifier: BSD-3-Clause
+# Made by tools/import_svd.py. Do not edit: corrections go into patches/.
+_add:
+  CR:
+    description: RTC Control Register
+    addressOffset: 0x10
+    resetValue: 0x0
+    resetMask: 0xffffffff
+    fields:
+      SWR: {description: Software Reset, bitOffset: 0, bitWidth: 1, access: read-write}
+      WPE: {description: Wakeup Pin Enable, bitOffset: 1, bitWidth: 1, access: read-write}
+      SUP: {description: Supervisor Access, bitOffset: 2, bitWidth: 1, access: read-write}
+      UM: {description: Update Mode, bitOffset: 3, bitWidth: 1, access: read-write}
+      WPS: {description: Wakeup Pin Select, bitOffset: 4, bitWidth: 1, access: read-write}
+      OSCE: {description: Oscillator Enable, bitOffset: 8, bitWidth: 1, access: read-write}
+      CLKO: {description: Clock Output, bitOffset: 9, bitWidth: 1, access: read-write}
+      SC16P: {description: Oscillator 16pF Load Configure, bitOffset: 10, bitWidth: 1, access: read-write}
+      SC8P: {description: Oscillator 8pF Load Configure, bitOffset: 11, bitWidth: 1, access: read-write}
+      SC4P: {description: Oscillator 4pF Load Configure, bitOffset: 12, bitWidth: 1, access: read-write}
+      SC2P: {description: Oscillator 2pF Load Configure, bitOffset: 13, bitWidth: 1, access: read-write}
+CR:
+  SWR:
+    V0: [0, No effect.]
+    V1: [1, "Resets all RTC registers except for the SWR bit . The SWR bit is cleared by POR and by software explicitly clearing it."]
+  WPE:
+    V0: [0, Wakeup pin is disabled.]
+    V1: [1, Wakeup pin is enabled and wakeup pin asserts if the RTC interrupt asserts or the wakeup pin is turned on.]
+  SUP:
+    V0: [0, Non-supervisor mode write accesses are not supported and generate a bus error.]
+    V1: [1, Non-supervisor mode write accesses are supported.]
+  UM:
+    V0: [0, Registers cannot be written when locked.]
+    V1: [1, Registers can be written when locked under limited conditions.]
+  WPS:
+    V0: [0, "Wakeup pin asserts (active low, open drain) if the RTC interrupt asserts or the wakeup pin is turned on."]
+    V1: [1, "Wakeup pin instead outputs the RTC 32kHz clock, provided the wakeup pin is turned on and the 32kHz clock is output to other peripherals."]
+  OSCE:
+    V0: [0, "32.768 kHz oscillator is disabled."]
+    V1: [1, "32.768 kHz oscillator is enabled. After setting this bit, wait the oscillator startup time before enabling the time counter to allow the 32.768 kHz clock time to stabilize."]
+  CLKO:
+    V0: [0, The 32 kHz clock is output to other peripherals.]
+    V1: [1, The 32 kHz clock is not output to other peripherals.]
+  SC16P:
+    V0: [0, Disable the load.]
+    V1: [1, Enable the additional load.]
+  SC8P:
+    V0: [0, Disable the load.]
+    V1: [1, Enable the additional load.]
+  SC4P:
+    V0: [0, Disable the load.]
+    V1: [1, Enable the additional load.]
+  SC2P:
+    V0: [0, Disable the load.]
+    V1: [1, Enable the additional load.]

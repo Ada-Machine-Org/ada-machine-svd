@@ -1,0 +1,918 @@
+# SPDX-License-Identifier: BSD-3-Clause
+# Made by tools/import_svd.py. Do not edit: corrections go into patches/.
+_add:
+  DS_ADDR:
+    description: DMA System Address
+    addressOffset: 0x0
+    resetValue: 0x0
+    resetMask: 0xffffffff
+    fields:
+      DS_ADDR: {description: System address, bitOffset: 0, bitWidth: 32, access: read-write}
+  BLK_ATT:
+    description: Block Attributes
+    addressOffset: 0x4
+    resetValue: 0x10000
+    resetMask: 0xffffffff
+    fields:
+      BLKSIZE: {description: Transfer block size, bitOffset: 0, bitWidth: 13, access: read-write}
+      BLKCNT: {description: Blocks count for current transfer, bitOffset: 16, bitWidth: 16, access: read-write}
+  CMD_ARG:
+    description: Command Argument
+    addressOffset: 0x8
+    resetValue: 0x0
+    resetMask: 0xffffffff
+    fields:
+      CMDARG: {description: Command argument, bitOffset: 0, bitWidth: 32, access: read-write}
+  CMD_XFR_TYP:
+    description: Command Transfer Type
+    addressOffset: 0xc
+    resetValue: 0x0
+    resetMask: 0xffffffff
+    fields:
+      RSPTYP: {description: Response type select, bitOffset: 16, bitWidth: 2, access: read-write}
+      CCCEN: {description: Command CRC check enable, bitOffset: 19, bitWidth: 1, access: read-write}
+      CICEN: {description: Command index check enable, bitOffset: 20, bitWidth: 1, access: read-write}
+      DPSEL: {description: Data present select, bitOffset: 21, bitWidth: 1, access: read-write}
+      CMDTYP: {description: Command type, bitOffset: 22, bitWidth: 2, access: read-write}
+      CMDINX: {description: Command index, bitOffset: 24, bitWidth: 6, access: read-write}
+  CMD_RSP0:
+    description: Command Response0
+    addressOffset: 0x10
+    access: read-only
+    resetValue: 0x0
+    resetMask: 0xffffffff
+    fields:
+      CMDRSP0: {description: Command response 0, bitOffset: 0, bitWidth: 32, access: read-only}
+  CMD_RSP1:
+    description: Command Response1
+    addressOffset: 0x14
+    access: read-only
+    resetValue: 0x0
+    resetMask: 0xffffffff
+    fields:
+      CMDRSP1: {description: Command response 1, bitOffset: 0, bitWidth: 32, access: read-only}
+  CMD_RSP2:
+    description: Command Response2
+    addressOffset: 0x18
+    access: read-only
+    resetValue: 0x0
+    resetMask: 0xffffffff
+    fields:
+      CMDRSP2: {description: Command response 2, bitOffset: 0, bitWidth: 32, access: read-only}
+  CMD_RSP3:
+    description: Command Response3
+    addressOffset: 0x1c
+    access: read-only
+    resetValue: 0x0
+    resetMask: 0xffffffff
+    fields:
+      CMDRSP3: {description: Command response 3, bitOffset: 0, bitWidth: 32, access: read-only}
+  DATA_BUFF_ACC_PORT:
+    description: Data Buffer Access Port
+    addressOffset: 0x20
+    resetValue: 0x0
+    resetMask: 0xffffffff
+    fields:
+      DATCONT: {description: Data content, bitOffset: 0, bitWidth: 32, access: read-write}
+  PRES_STATE:
+    description: Present State
+    addressOffset: 0x24
+    access: read-only
+    resetValue: 0x8080
+    resetMask: 0x72ffff
+    fields:
+      CIHB: {description: Command inhibit (CMD), bitOffset: 0, bitWidth: 1, access: read-only}
+      CDIHB: {description: Command Inhibit Data (DATA), bitOffset: 1, bitWidth: 1, access: read-only}
+      DLA: {description: Data line active, bitOffset: 2, bitWidth: 1, access: read-only}
+      SDSTB: {description: SD clock stable, bitOffset: 3, bitWidth: 1, access: read-only}
+      IPGOFF: {description: Peripheral clock gated off internally, bitOffset: 4, bitWidth: 1, access: read-only}
+      HCKOFF: {description: HCLK gated off internally, bitOffset: 5, bitWidth: 1, access: read-only}
+      PEROFF: {description: IPG_PERCLK gated off internally, bitOffset: 6, bitWidth: 1, access: read-only}
+      SDOFF: {description: SD clock gated off internally, bitOffset: 7, bitWidth: 1, access: read-only}
+      WTA: {description: Write transfer active, bitOffset: 8, bitWidth: 1, access: read-only}
+      RTA: {description: Read transfer active, bitOffset: 9, bitWidth: 1, access: read-only}
+      BWEN: {description: Buffer write enable, bitOffset: 10, bitWidth: 1, access: read-only}
+      BREN: {description: Buffer read enable, bitOffset: 11, bitWidth: 1, access: read-only}
+      RTR: {description: "Re-Tuning Request (only for SD3.0 SDR104 mode,and eMMC HS200 mode)", bitOffset: 12, bitWidth: 1, access: read-only}
+      TSCD: {description: Tap select change done, bitOffset: 15, bitWidth: 1, access: read-only}
+      CINST: {description: Card inserted, bitOffset: 16, bitWidth: 1, access: read-only}
+      CDPL: {description: Card detect pin level, bitOffset: 18, bitWidth: 1, access: read-only}
+      WPSPL: {description: Write protect switch pin level, bitOffset: 19, bitWidth: 1, access: read-only}
+      CLSL: {description: CMD line signal level, bitOffset: 23, bitWidth: 1, access: read-only}
+      DLSL: {description: "DATA[7:0] line signal level", bitOffset: 24, bitWidth: 8, access: read-only}
+  PROT_CTRL:
+    description: Protocol Control
+    addressOffset: 0x28
+    resetValue: 0x8800020
+    resetMask: 0xffffffff
+    fields:
+      DTW: {description: Data transfer width, bitOffset: 1, bitWidth: 2, access: read-write}
+      D3CD: {description: DATA3 as card detection pin, bitOffset: 3, bitWidth: 1, access: read-write}
+      EMODE: {description: Endian mode, bitOffset: 4, bitWidth: 2, access: read-write}
+      CDTL: {description: Card detect test level, bitOffset: 6, bitWidth: 1, access: read-write}
+      CDSS: {description: Card detect signal selection, bitOffset: 7, bitWidth: 1, access: read-write}
+      DMASEL: {description: DMA select, bitOffset: 8, bitWidth: 2, access: read-write}
+      SABGREQ: {description: Stop at block gap request, bitOffset: 16, bitWidth: 1, access: read-write}
+      CREQ: {description: Continue request, bitOffset: 17, bitWidth: 1, access: read-write}
+      RWCTL: {description: Read wait control, bitOffset: 18, bitWidth: 1, access: read-write}
+      IABG: {description: Interrupt at block gap, bitOffset: 19, bitWidth: 1, access: read-write}
+      RD_DONE_NO_8CLK: {description: Read performed number 8 clock, bitOffset: 20, bitWidth: 1, access: read-write}
+      WECINT: {description: Wakeup event enable on card interrupt, bitOffset: 24, bitWidth: 1, access: read-write}
+      WECINS: {description: Wakeup event enable on SD card insertion, bitOffset: 25, bitWidth: 1, access: read-write}
+      WECRM: {description: Wakeup event enable on SD card removal, bitOffset: 26, bitWidth: 1, access: read-write}
+      BURST_LEN_EN: {description: "BURST length enable for INCR, INCR4 / INCR8 / INCR16, INCR4-WRAP / INCR8-WRAP / INCR16-WRAP", bitOffset: 27, bitWidth: 3, access: read-write}
+      NON_EXACT_BLK_RD: {description: Non-exact block read, bitOffset: 30, bitWidth: 1, access: read-write}
+  SYS_CTRL:
+    description: System Control
+    addressOffset: 0x2c
+    resetValue: 0x80800f
+    resetMask: 0xffffffff
+    fields:
+      DVS: {description: Divisor, bitOffset: 4, bitWidth: 4, access: read-write}
+      SDCLKFS: {description: SDCLK frequency select, bitOffset: 8, bitWidth: 8, access: read-write}
+      DTOCV: {description: Data timeout counter value, bitOffset: 16, bitWidth: 4, access: read-write}
+      IPP_RST_N: {description: Hardware reset, bitOffset: 23, bitWidth: 1, access: read-write}
+      RSTA: {description: Software reset for all, bitOffset: 24, bitWidth: 1, access: read-write}
+      RSTC: {description: Software reset for CMD line, bitOffset: 25, bitWidth: 1, access: read-write}
+      RSTD: {description: Software reset for data line, bitOffset: 26, bitWidth: 1, access: read-write}
+      INITA: {description: Initialization active, bitOffset: 27, bitWidth: 1, access: read-write}
+      RSTT: {description: Reset tuning, bitOffset: 28, bitWidth: 1, access: read-write}
+  INT_STATUS:
+    description: Interrupt Status
+    addressOffset: 0x30
+    resetValue: 0x0
+    resetMask: 0xffffffff
+    fields:
+      CC: {description: Command complete, bitOffset: 0, bitWidth: 1, access: read-write, modifiedWriteValues: oneToClear}
+      TC: {description: Transfer complete, bitOffset: 1, bitWidth: 1, access: read-write, modifiedWriteValues: oneToClear}
+      BGE: {description: Block gap event, bitOffset: 2, bitWidth: 1, access: read-write, modifiedWriteValues: oneToClear}
+      DINT: {description: DMA interrupt, bitOffset: 3, bitWidth: 1, access: read-write, modifiedWriteValues: oneToClear}
+      BWR: {description: Buffer write ready, bitOffset: 4, bitWidth: 1, access: read-write, modifiedWriteValues: oneToClear}
+      BRR: {description: Buffer read ready, bitOffset: 5, bitWidth: 1, access: read-write, modifiedWriteValues: oneToClear}
+      CINS: {description: Card insertion, bitOffset: 6, bitWidth: 1, access: read-write, modifiedWriteValues: oneToClear}
+      CRM: {description: Card removal, bitOffset: 7, bitWidth: 1, access: read-write, modifiedWriteValues: oneToClear}
+      CINT: {description: Card interrupt, bitOffset: 8, bitWidth: 1, access: read-write, modifiedWriteValues: oneToClear}
+      RTE: {description: "Re-tuning event: (only for SD3.0 SDR104 mode and eMMC HS200 mode)", bitOffset: 12, bitWidth: 1, access: read-write, modifiedWriteValues: oneToClear}
+      TP: {description: "Tuning pass:(only for SD3.0 SDR104 mode and eMMC HS200 mode)", bitOffset: 14, bitWidth: 1, access: read-write, modifiedWriteValues: oneToClear}
+      ERR_INT_STATUS: {description: Error Interrupt Status, bitOffset: 15, bitWidth: 1, access: read-only}
+      CTOE: {description: Command timeout error, bitOffset: 16, bitWidth: 1, access: read-write, modifiedWriteValues: oneToClear}
+      CCE: {description: Command CRC error, bitOffset: 17, bitWidth: 1, access: read-write, modifiedWriteValues: oneToClear}
+      CEBE: {description: Command end bit error, bitOffset: 18, bitWidth: 1, access: read-write, modifiedWriteValues: oneToClear}
+      CIE: {description: Command index error, bitOffset: 19, bitWidth: 1, access: read-write, modifiedWriteValues: oneToClear}
+      DTOE: {description: Data timeout error, bitOffset: 20, bitWidth: 1, access: read-write, modifiedWriteValues: oneToClear}
+      DCE: {description: Data CRC error, bitOffset: 21, bitWidth: 1, access: read-write, modifiedWriteValues: oneToClear}
+      DEBE: {description: Data end bit error, bitOffset: 22, bitWidth: 1, access: read-write, modifiedWriteValues: oneToClear}
+      AC12E: {description: Auto CMD12 error, bitOffset: 24, bitWidth: 1, access: read-write, modifiedWriteValues: oneToClear}
+      TNE: {description: "Tuning error: (only for SD3.0 SDR104 mode and eMMC HS200 mode)", bitOffset: 26, bitWidth: 1, access: read-write, modifiedWriteValues: oneToClear}
+      DMAE: {description: DMA error, bitOffset: 28, bitWidth: 1, access: read-write, modifiedWriteValues: oneToClear}
+  INT_STATUS_EN:
+    description: Interrupt Status Enable
+    addressOffset: 0x34
+    resetValue: 0x0
+    resetMask: 0xffffffff
+    fields:
+      CCSEN: {description: Command complete status enable, bitOffset: 0, bitWidth: 1, access: read-write}
+      TCSEN: {description: Transfer complete status enable, bitOffset: 1, bitWidth: 1, access: read-write}
+      BGESEN: {description: Block gap event status enable, bitOffset: 2, bitWidth: 1, access: read-write}
+      DINTSEN: {description: DMA interrupt status enable, bitOffset: 3, bitWidth: 1, access: read-write}
+      BWRSEN: {description: Buffer write ready status enable, bitOffset: 4, bitWidth: 1, access: read-write}
+      BRRSEN: {description: Buffer read ready status enable, bitOffset: 5, bitWidth: 1, access: read-write}
+      CINSSEN: {description: Card insertion status enable, bitOffset: 6, bitWidth: 1, access: read-write}
+      CRMSEN: {description: Card removal status enable, bitOffset: 7, bitWidth: 1, access: read-write}
+      CINTSEN: {description: Card interrupt status enable, bitOffset: 8, bitWidth: 1, access: read-write}
+      RTESEN: {description: Re-tuning event status enable, bitOffset: 12, bitWidth: 1, access: read-write}
+      TPSEN: {description: Tuning pass status enable, bitOffset: 14, bitWidth: 1, access: read-write}
+      CTOESEN: {description: Command timeout error status enable, bitOffset: 16, bitWidth: 1, access: read-write}
+      CCESEN: {description: Command CRC error status enable, bitOffset: 17, bitWidth: 1, access: read-write}
+      CEBESEN: {description: Command end bit error status enable, bitOffset: 18, bitWidth: 1, access: read-write}
+      CIESEN: {description: Command index error status enable, bitOffset: 19, bitWidth: 1, access: read-write}
+      DTOESEN: {description: Data timeout error status enable, bitOffset: 20, bitWidth: 1, access: read-write}
+      DCESEN: {description: Data CRC error status enable, bitOffset: 21, bitWidth: 1, access: read-write}
+      DEBESEN: {description: Data end bit error status enable, bitOffset: 22, bitWidth: 1, access: read-write}
+      AC12ESEN: {description: Auto CMD12 error status enable, bitOffset: 24, bitWidth: 1, access: read-write}
+      TNESEN: {description: Tuning error status enable, bitOffset: 26, bitWidth: 1, access: read-write}
+      DMAESEN: {description: DMA error status enable, bitOffset: 28, bitWidth: 1, access: read-write}
+  INT_SIGNAL_EN:
+    description: Interrupt Signal Enable
+    addressOffset: 0x38
+    resetValue: 0x0
+    resetMask: 0xffffffff
+    fields:
+      CCIEN: {description: Command complete interrupt enable, bitOffset: 0, bitWidth: 1, access: read-write}
+      TCIEN: {description: Transfer complete interrupt enable, bitOffset: 1, bitWidth: 1, access: read-write}
+      BGEIEN: {description: Block gap event interrupt enable, bitOffset: 2, bitWidth: 1, access: read-write}
+      DINTIEN: {description: DMA interrupt enable, bitOffset: 3, bitWidth: 1, access: read-write}
+      BWRIEN: {description: Buffer write ready interrupt enable, bitOffset: 4, bitWidth: 1, access: read-write}
+      BRRIEN: {description: Buffer read ready interrupt enable, bitOffset: 5, bitWidth: 1, access: read-write}
+      CINSIEN: {description: Card insertion interrupt enable, bitOffset: 6, bitWidth: 1, access: read-write}
+      CRMIEN: {description: Card removal interrupt enable, bitOffset: 7, bitWidth: 1, access: read-write}
+      CINTIEN: {description: Card interrupt enable, bitOffset: 8, bitWidth: 1, access: read-write}
+      RTEIEN: {description: Re-tuning event interrupt enable, bitOffset: 12, bitWidth: 1, access: read-write}
+      TPIEN: {description: Tuning Pass interrupt enable, bitOffset: 14, bitWidth: 1, access: read-write}
+      CTOEIEN: {description: Command timeout error interrupt enable, bitOffset: 16, bitWidth: 1, access: read-write}
+      CCEIEN: {description: Command CRC error interrupt enable, bitOffset: 17, bitWidth: 1, access: read-write}
+      CEBEIEN: {description: Command end bit error interrupt enable, bitOffset: 18, bitWidth: 1, access: read-write}
+      CIEIEN: {description: Command index error interrupt enable, bitOffset: 19, bitWidth: 1, access: read-write}
+      DTOEIEN: {description: Data timeout error interrupt enable, bitOffset: 20, bitWidth: 1, access: read-write}
+      DCEIEN: {description: Data CRC error interrupt enable, bitOffset: 21, bitWidth: 1, access: read-write}
+      DEBEIEN: {description: Data end bit error interrupt enable, bitOffset: 22, bitWidth: 1, access: read-write}
+      AC12EIEN: {description: Auto CMD12 error interrupt enable, bitOffset: 24, bitWidth: 1, access: read-write}
+      TNEIEN: {description: Tuning error interrupt enable, bitOffset: 26, bitWidth: 1, access: read-write}
+      DMAEIEN: {description: DMA error interrupt enable, bitOffset: 28, bitWidth: 1, access: read-write}
+  AUTOCMD12_ERR_STATUS:
+    description: Auto CMD12 Error Status
+    addressOffset: 0x3c
+    resetValue: 0x0
+    resetMask: 0xffffffff
+    fields:
+      AC12NE: {description: Auto CMD12 not executed, bitOffset: 0, bitWidth: 1, access: read-only}
+      AC12TOE: {description: "Auto CMD12 / 23 timeout error", bitOffset: 1, bitWidth: 1, access: read-only}
+      AC12EBE: {description: "Auto CMD12 / 23 end bit error", bitOffset: 2, bitWidth: 1, access: read-only}
+      AC12CE: {description: "Auto CMD12 / 23 CRC error", bitOffset: 3, bitWidth: 1, access: read-only}
+      AC12IE: {description: "Auto CMD12 / 23 index error", bitOffset: 4, bitWidth: 1, access: read-only}
+      CNIBAC12E: {description: Command not issued by Auto CMD12 error, bitOffset: 7, bitWidth: 1, access: read-only}
+      EXECUTE_TUNING: {description: Execute tuning, bitOffset: 22, bitWidth: 1, access: read-write}
+      SMP_CLK_SEL: {description: Sample clock select, bitOffset: 23, bitWidth: 1, access: read-write}
+  HOST_CTRL_CAP:
+    description: Host Controller Capabilities
+    addressOffset: 0x40
+    resetValue: 0x7f3b407
+    resetMask: 0xffffffff
+    fields:
+      SDR50_SUPPORT: {description: SDR50 support, bitOffset: 0, bitWidth: 1, access: read-only}
+      SDR104_SUPPORT: {description: SDR104 support, bitOffset: 1, bitWidth: 1, access: read-only}
+      DDR50_SUPPORT: {description: DDR50 support, bitOffset: 2, bitWidth: 1, access: read-only}
+      USE_TUNING_SDR50: {description: Use Tuning for SDR50, bitOffset: 13, bitWidth: 1, access: read-write}
+      MBL: {description: Max block length, bitOffset: 16, bitWidth: 3, access: read-only}
+      ADMAS: {description: ADMA support, bitOffset: 20, bitWidth: 1, access: read-only}
+      HSS: {description: High speed support, bitOffset: 21, bitWidth: 1, access: read-only}
+      DMAS: {description: DMA support, bitOffset: 22, bitWidth: 1, access: read-only}
+      SRS: {description: "Suspend / resume support", bitOffset: 23, bitWidth: 1, access: read-only}
+      VS33: {description: Voltage support 3.3 V, bitOffset: 24, bitWidth: 1, access: read-only}
+      VS30: {description: Voltage support 3.0 V, bitOffset: 25, bitWidth: 1, access: read-only}
+      VS18: {description: Voltage support 1.8 V, bitOffset: 26, bitWidth: 1, access: read-only}
+  WTMK_LVL:
+    description: Watermark Level
+    addressOffset: 0x44
+    resetValue: 0x8100810
+    resetMask: 0xffffffff
+    fields:
+      RD_WML: {description: Read watermark level, bitOffset: 0, bitWidth: 8, access: read-write}
+      RD_BRST_LEN: {description: "Read burst length due to system restriction, the actual burst length might not exceed 16", bitOffset: 8, bitWidth: 5, access: read-write}
+      WR_WML: {description: Write watermark level, bitOffset: 16, bitWidth: 8, access: read-write}
+      WR_BRST_LEN: {description: "Write burst length due to system restriction, the actual burst length might not exceed 16", bitOffset: 24, bitWidth: 5, access: read-write}
+  MIX_CTRL:
+    description: Mixer Control
+    addressOffset: 0x48
+    resetValue: 0x80000000
+    resetMask: 0xffffffff
+    fields:
+      DMAEN: {description: DMA enable, bitOffset: 0, bitWidth: 1, access: read-write}
+      BCEN: {description: Block count enable, bitOffset: 1, bitWidth: 1, access: read-write}
+      AC12EN: {description: Auto CMD12 enable, bitOffset: 2, bitWidth: 1, access: read-write}
+      DDR_EN: {description: Dual data rate mode selection, bitOffset: 3, bitWidth: 1, access: read-write}
+      DTDSEL: {description: Data transfer direction select, bitOffset: 4, bitWidth: 1, access: read-write}
+      MSBSEL: {description: "Multi / Single block select", bitOffset: 5, bitWidth: 1, access: read-write}
+      NIBBLE_POS: {description: Nibble position indication, bitOffset: 6, bitWidth: 1, access: read-write}
+      AC23EN: {description: Auto CMD23 enable, bitOffset: 7, bitWidth: 1, access: read-write}
+      EXE_TUNE: {description: "Execute tuning: (Only used for SD3.0, SDR104 mode and eMMC HS200 mode)", bitOffset: 22, bitWidth: 1, access: read-write}
+      SMP_CLK_SEL: {description: Clock selection, bitOffset: 23, bitWidth: 1, access: read-write}
+      AUTO_TUNE_EN: {description: "Auto tuning enable (Only used for SD3.0, SDR104 mode and and eMMC HS200 mode)", bitOffset: 24, bitWidth: 1, access: read-write}
+      FBCLK_SEL: {description: "Feedback clock source selection (Only used for SD3.0, SDR104 mode and eMMC HS200 mode)", bitOffset: 25, bitWidth: 1, access: read-write}
+  FORCE_EVENT:
+    description: Force Event
+    addressOffset: 0x50
+    resetValue: 0x0
+    resetMask: 0xffffffff
+    fields:
+      FEVTAC12NE: {description: Force event auto command 12 not executed, bitOffset: 0, bitWidth: 1, access: read-write}
+      FEVTAC12TOE: {description: Force event auto command 12 time out error, bitOffset: 1, bitWidth: 1, access: read-write}
+      FEVTAC12CE: {description: Force event auto command 12 CRC error, bitOffset: 2, bitWidth: 1, access: read-write}
+      FEVTAC12EBE: {description: Force event Auto Command 12 end bit error, bitOffset: 3, bitWidth: 1, access: read-write}
+      FEVTAC12IE: {description: Force event Auto Command 12 index error, bitOffset: 4, bitWidth: 1, access: read-write}
+      FEVTCNIBAC12E: {description: Force event command not executed by Auto Command 12 error, bitOffset: 7, bitWidth: 1, access: read-write}
+      FEVTCTOE: {description: Force event command time out error, bitOffset: 16, bitWidth: 1, access: read-write}
+      FEVTCCE: {description: Force event command CRC error, bitOffset: 17, bitWidth: 1, access: read-write}
+      FEVTCEBE: {description: Force event command end bit error, bitOffset: 18, bitWidth: 1, access: read-write}
+      FEVTCIE: {description: Force event command index error, bitOffset: 19, bitWidth: 1, access: read-write}
+      FEVTDTOE: {description: Force event data time out error, bitOffset: 20, bitWidth: 1, access: read-write}
+      FEVTDCE: {description: Force event data CRC error, bitOffset: 21, bitWidth: 1, access: read-write}
+      FEVTDEBE: {description: Force event data end bit error, bitOffset: 22, bitWidth: 1, access: read-write}
+      FEVTAC12E: {description: Force event Auto Command 12 error, bitOffset: 24, bitWidth: 1, access: read-write}
+      FEVTTNE: {description: Force tuning error, bitOffset: 26, bitWidth: 1, access: read-write}
+      FEVTDMAE: {description: Force event DMA error, bitOffset: 28, bitWidth: 1, access: read-write}
+      FEVTCINT: {description: Force event card interrupt, bitOffset: 31, bitWidth: 1, access: read-write}
+  ADMA_ERR_STATUS:
+    description: ADMA Error Status
+    addressOffset: 0x54
+    access: read-only
+    resetValue: 0x0
+    resetMask: 0xffffffff
+    fields:
+      ADMAES: {description: ADMA error state (when ADMA error is occurred), bitOffset: 0, bitWidth: 2, access: read-only}
+      ADMALME: {description: ADMA length mismatch error, bitOffset: 2, bitWidth: 1, access: read-only}
+      ADMADCE: {description: ADMA descriptor error, bitOffset: 3, bitWidth: 1, access: read-only}
+  ADMA_SYS_ADDR:
+    description: ADMA System Address
+    addressOffset: 0x58
+    resetValue: 0x0
+    resetMask: 0xffffffff
+    fields:
+      ADS_ADDR: {description: ADMA system address, bitOffset: 2, bitWidth: 30, access: read-write}
+  DLL_CTRL:
+    description: DLL (Delay Line) Control
+    addressOffset: 0x60
+    resetValue: 0x0
+    resetMask: 0xffffffff
+    fields:
+      DLL_CTRL_ENABLE: {description: DLL and delay chain, bitOffset: 0, bitWidth: 1, access: read-write}
+      DLL_CTRL_RESET: {description: DLL reset, bitOffset: 1, bitWidth: 1, access: read-write}
+      DLL_CTRL_SLV_FORCE_UPD: {description: DLL slave delay line, bitOffset: 2, bitWidth: 1, access: read-write}
+      DLL_CTRL_SLV_DLY_TARGET0: {description: DLL slave delay target0, bitOffset: 3, bitWidth: 4, access: read-write}
+      DLL_CTRL_GATE_UPDATE: {description: DLL gate update, bitOffset: 7, bitWidth: 1, access: read-write}
+      DLL_CTRL_SLV_OVERRIDE: {description: DLL slave override, bitOffset: 8, bitWidth: 1, access: read-write}
+      DLL_CTRL_SLV_OVERRIDE_VAL: {description: DLL slave override val, bitOffset: 9, bitWidth: 7, access: read-write}
+      DLL_CTRL_SLV_DLY_TARGET1: {description: DLL slave delay target1, bitOffset: 16, bitWidth: 3, access: read-write}
+      DLL_CTRL_SLV_UPDATE_INT: {description: Slave delay line update interval, bitOffset: 20, bitWidth: 8, access: read-write}
+      DLL_CTRL_REF_UPDATE_INT: {description: DLL control loop update interval, bitOffset: 28, bitWidth: 4, access: read-write}
+  DLL_STATUS:
+    description: DLL Status
+    addressOffset: 0x64
+    access: read-only
+    resetValue: 0x200
+    resetMask: 0xffffffff
+    fields:
+      DLL_STS_SLV_LOCK: {description: Slave delay-line lock status, bitOffset: 0, bitWidth: 1, access: read-only}
+      DLL_STS_REF_LOCK: {description: Reference DLL lock status, bitOffset: 1, bitWidth: 1, access: read-only}
+      DLL_STS_SLV_SEL: {description: Slave delay line select status, bitOffset: 2, bitWidth: 7, access: read-only}
+      DLL_STS_REF_SEL: {description: Reference delay line select taps, bitOffset: 9, bitWidth: 7, access: read-only}
+  CLK_TUNE_CTRL_STATUS:
+    description: CLK Tuning Control and Status
+    addressOffset: 0x68
+    resetValue: 0x0
+    resetMask: 0xffffffff
+    fields:
+      DLY_CELL_SET_POST: {description: Delay cells on the feedback clock between CLK_OUT and CLK_POST, bitOffset: 0, bitWidth: 4, access: read-write}
+      DLY_CELL_SET_OUT: {description: Delay cells on the feedback clock between CLK_PRE and CLK_OUT, bitOffset: 4, bitWidth: 4, access: read-write}
+      DLY_CELL_SET_PRE: {description: delay cells on the feedback clock between the feedback clock and CLK_PRE, bitOffset: 8, bitWidth: 7, access: read-write}
+      NXT_ERR: {description: NXT error, bitOffset: 15, bitWidth: 1, access: read-only}
+      TAP_SEL_POST: {description: Delay cells added on the feedback clock between CLK_OUT and CLK_POST, bitOffset: 16, bitWidth: 4, access: read-only}
+      TAP_SEL_OUT: {description: Delay cells added on the feedback clock between CLK_PRE and CLK_OUT, bitOffset: 20, bitWidth: 4, access: read-only}
+      TAP_SEL_PRE: {description: TAP_SEL_PRE, bitOffset: 24, bitWidth: 7, access: read-only}
+      PRE_ERR: {description: PRE error, bitOffset: 31, bitWidth: 1, access: read-only}
+  VEND_SPEC:
+    description: Vendor Specific Register
+    addressOffset: 0xc0
+    resetValue: 0x30007809
+    resetMask: 0xffffffff
+    fields:
+      VSELECT: {description: Voltage selection, bitOffset: 1, bitWidth: 1, access: read-write}
+      CONFLICT_CHK_EN: {description: Conflict check enable, bitOffset: 2, bitWidth: 1, access: read-write}
+      AC12_WR_CHKBUSY_EN: {description: Check busy enable, bitOffset: 3, bitWidth: 1, access: read-write}
+      FRC_SDCLK_ON: {description: Force CLK, bitOffset: 8, bitWidth: 1, access: read-write}
+      CRC_CHK_DIS: {description: CRC Check Disable, bitOffset: 15, bitWidth: 1, access: read-write}
+      CMD_BYTE_EN: {description: Byte access, bitOffset: 31, bitWidth: 1, access: read-write}
+  MMC_BOOT:
+    description: eMMC Boot
+    addressOffset: 0xc4
+    resetValue: 0x0
+    resetMask: 0xffffffff
+    fields:
+      DTOCV_ACK: {description: Boot ACK time out, bitOffset: 0, bitWidth: 4, access: read-write}
+      BOOT_ACK: {description: BOOT ACK, bitOffset: 4, bitWidth: 1, access: read-write}
+      BOOT_MODE: {description: Boot mode, bitOffset: 5, bitWidth: 1, access: read-write}
+      BOOT_EN: {description: Boot enable, bitOffset: 6, bitWidth: 1, access: read-write}
+      AUTO_SABG_EN: {description: Auto stop at block gap, bitOffset: 7, bitWidth: 1, access: read-write}
+      DISABLE_TIME_OUT: {description: Time out, bitOffset: 8, bitWidth: 1, access: read-write}
+      BOOT_BLK_CNT: {description: Stop At Block Gap value of automatic mode, bitOffset: 16, bitWidth: 16, access: read-write}
+  VEND_SPEC2:
+    description: Vendor Specific 2 Register
+    addressOffset: 0xc8
+    resetValue: 0x19006
+    resetMask: 0xffffffff
+    fields:
+      CARD_INT_D3_TEST: {description: Card interrupt detection test, bitOffset: 3, bitWidth: 1, access: read-write}
+      TUNING_8bit_EN: {description: Tuning 8bit enable, bitOffset: 4, bitWidth: 1, access: read-write}
+      TUNING_1bit_EN: {description: Tuning 1bit enable, bitOffset: 5, bitWidth: 1, access: read-write}
+      TUNING_CMD_EN: {description: Tuning command enable, bitOffset: 6, bitWidth: 1, access: read-write}
+      ACMD23_ARGU2_EN: {description: Argument2 register enable for ACMD23, bitOffset: 12, bitWidth: 1, access: read-write}
+  TUNING_CTRL:
+    description: Tuning Control
+    addressOffset: 0xcc
+    resetValue: 0x212800
+    resetMask: 0xffffffff
+    fields:
+      TUNING_START_TAP: {description: Tuning start, bitOffset: 0, bitWidth: 7, access: read-write}
+      DIS_CMD_CHK_FOR_STD_TUNING: {description: Disable command check for standard tuning, bitOffset: 7, bitWidth: 1, access: read-write}
+      TUNING_COUNTER: {description: Tuning counter, bitOffset: 8, bitWidth: 8, access: read-write}
+      TUNING_STEP: {description: TUNING_STEP, bitOffset: 16, bitWidth: 3, access: read-write}
+      TUNING_WINDOW: {description: Data window, bitOffset: 20, bitWidth: 3, access: read-write}
+      STD_TUNING_EN: {description: Standard tuning circuit and procedure enable, bitOffset: 24, bitWidth: 1, access: read-write}
+BLK_ATT:
+  BLKSIZE:
+    BLK_ATT_i: [0, No data transfer]
+    BLK_ATT_h: [1, "1 byte"]
+    BLK_ATT_g: [2, "2 bytes"]
+    BLK_ATT_f: [3, "3 bytes"]
+    BLK_ATT_e: [4, "4 bytes"]
+    BLK_ATT_d: [511, "511 bytes"]
+    BLK_ATT_c: [512, "512 bytes"]
+    BLK_ATT_b: [2048, "2048 bytes"]
+    BLK_ATT_a: [4096, "4096 bytes"]
+  BLKCNT:
+    BLKCNT_d: [0, Stop count]
+    BLKCNT_c: [1, "1 block"]
+    BLKCNT_b: [2, "2 blocks"]
+    BLKCNT_a: [65535, "65535 blocks"]
+CMD_XFR_TYP:
+  RSPTYP:
+    RSPTYP_a: [0, No response]
+    RSPTYP_b: [1, Response length 136]
+    RSPTYP_c: [2, Response length 48]
+    RSPTYP_d: [3, "Response length 48, check busy after response"]
+  CCCEN:
+    CCCEN_b: [0, Disables command CRC check]
+    CCCEN_a: [1, Enables command CRC check]
+  CICEN:
+    CICEN_b: [0, Disable command index check]
+    CICEN_a: [1, Enables command index check]
+  DPSEL:
+    DPSEL_b: [0, No data present]
+    DPSEL_a: [1, Data present]
+  CMDTYP:
+    CMDTYP_d: [0, Normal other commands]
+    CMDTYP_c: [1, Suspend CMD52 for writing bus suspend in CCCR]
+    CMDTYP_b: [2, Resume CMD52 for writing function select in CCCR]
+    CMDTYP_a: [3, "Abort CMD12, CMD52 for writing I/O Abort in CCCR"]
+PRES_STATE:
+  CIHB:
+    CIHB_a: [0, Can issue command using only CMD line]
+    CIHB_b: [1, Cannot issue command]
+  CDIHB:
+    CDIHB_b: [0, Can issue command that uses the DATA line]
+    CDIHB_A: [1, Cannot issue command that uses the DATA line]
+  DLA:
+    DLA_A: [0, DATA line inactive]
+    DLA_b: [1, DATA line active]
+  SDSTB:
+    SDSTB_b: [0, Clock is changing frequency and not stable.]
+    SDSTB_A: [1, Clock is stable.]
+  IPGOFF:
+    IPGOFF_b: [0, Peripheral clock is active.]
+    IPGOFF_A: [1, Peripheral clock is gated off.]
+  HCKOFF:
+    HCKOFF_B: [0, HCLK is active.]
+    HCKOFF_A: [1, HCLK is gated off.]
+  PEROFF:
+    PEROFF_b: [0, IPG_PERCLK is active.]
+    PEROFF_A: [1, IPG_PERCLK is gated off.]
+  SDOFF:
+    SDOFF_D: [0, SD clock is active.]
+    SDOFF_C: [1, SD clock is gated off.]
+  WTA:
+    WTA_B: [0, No valid data]
+    WTA_A: [1, Transferring data]
+  RTA:
+    RTA_B: [0, No valid data]
+    RTA_A: [1, Transferring data]
+  BWEN:
+    BWEN_b: [0, Write disable]
+    BWEN_A: [1, Write enable]
+  BREN:
+    BREN_B: [0, Read disable]
+    BREN_A: [1, Read enable]
+  RTR:
+    RTR_B: [0, Fixed or well tuned sampling clock]
+    RTR_A: [1, Sampling clock needs re-tuning]
+  TSCD:
+    TSCD_B: [0, Delay cell select change is not finished.]
+    TSCD_A: [1, Delay cell select change is finished.]
+  CINST:
+    CINST_a: [0, Power on reset or no card]
+    CINST_B: [1, Card inserted]
+  CDPL:
+    CDPL_A: [0, "No card present (CD_B = 1)"]
+    CDPL_B: [1, "Card present (CD_B = 0)"]
+  WPSPL:
+    WPSPL_b: [0, "Write protected (WP = 1)"]
+    WPSPL_A: [1, "Write enabled (WP = 0)"]
+  DLSL:
+    DATA0: [0, Data 0 line signal level]
+    DATA1: [1, Data 1 line signal level]
+    DATA2: [2, Data 2 line signal level]
+    DATA3: [3, Data 3 line signal level]
+    DATA4: [4, Data 4 line signal level]
+    DATA5: [5, Data 5 line signal level]
+    DATA6: [6, Data 6 line signal level]
+    DATA7: [7, Data 7 line signal level]
+PROT_CTRL:
+  DTW:
+    DTW_C: [0, "1-bit mode"]
+    DTW_B: [1, "4-bit mode"]
+    DTW_A: [2, "8-bit mode"]
+  D3CD:
+    D3CD_B: [0, DATA3 does not monitor card insertion]
+    D3CD_A: [1, DATA3 as card detection pin]
+  EMODE:
+    EMODE_A: [0, Big endian mode]
+    EMODE_B: [1, Half word big endian mode]
+    EMODE_C: [2, Little endian mode]
+  CDTL:
+    CDTL_b: [0, "Card detect test level is 0, no card inserted"]
+    CDTL_A: [1, "Card detect test level is 1, card inserted"]
+  CDSS:
+    CDSS_B: [0, Card detection level is selected (for normal purpose).]
+    CDSS_A: [1, Card detection test level is selected (for test purpose).]
+  DMASEL:
+    DMASEL_A: [0, No DMA or simple DMA is selected.]
+    DMASEL_b: [1, ADMA1 is selected.]
+    DMASEL_C: [2, ADMA2 is selected.]
+  SABGREQ:
+    SABGREQ_b: [0, Transfer]
+    SABGREQ_A: [1, Stop]
+  CREQ:
+    CREQ_B: [0, No effect]
+    CREQ_A: [1, Restart]
+  RWCTL:
+    RWCTL_b: [0, Disables read wait control and stop SD clock at block gap when SABGREQ field is set]
+    RWCTL_A: [1, Enables read wait control and assert read wait without stopping SD clock at block gap when SABGREQ field is set]
+  IABG:
+    IABG_b: [0, Disables interrupt at block gap]
+    IABG_A: [1, Enables interrupt at block gap]
+  WECINT:
+    WECINT_A: [0, Disables wakeup event enable on card interrupt]
+    WECINT_b: [1, Enables wakeup event enable on card interrupt]
+  WECINS:
+    WECINS_b: [0, Disable wakeup event enable on SD card insertion]
+    WECINS_A: [1, Enable wakeup event enable on SD card insertion]
+  WECRM:
+    WECRM_B: [0, Disables wakeup event enable on SD card removal]
+    WECRM_A: [1, Enables wakeup event enable on SD card removal]
+  BURST_LEN_EN:
+    BURST_A: [1, Burst length is enabled for INCR.]
+    BURST_B: [2, "Burst length is enabled for INCR4 / INCR8 / INCR16."]
+    BURST_C: [4, "Burst length is enabled for INCR4-WRAP / INCR8-WRAP / INCR16-WRAP."]
+  NON_EXACT_BLK_RD:
+    EXACT_B: [0, The block read is exact block read. Host driver does not need to issue abort command to terminate this multi-block read.]
+    EXACT_A: [1, The block read is non-exact block read. Host driver needs to issue abort command to terminate this multi-block read.]
+SYS_CTRL:
+  DVS:
+    DVS_A: [0, Divide-by-1]
+    DVS_B: [1, Divide-by-2]
+    DVS_C: [14, Divide-by-15]
+    DVS_D: [15, Divide-by-16]
+  DTOCV:
+    DTOCV_Q: [0, SDCLK x 2 14]
+    DTOCV_P: [1, SDCLK x 2 15]
+    DTOCV_O: [2, SDCLK x 2 16]
+    DTOCV_N: [3, SDCLK x 2 17]
+    DTOCV_M: [4, SDCLK x 2 18]
+    DTOCV_L: [5, SDCLK x 2 19]
+    DTOCV_K: [6, SDCLK x 2 20]
+    DTOCV_J: [7, SDCLK x 2 21]
+    DTOCV_I: [8, SDCLK x 2 22]
+    DTOCV_H: [9, SDCLK x 2 23]
+    DTOCV_G: [10, SDCLK x 2 24]
+    DTOCV_F: [11, SDCLK x 2 25]
+    DTOCV_E: [12, SDCLK x 2 26]
+    DTOCV_D: [13, SDCLK x 2 27]
+    DTOCV_C: [14, SDCLK x 2 28]
+    DTOCV_A: [15, SDCLK x 2 29]
+  RSTA:
+    RSTA_B: [0, No reset]
+    RSTA_A: [1, Reset]
+  RSTC:
+    RSTC_B: [0, No reset]
+    RSTC_A: [1, Reset]
+  RSTD:
+    RSTD_B: [0, No reset]
+    RSTD_A: [1, Reset]
+INT_STATUS:
+  CC:
+    CC_B: [0, Command not complete]
+    CC_A: [1, Command complete]
+  TC:
+    TC_B: [0, Transfer does not complete]
+    TC_A: [1, Transfer complete]
+  BGE:
+    BGE_B: [0, No block gap event]
+    BGE_A: [1, Transaction stopped at block gap]
+  DINT:
+    DINT_B: [0, No DMA interrupt]
+    DINT_A: [1, DMA interrupt is generated.]
+  BWR:
+    BWR_B: [0, Not ready to write buffer]
+    BWR_A: [1, Ready to write buffer]
+  BRR:
+    BRR_B: [0, Not ready to read buffer]
+    BRR_A: [1, Ready to read buffer]
+  CINS:
+    BWR_b: [0, Card state unstable or removed]
+    BWR_A: [1, Card inserted]
+  CRM:
+    CRM_A: [0, Card state unstable or inserted]
+    CRM_b: [1, Card removed]
+  CINT:
+    CINT_A: [0, No card interrupt]
+    CINT_b: [1, Generate card interrupt]
+  RTE:
+    RTE_A: [0, Re-tuning is not required.]
+    RTE_b: [1, Re-tuning should be performed.]
+  CTOE:
+    CTOE_A: [0, No error]
+    CTOE_b: [1, Time out]
+  CCE:
+    CCE_A: [0, No error]
+    CCE_b: [1, CRC error generated]
+  CEBE:
+    CEBE_A: [0, No error]
+    CEBE_b: [1, End bit error generated]
+  CIE:
+    CIE_A: [0, No error]
+    CIE_b: [1, Error]
+  DTOE:
+    DTOE_A: [0, No error]
+    DTOE_b: [1, Time out]
+  DCE:
+    DCE_A: [0, No error]
+    DCE_b: [1, Error]
+  DEBE:
+    DEBE_A: [0, No error]
+    DEBE_b: [1, Error]
+  AC12E:
+    AC12E_A: [0, No error]
+    AC12E_b: [1, Error]
+  DMAE:
+    DMAE_A: [0, No error]
+    DMAE_b: [1, Error]
+INT_STATUS_EN:
+  CCSEN:
+    CCSEN_a: [0, Masked]
+    CCSEN_b: [1, Enabled]
+  TCSEN:
+    TCSEN_b: [0, Masked]
+    TCSEN_A: [1, Enabled]
+  BGESEN:
+    BGESEN_A: [0, Masked]
+    BGESEN_b: [1, Enabled]
+  DINTSEN:
+    DINTSEN_A: [0, Masked]
+    DINTSEN_b: [1, Enabled]
+  BWRSEN:
+    BWRSEN_A: [0, Masked]
+    BWRSEN_b: [1, Enabled]
+  BRRSEN:
+    BRRSEN_A: [0, Masked]
+    BRREN_b: [1, Enabled]
+  CINSSEN:
+    CINSEN_A: [0, Masked]
+    CINSEN_b: [1, Enabled]
+  CRMSEN:
+    CRMSEN_A: [0, Masked]
+    CRMSEN_b: [1, Enabled]
+  CINTSEN:
+    CINTSEN_A: [0, Masked]
+    CINTSEN_b: [1, Enabled]
+  RTESEN:
+    RTESEN_A: [0, Masked]
+    RTESEN_b: [1, Enabled]
+  TPSEN:
+    TPSEN_A: [0, Masked]
+    TPSEN_b: [1, Enabled]
+  CTOESEN:
+    CTOSEN_A: [0, Masked]
+    CTOSEN_b: [1, Enabled]
+  CCESEN:
+    CCESEN_A: [0, Masked]
+    CCESEN_b: [1, Enabled]
+  CEBESEN:
+    CEBESEN_A: [0, Masked]
+    CEBESEN_b: [1, Enabled]
+  CIESEN:
+    CIESEN_A: [0, Masked]
+    CIESEN_b: [1, Enabled]
+  DTOESEN:
+    DTOESEN_A: [0, Masked]
+    DTOESEN_b: [1, Enabled]
+  DCESEN:
+    DCESEN_A: [0, Masked]
+    DCESEN_b: [1, Enabled]
+  DEBESEN:
+    DBESEN_A: [0, Masked]
+    DBESEN_b: [1, Enabled]
+  AC12ESEN:
+    AC12ESEN_A: [0, Masked]
+    AC12ESEN_b: [1, Enabled]
+  TNESEN:
+    TNESEN_A: [0, Masked]
+    TNESEN_b: [1, Enabled]
+  DMAESEN:
+    DMASEN_b: [0, Masked]
+    DMASEN_a: [1, Enabled]
+INT_SIGNAL_EN:
+  CCIEN:
+    CCIEN_a: [0, Masked]
+    CCIEN_b: [1, Enabled]
+  TCIEN:
+    TCIEN_a: [0, Masked]
+    TCIEN_b: [1, Enabled]
+  BGEIEN:
+    BGIEN_a: [0, Masked]
+    BGIEN_b: [1, Enabled]
+  DINTIEN:
+    DINTIEN_b: [0, Masked]
+    DINTIEN_a: [1, Enabled]
+  BWRIEN:
+    BWRIEN_a: [0, Masked]
+    BWRIEN_b: [1, Enabled]
+  BRRIEN:
+    BRRIEN_b: [0, Masked]
+    BRRIEN_a: [1, Enabled]
+  CINSIEN:
+    CINSIEN_a: [0, Masked]
+    CINSIEN_b: [1, Enabled]
+  CRMIEN:
+    CRMIEN_a: [0, Masked]
+    CRMIEN_b: [1, Enabled]
+  CINTIEN:
+    CINTIEN_b: [0, Masked]
+    CINTIEN_a: [1, Enabled]
+  RTEIEN:
+    RTEIEN_O: [0, Masked]
+    RTEIEN_N: [1, Enabled]
+  TPIEN:
+    TPIEN_R: [0, Masked]
+    TPIEN_Q: [1, Enabled]
+  CTOEIEN:
+    CTOEIEN_b: [0, Masked]
+    CTOEIEN_a: [1, Enabled]
+  CCEIEN:
+    CCEIEN_B: [0, Masked]
+    CCEIEN_a: [1, Enabled]
+  CEBEIEN:
+    CEBEIEN_b: [0, Masked]
+    CEBEIEN_a: [1, Enabled]
+  CIEIEN:
+    CIEIEN_B: [0, Masked]
+    CIEIEN_a: [1, Enabled]
+  DTOEIEN:
+    DTOEIEN_B: [0, Masked]
+    DTOEIEN_a: [1, Enabled]
+  DCEIEN:
+    DCEIEN_B: [0, Masked]
+    DCEIEN_a: [1, Enabled]
+  DEBEIEN:
+    DEBEIEN_B: [0, Masked]
+    DEBEIEN_a: [1, Enabled]
+  AC12EIEN:
+    AC12EIEN_b: [0, Masked]
+    AC12EIEN_a: [1, Enabled]
+  TNEIEN:
+    TNEIEN_B: [0, Masked]
+    TNEIEN_a: [1, Enabled]
+  DMAEIEN:
+    DMAEIEN_B: [0, Masked]
+    DMAEIEN_a: [1, Enable]
+AUTOCMD12_ERR_STATUS:
+  AC12NE:
+    AC12NE_B: [0, Executed]
+    AC12NE_a: [1, Not executed]
+  AC12TOE:
+    AC12TOE_B: [0, No error]
+    AC12TOE_a: [1, Time out]
+  AC12EBE:
+    AC12EBE_B: [0, No error]
+    AC12EBE_a: [1, End bit error generated]
+  AC12CE:
+    AC12CE_B: [0, No CRC error]
+    AC12CE_a: [1, CRC error met in Auto CMD12/23 response]
+  AC12IE:
+    AC12IE_B: [0, No error]
+    AC12IE_a: [1, "Error, the CMD index in response is not CMD12/23"]
+  CNIBAC12E:
+    CNIBAC12E_B: [0, No error]
+    CNIBAC12E_a: [1, Not issued]
+  EXECUTE_TUNING:
+    EX_TUN_B: [0, Tuning procedure is aborted]
+    ex_tun_a: [1, Start tuning procedure]
+  SMP_CLK_SEL:
+    SMP_CLK_B: [0, Fixed clock is used to sample data]
+    SMP_CLK_a: [1, Tuned clock is used to sample data]
+HOST_CTRL_CAP:
+  USE_TUNING_SDR50:
+    USE_TUNING_b: [0, SDR50 does not support tuning]
+    USE_TUNING_a: [1, SDR50 supports tuning]
+  MBL:
+    MBL_a: [0, "512 bytes"]
+    MBL_B: [1, "1024 bytes"]
+    MBL_C: [2, "2048 bytes"]
+    MBL_D: [3, "4096 bytes"]
+  ADMAS:
+    ADMAS_B: [0, Advanced DMA not supported]
+    ADMAS_a: [1, Advanced DMA supported]
+  HSS:
+    HSS_B: [0, High speed not supported]
+    HSS_a: [1, High speed supported]
+  DMAS:
+    DMAS_B: [0, DMA not supported]
+    DMAS_a: [1, DMA supported]
+  SRS:
+    SRS_B: [0, Not supported]
+    SRS_a: [1, Supported]
+  VS33:
+    VS33_b: [0, "3.3 V not supported"]
+    VS33_a: [1, "3.3 V supported"]
+  VS30:
+    VS30_b: [0, "3.0 V not supported"]
+    VS30_a: [1, "3.0 V supported"]
+  VS18:
+    VS18_B: [0, "1.8 V not supported"]
+    VS18_a: [1, "1.8 V supported"]
+MIX_CTRL:
+  DMAEN:
+    DMAIN_B: [0, Disable]
+    DMAIN_a: [1, Enable]
+  BCEN:
+    BCEN_B: [0, Disable]
+    BCEN_a: [1, Enable]
+  AC12EN:
+    AC12EN_B: [0, Disable]
+    AC12EN_a: [1, Enable]
+  DTDSEL:
+    DTDSEL_B: [0, Write (Host to card)]
+    DTDSEL_a: [1, Read (Card to host)]
+  MSBSEL:
+    MSBSEL_B: [0, Single block]
+    MSBSEL_a: [1, Multiple blocks]
+  EXE_TUNE:
+    EXE_TUNE_D: [0, Not tuned or tuning completed]
+    EXE_TUNE_C: [1, Execute tuning]
+  SMP_CLK_SEL:
+    SMPSEL_B: [0, "Fixed clock is used to sample data / cmd"]
+    SMPSEL_a: [1, "Tuned clock is used to sample data / cmd"]
+  AUTO_TUNE_EN:
+    AUTOTUNE_B: [0, Disable auto tuning]
+    AUTO_TUNE_a: [1, Enable auto tuning]
+  FBCLK_SEL:
+    FBCLK_B: [0, Feedback clock comes from the loopback CLK]
+    FBCLK_a: [1, Feedback clock comes from the ipp_card_clk_out]
+ADMA_ERR_STATUS:
+  ADMALME:
+    ADMAES_B: [0, No error]
+    ADMAES_a: [1, Error]
+  ADMADCE:
+    ADMADCE_B: [0, No error]
+    ADMADCE_a: [1, Error]
+VEND_SPEC:
+  VSELECT:
+    VSELECT_B: [0, "Change the voltage to high voltage range, around 3.0 V"]
+    VSELECT_a: [1, "Change the voltage to low voltage range, around 1.8 V"]
+  CONFLICT_CHK_EN:
+    CONFLICT_CHK_EN_a: [0, Conflict check disable]
+    CONFLICT_CHK_EN_b: [1, Conflict check enable]
+  AC12_WR_CHKBUSY_EN:
+    AC12_WR_CHKBUSY_EN_a: [0, Do not check busy after auto CMD12 for write data packet]
+    AC12_WR_CHKBUSY_EN_b: [1, Check busy after auto CMD12 for write data packet]
+  FRC_SDCLK_ON:
+    FRC_SDCLK_ON_a: [0, CLK active or inactive is fully controlled by the hardware.]
+    FRC_SDCLK_ON_B: [1, Force CLK active]
+  CRC_CHK_DIS:
+    CRC_CHK_DIS_a: [0, Check CRC16 for every read data packet and check CRC fields for every write data packet]
+    CRC_CHK_DIS_B: [1, Ignore CRC16 check for every read data packet and ignore CRC fields check for every write data packet]
+  CMD_BYTE_EN:
+    CMD_BYTE_EN_a: [0, Disable]
+    CMD_BYTE_EN_b: [1, Enable]
+MMC_BOOT:
+  DTOCV_ACK:
+    DTOCV_ACK_a: [0, "SDCLK x 2^14"]
+    DTOCV_ACK_b: [1, "SDCLK x 2^15"]
+    DTOCV_ACK_c: [2, "SDCLK x 2^16"]
+    DTOCV_ACK_d: [3, "SDCLK x 2^17"]
+    DTOCV_ACK_e: [4, "SDCLK x 2^18"]
+    DTOCV_ACK_f: [5, "SDCLK x 2^19"]
+    DTOCV_ACK_g: [6, "SDCLK x 2^20"]
+    DTOCV_ACK_h: [7, "SDCLK x 2^21"]
+    DTOCV_ACK_i: [14, "SDCLK x 2^28"]
+    DTOCV_ACK_j: [15, "SDCLK x 2^29"]
+  BOOT_ACK:
+    BOOT_ACK_a: [0, No ack]
+    BOOT_ACK_b: [1, Ack]
+  BOOT_MODE:
+    BOOT_mode_a: [0, Normal boot]
+    BOOT_mode_b: [1, Alternative boot]
+  BOOT_EN:
+    BOOT_en_a: [0, Fast boot disable]
+    BOOT_en_b: [1, Fast boot enable]
+  DISABLE_TIME_OUT:
+    disable_timeout_a: [0, Enable time out]
+    disable_timeout_b: [1, Disable time out]
+VEND_SPEC2:
+  CARD_INT_D3_TEST:
+    CARD_INT_D3_a: [0, Check the card interrupt only when DATA3 is high.]
+    CARD_INT_D3_B: [1, Check the card interrupt by ignoring the status of DATA3.]
+  TUNING_CMD_EN:
+    TUNING_CMD_EN_a: [0, Auto tuning circuit does not check the CMD line.]
+    TUNING_CMD_EN_B: [1, Auto tuning circuit checks the CMD line.]
+  ACMD23_ARGU2_EN:
+    ACMD23_ARGU2_EN_B: [0, Disable]
+    ACMD23_ARGU2_EN_a: [1, Argument2 register enable for ACMD23 sharing with SDMA system address register. Default is enabled.]

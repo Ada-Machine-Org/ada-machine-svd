@@ -1,0 +1,99 @@
+# SPDX-License-Identifier: BSD-3-Clause
+# Made by tools/import_svd.py. Do not edit: corrections go into patches/.
+_add:
+  SRS0:
+    description: System Reset Status Register 0
+    addressOffset: 0x0
+    size: 8
+    access: read-only
+    resetValue: 0x82
+    resetMask: 0xff
+    fields:
+      WAKEUP: {description: Low Leakage Wakeup Reset, bitOffset: 0, bitWidth: 1, access: read-only}
+      LVD: {description: Low-Voltage Detect Reset, bitOffset: 1, bitWidth: 1, access: read-only}
+      LOC: {description: Loss-of-Clock Reset, bitOffset: 2, bitWidth: 1, access: read-only}
+      LOL: {description: Loss-of-Lock Reset, bitOffset: 3, bitWidth: 1, access: read-only}
+      WDOG: {description: Watchdog, bitOffset: 5, bitWidth: 1, access: read-only}
+      PIN: {description: External Reset Pin, bitOffset: 6, bitWidth: 1, access: read-only}
+      POR: {description: Power-On Reset, bitOffset: 7, bitWidth: 1, access: read-only}
+  RPFC:
+    description: Reset Pin Filter Control register
+    addressOffset: 0x4
+    size: 8
+    resetValue: 0x0
+    resetMask: 0xff
+    fields:
+      RSTFLTSRW: {description: Reset Pin Filter Select in Run and Wait Modes, bitOffset: 0, bitWidth: 2, access: read-write}
+      RSTFLTSS: {description: Reset Pin Filter Select in Stop Mode, bitOffset: 2, bitWidth: 1, access: read-write}
+  RPFW:
+    description: Reset Pin Filter Width register
+    addressOffset: 0x5
+    size: 8
+    resetValue: 0x0
+    resetMask: 0xff
+    fields:
+      RSTFLTSEL: {description: Reset Pin Filter Bus Clock Select, bitOffset: 0, bitWidth: 5, access: read-write}
+SRS0:
+  WAKEUP:
+    V0: [0, Reset not caused by LLWU module wakeup source]
+    V1: [1, Reset caused by LLWU module wakeup source]
+  LVD:
+    V0: [0, Reset not caused by LVD trip or POR]
+    V1: [1, Reset caused by LVD trip or POR]
+  LOC:
+    V0: [0, Reset not caused by a loss of external clock.]
+    V1: [1, Reset caused by a loss of external clock.]
+  LOL:
+    V0: [0, Reset not caused by a loss of lock in the PLL]
+    V1: [1, Reset caused by a loss of lock in the PLL]
+  WDOG:
+    V0: [0, Reset not caused by watchdog timeout]
+    V1: [1, Reset caused by watchdog timeout]
+  PIN:
+    V0: [0, Reset not caused by external reset pin]
+    V1: [1, Reset caused by external reset pin]
+  POR:
+    V0: [0, Reset not caused by POR]
+    V1: [1, Reset caused by POR]
+RPFC:
+  RSTFLTSRW:
+    V00: [0, All filtering disabled]
+    V01: [1, Bus clock filter enabled for normal operation]
+    V10: [2, LPO clock filter enabled for normal operation]
+  RSTFLTSS:
+    V0: [0, All filtering disabled]
+    V1: [1, LPO clock filter enabled]
+RPFW:
+  RSTFLTSEL:
+    V00000: [0, Bus clock filter count is 1]
+    V00001: [1, Bus clock filter count is 2]
+    V00010: [2, Bus clock filter count is 3]
+    V00011: [3, Bus clock filter count is 4]
+    V00100: [4, Bus clock filter count is 5]
+    V00101: [5, Bus clock filter count is 6]
+    V00110: [6, Bus clock filter count is 7]
+    V00111: [7, Bus clock filter count is 8]
+    V01000: [8, Bus clock filter count is 9]
+    V01001: [9, Bus clock filter count is 10]
+    V01010: [10, Bus clock filter count is 11]
+    V01011: [11, Bus clock filter count is 12]
+    V01100: [12, Bus clock filter count is 13]
+    V01101: [13, Bus clock filter count is 14]
+    V01110: [14, Bus clock filter count is 15]
+    V01111: [15, Bus clock filter count is 16]
+    V10000: [16, Bus clock filter count is 17]
+    V10001: [17, Bus clock filter count is 18]
+    V10010: [18, Bus clock filter count is 19]
+    V10011: [19, Bus clock filter count is 20]
+    V10100: [20, Bus clock filter count is 21]
+    V10101: [21, Bus clock filter count is 22]
+    V10110: [22, Bus clock filter count is 23]
+    V10111: [23, Bus clock filter count is 24]
+    V11000: [24, Bus clock filter count is 25]
+    V11001: [25, Bus clock filter count is 26]
+    V11010: [26, Bus clock filter count is 27]
+    V11011: [27, Bus clock filter count is 28]
+    V11100: [28, Bus clock filter count is 29]
+    V11101: [29, Bus clock filter count is 30]
+    V11110: [30, Bus clock filter count is 31]
+    V11111: [31, Bus clock filter count is 32]

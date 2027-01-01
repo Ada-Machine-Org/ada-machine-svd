@@ -1,0 +1,27 @@
+# SPDX-License-Identifier: BSD-3-Clause
+# Made by tools/import_svd.py. Do not edit: corrections go into patches/.
+_add:
+  S:
+    description: SPI Status Register
+    addressOffset: 0x0
+    size: 8
+    resetValue: 0x20
+    resetMask: 0xff
+    fields:
+      MODF: {description: Master Mode Fault Flag, bitOffset: 4, bitWidth: 1, access: read-only}
+      SPTEF: {description: SPI Transmit Buffer Empty Flag (when FIFO is not supported or not enabled) or SPI transmit FIFO empty flag (when FIFO is supported and enabled), bitOffset: 5, bitWidth: 1, access: read-only}
+      SPMF: {description: SPI Match Flag, bitOffset: 6, bitWidth: 1, access: read-write}
+      SPRF: {description: SPI Read Buffer Full Flag (when FIFO is not supported or not enabled) or SPI read FIFO FULL flag (when FIFO is supported and enabled), bitOffset: 7, bitWidth: 1, access: read-only}
+S:
+  MODF:
+    V0: [0, No mode fault error]
+    V1: [1, Mode fault error detected]
+  SPTEF:
+    V0: [0, SPI transmit buffer not empty (when FIFOMODE is not present or is 0) or SPI FIFO not empty (when FIFOMODE is 1)]
+    V1: [1, SPI transmit buffer empty (when FIFOMODE is not present or is 0) or SPI FIFO empty (when FIFOMODE is 1)]
+  SPMF:
+    V0: [0, "Value in the receive data buffer does not match the value in the MH:ML registers"]
+    V1: [1, "Value in the receive data buffer matches the value in the MH:ML registers"]
+  SPRF:
+    V0: [0, No data available in the receive data buffer (when FIFOMODE is not present or is 0) or Read FIFO is not full (when FIFOMODE is 1)]
+    V1: [1, Data available in the receive data buffer (when FIFOMODE is not present or is 0) or Read FIFO is full (when FIFOMODE is 1)]

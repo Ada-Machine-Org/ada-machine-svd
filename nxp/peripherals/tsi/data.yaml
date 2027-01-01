@@ -1,0 +1,45 @@
+# SPDX-License-Identifier: BSD-3-Clause
+# Made by tools/import_svd.py. Do not edit: corrections go into patches/.
+_add:
+  DATA:
+    description: TSI DATA Register
+    addressOffset: 0x4
+    resetValue: 0x0
+    resetMask: 0xffffffff
+    fields:
+      TSICNT: {description: TSI Conversion Counter Value, bitOffset: 0, bitWidth: 16, access: read-only}
+      SWTS: {description: Software Trigger Start, bitOffset: 22, bitWidth: 1, access: write-only}
+      DMAEN: {description: DMA Transfer Enabled, bitOffset: 23, bitWidth: 1, access: read-write}
+      TSICH: {description: TSICH, bitOffset: 28, bitWidth: 4, access: read-write}
+  TSHD:
+    description: TSI Threshold Register
+    addressOffset: 0x8
+    resetValue: 0x0
+    resetMask: 0xffffffff
+    fields:
+      THRESL: {description: TSI Wakeup Channel Low-threshold, bitOffset: 0, bitWidth: 16, access: read-write}
+      THRESH: {description: TSI Wakeup Channel High-threshold, bitOffset: 16, bitWidth: 16, access: read-write}
+DATA:
+  SWTS:
+    V0: [0, No effect.]
+    V1: [1, "Start a scan to determine which channel is specified by TSI_DATA[TSICH]."]
+  DMAEN:
+    V0: [0, Interrupt is selected when the interrupt enable bit is set and the corresponding TSI events assert.]
+    V1: [1, DMA transfer request is selected when the interrupt enable bit is set and the corresponding TSI events assert.]
+  TSICH:
+    V0000: [0, Channel 0.]
+    V0001: [1, Channel 1.]
+    V0010: [2, Channel 2.]
+    V0011: [3, Channel 3.]
+    V0100: [4, Channel 4.]
+    V0101: [5, Channel 5.]
+    V0110: [6, Channel 6.]
+    V0111: [7, Channel 7.]
+    V1000: [8, Channel 8.]
+    V1001: [9, Channel 9.]
+    V1010: [10, Channel 10.]
+    V1011: [11, Channel 11.]
+    V1100: [12, Channel 12.]
+    V1101: [13, Channel 13.]
+    V1110: [14, Channel 14.]
+    V1111: [15, Channel 15.]

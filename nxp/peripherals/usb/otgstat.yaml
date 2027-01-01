@@ -1,0 +1,49 @@
+# SPDX-License-Identifier: BSD-3-Clause
+# Made by tools/import_svd.py. Do not edit: corrections go into patches/.
+_add:
+  OTGSTAT:
+    description: OTG Status register
+    addressOffset: 0x18
+    size: 8
+    resetValue: 0x0
+    resetMask: 0xff
+    fields:
+      AVBUSVLD: {description: A VBUS Valid, bitOffset: 0, bitWidth: 1, access: read-write}
+      BSESSEND: {description: B Session End, bitOffset: 2, bitWidth: 1, access: read-write}
+      SESS_VLD: {description: Session Valid, bitOffset: 3, bitWidth: 1, access: read-write}
+      LINESTATESTABLE: {description: Indicates that the internal signals that control the LINE_STATE_CHG field of OTGISTAT are stable for at least 1 millisecond, bitOffset: 5, bitWidth: 1, access: read-write}
+      ONEMSECEN: {description: "This bit is reserved for the 1ms count, but it is not useful to software.", bitOffset: 6, bitWidth: 1, access: read-write}
+      ID: {description: Indicates the current state of the ID pin on the USB connector, bitOffset: 7, bitWidth: 1, access: read-write}
+  ENDPT%s:
+    dim: 16
+    dimIncrement: 0x4
+    dimIndex: "0-15"
+    description: Endpoint Control register
+    addressOffset: 0xc0
+    size: 8
+    resetValue: 0x0
+    resetMask: 0xff
+    fields:
+      EPHSHK: {description: When set this bit enables an endpoint to perform handshaking during a transaction to this endpoint, bitOffset: 0, bitWidth: 1, access: read-write}
+      EPSTALL: {description: When set this bit indicates that the endpoint is called, bitOffset: 1, bitWidth: 1, access: read-write}
+      EPTXEN: {description: "This bit, when set, enables the endpoint for TX transfers.", bitOffset: 2, bitWidth: 1, access: read-write}
+      EPRXEN: {description: "This bit, when set, enables the endpoint for RX transfers.", bitOffset: 3, bitWidth: 1, access: read-write}
+      EPCTLDIS: {description: "This bit, when set, disables control (SETUP) transfers", bitOffset: 4, bitWidth: 1, access: read-write}
+      RETRYDIS: {description: This is a Host mode only bit and is present in the control register for endpoint 0 (ENDPT0) only, bitOffset: 6, bitWidth: 1, access: read-write}
+      HOSTWOHUB: {description: This is a Host mode only field and is present in the control register for endpoint 0 (ENDPT0) only, bitOffset: 7, bitWidth: 1, access: read-write}
+OTGSTAT:
+  AVBUSVLD:
+    V0: [0, The VBUS voltage is below the A VBUS Valid threshold.]
+    V1: [1, The VBUS voltage is above the A VBUS Valid threshold.]
+  BSESSEND:
+    V0: [0, The VBUS voltage is above the B session end threshold.]
+    V1: [1, The VBUS voltage is below the B session end threshold.]
+  SESS_VLD:
+    V0: [0, The VBUS voltage is below the B session valid threshold]
+    V1: [1, The VBUS voltage is above the B session valid threshold.]
+  LINESTATESTABLE:
+    V0: [0, The LINE_STAT_CHG bit is not yet stable.]
+    V1: [1, The LINE_STAT_CHG bit has been debounced and is stable.]
+  ID:
+    V0: [0, Indicates a Type A cable is plugged into the USB connector.]
+    V1: [1, Indicates no cable is attached or a Type B cable is plugged into the USB connector.]

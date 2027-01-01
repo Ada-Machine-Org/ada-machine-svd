@@ -1,0 +1,93 @@
+# SPDX-License-Identifier: BSD-3-Clause
+# Made by tools/import_svd.py. Do not edit: corrections go into patches/.
+_add:
+  MIBC:
+    description: MIB Control Register
+    addressOffset: 0x64
+    resetValue: 0xc0000000
+    resetMask: 0xffffffff
+    fields:
+      MIB_CLEAR: {description: MIB Clear, bitOffset: 29, bitWidth: 1, access: read-write}
+      MIB_IDLE: {description: MIB Idle, bitOffset: 30, bitWidth: 1, access: read-only}
+      MIB_DIS: {description: Disable MIB Logic, bitOffset: 31, bitWidth: 1, access: read-write}
+  TFWR:
+    description: Transmit FIFO Watermark Register
+    addressOffset: 0x144
+    resetValue: 0x0
+    resetMask: 0xffffffff
+    fields:
+      TFWR: {description: Transmit FIFO Write, bitOffset: 0, bitWidth: 6, access: read-write}
+      STRFWD: {description: Store And Forward Enable, bitOffset: 8, bitWidth: 1, access: read-write}
+  MRBR:
+    description: Maximum Receive Buffer Size Register
+    addressOffset: 0x188
+    resetValue: 0x0
+    resetMask: 0xffffffff
+    fields:
+      R_BUF_SIZE: {description: Receive buffer size in bytes, bitOffset: 4, bitWidth: 7, access: read-write}
+  RMON_T_DROP: {description: Reserved Statistic Register, addressOffset: 0x200, access: read-only, resetValue: 0x0, resetMask: 0xffffffff}
+  IEEE_T_DROP: {description: IEEE_T_DROP Reserved Statistic Register, addressOffset: 0x248, access: read-only, resetValue: 0x0, resetMask: 0xffffffff}
+  IEEE_T_SQE:
+    description: no description available
+    addressOffset: 0x26c
+    access: read-only
+    resetValue: 0x0
+    resetMask: 0xffffffff
+    fields:
+      COUNT: {description: Number of frames transmitted with SQE error, bitOffset: 0, bitWidth: 16, access: read-only}
+  RMON_R_RESVD_0: {description: Reserved Statistic Register, addressOffset: 0x2a4, access: read-only, resetValue: 0x0, resetMask: 0xffffffff}
+  TCSR%s:
+    dim: 4
+    dimIncrement: 0x8
+    dimIndex: "0-3"
+    description: Timer Control Status Register
+    addressOffset: 0x608
+    resetValue: 0x0
+    resetMask: 0xffffffff
+    fields:
+      TDRE: {description: Timer DMA Request Enable, bitOffset: 0, bitWidth: 1, access: read-write}
+      TMODE: {description: Timer Mode, bitOffset: 2, bitWidth: 4, access: read-write}
+      TIE: {description: Timer Interrupt Enable, bitOffset: 6, bitWidth: 1, access: read-write}
+      TF: {description: Timer Flag, bitOffset: 7, bitWidth: 1, access: read-write}
+MIBC:
+  MIB_CLEAR:
+    V0: [0, See note above.]
+    V1: [1, All statistics counters are reset to 0.]
+  MIB_IDLE:
+    V0: [0, The MIB block is updating MIB counters.]
+    V1: [1, The MIB block is not currently updating any MIB counters.]
+  MIB_DIS:
+    V0: [0, MIB logic is enabled.]
+    V1: [1, MIB logic is disabled. The MIB logic halts and does not update any MIB counters.]
+TFWR:
+  TFWR:
+    V000000: [0, "64 bytes written."]
+    V000001: [1, "64 bytes written."]
+    V000010: [2, "128 bytes written."]
+    V000011: [3, "192 bytes written."]
+    V011111: [31, "1984 bytes written."]
+  STRFWD:
+    V0: [0, "Reset. The transmission start threshold is programmed in TFWR[TFWR]."]
+    V1: [1, Enabled.]
+TCSR%s:
+  TDRE:
+    V0: [0, DMA request is disabled]
+    V1: [1, DMA request is enabled]
+  TMODE:
+    V0000: [0, Timer Channel is disabled.]
+    V0001: [1, Timer Channel is configured for Input Capture on rising edge.]
+    V0010: [2, Timer Channel is configured for Input Capture on falling edge.]
+    V0011: [3, Timer Channel is configured for Input Capture on both edges.]
+    V0100: [4, "Timer Channel is configured for Output Compare - software only."]
+    V0101: [5, "Timer Channel is configured for Output Compare - toggle output on compare."]
+    V0110: [6, "Timer Channel is configured for Output Compare - clear output on compare."]
+    V0111: [7, "Timer Channel is configured for Output Compare - set output on compare."]
+    V1010: [10, "Timer Channel is configured for Output Compare - clear output on compare, set output on overflow."]
+    V1110: [14, "Timer Channel is configured for Output Compare - pulse output low on compare for one 1588-clock cycle."]
+    V1111: [15, "Timer Channel is configured for Output Compare - pulse output high on compare for one 1588-clock cycle."]
+  TIE:
+    V0: [0, Interrupt is disabled]
+    V1: [1, Interrupt is enabled]
+  TF:
+    V0: [0, Input Capture or Output Compare has not occurred.]
+    V1: [1, Input Capture or Output Compare has occurred.]

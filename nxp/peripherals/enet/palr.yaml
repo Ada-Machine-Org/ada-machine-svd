@@ -1,0 +1,170 @@
+# SPDX-License-Identifier: BSD-3-Clause
+# Made by tools/import_svd.py. Do not edit: corrections go into patches/.
+_add:
+  PALR:
+    description: Physical Address Lower Register
+    addressOffset: 0xe4
+    resetValue: 0x0
+    resetMask: 0xffffffff
+    fields:
+      PADDR1: {description: Pause Address, bitOffset: 0, bitWidth: 32, access: read-write}
+  PAUR:
+    description: Physical Address Upper Register
+    addressOffset: 0xe8
+    resetValue: 0x8808
+    resetMask: 0xffffffff
+    fields:
+      TYPE: {description: Type Field In PAUSE Frames, bitOffset: 0, bitWidth: 16, access: read-only}
+      PADDR2: {description: "Bytes 4 (bits 31:24) and 5 (bits 23:16) of the 6-byte individual address used for exact match, and the source address field in PAUSE frames", bitOffset: 16, bitWidth: 16, access: read-write}
+  OPD:
+    description: Opcode/Pause Duration Register
+    addressOffset: 0xec
+    resetValue: 0x10000
+    resetMask: 0xffffffff
+    fields:
+      PAUSE_DUR: {description: Pause Duration, bitOffset: 0, bitWidth: 16, access: read-write}
+      OPCODE: {description: Opcode Field In PAUSE Frames, bitOffset: 16, bitWidth: 16, access: read-only}
+  IAUR:
+    description: Descriptor Individual Upper Address Register
+    addressOffset: 0x118
+    resetValue: 0x0
+    resetMask: 0xffffffff
+    fields:
+      IADDR1: {description: Contains the upper 32 bits of the 64-bit hash table used in the address recognition process for receive frames with a unicast address, bitOffset: 0, bitWidth: 32, access: read-write}
+  IALR:
+    description: Descriptor Individual Lower Address Register
+    addressOffset: 0x11c
+    resetValue: 0x0
+    resetMask: 0xffffffff
+    fields:
+      IADDR2: {description: Contains the lower 32 bits of the 64-bit hash table used in the address recognition process for receive frames with a unicast address, bitOffset: 0, bitWidth: 32, access: read-write}
+  GAUR:
+    description: Descriptor Group Upper Address Register
+    addressOffset: 0x120
+    resetValue: 0x0
+    resetMask: 0xffffffff
+    fields:
+      GADDR1: {description: Contains the upper 32 bits of the 64-bit hash table used in the address recognition process for receive frames with a multicast address, bitOffset: 0, bitWidth: 32, access: read-write}
+  GALR:
+    description: Descriptor Group Lower Address Register
+    addressOffset: 0x124
+    resetValue: 0x0
+    resetMask: 0xffffffff
+    fields:
+      GADDR2: {description: Contains the lower 32 bits of the 64-bit hash table used in the address recognition process for receive frames with a multicast address, bitOffset: 0, bitWidth: 32, access: read-write}
+  RSFL:
+    description: Receive FIFO Section Full Threshold
+    addressOffset: 0x190
+    resetValue: 0x0
+    resetMask: 0xffffffff
+    fields:
+      RX_SECTION_FULL: {description: Value Of Receive FIFO Section Full Threshold, bitOffset: 0, bitWidth: 8, access: read-write}
+  RSEM:
+    description: Receive FIFO Section Empty Threshold
+    addressOffset: 0x194
+    resetValue: 0x0
+    resetMask: 0xffffffff
+    fields:
+      RX_SECTION_EMPTY: {description: Value Of The Receive FIFO Section Empty Threshold, bitOffset: 0, bitWidth: 8, access: read-write}
+      STAT_SECTION_EMPTY: {description: RX Status FIFO Section Empty Threshold, bitOffset: 16, bitWidth: 5, access: read-write}
+  RAEM:
+    description: Receive FIFO Almost Empty Threshold
+    addressOffset: 0x198
+    resetValue: 0x4
+    resetMask: 0xffffffff
+    fields:
+      RX_ALMOST_EMPTY: {description: Value Of The Receive FIFO Almost Empty Threshold, bitOffset: 0, bitWidth: 8, access: read-write}
+  RAFL:
+    description: Receive FIFO Almost Full Threshold
+    addressOffset: 0x19c
+    resetValue: 0x4
+    resetMask: 0xffffffff
+    fields:
+      RX_ALMOST_FULL: {description: Value Of The Receive FIFO Almost Full Threshold, bitOffset: 0, bitWidth: 8, access: read-write}
+  TSEM:
+    description: Transmit FIFO Section Empty Threshold
+    addressOffset: 0x1a0
+    resetValue: 0x0
+    resetMask: 0xffffffff
+    fields:
+      TX_SECTION_EMPTY: {description: Value Of The Transmit FIFO Section Empty Threshold, bitOffset: 0, bitWidth: 8, access: read-write}
+  TAEM:
+    description: Transmit FIFO Almost Empty Threshold
+    addressOffset: 0x1a4
+    resetValue: 0x4
+    resetMask: 0xffffffff
+    fields:
+      TX_ALMOST_EMPTY: {description: Value of Transmit FIFO Almost Empty Threshold, bitOffset: 0, bitWidth: 8, access: read-write}
+  TAFL:
+    description: Transmit FIFO Almost Full Threshold
+    addressOffset: 0x1a8
+    resetValue: 0x8
+    resetMask: 0xffffffff
+    fields:
+      TX_ALMOST_FULL: {description: Value Of The Transmit FIFO Almost Full Threshold, bitOffset: 0, bitWidth: 8, access: read-write}
+  TIPG:
+    description: Transmit Inter-Packet Gap
+    addressOffset: 0x1ac
+    resetValue: 0xc
+    resetMask: 0xffffffff
+    fields:
+      IPG: {description: Transmit Inter-Packet Gap, bitOffset: 0, bitWidth: 5, access: read-write}
+  FTRL:
+    description: Frame Truncation Length
+    addressOffset: 0x1b0
+    resetValue: 0x7ff
+    resetMask: 0xffffffff
+    fields:
+      TRUNC_FL: {description: Frame Truncation Length, bitOffset: 0, bitWidth: 14, access: read-write}
+  RMON_T_PACKETS:
+    description: Tx Packet Count Statistic Register
+    addressOffset: 0x204
+    access: read-only
+    resetValue: 0x0
+    resetMask: 0xffffffff
+    fields:
+      TXPKTS: {description: Packet count, bitOffset: 0, bitWidth: 16, access: read-only}
+  IEEE_R_DROP:
+    description: Frames not Counted Correctly Statistic Register
+    addressOffset: 0x2c8
+    access: read-only
+    resetValue: 0x0
+    resetMask: 0xffffffff
+    fields:
+      COUNT: {description: Frame count, bitOffset: 0, bitWidth: 16, access: read-only}
+  ATVR:
+    description: Timer Value Register
+    addressOffset: 0x404
+    resetValue: 0x0
+    resetMask: 0xffffffff
+    fields:
+      ATIME: {description: A write sets the timer, bitOffset: 0, bitWidth: 32, access: read-write}
+  ATOFF:
+    description: Timer Offset Register
+    addressOffset: 0x408
+    resetValue: 0x0
+    resetMask: 0xffffffff
+    fields:
+      OFFSET: {description: Offset value for one-shot event generation, bitOffset: 0, bitWidth: 32, access: read-write}
+  ATPER:
+    description: Timer Period Register
+    addressOffset: 0x40c
+    resetValue: 0x3b9aca00
+    resetMask: 0xffffffff
+    fields:
+      PERIOD: {description: Value for generating periodic events, bitOffset: 0, bitWidth: 32, access: read-write}
+  ATCOR:
+    description: Timer Correction Register
+    addressOffset: 0x410
+    resetValue: 0x0
+    resetMask: 0xffffffff
+    fields:
+      COR: {description: Correction Counter Wrap-Around Value, bitOffset: 0, bitWidth: 31, access: read-write}
+  ATINC:
+    description: Time-Stamping Clock Period Register
+    addressOffset: 0x414
+    resetValue: 0x0
+    resetMask: 0xffffffff
+    fields:
+      INC: {description: Clock Period Of The Timestamping Clock (ts_clk) In Nanoseconds, bitOffset: 0, bitWidth: 7, access: read-write}
+      INC_CORR: {description: Correction Increment Value, bitOffset: 8, bitWidth: 7, access: read-write}

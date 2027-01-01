@@ -1,0 +1,51 @@
+# SPDX-License-Identifier: BSD-3-Clause
+# Made by tools/import_svd.py. Do not edit: corrections go into patches/.
+_add:
+  LVDSC1:
+    description: Low Voltage Detect Status And Control 1 register
+    addressOffset: 0x0
+    size: 8
+    resetValue: 0x10
+    resetMask: 0xff
+    fields:
+      LVDV: {description: Low-Voltage Detect Voltage Select, bitOffset: 0, bitWidth: 2, access: read-write}
+      LVDRE: {description: Low-Voltage Detect Reset Enable, bitOffset: 4, bitWidth: 1, access: read-write}
+      LVDIE: {description: Low-Voltage Detect Interrupt Enable, bitOffset: 5, bitWidth: 1, access: read-write}
+      LVDACK: {description: Low-Voltage Detect Acknowledge, bitOffset: 6, bitWidth: 1, access: write-only}
+      LVDF: {description: Low-Voltage Detect Flag, bitOffset: 7, bitWidth: 1, access: read-only}
+  LVDSC2:
+    description: Low Voltage Detect Status And Control 2 register
+    addressOffset: 0x1
+    size: 8
+    resetValue: 0x0
+    resetMask: 0xff
+    fields:
+      LVWV: {description: Low-Voltage Warning Voltage Select, bitOffset: 0, bitWidth: 2, access: read-write}
+      LVWIE: {description: Low-Voltage Warning Interrupt Enable, bitOffset: 5, bitWidth: 1, access: read-write}
+      LVWACK: {description: Low-Voltage Warning Acknowledge, bitOffset: 6, bitWidth: 1, access: write-only}
+      LVWF: {description: Low-Voltage Warning Flag, bitOffset: 7, bitWidth: 1, access: read-only}
+LVDSC1:
+  LVDV:
+    V00: [0, "Low trip point selected (V LVD = V LVDL )"]
+    V01: [1, "High trip point selected (V LVD = V LVDH )"]
+  LVDRE:
+    V0: [0, LVDF does not generate hardware resets]
+    V1: [1, "Force an MCU reset when LVDF = 1"]
+  LVDIE:
+    V0: [0, Hardware interrupt disabled (use polling)]
+    V1: [1, "Request a hardware interrupt when LVDF = 1"]
+  LVDF:
+    V0: [0, Low-voltage event not detected]
+    V1: [1, Low-voltage event detected]
+LVDSC2:
+  LVWV:
+    V00: [0, "Low trip point selected (VLVW = VLVW1)"]
+    V01: [1, "Mid 1 trip point selected (VLVW = VLVW2)"]
+    V10: [2, "Mid 2 trip point selected (VLVW = VLVW3)"]
+    V11: [3, "High trip point selected (VLVW = VLVW4)"]
+  LVWIE:
+    V0: [0, Hardware interrupt disabled (use polling)]
+    V1: [1, "Request a hardware interrupt when LVWF = 1"]
+  LVWF:
+    V0: [0, Low-voltage warning event not detected]
+    V1: [1, Low-voltage warning event detected]

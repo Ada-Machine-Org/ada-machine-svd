@@ -1,0 +1,107 @@
+# SPDX-License-Identifier: BSD-3-Clause
+# Made by tools/import_svd.py. Do not edit: corrections go into patches/.
+_add:
+  IDCOMP:
+    description: Peripheral ID Complement register
+    addressOffset: 0x4
+    size: 8
+    access: read-only
+    resetValue: 0xfb
+    resetMask: 0xff
+    fields:
+      NID: {description: Ones complement of peripheral identification bits., bitOffset: 0, bitWidth: 6, access: read-only}
+  ADDINFO:
+    description: Peripheral Additional Info register
+    addressOffset: 0xc
+    size: 8
+    access: read-only
+    resetValue: 0x1
+    resetMask: 0xff
+    fields:
+      IEHOST: {description: "When this bit is set, the USB peripheral is operating in host mode.", bitOffset: 0, bitWidth: 1, access: read-only}
+      IRQNUM: {description: Assigned Interrupt Request Number, bitOffset: 3, bitWidth: 5, access: read-only}
+  OTGISTAT:
+    description: OTG Interrupt Status register
+    addressOffset: 0x10
+    size: 8
+    resetValue: 0x0
+    resetMask: 0xff
+    fields:
+      AVBUSCHG: {description: This bit is set when a change in VBUS is detected on an A device., bitOffset: 0, bitWidth: 1, access: read-write}
+      B_SESS_CHG: {description: This bit is set when a change in VBUS is detected on a B device., bitOffset: 2, bitWidth: 1, access: read-write}
+      SESSVLDCHG: {description: This bit is set when a change in VBUS is detected indicating a session valid or a session no longer valid, bitOffset: 3, bitWidth: 1, access: read-write}
+      LINE_STATE_CHG: {description: This bit is set when the USB line state changes, bitOffset: 5, bitWidth: 1, access: read-write}
+      ONEMSEC: {description: This bit is set when the 1 millisecond timer expires, bitOffset: 6, bitWidth: 1, access: read-write}
+      IDCHG: {description: This bit is set when a change in the ID Signal from the USB connector is sensed., bitOffset: 7, bitWidth: 1, access: read-write}
+  ISTAT:
+    description: Interrupt Status register
+    addressOffset: 0x80
+    size: 8
+    resetValue: 0x0
+    resetMask: 0xff
+    fields:
+      USBRST: {description: This bit is set when the USB Module has decoded a valid USB reset, bitOffset: 0, bitWidth: 1, access: read-write}
+      ERROR: {description: This bit is set when any of the error conditions within Error Interrupt Status (ERRSTAT) register occur, bitOffset: 1, bitWidth: 1, access: read-write}
+      SOFTOK: {description: This bit is set when the USB Module receives a Start Of Frame (SOF) token, bitOffset: 2, bitWidth: 1, access: read-write}
+      TOKDNE: {description: This bit is set when the current token being processed has completed, bitOffset: 3, bitWidth: 1, access: read-write}
+      SLEEP: {description: This bit is set when the USB Module detects a constant idle on the USB bus for 3 ms, bitOffset: 4, bitWidth: 1, access: read-write}
+      RESUME: {description: "This bit is set depending upon the DP/DM signals, and can be used to signal remote wake-up signaling on the USB bus", bitOffset: 5, bitWidth: 1, access: read-write}
+      ATTACH: {description: Attach Interrupt, bitOffset: 6, bitWidth: 1, access: read-write}
+      STALL: {description: Stall Interrupt, bitOffset: 7, bitWidth: 1, access: read-write}
+  OBSERVE:
+    description: USB OTG Observe register
+    addressOffset: 0x104
+    size: 8
+    access: read-only
+    resetValue: 0x50
+    resetMask: 0xff
+    fields:
+      DMPD: {description: Provides observability of the D- Pulldown signal output from the USB OTG module, bitOffset: 4, bitWidth: 1, access: read-only}
+      DPPD: {description: "Provides observability of the D+ Pulldown . signal output from the USB OTG module", bitOffset: 6, bitWidth: 1, access: read-only}
+      DPPU: {description: "Provides observability of the D+ Pullup . signal output from the USB OTG module", bitOffset: 7, bitWidth: 1, access: read-only}
+  CONTROL:
+    description: USB OTG Control register
+    addressOffset: 0x108
+    size: 8
+    resetValue: 0x0
+    resetMask: 0xff
+    fields:
+      DPPULLUPNONOTG: {description: "Provides control of the DP Pullup in the USB OTG module, if USB is configured in non-OTG device mode", bitOffset: 4, bitWidth: 1, access: read-write}
+  USBTRC0:
+    description: USB Transceiver Control register 0
+    addressOffset: 0x10c
+    size: 8
+    resetValue: 0x0
+    resetMask: 0xff
+    fields:
+      USB_RESUME_INT: {description: USB Asynchronous Interrupt, bitOffset: 0, bitWidth: 1, access: read-only}
+      SYNC_DET: {description: Synchronous USB Interrupt Detect, bitOffset: 1, bitWidth: 1, access: read-only}
+      USBRESMEN: {description: Asynchronous Resume Interrupt Enable, bitOffset: 5, bitWidth: 1, access: read-write}
+      USBRESET: {description: USB Reset, bitOffset: 7, bitWidth: 1, access: write-only}
+OBSERVE:
+  DMPD:
+    V0: [0, D- pulldown disabled.]
+    V1: [1, D- pulldown enabled.]
+  DPPD:
+    V0: [0, "D+ pulldown disabled."]
+    V1: [1, "D+ pulldown enabled."]
+  DPPU:
+    V0: [0, "D+ pullup disabled."]
+    V1: [1, "D+ pullup enabled."]
+CONTROL:
+  DPPULLUPNONOTG:
+    V0: [0, DP Pullup in non-OTG device mode is not enabled.]
+    V1: [1, DP Pullup in non-OTG device mode is enabled.]
+USBTRC0:
+  USB_RESUME_INT:
+    V0: [0, No interrupt was generated.]
+    V1: [1, Interrupt was generated because of the USB asynchronous interrupt.]
+  SYNC_DET:
+    V0: [0, Synchronous interrupt has not been detected.]
+    V1: [1, Synchronous interrupt has been detected.]
+  USBRESMEN:
+    V0: [0, USB asynchronous wakeup from suspend mode disabled.]
+    V1: [1, "USB asynchronous wakeup from suspend mode enabled. The asynchronous resume interrupt differs from the synchronous resume interrupt in that it asynchronously detects K-state using the unfiltered state of the D+ and D- pins. This interupt should only be enabled when the Transceiver is suspended."]
+  USBRESET:
+    V0: [0, Normal USB module operation.]
+    V1: [1, Returns the USB module to its reset state.]

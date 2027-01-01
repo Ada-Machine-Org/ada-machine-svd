@@ -1,0 +1,1444 @@
+# SPDX-License-Identifier: BSD-3-Clause
+# Made by tools/import_svd.py. Do not edit: corrections go into patches/.
+_add:
+  CTRL:
+    description: ADC_ETC Global Control Register
+    addressOffset: 0x0
+    resetValue: 0xc0000000
+    resetMask: 0xffffffff
+    fields:
+      TRIG_ENABLE: {description: TRIG enable register., bitOffset: 0, bitWidth: 8, access: read-write}
+      EXT0_TRIG_ENABLE: {description: TSC0 TRIG enable register., bitOffset: 8, bitWidth: 1, access: read-write}
+      EXT0_TRIG_PRIORITY: {description: "External TSC0 trigger priority, 7 is highest priority, while 0 is lowest.", bitOffset: 9, bitWidth: 3, access: read-write}
+      EXT1_TRIG_ENABLE: {description: TSC1 TRIG enable register., bitOffset: 12, bitWidth: 1, access: read-write}
+      EXT1_TRIG_PRIORITY: {description: "External TSC1 trigger priority, 7 is highest priority, while 0 is lowest.", bitOffset: 13, bitWidth: 3, access: read-write}
+      PRE_DIVIDER: {description: Pre-divider for trig delay and interval, bitOffset: 16, bitWidth: 8, access: read-write}
+      DMA_MODE_SEL: {description: Select the trigger type of the DMA_REQ., bitOffset: 29, bitWidth: 1, access: read-write}
+      TSC_BYPASS: {description: "TSC Bypass To use ADC2, this bit should be cleared.", bitOffset: 30, bitWidth: 1, access: read-write}
+      SOFTRST: {description: "Software synchronous reset, active high.", bitOffset: 31, bitWidth: 1, access: read-write}
+  DONE0_1_IRQ:
+    description: ETC DONE0 and DONE1 IRQ State Register
+    addressOffset: 0x4
+    resetValue: 0x0
+    resetMask: 0xffffffff
+    fields:
+      TRIG0_DONE0: {description: TRIG0 done0 interrupt detection., bitOffset: 0, bitWidth: 1, access: read-write, modifiedWriteValues: oneToClear}
+      TRIG1_DONE0: {description: TRIG1 done0 interrupt detection., bitOffset: 1, bitWidth: 1, access: read-write, modifiedWriteValues: oneToClear}
+      TRIG2_DONE0: {description: TRIG2 done0 interrupt detection., bitOffset: 2, bitWidth: 1, access: read-write, modifiedWriteValues: oneToClear}
+      TRIG3_DONE0: {description: TRIG3 done0 interrupt detection., bitOffset: 3, bitWidth: 1, access: read-write, modifiedWriteValues: oneToClear}
+      TRIG4_DONE0: {description: TRIG4 done0 interrupt detection., bitOffset: 4, bitWidth: 1, access: read-write, modifiedWriteValues: oneToClear}
+      TRIG5_DONE0: {description: TRIG5 done0 interrupt detection., bitOffset: 5, bitWidth: 1, access: read-write, modifiedWriteValues: oneToClear}
+      TRIG6_DONE0: {description: TRIG6 done0 interrupt detection., bitOffset: 6, bitWidth: 1, access: read-write, modifiedWriteValues: oneToClear}
+      TRIG7_DONE0: {description: TRIG7 done0 interrupt detection., bitOffset: 7, bitWidth: 1, access: read-write, modifiedWriteValues: oneToClear}
+      TRIG0_DONE1: {description: TRIG0 done1 interrupt detection., bitOffset: 16, bitWidth: 1, access: read-write, modifiedWriteValues: oneToClear}
+      TRIG1_DONE1: {description: TRIG1 done1 interrupt detection., bitOffset: 17, bitWidth: 1, access: read-write, modifiedWriteValues: oneToClear}
+      TRIG2_DONE1: {description: TRIG2 done1 interrupt detection., bitOffset: 18, bitWidth: 1, access: read-write, modifiedWriteValues: oneToClear}
+      TRIG3_DONE1: {description: TRIG3 done1 interrupt detection., bitOffset: 19, bitWidth: 1, access: read-write, modifiedWriteValues: oneToClear}
+      TRIG4_DONE1: {description: TRIG4 done1 interrupt detection., bitOffset: 20, bitWidth: 1, access: read-write, modifiedWriteValues: oneToClear}
+      TRIG5_DONE1: {description: TRIG5 done1 interrupt detection., bitOffset: 21, bitWidth: 1, access: read-write, modifiedWriteValues: oneToClear}
+      TRIG6_DONE1: {description: TRIG6 done1 interrupt detection., bitOffset: 22, bitWidth: 1, access: read-write, modifiedWriteValues: oneToClear}
+      TRIG7_DONE1: {description: TRIG7 done1 interrupt detection., bitOffset: 23, bitWidth: 1, access: read-write, modifiedWriteValues: oneToClear}
+  DONE2_3_ERR_IRQ:
+    description: ETC DONE_2 and DONE_ERR IRQ State Register
+    addressOffset: 0x8
+    resetValue: 0x0
+    resetMask: 0xffffffff
+    fields:
+      TRIG0_DONE2: {description: TRIG0 done2 interrupt detection., bitOffset: 0, bitWidth: 1, access: read-write, modifiedWriteValues: oneToClear}
+      TRIG1_DONE2: {description: TRIG1 done2 interrupt detection., bitOffset: 1, bitWidth: 1, access: read-write, modifiedWriteValues: oneToClear}
+      TRIG2_DONE2: {description: TRIG2 done2 interrupt detection., bitOffset: 2, bitWidth: 1, access: read-write, modifiedWriteValues: oneToClear}
+      TRIG3_DONE2: {description: TRIG3 done2 interrupt detection., bitOffset: 3, bitWidth: 1, access: read-write, modifiedWriteValues: oneToClear}
+      TRIG4_DONE2: {description: TRIG4 done2 interrupt detection., bitOffset: 4, bitWidth: 1, access: read-write, modifiedWriteValues: oneToClear}
+      TRIG5_DONE2: {description: TRIG5 done2 interrupt detection., bitOffset: 5, bitWidth: 1, access: read-write, modifiedWriteValues: oneToClear}
+      TRIG6_DONE2: {description: TRIG6 done2 interrupt detection., bitOffset: 6, bitWidth: 1, access: read-write, modifiedWriteValues: oneToClear}
+      TRIG7_DONE2: {description: TRIG7 done2 interrupt detection., bitOffset: 7, bitWidth: 1, access: read-write, modifiedWriteValues: oneToClear}
+      TRIG0_ERR: {description: TRIG0 error interrupt detection., bitOffset: 16, bitWidth: 1, access: read-write}
+      TRIG1_ERR: {description: TRIG1 error interrupt detection., bitOffset: 17, bitWidth: 1, access: read-write}
+      TRIG2_ERR: {description: TRIG2 error interrupt detection., bitOffset: 18, bitWidth: 1, access: read-write}
+      TRIG3_ERR: {description: TRIG3 error interrupt detection., bitOffset: 19, bitWidth: 1, access: read-write}
+      TRIG4_ERR: {description: TRIG4 error interrupt detection., bitOffset: 20, bitWidth: 1, access: read-write}
+      TRIG5_ERR: {description: TRIG5 error interrupt detection., bitOffset: 21, bitWidth: 1, access: read-write}
+      TRIG6_ERR: {description: TRIG6 error interrupt detection., bitOffset: 22, bitWidth: 1, access: read-write}
+      TRIG7_ERR: {description: TRIG7 error interrupt detection., bitOffset: 23, bitWidth: 1, access: read-write}
+  DMA_CTRL:
+    description: ETC DMA control Register
+    addressOffset: 0xc
+    resetValue: 0x0
+    resetMask: 0xffffffff
+    fields:
+      TRIG0_ENABLE: {description: Enable DMA request when TRIG0 done., bitOffset: 0, bitWidth: 1, access: read-write}
+      TRIG1_ENABLE: {description: Enable DMA request when TRIG1 done., bitOffset: 1, bitWidth: 1, access: read-write}
+      TRIG2_ENABLE: {description: Enable DMA request when TRIG2 done., bitOffset: 2, bitWidth: 1, access: read-write}
+      TRIG3_ENABLE: {description: Enable DMA request when TRIG3 done., bitOffset: 3, bitWidth: 1, access: read-write}
+      TRIG4_ENABLE: {description: Enable DMA request when TRIG4 done., bitOffset: 4, bitWidth: 1, access: read-write}
+      TRIG5_ENABLE: {description: Enable DMA request when TRIG5 done., bitOffset: 5, bitWidth: 1, access: read-write}
+      TRIG6_ENABLE: {description: Enable DMA request when TRIG6 done., bitOffset: 6, bitWidth: 1, access: read-write}
+      TRIG7_ENABLE: {description: Enable DMA request when TRIG7 done., bitOffset: 7, bitWidth: 1, access: read-write}
+      TRIG0_REQ: {description: Flag bit for DMA request, bitOffset: 16, bitWidth: 1, access: read-write, modifiedWriteValues: oneToClear}
+      TRIG1_REQ: {description: Flag bit for DMA request, bitOffset: 17, bitWidth: 1, access: read-write, modifiedWriteValues: oneToClear}
+      TRIG2_REQ: {description: Flag bit for DMA request, bitOffset: 18, bitWidth: 1, access: read-write, modifiedWriteValues: oneToClear}
+      TRIG3_REQ: {description: Flag bit for DMA request, bitOffset: 19, bitWidth: 1, access: read-write, modifiedWriteValues: oneToClear}
+      TRIG4_REQ: {description: Flag bit for DMA request, bitOffset: 20, bitWidth: 1, access: read-write, modifiedWriteValues: oneToClear}
+      TRIG5_REQ: {description: Flag bit for DMA request, bitOffset: 21, bitWidth: 1, access: read-write, modifiedWriteValues: oneToClear}
+      TRIG6_REQ: {description: Flag bit for DMA request, bitOffset: 22, bitWidth: 1, access: read-write, modifiedWriteValues: oneToClear}
+      TRIG7_REQ: {description: Flag bit for DMA request, bitOffset: 23, bitWidth: 1, access: read-write, modifiedWriteValues: oneToClear}
+  TRIG0_CTRL:
+    description: ETC_TRIG Control Register
+    addressOffset: 0x10
+    resetValue: 0x0
+    resetMask: 0xffffffff
+    fields:
+      SW_TRIG: {description: Software trigger. This field is self-clearing., bitOffset: 0, bitWidth: 1, access: read-write}
+      TRIG_MODE: {description: Trigger mode selection., bitOffset: 4, bitWidth: 1, access: read-write}
+      TRIG_CHAIN: {description: The number of segments inside the trigger chain of TRIGa., bitOffset: 8, bitWidth: 3, access: read-write}
+      TRIG_PRIORITY: {description: "External trigger priority, 7 is highest priority, while 0 is lowest", bitOffset: 12, bitWidth: 3, access: read-write}
+      SYNC_MODE: {description: Trigger synchronization mode selection, bitOffset: 16, bitWidth: 1, access: read-write}
+  TRIG0_COUNTER:
+    description: ETC_TRIG Counter Register
+    addressOffset: 0x14
+    resetValue: 0x0
+    resetMask: 0xffffffff
+    fields:
+      INIT_DELAY: {description: "TRIGGER initial delay counter. Initial_delay = (INIT_DELAY+1)*(PRE_DIVIDER+1)*ipg_clk", bitOffset: 0, bitWidth: 16, access: read-write}
+      SAMPLE_INTERVAL: {description: TRIGGER sampling interval counter, bitOffset: 16, bitWidth: 16, access: read-write}
+  TRIG0_CHAIN_1_0:
+    description: ETC_TRIG Chain 0/1 Register
+    addressOffset: 0x18
+    resetValue: 0x0
+    resetMask: 0xffffffff
+    fields:
+      CSEL0: {description: ADC channel selection, bitOffset: 0, bitWidth: 4, access: read-write}
+      HWTS0: {description: Segment 0 HWTS ADC hardware trigger selection, bitOffset: 4, bitWidth: 8, access: read-write}
+      B2B0: {description: Segment 0 B2B, bitOffset: 12, bitWidth: 1, access: read-write}
+      IE0: {description: Segment 0 done interrupt selection, bitOffset: 13, bitWidth: 2, access: read-write}
+      CSEL1: {description: ADC channel selection, bitOffset: 16, bitWidth: 4, access: read-write}
+      HWTS1: {description: Segment 1 HWTS ADC hardware trigger selection, bitOffset: 20, bitWidth: 8, access: read-write}
+      B2B1: {description: Segment 1 B2B, bitOffset: 28, bitWidth: 1, access: read-write}
+      IE1: {description: Segment 1 done interrupt selection, bitOffset: 29, bitWidth: 2, access: read-write}
+  TRIG0_CHAIN_3_2:
+    description: ETC_TRIG Chain 2/3 Register
+    addressOffset: 0x1c
+    resetValue: 0x0
+    resetMask: 0xffffffff
+    fields:
+      CSEL2: {description: ADC channel selection, bitOffset: 0, bitWidth: 4, access: read-write}
+      HWTS2: {description: Segment 2 HWTS ADC hardware trigger selection, bitOffset: 4, bitWidth: 8, access: read-write}
+      B2B2: {description: Segment 2 B2B, bitOffset: 12, bitWidth: 1, access: read-write}
+      IE2: {description: Segment 2 done interrupt selection, bitOffset: 13, bitWidth: 2, access: read-write}
+      CSEL3: {description: ADC channel selection, bitOffset: 16, bitWidth: 4, access: read-write}
+      HWTS3: {description: Segment 3 HWTS ADC hardware trigger selection, bitOffset: 20, bitWidth: 8, access: read-write}
+      B2B3: {description: Segment 3 B2B, bitOffset: 28, bitWidth: 1, access: read-write}
+      IE3: {description: Segment 3 done interrupt selection, bitOffset: 29, bitWidth: 2, access: read-write}
+  TRIG0_CHAIN_5_4:
+    description: ETC_TRIG Chain 4/5 Register
+    addressOffset: 0x20
+    resetValue: 0x0
+    resetMask: 0xffffffff
+    fields:
+      CSEL4: {description: ADC channel selection, bitOffset: 0, bitWidth: 4, access: read-write}
+      HWTS4: {description: Segment 4 HWTS ADC hardware trigger selection, bitOffset: 4, bitWidth: 8, access: read-write}
+      B2B4: {description: Segment 4 B2B, bitOffset: 12, bitWidth: 1, access: read-write}
+      IE4: {description: Segment 4 done interrupt selection, bitOffset: 13, bitWidth: 2, access: read-write}
+      CSEL5: {description: ADC channel selection, bitOffset: 16, bitWidth: 4, access: read-write}
+      HWTS5: {description: Segment 5 HWTS ADC hardware trigger selection, bitOffset: 20, bitWidth: 8, access: read-write}
+      B2B5: {description: Segment 5 B2B, bitOffset: 28, bitWidth: 1, access: read-write}
+      IE5: {description: Segment 5 done interrupt selection, bitOffset: 29, bitWidth: 2, access: read-write}
+  TRIG0_CHAIN_7_6:
+    description: ETC_TRIG Chain 6/7 Register
+    addressOffset: 0x24
+    resetValue: 0x0
+    resetMask: 0xffffffff
+    fields:
+      CSEL6: {description: ADC channel selection, bitOffset: 0, bitWidth: 4, access: read-write}
+      HWTS6: {description: Segment 6 HWTS ADC hardware trigger selection, bitOffset: 4, bitWidth: 8, access: read-write}
+      B2B6: {description: Segment 6 B2B, bitOffset: 12, bitWidth: 1, access: read-write}
+      IE6: {description: Segment 6 done interrupt selection, bitOffset: 13, bitWidth: 2, access: read-write}
+      CSEL7: {description: ADC channel selection, bitOffset: 16, bitWidth: 4, access: read-write}
+      HWTS7: {description: Segment 7 HWTS ADC hardware trigger selection, bitOffset: 20, bitWidth: 8, access: read-write}
+      B2B7: {description: Segment 7 B2B, bitOffset: 28, bitWidth: 1, access: read-write}
+      IE7: {description: Segment 7 done interrupt selection, bitOffset: 29, bitWidth: 2, access: read-write}
+  TRIG0_RESULT_1_0:
+    description: ETC_TRIG Result Data 1/0 Register
+    addressOffset: 0x28
+    access: read-only
+    resetValue: 0x0
+    resetMask: 0xffffffff
+    fields:
+      DATA0: {description: "Result DATA0The sign bit from ADC result FIFO is ignored by ETC_TRIG result, so only 12-bit unsigned results is supported by ADC_ETC module", bitOffset: 0, bitWidth: 12, access: read-only}
+      DATA1: {description: "Result DATA1The sign bit from ADC result FIFO is ignored by ETC_TRIG result, so only 12-bit unsigned results is supported by ADC_ETC module", bitOffset: 16, bitWidth: 12, access: read-only}
+  TRIG0_RESULT_3_2:
+    description: ETC_TRIG Result Data 3/2 Register
+    addressOffset: 0x2c
+    access: read-only
+    resetValue: 0x0
+    resetMask: 0xffffffff
+    fields:
+      DATA2: {description: "Result DATA2The sign bit from ADC result FIFO is ignored by ETC_TRIG result, so only 12-bit unsigned results is supported by ADC_ETC module", bitOffset: 0, bitWidth: 12, access: read-only}
+      DATA3: {description: "Result DATA3The sign bit from ADC result FIFO is ignored by ETC_TRIG result, so only 12-bit unsigned results is supported by ADC_ETC module", bitOffset: 16, bitWidth: 12, access: read-only}
+  TRIG0_RESULT_5_4:
+    description: ETC_TRIG Result Data 5/4 Register
+    addressOffset: 0x30
+    access: read-only
+    resetValue: 0x0
+    resetMask: 0xffffffff
+    fields:
+      DATA4: {description: "Result DATA4The sign bit from ADC result FIFO is ignored by ETC_TRIG result, so only 12-bit unsigned results is supported by ADC_ETC module", bitOffset: 0, bitWidth: 12, access: read-only}
+      DATA5: {description: "Result DATA5The sign bit from ADC result FIFO is ignored by ETC_TRIG result, so only 12-bit unsigned results is supported by ADC_ETC module", bitOffset: 16, bitWidth: 12, access: read-only}
+  TRIG0_RESULT_7_6:
+    description: ETC_TRIG Result Data 7/6 Register
+    addressOffset: 0x34
+    access: read-only
+    resetValue: 0x0
+    resetMask: 0xffffffff
+    fields:
+      DATA6: {description: "Result DATA6The sign bit from ADC result FIFO is ignored by ETC_TRIG result, so only 12-bit unsigned results is supported by ADC_ETC module", bitOffset: 0, bitWidth: 12, access: read-only}
+      DATA7: {description: "Result DATA7The sign bit from ADC result FIFO is ignored by ETC_TRIG result, so only 12-bit unsigned results is supported by ADC_ETC module", bitOffset: 16, bitWidth: 12, access: read-only}
+  TRIG1_CTRL:
+    description: ETC_TRIG Control Register
+    addressOffset: 0x38
+    resetValue: 0x0
+    resetMask: 0xffffffff
+    fields:
+      SW_TRIG: {description: Software trigger. This field is self-clearing., bitOffset: 0, bitWidth: 1, access: read-write}
+      TRIG_MODE: {description: Trigger mode selection., bitOffset: 4, bitWidth: 1, access: read-write}
+      TRIG_CHAIN: {description: The number of segments inside the trigger chain of TRIGa., bitOffset: 8, bitWidth: 3, access: read-write}
+      TRIG_PRIORITY: {description: "External trigger priority, 7 is highest priority, while 0 is lowest", bitOffset: 12, bitWidth: 3, access: read-write}
+      SYNC_MODE: {description: Trigger synchronization mode selection, bitOffset: 16, bitWidth: 1, access: read-write}
+  TRIG1_COUNTER:
+    description: ETC_TRIG Counter Register
+    addressOffset: 0x3c
+    resetValue: 0x0
+    resetMask: 0xffffffff
+    fields:
+      INIT_DELAY: {description: "TRIGGER initial delay counter. Initial_delay = (INIT_DELAY+1)*(PRE_DIVIDER+1)*ipg_clk", bitOffset: 0, bitWidth: 16, access: read-write}
+      SAMPLE_INTERVAL: {description: TRIGGER sampling interval counter, bitOffset: 16, bitWidth: 16, access: read-write}
+  TRIG1_CHAIN_1_0:
+    description: ETC_TRIG Chain 0/1 Register
+    addressOffset: 0x40
+    resetValue: 0x0
+    resetMask: 0xffffffff
+    fields:
+      CSEL0: {description: ADC channel selection, bitOffset: 0, bitWidth: 4, access: read-write}
+      HWTS0: {description: Segment 0 HWTS ADC hardware trigger selection, bitOffset: 4, bitWidth: 8, access: read-write}
+      B2B0: {description: Segment 0 B2B, bitOffset: 12, bitWidth: 1, access: read-write}
+      IE0: {description: Segment 0 done interrupt selection, bitOffset: 13, bitWidth: 2, access: read-write}
+      CSEL1: {description: ADC channel selection, bitOffset: 16, bitWidth: 4, access: read-write}
+      HWTS1: {description: Segment 1 HWTS ADC hardware trigger selection, bitOffset: 20, bitWidth: 8, access: read-write}
+      B2B1: {description: Segment 1 B2B, bitOffset: 28, bitWidth: 1, access: read-write}
+      IE1: {description: Segment 1 done interrupt selection, bitOffset: 29, bitWidth: 2, access: read-write}
+  TRIG1_CHAIN_3_2:
+    description: ETC_TRIG Chain 2/3 Register
+    addressOffset: 0x44
+    resetValue: 0x0
+    resetMask: 0xffffffff
+    fields:
+      CSEL2: {description: ADC channel selection, bitOffset: 0, bitWidth: 4, access: read-write}
+      HWTS2: {description: Segment 2 HWTS ADC hardware trigger selection, bitOffset: 4, bitWidth: 8, access: read-write}
+      B2B2: {description: Segment 2 B2B, bitOffset: 12, bitWidth: 1, access: read-write}
+      IE2: {description: Segment 2 done interrupt selection, bitOffset: 13, bitWidth: 2, access: read-write}
+      CSEL3: {description: ADC channel selection, bitOffset: 16, bitWidth: 4, access: read-write}
+      HWTS3: {description: Segment 3 HWTS ADC hardware trigger selection, bitOffset: 20, bitWidth: 8, access: read-write}
+      B2B3: {description: Segment 3 B2B, bitOffset: 28, bitWidth: 1, access: read-write}
+      IE3: {description: Segment 3 done interrupt selection, bitOffset: 29, bitWidth: 2, access: read-write}
+  TRIG1_CHAIN_5_4:
+    description: ETC_TRIG Chain 4/5 Register
+    addressOffset: 0x48
+    resetValue: 0x0
+    resetMask: 0xffffffff
+    fields:
+      CSEL4: {description: ADC channel selection, bitOffset: 0, bitWidth: 4, access: read-write}
+      HWTS4: {description: Segment 4 HWTS ADC hardware trigger selection, bitOffset: 4, bitWidth: 8, access: read-write}
+      B2B4: {description: Segment 4 B2B, bitOffset: 12, bitWidth: 1, access: read-write}
+      IE4: {description: Segment 4 done interrupt selection, bitOffset: 13, bitWidth: 2, access: read-write}
+      CSEL5: {description: ADC channel selection, bitOffset: 16, bitWidth: 4, access: read-write}
+      HWTS5: {description: Segment 5 HWTS ADC hardware trigger selection, bitOffset: 20, bitWidth: 8, access: read-write}
+      B2B5: {description: Segment 5 B2B, bitOffset: 28, bitWidth: 1, access: read-write}
+      IE5: {description: Segment 5 done interrupt selection, bitOffset: 29, bitWidth: 2, access: read-write}
+  TRIG1_CHAIN_7_6:
+    description: ETC_TRIG Chain 6/7 Register
+    addressOffset: 0x4c
+    resetValue: 0x0
+    resetMask: 0xffffffff
+    fields:
+      CSEL6: {description: ADC channel selection, bitOffset: 0, bitWidth: 4, access: read-write}
+      HWTS6: {description: Segment 6 HWTS ADC hardware trigger selection, bitOffset: 4, bitWidth: 8, access: read-write}
+      B2B6: {description: Segment 6 B2B, bitOffset: 12, bitWidth: 1, access: read-write}
+      IE6: {description: Segment 6 done interrupt selection, bitOffset: 13, bitWidth: 2, access: read-write}
+      CSEL7: {description: ADC channel selection, bitOffset: 16, bitWidth: 4, access: read-write}
+      HWTS7: {description: Segment 7 HWTS ADC hardware trigger selection, bitOffset: 20, bitWidth: 8, access: read-write}
+      B2B7: {description: Segment 7 B2B, bitOffset: 28, bitWidth: 1, access: read-write}
+      IE7: {description: Segment 7 done interrupt selection, bitOffset: 29, bitWidth: 2, access: read-write}
+  TRIG1_RESULT_1_0:
+    description: ETC_TRIG Result Data 1/0 Register
+    addressOffset: 0x50
+    access: read-only
+    resetValue: 0x0
+    resetMask: 0xffffffff
+    fields:
+      DATA0: {description: "Result DATA0The sign bit from ADC result FIFO is ignored by ETC_TRIG result, so only 12-bit unsigned results is supported by ADC_ETC module", bitOffset: 0, bitWidth: 12, access: read-only}
+      DATA1: {description: "Result DATA1The sign bit from ADC result FIFO is ignored by ETC_TRIG result, so only 12-bit unsigned results is supported by ADC_ETC module", bitOffset: 16, bitWidth: 12, access: read-only}
+  TRIG1_RESULT_3_2:
+    description: ETC_TRIG Result Data 3/2 Register
+    addressOffset: 0x54
+    access: read-only
+    resetValue: 0x0
+    resetMask: 0xffffffff
+    fields:
+      DATA2: {description: "Result DATA2The sign bit from ADC result FIFO is ignored by ETC_TRIG result, so only 12-bit unsigned results is supported by ADC_ETC module", bitOffset: 0, bitWidth: 12, access: read-only}
+      DATA3: {description: "Result DATA3The sign bit from ADC result FIFO is ignored by ETC_TRIG result, so only 12-bit unsigned results is supported by ADC_ETC module", bitOffset: 16, bitWidth: 12, access: read-only}
+  TRIG1_RESULT_5_4:
+    description: ETC_TRIG Result Data 5/4 Register
+    addressOffset: 0x58
+    access: read-only
+    resetValue: 0x0
+    resetMask: 0xffffffff
+    fields:
+      DATA4: {description: "Result DATA4The sign bit from ADC result FIFO is ignored by ETC_TRIG result, so only 12-bit unsigned results is supported by ADC_ETC module", bitOffset: 0, bitWidth: 12, access: read-only}
+      DATA5: {description: "Result DATA5The sign bit from ADC result FIFO is ignored by ETC_TRIG result, so only 12-bit unsigned results is supported by ADC_ETC module", bitOffset: 16, bitWidth: 12, access: read-only}
+  TRIG1_RESULT_7_6:
+    description: ETC_TRIG Result Data 7/6 Register
+    addressOffset: 0x5c
+    access: read-only
+    resetValue: 0x0
+    resetMask: 0xffffffff
+    fields:
+      DATA6: {description: "Result DATA6The sign bit from ADC result FIFO is ignored by ETC_TRIG result, so only 12-bit unsigned results is supported by ADC_ETC module", bitOffset: 0, bitWidth: 12, access: read-only}
+      DATA7: {description: "Result DATA7The sign bit from ADC result FIFO is ignored by ETC_TRIG result, so only 12-bit unsigned results is supported by ADC_ETC module", bitOffset: 16, bitWidth: 12, access: read-only}
+  TRIG2_CTRL:
+    description: ETC_TRIG Control Register
+    addressOffset: 0x60
+    resetValue: 0x0
+    resetMask: 0xffffffff
+    fields:
+      SW_TRIG: {description: Software trigger. This field is self-clearing., bitOffset: 0, bitWidth: 1, access: read-write}
+      TRIG_MODE: {description: Trigger mode selection., bitOffset: 4, bitWidth: 1, access: read-write}
+      TRIG_CHAIN: {description: The number of segments inside the trigger chain of TRIGa., bitOffset: 8, bitWidth: 3, access: read-write}
+      TRIG_PRIORITY: {description: "External trigger priority, 7 is highest priority, while 0 is lowest", bitOffset: 12, bitWidth: 3, access: read-write}
+      SYNC_MODE: {description: Trigger synchronization mode selection, bitOffset: 16, bitWidth: 1, access: read-write}
+  TRIG2_COUNTER:
+    description: ETC_TRIG Counter Register
+    addressOffset: 0x64
+    resetValue: 0x0
+    resetMask: 0xffffffff
+    fields:
+      INIT_DELAY: {description: "TRIGGER initial delay counter. Initial_delay = (INIT_DELAY+1)*(PRE_DIVIDER+1)*ipg_clk", bitOffset: 0, bitWidth: 16, access: read-write}
+      SAMPLE_INTERVAL: {description: TRIGGER sampling interval counter, bitOffset: 16, bitWidth: 16, access: read-write}
+  TRIG2_CHAIN_1_0:
+    description: ETC_TRIG Chain 0/1 Register
+    addressOffset: 0x68
+    resetValue: 0x0
+    resetMask: 0xffffffff
+    fields:
+      CSEL0: {description: ADC channel selection, bitOffset: 0, bitWidth: 4, access: read-write}
+      HWTS0: {description: Segment 0 HWTS ADC hardware trigger selection, bitOffset: 4, bitWidth: 8, access: read-write}
+      B2B0: {description: Segment 0 B2B, bitOffset: 12, bitWidth: 1, access: read-write}
+      IE0: {description: Segment 0 done interrupt selection, bitOffset: 13, bitWidth: 2, access: read-write}
+      CSEL1: {description: ADC channel selection, bitOffset: 16, bitWidth: 4, access: read-write}
+      HWTS1: {description: Segment 1 HWTS ADC hardware trigger selection, bitOffset: 20, bitWidth: 8, access: read-write}
+      B2B1: {description: Segment 1 B2B, bitOffset: 28, bitWidth: 1, access: read-write}
+      IE1: {description: Segment 1 done interrupt selection, bitOffset: 29, bitWidth: 2, access: read-write}
+  TRIG2_CHAIN_3_2:
+    description: ETC_TRIG Chain 2/3 Register
+    addressOffset: 0x6c
+    resetValue: 0x0
+    resetMask: 0xffffffff
+    fields:
+      CSEL2: {description: ADC channel selection, bitOffset: 0, bitWidth: 4, access: read-write}
+      HWTS2: {description: Segment 2 HWTS ADC hardware trigger selection, bitOffset: 4, bitWidth: 8, access: read-write}
+      B2B2: {description: Segment 2 B2B, bitOffset: 12, bitWidth: 1, access: read-write}
+      IE2: {description: Segment 2 done interrupt selection, bitOffset: 13, bitWidth: 2, access: read-write}
+      CSEL3: {description: ADC channel selection, bitOffset: 16, bitWidth: 4, access: read-write}
+      HWTS3: {description: Segment 3 HWTS ADC hardware trigger selection, bitOffset: 20, bitWidth: 8, access: read-write}
+      B2B3: {description: Segment 3 B2B, bitOffset: 28, bitWidth: 1, access: read-write}
+      IE3: {description: Segment 3 done interrupt selection, bitOffset: 29, bitWidth: 2, access: read-write}
+  TRIG2_CHAIN_5_4:
+    description: ETC_TRIG Chain 4/5 Register
+    addressOffset: 0x70
+    resetValue: 0x0
+    resetMask: 0xffffffff
+    fields:
+      CSEL4: {description: ADC channel selection, bitOffset: 0, bitWidth: 4, access: read-write}
+      HWTS4: {description: Segment 4 HWTS ADC hardware trigger selection, bitOffset: 4, bitWidth: 8, access: read-write}
+      B2B4: {description: Segment 4 B2B, bitOffset: 12, bitWidth: 1, access: read-write}
+      IE4: {description: Segment 4 done interrupt selection, bitOffset: 13, bitWidth: 2, access: read-write}
+      CSEL5: {description: ADC channel selection, bitOffset: 16, bitWidth: 4, access: read-write}
+      HWTS5: {description: Segment 5 HWTS ADC hardware trigger selection, bitOffset: 20, bitWidth: 8, access: read-write}
+      B2B5: {description: Segment 5 B2B, bitOffset: 28, bitWidth: 1, access: read-write}
+      IE5: {description: Segment 5 done interrupt selection, bitOffset: 29, bitWidth: 2, access: read-write}
+  TRIG2_CHAIN_7_6:
+    description: ETC_TRIG Chain 6/7 Register
+    addressOffset: 0x74
+    resetValue: 0x0
+    resetMask: 0xffffffff
+    fields:
+      CSEL6: {description: ADC channel selection, bitOffset: 0, bitWidth: 4, access: read-write}
+      HWTS6: {description: Segment 6 HWTS ADC hardware trigger selection, bitOffset: 4, bitWidth: 8, access: read-write}
+      B2B6: {description: Segment 6 B2B, bitOffset: 12, bitWidth: 1, access: read-write}
+      IE6: {description: Segment 6 done interrupt selection, bitOffset: 13, bitWidth: 2, access: read-write}
+      CSEL7: {description: ADC channel selection, bitOffset: 16, bitWidth: 4, access: read-write}
+      HWTS7: {description: Segment 7 HWTS ADC hardware trigger selection, bitOffset: 20, bitWidth: 8, access: read-write}
+      B2B7: {description: Segment 7 B2B, bitOffset: 28, bitWidth: 1, access: read-write}
+      IE7: {description: Segment 7 done interrupt selection, bitOffset: 29, bitWidth: 2, access: read-write}
+  TRIG2_RESULT_1_0:
+    description: ETC_TRIG Result Data 1/0 Register
+    addressOffset: 0x78
+    access: read-only
+    resetValue: 0x0
+    resetMask: 0xffffffff
+    fields:
+      DATA0: {description: "Result DATA0The sign bit from ADC result FIFO is ignored by ETC_TRIG result, so only 12-bit unsigned results is supported by ADC_ETC module", bitOffset: 0, bitWidth: 12, access: read-only}
+      DATA1: {description: "Result DATA1The sign bit from ADC result FIFO is ignored by ETC_TRIG result, so only 12-bit unsigned results is supported by ADC_ETC module", bitOffset: 16, bitWidth: 12, access: read-only}
+  TRIG2_RESULT_3_2:
+    description: ETC_TRIG Result Data 3/2 Register
+    addressOffset: 0x7c
+    access: read-only
+    resetValue: 0x0
+    resetMask: 0xffffffff
+    fields:
+      DATA2: {description: "Result DATA2The sign bit from ADC result FIFO is ignored by ETC_TRIG result, so only 12-bit unsigned results is supported by ADC_ETC module", bitOffset: 0, bitWidth: 12, access: read-only}
+      DATA3: {description: "Result DATA3The sign bit from ADC result FIFO is ignored by ETC_TRIG result, so only 12-bit unsigned results is supported by ADC_ETC module", bitOffset: 16, bitWidth: 12, access: read-only}
+  TRIG2_RESULT_5_4:
+    description: ETC_TRIG Result Data 5/4 Register
+    addressOffset: 0x80
+    access: read-only
+    resetValue: 0x0
+    resetMask: 0xffffffff
+    fields:
+      DATA4: {description: "Result DATA4The sign bit from ADC result FIFO is ignored by ETC_TRIG result, so only 12-bit unsigned results is supported by ADC_ETC module", bitOffset: 0, bitWidth: 12, access: read-only}
+      DATA5: {description: "Result DATA5The sign bit from ADC result FIFO is ignored by ETC_TRIG result, so only 12-bit unsigned results is supported by ADC_ETC module", bitOffset: 16, bitWidth: 12, access: read-only}
+  TRIG2_RESULT_7_6:
+    description: ETC_TRIG Result Data 7/6 Register
+    addressOffset: 0x84
+    access: read-only
+    resetValue: 0x0
+    resetMask: 0xffffffff
+    fields:
+      DATA6: {description: "Result DATA6The sign bit from ADC result FIFO is ignored by ETC_TRIG result, so only 12-bit unsigned results is supported by ADC_ETC module", bitOffset: 0, bitWidth: 12, access: read-only}
+      DATA7: {description: "Result DATA7The sign bit from ADC result FIFO is ignored by ETC_TRIG result, so only 12-bit unsigned results is supported by ADC_ETC module", bitOffset: 16, bitWidth: 12, access: read-only}
+  TRIG3_CTRL:
+    description: ETC_TRIG Control Register
+    addressOffset: 0x88
+    resetValue: 0x0
+    resetMask: 0xffffffff
+    fields:
+      SW_TRIG: {description: Software trigger. This field is self-clearing., bitOffset: 0, bitWidth: 1, access: read-write}
+      TRIG_MODE: {description: Trigger mode selection., bitOffset: 4, bitWidth: 1, access: read-write}
+      TRIG_CHAIN: {description: The number of segments inside the trigger chain of TRIGa., bitOffset: 8, bitWidth: 3, access: read-write}
+      TRIG_PRIORITY: {description: "External trigger priority, 7 is highest priority, while 0 is lowest", bitOffset: 12, bitWidth: 3, access: read-write}
+      SYNC_MODE: {description: Trigger synchronization mode selection, bitOffset: 16, bitWidth: 1, access: read-write}
+  TRIG3_COUNTER:
+    description: ETC_TRIG Counter Register
+    addressOffset: 0x8c
+    resetValue: 0x0
+    resetMask: 0xffffffff
+    fields:
+      INIT_DELAY: {description: "TRIGGER initial delay counter. Initial_delay = (INIT_DELAY+1)*(PRE_DIVIDER+1)*ipg_clk", bitOffset: 0, bitWidth: 16, access: read-write}
+      SAMPLE_INTERVAL: {description: TRIGGER sampling interval counter, bitOffset: 16, bitWidth: 16, access: read-write}
+  TRIG3_CHAIN_1_0:
+    description: ETC_TRIG Chain 0/1 Register
+    addressOffset: 0x90
+    resetValue: 0x0
+    resetMask: 0xffffffff
+    fields:
+      CSEL0: {description: ADC channel selection, bitOffset: 0, bitWidth: 4, access: read-write}
+      HWTS0: {description: Segment 0 HWTS ADC hardware trigger selection, bitOffset: 4, bitWidth: 8, access: read-write}
+      B2B0: {description: Segment 0 B2B, bitOffset: 12, bitWidth: 1, access: read-write}
+      IE0: {description: Segment 0 done interrupt selection, bitOffset: 13, bitWidth: 2, access: read-write}
+      CSEL1: {description: ADC channel selection, bitOffset: 16, bitWidth: 4, access: read-write}
+      HWTS1: {description: Segment 1 HWTS ADC hardware trigger selection, bitOffset: 20, bitWidth: 8, access: read-write}
+      B2B1: {description: Segment 1 B2B, bitOffset: 28, bitWidth: 1, access: read-write}
+      IE1: {description: Segment 1 done interrupt selection, bitOffset: 29, bitWidth: 2, access: read-write}
+  TRIG3_CHAIN_3_2:
+    description: ETC_TRIG Chain 2/3 Register
+    addressOffset: 0x94
+    resetValue: 0x0
+    resetMask: 0xffffffff
+    fields:
+      CSEL2: {description: ADC channel selection, bitOffset: 0, bitWidth: 4, access: read-write}
+      HWTS2: {description: Segment 2 HWTS ADC hardware trigger selection, bitOffset: 4, bitWidth: 8, access: read-write}
+      B2B2: {description: Segment 2 B2B, bitOffset: 12, bitWidth: 1, access: read-write}
+      IE2: {description: Segment 2 done interrupt selection, bitOffset: 13, bitWidth: 2, access: read-write}
+      CSEL3: {description: ADC channel selection, bitOffset: 16, bitWidth: 4, access: read-write}
+      HWTS3: {description: Segment 3 HWTS ADC hardware trigger selection, bitOffset: 20, bitWidth: 8, access: read-write}
+      B2B3: {description: Segment 3 B2B, bitOffset: 28, bitWidth: 1, access: read-write}
+      IE3: {description: Segment 3 done interrupt selection, bitOffset: 29, bitWidth: 2, access: read-write}
+  TRIG3_CHAIN_5_4:
+    description: ETC_TRIG Chain 4/5 Register
+    addressOffset: 0x98
+    resetValue: 0x0
+    resetMask: 0xffffffff
+    fields:
+      CSEL4: {description: ADC channel selection, bitOffset: 0, bitWidth: 4, access: read-write}
+      HWTS4: {description: Segment 4 HWTS ADC hardware trigger selection, bitOffset: 4, bitWidth: 8, access: read-write}
+      B2B4: {description: Segment 4 B2B, bitOffset: 12, bitWidth: 1, access: read-write}
+      IE4: {description: Segment 4 done interrupt selection, bitOffset: 13, bitWidth: 2, access: read-write}
+      CSEL5: {description: ADC channel selection, bitOffset: 16, bitWidth: 4, access: read-write}
+      HWTS5: {description: Segment 5 HWTS ADC hardware trigger selection, bitOffset: 20, bitWidth: 8, access: read-write}
+      B2B5: {description: Segment 5 B2B, bitOffset: 28, bitWidth: 1, access: read-write}
+      IE5: {description: Segment 5 done interrupt selection, bitOffset: 29, bitWidth: 2, access: read-write}
+  TRIG3_CHAIN_7_6:
+    description: ETC_TRIG Chain 6/7 Register
+    addressOffset: 0x9c
+    resetValue: 0x0
+    resetMask: 0xffffffff
+    fields:
+      CSEL6: {description: ADC channel selection, bitOffset: 0, bitWidth: 4, access: read-write}
+      HWTS6: {description: Segment 6 HWTS ADC hardware trigger selection, bitOffset: 4, bitWidth: 8, access: read-write}
+      B2B6: {description: Segment 6 B2B, bitOffset: 12, bitWidth: 1, access: read-write}
+      IE6: {description: Segment 6 done interrupt selection, bitOffset: 13, bitWidth: 2, access: read-write}
+      CSEL7: {description: ADC channel selection, bitOffset: 16, bitWidth: 4, access: read-write}
+      HWTS7: {description: Segment 7 HWTS ADC hardware trigger selection, bitOffset: 20, bitWidth: 8, access: read-write}
+      B2B7: {description: Segment 7 B2B, bitOffset: 28, bitWidth: 1, access: read-write}
+      IE7: {description: Segment 7 done interrupt selection, bitOffset: 29, bitWidth: 2, access: read-write}
+  TRIG3_RESULT_1_0:
+    description: ETC_TRIG Result Data 1/0 Register
+    addressOffset: 0xa0
+    access: read-only
+    resetValue: 0x0
+    resetMask: 0xffffffff
+    fields:
+      DATA0: {description: "Result DATA0The sign bit from ADC result FIFO is ignored by ETC_TRIG result, so only 12-bit unsigned results is supported by ADC_ETC module", bitOffset: 0, bitWidth: 12, access: read-only}
+      DATA1: {description: "Result DATA1The sign bit from ADC result FIFO is ignored by ETC_TRIG result, so only 12-bit unsigned results is supported by ADC_ETC module", bitOffset: 16, bitWidth: 12, access: read-only}
+  TRIG3_RESULT_3_2:
+    description: ETC_TRIG Result Data 3/2 Register
+    addressOffset: 0xa4
+    access: read-only
+    resetValue: 0x0
+    resetMask: 0xffffffff
+    fields:
+      DATA2: {description: "Result DATA2The sign bit from ADC result FIFO is ignored by ETC_TRIG result, so only 12-bit unsigned results is supported by ADC_ETC module", bitOffset: 0, bitWidth: 12, access: read-only}
+      DATA3: {description: "Result DATA3The sign bit from ADC result FIFO is ignored by ETC_TRIG result, so only 12-bit unsigned results is supported by ADC_ETC module", bitOffset: 16, bitWidth: 12, access: read-only}
+  TRIG3_RESULT_5_4:
+    description: ETC_TRIG Result Data 5/4 Register
+    addressOffset: 0xa8
+    access: read-only
+    resetValue: 0x0
+    resetMask: 0xffffffff
+    fields:
+      DATA4: {description: "Result DATA4The sign bit from ADC result FIFO is ignored by ETC_TRIG result, so only 12-bit unsigned results is supported by ADC_ETC module", bitOffset: 0, bitWidth: 12, access: read-only}
+      DATA5: {description: "Result DATA5The sign bit from ADC result FIFO is ignored by ETC_TRIG result, so only 12-bit unsigned results is supported by ADC_ETC module", bitOffset: 16, bitWidth: 12, access: read-only}
+  TRIG3_RESULT_7_6:
+    description: ETC_TRIG Result Data 7/6 Register
+    addressOffset: 0xac
+    access: read-only
+    resetValue: 0x0
+    resetMask: 0xffffffff
+    fields:
+      DATA6: {description: "Result DATA6The sign bit from ADC result FIFO is ignored by ETC_TRIG result, so only 12-bit unsigned results is supported by ADC_ETC module", bitOffset: 0, bitWidth: 12, access: read-only}
+      DATA7: {description: "Result DATA7The sign bit from ADC result FIFO is ignored by ETC_TRIG result, so only 12-bit unsigned results is supported by ADC_ETC module", bitOffset: 16, bitWidth: 12, access: read-only}
+  TRIG4_CTRL:
+    description: ETC_TRIG Control Register
+    addressOffset: 0xb0
+    resetValue: 0x0
+    resetMask: 0xffffffff
+    fields:
+      SW_TRIG: {description: Software trigger. This field is self-clearing., bitOffset: 0, bitWidth: 1, access: read-write}
+      TRIG_MODE: {description: Trigger mode selection., bitOffset: 4, bitWidth: 1, access: read-write}
+      TRIG_CHAIN: {description: The number of segments inside the trigger chain of TRIGa., bitOffset: 8, bitWidth: 3, access: read-write}
+      TRIG_PRIORITY: {description: "External trigger priority, 7 is highest priority, while 0 is lowest", bitOffset: 12, bitWidth: 3, access: read-write}
+      SYNC_MODE: {description: Trigger synchronization mode selection, bitOffset: 16, bitWidth: 1, access: read-write}
+  TRIG4_COUNTER:
+    description: ETC_TRIG Counter Register
+    addressOffset: 0xb4
+    resetValue: 0x0
+    resetMask: 0xffffffff
+    fields:
+      INIT_DELAY: {description: "TRIGGER initial delay counter. Initial_delay = (INIT_DELAY+1)*(PRE_DIVIDER+1)*ipg_clk", bitOffset: 0, bitWidth: 16, access: read-write}
+      SAMPLE_INTERVAL: {description: TRIGGER sampling interval counter, bitOffset: 16, bitWidth: 16, access: read-write}
+  TRIG4_CHAIN_1_0:
+    description: ETC_TRIG Chain 0/1 Register
+    addressOffset: 0xb8
+    resetValue: 0x0
+    resetMask: 0xffffffff
+    fields:
+      CSEL0: {description: ADC channel selection, bitOffset: 0, bitWidth: 4, access: read-write}
+      HWTS0: {description: Segment 0 HWTS ADC hardware trigger selection, bitOffset: 4, bitWidth: 8, access: read-write}
+      B2B0: {description: Segment 0 B2B, bitOffset: 12, bitWidth: 1, access: read-write}
+      IE0: {description: Segment 0 done interrupt selection, bitOffset: 13, bitWidth: 2, access: read-write}
+      CSEL1: {description: ADC channel selection, bitOffset: 16, bitWidth: 4, access: read-write}
+      HWTS1: {description: Segment 1 HWTS ADC hardware trigger selection, bitOffset: 20, bitWidth: 8, access: read-write}
+      B2B1: {description: Segment 1 B2B, bitOffset: 28, bitWidth: 1, access: read-write}
+      IE1: {description: Segment 1 done interrupt selection, bitOffset: 29, bitWidth: 2, access: read-write}
+  TRIG4_CHAIN_3_2:
+    description: ETC_TRIG Chain 2/3 Register
+    addressOffset: 0xbc
+    resetValue: 0x0
+    resetMask: 0xffffffff
+    fields:
+      CSEL2: {description: ADC channel selection, bitOffset: 0, bitWidth: 4, access: read-write}
+      HWTS2: {description: Segment 2 HWTS ADC hardware trigger selection, bitOffset: 4, bitWidth: 8, access: read-write}
+      B2B2: {description: Segment 2 B2B, bitOffset: 12, bitWidth: 1, access: read-write}
+      IE2: {description: Segment 2 done interrupt selection, bitOffset: 13, bitWidth: 2, access: read-write}
+      CSEL3: {description: ADC channel selection, bitOffset: 16, bitWidth: 4, access: read-write}
+      HWTS3: {description: Segment 3 HWTS ADC hardware trigger selection, bitOffset: 20, bitWidth: 8, access: read-write}
+      B2B3: {description: Segment 3 B2B, bitOffset: 28, bitWidth: 1, access: read-write}
+      IE3: {description: Segment 3 done interrupt selection, bitOffset: 29, bitWidth: 2, access: read-write}
+  TRIG4_CHAIN_5_4:
+    description: ETC_TRIG Chain 4/5 Register
+    addressOffset: 0xc0
+    resetValue: 0x0
+    resetMask: 0xffffffff
+    fields:
+      CSEL4: {description: ADC channel selection, bitOffset: 0, bitWidth: 4, access: read-write}
+      HWTS4: {description: Segment 4 HWTS ADC hardware trigger selection, bitOffset: 4, bitWidth: 8, access: read-write}
+      B2B4: {description: Segment 4 B2B, bitOffset: 12, bitWidth: 1, access: read-write}
+      IE4: {description: Segment 4 done interrupt selection, bitOffset: 13, bitWidth: 2, access: read-write}
+      CSEL5: {description: ADC channel selection, bitOffset: 16, bitWidth: 4, access: read-write}
+      HWTS5: {description: Segment 5 HWTS ADC hardware trigger selection, bitOffset: 20, bitWidth: 8, access: read-write}
+      B2B5: {description: Segment 5 B2B, bitOffset: 28, bitWidth: 1, access: read-write}
+      IE5: {description: Segment 5 done interrupt selection, bitOffset: 29, bitWidth: 2, access: read-write}
+  TRIG4_CHAIN_7_6:
+    description: ETC_TRIG Chain 6/7 Register
+    addressOffset: 0xc4
+    resetValue: 0x0
+    resetMask: 0xffffffff
+    fields:
+      CSEL6: {description: ADC channel selection, bitOffset: 0, bitWidth: 4, access: read-write}
+      HWTS6: {description: Segment 6 HWTS ADC hardware trigger selection, bitOffset: 4, bitWidth: 8, access: read-write}
+      B2B6: {description: Segment 6 B2B, bitOffset: 12, bitWidth: 1, access: read-write}
+      IE6: {description: Segment 6 done interrupt selection, bitOffset: 13, bitWidth: 2, access: read-write}
+      CSEL7: {description: ADC channel selection, bitOffset: 16, bitWidth: 4, access: read-write}
+      HWTS7: {description: Segment 7 HWTS ADC hardware trigger selection, bitOffset: 20, bitWidth: 8, access: read-write}
+      B2B7: {description: Segment 7 B2B, bitOffset: 28, bitWidth: 1, access: read-write}
+      IE7: {description: Segment 7 done interrupt selection, bitOffset: 29, bitWidth: 2, access: read-write}
+  TRIG4_RESULT_1_0:
+    description: ETC_TRIG Result Data 1/0 Register
+    addressOffset: 0xc8
+    access: read-only
+    resetValue: 0x0
+    resetMask: 0xffffffff
+    fields:
+      DATA0: {description: "Result DATA0The sign bit from ADC result FIFO is ignored by ETC_TRIG result, so only 12-bit unsigned results is supported by ADC_ETC module", bitOffset: 0, bitWidth: 12, access: read-only}
+      DATA1: {description: "Result DATA1The sign bit from ADC result FIFO is ignored by ETC_TRIG result, so only 12-bit unsigned results is supported by ADC_ETC module", bitOffset: 16, bitWidth: 12, access: read-only}
+  TRIG4_RESULT_3_2:
+    description: ETC_TRIG Result Data 3/2 Register
+    addressOffset: 0xcc
+    access: read-only
+    resetValue: 0x0
+    resetMask: 0xffffffff
+    fields:
+      DATA2: {description: "Result DATA2The sign bit from ADC result FIFO is ignored by ETC_TRIG result, so only 12-bit unsigned results is supported by ADC_ETC module", bitOffset: 0, bitWidth: 12, access: read-only}
+      DATA3: {description: "Result DATA3The sign bit from ADC result FIFO is ignored by ETC_TRIG result, so only 12-bit unsigned results is supported by ADC_ETC module", bitOffset: 16, bitWidth: 12, access: read-only}
+  TRIG4_RESULT_5_4:
+    description: ETC_TRIG Result Data 5/4 Register
+    addressOffset: 0xd0
+    access: read-only
+    resetValue: 0x0
+    resetMask: 0xffffffff
+    fields:
+      DATA4: {description: "Result DATA4The sign bit from ADC result FIFO is ignored by ETC_TRIG result, so only 12-bit unsigned results is supported by ADC_ETC module", bitOffset: 0, bitWidth: 12, access: read-only}
+      DATA5: {description: "Result DATA5The sign bit from ADC result FIFO is ignored by ETC_TRIG result, so only 12-bit unsigned results is supported by ADC_ETC module", bitOffset: 16, bitWidth: 12, access: read-only}
+  TRIG4_RESULT_7_6:
+    description: ETC_TRIG Result Data 7/6 Register
+    addressOffset: 0xd4
+    access: read-only
+    resetValue: 0x0
+    resetMask: 0xffffffff
+    fields:
+      DATA6: {description: "Result DATA6The sign bit from ADC result FIFO is ignored by ETC_TRIG result, so only 12-bit unsigned results is supported by ADC_ETC module", bitOffset: 0, bitWidth: 12, access: read-only}
+      DATA7: {description: "Result DATA7The sign bit from ADC result FIFO is ignored by ETC_TRIG result, so only 12-bit unsigned results is supported by ADC_ETC module", bitOffset: 16, bitWidth: 12, access: read-only}
+  TRIG5_CTRL:
+    description: ETC_TRIG Control Register
+    addressOffset: 0xd8
+    resetValue: 0x0
+    resetMask: 0xffffffff
+    fields:
+      SW_TRIG: {description: Software trigger. This field is self-clearing., bitOffset: 0, bitWidth: 1, access: read-write}
+      TRIG_MODE: {description: Trigger mode selection., bitOffset: 4, bitWidth: 1, access: read-write}
+      TRIG_CHAIN: {description: The number of segments inside the trigger chain of TRIGa., bitOffset: 8, bitWidth: 3, access: read-write}
+      TRIG_PRIORITY: {description: "External trigger priority, 7 is highest priority, while 0 is lowest", bitOffset: 12, bitWidth: 3, access: read-write}
+      SYNC_MODE: {description: Trigger synchronization mode selection, bitOffset: 16, bitWidth: 1, access: read-write}
+  TRIG5_COUNTER:
+    description: ETC_TRIG Counter Register
+    addressOffset: 0xdc
+    resetValue: 0x0
+    resetMask: 0xffffffff
+    fields:
+      INIT_DELAY: {description: "TRIGGER initial delay counter. Initial_delay = (INIT_DELAY+1)*(PRE_DIVIDER+1)*ipg_clk", bitOffset: 0, bitWidth: 16, access: read-write}
+      SAMPLE_INTERVAL: {description: TRIGGER sampling interval counter, bitOffset: 16, bitWidth: 16, access: read-write}
+  TRIG5_CHAIN_1_0:
+    description: ETC_TRIG Chain 0/1 Register
+    addressOffset: 0xe0
+    resetValue: 0x0
+    resetMask: 0xffffffff
+    fields:
+      CSEL0: {description: ADC channel selection, bitOffset: 0, bitWidth: 4, access: read-write}
+      HWTS0: {description: Segment 0 HWTS ADC hardware trigger selection, bitOffset: 4, bitWidth: 8, access: read-write}
+      B2B0: {description: Segment 0 B2B, bitOffset: 12, bitWidth: 1, access: read-write}
+      IE0: {description: Segment 0 done interrupt selection, bitOffset: 13, bitWidth: 2, access: read-write}
+      CSEL1: {description: ADC channel selection, bitOffset: 16, bitWidth: 4, access: read-write}
+      HWTS1: {description: Segment 1 HWTS ADC hardware trigger selection, bitOffset: 20, bitWidth: 8, access: read-write}
+      B2B1: {description: Segment 1 B2B, bitOffset: 28, bitWidth: 1, access: read-write}
+      IE1: {description: Segment 1 done interrupt selection, bitOffset: 29, bitWidth: 2, access: read-write}
+  TRIG5_CHAIN_3_2:
+    description: ETC_TRIG Chain 2/3 Register
+    addressOffset: 0xe4
+    resetValue: 0x0
+    resetMask: 0xffffffff
+    fields:
+      CSEL2: {description: ADC channel selection, bitOffset: 0, bitWidth: 4, access: read-write}
+      HWTS2: {description: Segment 2 HWTS ADC hardware trigger selection, bitOffset: 4, bitWidth: 8, access: read-write}
+      B2B2: {description: Segment 2 B2B, bitOffset: 12, bitWidth: 1, access: read-write}
+      IE2: {description: Segment 2 done interrupt selection, bitOffset: 13, bitWidth: 2, access: read-write}
+      CSEL3: {description: ADC channel selection, bitOffset: 16, bitWidth: 4, access: read-write}
+      HWTS3: {description: Segment 3 HWTS ADC hardware trigger selection, bitOffset: 20, bitWidth: 8, access: read-write}
+      B2B3: {description: Segment 3 B2B, bitOffset: 28, bitWidth: 1, access: read-write}
+      IE3: {description: Segment 3 done interrupt selection, bitOffset: 29, bitWidth: 2, access: read-write}
+  TRIG5_CHAIN_5_4:
+    description: ETC_TRIG Chain 4/5 Register
+    addressOffset: 0xe8
+    resetValue: 0x0
+    resetMask: 0xffffffff
+    fields:
+      CSEL4: {description: ADC channel selection, bitOffset: 0, bitWidth: 4, access: read-write}
+      HWTS4: {description: Segment 4 HWTS ADC hardware trigger selection, bitOffset: 4, bitWidth: 8, access: read-write}
+      B2B4: {description: Segment 4 B2B, bitOffset: 12, bitWidth: 1, access: read-write}
+      IE4: {description: Segment 4 done interrupt selection, bitOffset: 13, bitWidth: 2, access: read-write}
+      CSEL5: {description: ADC channel selection, bitOffset: 16, bitWidth: 4, access: read-write}
+      HWTS5: {description: Segment 5 HWTS ADC hardware trigger selection, bitOffset: 20, bitWidth: 8, access: read-write}
+      B2B5: {description: Segment 5 B2B, bitOffset: 28, bitWidth: 1, access: read-write}
+      IE5: {description: Segment 5 done interrupt selection, bitOffset: 29, bitWidth: 2, access: read-write}
+  TRIG5_CHAIN_7_6:
+    description: ETC_TRIG Chain 6/7 Register
+    addressOffset: 0xec
+    resetValue: 0x0
+    resetMask: 0xffffffff
+    fields:
+      CSEL6: {description: ADC channel selection, bitOffset: 0, bitWidth: 4, access: read-write}
+      HWTS6: {description: Segment 6 HWTS ADC hardware trigger selection, bitOffset: 4, bitWidth: 8, access: read-write}
+      B2B6: {description: Segment 6 B2B, bitOffset: 12, bitWidth: 1, access: read-write}
+      IE6: {description: Segment 6 done interrupt selection, bitOffset: 13, bitWidth: 2, access: read-write}
+      CSEL7: {description: ADC channel selection, bitOffset: 16, bitWidth: 4, access: read-write}
+      HWTS7: {description: Segment 7 HWTS ADC hardware trigger selection, bitOffset: 20, bitWidth: 8, access: read-write}
+      B2B7: {description: Segment 7 B2B, bitOffset: 28, bitWidth: 1, access: read-write}
+      IE7: {description: Segment 7 done interrupt selection, bitOffset: 29, bitWidth: 2, access: read-write}
+  TRIG5_RESULT_1_0:
+    description: ETC_TRIG Result Data 1/0 Register
+    addressOffset: 0xf0
+    access: read-only
+    resetValue: 0x0
+    resetMask: 0xffffffff
+    fields:
+      DATA0: {description: "Result DATA0The sign bit from ADC result FIFO is ignored by ETC_TRIG result, so only 12-bit unsigned results is supported by ADC_ETC module", bitOffset: 0, bitWidth: 12, access: read-only}
+      DATA1: {description: "Result DATA1The sign bit from ADC result FIFO is ignored by ETC_TRIG result, so only 12-bit unsigned results is supported by ADC_ETC module", bitOffset: 16, bitWidth: 12, access: read-only}
+  TRIG5_RESULT_3_2:
+    description: ETC_TRIG Result Data 3/2 Register
+    addressOffset: 0xf4
+    access: read-only
+    resetValue: 0x0
+    resetMask: 0xffffffff
+    fields:
+      DATA2: {description: "Result DATA2The sign bit from ADC result FIFO is ignored by ETC_TRIG result, so only 12-bit unsigned results is supported by ADC_ETC module", bitOffset: 0, bitWidth: 12, access: read-only}
+      DATA3: {description: "Result DATA3The sign bit from ADC result FIFO is ignored by ETC_TRIG result, so only 12-bit unsigned results is supported by ADC_ETC module", bitOffset: 16, bitWidth: 12, access: read-only}
+  TRIG5_RESULT_5_4:
+    description: ETC_TRIG Result Data 5/4 Register
+    addressOffset: 0xf8
+    access: read-only
+    resetValue: 0x0
+    resetMask: 0xffffffff
+    fields:
+      DATA4: {description: "Result DATA4The sign bit from ADC result FIFO is ignored by ETC_TRIG result, so only 12-bit unsigned results is supported by ADC_ETC module", bitOffset: 0, bitWidth: 12, access: read-only}
+      DATA5: {description: "Result DATA5The sign bit from ADC result FIFO is ignored by ETC_TRIG result, so only 12-bit unsigned results is supported by ADC_ETC module", bitOffset: 16, bitWidth: 12, access: read-only}
+  TRIG5_RESULT_7_6:
+    description: ETC_TRIG Result Data 7/6 Register
+    addressOffset: 0xfc
+    access: read-only
+    resetValue: 0x0
+    resetMask: 0xffffffff
+    fields:
+      DATA6: {description: "Result DATA6The sign bit from ADC result FIFO is ignored by ETC_TRIG result, so only 12-bit unsigned results is supported by ADC_ETC module", bitOffset: 0, bitWidth: 12, access: read-only}
+      DATA7: {description: "Result DATA7The sign bit from ADC result FIFO is ignored by ETC_TRIG result, so only 12-bit unsigned results is supported by ADC_ETC module", bitOffset: 16, bitWidth: 12, access: read-only}
+  TRIG6_CTRL:
+    description: ETC_TRIG Control Register
+    addressOffset: 0x100
+    resetValue: 0x0
+    resetMask: 0xffffffff
+    fields:
+      SW_TRIG: {description: Software trigger. This field is self-clearing., bitOffset: 0, bitWidth: 1, access: read-write}
+      TRIG_MODE: {description: Trigger mode selection., bitOffset: 4, bitWidth: 1, access: read-write}
+      TRIG_CHAIN: {description: The number of segments inside the trigger chain of TRIGa., bitOffset: 8, bitWidth: 3, access: read-write}
+      TRIG_PRIORITY: {description: "External trigger priority, 7 is highest priority, while 0 is lowest", bitOffset: 12, bitWidth: 3, access: read-write}
+      SYNC_MODE: {description: Trigger synchronization mode selection, bitOffset: 16, bitWidth: 1, access: read-write}
+  TRIG6_COUNTER:
+    description: ETC_TRIG Counter Register
+    addressOffset: 0x104
+    resetValue: 0x0
+    resetMask: 0xffffffff
+    fields:
+      INIT_DELAY: {description: "TRIGGER initial delay counter. Initial_delay = (INIT_DELAY+1)*(PRE_DIVIDER+1)*ipg_clk", bitOffset: 0, bitWidth: 16, access: read-write}
+      SAMPLE_INTERVAL: {description: TRIGGER sampling interval counter, bitOffset: 16, bitWidth: 16, access: read-write}
+  TRIG6_CHAIN_1_0:
+    description: ETC_TRIG Chain 0/1 Register
+    addressOffset: 0x108
+    resetValue: 0x0
+    resetMask: 0xffffffff
+    fields:
+      CSEL0: {description: ADC channel selection, bitOffset: 0, bitWidth: 4, access: read-write}
+      HWTS0: {description: Segment 0 HWTS ADC hardware trigger selection, bitOffset: 4, bitWidth: 8, access: read-write}
+      B2B0: {description: Segment 0 B2B, bitOffset: 12, bitWidth: 1, access: read-write}
+      IE0: {description: Segment 0 done interrupt selection, bitOffset: 13, bitWidth: 2, access: read-write}
+      CSEL1: {description: ADC channel selection, bitOffset: 16, bitWidth: 4, access: read-write}
+      HWTS1: {description: Segment 1 HWTS ADC hardware trigger selection, bitOffset: 20, bitWidth: 8, access: read-write}
+      B2B1: {description: Segment 1 B2B, bitOffset: 28, bitWidth: 1, access: read-write}
+      IE1: {description: Segment 1 done interrupt selection, bitOffset: 29, bitWidth: 2, access: read-write}
+  TRIG6_CHAIN_3_2:
+    description: ETC_TRIG Chain 2/3 Register
+    addressOffset: 0x10c
+    resetValue: 0x0
+    resetMask: 0xffffffff
+    fields:
+      CSEL2: {description: ADC channel selection, bitOffset: 0, bitWidth: 4, access: read-write}
+      HWTS2: {description: Segment 2 HWTS ADC hardware trigger selection, bitOffset: 4, bitWidth: 8, access: read-write}
+      B2B2: {description: Segment 2 B2B, bitOffset: 12, bitWidth: 1, access: read-write}
+      IE2: {description: Segment 2 done interrupt selection, bitOffset: 13, bitWidth: 2, access: read-write}
+      CSEL3: {description: ADC channel selection, bitOffset: 16, bitWidth: 4, access: read-write}
+      HWTS3: {description: Segment 3 HWTS ADC hardware trigger selection, bitOffset: 20, bitWidth: 8, access: read-write}
+      B2B3: {description: Segment 3 B2B, bitOffset: 28, bitWidth: 1, access: read-write}
+      IE3: {description: Segment 3 done interrupt selection, bitOffset: 29, bitWidth: 2, access: read-write}
+  TRIG6_CHAIN_5_4:
+    description: ETC_TRIG Chain 4/5 Register
+    addressOffset: 0x110
+    resetValue: 0x0
+    resetMask: 0xffffffff
+    fields:
+      CSEL4: {description: ADC channel selection, bitOffset: 0, bitWidth: 4, access: read-write}
+      HWTS4: {description: Segment 4 HWTS ADC hardware trigger selection, bitOffset: 4, bitWidth: 8, access: read-write}
+      B2B4: {description: Segment 4 B2B, bitOffset: 12, bitWidth: 1, access: read-write}
+      IE4: {description: Segment 4 done interrupt selection, bitOffset: 13, bitWidth: 2, access: read-write}
+      CSEL5: {description: ADC channel selection, bitOffset: 16, bitWidth: 4, access: read-write}
+      HWTS5: {description: Segment 5 HWTS ADC hardware trigger selection, bitOffset: 20, bitWidth: 8, access: read-write}
+      B2B5: {description: Segment 5 B2B, bitOffset: 28, bitWidth: 1, access: read-write}
+      IE5: {description: Segment 5 done interrupt selection, bitOffset: 29, bitWidth: 2, access: read-write}
+  TRIG6_CHAIN_7_6:
+    description: ETC_TRIG Chain 6/7 Register
+    addressOffset: 0x114
+    resetValue: 0x0
+    resetMask: 0xffffffff
+    fields:
+      CSEL6: {description: ADC channel selection, bitOffset: 0, bitWidth: 4, access: read-write}
+      HWTS6: {description: Segment 6 HWTS ADC hardware trigger selection, bitOffset: 4, bitWidth: 8, access: read-write}
+      B2B6: {description: Segment 6 B2B, bitOffset: 12, bitWidth: 1, access: read-write}
+      IE6: {description: Segment 6 done interrupt selection, bitOffset: 13, bitWidth: 2, access: read-write}
+      CSEL7: {description: ADC channel selection, bitOffset: 16, bitWidth: 4, access: read-write}
+      HWTS7: {description: Segment 7 HWTS ADC hardware trigger selection, bitOffset: 20, bitWidth: 8, access: read-write}
+      B2B7: {description: Segment 7 B2B, bitOffset: 28, bitWidth: 1, access: read-write}
+      IE7: {description: Segment 7 done interrupt selection, bitOffset: 29, bitWidth: 2, access: read-write}
+  TRIG6_RESULT_1_0:
+    description: ETC_TRIG Result Data 1/0 Register
+    addressOffset: 0x118
+    access: read-only
+    resetValue: 0x0
+    resetMask: 0xffffffff
+    fields:
+      DATA0: {description: "Result DATA0The sign bit from ADC result FIFO is ignored by ETC_TRIG result, so only 12-bit unsigned results is supported by ADC_ETC module", bitOffset: 0, bitWidth: 12, access: read-only}
+      DATA1: {description: "Result DATA1The sign bit from ADC result FIFO is ignored by ETC_TRIG result, so only 12-bit unsigned results is supported by ADC_ETC module", bitOffset: 16, bitWidth: 12, access: read-only}
+  TRIG6_RESULT_3_2:
+    description: ETC_TRIG Result Data 3/2 Register
+    addressOffset: 0x11c
+    access: read-only
+    resetValue: 0x0
+    resetMask: 0xffffffff
+    fields:
+      DATA2: {description: "Result DATA2The sign bit from ADC result FIFO is ignored by ETC_TRIG result, so only 12-bit unsigned results is supported by ADC_ETC module", bitOffset: 0, bitWidth: 12, access: read-only}
+      DATA3: {description: "Result DATA3The sign bit from ADC result FIFO is ignored by ETC_TRIG result, so only 12-bit unsigned results is supported by ADC_ETC module", bitOffset: 16, bitWidth: 12, access: read-only}
+  TRIG6_RESULT_5_4:
+    description: ETC_TRIG Result Data 5/4 Register
+    addressOffset: 0x120
+    access: read-only
+    resetValue: 0x0
+    resetMask: 0xffffffff
+    fields:
+      DATA4: {description: "Result DATA4The sign bit from ADC result FIFO is ignored by ETC_TRIG result, so only 12-bit unsigned results is supported by ADC_ETC module", bitOffset: 0, bitWidth: 12, access: read-only}
+      DATA5: {description: "Result DATA5The sign bit from ADC result FIFO is ignored by ETC_TRIG result, so only 12-bit unsigned results is supported by ADC_ETC module", bitOffset: 16, bitWidth: 12, access: read-only}
+  TRIG6_RESULT_7_6:
+    description: ETC_TRIG Result Data 7/6 Register
+    addressOffset: 0x124
+    access: read-only
+    resetValue: 0x0
+    resetMask: 0xffffffff
+    fields:
+      DATA6: {description: "Result DATA6The sign bit from ADC result FIFO is ignored by ETC_TRIG result, so only 12-bit unsigned results is supported by ADC_ETC module", bitOffset: 0, bitWidth: 12, access: read-only}
+      DATA7: {description: "Result DATA7The sign bit from ADC result FIFO is ignored by ETC_TRIG result, so only 12-bit unsigned results is supported by ADC_ETC module", bitOffset: 16, bitWidth: 12, access: read-only}
+  TRIG7_CTRL:
+    description: ETC_TRIG Control Register
+    addressOffset: 0x128
+    resetValue: 0x0
+    resetMask: 0xffffffff
+    fields:
+      SW_TRIG: {description: Software trigger. This field is self-clearing., bitOffset: 0, bitWidth: 1, access: read-write}
+      TRIG_MODE: {description: Trigger mode selection., bitOffset: 4, bitWidth: 1, access: read-write}
+      TRIG_CHAIN: {description: The number of segments inside the trigger chain of TRIGa., bitOffset: 8, bitWidth: 3, access: read-write}
+      TRIG_PRIORITY: {description: "External trigger priority, 7 is highest priority, while 0 is lowest", bitOffset: 12, bitWidth: 3, access: read-write}
+      SYNC_MODE: {description: Trigger synchronization mode selection, bitOffset: 16, bitWidth: 1, access: read-write}
+  TRIG7_COUNTER:
+    description: ETC_TRIG Counter Register
+    addressOffset: 0x12c
+    resetValue: 0x0
+    resetMask: 0xffffffff
+    fields:
+      INIT_DELAY: {description: "TRIGGER initial delay counter. Initial_delay = (INIT_DELAY+1)*(PRE_DIVIDER+1)*ipg_clk", bitOffset: 0, bitWidth: 16, access: read-write}
+      SAMPLE_INTERVAL: {description: TRIGGER sampling interval counter, bitOffset: 16, bitWidth: 16, access: read-write}
+  TRIG7_CHAIN_1_0:
+    description: ETC_TRIG Chain 0/1 Register
+    addressOffset: 0x130
+    resetValue: 0x0
+    resetMask: 0xffffffff
+    fields:
+      CSEL0: {description: ADC channel selection, bitOffset: 0, bitWidth: 4, access: read-write}
+      HWTS0: {description: Segment 0 HWTS ADC hardware trigger selection, bitOffset: 4, bitWidth: 8, access: read-write}
+      B2B0: {description: Segment 0 B2B, bitOffset: 12, bitWidth: 1, access: read-write}
+      IE0: {description: Segment 0 done interrupt selection, bitOffset: 13, bitWidth: 2, access: read-write}
+      CSEL1: {description: ADC channel selection, bitOffset: 16, bitWidth: 4, access: read-write}
+      HWTS1: {description: Segment 1 HWTS ADC hardware trigger selection, bitOffset: 20, bitWidth: 8, access: read-write}
+      B2B1: {description: Segment 1 B2B, bitOffset: 28, bitWidth: 1, access: read-write}
+      IE1: {description: Segment 1 done interrupt selection, bitOffset: 29, bitWidth: 2, access: read-write}
+  TRIG7_CHAIN_3_2:
+    description: ETC_TRIG Chain 2/3 Register
+    addressOffset: 0x134
+    resetValue: 0x0
+    resetMask: 0xffffffff
+    fields:
+      CSEL2: {description: ADC channel selection, bitOffset: 0, bitWidth: 4, access: read-write}
+      HWTS2: {description: Segment 2 HWTS ADC hardware trigger selection, bitOffset: 4, bitWidth: 8, access: read-write}
+      B2B2: {description: Segment 2 B2B, bitOffset: 12, bitWidth: 1, access: read-write}
+      IE2: {description: Segment 2 done interrupt selection, bitOffset: 13, bitWidth: 2, access: read-write}
+      CSEL3: {description: ADC channel selection, bitOffset: 16, bitWidth: 4, access: read-write}
+      HWTS3: {description: Segment 3 HWTS ADC hardware trigger selection, bitOffset: 20, bitWidth: 8, access: read-write}
+      B2B3: {description: Segment 3 B2B, bitOffset: 28, bitWidth: 1, access: read-write}
+      IE3: {description: Segment 3 done interrupt selection, bitOffset: 29, bitWidth: 2, access: read-write}
+  TRIG7_CHAIN_5_4:
+    description: ETC_TRIG Chain 4/5 Register
+    addressOffset: 0x138
+    resetValue: 0x0
+    resetMask: 0xffffffff
+    fields:
+      CSEL4: {description: ADC channel selection, bitOffset: 0, bitWidth: 4, access: read-write}
+      HWTS4: {description: Segment 4 HWTS ADC hardware trigger selection, bitOffset: 4, bitWidth: 8, access: read-write}
+      B2B4: {description: Segment 4 B2B, bitOffset: 12, bitWidth: 1, access: read-write}
+      IE4: {description: Segment 4 done interrupt selection, bitOffset: 13, bitWidth: 2, access: read-write}
+      CSEL5: {description: ADC channel selection, bitOffset: 16, bitWidth: 4, access: read-write}
+      HWTS5: {description: Segment 5 HWTS ADC hardware trigger selection, bitOffset: 20, bitWidth: 8, access: read-write}
+      B2B5: {description: Segment 5 B2B, bitOffset: 28, bitWidth: 1, access: read-write}
+      IE5: {description: Segment 5 done interrupt selection, bitOffset: 29, bitWidth: 2, access: read-write}
+  TRIG7_CHAIN_7_6:
+    description: ETC_TRIG Chain 6/7 Register
+    addressOffset: 0x13c
+    resetValue: 0x0
+    resetMask: 0xffffffff
+    fields:
+      CSEL6: {description: ADC channel selection, bitOffset: 0, bitWidth: 4, access: read-write}
+      HWTS6: {description: Segment 6 HWTS ADC hardware trigger selection, bitOffset: 4, bitWidth: 8, access: read-write}
+      B2B6: {description: Segment 6 B2B, bitOffset: 12, bitWidth: 1, access: read-write}
+      IE6: {description: Segment 6 done interrupt selection, bitOffset: 13, bitWidth: 2, access: read-write}
+      CSEL7: {description: ADC channel selection, bitOffset: 16, bitWidth: 4, access: read-write}
+      HWTS7: {description: Segment 7 HWTS ADC hardware trigger selection, bitOffset: 20, bitWidth: 8, access: read-write}
+      B2B7: {description: Segment 7 B2B, bitOffset: 28, bitWidth: 1, access: read-write}
+      IE7: {description: Segment 7 done interrupt selection, bitOffset: 29, bitWidth: 2, access: read-write}
+  TRIG7_RESULT_1_0:
+    description: ETC_TRIG Result Data 1/0 Register
+    addressOffset: 0x140
+    access: read-only
+    resetValue: 0x0
+    resetMask: 0xffffffff
+    fields:
+      DATA0: {description: "Result DATA0The sign bit from ADC result FIFO is ignored by ETC_TRIG result, so only 12-bit unsigned results is supported by ADC_ETC module", bitOffset: 0, bitWidth: 12, access: read-only}
+      DATA1: {description: "Result DATA1The sign bit from ADC result FIFO is ignored by ETC_TRIG result, so only 12-bit unsigned results is supported by ADC_ETC module", bitOffset: 16, bitWidth: 12, access: read-only}
+  TRIG7_RESULT_3_2:
+    description: ETC_TRIG Result Data 3/2 Register
+    addressOffset: 0x144
+    access: read-only
+    resetValue: 0x0
+    resetMask: 0xffffffff
+    fields:
+      DATA2: {description: "Result DATA2The sign bit from ADC result FIFO is ignored by ETC_TRIG result, so only 12-bit unsigned results is supported by ADC_ETC module", bitOffset: 0, bitWidth: 12, access: read-only}
+      DATA3: {description: "Result DATA3The sign bit from ADC result FIFO is ignored by ETC_TRIG result, so only 12-bit unsigned results is supported by ADC_ETC module", bitOffset: 16, bitWidth: 12, access: read-only}
+  TRIG7_RESULT_5_4:
+    description: ETC_TRIG Result Data 5/4 Register
+    addressOffset: 0x148
+    access: read-only
+    resetValue: 0x0
+    resetMask: 0xffffffff
+    fields:
+      DATA4: {description: "Result DATA4The sign bit from ADC result FIFO is ignored by ETC_TRIG result, so only 12-bit unsigned results is supported by ADC_ETC module", bitOffset: 0, bitWidth: 12, access: read-only}
+      DATA5: {description: "Result DATA5The sign bit from ADC result FIFO is ignored by ETC_TRIG result, so only 12-bit unsigned results is supported by ADC_ETC module", bitOffset: 16, bitWidth: 12, access: read-only}
+  TRIG7_RESULT_7_6:
+    description: ETC_TRIG Result Data 7/6 Register
+    addressOffset: 0x14c
+    access: read-only
+    resetValue: 0x0
+    resetMask: 0xffffffff
+    fields:
+      DATA6: {description: "Result DATA6The sign bit from ADC result FIFO is ignored by ETC_TRIG result, so only 12-bit unsigned results is supported by ADC_ETC module", bitOffset: 0, bitWidth: 12, access: read-only}
+      DATA7: {description: "Result DATA7The sign bit from ADC result FIFO is ignored by ETC_TRIG result, so only 12-bit unsigned results is supported by ADC_ETC module", bitOffset: 16, bitWidth: 12, access: read-only}
+CTRL:
+  TRIG_ENABLE:
+    TRIG_ENABLE_0: [0, disable all 8 external XBAR triggers.]
+    TRIG_ENABLE_1: [1, enable external XBAR trigger0.]
+    TRIG_ENABLE_2: [2, enable external XBAR trigger1.]
+    TRIG_ENABLE_3: [3, enable external XBAR trigger0 and trigger1.]
+    TRIG_ENABLE_255: [255, enable all 8 external XBAR triggers.]
+  EXT0_TRIG_ENABLE:
+    EXT0_TRIG_ENABLE_0: [0, disable external TSC0 trigger.]
+    EXT0_TRIG_ENABLE_1: [1, enable external TSC0 trigger.]
+  EXT1_TRIG_ENABLE:
+    EXT1_TRIG_ENABLE_0: [0, disable external TSC1 trigger.]
+    EXT1_TRIG_ENABLE_1: [1, enable external TSC1 trigger.]
+  DMA_MODE_SEL:
+    DMA_MODE_SEL_0: [0, "Trig DMA_REQ with latched signal, REQ will be cleared when ACK and source request cleared."]
+    DMA_MODE_SEL_1: [1, "Trig DMA_REQ with pulsed signal, REQ will be cleared by ACK only."]
+  TSC_BYPASS:
+    TSC_BYPASS_0: [0, TSC not bypassed.]
+    TSC_BYPASS_1: [1, "TSC is bypassed to ADC2, that means TSC will control ADC2 directly."]
+  SOFTRST:
+    SOFTRST_0: [0, ADC_ETC works normally.]
+    SOFTRST_1: [1, All registers inside ADC_ETC will be reset to the default value.]
+DONE0_1_IRQ:
+  TRIG0_DONE0:
+    TRIG0_DONE0_0: [0, No TRIG0_DONE0 interrupt detected]
+    TRIG0_DONE0_1: [1, TRIG0_DONE0 interrupt detected]
+  TRIG1_DONE0:
+    TRIG1_DONE0_0: [0, No TRIG1_DONE0 interrupt detected]
+    TRIG1_DONE0_1: [1, TRIG1_DONE0 interrupt detected]
+  TRIG2_DONE0:
+    TRIG2_DONE0_0: [0, No TRIG2_DONE0 interrupt detected]
+    TRIG2_DONE0_1: [1, TRIG2_DONE0 interrupt detected]
+  TRIG3_DONE0:
+    TRIG3_DONE0_0: [0, No TRIG3_DONE0 interrupt detected]
+    TRIG3_DONE0_1: [1, TRIG3_DONE0 interrupt detected]
+  TRIG4_DONE0:
+    TRIG4_DONE0_0: [0, No TRIG4_DONE0 interrupt detected]
+    TRIG4_DONE0_1: [1, TRIG4_DONE0 interrupt detected]
+  TRIG5_DONE0:
+    TRIG5_DONE0_0: [0, No TRIG5_DONE0 interrupt detected]
+    TRIG5_DONE0_1: [1, TRIG5_DONE0 interrupt detected]
+  TRIG6_DONE0:
+    TRIG6_DONE0_0: [0, No TRIG6_DONE0 interrupt detected]
+    TRIG6_DONE0_1: [1, TRIG6_DONE0 interrupt detected]
+  TRIG7_DONE0:
+    TRIG7_DONE0_0: [0, No TRIG7_DONE0 interrupt detected]
+    TRIG7_DONE0_1: [1, TRIG7_DONE0 interrupt detected]
+  TRIG0_DONE1:
+    TRIG0_DONE1_0: [0, No TRIG0_DONE1 interrupt detected]
+    TRIG0_DONE1_1: [1, TRIG0_DONE1 interrupt detected]
+  TRIG1_DONE1:
+    TRIG1_DONE1_0: [0, No TRIG1_DONE1 interrupt detected]
+    TRIG1_DONE1_1: [1, TRIG1_DONE1 interrupt detected]
+  TRIG2_DONE1:
+    TRIG2_DONE1_0: [0, No TRIG2_DONE1 interrupt detected]
+    TRIG2_DONE1_1: [1, TRIG2_DONE1 interrupt detected]
+  TRIG3_DONE1:
+    TRIG3_DONE1_0: [0, No TRIG3_DONE1 interrupt detected]
+    TRIG3_DONE1_1: [1, TRIG3_DONE1 interrupt detected]
+  TRIG4_DONE1:
+    TRIG4_DONE1_0: [0, No TRIG4_DONE1 interrupt detected]
+    TRIG4_DONE1_1: [1, TRIG4_DONE1 interrupt detected]
+  TRIG5_DONE1:
+    TRIG5_DONE1_0: [0, No TRIG5_DONE1 interrupt detected]
+    TRIG5_DONE1_1: [1, TRIG5_DONE1 interrupt detected]
+  TRIG6_DONE1:
+    TRIG6_DONE1_0: [0, No TRIG6_DONE1 interrupt detected]
+    TRIG6_DONE1_1: [1, TRIG6_DONE1 interrupt detected]
+  TRIG7_DONE1:
+    TRIG7_DONE1_0: [0, No TRIG7_DONE1 interrupt detected]
+    TRIG7_DONE1_1: [1, TRIG7_DONE1 interrupt detected]
+DONE2_3_ERR_IRQ:
+  TRIG0_DONE2:
+    TRIG0_DONE2_0: [0, No TRIG0_DONE2 interrupt detected]
+    TRIG0_DONE2_1: [1, TRIG0_DONE2 interrupt detected]
+  TRIG1_DONE2:
+    TRIG1_DONE2_0: [0, No TRIG1_DONE2 interrupt detected]
+    TRIG1_DONE2_1: [1, TRIG1_DONE2 interrupt detected]
+  TRIG2_DONE2:
+    TRIG2_DONE2_0: [0, No TRIG2_DONE2 interrupt detected]
+    TRIG2_DONE2_1: [1, TRIG2_DONE2 interrupt detected]
+  TRIG3_DONE2:
+    TRIG3_DONE2_0: [0, No TRIG3_DONE2 interrupt detected]
+    TRIG3_DONE2_1: [1, TRIG3_DONE2 interrupt detected]
+  TRIG4_DONE2:
+    TRIG4_DONE2_0: [0, No TRIG4_DONE2 interrupt detected]
+    TRIG4_DONE2_1: [1, TRIG4_DONE2 interrupt detected]
+  TRIG5_DONE2:
+    TRIG5_DONE2_0: [0, No TRIG5_DONE2 interrupt detected]
+    TRIG5_DONE2_1: [1, TRIG5_DONE2 interrupt detected]
+  TRIG6_DONE2:
+    TRIG6_DONE2_0: [0, No TRIG6_DONE2 interrupt detected]
+    TRIG6_DONE2_1: [1, TRIG6_DONE2 interrupt detected]
+  TRIG7_DONE2:
+    TRIG7_DONE2_0: [0, No TRIG7_DONE2 interrupt detected]
+    TRIG7_DONE2_1: [1, TRIG7_DONE2 interrupt detected]
+  TRIG0_ERR:
+    TRIG0_ERR_0: [0, No TRIG0_ERR interrupt detected]
+    TRIG0_ERR_1: [1, TRIG0_ERR interrupt detected]
+  TRIG1_ERR:
+    TRIG1_ERR_0: [0, No TRIG1_ERR interrupt detected]
+    TRIG1_ERR_1: [1, TRIG1_ERR interrupt detected]
+  TRIG2_ERR:
+    TRIG2_ERR_0: [0, No TRIG2_ERR interrupt detected]
+    TRIG2_ERR_1: [1, TRIG2_ERR interrupt detected]
+  TRIG3_ERR:
+    TRIG3_ERR_0: [0, No TRIG3_ERR interrupt detected]
+    TRIG3_ERR_1: [1, TRIG3_ERR interrupt detected]
+  TRIG4_ERR:
+    TRIG4_ERR_0: [0, No TRIG4_ERR interrupt detected]
+    TRIG4_ERR_1: [1, TRIG4_ERR interrupt detected]
+  TRIG5_ERR:
+    TRIG5_ERR_0: [0, No TRIG5_ERR interrupt detected]
+    TRIG5_ERR_1: [1, TRIG5_ERR interrupt detected]
+  TRIG6_ERR:
+    TRIG6_ERR_0: [0, No TRIG6_ERR interrupt detected]
+    TRIG6_ERR_1: [1, TRIG6_ERR interrupt detected]
+  TRIG7_ERR:
+    TRIG7_ERR_0: [0, No TRIG7_ERR interrupt detected]
+    TRIG7_ERR_1: [1, TRIG7_ERR interrupt detected]
+DMA_CTRL:
+  TRIG0_ENABLE:
+    TRIG0_ENABLE_0: [0, TRIG0 DMA request disabled.]
+    TRIG0_ENABLE_1: [1, TRIG0 DMA request enabled.]
+  TRIG1_ENABLE:
+    TRIG1_ENABLE_0: [0, TRIG1 DMA request disabled.]
+    TRIG1_ENABLE_1: [1, TRIG1 DMA request enabled.]
+  TRIG2_ENABLE:
+    TRIG2_ENABLE_0: [0, TRIG2 DMA request disabled.]
+    TRIG2_ENABLE_1: [1, TRIG2 DMA request enabled.]
+  TRIG3_ENABLE:
+    TRIG3_ENABLE_0: [0, TRIG3 DMA request disabled.]
+    TRIG3_ENABLE_1: [1, TRIG3 DMA request enabled.]
+  TRIG4_ENABLE:
+    TRIG4_ENABLE_0: [0, TRIG4 DMA request disabled.]
+    TRIG4_ENABLE_1: [1, TRIG4 DMA request enabled.]
+  TRIG5_ENABLE:
+    TRIG5_ENABLE_0: [0, TRIG5 DMA request disabled.]
+    TRIG5_ENABLE_1: [1, TRIG5 DMA request enabled.]
+  TRIG6_ENABLE:
+    TRIG6_ENABLE_0: [0, TRIG6 DMA request disabled.]
+    TRIG6_ENABLE_1: [1, TRIG6 DMA request enabled.]
+  TRIG7_ENABLE:
+    TRIG7_ENABLE_0: [0, TRIG7 DMA request disabled.]
+    TRIG7_ENABLE_1: [1, TRIG7 DMA request enabled.]
+  TRIG0_REQ:
+    TRIG0_REQ_0: [0, TRIG0_REQ not detected.]
+    TRIG0_REQ_1: [1, TRIG0_REQ detected.]
+  TRIG1_REQ:
+    TRIG1_REQ_0: [0, TRIG1_REQ not detected.]
+    TRIG1_REQ_1: [1, TRIG1_REQ detected.]
+  TRIG2_REQ:
+    TRIG2_REQ_0: [0, TRIG2_REQ not detected.]
+    TRIG2_REQ_1: [1, TRIG2_REQ detected.]
+  TRIG3_REQ:
+    TRIG3_REQ_0: [0, TRIG3_REQ not detected.]
+    TRIG3_REQ_1: [1, TRIG3_REQ detected.]
+  TRIG4_REQ:
+    TRIG4_REQ_0: [0, TRIG4_REQ not detected.]
+    TRIG4_REQ_1: [1, TRIG4_REQ detected.]
+  TRIG5_REQ:
+    TRIG5_REQ_0: [0, TRIG5_REQ not detected.]
+    TRIG5_REQ_1: [1, TRIG5_REQ detected.]
+  TRIG6_REQ:
+    TRIG6_REQ_0: [0, TRIG6_REQ not detected.]
+    TRIG6_REQ_1: [1, TRIG6_REQ detected.]
+  TRIG7_REQ:
+    TRIG7_REQ_0: [0, TRIG7_REQ not detected.]
+    TRIG7_REQ_1: [1, TRIG7_REQ detected.]
+"TRIG0_CTRL,TRIG1_CTRL,TRIG2_CTRL,TRIG3_CTRL,TRIG4_CTRL,TRIG5_CTRL,TRIG6_CTRL,TRIG7_CTRL":
+  SW_TRIG:
+    SW_TRIG_0: [0, No software trigger event generated.]
+    SW_TRIG_1: [1, Software trigger event generated.]
+  TRIG_MODE:
+    TRIG_MODE_0: [0, Hardware trigger. The softerware trigger will be ignored.]
+    TRIG_MODE_1: [1, Software trigger. The hardware trigger will be ignored.]
+  TRIG_CHAIN:
+    TRIG_CHAIN_0: [0, Trigger chain length is 1]
+    TRIG_CHAIN_1: [1, Trigger chain length is 2]
+    TRIG_CHAIN_2: [2, Trigger chain length is 3]
+    TRIG_CHAIN_3: [3, Trigger chain length is 4]
+    TRIG_CHAIN_4: [4, Trigger chain length is 5]
+    TRIG_CHAIN_5: [5, Trigger chain length is 6]
+    TRIG_CHAIN_6: [6, Trigger chain length is 7]
+    TRIG_CHAIN_7: [7, Trigger chain length is 8]
+  SYNC_MODE:
+    SYNC_MODE_0: [0, "Synchronization mode disabled, TRIGa and TRIG(a+4) are triggered independently."]
+    SYNC_MODE_1: [1, "Synchronization mode enabled, TRIGa and TRIG(a+4) are triggered by TRIGa source synchronously."]
+"TRIG0_CHAIN_1_0,TRIG1_CHAIN_1_0,TRIG2_CHAIN_1_0,TRIG3_CHAIN_1_0,TRIG4_CHAIN_1_0,TRIG5_CHAIN_1_0,TRIG6_CHAIN_1_0,TRIG7_CHAIN_1_0":
+  CSEL0:
+    CSEL0_0: [0, ADC Channel 0 selected]
+    CSEL0_1: [1, ADC Channel 1 selected.]
+    CSEL0_2: [2, ADC Channel 2 selected.]
+    CSEL0_3: [3, ADC Channel 3 selected.]
+    CSEL0_4: [4, ADC Channel 4 selected.]
+    CSEL0_5: [5, ADC Channel 5 selected.]
+    CSEL0_6: [6, ADC Channel 6 selected.]
+    CSEL0_7: [7, ADC Channel 7 selected.]
+    CSEL0_8: [8, ADC Channel 8 selected.]
+    CSEL0_9: [9, ADC Channel 9 selected.]
+    CSEL0_10: [10, ADC Channel 10 selected.]
+    CSEL0_11: [11, ADC Channel 11 selected.]
+    CSEL0_12: [12, ADC Channel 12 selected.]
+    CSEL0_13: [13, ADC Channel 13 selected.]
+    CSEL0_14: [14, ADC Channel 14 selected.]
+    CSEL0_15: [15, ADC Channel 15 selected.]
+  HWTS0:
+    HWTS0_0: [0, no trigger selected]
+    HWTS0_1: [1, ADC TRIG0 selected]
+    HWTS0_2: [2, ADC TRIG1 selected]
+    HWTS0_4: [4, ADC TRIG2 selected]
+    HWTS0_8: [8, ADC TRIG3 selected]
+    HWTS0_16: [16, ADC TRIG4 selected]
+    HWTS0_32: [32, ADC TRIG5 selected]
+    HWTS0_64: [64, ADC TRIG6 selected]
+    HWTS0_128: [128, ADC TRIG7 selected]
+  B2B0:
+    B2B0_0: [0, "Disable B2B. Wait until delay value defined by TRIG0_COUNTER[SAMPLE_INTERVAL] is reached"]
+    B2B0_1: [1, "Enable B2B. When Segment 0 finished (ADC COCO) then automatically trigger next ADC conversion, no need to wait until interval delay reached."]
+  IE0:
+    IE0_0: [0, No interrupt when finished]
+    IE0_1: [1, Generate interrupt on Done0 when segment 0 finish.]
+    IE0_2: [2, Generate interrupt on Done1 when segment 0 finish.]
+    IE0_3: [3, Generate interrupt on Done2 when segment 0 finish.]
+  CSEL1:
+    CSEL1_0: [0, ADC Channel 0 selected]
+    CSEL1_1: [1, ADC Channel 1 selected.]
+    CSEL1_2: [2, ADC Channel 2 selected.]
+    CSEL1_3: [3, ADC Channel 3 selected.]
+    CSEL1_4: [4, ADC Channel 4 selected.]
+    CSEL1_5: [5, ADC Channel 5 selected.]
+    CSEL1_6: [6, ADC Channel 6 selected.]
+    CSEL1_7: [7, ADC Channel 7 selected.]
+    CSEL1_8: [8, ADC Channel 8 selected.]
+    CSEL1_9: [9, ADC Channel 9 selected.]
+    CSEL1_10: [10, ADC Channel 10 selected.]
+    CSEL1_11: [11, ADC Channel 11 selected.]
+    CSEL1_12: [12, ADC Channel 12 selected.]
+    CSEL1_13: [13, ADC Channel 13 selected.]
+    CSEL1_14: [14, ADC Channel 14 selected.]
+    CSEL1_15: [15, ADC Channel 15 selected.]
+  HWTS1:
+    HWTS1_0: [0, no trigger selected]
+    HWTS1_1: [1, ADC TRIG0 selected]
+    HWTS1_2: [2, ADC TRIG1 selected]
+    HWTS1_4: [4, ADC TRIG2 selected]
+    HWTS1_8: [8, ADC TRIG3 selected]
+    HWTS1_16: [16, ADC TRIG4 selected]
+    HWTS1_32: [32, ADC TRIG5 selected]
+    HWTS1_64: [64, ADC TRIG6 selected]
+    HWTS1_128: [128, ADC TRIG7 selected]
+  B2B1:
+    B2B1_0: [0, "Disable B2B. Wait until delay value defined by TRIG1_COUNTER[SAMPLE_INTERVAL] is reached"]
+    B2B1_1: [1, "Enable B2B. When Segment 0 finished (ADC COCO) then automatically trigger next ADC conversion, no need to wait until interval delay reached."]
+  IE1:
+    IE1_0: [0, No interrupt when finished]
+    IE1_1: [1, Generate interrupt on Done0 when Segment 1 finish.]
+    IE1_2: [2, Generate interrupt on Done1 when Segment 1 finish.]
+    IE1_3: [3, Generate interrupt on Done2 when Segment 1 finish.]
+"TRIG0_CHAIN_3_2,TRIG1_CHAIN_3_2,TRIG2_CHAIN_3_2,TRIG3_CHAIN_3_2,TRIG4_CHAIN_3_2,TRIG5_CHAIN_3_2,TRIG6_CHAIN_3_2,TRIG7_CHAIN_3_2":
+  CSEL2:
+    CSEL2_0: [0, ADC Channel 0 selected]
+    CSEL2_1: [1, ADC Channel 1 selected.]
+    CSEL2_2: [2, ADC Channel 2 selected.]
+    CSEL2_3: [3, ADC Channel 3 selected.]
+    CSEL2_4: [4, ADC Channel 4 selected.]
+    CSEL2_5: [5, ADC Channel 5 selected.]
+    CSEL2_6: [6, ADC Channel 6 selected.]
+    CSEL2_7: [7, ADC Channel 7 selected.]
+    CSEL2_8: [8, ADC Channel 8 selected.]
+    CSEL2_9: [9, ADC Channel 9 selected.]
+    CSEL2_10: [10, ADC Channel 10 selected.]
+    CSEL2_11: [11, ADC Channel 11 selected.]
+    CSEL2_12: [12, ADC Channel 12 selected.]
+    CSEL2_13: [13, ADC Channel 13 selected.]
+    CSEL2_14: [14, ADC Channel 14 selected.]
+    CSEL2_15: [15, ADC Channel 15 selected.]
+  HWTS2:
+    HWTS2_0: [0, no trigger selected]
+    HWTS2_1: [1, ADC TRIG0 selected]
+    HWTS2_2: [2, ADC TRIG1 selected]
+    HWTS2_4: [4, ADC TRIG2 selected]
+    HWTS2_8: [8, ADC TRIG3 selected]
+    HWTS2_16: [16, ADC TRIG4 selected]
+    HWTS2_32: [32, ADC TRIG5 selected]
+    HWTS2_64: [64, ADC TRIG6 selected]
+    HWTS2_128: [128, ADC TRIG7 selected]
+  B2B2:
+    B2B2_0: [0, "Disable B2B. Wait until delay value defined by TRIG2_COUNTER[SAMPLE_INTERVAL] is reached"]
+    B2B2_1: [1, "Enable B2B. When Segment 0 finished (ADC COCO) then automatically trigger next ADC conversion, no need to wait until interval delay reached."]
+  IE2:
+    IE2_0: [0, No interrupt when finished]
+    IE2_1: [1, Generate interrupt on Done0 when segment 2 finish.]
+    IE2_2: [2, Generate interrupt on Done1 when segment 2 finish.]
+    IE2_3: [3, Generate interrupt on Done2 when segment 2 finish.]
+  CSEL3:
+    CSEL3_0: [0, ADC Channel 0 selected]
+    CSEL3_1: [1, ADC Channel 1 selected.]
+    CSEL3_2: [2, ADC Channel 2 selected.]
+    CSEL3_3: [3, ADC Channel 3 selected.]
+    CSEL3_4: [4, ADC Channel 4 selected.]
+    CSEL3_5: [5, ADC Channel 5 selected.]
+    CSEL3_6: [6, ADC Channel 6 selected.]
+    CSEL3_7: [7, ADC Channel 7 selected.]
+    CSEL3_8: [8, ADC Channel 8 selected.]
+    CSEL3_9: [9, ADC Channel 9 selected.]
+    CSEL3_10: [10, ADC Channel 10 selected.]
+    CSEL3_11: [11, ADC Channel 11 selected.]
+    CSEL3_12: [12, ADC Channel 12 selected.]
+    CSEL3_13: [13, ADC Channel 13 selected.]
+    CSEL3_14: [14, ADC Channel 14 selected.]
+    CSEL3_15: [15, ADC Channel 15 selected.]
+  HWTS3:
+    HWTS3_0: [0, no trigger selected]
+    HWTS3_1: [1, ADC TRIG0 selected]
+    HWTS3_2: [2, ADC TRIG1 selected]
+    HWTS3_4: [4, ADC TRIG2 selected]
+    HWTS3_8: [8, ADC TRIG3 selected]
+    HWTS3_16: [16, ADC TRIG4 selected]
+    HWTS3_32: [32, ADC TRIG5 selected]
+    HWTS3_64: [64, ADC TRIG6 selected]
+    HWTS3_128: [128, ADC TRIG7 selected]
+  B2B3:
+    B2B3_0: [0, "Disable B2B. Wait until delay value defined by TRIG3_COUNTER[SAMPLE_INTERVAL] is reached"]
+    B2B3_1: [1, "Enable B2B. When Segment 0 finished (ADC COCO) then automatically trigger next ADC conversion, no need to wait until interval delay reached."]
+  IE3:
+    IE3_0: [0, No interrupt when finished]
+    IE3_1: [1, Generate interrupt on Done0 when segment 3 finish.]
+    IE3_2: [2, Generate interrupt on Done1 when segment 3 finish.]
+    IE3_3: [3, Generate interrupt on Done2 when segment 3 finish.]
+"TRIG0_CHAIN_5_4,TRIG1_CHAIN_5_4,TRIG2_CHAIN_5_4,TRIG3_CHAIN_5_4,TRIG4_CHAIN_5_4,TRIG5_CHAIN_5_4,TRIG6_CHAIN_5_4,TRIG7_CHAIN_5_4":
+  CSEL4:
+    CSEL4_0: [0, ADC Channel 0 selected]
+    CSEL4_1: [1, ADC Channel 1 selected.]
+    CSEL4_2: [2, ADC Channel 2 selected.]
+    CSEL4_3: [3, ADC Channel 3 selected.]
+    CSEL4_4: [4, ADC Channel 4 selected.]
+    CSEL4_5: [5, ADC Channel 5 selected.]
+    CSEL4_6: [6, ADC Channel 6 selected.]
+    CSEL4_7: [7, ADC Channel 7 selected.]
+    CSEL4_8: [8, ADC Channel 8 selected.]
+    CSEL4_9: [9, ADC Channel 9 selected.]
+    CSEL4_10: [10, ADC Channel 10 selected.]
+    CSEL4_11: [11, ADC Channel 11 selected.]
+    CSEL4_12: [12, ADC Channel 12 selected.]
+    CSEL4_13: [13, ADC Channel 13 selected.]
+    CSEL4_14: [14, ADC Channel 14 selected.]
+    CSEL4_15: [15, ADC Channel 15 selected.]
+  HWTS4:
+    HWTS4_0: [0, no trigger selected]
+    HWTS4_1: [1, ADC TRIG0 selected]
+    HWTS4_2: [2, ADC TRIG1 selected]
+    HWTS4_4: [4, ADC TRIG2 selected]
+    HWTS4_8: [8, ADC TRIG3 selected]
+    HWTS4_16: [16, ADC TRIG4 selected]
+    HWTS4_32: [32, ADC TRIG5 selected]
+    HWTS4_64: [64, ADC TRIG6 selected]
+    HWTS4_128: [128, ADC TRIG7 selected]
+  B2B4:
+    B2B4_0: [0, "Disable B2B. Wait until delay value defined by TRIG4_COUNTER[SAMPLE_INTERVAL] is reached"]
+    B2B4_1: [1, "Enable B2B. When Segment 0 finished (ADC COCO) then automatically trigger next ADC conversion, no need to wait until interval delay reached."]
+  IE4:
+    IE4_0: [0, No interrupt when finished]
+    IE4_1: [1, Generate interrupt on Done0 when segment 4 finish.]
+    IE4_2: [2, Generate interrupt on Done1 when segment 4 finish.]
+    IE4_3: [3, Generate interrupt on Done2 when segment 4 finish.]
+  CSEL5:
+    CSEL5_0: [0, ADC Channel 0 selected]
+    CSEL5_1: [1, ADC Channel 1 selected.]
+    CSEL5_2: [2, ADC Channel 2 selected.]
+    CSEL5_3: [3, ADC Channel 3 selected.]
+    CSEL5_4: [4, ADC Channel 4 selected.]
+    CSEL5_5: [5, ADC Channel 5 selected.]
+    CSEL5_6: [6, ADC Channel 6 selected.]
+    CSEL5_7: [7, ADC Channel 7 selected.]
+    CSEL5_8: [8, ADC Channel 8 selected.]
+    CSEL5_9: [9, ADC Channel 9 selected.]
+    CSEL5_10: [10, ADC Channel 10 selected.]
+    CSEL5_11: [11, ADC Channel 11 selected.]
+    CSEL5_12: [12, ADC Channel 12 selected.]
+    CSEL5_13: [13, ADC Channel 13 selected.]
+    CSEL5_14: [14, ADC Channel 14 selected.]
+    CSEL5_15: [15, ADC Channel 15 selected.]
+  HWTS5:
+    HWTS5_0: [0, no trigger selected]
+    HWTS5_1: [1, ADC TRIG0 selected]
+    HWTS5_2: [2, ADC TRIG1 selected]
+    HWTS5_4: [4, ADC TRIG2 selected]
+    HWTS5_8: [8, ADC TRIG3 selected]
+    HWTS5_16: [16, ADC TRIG4 selected]
+    HWTS5_32: [32, ADC TRIG5 selected]
+    HWTS5_64: [64, ADC TRIG6 selected]
+    HWTS5_128: [128, ADC TRIG7 selected]
+  B2B5:
+    B2B5_0: [0, "Disable B2B. Wait until delay value defined by TRIG5_COUNTER[SAMPLE_INTERVAL] is reached"]
+    B2B5_1: [1, "Enable B2B. When Segment 0 finished (ADC COCO) then automatically trigger next ADC conversion, no need to wait until interval delay reached."]
+  IE5:
+    IE5_0: [0, No interrupt when finished]
+    IE5_1: [1, Generate interrupt on Done0 when segment 5 finish.]
+    IE5_2: [2, Generate interrupt on Done1 when segment 5 finish.]
+    IE5_3: [3, Generate interrupt on Done2 when segment 5 finish.]
+"TRIG0_CHAIN_7_6,TRIG1_CHAIN_7_6,TRIG2_CHAIN_7_6,TRIG3_CHAIN_7_6,TRIG4_CHAIN_7_6,TRIG5_CHAIN_7_6,TRIG6_CHAIN_7_6,TRIG7_CHAIN_7_6":
+  CSEL6:
+    CSEL6_0: [0, ADC Channel 0 selected]
+    CSEL6_1: [1, ADC Channel 1 selected.]
+    CSEL6_2: [2, ADC Channel 2 selected.]
+    CSEL6_3: [3, ADC Channel 3 selected.]
+    CSEL6_4: [4, ADC Channel 4 selected.]
+    CSEL6_5: [5, ADC Channel 5 selected.]
+    CSEL6_6: [6, ADC Channel 6 selected.]
+    CSEL6_7: [7, ADC Channel 7 selected.]
+    CSEL6_8: [8, ADC Channel 8 selected.]
+    CSEL6_9: [9, ADC Channel 9 selected.]
+    CSEL6_10: [10, ADC Channel 10 selected.]
+    CSEL6_11: [11, ADC Channel 11 selected.]
+    CSEL6_12: [12, ADC Channel 12 selected.]
+    CSEL6_13: [13, ADC Channel 13 selected.]
+    CSEL6_14: [14, ADC Channel 14 selected.]
+    CSEL6_15: [15, ADC Channel 15 selected.]
+  HWTS6:
+    HWTS6_0: [0, no trigger selected]
+    HWTS6_1: [1, ADC TRIG0 selected]
+    HWTS6_2: [2, ADC TRIG1 selected]
+    HWTS6_4: [4, ADC TRIG2 selected]
+    HWTS6_8: [8, ADC TRIG3 selected]
+    HWTS6_16: [16, ADC TRIG4 selected]
+    HWTS6_32: [32, ADC TRIG5 selected]
+    HWTS6_64: [64, ADC TRIG6 selected]
+    HWTS6_128: [128, ADC TRIG7 selected]
+  B2B6:
+    B2B6_0: [0, "Disable B2B. Wait until delay value defined by TRIG6_COUNTER[SAMPLE_INTERVAL] is reached"]
+    B2B6_1: [1, "Enable B2B. When Segment 0 finished (ADC COCO) then automatically trigger next ADC conversion, no need to wait until interval delay reached."]
+  IE6:
+    IE6_0: [0, No interrupt when finished]
+    IE6_1: [1, Generate interrupt on Done0 when segment 6 finish.]
+    IE6_2: [2, Generate interrupt on Done1 when segment 6 finish.]
+    IE6_3: [3, Generate interrupt on Done2 when segment 6 finish.]
+  CSEL7:
+    CSEL7_0: [0, ADC Channel 0 selected.]
+    CSEL7_1: [1, ADC Channel 1 selected.]
+    CSEL7_2: [2, ADC Channel 2 selected.]
+    CSEL7_3: [3, ADC Channel 3 selected.]
+    CSEL7_4: [4, ADC Channel 4 selected.]
+    CSEL7_5: [5, ADC Channel 5 selected.]
+    CSEL7_6: [6, ADC Channel 6 selected.]
+    CSEL7_7: [7, ADC Channel 7 selected.]
+    CSEL7_8: [8, ADC Channel 8 selected.]
+    CSEL7_9: [9, ADC Channel 9 selected.]
+    CSEL7_10: [10, ADC Channel 10 selected.]
+    CSEL7_11: [11, ADC Channel 11 selected.]
+    CSEL7_12: [12, ADC Channel 12 selected.]
+    CSEL7_13: [13, ADC Channel 13 selected.]
+    CSEL7_14: [14, ADC Channel 14 selected.]
+    CSEL7_15: [15, ADC Channel 15 selected.]
+  HWTS7:
+    HWTS7_0: [0, no trigger selected]
+    HWTS7_1: [1, ADC TRIG0 selected]
+    HWTS7_2: [2, ADC TRIG1 selected]
+    HWTS7_4: [4, ADC TRIG2 selected]
+    HWTS7_8: [8, ADC TRIG3 selected]
+    HWTS7_16: [16, ADC TRIG4 selected]
+    HWTS7_32: [32, ADC TRIG5 selected]
+    HWTS7_64: [64, ADC TRIG6 selected]
+    HWTS7_128: [128, ADC TRIG7 selected]
+  B2B7:
+    B2B7_0: [0, "Disable B2B. Wait until delay value defined by TRIG7_COUNTER[SAMPLE_INTERVAL] is reached"]
+    B2B7_1: [1, "Enable B2B. When Segment 0 finished (ADC COCO) then automatically trigger next ADC conversion, no need to wait until interval delay reached."]
+  IE7:
+    IE7_0: [0, No interrupt when finished]
+    IE7_1: [1, Generate interrupt on Done0 when segment 7 finish.]
+    IE7_2: [2, Generate interrupt on Done1 when segment 7 finish.]
+    IE7_3: [3, Generate interrupt on Done2 when segment 7 finish.]

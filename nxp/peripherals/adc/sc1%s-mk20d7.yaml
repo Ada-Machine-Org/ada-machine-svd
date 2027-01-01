@@ -1,0 +1,339 @@
+# SPDX-License-Identifier: BSD-3-Clause
+# Made by tools/import_svd.py. Do not edit: corrections go into patches/.
+_add:
+  SC1%s:
+    dim: 2
+    dimIncrement: 0x4
+    dimIndex: "A,B"
+    description: ADC status and control registers 1
+    addressOffset: 0x0
+    resetValue: 0x1f
+    resetMask: 0xffffffff
+    fields:
+      ADCH: {description: Input channel select, bitOffset: 0, bitWidth: 5, access: read-write}
+      DIFF: {description: Differential mode enable, bitOffset: 5, bitWidth: 1, access: read-write}
+      AIEN: {description: Interrupt enable, bitOffset: 6, bitWidth: 1, access: read-write}
+      COCO: {description: Conversion complete flag, bitOffset: 7, bitWidth: 1, access: read-only}
+  CFG1:
+    description: ADC configuration register 1
+    addressOffset: 0x8
+    resetValue: 0x0
+    resetMask: 0xffffffff
+    fields:
+      ADICLK: {description: Input clock select, bitOffset: 0, bitWidth: 2, access: read-write}
+      MODE: {description: Conversion mode selection, bitOffset: 2, bitWidth: 2, access: read-write}
+      ADLSMP: {description: Sample time configuration, bitOffset: 4, bitWidth: 1, access: read-write}
+      ADIV: {description: Clock divide select, bitOffset: 5, bitWidth: 2, access: read-write}
+      ADLPC: {description: Low-power configuration, bitOffset: 7, bitWidth: 1, access: read-write}
+  CFG2:
+    description: Configuration register 2
+    addressOffset: 0xc
+    resetValue: 0x0
+    resetMask: 0xffffffff
+    fields:
+      ADLSTS: {description: Long sample time select, bitOffset: 0, bitWidth: 2, access: read-write}
+      ADHSC: {description: High speed configuration, bitOffset: 2, bitWidth: 1, access: read-write}
+      ADACKEN: {description: Asynchronous clock output enable, bitOffset: 3, bitWidth: 1, access: read-write}
+      MUXSEL: {description: ADC Mux select, bitOffset: 4, bitWidth: 1, access: read-write}
+  R%s:
+    dim: 2
+    dimIncrement: 0x4
+    dimIndex: "A,B"
+    description: ADC data result register
+    addressOffset: 0x10
+    access: read-only
+    resetValue: 0x0
+    resetMask: 0xffffffff
+    fields:
+      D: {description: Data result, bitOffset: 0, bitWidth: 16, access: read-only}
+  CV%s:
+    dim: 2
+    dimIncrement: 0x4
+    dimIndex: "1-2"
+    description: Compare value registers
+    addressOffset: 0x18
+    resetValue: 0x0
+    resetMask: 0xffffffff
+    fields:
+      CV: {description: Compare value, bitOffset: 0, bitWidth: 16, access: read-write}
+  SC2:
+    description: Status and control register 2
+    addressOffset: 0x20
+    resetValue: 0x0
+    resetMask: 0xffffffff
+    fields:
+      REFSEL: {description: Voltage reference selection, bitOffset: 0, bitWidth: 2, access: read-write}
+      DMAEN: {description: DMA enable, bitOffset: 2, bitWidth: 1, access: read-write}
+      ACREN: {description: Compare function range enable, bitOffset: 3, bitWidth: 1, access: read-write}
+      ACFGT: {description: Compare function greater than enable, bitOffset: 4, bitWidth: 1, access: read-write}
+      ACFE: {description: Compare function enable, bitOffset: 5, bitWidth: 1, access: read-write}
+      ADTRG: {description: Conversion trigger select, bitOffset: 6, bitWidth: 1, access: read-write}
+      ADACT: {description: Conversion active, bitOffset: 7, bitWidth: 1, access: read-only}
+  SC3:
+    description: Status and control register 3
+    addressOffset: 0x24
+    resetValue: 0x0
+    resetMask: 0xffffffff
+    fields:
+      AVGS: {description: Hardware average select, bitOffset: 0, bitWidth: 2, access: read-write}
+      AVGE: {description: Hardware average enable, bitOffset: 2, bitWidth: 1, access: read-write}
+      ADCO: {description: Continuous conversion enable, bitOffset: 3, bitWidth: 1, access: read-write}
+      CALF: {description: Calibration failed flag, bitOffset: 6, bitWidth: 1, access: read-write}
+      CAL: {description: Calibration, bitOffset: 7, bitWidth: 1, access: read-write}
+  OFS:
+    description: ADC offset correction register
+    addressOffset: 0x28
+    resetValue: 0x4
+    resetMask: 0xffffffff
+    fields:
+      OFS: {description: Offset error correction value, bitOffset: 0, bitWidth: 16, access: read-write}
+  PG:
+    description: ADC plus-side gain register
+    addressOffset: 0x2c
+    resetValue: 0x8200
+    resetMask: 0xffffffff
+    fields:
+      PG: {description: Plus-side gain, bitOffset: 0, bitWidth: 16, access: read-write}
+  MG:
+    description: ADC minus-side gain register
+    addressOffset: 0x30
+    resetValue: 0x8200
+    resetMask: 0xffffffff
+    fields:
+      MG: {description: Minus-side gain, bitOffset: 0, bitWidth: 16, access: read-write}
+  CLPD:
+    description: ADC plus-side general calibration value register
+    addressOffset: 0x34
+    resetValue: 0xa
+    resetMask: 0xffffffff
+    fields:
+      CLPD: {description: no description available, bitOffset: 0, bitWidth: 6, access: read-write}
+  CLPS:
+    description: ADC plus-side general calibration value register
+    addressOffset: 0x38
+    resetValue: 0x20
+    resetMask: 0xffffffff
+    fields:
+      CLPS: {description: no description available, bitOffset: 0, bitWidth: 6, access: read-write}
+  CLP4:
+    description: ADC plus-side general calibration value register
+    addressOffset: 0x3c
+    resetValue: 0x200
+    resetMask: 0xffffffff
+    fields:
+      CLP4: {description: no description available, bitOffset: 0, bitWidth: 10, access: read-write}
+  CLP3:
+    description: ADC plus-side general calibration value register
+    addressOffset: 0x40
+    resetValue: 0x100
+    resetMask: 0xffffffff
+    fields:
+      CLP3: {description: no description available, bitOffset: 0, bitWidth: 9, access: read-write}
+  CLP2:
+    description: ADC plus-side general calibration value register
+    addressOffset: 0x44
+    resetValue: 0x80
+    resetMask: 0xffffffff
+    fields:
+      CLP2: {description: no description available, bitOffset: 0, bitWidth: 8, access: read-write}
+  CLP1:
+    description: ADC plus-side general calibration value register
+    addressOffset: 0x48
+    resetValue: 0x40
+    resetMask: 0xffffffff
+    fields:
+      CLP1: {description: no description available, bitOffset: 0, bitWidth: 7, access: read-write}
+  CLP0:
+    description: ADC plus-side general calibration value register
+    addressOffset: 0x4c
+    resetValue: 0x20
+    resetMask: 0xffffffff
+    fields:
+      CLP0: {description: no description available, bitOffset: 0, bitWidth: 6, access: read-write}
+  PGA:
+    description: ADC PGA register
+    addressOffset: 0x50
+    resetValue: 0x0
+    resetMask: 0xffffffff
+    fields:
+      PGAG: {description: PGA gain setting, bitOffset: 16, bitWidth: 4, access: read-write}
+      PGALPb: {description: PGA low-power mode control, bitOffset: 20, bitWidth: 1, access: read-write}
+      PGAEN: {description: PGA enable, bitOffset: 23, bitWidth: 1, access: read-write}
+  CLMD:
+    description: ADC minus-side general calibration value register
+    addressOffset: 0x54
+    resetValue: 0xa
+    resetMask: 0xffffffff
+    fields:
+      CLMD: {description: no description available, bitOffset: 0, bitWidth: 6, access: read-write}
+  CLMS:
+    description: ADC minus-side general calibration value register
+    addressOffset: 0x58
+    resetValue: 0x20
+    resetMask: 0xffffffff
+    fields:
+      CLMS: {description: no description available, bitOffset: 0, bitWidth: 6, access: read-write}
+  CLM4:
+    description: ADC minus-side general calibration value register
+    addressOffset: 0x5c
+    resetValue: 0x200
+    resetMask: 0xffffffff
+    fields:
+      CLM4: {description: no description available, bitOffset: 0, bitWidth: 10, access: read-write}
+  CLM3:
+    description: ADC minus-side general calibration value register
+    addressOffset: 0x60
+    resetValue: 0x100
+    resetMask: 0xffffffff
+    fields:
+      CLM3: {description: no description available, bitOffset: 0, bitWidth: 9, access: read-write}
+  CLM2:
+    description: ADC minus-side general calibration value register
+    addressOffset: 0x64
+    resetValue: 0x80
+    resetMask: 0xffffffff
+    fields:
+      CLM2: {description: no description available, bitOffset: 0, bitWidth: 8, access: read-write}
+  CLM1:
+    description: ADC minus-side general calibration value register
+    addressOffset: 0x68
+    resetValue: 0x40
+    resetMask: 0xffffffff
+    fields:
+      CLM1: {description: no description available, bitOffset: 0, bitWidth: 7, access: read-write}
+  CLM0:
+    description: ADC minus-side general calibration value register
+    addressOffset: 0x6c
+    resetValue: 0x20
+    resetMask: 0xffffffff
+    fields:
+      CLM0: {description: no description available, bitOffset: 0, bitWidth: 6, access: read-write}
+SC1%s:
+  ADCH:
+    V00000: [0, "When DIFF=0, DADP0 is selected as input; when DIFF=1, DAD0 is selected as input."]
+    V00001: [1, "When DIFF=0, DADP1 is selected as input; when DIFF=1, DAD1 is selected as input."]
+    V00010: [2, "When DIFF=0, DADP2 is selected as input; when DIFF=1, DAD2 is selected as input."]
+    V00011: [3, "When DIFF=0, DADP3 is selected as input; when DIFF=1, DAD3 is selected as input."]
+    V00100: [4, "When DIFF=0, AD4 is selected as input; when DIFF=1, it is reserved."]
+    V00101: [5, "When DIFF=0, AD5 is selected as input; when DIFF=1, it is reserved."]
+    V00110: [6, "When DIFF=0, AD6 is selected as input; when DIFF=1, it is reserved."]
+    V00111: [7, "When DIFF=0, AD7 is selected as input; when DIFF=1, it is reserved."]
+    V01000: [8, "When DIFF=0, AD8 is selected as input; when DIFF=1, it is reserved."]
+    V01001: [9, "When DIFF=0, AD9 is selected as input; when DIFF=1, it is reserved."]
+    V01010: [10, "When DIFF=0, AD10 is selected as input; when DIFF=1, it is reserved."]
+    V01011: [11, "When DIFF=0, AD11 is selected as input; when DIFF=1, it is reserved."]
+    V01100: [12, "When DIFF=0, AD12 is selected as input; when DIFF=1, it is reserved."]
+    V01101: [13, "When DIFF=0, AD13 is selected as input; when DIFF=1, it is reserved."]
+    V01110: [14, "When DIFF=0, AD14 is selected as input; when DIFF=1, it is reserved."]
+    V01111: [15, "When DIFF=0, AD15 is selected as input; when DIFF=1, it is reserved."]
+    V10000: [16, "When DIFF=0, AD16 is selected as input; when DIFF=1, it is reserved."]
+    V10001: [17, "When DIFF=0, AD17 is selected as input; when DIFF=1, it is reserved."]
+    V10010: [18, "When DIFF=0, AD18 is selected as input; when DIFF=1, it is reserved."]
+    V10011: [19, "When DIFF=0, AD19 is selected as input; when DIFF=1, it is reserved."]
+    V10100: [20, "When DIFF=0, AD20 is selected as input; when DIFF=1, it is reserved."]
+    V10101: [21, "When DIFF=0, AD21 is selected as input; when DIFF=1, it is reserved."]
+    V10110: [22, "When DIFF=0, AD22 is selected as input; when DIFF=1, it is reserved."]
+    V10111: [23, "When DIFF=0, AD23 is selected as input; when DIFF=1, it is reserved."]
+    V11010: [26, "When DIFF=0, Temp sensor (single-ended) is selected as input; when DIFF=1, Temp sensor (differential) is selected as input."]
+    V11011: [27, "When DIFF=0, Bandgap (single-ended) is selected as input; when DIFF=1, Bandgap (differential) is selected as input."]
+    V11101: [29, "When DIFF=0, VREFSH is selected as input; when DIFF=1, -VREFSH (differential) is selected as input. Voltage reference selected is determined by the REFSEL bits in the SC2 register."]
+    V11110: [30, "When DIFF=0, VREFSL is selected as input; when DIFF=1, it is reserved. Voltage reference selected is determined by the REFSEL bits in the SC2 register."]
+    V11111: [31, Module disabled.]
+  DIFF:
+    V0: [0, Single-ended conversions and input channels are selected.]
+    V1: [1, Differential conversions and input channels are selected.]
+  AIEN:
+    V0: [0, Conversion complete interrupt disabled.]
+    V1: [1, Conversion complete interrupt enabled.]
+  COCO:
+    V0: [0, Conversion not completed.]
+    V1: [1, Conversion completed.]
+CFG1:
+  ADICLK:
+    V00: [0, Bus clock.]
+    V01: [1, Bus clock divided by 2.]
+    V10: [2, Alternate clock (ALTCLK).]
+    V11: [3, Asynchronous clock (ADACK).]
+  MODE:
+    V00: [0, "When DIFF=0: It is single-ended 8-bit conversion; when DIFF=1, it is differential 9-bit conversion with 2's complement output."]
+    V01: [1, "When DIFF=0: It is single-ended 12-bit conversion; when DIFF=1, it is differential 13-bit conversion with 2's complement output."]
+    V10: [2, "When DIFF=0: It is single-ended 10-bit conversion; when DIFF=1, it is differential 11-bit conversion with 2's complement output."]
+    V11: [3, "When DIFF=0: It is single-ended 16-bit conversion; when DIFF=1, it is differential 16-bit conversion with 2's complement output ."]
+  ADLSMP:
+    V0: [0, Short sample time.]
+    V1: [1, Long sample time.]
+  ADIV:
+    V00: [0, The divide ratio is 1 and the clock rate is input clock.]
+    V01: [1, The divide ratio is 2 and the clock rate is (input clock)/2.]
+    V10: [2, The divide ratio is 4 and the clock rate is (input clock)/4.]
+    V11: [3, The divide ratio is 8 and the clock rate is (input clock)/8.]
+  ADLPC:
+    V0: [0, Normal power configuration.]
+    V1: [1, Low power configuration. The power is reduced at the expense of maximum clock speed.]
+CFG2:
+  ADLSTS:
+    V00: [0, "Default longest sample time (20 extra ADCK cycles; 24 ADCK cycles total)."]
+    V01: [1, "12 extra ADCK cycles; 16 ADCK cycles total sample time."]
+    V10: [2, "6 extra ADCK cycles; 10 ADCK cycles total sample time."]
+    V11: [3, "2 extra ADCK cycles; 6 ADCK cycles total sample time."]
+  ADHSC:
+    V0: [0, Normal conversion sequence selected.]
+    V1: [1, High speed conversion sequence selected (2 additional ADCK cycles to total conversion time).]
+  ADACKEN:
+    V0: [0, "Asynchronous clock output disabled; Asynchronous clock only enabled if selected by ADICLK and a conversion is active."]
+    V1: [1, Asynchronous clock and clock output enabled regardless of the state of the ADC.]
+  MUXSEL:
+    V0: [0, ADxxa channels are selected.]
+    V1: [1, ADxxb channels are selected.]
+SC2:
+  REFSEL:
+    V00: [0, Default voltage reference pin pair (external pins VREFH and VREFL)]
+    V01: [1, Alternate reference pair (VALTH and VALTL). This pair may be additional external pins or internal sources depending on MCU configuration. Consult the Chip Configuration information for details specific to this MCU.]
+  DMAEN:
+    V0: [0, DMA is disabled.]
+    V1: [1, DMA is enabled and will assert the ADC DMA request during a ADC conversion complete event noted by the assertion of any of the ADC COCO flags.]
+  ACREN:
+    V0: [0, Range function disabled. Only the compare value 1 register (CV1) is compared.]
+    V1: [1, Range function enabled. Both compare value registers (CV1 and CV2) are compared.]
+  ACFGT:
+    V0: [0, "Configures less than threshold, outside range not inclusive and inside range not inclusive functionality based on the values placed in the CV1 and CV2 registers."]
+    V1: [1, "Configures greater than or equal to threshold, outside range inclusive and inside range inclusive functionality based on the values placed in the CV1 and CV2 registers."]
+  ACFE:
+    V0: [0, Compare function disabled.]
+    V1: [1, Compare function enabled.]
+  ADTRG:
+    V0: [0, Software trigger selected.]
+    V1: [1, Hardware trigger selected.]
+  ADACT:
+    V0: [0, Conversion not in progress.]
+    V1: [1, Conversion in progress.]
+SC3:
+  AVGS:
+    V00: [0, "4 samples averaged."]
+    V01: [1, "8 samples averaged."]
+    V10: [2, "16 samples averaged."]
+    V11: [3, "32 samples averaged."]
+  AVGE:
+    V0: [0, Hardware average function disabled.]
+    V1: [1, Hardware average function enabled.]
+  ADCO:
+    V0: [0, "One conversion or one set of conversions if the hardware average function is enabled (AVGE=1) after initiating a conversion."]
+    V1: [1, "Continuous conversions or sets of conversions if the hardware average function is enabled (AVGE=1) after initiating a conversion."]
+  CALF:
+    V0: [0, Calibration completed normally.]
+    V1: [1, Calibration failed. ADC accuracy specifications are not guaranteed.]
+PGA:
+  PGAG:
+    V0000: [0, "1"]
+    V0001: [1, "2"]
+    V0010: [2, "4"]
+    V0011: [3, "8"]
+    V0100: [4, "16"]
+    V0101: [5, "32"]
+    V0110: [6, "64"]
+  PGALPb:
+    V0: [0, PGA runs in low power mode.]
+    V1: [1, PGA runs in normal power mode.]
+  PGAEN:
+    V0: [0, PGA disabled.]
+    V1: [1, PGA enabled.]

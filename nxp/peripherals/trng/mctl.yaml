@@ -1,0 +1,461 @@
+# SPDX-License-Identifier: BSD-3-Clause
+# Made by tools/import_svd.py. Do not edit: corrections go into patches/.
+_add:
+  MCTL:
+    description: Miscellaneous Control Register
+    addressOffset: 0x0
+    resetValue: 0x12001
+    resetMask: 0xffffffff
+    fields:
+      SAMP_MODE: {description: Sample Mode, bitOffset: 0, bitWidth: 2, access: read-write}
+      OSC_DIV: {description: Oscillator Divide, bitOffset: 2, bitWidth: 2, access: read-write}
+      UNUSED4: {description: This bit is unused. Always reads zero., bitOffset: 4, bitWidth: 1, access: read-only}
+      UNUSED5: {description: This bit is unused. Always reads zero., bitOffset: 5, bitWidth: 1, access: read-only}
+      RST_DEF: {description: Reset Defaults, bitOffset: 6, bitWidth: 1, access: write-only}
+      FOR_SCLK: {description: Force System Clock, bitOffset: 7, bitWidth: 1, access: read-write}
+      FCT_FAIL: {description: "Read only: Frequency Count Fail", bitOffset: 8, bitWidth: 1, access: read-only}
+      FCT_VAL: {description: "Read only: Frequency Count Valid. Indicates that a valid frequency count may be read from FRQCNT.", bitOffset: 9, bitWidth: 1, access: read-only}
+      ENT_VAL: {description: "Read only: Entropy Valid", bitOffset: 10, bitWidth: 1, access: read-only}
+      TST_OUT: {description: "Read only: Test point inside ring oscillator.", bitOffset: 11, bitWidth: 1, access: read-only}
+      ERR: {description: "Read: Error status", bitOffset: 12, bitWidth: 1, access: read-write, modifiedWriteValues: oneToClear}
+      TSTOP_OK: {description: TRNG_OK_TO_STOP, bitOffset: 13, bitWidth: 1, access: read-only}
+      LRUN_CONT: {description: Long run count continues between entropy generations, bitOffset: 14, bitWidth: 1, access: read-write}
+      PRGM: {description: Programming Mode Select, bitOffset: 16, bitWidth: 1, access: read-write}
+  SCMISC:
+    description: Statistical Check Miscellaneous Register
+    addressOffset: 0x4
+    resetValue: 0x10022
+    resetMask: 0xffffffff
+    fields:
+      LRUN_MAX: {description: LONG RUN MAX LIMIT, bitOffset: 0, bitWidth: 8, access: read-write}
+      RTY_CT: {description: RETRY COUNT, bitOffset: 16, bitWidth: 4, access: read-write}
+  PKRRNG:
+    description: Poker Range Register
+    addressOffset: 0x8
+    resetValue: 0x9a3
+    resetMask: 0xffffffff
+    fields:
+      PKR_RNG: {description: Poker Range, bitOffset: 0, bitWidth: 16, access: read-write}
+  PKRMAX:
+    description: Poker Maximum Limit Register
+    alternateGroup: PKRMAX
+    addressOffset: 0xc
+    resetValue: 0x6920
+    resetMask: 0xffffffff
+    fields:
+      PKR_MAX: {description: Poker Maximum Limit., bitOffset: 0, bitWidth: 24, access: read-write}
+  PKRSQ:
+    description: Poker Square Calculation Result Register
+    alternateGroup: PKRSQ
+    addressOffset: 0xc
+    access: read-only
+    resetValue: 0x0
+    resetMask: 0xffffffff
+    fields:
+      PKR_SQ: {description: Poker Square Calculation Result., bitOffset: 0, bitWidth: 24, access: read-only}
+  SDCTL:
+    description: Seed Control Register
+    addressOffset: 0x10
+    resetValue: 0xc8009c4
+    resetMask: 0xffffffff
+    fields:
+      SAMP_SIZE: {description: Sample Size, bitOffset: 0, bitWidth: 16, access: read-write}
+      ENT_DLY: {description: Entropy Delay, bitOffset: 16, bitWidth: 16, access: read-write}
+  SBLIM:
+    description: Sparse Bit Limit Register
+    alternateGroup: SBLIM
+    addressOffset: 0x14
+    resetValue: 0x3f
+    resetMask: 0xffffffff
+    fields:
+      SB_LIM: {description: Sparse Bit Limit, bitOffset: 0, bitWidth: 10, access: read-write}
+  TOTSAM:
+    description: Total Samples Register
+    alternateGroup: TOTSAM
+    addressOffset: 0x14
+    access: read-only
+    resetValue: 0x0
+    resetMask: 0xffffffff
+    fields:
+      TOT_SAM: {description: Total Samples, bitOffset: 0, bitWidth: 20, access: read-only}
+  FRQMIN:
+    description: Frequency Count Minimum Limit Register
+    addressOffset: 0x18
+    resetValue: 0x640
+    resetMask: 0xffffffff
+    fields:
+      FRQ_MIN: {description: Frequency Count Minimum Limit, bitOffset: 0, bitWidth: 22, access: read-write}
+  FRQCNT:
+    description: Frequency Count Register
+    alternateGroup: FRQCNT
+    addressOffset: 0x1c
+    access: read-only
+    resetValue: 0x0
+    resetMask: 0xffffffff
+    fields:
+      FRQ_CT: {description: Frequency Count, bitOffset: 0, bitWidth: 22, access: read-only}
+  FRQMAX:
+    description: Frequency Count Maximum Limit Register
+    alternateGroup: FRQMAX
+    addressOffset: 0x1c
+    resetValue: 0x6400
+    resetMask: 0xffffffff
+    fields:
+      FRQ_MAX: {description: Frequency Counter Maximum Limit, bitOffset: 0, bitWidth: 22, access: read-write}
+  SCMC:
+    description: Statistical Check Monobit Count Register
+    alternateGroup: SCMC
+    addressOffset: 0x20
+    access: read-only
+    resetValue: 0x0
+    resetMask: 0xffffffff
+    fields:
+      MONO_CT: {description: Monobit Count, bitOffset: 0, bitWidth: 16, access: read-only}
+  SCML:
+    description: Statistical Check Monobit Limit Register
+    alternateGroup: SCML
+    addressOffset: 0x20
+    resetValue: 0x10c0568
+    resetMask: 0xffffffff
+    fields:
+      MONO_MAX: {description: Monobit Maximum Limit, bitOffset: 0, bitWidth: 16, access: read-write}
+      MONO_RNG: {description: Monobit Range, bitOffset: 16, bitWidth: 16, access: read-write}
+  SCR1C:
+    description: Statistical Check Run Length 1 Count Register
+    alternateGroup: SCR1C
+    addressOffset: 0x24
+    access: read-only
+    resetValue: 0x0
+    resetMask: 0xffffffff
+    fields:
+      R1_0_CT: {description: "Runs of Zero, Length 1 Count", bitOffset: 0, bitWidth: 15, access: read-only}
+      R1_1_CT: {description: "Runs of One, Length 1 Count", bitOffset: 16, bitWidth: 15, access: read-only}
+  SCR1L:
+    description: Statistical Check Run Length 1 Limit Register
+    alternateGroup: SCR1L
+    addressOffset: 0x24
+    resetValue: 0xb20195
+    resetMask: 0xffffffff
+    fields:
+      RUN1_MAX: {description: Run Length 1 Maximum Limit, bitOffset: 0, bitWidth: 15, access: read-write}
+      RUN1_RNG: {description: Run Length 1 Range, bitOffset: 16, bitWidth: 15, access: read-write}
+  SCR2C:
+    description: Statistical Check Run Length 2 Count Register
+    alternateGroup: SCR2C
+    addressOffset: 0x28
+    access: read-only
+    resetValue: 0x0
+    resetMask: 0xffffffff
+    fields:
+      R2_0_CT: {description: "Runs of Zero, Length 2 Count", bitOffset: 0, bitWidth: 14, access: read-only}
+      R2_1_CT: {description: "Runs of One, Length 2 Count", bitOffset: 16, bitWidth: 14, access: read-only}
+  SCR2L:
+    description: Statistical Check Run Length 2 Limit Register
+    alternateGroup: SCR2L
+    addressOffset: 0x28
+    resetValue: 0x7a00dc
+    resetMask: 0xffffffff
+    fields:
+      RUN2_MAX: {description: Run Length 2 Maximum Limit, bitOffset: 0, bitWidth: 14, access: read-write}
+      RUN2_RNG: {description: Run Length 2 Range, bitOffset: 16, bitWidth: 14, access: read-write}
+  SCR3C:
+    description: Statistical Check Run Length 3 Count Register
+    alternateGroup: SCR3C
+    addressOffset: 0x2c
+    access: read-only
+    resetValue: 0x0
+    resetMask: 0xffffffff
+    fields:
+      R3_0_CT: {description: "Runs of Zeroes, Length 3 Count", bitOffset: 0, bitWidth: 13, access: read-only}
+      R3_1_CT: {description: "Runs of Ones, Length 3 Count", bitOffset: 16, bitWidth: 13, access: read-only}
+  SCR3L:
+    description: Statistical Check Run Length 3 Limit Register
+    alternateGroup: SCR3L
+    addressOffset: 0x2c
+    resetValue: 0x58007d
+    resetMask: 0xffffffff
+    fields:
+      RUN3_MAX: {description: Run Length 3 Maximum Limit, bitOffset: 0, bitWidth: 13, access: read-write}
+      RUN3_RNG: {description: Run Length 3 Range, bitOffset: 16, bitWidth: 13, access: read-write}
+  SCR4C:
+    description: Statistical Check Run Length 4 Count Register
+    alternateGroup: SCR4C
+    addressOffset: 0x30
+    access: read-only
+    resetValue: 0x0
+    resetMask: 0xffffffff
+    fields:
+      R4_0_CT: {description: "Runs of Zero, Length 4 Count", bitOffset: 0, bitWidth: 12, access: read-only}
+      R4_1_CT: {description: "Runs of One, Length 4 Count", bitOffset: 16, bitWidth: 12, access: read-only}
+  SCR4L:
+    description: Statistical Check Run Length 4 Limit Register
+    alternateGroup: SCR4L
+    addressOffset: 0x30
+    resetValue: 0x40004b
+    resetMask: 0xffffffff
+    fields:
+      RUN4_MAX: {description: Run Length 4 Maximum Limit, bitOffset: 0, bitWidth: 12, access: read-write}
+      RUN4_RNG: {description: Run Length 4 Range, bitOffset: 16, bitWidth: 12, access: read-write}
+  SCR5C:
+    description: Statistical Check Run Length 5 Count Register
+    alternateGroup: SCR5C
+    addressOffset: 0x34
+    access: read-only
+    resetValue: 0x0
+    resetMask: 0xffffffff
+    fields:
+      R5_0_CT: {description: "Runs of Zero, Length 5 Count", bitOffset: 0, bitWidth: 11, access: read-only}
+      R5_1_CT: {description: "Runs of One, Length 5 Count", bitOffset: 16, bitWidth: 11, access: read-only}
+  SCR5L:
+    description: Statistical Check Run Length 5 Limit Register
+    alternateGroup: SCR5L
+    addressOffset: 0x34
+    resetValue: 0x2e002f
+    resetMask: 0xffffffff
+    fields:
+      RUN5_MAX: {description: Run Length 5 Maximum Limit, bitOffset: 0, bitWidth: 11, access: read-write}
+      RUN5_RNG: {description: Run Length 5 Range, bitOffset: 16, bitWidth: 11, access: read-write}
+  SCR6PC:
+    description: "Statistical Check Run Length 6+ Count Register"
+    alternateGroup: SCR6PC
+    addressOffset: 0x38
+    access: read-only
+    resetValue: 0x0
+    resetMask: 0xffffffff
+    fields:
+      R6P_0_CT: {description: "Runs of Zero, Length 6+ Count", bitOffset: 0, bitWidth: 11, access: read-only}
+      R6P_1_CT: {description: "Runs of One, Length 6+ Count", bitOffset: 16, bitWidth: 11, access: read-only}
+  SCR6PL:
+    description: "Statistical Check Run Length 6+ Limit Register"
+    alternateGroup: SCR6PL
+    addressOffset: 0x38
+    resetValue: 0x2e002f
+    resetMask: 0xffffffff
+    fields:
+      RUN6P_MAX: {description: "Run Length 6+ Maximum Limit", bitOffset: 0, bitWidth: 11, access: read-write}
+      RUN6P_RNG: {description: "Run Length 6+ Range", bitOffset: 16, bitWidth: 11, access: read-write}
+  STATUS:
+    description: Status Register
+    addressOffset: 0x3c
+    access: read-only
+    resetValue: 0x0
+    resetMask: 0xffffffff
+    fields:
+      TF1BR0: {description: "Test Fail, 1-Bit Run, Sampling 0s. If TF1BR0=1, the 1-Bit Run, Sampling 0s Test has failed.", bitOffset: 0, bitWidth: 1, access: read-only}
+      TF1BR1: {description: "Test Fail, 1-Bit Run, Sampling 1s. If TF1BR1=1, the 1-Bit Run, Sampling 1s Test has failed.", bitOffset: 1, bitWidth: 1, access: read-only}
+      TF2BR0: {description: "Test Fail, 2-Bit Run, Sampling 0s. If TF2BR0=1, the 2-Bit Run, Sampling 0s Test has failed.", bitOffset: 2, bitWidth: 1, access: read-only}
+      TF2BR1: {description: "Test Fail, 2-Bit Run, Sampling 1s. If TF2BR1=1, the 2-Bit Run, Sampling 1s Test has failed.", bitOffset: 3, bitWidth: 1, access: read-only}
+      TF3BR0: {description: "Test Fail, 3-Bit Run, Sampling 0s. If TF3BR0=1, the 3-Bit Run, Sampling 0s Test has failed.", bitOffset: 4, bitWidth: 1, access: read-only}
+      TF3BR1: {description: "Test Fail, 3-Bit Run, Sampling 1s. If TF3BR1=1, the 3-Bit Run, Sampling 1s Test has failed.", bitOffset: 5, bitWidth: 1, access: read-only}
+      TF4BR0: {description: "Test Fail, 4-Bit Run, Sampling 0s. If TF4BR0=1, the 4-Bit Run, Sampling 0s Test has failed.", bitOffset: 6, bitWidth: 1, access: read-only}
+      TF4BR1: {description: "Test Fail, 4-Bit Run, Sampling 1s. If TF4BR1=1, the 4-Bit Run, Sampling 1s Test has failed.", bitOffset: 7, bitWidth: 1, access: read-only}
+      TF5BR0: {description: "Test Fail, 5-Bit Run, Sampling 0s. If TF5BR0=1, the 5-Bit Run, Sampling 0s Test has failed.", bitOffset: 8, bitWidth: 1, access: read-only}
+      TF5BR1: {description: "Test Fail, 5-Bit Run, Sampling 1s. If TF5BR1=1, the 5-Bit Run, Sampling 1s Test has failed.", bitOffset: 9, bitWidth: 1, access: read-only}
+      TF6PBR0: {description: "Test Fail, 6 Plus Bit Run, Sampling 0s", bitOffset: 10, bitWidth: 1, access: read-only}
+      TF6PBR1: {description: "Test Fail, 6 Plus Bit Run, Sampling 1s", bitOffset: 11, bitWidth: 1, access: read-only}
+      TFSB: {description: "Test Fail, Sparse Bit. If TFSB=1, the Sparse Bit Test has failed.", bitOffset: 12, bitWidth: 1, access: read-only}
+      TFLR: {description: "Test Fail, Long Run. If TFLR=1, the Long Run Test has failed.", bitOffset: 13, bitWidth: 1, access: read-only}
+      TFP: {description: "Test Fail, Poker. If TFP=1, the Poker Test has failed.", bitOffset: 14, bitWidth: 1, access: read-only}
+      TFMB: {description: "Test Fail, Mono Bit. If TFMB=1, the Mono Bit Test has failed.", bitOffset: 15, bitWidth: 1, access: read-only}
+      RETRY_CT: {description: RETRY COUNT, bitOffset: 16, bitWidth: 4, access: read-only}
+  ENT[%s]:
+    dim: 16
+    dimIncrement: 0x4
+    description: Entropy Read Register
+    addressOffset: 0x40
+    access: read-only
+    resetValue: 0x0
+    resetMask: 0xffffffff
+    fields:
+      ENT: {description: Entropy Value, bitOffset: 0, bitWidth: 32, access: read-only}
+  PKRCNT10:
+    description: Statistical Check Poker Count 1 and 0 Register
+    addressOffset: 0x80
+    access: read-only
+    resetValue: 0x0
+    resetMask: 0xffffffff
+    fields:
+      PKR_0_CT: {description: Poker 0h Count, bitOffset: 0, bitWidth: 16, access: read-only}
+      PKR_1_CT: {description: Poker 1h Count, bitOffset: 16, bitWidth: 16, access: read-only}
+  PKRCNT32:
+    description: Statistical Check Poker Count 3 and 2 Register
+    addressOffset: 0x84
+    access: read-only
+    resetValue: 0x0
+    resetMask: 0xffffffff
+    fields:
+      PKR_2_CT: {description: Poker 2h Count, bitOffset: 0, bitWidth: 16, access: read-only}
+      PKR_3_CT: {description: Poker 3h Count, bitOffset: 16, bitWidth: 16, access: read-only}
+  PKRCNT54:
+    description: Statistical Check Poker Count 5 and 4 Register
+    addressOffset: 0x88
+    access: read-only
+    resetValue: 0x0
+    resetMask: 0xffffffff
+    fields:
+      PKR_4_CT: {description: Poker 4h Count, bitOffset: 0, bitWidth: 16, access: read-only}
+      PKR_5_CT: {description: Poker 5h Count, bitOffset: 16, bitWidth: 16, access: read-only}
+  PKRCNT76:
+    description: Statistical Check Poker Count 7 and 6 Register
+    addressOffset: 0x8c
+    access: read-only
+    resetValue: 0x0
+    resetMask: 0xffffffff
+    fields:
+      PKR_6_CT: {description: Poker 6h Count, bitOffset: 0, bitWidth: 16, access: read-only}
+      PKR_7_CT: {description: Poker 7h Count, bitOffset: 16, bitWidth: 16, access: read-only}
+  PKRCNT98:
+    description: Statistical Check Poker Count 9 and 8 Register
+    addressOffset: 0x90
+    access: read-only
+    resetValue: 0x0
+    resetMask: 0xffffffff
+    fields:
+      PKR_8_CT: {description: Poker 8h Count, bitOffset: 0, bitWidth: 16, access: read-only}
+      PKR_9_CT: {description: Poker 9h Count, bitOffset: 16, bitWidth: 16, access: read-only}
+  PKRCNTBA:
+    description: Statistical Check Poker Count B and A Register
+    addressOffset: 0x94
+    access: read-only
+    resetValue: 0x0
+    resetMask: 0xffffffff
+    fields:
+      PKR_A_CT: {description: Poker Ah Count, bitOffset: 0, bitWidth: 16, access: read-only}
+      PKR_B_CT: {description: Poker Bh Count, bitOffset: 16, bitWidth: 16, access: read-only}
+  PKRCNTDC:
+    description: Statistical Check Poker Count D and C Register
+    addressOffset: 0x98
+    access: read-only
+    resetValue: 0x0
+    resetMask: 0xffffffff
+    fields:
+      PKR_C_CT: {description: Poker Ch Count, bitOffset: 0, bitWidth: 16, access: read-only}
+      PKR_D_CT: {description: Poker Dh Count, bitOffset: 16, bitWidth: 16, access: read-only}
+  PKRCNTFE:
+    description: Statistical Check Poker Count F and E Register
+    addressOffset: 0x9c
+    access: read-only
+    resetValue: 0x0
+    resetMask: 0xffffffff
+    fields:
+      PKR_E_CT: {description: Poker Eh Count, bitOffset: 0, bitWidth: 16, access: read-only}
+      PKR_F_CT: {description: Poker Fh Count, bitOffset: 16, bitWidth: 16, access: read-only}
+  SEC_CFG:
+    description: Security Configuration Register
+    addressOffset: 0xa0
+    resetValue: 0x0
+    resetMask: 0xffffffff
+    fields:
+      UNUSED0: {description: This bit is unused. Ignore., bitOffset: 0, bitWidth: 1, access: read-write}
+      NO_PRGM: {description: "If set, the TRNG registers cannot be programmed", bitOffset: 1, bitWidth: 1, access: read-write}
+      UNUSED2: {description: This bit is unused. Ignore., bitOffset: 2, bitWidth: 1, access: read-write}
+  INT_CTRL:
+    description: Interrupt Control Register
+    addressOffset: 0xa4
+    resetValue: 0x7
+    resetMask: 0xffffffff
+    fields:
+      HW_ERR: {description: Bit position that can be cleared if corresponding bit of INT_STATUS register has been asserted., bitOffset: 0, bitWidth: 1, access: read-write}
+      ENT_VAL: {description: Same behavior as bit 0 of this register., bitOffset: 1, bitWidth: 1, access: read-write}
+      FRQ_CT_FAIL: {description: Same behavior as bit 0 of this register., bitOffset: 2, bitWidth: 1, access: read-write}
+  INT_MASK:
+    description: Mask Register
+    addressOffset: 0xa8
+    resetValue: 0x0
+    resetMask: 0xffffffff
+    fields:
+      HW_ERR: {description: Bit position that can be cleared or set to enable the corresponding bit of INT_STATUS to show interupt status, bitOffset: 0, bitWidth: 1, access: read-write}
+      ENT_VAL: {description: Same behavior as bit 0 of this register., bitOffset: 1, bitWidth: 1, access: read-write}
+      FRQ_CT_FAIL: {description: Same behavior as bit 0 of this register., bitOffset: 2, bitWidth: 1, access: read-write}
+  INT_STATUS:
+    description: Interrupt Status Register
+    addressOffset: 0xac
+    access: read-only
+    resetValue: 0x0
+    resetMask: 0xffffffff
+    fields:
+      HW_ERR: {description: "Read: Error status", bitOffset: 0, bitWidth: 1, access: read-only}
+      ENT_VAL: {description: "Read only: Entropy Valid", bitOffset: 1, bitWidth: 1, access: read-only}
+      FRQ_CT_FAIL: {description: "Read only: Frequency Count Fail", bitOffset: 2, bitWidth: 1, access: read-only}
+  VID1:
+    description: Version ID Register (MS)
+    addressOffset: 0xf0
+    access: read-only
+    resetValue: 0x300301
+    resetMask: 0xffffffff
+    fields:
+      MIN_REV: {description: "Shows the IP's Minor revision of the TRNG.", bitOffset: 0, bitWidth: 8, access: read-only}
+      MAJ_REV: {description: "Shows the IP's Major revision of the TRNG.", bitOffset: 8, bitWidth: 8, access: read-only}
+      IP_ID: {description: Shows the IP ID., bitOffset: 16, bitWidth: 16, access: read-only}
+  VID2:
+    description: Version ID Register (LS)
+    addressOffset: 0xf4
+    access: read-only
+    resetValue: 0x0
+    resetMask: 0xffffffff
+    fields:
+      CONFIG_OPT: {description: "Shows the IP's Configuaration options for the TRNG.", bitOffset: 0, bitWidth: 8, access: read-only}
+      ECO_REV: {description: "Shows the IP's ECO revision of the TRNG.", bitOffset: 8, bitWidth: 8, access: read-only}
+      INTG_OPT: {description: Shows the integration options for the TRNG, bitOffset: 16, bitWidth: 8, access: read-only}
+      ERA: {description: Shows the compile options for the TRNG., bitOffset: 24, bitWidth: 8, access: read-only}
+MCTL:
+  SAMP_MODE:
+    SAMP_MODE_VON_BOTH: [0, use Von Neumann data into both Entropy shifter and Statistical Checker]
+    SAMP_MODE_RAW_BOTH: [1, use raw data into both Entropy shifter and Statistical Checker]
+    SAMP_MODE_VON_ENT: [2, use Von Neumann data into Entropy shifter. Use raw data into Statistical Checker]
+    SAMP_MODE_UNDEF: [3, undefined/reserved.]
+  OSC_DIV:
+    OSC_DIV_DIV1: [0, use ring oscillator with no divide]
+    OSC_DIV_DIV2: [1, use ring oscillator divided-by-2]
+    OSC_DIV_DIV4: [2, use ring oscillator divided-by-4]
+    OSC_DIV_DIV8: [3, use ring oscillator divided-by-8]
+SEC_CFG:
+  NO_PRGM:
+    NO_PRGM_OFF: [0, "Programability of registers controlled only by the Miscellaneous Control Register's access mode bit."]
+    NO_PRGM_ON: [1, Overides Miscellaneous Control Register access mode and prevents TRNG register programming.]
+INT_CTRL:
+  HW_ERR:
+    HW_ERR_CLEAR: [0, Corresponding bit of INT_STATUS register cleared.]
+    HW_ERR_ON: [1, Corresponding bit of INT_STATUS register active.]
+  ENT_VAL:
+    ENT_VAL_CLEAR: [0, Same behavior as bit 0 of this register.]
+    ENT_VAL_ON: [1, Same behavior as bit 0 of this register.]
+  FRQ_CT_FAIL:
+    FRQ_CT_FAIL_CLEAR: [0, Same behavior as bit 0 of this register.]
+    FRQ_CT_FAIL_ON: [1, Same behavior as bit 0 of this register.]
+INT_MASK:
+  HW_ERR:
+    HW_ERR_MASKED: [0, Corresponding interrupt of INT_STATUS is masked.]
+    HW_ERR_ACTIVE: [1, Corresponding bit of INT_STATUS is active.]
+  ENT_VAL:
+    ENT_VAL_MASKED: [0, Same behavior as bit 0 of this register.]
+    ENT_VAL_ACTIVE: [1, Same behavior as bit 0 of this register.]
+  FRQ_CT_FAIL:
+    FRQ_CT_FAIL_MASKED: [0, Same behavior as bit 0 of this register.]
+    FRQ_CT_FAIL_ACTIVE: [1, Same behavior as bit 0 of this register.]
+INT_STATUS:
+  HW_ERR:
+    HW_ERR_NO: [0, no error]
+    HW_ERR_YES: [1, error detected.]
+  ENT_VAL:
+    ENT_VAL_INVALID: [0, Busy generation entropy. Any value read is invalid.]
+    ENT_VAL_VALID: [1, TRNG can be stopped and entropy is valid if read.]
+  FRQ_CT_FAIL:
+    FRQ_CT_FAIL_NO_ERR: [0, No hardware nor self test frequency errors.]
+    FRQ_CT_FAIL_ERR: [1, The frequency counter has detected a failure.]
+VID1:
+  MIN_REV:
+    MIN_REV_VAL: [0, Minor revision number for TRNG.]
+  MAJ_REV:
+    MAJ_REV_VAL: [1, Major revision number for TRNG.]
+  IP_ID:
+    IP_ID_VAL: [48, ID for TRNG.]
+VID2:
+  CONFIG_OPT:
+    CONFIG_OPT_VAL: [0, TRNG_CONFIG_OPT for TRNG.]
+  ECO_REV:
+    ECO_REV_VAL: [0, TRNG_ECO_REV for TRNG.]
+  INTG_OPT:
+    INTG_OPT_VAL: [0, INTG_OPT for TRNG.]
+  ERA:
+    ERA_VAL: [0, COMPILE_OPT for TRNG.]

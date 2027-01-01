@@ -1,0 +1,508 @@
+# SPDX-License-Identifier: BSD-3-Clause
+# Made by tools/import_svd.py. Do not edit: corrections go into patches/.
+_add:
+  VERID:
+    description: Version ID Register
+    addressOffset: 0x0
+    access: read-only
+    resetValue: 0x4010003
+    resetMask: 0xffffffff
+    fields:
+      FEATURE: {description: Feature Identification Number, bitOffset: 0, bitWidth: 16, access: read-only}
+      MINOR: {description: Minor Version Number, bitOffset: 16, bitWidth: 8, access: read-only}
+      MAJOR: {description: Major Version Number, bitOffset: 24, bitWidth: 8, access: read-only}
+  PARAM:
+    description: Parameter Register
+    addressOffset: 0x4
+    access: read-only
+    resetValue: 0x202
+    resetMask: 0xffffffff
+    fields:
+      TXFIFO: {description: Transmit FIFO Size, bitOffset: 0, bitWidth: 8, access: read-only}
+      RXFIFO: {description: Receive FIFO Size, bitOffset: 8, bitWidth: 8, access: read-only}
+  GLOBAL:
+    description: LPUART Global Register
+    addressOffset: 0x8
+    resetValue: 0x0
+    resetMask: 0xffffffff
+    fields:
+      RST: {description: Software Reset, bitOffset: 1, bitWidth: 1, access: read-write}
+  PINCFG:
+    description: LPUART Pin Configuration Register
+    addressOffset: 0xc
+    resetValue: 0x0
+    resetMask: 0xffffffff
+    fields:
+      TRGSEL: {description: Trigger Select, bitOffset: 0, bitWidth: 2, access: read-write}
+  BAUD:
+    description: LPUART Baud Rate Register
+    addressOffset: 0x10
+    resetValue: 0xf000004
+    resetMask: 0xffffffff
+    fields:
+      SBR: {description: Baud Rate Modulo Divisor., bitOffset: 0, bitWidth: 13, access: read-write}
+      SBNS: {description: Stop Bit Number Select, bitOffset: 13, bitWidth: 1, access: read-write}
+      RXEDGIE: {description: RX Input Active Edge Interrupt Enable, bitOffset: 14, bitWidth: 1, access: read-write}
+      LBKDIE: {description: LIN Break Detect Interrupt Enable, bitOffset: 15, bitWidth: 1, access: read-write}
+      RESYNCDIS: {description: Resynchronization Disable, bitOffset: 16, bitWidth: 1, access: read-write}
+      BOTHEDGE: {description: Both Edge Sampling, bitOffset: 17, bitWidth: 1, access: read-write}
+      MATCFG: {description: Match Configuration, bitOffset: 18, bitWidth: 2, access: read-write}
+      RDMAE: {description: Receiver Full DMA Enable, bitOffset: 21, bitWidth: 1, access: read-write}
+      TDMAE: {description: Transmitter DMA Enable, bitOffset: 23, bitWidth: 1, access: read-write}
+      OSR: {description: Oversampling Ratio, bitOffset: 24, bitWidth: 5, access: read-write}
+      M10: {description: "10-bit Mode select", bitOffset: 29, bitWidth: 1, access: read-write}
+      MAEN2: {description: Match Address Mode Enable 2, bitOffset: 30, bitWidth: 1, access: read-write}
+      MAEN1: {description: Match Address Mode Enable 1, bitOffset: 31, bitWidth: 1, access: read-write}
+  STAT:
+    description: LPUART Status Register
+    addressOffset: 0x14
+    resetValue: 0xc00000
+    resetMask: 0xffffffff
+    fields:
+      MA2F: {description: Match 2 Flag, bitOffset: 14, bitWidth: 1, access: read-write, modifiedWriteValues: oneToClear}
+      MA1F: {description: Match 1 Flag, bitOffset: 15, bitWidth: 1, access: read-write, modifiedWriteValues: oneToClear}
+      PF: {description: Parity Error Flag, bitOffset: 16, bitWidth: 1, access: read-write, modifiedWriteValues: oneToClear}
+      FE: {description: Framing Error Flag, bitOffset: 17, bitWidth: 1, access: read-write, modifiedWriteValues: oneToClear}
+      NF: {description: Noise Flag, bitOffset: 18, bitWidth: 1, access: read-write, modifiedWriteValues: oneToClear}
+      OR: {description: Receiver Overrun Flag, bitOffset: 19, bitWidth: 1, access: read-write, modifiedWriteValues: oneToClear}
+      IDLE: {description: Idle Line Flag, bitOffset: 20, bitWidth: 1, access: read-write, modifiedWriteValues: oneToClear}
+      RDRF: {description: Receive Data Register Full Flag, bitOffset: 21, bitWidth: 1, access: read-only}
+      TC: {description: Transmission Complete Flag, bitOffset: 22, bitWidth: 1, access: read-only}
+      TDRE: {description: Transmit Data Register Empty Flag, bitOffset: 23, bitWidth: 1, access: read-only}
+      RAF: {description: Receiver Active Flag, bitOffset: 24, bitWidth: 1, access: read-only}
+      LBKDE: {description: LIN Break Detection Enable, bitOffset: 25, bitWidth: 1, access: read-write}
+      BRK13: {description: Break Character Generation Length, bitOffset: 26, bitWidth: 1, access: read-write}
+      RWUID: {description: Receive Wake Up Idle Detect, bitOffset: 27, bitWidth: 1, access: read-write}
+      RXINV: {description: Receive Data Inversion, bitOffset: 28, bitWidth: 1, access: read-write}
+      MSBF: {description: MSB First, bitOffset: 29, bitWidth: 1, access: read-write}
+      RXEDGIF: {description: RXD Pin Active Edge Interrupt Flag, bitOffset: 30, bitWidth: 1, access: read-write, modifiedWriteValues: oneToClear}
+      LBKDIF: {description: LIN Break Detect Interrupt Flag, bitOffset: 31, bitWidth: 1, access: read-write, modifiedWriteValues: oneToClear}
+  CTRL:
+    description: LPUART Control Register
+    addressOffset: 0x18
+    resetValue: 0x0
+    resetMask: 0xffffffff
+    fields:
+      PT: {description: Parity Type, bitOffset: 0, bitWidth: 1, access: read-write}
+      PE: {description: Parity Enable, bitOffset: 1, bitWidth: 1, access: read-write}
+      ILT: {description: Idle Line Type Select, bitOffset: 2, bitWidth: 1, access: read-write}
+      WAKE: {description: Receiver Wakeup Method Select, bitOffset: 3, bitWidth: 1, access: read-write}
+      M: {description: "9-Bit or 8-Bit Mode Select", bitOffset: 4, bitWidth: 1, access: read-write}
+      RSRC: {description: Receiver Source Select, bitOffset: 5, bitWidth: 1, access: read-write}
+      DOZEEN: {description: Doze Enable, bitOffset: 6, bitWidth: 1, access: read-write}
+      LOOPS: {description: Loop Mode Select, bitOffset: 7, bitWidth: 1, access: read-write}
+      IDLECFG: {description: Idle Configuration, bitOffset: 8, bitWidth: 3, access: read-write}
+      M7: {description: "7-Bit Mode Select", bitOffset: 11, bitWidth: 1, access: read-write}
+      MA2IE: {description: Match 2 Interrupt Enable, bitOffset: 14, bitWidth: 1, access: read-write}
+      MA1IE: {description: Match 1 Interrupt Enable, bitOffset: 15, bitWidth: 1, access: read-write}
+      SBK: {description: Send Break, bitOffset: 16, bitWidth: 1, access: read-write}
+      RWU: {description: Receiver Wakeup Control, bitOffset: 17, bitWidth: 1, access: read-write}
+      RE: {description: Receiver Enable, bitOffset: 18, bitWidth: 1, access: read-write}
+      TE: {description: Transmitter Enable, bitOffset: 19, bitWidth: 1, access: read-write}
+      ILIE: {description: Idle Line Interrupt Enable, bitOffset: 20, bitWidth: 1, access: read-write}
+      RIE: {description: Receiver Interrupt Enable, bitOffset: 21, bitWidth: 1, access: read-write}
+      TCIE: {description: Transmission Complete Interrupt Enable for, bitOffset: 22, bitWidth: 1, access: read-write}
+      TIE: {description: Transmit Interrupt Enable, bitOffset: 23, bitWidth: 1, access: read-write}
+      PEIE: {description: Parity Error Interrupt Enable, bitOffset: 24, bitWidth: 1, access: read-write}
+      FEIE: {description: Framing Error Interrupt Enable, bitOffset: 25, bitWidth: 1, access: read-write}
+      NEIE: {description: Noise Error Interrupt Enable, bitOffset: 26, bitWidth: 1, access: read-write}
+      ORIE: {description: Overrun Interrupt Enable, bitOffset: 27, bitWidth: 1, access: read-write}
+      TXINV: {description: Transmit Data Inversion, bitOffset: 28, bitWidth: 1, access: read-write}
+      TXDIR: {description: TXD Pin Direction in Single-Wire Mode, bitOffset: 29, bitWidth: 1, access: read-write}
+      R9T8: {description: "Receive Bit 9 / Transmit Bit 8", bitOffset: 30, bitWidth: 1, access: read-write}
+      R8T9: {description: "Receive Bit 8 / Transmit Bit 9", bitOffset: 31, bitWidth: 1, access: read-write}
+  DATA:
+    description: LPUART Data Register
+    addressOffset: 0x1c
+    resetValue: 0x1000
+    resetMask: 0xffffffff
+    fields:
+      R0T0: {description: R0T0, bitOffset: 0, bitWidth: 1, access: read-write}
+      R1T1: {description: R1T1, bitOffset: 1, bitWidth: 1, access: read-write}
+      R2T2: {description: R2T2, bitOffset: 2, bitWidth: 1, access: read-write}
+      R3T3: {description: R3T3, bitOffset: 3, bitWidth: 1, access: read-write}
+      R4T4: {description: R4T4, bitOffset: 4, bitWidth: 1, access: read-write}
+      R5T5: {description: R5T5, bitOffset: 5, bitWidth: 1, access: read-write}
+      R6T6: {description: R6T6, bitOffset: 6, bitWidth: 1, access: read-write}
+      R7T7: {description: R7T7, bitOffset: 7, bitWidth: 1, access: read-write}
+      R8T8: {description: R8T8, bitOffset: 8, bitWidth: 1, access: read-write}
+      R9T9: {description: R9T9, bitOffset: 9, bitWidth: 1, access: read-write}
+      IDLINE: {description: Idle Line, bitOffset: 11, bitWidth: 1, access: read-only}
+      RXEMPT: {description: Receive Buffer Empty, bitOffset: 12, bitWidth: 1, access: read-only}
+      FRETSC: {description: "Frame Error / Transmit Special Character", bitOffset: 13, bitWidth: 1, access: read-write}
+      PARITYE: {description: Parity Error, bitOffset: 14, bitWidth: 1, access: read-only}
+      NOISY: {description: Noisy Data Received, bitOffset: 15, bitWidth: 1, access: read-only}
+  MATCH:
+    description: LPUART Match Address Register
+    addressOffset: 0x20
+    resetValue: 0x0
+    resetMask: 0xffffffff
+    fields:
+      MA1: {description: Match Address 1, bitOffset: 0, bitWidth: 10, access: read-write}
+      MA2: {description: Match Address 2, bitOffset: 16, bitWidth: 10, access: read-write}
+  MODIR:
+    description: LPUART Modem IrDA Register
+    addressOffset: 0x24
+    resetValue: 0x0
+    resetMask: 0xffffffff
+    fields:
+      TXCTSE: {description: Transmitter clear-to-send enable, bitOffset: 0, bitWidth: 1, access: read-write}
+      TXRTSE: {description: Transmitter request-to-send enable, bitOffset: 1, bitWidth: 1, access: read-write}
+      TXRTSPOL: {description: Transmitter request-to-send polarity, bitOffset: 2, bitWidth: 1, access: read-write}
+      RXRTSE: {description: Receiver request-to-send enable, bitOffset: 3, bitWidth: 1, access: read-write}
+      TXCTSC: {description: Transmit CTS Configuration, bitOffset: 4, bitWidth: 1, access: read-write}
+      TXCTSSRC: {description: Transmit CTS Source, bitOffset: 5, bitWidth: 1, access: read-write}
+      RTSWATER: {description: Receive RTS Configuration, bitOffset: 8, bitWidth: 2, access: read-write}
+      TNP: {description: Transmitter narrow pulse, bitOffset: 16, bitWidth: 2, access: read-write}
+      IREN: {description: Infrared enable, bitOffset: 18, bitWidth: 1, access: read-write}
+  FIFO:
+    description: LPUART FIFO Register
+    addressOffset: 0x28
+    resetValue: 0xc00011
+    resetMask: 0xffffffff
+    fields:
+      RXFIFOSIZE: {description: Receive FIFO Buffer Depth, bitOffset: 0, bitWidth: 3, access: read-only}
+      RXFE: {description: Receive FIFO Enable, bitOffset: 3, bitWidth: 1, access: read-write}
+      TXFIFOSIZE: {description: Transmit FIFO Buffer Depth, bitOffset: 4, bitWidth: 3, access: read-only}
+      TXFE: {description: Transmit FIFO Enable, bitOffset: 7, bitWidth: 1, access: read-write}
+      RXUFE: {description: Receive FIFO Underflow Interrupt Enable, bitOffset: 8, bitWidth: 1, access: read-write}
+      TXOFE: {description: Transmit FIFO Overflow Interrupt Enable, bitOffset: 9, bitWidth: 1, access: read-write}
+      RXIDEN: {description: Receiver Idle Empty Enable, bitOffset: 10, bitWidth: 3, access: read-write}
+      RXFLUSH: {description: Receive FIFO Flush, bitOffset: 14, bitWidth: 1, access: read-write}
+      TXFLUSH: {description: Transmit FIFO Flush, bitOffset: 15, bitWidth: 1, access: read-write}
+      RXUF: {description: Receiver FIFO Underflow Flag, bitOffset: 16, bitWidth: 1, access: read-write, modifiedWriteValues: oneToClear}
+      TXOF: {description: Transmitter FIFO Overflow Flag, bitOffset: 17, bitWidth: 1, access: read-write, modifiedWriteValues: oneToClear}
+      RXEMPT: {description: Receive FIFO/Buffer Empty, bitOffset: 22, bitWidth: 1, access: read-only}
+      TXEMPT: {description: Transmit FIFO/Buffer Empty, bitOffset: 23, bitWidth: 1, access: read-only}
+  WATER:
+    description: LPUART Watermark Register
+    addressOffset: 0x2c
+    resetValue: 0x0
+    resetMask: 0xffffffff
+    fields:
+      TXWATER: {description: Transmit Watermark, bitOffset: 0, bitWidth: 2, access: read-write}
+      TXCOUNT: {description: Transmit Counter, bitOffset: 8, bitWidth: 3, access: read-only}
+      RXWATER: {description: Receive Watermark, bitOffset: 16, bitWidth: 2, access: read-write}
+      RXCOUNT: {description: Receive Counter, bitOffset: 24, bitWidth: 3, access: read-only}
+VERID:
+  FEATURE:
+    STANDARD: [1, Standard feature set.]
+    MODEM: [3, Standard feature set with MODEM/IrDA support.]
+GLOBAL:
+  RST:
+    NO_EFFECT: [0, Module is not reset.]
+    RESET: [1, Module is reset.]
+PINCFG:
+  TRGSEL:
+    DISABLED: [0, Input trigger is disabled.]
+    TRG_RXD: [1, Input trigger is used instead of RXD pin input.]
+    TRG_CTS: [2, Input trigger is used instead of CTS_B pin input.]
+    TRG_TXD: [3, Input trigger is used to modulate the TXD pin output. The TXD pin output (after TXINV configuration) is internally ANDed with the input trigger.]
+BAUD:
+  SBNS:
+    ONE: [0, One stop bit.]
+    TWO: [1, Two stop bits.]
+  RXEDGIE:
+    DISABLE: [0, "Hardware interrupts from STAT[RXEDGIF] are disabled."]
+    ENABLE: [1, "Hardware interrupt is requested when STAT[RXEDGIF] flag is 1."]
+  LBKDIE:
+    DISABLE: [0, "Hardware interrupts from STAT[LBKDIF] flag are disabled (use polling)."]
+    ENABLE: [1, "Hardware interrupt is requested when STAT[LBKDIF] flag is 1."]
+  RESYNCDIS:
+    RESYNC: [0, Resynchronization during received data word is supported.]
+    NO_RESYNC: [1, Resynchronization during received data word is disabled.]
+  BOTHEDGE:
+    DISABLED: [0, Receiver samples input data using the rising edge of the baud rate clock.]
+    ENABLED: [1, Receiver samples input data using the rising and falling edge of the baud rate clock.]
+  MATCFG:
+    ADDR_MATCH: [0, Address Match Wakeup]
+    IDLE_MATCH: [1, Idle Match Wakeup]
+    ONOFF_MATCH: [2, Match On and Match Off]
+    RWU_MATCH: [3, Enables RWU on Data Match and Match On/Off for transmitter CTS input]
+  RDMAE:
+    DISABLED: [0, DMA request disabled.]
+    ENABLED: [1, DMA request enabled.]
+  TDMAE:
+    DISABLED: [0, DMA request disabled.]
+    ENABLED: [1, DMA request enabled.]
+  OSR:
+    DEFAULT: [0, Writing 0 to this field results in an oversampling ratio of 16]
+    OSR_4: [3, "Oversampling ratio of 4, requires BOTHEDGE to be set."]
+    OSR_5: [4, "Oversampling ratio of 5, requires BOTHEDGE to be set."]
+    OSR_6: [5, "Oversampling ratio of 6, requires BOTHEDGE to be set."]
+    OSR_7: [6, "Oversampling ratio of 7, requires BOTHEDGE to be set."]
+    OSR_8: [7, Oversampling ratio of 8.]
+    OSR_9: [8, Oversampling ratio of 9.]
+    OSR_10: [9, Oversampling ratio of 10.]
+    OSR_11: [10, Oversampling ratio of 11.]
+    OSR_12: [11, Oversampling ratio of 12.]
+    OSR_13: [12, Oversampling ratio of 13.]
+    OSR_14: [13, Oversampling ratio of 14.]
+    OSR_15: [14, Oversampling ratio of 15.]
+    OSR_16: [15, Oversampling ratio of 16.]
+    OSR_17: [16, Oversampling ratio of 17.]
+    OSR_18: [17, Oversampling ratio of 18.]
+    OSR_19: [18, Oversampling ratio of 19.]
+    OSR_20: [19, Oversampling ratio of 20.]
+    OSR_21: [20, Oversampling ratio of 21.]
+    OSR_22: [21, Oversampling ratio of 22.]
+    OSR_23: [22, Oversampling ratio of 23.]
+    OSR_24: [23, Oversampling ratio of 24.]
+    OSR_25: [24, Oversampling ratio of 25.]
+    OSR_26: [25, Oversampling ratio of 26.]
+    OSR_27: [26, Oversampling ratio of 27.]
+    OSR_28: [27, Oversampling ratio of 28.]
+    OSR_29: [28, Oversampling ratio of 29.]
+    OSR_30: [29, Oversampling ratio of 30.]
+    OSR_31: [30, Oversampling ratio of 31.]
+    OSR_32: [31, Oversampling ratio of 32.]
+  M10:
+    DISABLED: [0, Receiver and transmitter use 7-bit to 9-bit data characters.]
+    ENABLED: [1, Receiver and transmitter use 10-bit data characters.]
+  MAEN2:
+    DISABLED: [0, Normal operation.]
+    ENABLED: [1, "Enables automatic address matching or data matching mode for MATCH[MA2]."]
+  MAEN1:
+    DISABLED: [0, Normal operation.]
+    ENABLED: [1, "Enables automatic address matching or data matching mode for MATCH[MA1]."]
+STAT:
+  MA2F:
+    NOMATCH: [0, Received data is not equal to MA2]
+    MATCH: [1, Received data is equal to MA2]
+  MA1F:
+    NOMATCH: [0, Received data is not equal to MA1]
+    MATCH: [1, Received data is equal to MA1]
+  PF:
+    NOPARITY: [0, No parity error.]
+    PARITY: [1, Parity error.]
+  FE:
+    NOERROR: [0, No framing error detected. This does not guarantee the framing is correct.]
+    ERROR: [1, Framing error.]
+  NF:
+    NONOISE: [0, No noise detected.]
+    NOISE: [1, Noise detected in the received character in the DATA register.]
+  OR:
+    NO_OVERRUN: [0, No overrun.]
+    OVERRUN: [1, Receive overrun (new LPUART data lost).]
+  IDLE:
+    NOIDLE: [0, No idle line detected.]
+    IDLE: [1, Idle line is detected.]
+  RDRF:
+    NO_RXDATA: [0, Receive FIFO level is less than watermark.]
+    RXDATA: [1, Receive FIFO level is equal or greater than watermark.]
+  TC:
+    ACTIVE: [0, "Transmitter active (sending data, a preamble, or a break)."]
+    COMPLETE: [1, Transmitter idle (transmission activity complete).]
+  TDRE:
+    TXDATA: [0, Transmit FIFO level is greater than watermark.]
+    NO_TXDATA: [1, Transmit FIFO level is equal or less than watermark.]
+  RAF:
+    IDLE: [0, LPUART receiver idle waiting for a start bit.]
+    ACTIVE: [1, LPUART receiver active (RXD input not idle).]
+  LBKDE:
+    DISABLED: [0, "LIN break detect is disabled, normal break character can be detected."]
+    ENABLED: [1, "LIN break detect is enabled. LIN break character is detected at length of 11 bit times (if M = 0) or 12 (if M = 1) or 13 (M10 = 1)."]
+  BRK13:
+    SHORT: [0, Break character is transmitted with length of 9 to 13 bit times.]
+    LONG: [1, Break character is transmitted with length of 12 to 15 bit times.]
+  RWUID:
+    IDLE_NOTSET: [0, "During receive standby state (RWU = 1), the IDLE bit does not get set upon detection of an idle character. During address match wakeup, the IDLE bit does not set when an address does not match."]
+    IDLE_SET: [1, "During receive standby state (RWU = 1), the IDLE bit gets set upon detection of an idle character. During address match wakeup, the IDLE bit does set when an address does not match."]
+  RXINV:
+    NOT_INVERTED: [0, Receive data not inverted.]
+    INVERTED: [1, Receive data inverted.]
+  MSBF:
+    LSB_FIRST: [0, "LSB (bit0) is the first bit that is transmitted following the start bit. Further, the first bit received after the start bit is identified as bit0."]
+    MSB_FIRST: [1, "MSB (identified as bit9, bit8, bit7 or bit6) is the first bit that is transmitted following the start bit depending on the setting of CTRL[M], CTRL[PE] and BAUD[M10]. ."]
+  RXEDGIF:
+    NO_EDGE: [0, No active edge on the receive pin has occurred.]
+    EDGE: [1, An active edge on the receive pin has occurred.]
+  LBKDIF:
+    NOT_DETECTED: [0, No LIN break character has been detected.]
+    DETECTED: [1, LIN break character has been detected.]
+CTRL:
+  PT:
+    EVEN: [0, Even parity.]
+    ODD: [1, Odd parity.]
+  PE:
+    DISABLED: [0, No hardware parity generation or checking.]
+    ENABLED: [1, Parity enabled.]
+  ILT:
+    FROM_START: [0, Idle character bit count starts after start bit.]
+    FROM_STOP: [1, Idle character bit count starts after stop bit.]
+  WAKE:
+    IDLE: [0, Configures RWU for idle-line wakeup.]
+    MARK: [1, Configures RWU with address-mark wakeup.]
+  M:
+    DATA8: [0, Receiver and transmitter use 8-bit data characters.]
+    DATA9: [1, Receiver and transmitter use 9-bit data characters.]
+  RSRC:
+    NO_EFFECT: [0, "Provided LOOPS is set, RSRC is cleared, selects internal loop back mode and the LPUART does not use the RXD pin."]
+    ONEWIRE: [1, Single-wire LPUART mode where the TXD pin is connected to the transmitter output and receiver input.]
+  DOZEEN:
+    ENABLED: [0, LPUART is enabled in Doze mode.]
+    DISABLED: [1, "LPUART is disabled in Doze mode ."]
+  LOOPS:
+    NOFFECT: [0, "Normal operation - RXD and TXD use separate pins."]
+    LOOPBACK: [1, Loop mode or single-wire mode where transmitter outputs are internally connected to receiver input (see RSRC bit).]
+  IDLECFG:
+    IDLE_1: [0, "1 idle character"]
+    IDLE_2: [1, "2 idle characters"]
+    IDLE_4: [2, "4 idle characters"]
+    IDLE_8: [3, "8 idle characters"]
+    IDLE_16: [4, "16 idle characters"]
+    IDLE_32: [5, "32 idle characters"]
+    IDLE_64: [6, "64 idle characters"]
+    IDLE_128: [7, "128 idle characters"]
+  M7:
+    NO_EFFECT: [0, Receiver and transmitter use 8-bit to 10-bit data characters.]
+    DATA7: [1, Receiver and transmitter use 7-bit data characters.]
+  MA2IE:
+    DISABLED: [0, MA2F interrupt disabled]
+    ENABLED: [1, MA2F interrupt enabled]
+  MA1IE:
+    DISABLED: [0, MA1F interrupt disabled]
+    ENABLED: [1, MA1F interrupt enabled]
+  SBK:
+    NO_EFFECT: [0, Normal transmitter operation.]
+    TX_BREAK: [1, Queue break character(s) to be sent.]
+  RWU:
+    NO_EFFECT: [0, Normal receiver operation.]
+    RX_WAKEUP: [1, LPUART receiver in standby waiting for wakeup condition.]
+  RE:
+    DISABLED: [0, Receiver disabled.]
+    ENABLED: [1, Receiver enabled.]
+  TE:
+    DISABLED: [0, Transmitter disabled.]
+    ENABLED: [1, Transmitter enabled.]
+  ILIE:
+    DISABLED: [0, "Hardware interrupts from IDLE disabled; use polling."]
+    ENABLED: [1, Hardware interrupt is requested when IDLE flag is 1.]
+  RIE:
+    DISABLED: [0, Hardware interrupts from RDRF disabled.]
+    ENABLED: [1, Hardware interrupt is requested when RDRF flag is 1.]
+  TCIE:
+    DISABLED: [0, Hardware interrupts from TC disabled.]
+    ENABLED: [1, Hardware interrupt is requested when TC flag is 1.]
+  TIE:
+    DISABLED: [0, Hardware interrupts from TDRE disabled.]
+    ENABLED: [1, Hardware interrupt is requested when TDRE flag is 1.]
+  PEIE:
+    DISABLED: [0, "PF interrupts disabled; use polling)."]
+    ENABLED: [1, Hardware interrupt is requested when PF is set.]
+  FEIE:
+    DISABLED: [0, "FE interrupts disabled; use polling."]
+    ENABLED: [1, Hardware interrupt is requested when FE is set.]
+  NEIE:
+    DISABLED: [0, "NF interrupts disabled; use polling."]
+    ENABLED: [1, Hardware interrupt is requested when NF is set.]
+  ORIE:
+    DISABLED: [0, "OR interrupts disabled; use polling."]
+    ENABLED: [1, Hardware interrupt is requested when OR is set.]
+  TXINV:
+    NOT_INVERTED: [0, Transmit data not inverted.]
+    INVERTED: [1, Transmit data inverted.]
+  TXDIR:
+    TX_INPUT: [0, TXD pin is an input in single-wire mode.]
+    TX_OUTPUT: [1, TXD pin is an output in single-wire mode.]
+DATA:
+  IDLINE:
+    NO_IDLE: [0, Receiver was not idle before receiving this character.]
+    IDLE: [1, Receiver was idle before receiving this character.]
+  RXEMPT:
+    NOT_EMPTY: [0, Receive buffer contains valid data.]
+    EMPTY: [1, "Receive buffer is empty, data returned on read is not valid."]
+  FRETSC:
+    NO_ERROR: [0, "The dataword is received without a frame error on read, or transmit a normal character on write."]
+    ERROR: [1, "The dataword is received with a frame error, or transmit an idle or break character on transmit."]
+  PARITYE:
+    NO_PARITY: [0, The dataword is received without a parity error.]
+    PARITY: [1, The dataword is received with a parity error.]
+  NOISY:
+    NO_NOISE: [0, The dataword is received without noise.]
+    NOISE: [1, The data is received with noise.]
+MODIR:
+  TXCTSE:
+    DISABLED: [0, CTS has no effect on the transmitter.]
+    ENABLED: [1, "Enables clear-to-send operation. The transmitter checks the state of CTS each time it is ready to send a character. If CTS is asserted, the character is sent. If CTS is deasserted, the signal TXD remains in the mark state and transmission is delayed until CTS is asserted. Changes in CTS as a character is being sent do not affect its transmission."]
+  TXRTSE:
+    DISABLED: [0, The transmitter has no effect on RTS.]
+    ENABLED: [1, "When a character is placed into an empty transmit shift register, RTS asserts one bit time before the start bit is transmitted. RTS deasserts one bit time after all characters in the transmitter FIFO and shift register are completely sent, including the last stop bit."]
+  TXRTSPOL:
+    LOW: [0, Transmitter RTS is active low.]
+    HIGH: [1, Transmitter RTS is active high.]
+  RXRTSE:
+    DISABLED: [0, The receiver has no effect on RTS.]
+    ENABLED: [1, RTS is deasserted if the receiver data register is full or a start bit has been detected that would cause the receiver data register to become full. RTS is asserted if the receiver data register is not full and has not detected a start bit that would cause the receiver data register to become full.]
+  TXCTSC:
+    START: [0, CTS input is sampled at the start of each character.]
+    IDLE: [1, CTS input is sampled when the transmitter is idle.]
+  TXCTSSRC:
+    CTS: [0, CTS input is the CTS_B pin.]
+    MATCH: [1, CTS input is an internal connection to the receiver address match result.]
+  TNP:
+    ONE_SAMPLE: [0, "1/OSR."]
+    TWO_SAMPLE: [1, "2/OSR."]
+    THREE_SAMPLE: [2, "3/OSR."]
+    FOUR_SAMPLE: [3, "4/OSR."]
+  IREN:
+    DISABLED: [0, IR disabled.]
+    ENABLED: [1, IR enabled.]
+FIFO:
+  RXFIFOSIZE:
+    FIFO_1: [0, "Receive FIFO/Buffer depth = 1 dataword."]
+    FIFO_4: [1, "Receive FIFO/Buffer depth = 4 datawords."]
+    FIFO_8: [2, "Receive FIFO/Buffer depth = 8 datawords."]
+    FIFO_16: [3, "Receive FIFO/Buffer depth = 16 datawords."]
+    FIFO_32: [4, "Receive FIFO/Buffer depth = 32 datawords."]
+    FIFO_64: [5, "Receive FIFO/Buffer depth = 64 datawords."]
+    FIFO_128: [6, "Receive FIFO/Buffer depth = 128 datawords."]
+    FIFO_256: [7, "Receive FIFO/Buffer depth = 256 datawords."]
+  RXFE:
+    DISABLED: [0, Receive FIFO is not enabled. Buffer depth is 1.]
+    ENABLED: [1, Receive FIFO is enabled. Buffer depth is indicted by RXFIFOSIZE.]
+  TXFIFOSIZE:
+    FIFO_1: [0, "Transmit FIFO/Buffer depth = 1 dataword."]
+    FIFO_4: [1, "Transmit FIFO/Buffer depth = 4 datawords."]
+    FIFO_8: [2, "Transmit FIFO/Buffer depth = 8 datawords."]
+    FIFO_16: [3, "Transmit FIFO/Buffer depth = 16 datawords."]
+    FIFO_32: [4, "Transmit FIFO/Buffer depth = 32 datawords."]
+    FIFO_64: [5, "Transmit FIFO/Buffer depth = 64 datawords."]
+    FIFO_128: [6, "Transmit FIFO/Buffer depth = 128 datawords."]
+    FIFO_256: [7, "Transmit FIFO/Buffer depth = 256 datawords"]
+  TXFE:
+    DISABLED: [0, Transmit FIFO is not enabled. Buffer depth is 1.]
+    ENABLED: [1, Transmit FIFO is enabled. Buffer depth is indicated by TXFIFOSIZE.]
+  RXUFE:
+    DISABLED: [0, RXUF flag does not generate an interrupt to the host.]
+    ENABLED: [1, RXUF flag generates an interrupt to the host.]
+  TXOFE:
+    DISABLED: [0, TXOF flag does not generate an interrupt to the host.]
+    ENABLED: [1, TXOF flag generates an interrupt to the host.]
+  RXIDEN:
+    DISABLED: [0, Disable RDRF assertion due to partially filled FIFO when receiver is idle.]
+    IDLE_1: [1, Enable RDRF assertion due to partially filled FIFO when receiver is idle for 1 character.]
+    IDLE_2: [2, Enable RDRF assertion due to partially filled FIFO when receiver is idle for 2 characters.]
+    IDLE_4: [3, Enable RDRF assertion due to partially filled FIFO when receiver is idle for 4 characters.]
+    IDLE_8: [4, Enable RDRF assertion due to partially filled FIFO when receiver is idle for 8 characters.]
+    IDLE_16: [5, Enable RDRF assertion due to partially filled FIFO when receiver is idle for 16 characters.]
+    IDLE_32: [6, Enable RDRF assertion due to partially filled FIFO when receiver is idle for 32 characters.]
+    IDLE_64: [7, Enable RDRF assertion due to partially filled FIFO when receiver is idle for 64 characters.]
+  RXFLUSH:
+    NO_EFFECT: [0, No flush operation occurs.]
+    RXFIFO_RST: [1, All data in the receive FIFO/buffer is cleared out.]
+  TXFLUSH:
+    NO_EFFECT: [0, No flush operation occurs.]
+    TXFIFO_RST: [1, All data in the transmit FIFO is cleared out.]
+  RXUF:
+    NO_UNDERFLOW: [0, No receive FIFO underflow has occurred since the last time the flag was cleared.]
+    UNDERFLOW: [1, At least one receive FIFO underflow has occurred since the last time the flag was cleared.]
+  TXOF:
+    NO_OVERFLOW: [0, No transmit FIFO overflow has occurred since the last time the flag was cleared.]
+    OVERFLOW: [1, At least one transmit FIFO overflow has occurred since the last time the flag was cleared.]
+  RXEMPT:
+    NOT_EMPTY: [0, Receive buffer is not empty.]
+    EMPTY: [1, Receive buffer is empty.]
+  TXEMPT:
+    NOT_EMPTY: [0, Transmit buffer is not empty.]
+    EMPTY: [1, Transmit buffer is empty.]

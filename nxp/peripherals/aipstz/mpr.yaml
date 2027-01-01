@@ -1,0 +1,273 @@
+# SPDX-License-Identifier: BSD-3-Clause
+# Made by tools/import_svd.py. Do not edit: corrections go into patches/.
+_add:
+  MPR:
+    description: Master Priviledge Registers
+    addressOffset: 0x0
+    resetValue: 0x77000000
+    resetMask: 0xffffffff
+    fields:
+      MPROT3: {description: "Master 3 Priviledge, Buffer, Read, Write Control.", bitOffset: 16, bitWidth: 4, access: read-write}
+      MPROT2: {description: "Master 2 Priviledge, Buffer, Read, Write Control", bitOffset: 20, bitWidth: 4, access: read-write}
+      MPROT1: {description: "Master 1 Priviledge, Buffer, Read, Write Control", bitOffset: 24, bitWidth: 4, access: read-write}
+      MPROT0: {description: "Master 0 Priviledge, Buffer, Read, Write Control", bitOffset: 28, bitWidth: 4, access: read-write}
+  OPACR:
+    description: Off-Platform Peripheral Access Control Registers
+    addressOffset: 0x40
+    resetValue: 0x44444444
+    resetMask: 0xffffffff
+    fields:
+      OPAC7: {description: Off-platform Peripheral Access Control 7, bitOffset: 0, bitWidth: 4, access: read-write}
+      OPAC6: {description: Off-platform Peripheral Access Control 6, bitOffset: 4, bitWidth: 4, access: read-write}
+      OPAC5: {description: Off-platform Peripheral Access Control 5, bitOffset: 8, bitWidth: 4, access: read-write}
+      OPAC4: {description: Off-platform Peripheral Access Control 4, bitOffset: 12, bitWidth: 4, access: read-write}
+      OPAC3: {description: Off-platform Peripheral Access Control 3, bitOffset: 16, bitWidth: 4, access: read-write}
+      OPAC2: {description: Off-platform Peripheral Access Control 2, bitOffset: 20, bitWidth: 4, access: read-write}
+      OPAC1: {description: Off-platform Peripheral Access Control 1, bitOffset: 24, bitWidth: 4, access: read-write}
+      OPAC0: {description: Off-platform Peripheral Access Control 0, bitOffset: 28, bitWidth: 4, access: read-write}
+  OPACR1:
+    description: Off-Platform Peripheral Access Control Registers
+    addressOffset: 0x44
+    resetValue: 0x44444444
+    resetMask: 0xffffffff
+    fields:
+      OPAC15: {description: Off-platform Peripheral Access Control 15, bitOffset: 0, bitWidth: 4, access: read-write}
+      OPAC14: {description: Off-platform Peripheral Access Control 14, bitOffset: 4, bitWidth: 4, access: read-write}
+      OPAC13: {description: Off-platform Peripheral Access Control 13, bitOffset: 8, bitWidth: 4, access: read-write}
+      OPAC12: {description: Off-platform Peripheral Access Control 12, bitOffset: 12, bitWidth: 4, access: read-write}
+      OPAC11: {description: Off-platform Peripheral Access Control 11, bitOffset: 16, bitWidth: 4, access: read-write}
+      OPAC10: {description: Off-platform Peripheral Access Control 10, bitOffset: 20, bitWidth: 4, access: read-write}
+      OPAC9: {description: Off-platform Peripheral Access Control 9, bitOffset: 24, bitWidth: 4, access: read-write}
+      OPAC8: {description: Off-platform Peripheral Access Control 8, bitOffset: 28, bitWidth: 4, access: read-write}
+  OPACR2:
+    description: Off-Platform Peripheral Access Control Registers
+    addressOffset: 0x48
+    resetValue: 0x44444444
+    resetMask: 0xffffffff
+    fields:
+      OPAC23: {description: Off-platform Peripheral Access Control 23, bitOffset: 0, bitWidth: 4, access: read-write}
+      OPAC22: {description: Off-platform Peripheral Access Control 22, bitOffset: 4, bitWidth: 4, access: read-write}
+      OPAC21: {description: Off-platform Peripheral Access Control 21, bitOffset: 8, bitWidth: 4, access: read-write}
+      OPAC20: {description: Off-platform Peripheral Access Control 20, bitOffset: 12, bitWidth: 4, access: read-write}
+      OPAC19: {description: Off-platform Peripheral Access Control 19, bitOffset: 16, bitWidth: 4, access: read-write}
+      OPAC18: {description: Off-platform Peripheral Access Control 18, bitOffset: 20, bitWidth: 4, access: read-write}
+      OPAC17: {description: Off-platform Peripheral Access Control 17, bitOffset: 24, bitWidth: 4, access: read-write}
+      OPAC16: {description: Off-platform Peripheral Access Control 16, bitOffset: 28, bitWidth: 4, access: read-write}
+  OPACR3:
+    description: Off-Platform Peripheral Access Control Registers
+    addressOffset: 0x4c
+    resetValue: 0x44444444
+    resetMask: 0xffffffff
+    fields:
+      OPAC31: {description: Off-platform Peripheral Access Control 31, bitOffset: 0, bitWidth: 4, access: read-write}
+      OPAC30: {description: Off-platform Peripheral Access Control 30, bitOffset: 4, bitWidth: 4, access: read-write}
+      OPAC29: {description: Off-platform Peripheral Access Control 29, bitOffset: 8, bitWidth: 4, access: read-write}
+      OPAC28: {description: Off-platform Peripheral Access Control 28, bitOffset: 12, bitWidth: 4, access: read-write}
+      OPAC27: {description: Off-platform Peripheral Access Control 27, bitOffset: 16, bitWidth: 4, access: read-write}
+      OPAC26: {description: Off-platform Peripheral Access Control 26, bitOffset: 20, bitWidth: 4, access: read-write}
+      OPAC25: {description: Off-platform Peripheral Access Control 25, bitOffset: 24, bitWidth: 4, access: read-write}
+      OPAC24: {description: Off-platform Peripheral Access Control 24, bitOffset: 28, bitWidth: 4, access: read-write}
+  OPACR4:
+    description: Off-Platform Peripheral Access Control Registers
+    addressOffset: 0x50
+    resetValue: 0x44444444
+    resetMask: 0xffffffff
+    fields:
+      OPAC33: {description: Off-platform Peripheral Access Control 33, bitOffset: 24, bitWidth: 4, access: read-write}
+      OPAC32: {description: Off-platform Peripheral Access Control 32, bitOffset: 28, bitWidth: 4, access: read-write}
+MPR:
+  MPROT3:
+    MPL1: [1, "Accesses from this master are not forced to user-mode. The hprot[1] access attribute is used directly to determine ips_supervisor_access."]
+    MTW1: [2, This master is trusted for write accesses.]
+    MTR1: [4, This master is trusted for read accesses.]
+    MBW1: [8, Write accesses from this master are allowed to be buffered]
+  MPROT2:
+    MPL1: [1, "Accesses from this master are not forced to user-mode. The hprot[1] access attribute is used directly to determine ips_supervisor_access."]
+    MTW1: [2, This master is trusted for write accesses.]
+    MTR1: [4, This master is trusted for read accesses.]
+    MBW1: [8, Write accesses from this master are allowed to be buffered]
+  MPROT1:
+    MPL1: [1, "Accesses from this master are not forced to user-mode. The hprot[1] access attribute is used directly to determine ips_supervisor_access."]
+    MTW1: [2, This master is trusted for write accesses.]
+    MTR1: [4, This master is trusted for read accesses.]
+    MBW1: [8, Write accesses from this master are allowed to be buffered]
+  MPROT0:
+    MPL1: [1, "Accesses from this master are not forced to user-mode. The hprot[1] access attribute is used directly to determine ips_supervisor_access."]
+    MTW1: [2, This master is trusted for write accesses.]
+    MTR1: [4, This master is trusted for read accesses.]
+    MBW1: [8, Write accesses from this master are allowed to be buffered]
+OPACR:
+  OPAC7:
+    TP1: [1, "Accesses from an untrusted master are not allowed. If an access is attempted by an untrusted master, the access is terminated with an error response and no peripheral access is initiated on the IPS bus."]
+    WP1: [2, "This peripheral is write protected. If a write access is attempted, the access is terminated with an error response and no peripheral access is initiated on the IPS bus."]
+    SP1: [4, "This peripheral requires supervisor privilege level for accesses. The master privilege level must indicate supervisor via the hprot[1] access attribute, and the MPROTx[MPL] control bit for the master must be set. If not, the access is terminated with an error response and no peripheral access is initiated on the IPS bus."]
+    BW1: [8, Write accesses to this peripheral are allowed to be buffered by the AIPSTZ.]
+  OPAC6:
+    TP1: [1, "Accesses from an untrusted master are not allowed. If an access is attempted by an untrusted master, the access is terminated with an error response and no peripheral access is initiated on the IPS bus."]
+    WP1: [2, "This peripheral is write protected. If a write access is attempted, the access is terminated with an error response and no peripheral access is initiated on the IPS bus."]
+    SP1: [4, "This peripheral requires supervisor privilege level for accesses. The master privilege level must indicate supervisor via the hprot[1] access attribute, and the MPROTx[MPL] control bit for the master must be set. If not, the access is terminated with an error response and no peripheral access is initiated on the IPS bus."]
+    BW1: [8, Write accesses to this peripheral are allowed to be buffered by the AIPSTZ.]
+  OPAC5:
+    TP1: [1, "Accesses from an untrusted master are not allowed. If an access is attempted by an untrusted master, the access is terminated with an error response and no peripheral access is initiated on the IPS bus."]
+    WP1: [2, "This peripheral is write protected. If a write access is attempted, the access is terminated with an error response and no peripheral access is initiated on the IPS bus."]
+    SP1: [4, "This peripheral requires supervisor privilege level for accesses. The master privilege level must indicate supervisor via the hprot[1] access attribute, and the MPROTx[MPL] control bit for the master must be set. If not, the access is terminated with an error response and no peripheral access is initiated on the IPS bus."]
+    BW1: [8, Write accesses to this peripheral are allowed to be buffered by the AIPSTZ.]
+  OPAC4:
+    TP1: [1, "Accesses from an untrusted master are not allowed. If an access is attempted by an untrusted master, the access is terminated with an error response and no peripheral access is initiated on the IPS bus."]
+    WP1: [2, "This peripheral is write protected. If a write access is attempted, the access is terminated with an error response and no peripheral access is initiated on the IPS bus."]
+    SP1: [4, "This peripheral requires supervisor privilege level for accesses. The master privilege level must indicate supervisor via the hprot[1] access attribute, and the MPROTx[MPL] control bit for the master must be set. If not, the access is terminated with an error response and no peripheral access is initiated on the IPS bus."]
+    BW1: [8, Write accesses to this peripheral are allowed to be buffered by the AIPSTZ.]
+  OPAC3:
+    TP1: [1, "Accesses from an untrusted master are not allowed. If an access is attempted by an untrusted master, the access is terminated with an error response and no peripheral access is initiated on the IPS bus."]
+    WP1: [2, "This peripheral is write protected. If a write access is attempted, the access is terminated with an error response and no peripheral access is initiated on the IPS bus."]
+    SP1: [4, "This peripheral requires supervisor privilege level for accesses. The master privilege level must indicate supervisor via the hprot[1] access attribute, and the MPROTx[MPL] control bit for the master must be set. If not, the access is terminated with an error response and no peripheral access is initiated on the IPS bus."]
+    BW1: [8, Write accesses to this peripheral are allowed to be buffered by the AIPSTZ.]
+  OPAC2:
+    TP1: [1, "Accesses from an untrusted master are not allowed. If an access is attempted by an untrusted master, the access is terminated with an error response and no peripheral access is initiated on the IPS bus."]
+    WP1: [2, "This peripheral is write protected. If a write access is attempted, the access is terminated with an error response and no peripheral access is initiated on the IPS bus."]
+    SP1: [4, "This peripheral requires supervisor privilege level for accesses. The master privilege level must indicate supervisor via the hprot[1] access attribute, and the MPROTx[MPL] control bit for the master must be set. If not, the access is terminated with an error response and no peripheral access is initiated on the IPS bus."]
+    BW1: [8, Write accesses to this peripheral are allowed to be buffered by the AIPSTZ.]
+  OPAC1:
+    TP1: [1, "Accesses from an untrusted master are not allowed. If an access is attempted by an untrusted master, the access is terminated with an error response and no peripheral access is initiated on the IPS bus."]
+    WP1: [2, "This peripheral is write protected. If a write access is attempted, the access is terminated with an error response and no peripheral access is initiated on the IPS bus."]
+    SP1: [4, "This peripheral requires supervisor privilege level for accesses. The master privilege level must indicate supervisor via the hprot[1] access attribute, and the MPROTx[MPL] control bit for the master must be set. If not, the access is terminated with an error response and no peripheral access is initiated on the IPS bus."]
+    BW1: [8, Write accesses to this peripheral are allowed to be buffered by the AIPSTZ.]
+  OPAC0:
+    TP1: [1, "Accesses from an untrusted master are not allowed. If an access is attempted by an untrusted master, the access is terminated with an error response and no peripheral access is initiated on the IPS bus."]
+    WP1: [2, "This peripheral is write protected. If a write access is attempted, the access is terminated with an error response and no peripheral access is initiated on the IPS bus."]
+    SP1: [4, "This peripheral requires supervisor privilege level for accesses. The master privilege level must indicate supervisor via the hprot[1] access attribute, and the MPROTx[MPL] control bit for the master must be set. If not, the access is terminated with an error response and no peripheral access is initiated on the IPS bus."]
+    BW1: [8, Write accesses to this peripheral are allowed to be buffered by the AIPSTZ.]
+OPACR1:
+  OPAC15:
+    TP1: [1, "Accesses from an untrusted master are not allowed. If an access is attempted by an untrusted master, the access is terminated with an error response and no peripheral access is initiated on the IPS bus."]
+    WP1: [2, "This peripheral is write protected. If a write access is attempted, the access is terminated with an error response and no peripheral access is initiated on the IPS bus."]
+    SP1: [4, "This peripheral requires supervisor privilege level for accesses. The master privilege level must indicate supervisor via the hprot[1] access attribute, and the MPROTx[MPL] control bit for the master must be set. If not, the access is terminated with an error response and no peripheral access is initiated on the IPS bus."]
+    BW1: [8, Write accesses to this peripheral are allowed to be buffered by the AIPSTZ.]
+  OPAC14:
+    TP1: [1, "Accesses from an untrusted master are not allowed. If an access is attempted by an untrusted master, the access is terminated with an error response and no peripheral access is initiated on the IPS bus."]
+    WP1: [2, "This peripheral is write protected. If a write access is attempted, the access is terminated with an error response and no peripheral access is initiated on the IPS bus."]
+    SP1: [4, "This peripheral requires supervisor privilege level for accesses. The master privilege level must indicate supervisor via the hprot[1] access attribute, and the MPROTx[MPL] control bit for the master must be set. If not, the access is terminated with an error response and no peripheral access is initiated on the IPS bus."]
+    BW1: [8, Write accesses to this peripheral are allowed to be buffered by the AIPSTZ.]
+  OPAC13:
+    TP1: [1, "Accesses from an untrusted master are not allowed. If an access is attempted by an untrusted master, the access is terminated with an error response and no peripheral access is initiated on the IPS bus."]
+    WP1: [2, "This peripheral is write protected. If a write access is attempted, the access is terminated with an error response and no peripheral access is initiated on the IPS bus."]
+    SP1: [4, "This peripheral requires supervisor privilege level for accesses. The master privilege level must indicate supervisor via the hprot[1] access attribute, and the MPROTx[MPL] control bit for the master must be set. If not, the access is terminated with an error response and no peripheral access is initiated on the IPS bus."]
+    BW1: [8, Write accesses to this peripheral are allowed to be buffered by the AIPSTZ.]
+  OPAC12:
+    TP1: [1, "Accesses from an untrusted master are not allowed. If an access is attempted by an untrusted master, the access is terminated with an error response and no peripheral access is initiated on the IPS bus."]
+    WP1: [2, "This peripheral is write protected. If a write access is attempted, the access is terminated with an error response and no peripheral access is initiated on the IPS bus."]
+    SP1: [4, "This peripheral requires supervisor privilege level for accesses. The master privilege level must indicate supervisor via the hprot[1] access attribute, and the MPROTx[MPL] control bit for the master must be set. If not, the access is terminated with an error response and no peripheral access is initiated on the IPS bus."]
+    BW1: [8, Write accesses to this peripheral are allowed to be buffered by the AIPSTZ.]
+  OPAC11:
+    TP1: [1, "Accesses from an untrusted master are not allowed. If an access is attempted by an untrusted master, the access is terminated with an error response and no peripheral access is initiated on the IPS bus."]
+    WP1: [2, "This peripheral is write protected. If a write access is attempted, the access is terminated with an error response and no peripheral access is initiated on the IPS bus."]
+    SP1: [4, "This peripheral requires supervisor privilege level for accesses. The master privilege level must indicate supervisor via the hprot[1] access attribute, and the MPROTx[MPL] control bit for the master must be set. If not, the access is terminated with an error response and no peripheral access is initiated on the IPS bus."]
+    BW1: [8, Write accesses to this peripheral are allowed to be buffered by the AIPSTZ.]
+  OPAC10:
+    TP1: [1, "Accesses from an untrusted master are not allowed. If an access is attempted by an untrusted master, the access is terminated with an error response and no peripheral access is initiated on the IPS bus."]
+    WP1: [2, "This peripheral is write protected. If a write access is attempted, the access is terminated with an error response and no peripheral access is initiated on the IPS bus."]
+    SP1: [4, "This peripheral requires supervisor privilege level for accesses. The master privilege level must indicate supervisor via the hprot[1] access attribute, and the MPROTx[MPL] control bit for the master must be set. If not, the access is terminated with an error response and no peripheral access is initiated on the IPS bus."]
+    BW1: [8, Write accesses to this peripheral are allowed to be buffered by the AIPSTZ.]
+  OPAC9:
+    TP1: [1, "Accesses from an untrusted master are not allowed. If an access is attempted by an untrusted master, the access is terminated with an error response and no peripheral access is initiated on the IPS bus."]
+    WP1: [2, "This peripheral is write protected. If a write access is attempted, the access is terminated with an error response and no peripheral access is initiated on the IPS bus."]
+    SP1: [4, "This peripheral requires supervisor privilege level for accesses. The master privilege level must indicate supervisor via the hprot[1] access attribute, and the MPROTx[MPL] control bit for the master must be set. If not, the access is terminated with an error response and no peripheral access is initiated on the IPS bus."]
+    BW1: [8, Write accesses to this peripheral are allowed to be buffered by the AIPSTZ.]
+  OPAC8:
+    TP1: [1, "Accesses from an untrusted master are not allowed. If an access is attempted by an untrusted master, the access is terminated with an error response and no peripheral access is initiated on the IPS bus."]
+    WP1: [2, "This peripheral is write protected. If a write access is attempted, the access is terminated with an error response and no peripheral access is initiated on the IPS bus."]
+    SP1: [4, "This peripheral requires supervisor privilege level for accesses. The master privilege level must indicate supervisor via the hprot[1] access attribute, and the MPROTx[MPL] control bit for the master must be set. If not, the access is terminated with an error response and no peripheral access is initiated on the IPS bus."]
+    BW1: [8, Write accesses to this peripheral are allowed to be buffered by the AIPSTZ.]
+OPACR2:
+  OPAC23:
+    TP1: [1, "Accesses from an untrusted master are not allowed. If an access is attempted by an untrusted master, the access is terminated with an error response and no peripheral access is initiated on the IPS bus."]
+    WP1: [2, "This peripheral is write protected. If a write access is attempted, the access is terminated with an error response and no peripheral access is initiated on the IPS bus."]
+    SP1: [4, "This peripheral requires supervisor privilege level for accesses. The master privilege level must indicate supervisor via the hprot[1] access attribute, and the MPROTx[MPL] control bit for the master must be set. If not, the access is terminated with an error response and no peripheral access is initiated on the IPS bus."]
+    BW1: [8, Write accesses to this peripheral are allowed to be buffered by the AIPSTZ.]
+  OPAC22:
+    TP1: [1, "Accesses from an untrusted master are not allowed. If an access is attempted by an untrusted master, the access is terminated with an error response and no peripheral access is initiated on the IPS bus."]
+    WP1: [2, "This peripheral is write protected. If a write access is attempted, the access is terminated with an error response and no peripheral access is initiated on the IPS bus."]
+    SP1: [4, "This peripheral requires supervisor privilege level for accesses. The master privilege level must indicate supervisor via the hprot[1] access attribute, and the MPROTx[MPL] control bit for the master must be set. If not, the access is terminated with an error response and no peripheral access is initiated on the IPS bus."]
+    BW1: [8, Write accesses to this peripheral are allowed to be buffered by the AIPSTZ.]
+  OPAC21:
+    TP1: [1, "Accesses from an untrusted master are not allowed. If an access is attempted by an untrusted master, the access is terminated with an error response and no peripheral access is initiated on the IPS bus."]
+    WP1: [2, "This peripheral is write protected. If a write access is attempted, the access is terminated with an error response and no peripheral access is initiated on the IPS bus."]
+    SP1: [4, "This peripheral requires supervisor privilege level for accesses. The master privilege level must indicate supervisor via the hprot[1] access attribute, and the MPROTx[MPL] control bit for the master must be set. If not, the access is terminated with an error response and no peripheral access is initiated on the IPS bus."]
+    BW1: [8, Write accesses to this peripheral are allowed to be buffered by the AIPSTZ.]
+  OPAC20:
+    TP1: [1, "Accesses from an untrusted master are not allowed. If an access is attempted by an untrusted master, the access is terminated with an error response and no peripheral access is initiated on the IPS bus."]
+    WP1: [2, "This peripheral is write protected. If a write access is attempted, the access is terminated with an error response and no peripheral access is initiated on the IPS bus."]
+    SP1: [4, "This peripheral requires supervisor privilege level for accesses. The master privilege level must indicate supervisor via the hprot[1] access attribute, and the MPROTx[MPL] control bit for the master must be set. If not, the access is terminated with an error response and no peripheral access is initiated on the IPS bus."]
+    BW1: [8, Write accesses to this peripheral are allowed to be buffered by the AIPSTZ.]
+  OPAC19:
+    TP1: [1, "Accesses from an untrusted master are not allowed. If an access is attempted by an untrusted master, the access is terminated with an error response and no peripheral access is initiated on the IPS bus."]
+    WP1: [2, "This peripheral is write protected. If a write access is attempted, the access is terminated with an error response and no peripheral access is initiated on the IPS bus."]
+    SP1: [4, "This peripheral requires supervisor privilege level for accesses. The master privilege level must indicate supervisor via the hprot[1] access attribute, and the MPROTx[MPL] control bit for the master must be set. If not, the access is terminated with an error response and no peripheral access is initiated on the IPS bus."]
+    BW1: [8, Write accesses to this peripheral are allowed to be buffered by the AIPSTZ.]
+  OPAC18:
+    TP1: [1, "Accesses from an untrusted master are not allowed. If an access is attempted by an untrusted master, the access is terminated with an error response and no peripheral access is initiated on the IPS bus."]
+    WP1: [2, "This peripheral is write protected. If a write access is attempted, the access is terminated with an error response and no peripheral access is initiated on the IPS bus."]
+    SP1: [4, "This peripheral requires supervisor privilege level for accesses. The master privilege level must indicate supervisor via the hprot[1] access attribute, and the MPROTx[MPL] control bit for the master must be set. If not, the access is terminated with an error response and no peripheral access is initiated on the IPS bus."]
+    BW1: [8, Write accesses to this peripheral are allowed to be buffered by the AIPSTZ.]
+  OPAC17:
+    TP1: [1, "Accesses from an untrusted master are not allowed. If an access is attempted by an untrusted master, the access is terminated with an error response and no peripheral access is initiated on the IPS bus."]
+    WP1: [2, "This peripheral is write protected. If a write access is attempted, the access is terminated with an error response and no peripheral access is initiated on the IPS bus."]
+    SP1: [4, "This peripheral requires supervisor privilege level for accesses. The master privilege level must indicate supervisor via the hprot[1] access attribute, and the MPROTx[MPL] control bit for the master must be set. If not, the access is terminated with an error response and no peripheral access is initiated on the IPS bus."]
+    BW1: [8, Write accesses to this peripheral are allowed to be buffered by the AIPSTZ.]
+  OPAC16:
+    TP1: [1, "Accesses from an untrusted master are not allowed. If an access is attempted by an untrusted master, the access is terminated with an error response and no peripheral access is initiated on the IPS bus."]
+    WP1: [2, "This peripheral is write protected. If a write access is attempted, the access is terminated with an error response and no peripheral access is initiated on the IPS bus."]
+    SP1: [4, "This peripheral requires supervisor privilege level for accesses. The master privilege level must indicate supervisor via the hprot[1] access attribute, and the MPROTx[MPL] control bit for the master must be set. If not, the access is terminated with an error response and no peripheral access is initiated on the IPS bus."]
+    BW1: [8, Write accesses to this peripheral are allowed to be buffered by the AIPSTZ.]
+OPACR3:
+  OPAC31:
+    TP1: [1, "Accesses from an untrusted master are not allowed. If an access is attempted by an untrusted master, the access is terminated with an error response and no peripheral access is initiated on the IPS bus."]
+    WP1: [2, "This peripheral is write protected. If a write access is attempted, the access is terminated with an error response and no peripheral access is initiated on the IPS bus."]
+    SP1: [4, "This peripheral requires supervisor privilege level for accesses. The master privilege level must indicate supervisor via the hprot[1] access attribute, and the MPROTx[MPL] control bit for the master must be set. If not, the access is terminated with an error response and no peripheral access is initiated on the IPS bus."]
+    BW1: [8, Write accesses to this peripheral are allowed to be buffered by the AIPSTZ.]
+  OPAC30:
+    TP1: [1, "Accesses from an untrusted master are not allowed. If an access is attempted by an untrusted master, the access is terminated with an error response and no peripheral access is initiated on the IPS bus."]
+    WP1: [2, "This peripheral is write protected. If a write access is attempted, the access is terminated with an error response and no peripheral access is initiated on the IPS bus."]
+    SP1: [4, "This peripheral requires supervisor privilege level for accesses. The master privilege level must indicate supervisor via the hprot[1] access attribute, and the MPROTx[MPL] control bit for the master must be set. If not, the access is terminated with an error response and no peripheral access is initiated on the IPS bus."]
+    BW1: [8, Write accesses to this peripheral are allowed to be buffered by the AIPSTZ.]
+  OPAC29:
+    TP1: [1, "Accesses from an untrusted master are not allowed. If an access is attempted by an untrusted master, the access is terminated with an error response and no peripheral access is initiated on the IPS bus."]
+    WP1: [2, "This peripheral is write protected. If a write access is attempted, the access is terminated with an error response and no peripheral access is initiated on the IPS bus."]
+    SP1: [4, "This peripheral requires supervisor privilege level for accesses. The master privilege level must indicate supervisor via the hprot[1] access attribute, and the MPROTx[MPL] control bit for the master must be set. If not, the access is terminated with an error response and no peripheral access is initiated on the IPS bus."]
+    BW1: [8, Write accesses to this peripheral are allowed to be buffered by the AIPSTZ.]
+  OPAC28:
+    TP1: [1, "Accesses from an untrusted master are not allowed. If an access is attempted by an untrusted master, the access is terminated with an error response and no peripheral access is initiated on the IPS bus."]
+    WP1: [2, "This peripheral is write protected. If a write access is attempted, the access is terminated with an error response and no peripheral access is initiated on the IPS bus."]
+    SP1: [4, "This peripheral requires supervisor privilege level for accesses. The master privilege level must indicate supervisor via the hprot[1] access attribute, and the MPROTx[MPL] control bit for the master must be set. If not, the access is terminated with an error response and no peripheral access is initiated on the IPS bus."]
+    BW1: [8, Write accesses to this peripheral are allowed to be buffered by the AIPSTZ.]
+  OPAC27:
+    TP1: [1, "Accesses from an untrusted master are not allowed. If an access is attempted by an untrusted master, the access is terminated with an error response and no peripheral access is initiated on the IPS bus."]
+    WP1: [2, "This peripheral is write protected. If a write access is attempted, the access is terminated with an error response and no peripheral access is initiated on the IPS bus."]
+    SP1: [4, "This peripheral requires supervisor privilege level for accesses. The master privilege level must indicate supervisor via the hprot[1] access attribute, and the MPROTx[MPL] control bit for the master must be set. If not, the access is terminated with an error response and no peripheral access is initiated on the IPS bus."]
+    BW1: [8, Write accesses to this peripheral are allowed to be buffered by the AIPSTZ.]
+  OPAC26:
+    TP1: [1, "Accesses from an untrusted master are not allowed. If an access is attempted by an untrusted master, the access is terminated with an error response and no peripheral access is initiated on the IPS bus."]
+    WP1: [2, "This peripheral is write protected. If a write access is attempted, the access is terminated with an error response and no peripheral access is initiated on the IPS bus."]
+    SP1: [4, "This peripheral requires supervisor privilege level for accesses. The master privilege level must indicate supervisor via the hprot[1] access attribute, and the MPROTx[MPL] control bit for the master must be set. If not, the access is terminated with an error response and no peripheral access is initiated on the IPS bus."]
+    BW1: [8, Write accesses to this peripheral are allowed to be buffered by the AIPSTZ.]
+  OPAC25:
+    TP1: [1, "Accesses from an untrusted master are not allowed. If an access is attempted by an untrusted master, the access is terminated with an error response and no peripheral access is initiated on the IPS bus."]
+    WP1: [2, "This peripheral is write protected. If a write access is attempted, the access is terminated with an error response and no peripheral access is initiated on the IPS bus."]
+    SP1: [4, "This peripheral requires supervisor privilege level for accesses. The master privilege level must indicate supervisor via the hprot[1] access attribute, and the MPROTx[MPL] control bit for the master must be set. If not, the access is terminated with an error response and no peripheral access is initiated on the IPS bus."]
+    BW1: [8, Write accesses to this peripheral are allowed to be buffered by the AIPSTZ.]
+  OPAC24:
+    TP1: [1, "Accesses from an untrusted master are not allowed. If an access is attempted by an untrusted master, the access is terminated with an error response and no peripheral access is initiated on the IPS bus."]
+    WP1: [2, "This peripheral is write protected. If a write access is attempted, the access is terminated with an error response and no peripheral access is initiated on the IPS bus."]
+    SP1: [4, "This peripheral requires supervisor privilege level for accesses. The master privilege level must indicate supervisor via the hprot[1] access attribute, and the MPROTx[MPL] control bit for the master must be set. If not, the access is terminated with an error response and no peripheral access is initiated on the IPS bus."]
+    BW1: [8, Write accesses to this peripheral are allowed to be buffered by the AIPSTZ.]
+OPACR4:
+  OPAC33:
+    TP1: [1, "Accesses from an untrusted master are not allowed. If an access is attempted by an untrusted master, the access is terminated with an error response and no peripheral access is initiated on the IPS bus."]
+    WP1: [2, "This peripheral is write protected. If a write access is attempted, the access is terminated with an error response and no peripheral access is initiated on the IPS bus."]
+    SP1: [4, "This peripheral requires supervisor privilege level for accesses. The master privilege level must indicate supervisor via the hprot[1] access attribute, and the MPROTx[MPL] control bit for the master must be set. If not, the access is terminated with an error response and no peripheral access is initiated on the IPS bus."]
+    BW1: [8, Write accesses to this peripheral are allowed to be buffered by the AIPSTZ.]
+  OPAC32:
+    TP1: [1, "Accesses from an untrusted master are not allowed. If an access is attempted by an untrusted master, the access is terminated with an error response and no peripheral access is initiated on the IPS bus."]
+    WP1: [2, "This peripheral is write protected. If a write access is attempted, the access is terminated with an error response and no peripheral access is initiated on the IPS bus."]
+    SP1: [4, "This peripheral requires supervisor privilege level for accesses. The master privilege level must indicate supervisor via the hprot[1] access attribute, and the MPROTx[MPL] control bit for the master must be set. If not, the access is terminated with an error response and no peripheral access is initiated on the IPS bus."]
+    BW1: [8, Write accesses to this peripheral are allowed to be buffered by the AIPSTZ.]

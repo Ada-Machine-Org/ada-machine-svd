@@ -1,0 +1,961 @@
+# SPDX-License-Identifier: BSD-3-Clause
+# Made by tools/import_svd.py. Do not edit: corrections go into patches/.
+_add:
+  CTRL:
+    description: LCDIF General Control Register
+    addressOffset: 0x0
+    resetValue: 0xc0000000
+    resetMask: 0xffffffff
+    fields:
+      RUN: {description: "When this bit is set by software, the LCDIF will begin transferring data between the SoC and the display", bitOffset: 0, bitWidth: 1, access: read-write}
+      DATA_FORMAT_24_BIT: {description: "Used only when WORD_LENGTH = 3, i", bitOffset: 1, bitWidth: 1, access: read-write}
+      DATA_FORMAT_18_BIT: {description: "Used only when WORD_LENGTH = 2, i.e. 18-bit.", bitOffset: 2, bitWidth: 1, access: read-write}
+      DATA_FORMAT_16_BIT: {description: "When this bit is 1 and WORD_LENGTH = 0, it implies that the 16-bit data is in ARGB555 format", bitOffset: 3, bitWidth: 1, access: read-write}
+      MASTER: {description: Set this bit to make the LCDIF act as a bus master, bitOffset: 5, bitWidth: 1, access: read-write}
+      ENABLE_PXP_HANDSHAKE: {description: "If this bit is set and LCDIF_MASTER bit is set, the LCDIF will act as bus master and the handshake mechanism between LCDIF and PXP will be turned on", bitOffset: 6, bitWidth: 1, access: read-write}
+      WORD_LENGTH: {description: Input data format., bitOffset: 8, bitWidth: 2, access: read-write}
+      LCD_DATABUS_WIDTH: {description: "LCD Data bus transfer width. When LUT enabled, this field should be set to 0x01.", bitOffset: 10, bitWidth: 2, access: read-write}
+      CSC_DATA_SWIZZLE: {description: This field specifies how to swap the bytes after the data has been converted into an internal representation of 24 bits per pixel and before it is transmitted over the LCD interface bus, bitOffset: 12, bitWidth: 2, access: read-write}
+      INPUT_DATA_SWIZZLE: {description: This field specifies how to swap the bytes fetched by the bus master interface, bitOffset: 14, bitWidth: 2, access: read-write}
+      DOTCLK_MODE: {description: "Set this bit to 1 to make the hardware go into the DOTCLK mode, i", bitOffset: 17, bitWidth: 1, access: read-write}
+      BYPASS_COUNT: {description: "When this bit is 0, it means that LCDIF will stop the block operation and turn off the RUN bit after the amount of data indicated by the LCDIF_TRANSFER_COUNT register has been transferred out", bitOffset: 19, bitWidth: 1, access: read-write}
+      SHIFT_NUM_BITS: {description: The data to be transmitted is shifted left or right by this number of bits., bitOffset: 21, bitWidth: 5, access: read-write}
+      DATA_SHIFT_DIR: {description: Use this bit to determine the direction of shift of transmit data., bitOffset: 26, bitWidth: 1, access: read-write}
+      CLKGATE: {description: This bit must be set to zero for normal operation, bitOffset: 30, bitWidth: 1, access: read-write}
+      SFTRST: {description: This bit must be set to zero to enable normal operation of the LCDIF, bitOffset: 31, bitWidth: 1, access: read-write}
+  CTRL_SET:
+    description: LCDIF General Control Register
+    addressOffset: 0x4
+    resetValue: 0xc0000000
+    resetMask: 0xffffffff
+    fields:
+      RUN: {description: "When this bit is set by software, the LCDIF will begin transferring data between the SoC and the display", bitOffset: 0, bitWidth: 1, access: read-write}
+      DATA_FORMAT_24_BIT: {description: "Used only when WORD_LENGTH = 3, i", bitOffset: 1, bitWidth: 1, access: read-write}
+      DATA_FORMAT_18_BIT: {description: "Used only when WORD_LENGTH = 2, i.e. 18-bit.", bitOffset: 2, bitWidth: 1, access: read-write}
+      DATA_FORMAT_16_BIT: {description: "When this bit is 1 and WORD_LENGTH = 0, it implies that the 16-bit data is in ARGB555 format", bitOffset: 3, bitWidth: 1, access: read-write}
+      MASTER: {description: Set this bit to make the LCDIF act as a bus master, bitOffset: 5, bitWidth: 1, access: read-write}
+      ENABLE_PXP_HANDSHAKE: {description: "If this bit is set and LCDIF_MASTER bit is set, the LCDIF will act as bus master and the handshake mechanism between LCDIF and PXP will be turned on", bitOffset: 6, bitWidth: 1, access: read-write}
+      WORD_LENGTH: {description: Input data format., bitOffset: 8, bitWidth: 2, access: read-write}
+      LCD_DATABUS_WIDTH: {description: "LCD Data bus transfer width. When LUT enabled, this field should be set to 0x01.", bitOffset: 10, bitWidth: 2, access: read-write}
+      CSC_DATA_SWIZZLE: {description: This field specifies how to swap the bytes after the data has been converted into an internal representation of 24 bits per pixel and before it is transmitted over the LCD interface bus, bitOffset: 12, bitWidth: 2, access: read-write}
+      INPUT_DATA_SWIZZLE: {description: This field specifies how to swap the bytes fetched by the bus master interface, bitOffset: 14, bitWidth: 2, access: read-write}
+      DOTCLK_MODE: {description: "Set this bit to 1 to make the hardware go into the DOTCLK mode, i", bitOffset: 17, bitWidth: 1, access: read-write}
+      BYPASS_COUNT: {description: "When this bit is 0, it means that LCDIF will stop the block operation and turn off the RUN bit after the amount of data indicated by the LCDIF_TRANSFER_COUNT register has been transferred out", bitOffset: 19, bitWidth: 1, access: read-write}
+      SHIFT_NUM_BITS: {description: The data to be transmitted is shifted left or right by this number of bits., bitOffset: 21, bitWidth: 5, access: read-write}
+      DATA_SHIFT_DIR: {description: Use this bit to determine the direction of shift of transmit data., bitOffset: 26, bitWidth: 1, access: read-write}
+      CLKGATE: {description: This bit must be set to zero for normal operation, bitOffset: 30, bitWidth: 1, access: read-write}
+      SFTRST: {description: This bit must be set to zero to enable normal operation of the LCDIF, bitOffset: 31, bitWidth: 1, access: read-write}
+  CTRL_CLR:
+    description: LCDIF General Control Register
+    addressOffset: 0x8
+    resetValue: 0xc0000000
+    resetMask: 0xffffffff
+    fields:
+      RUN: {description: "When this bit is set by software, the LCDIF will begin transferring data between the SoC and the display", bitOffset: 0, bitWidth: 1, access: read-write}
+      DATA_FORMAT_24_BIT: {description: "Used only when WORD_LENGTH = 3, i", bitOffset: 1, bitWidth: 1, access: read-write}
+      DATA_FORMAT_18_BIT: {description: "Used only when WORD_LENGTH = 2, i.e. 18-bit.", bitOffset: 2, bitWidth: 1, access: read-write}
+      DATA_FORMAT_16_BIT: {description: "When this bit is 1 and WORD_LENGTH = 0, it implies that the 16-bit data is in ARGB555 format", bitOffset: 3, bitWidth: 1, access: read-write}
+      MASTER: {description: Set this bit to make the LCDIF act as a bus master, bitOffset: 5, bitWidth: 1, access: read-write}
+      ENABLE_PXP_HANDSHAKE: {description: "If this bit is set and LCDIF_MASTER bit is set, the LCDIF will act as bus master and the handshake mechanism between LCDIF and PXP will be turned on", bitOffset: 6, bitWidth: 1, access: read-write}
+      WORD_LENGTH: {description: Input data format., bitOffset: 8, bitWidth: 2, access: read-write}
+      LCD_DATABUS_WIDTH: {description: "LCD Data bus transfer width. When LUT enabled, this field should be set to 0x01.", bitOffset: 10, bitWidth: 2, access: read-write}
+      CSC_DATA_SWIZZLE: {description: This field specifies how to swap the bytes after the data has been converted into an internal representation of 24 bits per pixel and before it is transmitted over the LCD interface bus, bitOffset: 12, bitWidth: 2, access: read-write}
+      INPUT_DATA_SWIZZLE: {description: This field specifies how to swap the bytes fetched by the bus master interface, bitOffset: 14, bitWidth: 2, access: read-write}
+      DOTCLK_MODE: {description: "Set this bit to 1 to make the hardware go into the DOTCLK mode, i", bitOffset: 17, bitWidth: 1, access: read-write}
+      BYPASS_COUNT: {description: "When this bit is 0, it means that LCDIF will stop the block operation and turn off the RUN bit after the amount of data indicated by the LCDIF_TRANSFER_COUNT register has been transferred out", bitOffset: 19, bitWidth: 1, access: read-write}
+      SHIFT_NUM_BITS: {description: The data to be transmitted is shifted left or right by this number of bits., bitOffset: 21, bitWidth: 5, access: read-write}
+      DATA_SHIFT_DIR: {description: Use this bit to determine the direction of shift of transmit data., bitOffset: 26, bitWidth: 1, access: read-write}
+      CLKGATE: {description: This bit must be set to zero for normal operation, bitOffset: 30, bitWidth: 1, access: read-write}
+      SFTRST: {description: This bit must be set to zero to enable normal operation of the LCDIF, bitOffset: 31, bitWidth: 1, access: read-write}
+  CTRL_TOG:
+    description: LCDIF General Control Register
+    addressOffset: 0xc
+    resetValue: 0xc0000000
+    resetMask: 0xffffffff
+    fields:
+      RUN: {description: "When this bit is set by software, the LCDIF will begin transferring data between the SoC and the display", bitOffset: 0, bitWidth: 1, access: read-write}
+      DATA_FORMAT_24_BIT: {description: "Used only when WORD_LENGTH = 3, i", bitOffset: 1, bitWidth: 1, access: read-write}
+      DATA_FORMAT_18_BIT: {description: "Used only when WORD_LENGTH = 2, i.e. 18-bit.", bitOffset: 2, bitWidth: 1, access: read-write}
+      DATA_FORMAT_16_BIT: {description: "When this bit is 1 and WORD_LENGTH = 0, it implies that the 16-bit data is in ARGB555 format", bitOffset: 3, bitWidth: 1, access: read-write}
+      MASTER: {description: Set this bit to make the LCDIF act as a bus master, bitOffset: 5, bitWidth: 1, access: read-write}
+      ENABLE_PXP_HANDSHAKE: {description: "If this bit is set and LCDIF_MASTER bit is set, the LCDIF will act as bus master and the handshake mechanism between LCDIF and PXP will be turned on", bitOffset: 6, bitWidth: 1, access: read-write}
+      WORD_LENGTH: {description: Input data format., bitOffset: 8, bitWidth: 2, access: read-write}
+      LCD_DATABUS_WIDTH: {description: "LCD Data bus transfer width. When LUT enabled, this field should be set to 0x01.", bitOffset: 10, bitWidth: 2, access: read-write}
+      CSC_DATA_SWIZZLE: {description: This field specifies how to swap the bytes after the data has been converted into an internal representation of 24 bits per pixel and before it is transmitted over the LCD interface bus, bitOffset: 12, bitWidth: 2, access: read-write}
+      INPUT_DATA_SWIZZLE: {description: This field specifies how to swap the bytes fetched by the bus master interface, bitOffset: 14, bitWidth: 2, access: read-write}
+      DOTCLK_MODE: {description: "Set this bit to 1 to make the hardware go into the DOTCLK mode, i", bitOffset: 17, bitWidth: 1, access: read-write}
+      BYPASS_COUNT: {description: "When this bit is 0, it means that LCDIF will stop the block operation and turn off the RUN bit after the amount of data indicated by the LCDIF_TRANSFER_COUNT register has been transferred out", bitOffset: 19, bitWidth: 1, access: read-write}
+      SHIFT_NUM_BITS: {description: The data to be transmitted is shifted left or right by this number of bits., bitOffset: 21, bitWidth: 5, access: read-write}
+      DATA_SHIFT_DIR: {description: Use this bit to determine the direction of shift of transmit data., bitOffset: 26, bitWidth: 1, access: read-write}
+      CLKGATE: {description: This bit must be set to zero for normal operation, bitOffset: 30, bitWidth: 1, access: read-write}
+      SFTRST: {description: This bit must be set to zero to enable normal operation of the LCDIF, bitOffset: 31, bitWidth: 1, access: read-write}
+  CTRL1:
+    description: LCDIF General Control1 Register
+    addressOffset: 0x10
+    resetValue: 0xf0000
+    resetMask: 0xffffffff
+    fields:
+      VSYNC_EDGE_IRQ: {description: This bit is set to indicate that an interrupt is requested by the LCDIF block, bitOffset: 8, bitWidth: 1, access: read-write}
+      CUR_FRAME_DONE_IRQ: {description: This bit is set to indicate that an interrupt is requested by the LCDIF block, bitOffset: 9, bitWidth: 1, access: read-write}
+      UNDERFLOW_IRQ: {description: This bit is set to indicate that an interrupt is requested by the LCDIF block, bitOffset: 10, bitWidth: 1, access: read-write}
+      OVERFLOW_IRQ: {description: This bit is set to indicate that an interrupt is requested by the LCDIF block, bitOffset: 11, bitWidth: 1, access: read-write}
+      VSYNC_EDGE_IRQ_EN: {description: "This bit is set to enable an interrupt every time the hardware encounters the leading VSYNC edge in the VSYNC and DOTCLK modes, or the beginning of every field in DVI mode", bitOffset: 12, bitWidth: 1, access: read-write}
+      CUR_FRAME_DONE_IRQ_EN: {description: This bit is set to 1 enable an interrupt every time the hardware enters in the vertical blanking state, bitOffset: 13, bitWidth: 1, access: read-write}
+      UNDERFLOW_IRQ_EN: {description: This bit is set to enable an underflow interrupt in the TXFIFO in the write mode., bitOffset: 14, bitWidth: 1, access: read-write}
+      OVERFLOW_IRQ_EN: {description: This bit is set to enable an overflow interrupt in the TXFIFO in the write mode., bitOffset: 15, bitWidth: 1, access: read-write}
+      BYTE_PACKING_FORMAT: {description: This bitfield is used to show which data bytes in a 32-bit word are valid, bitOffset: 16, bitWidth: 4, access: read-write}
+      IRQ_ON_ALTERNATE_FIELDS: {description: "If this bit is set, the LCDIF block will assert the cur_frame_done interrupt only on alternate fields, otherwise it will issue the interrupt on both odd and even field", bitOffset: 20, bitWidth: 1, access: read-write}
+      FIFO_CLEAR: {description: "Set this bit to clear all the data in the latency FIFO (LFIFO), TXFIFO and the RXFIFO.", bitOffset: 21, bitWidth: 1, access: read-write}
+      START_INTERLACE_FROM_SECOND_FIELD: {description: The default is to grab the odd lines first and then the even lines, bitOffset: 22, bitWidth: 1, access: read-write}
+      INTERLACE_FIELDS: {description: Set this bit if it is required that the LCDIF block fetches odd lines in one field and even lines in the other field, bitOffset: 23, bitWidth: 1, access: read-write}
+      RECOVER_ON_UNDERFLOW: {description: Set this bit to enable the LCDIF block to recover in the next field/frame if there was an underflow in the current field/frame, bitOffset: 24, bitWidth: 1, access: read-write}
+      BM_ERROR_IRQ: {description: This bit is set to indicate that an interrupt is requested by the LCDIF block, bitOffset: 25, bitWidth: 1, access: read-write}
+      BM_ERROR_IRQ_EN: {description: This bit is set to enable bus master error interrupt in the LCDIF master mode., bitOffset: 26, bitWidth: 1, access: read-write}
+      CS_OUT_SELECT: {description: This bit is CS0/CS1 valid select signals, bitOffset: 30, bitWidth: 1, access: read-write}
+      IMAGE_DATA_SELECT: {description: Command Mode MIPI image data select bit, bitOffset: 31, bitWidth: 1, access: read-write}
+  CTRL1_SET:
+    description: LCDIF General Control1 Register
+    addressOffset: 0x14
+    resetValue: 0xf0000
+    resetMask: 0xffffffff
+    fields:
+      VSYNC_EDGE_IRQ: {description: This bit is set to indicate that an interrupt is requested by the LCDIF block, bitOffset: 8, bitWidth: 1, access: read-write}
+      CUR_FRAME_DONE_IRQ: {description: This bit is set to indicate that an interrupt is requested by the LCDIF block, bitOffset: 9, bitWidth: 1, access: read-write}
+      UNDERFLOW_IRQ: {description: This bit is set to indicate that an interrupt is requested by the LCDIF block, bitOffset: 10, bitWidth: 1, access: read-write}
+      OVERFLOW_IRQ: {description: This bit is set to indicate that an interrupt is requested by the LCDIF block, bitOffset: 11, bitWidth: 1, access: read-write}
+      VSYNC_EDGE_IRQ_EN: {description: "This bit is set to enable an interrupt every time the hardware encounters the leading VSYNC edge in the VSYNC and DOTCLK modes, or the beginning of every field in DVI mode", bitOffset: 12, bitWidth: 1, access: read-write}
+      CUR_FRAME_DONE_IRQ_EN: {description: This bit is set to 1 enable an interrupt every time the hardware enters in the vertical blanking state, bitOffset: 13, bitWidth: 1, access: read-write}
+      UNDERFLOW_IRQ_EN: {description: This bit is set to enable an underflow interrupt in the TXFIFO in the write mode., bitOffset: 14, bitWidth: 1, access: read-write}
+      OVERFLOW_IRQ_EN: {description: This bit is set to enable an overflow interrupt in the TXFIFO in the write mode., bitOffset: 15, bitWidth: 1, access: read-write}
+      BYTE_PACKING_FORMAT: {description: This bitfield is used to show which data bytes in a 32-bit word are valid, bitOffset: 16, bitWidth: 4, access: read-write}
+      IRQ_ON_ALTERNATE_FIELDS: {description: "If this bit is set, the LCDIF block will assert the cur_frame_done interrupt only on alternate fields, otherwise it will issue the interrupt on both odd and even field", bitOffset: 20, bitWidth: 1, access: read-write}
+      FIFO_CLEAR: {description: "Set this bit to clear all the data in the latency FIFO (LFIFO), TXFIFO and the RXFIFO.", bitOffset: 21, bitWidth: 1, access: read-write}
+      START_INTERLACE_FROM_SECOND_FIELD: {description: The default is to grab the odd lines first and then the even lines, bitOffset: 22, bitWidth: 1, access: read-write}
+      INTERLACE_FIELDS: {description: Set this bit if it is required that the LCDIF block fetches odd lines in one field and even lines in the other field, bitOffset: 23, bitWidth: 1, access: read-write}
+      RECOVER_ON_UNDERFLOW: {description: Set this bit to enable the LCDIF block to recover in the next field/frame if there was an underflow in the current field/frame, bitOffset: 24, bitWidth: 1, access: read-write}
+      BM_ERROR_IRQ: {description: This bit is set to indicate that an interrupt is requested by the LCDIF block, bitOffset: 25, bitWidth: 1, access: read-write}
+      BM_ERROR_IRQ_EN: {description: This bit is set to enable bus master error interrupt in the LCDIF master mode., bitOffset: 26, bitWidth: 1, access: read-write}
+      CS_OUT_SELECT: {description: This bit is CS0/CS1 valid select signals, bitOffset: 30, bitWidth: 1, access: read-write}
+      IMAGE_DATA_SELECT: {description: Command Mode MIPI image data select bit, bitOffset: 31, bitWidth: 1, access: read-write}
+  CTRL1_CLR:
+    description: LCDIF General Control1 Register
+    addressOffset: 0x18
+    resetValue: 0xf0000
+    resetMask: 0xffffffff
+    fields:
+      VSYNC_EDGE_IRQ: {description: This bit is set to indicate that an interrupt is requested by the LCDIF block, bitOffset: 8, bitWidth: 1, access: read-write}
+      CUR_FRAME_DONE_IRQ: {description: This bit is set to indicate that an interrupt is requested by the LCDIF block, bitOffset: 9, bitWidth: 1, access: read-write}
+      UNDERFLOW_IRQ: {description: This bit is set to indicate that an interrupt is requested by the LCDIF block, bitOffset: 10, bitWidth: 1, access: read-write}
+      OVERFLOW_IRQ: {description: This bit is set to indicate that an interrupt is requested by the LCDIF block, bitOffset: 11, bitWidth: 1, access: read-write}
+      VSYNC_EDGE_IRQ_EN: {description: "This bit is set to enable an interrupt every time the hardware encounters the leading VSYNC edge in the VSYNC and DOTCLK modes, or the beginning of every field in DVI mode", bitOffset: 12, bitWidth: 1, access: read-write}
+      CUR_FRAME_DONE_IRQ_EN: {description: This bit is set to 1 enable an interrupt every time the hardware enters in the vertical blanking state, bitOffset: 13, bitWidth: 1, access: read-write}
+      UNDERFLOW_IRQ_EN: {description: This bit is set to enable an underflow interrupt in the TXFIFO in the write mode., bitOffset: 14, bitWidth: 1, access: read-write}
+      OVERFLOW_IRQ_EN: {description: This bit is set to enable an overflow interrupt in the TXFIFO in the write mode., bitOffset: 15, bitWidth: 1, access: read-write}
+      BYTE_PACKING_FORMAT: {description: This bitfield is used to show which data bytes in a 32-bit word are valid, bitOffset: 16, bitWidth: 4, access: read-write}
+      IRQ_ON_ALTERNATE_FIELDS: {description: "If this bit is set, the LCDIF block will assert the cur_frame_done interrupt only on alternate fields, otherwise it will issue the interrupt on both odd and even field", bitOffset: 20, bitWidth: 1, access: read-write}
+      FIFO_CLEAR: {description: "Set this bit to clear all the data in the latency FIFO (LFIFO), TXFIFO and the RXFIFO.", bitOffset: 21, bitWidth: 1, access: read-write}
+      START_INTERLACE_FROM_SECOND_FIELD: {description: The default is to grab the odd lines first and then the even lines, bitOffset: 22, bitWidth: 1, access: read-write}
+      INTERLACE_FIELDS: {description: Set this bit if it is required that the LCDIF block fetches odd lines in one field and even lines in the other field, bitOffset: 23, bitWidth: 1, access: read-write}
+      RECOVER_ON_UNDERFLOW: {description: Set this bit to enable the LCDIF block to recover in the next field/frame if there was an underflow in the current field/frame, bitOffset: 24, bitWidth: 1, access: read-write}
+      BM_ERROR_IRQ: {description: This bit is set to indicate that an interrupt is requested by the LCDIF block, bitOffset: 25, bitWidth: 1, access: read-write}
+      BM_ERROR_IRQ_EN: {description: This bit is set to enable bus master error interrupt in the LCDIF master mode., bitOffset: 26, bitWidth: 1, access: read-write}
+      CS_OUT_SELECT: {description: This bit is CS0/CS1 valid select signals, bitOffset: 30, bitWidth: 1, access: read-write}
+      IMAGE_DATA_SELECT: {description: Command Mode MIPI image data select bit, bitOffset: 31, bitWidth: 1, access: read-write}
+  CTRL1_TOG:
+    description: LCDIF General Control1 Register
+    addressOffset: 0x1c
+    resetValue: 0xf0000
+    resetMask: 0xffffffff
+    fields:
+      VSYNC_EDGE_IRQ: {description: This bit is set to indicate that an interrupt is requested by the LCDIF block, bitOffset: 8, bitWidth: 1, access: read-write}
+      CUR_FRAME_DONE_IRQ: {description: This bit is set to indicate that an interrupt is requested by the LCDIF block, bitOffset: 9, bitWidth: 1, access: read-write}
+      UNDERFLOW_IRQ: {description: This bit is set to indicate that an interrupt is requested by the LCDIF block, bitOffset: 10, bitWidth: 1, access: read-write}
+      OVERFLOW_IRQ: {description: This bit is set to indicate that an interrupt is requested by the LCDIF block, bitOffset: 11, bitWidth: 1, access: read-write}
+      VSYNC_EDGE_IRQ_EN: {description: "This bit is set to enable an interrupt every time the hardware encounters the leading VSYNC edge in the VSYNC and DOTCLK modes, or the beginning of every field in DVI mode", bitOffset: 12, bitWidth: 1, access: read-write}
+      CUR_FRAME_DONE_IRQ_EN: {description: This bit is set to 1 enable an interrupt every time the hardware enters in the vertical blanking state, bitOffset: 13, bitWidth: 1, access: read-write}
+      UNDERFLOW_IRQ_EN: {description: This bit is set to enable an underflow interrupt in the TXFIFO in the write mode., bitOffset: 14, bitWidth: 1, access: read-write}
+      OVERFLOW_IRQ_EN: {description: This bit is set to enable an overflow interrupt in the TXFIFO in the write mode., bitOffset: 15, bitWidth: 1, access: read-write}
+      BYTE_PACKING_FORMAT: {description: This bitfield is used to show which data bytes in a 32-bit word are valid, bitOffset: 16, bitWidth: 4, access: read-write}
+      IRQ_ON_ALTERNATE_FIELDS: {description: "If this bit is set, the LCDIF block will assert the cur_frame_done interrupt only on alternate fields, otherwise it will issue the interrupt on both odd and even field", bitOffset: 20, bitWidth: 1, access: read-write}
+      FIFO_CLEAR: {description: "Set this bit to clear all the data in the latency FIFO (LFIFO), TXFIFO and the RXFIFO.", bitOffset: 21, bitWidth: 1, access: read-write}
+      START_INTERLACE_FROM_SECOND_FIELD: {description: The default is to grab the odd lines first and then the even lines, bitOffset: 22, bitWidth: 1, access: read-write}
+      INTERLACE_FIELDS: {description: Set this bit if it is required that the LCDIF block fetches odd lines in one field and even lines in the other field, bitOffset: 23, bitWidth: 1, access: read-write}
+      RECOVER_ON_UNDERFLOW: {description: Set this bit to enable the LCDIF block to recover in the next field/frame if there was an underflow in the current field/frame, bitOffset: 24, bitWidth: 1, access: read-write}
+      BM_ERROR_IRQ: {description: This bit is set to indicate that an interrupt is requested by the LCDIF block, bitOffset: 25, bitWidth: 1, access: read-write}
+      BM_ERROR_IRQ_EN: {description: This bit is set to enable bus master error interrupt in the LCDIF master mode., bitOffset: 26, bitWidth: 1, access: read-write}
+      CS_OUT_SELECT: {description: This bit is CS0/CS1 valid select signals, bitOffset: 30, bitWidth: 1, access: read-write}
+      IMAGE_DATA_SELECT: {description: Command Mode MIPI image data select bit, bitOffset: 31, bitWidth: 1, access: read-write}
+  CTRL2:
+    description: LCDIF General Control2 Register
+    addressOffset: 0x20
+    resetValue: 0x200000
+    resetMask: 0xffffffff
+    fields:
+      EVEN_LINE_PATTERN: {description: "This field determines the order of the RGB components of each pixel in EVEN lines (line numbers 2,4,6,", bitOffset: 12, bitWidth: 3, access: read-write}
+      ODD_LINE_PATTERN: {description: "This field determines the order of the RGB components of each pixel in ODD lines (line numbers 1,3,5,", bitOffset: 16, bitWidth: 3, access: read-write}
+      BURST_LEN_8: {description: "By default, when the LCDIF is in the bus master mode, it will issue AXI bursts of length 16 (except when in packed 24 bpp mode, it will issue bursts of length 15)", bitOffset: 20, bitWidth: 1, access: read-write}
+      OUTSTANDING_REQS: {description: This bitfield indicates the maximum number of outstanding transactions that LCDIF should request when it is acting as a bus master, bitOffset: 21, bitWidth: 3, access: read-write}
+  CTRL2_SET:
+    description: LCDIF General Control2 Register
+    addressOffset: 0x24
+    resetValue: 0x200000
+    resetMask: 0xffffffff
+    fields:
+      EVEN_LINE_PATTERN: {description: "This field determines the order of the RGB components of each pixel in EVEN lines (line numbers 2,4,6,", bitOffset: 12, bitWidth: 3, access: read-write}
+      ODD_LINE_PATTERN: {description: "This field determines the order of the RGB components of each pixel in ODD lines (line numbers 1,3,5,", bitOffset: 16, bitWidth: 3, access: read-write}
+      BURST_LEN_8: {description: "By default, when the LCDIF is in the bus master mode, it will issue AXI bursts of length 16 (except when in packed 24 bpp mode, it will issue bursts of length 15)", bitOffset: 20, bitWidth: 1, access: read-write}
+      OUTSTANDING_REQS: {description: This bitfield indicates the maximum number of outstanding transactions that LCDIF should request when it is acting as a bus master, bitOffset: 21, bitWidth: 3, access: read-write}
+  CTRL2_CLR:
+    description: LCDIF General Control2 Register
+    addressOffset: 0x28
+    resetValue: 0x200000
+    resetMask: 0xffffffff
+    fields:
+      EVEN_LINE_PATTERN: {description: "This field determines the order of the RGB components of each pixel in EVEN lines (line numbers 2,4,6,", bitOffset: 12, bitWidth: 3, access: read-write}
+      ODD_LINE_PATTERN: {description: "This field determines the order of the RGB components of each pixel in ODD lines (line numbers 1,3,5,", bitOffset: 16, bitWidth: 3, access: read-write}
+      BURST_LEN_8: {description: "By default, when the LCDIF is in the bus master mode, it will issue AXI bursts of length 16 (except when in packed 24 bpp mode, it will issue bursts of length 15)", bitOffset: 20, bitWidth: 1, access: read-write}
+      OUTSTANDING_REQS: {description: This bitfield indicates the maximum number of outstanding transactions that LCDIF should request when it is acting as a bus master, bitOffset: 21, bitWidth: 3, access: read-write}
+  CTRL2_TOG:
+    description: LCDIF General Control2 Register
+    addressOffset: 0x2c
+    resetValue: 0x200000
+    resetMask: 0xffffffff
+    fields:
+      EVEN_LINE_PATTERN: {description: "This field determines the order of the RGB components of each pixel in EVEN lines (line numbers 2,4,6,", bitOffset: 12, bitWidth: 3, access: read-write}
+      ODD_LINE_PATTERN: {description: "This field determines the order of the RGB components of each pixel in ODD lines (line numbers 1,3,5,", bitOffset: 16, bitWidth: 3, access: read-write}
+      BURST_LEN_8: {description: "By default, when the LCDIF is in the bus master mode, it will issue AXI bursts of length 16 (except when in packed 24 bpp mode, it will issue bursts of length 15)", bitOffset: 20, bitWidth: 1, access: read-write}
+      OUTSTANDING_REQS: {description: This bitfield indicates the maximum number of outstanding transactions that LCDIF should request when it is acting as a bus master, bitOffset: 21, bitWidth: 3, access: read-write}
+  TRANSFER_COUNT:
+    description: LCDIF Horizontal and Vertical Valid Data Count Register
+    addressOffset: 0x30
+    resetValue: 0x10000
+    resetMask: 0xffffffff
+    fields:
+      H_COUNT: {description: Total valid data (pixels) in each horizontal line, bitOffset: 0, bitWidth: 16, access: read-write}
+      V_COUNT: {description: Number of horizontal lines per frame which contain valid data, bitOffset: 16, bitWidth: 16, access: read-write}
+  CUR_BUF:
+    description: LCD Interface Current Buffer Address Register
+    addressOffset: 0x40
+    resetValue: 0x0
+    resetMask: 0xffffffff
+    fields:
+      ADDR: {description: Address of the current frame being transmitted by LCDIF., bitOffset: 0, bitWidth: 32, access: read-write}
+  NEXT_BUF:
+    description: LCD Interface Next Buffer Address Register
+    addressOffset: 0x50
+    resetValue: 0x0
+    resetMask: 0xffffffff
+    fields:
+      ADDR: {description: Address of the next frame that will be transmitted by LCDIF., bitOffset: 0, bitWidth: 32, access: read-write}
+  VDCTRL0:
+    description: LCDIF VSYNC Mode and Dotclk Mode Control Register0
+    addressOffset: 0x70
+    resetValue: 0x0
+    resetMask: 0xffffffff
+    fields:
+      VSYNC_PULSE_WIDTH: {description: Number of units for which VSYNC signal is active, bitOffset: 0, bitWidth: 18, access: read-write}
+      HALF_LINE_MODE: {description: "When this bit is 0, the first field (VSYNC period) will end in half a horizontal line and the second field will begin with half a horizontal line", bitOffset: 18, bitWidth: 1, access: read-write}
+      HALF_LINE: {description: Setting this bit to 1 will make the total VSYNC period equal to the VSYNC_PERIOD field plus half the HORIZONTAL_PERIOD field (i, bitOffset: 19, bitWidth: 1, access: read-write}
+      VSYNC_PULSE_WIDTH_UNIT: {description: Default 0 for counting VSYNC_PULSE_WIDTH in terms of DISPLAY CLOCK (pix_clk) cycles, bitOffset: 20, bitWidth: 1, access: read-write}
+      VSYNC_PERIOD_UNIT: {description: Default 0 for counting VSYNC_PERIOD in terms of DISPLAY CLOCK (pix_clk) cycles, bitOffset: 21, bitWidth: 1, access: read-write}
+      ENABLE_POL: {description: Default 0 active low during valid data transfer on each horizontal line., bitOffset: 24, bitWidth: 1, access: read-write}
+      DOTCLK_POL: {description: Default is data launched at negative edge of DOTCLK and captured at positive edge, bitOffset: 25, bitWidth: 1, access: read-write}
+      HSYNC_POL: {description: Default 0 active low during HSYNC_PULSE_WIDTH time and will be high during the rest of the HSYNC period, bitOffset: 26, bitWidth: 1, access: read-write}
+      VSYNC_POL: {description: Default 0 active low during VSYNC_PULSE_WIDTH time and will be high during the rest of the VSYNC period, bitOffset: 27, bitWidth: 1, access: read-write}
+      ENABLE_PRESENT: {description: "Setting this bit to 1 will make the hardware generate the ENABLE signal in the DOTCLK mode, thereby making it the true RGB interface along with the remaining three signals VSYNC, HSYNC and DOTCLK", bitOffset: 28, bitWidth: 1, access: read-write}
+  VDCTRL0_SET:
+    description: LCDIF VSYNC Mode and Dotclk Mode Control Register0
+    addressOffset: 0x74
+    resetValue: 0x0
+    resetMask: 0xffffffff
+    fields:
+      VSYNC_PULSE_WIDTH: {description: Number of units for which VSYNC signal is active, bitOffset: 0, bitWidth: 18, access: read-write}
+      HALF_LINE_MODE: {description: "When this bit is 0, the first field (VSYNC period) will end in half a horizontal line and the second field will begin with half a horizontal line", bitOffset: 18, bitWidth: 1, access: read-write}
+      HALF_LINE: {description: Setting this bit to 1 will make the total VSYNC period equal to the VSYNC_PERIOD field plus half the HORIZONTAL_PERIOD field (i, bitOffset: 19, bitWidth: 1, access: read-write}
+      VSYNC_PULSE_WIDTH_UNIT: {description: Default 0 for counting VSYNC_PULSE_WIDTH in terms of DISPLAY CLOCK (pix_clk) cycles, bitOffset: 20, bitWidth: 1, access: read-write}
+      VSYNC_PERIOD_UNIT: {description: Default 0 for counting VSYNC_PERIOD in terms of DISPLAY CLOCK (pix_clk) cycles, bitOffset: 21, bitWidth: 1, access: read-write}
+      ENABLE_POL: {description: Default 0 active low during valid data transfer on each horizontal line., bitOffset: 24, bitWidth: 1, access: read-write}
+      DOTCLK_POL: {description: Default is data launched at negative edge of DOTCLK and captured at positive edge, bitOffset: 25, bitWidth: 1, access: read-write}
+      HSYNC_POL: {description: Default 0 active low during HSYNC_PULSE_WIDTH time and will be high during the rest of the HSYNC period, bitOffset: 26, bitWidth: 1, access: read-write}
+      VSYNC_POL: {description: Default 0 active low during VSYNC_PULSE_WIDTH time and will be high during the rest of the VSYNC period, bitOffset: 27, bitWidth: 1, access: read-write}
+      ENABLE_PRESENT: {description: "Setting this bit to 1 will make the hardware generate the ENABLE signal in the DOTCLK mode, thereby making it the true RGB interface along with the remaining three signals VSYNC, HSYNC and DOTCLK", bitOffset: 28, bitWidth: 1, access: read-write}
+  VDCTRL0_CLR:
+    description: LCDIF VSYNC Mode and Dotclk Mode Control Register0
+    addressOffset: 0x78
+    resetValue: 0x0
+    resetMask: 0xffffffff
+    fields:
+      VSYNC_PULSE_WIDTH: {description: Number of units for which VSYNC signal is active, bitOffset: 0, bitWidth: 18, access: read-write}
+      HALF_LINE_MODE: {description: "When this bit is 0, the first field (VSYNC period) will end in half a horizontal line and the second field will begin with half a horizontal line", bitOffset: 18, bitWidth: 1, access: read-write}
+      HALF_LINE: {description: Setting this bit to 1 will make the total VSYNC period equal to the VSYNC_PERIOD field plus half the HORIZONTAL_PERIOD field (i, bitOffset: 19, bitWidth: 1, access: read-write}
+      VSYNC_PULSE_WIDTH_UNIT: {description: Default 0 for counting VSYNC_PULSE_WIDTH in terms of DISPLAY CLOCK (pix_clk) cycles, bitOffset: 20, bitWidth: 1, access: read-write}
+      VSYNC_PERIOD_UNIT: {description: Default 0 for counting VSYNC_PERIOD in terms of DISPLAY CLOCK (pix_clk) cycles, bitOffset: 21, bitWidth: 1, access: read-write}
+      ENABLE_POL: {description: Default 0 active low during valid data transfer on each horizontal line., bitOffset: 24, bitWidth: 1, access: read-write}
+      DOTCLK_POL: {description: Default is data launched at negative edge of DOTCLK and captured at positive edge, bitOffset: 25, bitWidth: 1, access: read-write}
+      HSYNC_POL: {description: Default 0 active low during HSYNC_PULSE_WIDTH time and will be high during the rest of the HSYNC period, bitOffset: 26, bitWidth: 1, access: read-write}
+      VSYNC_POL: {description: Default 0 active low during VSYNC_PULSE_WIDTH time and will be high during the rest of the VSYNC period, bitOffset: 27, bitWidth: 1, access: read-write}
+      ENABLE_PRESENT: {description: "Setting this bit to 1 will make the hardware generate the ENABLE signal in the DOTCLK mode, thereby making it the true RGB interface along with the remaining three signals VSYNC, HSYNC and DOTCLK", bitOffset: 28, bitWidth: 1, access: read-write}
+  VDCTRL0_TOG:
+    description: LCDIF VSYNC Mode and Dotclk Mode Control Register0
+    addressOffset: 0x7c
+    resetValue: 0x0
+    resetMask: 0xffffffff
+    fields:
+      VSYNC_PULSE_WIDTH: {description: Number of units for which VSYNC signal is active, bitOffset: 0, bitWidth: 18, access: read-write}
+      HALF_LINE_MODE: {description: "When this bit is 0, the first field (VSYNC period) will end in half a horizontal line and the second field will begin with half a horizontal line", bitOffset: 18, bitWidth: 1, access: read-write}
+      HALF_LINE: {description: Setting this bit to 1 will make the total VSYNC period equal to the VSYNC_PERIOD field plus half the HORIZONTAL_PERIOD field (i, bitOffset: 19, bitWidth: 1, access: read-write}
+      VSYNC_PULSE_WIDTH_UNIT: {description: Default 0 for counting VSYNC_PULSE_WIDTH in terms of DISPLAY CLOCK (pix_clk) cycles, bitOffset: 20, bitWidth: 1, access: read-write}
+      VSYNC_PERIOD_UNIT: {description: Default 0 for counting VSYNC_PERIOD in terms of DISPLAY CLOCK (pix_clk) cycles, bitOffset: 21, bitWidth: 1, access: read-write}
+      ENABLE_POL: {description: Default 0 active low during valid data transfer on each horizontal line., bitOffset: 24, bitWidth: 1, access: read-write}
+      DOTCLK_POL: {description: Default is data launched at negative edge of DOTCLK and captured at positive edge, bitOffset: 25, bitWidth: 1, access: read-write}
+      HSYNC_POL: {description: Default 0 active low during HSYNC_PULSE_WIDTH time and will be high during the rest of the HSYNC period, bitOffset: 26, bitWidth: 1, access: read-write}
+      VSYNC_POL: {description: Default 0 active low during VSYNC_PULSE_WIDTH time and will be high during the rest of the VSYNC period, bitOffset: 27, bitWidth: 1, access: read-write}
+      ENABLE_PRESENT: {description: "Setting this bit to 1 will make the hardware generate the ENABLE signal in the DOTCLK mode, thereby making it the true RGB interface along with the remaining three signals VSYNC, HSYNC and DOTCLK", bitOffset: 28, bitWidth: 1, access: read-write}
+  VDCTRL1:
+    description: LCDIF VSYNC Mode and Dotclk Mode Control Register1
+    addressOffset: 0x80
+    resetValue: 0x0
+    resetMask: 0xffffffff
+    fields:
+      VSYNC_PERIOD: {description: Total number of units between two positive or two negative edges of the VSYNC signal, bitOffset: 0, bitWidth: 32, access: read-write}
+  VDCTRL2:
+    description: LCDIF VSYNC Mode and Dotclk Mode Control Register2
+    addressOffset: 0x90
+    resetValue: 0x0
+    resetMask: 0xffffffff
+    fields:
+      HSYNC_PERIOD: {description: Total number of DISPLAY CLOCK (pix_clk) cycles between two positive or two negative edges of the HSYNC signal, bitOffset: 0, bitWidth: 18, access: read-write}
+      HSYNC_PULSE_WIDTH: {description: Number of DISPLAY CLOCK (pix_clk) cycles for which HSYNC signal is active., bitOffset: 18, bitWidth: 14, access: read-write}
+  VDCTRL3:
+    description: LCDIF VSYNC Mode and Dotclk Mode Control Register3
+    addressOffset: 0xa0
+    resetValue: 0x0
+    resetMask: 0xffffffff
+    fields:
+      VERTICAL_WAIT_CNT: {description: "In the VSYNC interface mode, wait for this number of DISPLAY CLOCK (pix_clk) cycles from the falling VSYNC edge (or rising if VSYNC_POL is 1) before starting LCD transactions and is applicable only if WAIT_FOR_VSYNC_EDGE is set", bitOffset: 0, bitWidth: 16, access: read-write}
+      HORIZONTAL_WAIT_CNT: {description: "In the DOTCLK mode, wait for this number of clocks from falling edge (or rising if HSYNC_POL is 1) of HSYNC signal to account for horizontal back porch plus the number of DOTCLKs before the moving picture information begins", bitOffset: 16, bitWidth: 12, access: read-write}
+      VSYNC_ONLY: {description: "This bit must be set to 1 in the VSYNC mode of operation, and 0 in the DOTCLK mode of operation.", bitOffset: 28, bitWidth: 1, access: read-write}
+      MUX_SYNC_SIGNALS: {description: "When this bit is set, the LCDIF block will internally mux HSYNC with LCD_D14, DOTCLK with LCD_D13 and ENABLE with LCD_D12, otherwise these signals will go out on separate pins", bitOffset: 29, bitWidth: 1, access: read-write}
+  VDCTRL4:
+    description: LCDIF VSYNC Mode and Dotclk Mode Control Register4
+    addressOffset: 0xb0
+    resetValue: 0x0
+    resetMask: 0xffffffff
+    fields:
+      DOTCLK_H_VALID_DATA_CNT: {description: Total number of DISPLAY CLOCK (pix_clk) cycles on each horizontal line that carry valid data in DOTCLK mode, bitOffset: 0, bitWidth: 18, access: read-write}
+      SYNC_SIGNALS_ON: {description: Set this field to 1 if the LCD controller requires that the VSYNC or VSYNC/HSYNC/DOTCLK control signals should be active at least one frame before the data transfers actually start and remain active at least one frame after the data transfers end, bitOffset: 18, bitWidth: 1, access: read-write}
+      DOTCLK_DLY_SEL: {description: This bitfield selects the amount of time by which the DOTCLK signal should be delayed before coming out of the LCD_DOTCK pin, bitOffset: 29, bitWidth: 3, access: read-write}
+  BM_ERROR_STAT:
+    description: Bus Master Error Status Register
+    addressOffset: 0x190
+    resetValue: 0x0
+    resetMask: 0xffffffff
+    fields:
+      ADDR: {description: Virtual address at which bus master error occurred., bitOffset: 0, bitWidth: 32, access: read-write}
+  CRC_STAT:
+    description: CRC Status Register
+    addressOffset: 0x1a0
+    resetValue: 0x0
+    resetMask: 0xffffffff
+    fields:
+      CRC_VALUE: {description: Calculated CRC value, bitOffset: 0, bitWidth: 32, access: read-write}
+  STAT:
+    description: LCD Interface Status Register
+    addressOffset: 0x1b0
+    access: read-only
+    resetValue: 0x95000000
+    resetMask: 0xffffffff
+    fields:
+      LFIFO_COUNT: {description: Read only view of the current count in Latency buffer (LFIFO)., bitOffset: 0, bitWidth: 9, access: read-only}
+      TXFIFO_EMPTY: {description: Read only view of the signals that indicates LCD TXFIFO is empty., bitOffset: 26, bitWidth: 1, access: read-only}
+      TXFIFO_FULL: {description: Read only view of the signals that indicates LCD TXFIFO is full., bitOffset: 27, bitWidth: 1, access: read-only}
+      LFIFO_EMPTY: {description: Read only view of the signals that indicates LCD LFIFO is empty., bitOffset: 28, bitWidth: 1, access: read-only}
+      LFIFO_FULL: {description: Read only view of the signals that indicates LCD LFIFO is full., bitOffset: 29, bitWidth: 1, access: read-only}
+      DMA_REQ: {description: Reflects the current state of the DMA Request line for the LCDIF, bitOffset: 30, bitWidth: 1, access: read-only}
+      PRESENT: {description: "0: LCDIF not present on this product 1: LCDIF is present.", bitOffset: 31, bitWidth: 1, access: read-only}
+  PIGEONCTRL0:
+    description: LCDIF Pigeon Mode Control0 Register
+    addressOffset: 0x380
+    resetValue: 0x0
+    resetMask: 0xffffffff
+    fields:
+      FD_PERIOD: {description: Period of line counter during FD phase, bitOffset: 0, bitWidth: 12, access: read-write}
+      LD_PERIOD: {description: Period of pclk counter during LD phase, bitOffset: 16, bitWidth: 12, access: read-write}
+  PIGEONCTRL0_SET:
+    description: LCDIF Pigeon Mode Control0 Register
+    addressOffset: 0x384
+    resetValue: 0x0
+    resetMask: 0xffffffff
+    fields:
+      FD_PERIOD: {description: Period of line counter during FD phase, bitOffset: 0, bitWidth: 12, access: read-write}
+      LD_PERIOD: {description: Period of pclk counter during LD phase, bitOffset: 16, bitWidth: 12, access: read-write}
+  PIGEONCTRL0_CLR:
+    description: LCDIF Pigeon Mode Control0 Register
+    addressOffset: 0x388
+    resetValue: 0x0
+    resetMask: 0xffffffff
+    fields:
+      FD_PERIOD: {description: Period of line counter during FD phase, bitOffset: 0, bitWidth: 12, access: read-write}
+      LD_PERIOD: {description: Period of pclk counter during LD phase, bitOffset: 16, bitWidth: 12, access: read-write}
+  PIGEONCTRL0_TOG:
+    description: LCDIF Pigeon Mode Control0 Register
+    addressOffset: 0x38c
+    resetValue: 0x0
+    resetMask: 0xffffffff
+    fields:
+      FD_PERIOD: {description: Period of line counter during FD phase, bitOffset: 0, bitWidth: 12, access: read-write}
+      LD_PERIOD: {description: Period of pclk counter during LD phase, bitOffset: 16, bitWidth: 12, access: read-write}
+  PIGEONCTRL1:
+    description: LCDIF Pigeon Mode Control1 Register
+    addressOffset: 0x390
+    resetValue: 0x0
+    resetMask: 0xffffffff
+    fields:
+      FRAME_CNT_PERIOD: {description: Period of frame counter, bitOffset: 0, bitWidth: 12, access: read-write}
+      FRAME_CNT_CYCLES: {description: Max cycles of frame counter, bitOffset: 16, bitWidth: 12, access: read-write}
+  PIGEONCTRL1_SET:
+    description: LCDIF Pigeon Mode Control1 Register
+    addressOffset: 0x394
+    resetValue: 0x0
+    resetMask: 0xffffffff
+    fields:
+      FRAME_CNT_PERIOD: {description: Period of frame counter, bitOffset: 0, bitWidth: 12, access: read-write}
+      FRAME_CNT_CYCLES: {description: Max cycles of frame counter, bitOffset: 16, bitWidth: 12, access: read-write}
+  PIGEONCTRL1_CLR:
+    description: LCDIF Pigeon Mode Control1 Register
+    addressOffset: 0x398
+    resetValue: 0x0
+    resetMask: 0xffffffff
+    fields:
+      FRAME_CNT_PERIOD: {description: Period of frame counter, bitOffset: 0, bitWidth: 12, access: read-write}
+      FRAME_CNT_CYCLES: {description: Max cycles of frame counter, bitOffset: 16, bitWidth: 12, access: read-write}
+  PIGEONCTRL1_TOG:
+    description: LCDIF Pigeon Mode Control1 Register
+    addressOffset: 0x39c
+    resetValue: 0x0
+    resetMask: 0xffffffff
+    fields:
+      FRAME_CNT_PERIOD: {description: Period of frame counter, bitOffset: 0, bitWidth: 12, access: read-write}
+      FRAME_CNT_CYCLES: {description: Max cycles of frame counter, bitOffset: 16, bitWidth: 12, access: read-write}
+  PIGEONCTRL2:
+    description: LCDIF Pigeon Mode Control2 Register
+    addressOffset: 0x3a0
+    resetValue: 0x0
+    resetMask: 0xffffffff
+    fields:
+      PIGEON_DATA_EN: {description: Pigeon mode data enable, bitOffset: 0, bitWidth: 1, access: read-write}
+      PIGEON_CLK_GATE: {description: Pigeon mode dot clock gate enable, bitOffset: 1, bitWidth: 1, access: read-write}
+  PIGEONCTRL2_SET:
+    description: LCDIF Pigeon Mode Control2 Register
+    addressOffset: 0x3a4
+    resetValue: 0x0
+    resetMask: 0xffffffff
+    fields:
+      PIGEON_DATA_EN: {description: Pigeon mode data enable, bitOffset: 0, bitWidth: 1, access: read-write}
+      PIGEON_CLK_GATE: {description: Pigeon mode dot clock gate enable, bitOffset: 1, bitWidth: 1, access: read-write}
+  PIGEONCTRL2_CLR:
+    description: LCDIF Pigeon Mode Control2 Register
+    addressOffset: 0x3a8
+    resetValue: 0x0
+    resetMask: 0xffffffff
+    fields:
+      PIGEON_DATA_EN: {description: Pigeon mode data enable, bitOffset: 0, bitWidth: 1, access: read-write}
+      PIGEON_CLK_GATE: {description: Pigeon mode dot clock gate enable, bitOffset: 1, bitWidth: 1, access: read-write}
+  PIGEONCTRL2_TOG:
+    description: LCDIF Pigeon Mode Control2 Register
+    addressOffset: 0x3ac
+    resetValue: 0x0
+    resetMask: 0xffffffff
+    fields:
+      PIGEON_DATA_EN: {description: Pigeon mode data enable, bitOffset: 0, bitWidth: 1, access: read-write}
+      PIGEON_CLK_GATE: {description: Pigeon mode dot clock gate enable, bitOffset: 1, bitWidth: 1, access: read-write}
+  PIGEON_0_0:
+    description: Panel Interface Signal Generator Register
+    addressOffset: 0x800
+    resetValue: 0x0
+    resetMask: 0xffffffff
+    fields:
+      EN: {description: Enable pigeon Mode on this signal, bitOffset: 0, bitWidth: 1, access: read-write}
+      POL: {description: Polarity of signal output, bitOffset: 1, bitWidth: 1, access: read-write}
+      INC_SEL: {description: Event to incrment local counter, bitOffset: 2, bitWidth: 2, access: read-write}
+      OFFSET: {description: offset on pclk unit, bitOffset: 4, bitWidth: 4, access: read-write}
+      MASK_CNT_SEL: {description: "select global counters as mask condition, use together with MASK_CNT", bitOffset: 8, bitWidth: 4, access: read-write}
+      MASK_CNT: {description: "When the global counter selected through MASK_CNT_SEL matches value in this reg, pigeon local counter start ticking", bitOffset: 12, bitWidth: 12, access: read-write}
+      STATE_MASK: {description: "state_mask = (FS|FB|FD|FE) and (LS|LB|LD|LE) , select any combination of scan states as reference point for local counter to start ticking", bitOffset: 24, bitWidth: 8, access: read-write}
+  PIGEON_0_1:
+    description: Panel Interface Signal Generator Register
+    addressOffset: 0x810
+    resetValue: 0x0
+    resetMask: 0xffffffff
+    fields:
+      SET_CNT: {description: Assert signal output when counter match this value, bitOffset: 0, bitWidth: 16, access: read-write}
+      CLR_CNT: {description: Deassert signal output when counter match this value, bitOffset: 16, bitWidth: 16, access: read-write}
+  PIGEON_0_2:
+    description: Panel Interface Signal Generator Register
+    addressOffset: 0x820
+    resetValue: 0x0
+    resetMask: 0xffffffff
+    fields:
+      SIG_LOGIC: {description: "Logic operation with another signal: DIS/AND/OR/COND", bitOffset: 0, bitWidth: 4, access: read-write}
+      SIG_ANOTHER: {description: Select another signal for logic operation or as mask or counter tick event, bitOffset: 4, bitWidth: 5, access: read-write}
+  PIGEON_1_0:
+    description: Panel Interface Signal Generator Register
+    addressOffset: 0x840
+    resetValue: 0x0
+    resetMask: 0xffffffff
+    fields:
+      EN: {description: Enable pigeon Mode on this signal, bitOffset: 0, bitWidth: 1, access: read-write}
+      POL: {description: Polarity of signal output, bitOffset: 1, bitWidth: 1, access: read-write}
+      INC_SEL: {description: Event to incrment local counter, bitOffset: 2, bitWidth: 2, access: read-write}
+      OFFSET: {description: offset on pclk unit, bitOffset: 4, bitWidth: 4, access: read-write}
+      MASK_CNT_SEL: {description: "select global counters as mask condition, use together with MASK_CNT", bitOffset: 8, bitWidth: 4, access: read-write}
+      MASK_CNT: {description: "When the global counter selected through MASK_CNT_SEL matches value in this reg, pigeon local counter start ticking", bitOffset: 12, bitWidth: 12, access: read-write}
+      STATE_MASK: {description: "state_mask = (FS|FB|FD|FE) and (LS|LB|LD|LE) , select any combination of scan states as reference point for local counter to start ticking", bitOffset: 24, bitWidth: 8, access: read-write}
+  PIGEON_1_1:
+    description: Panel Interface Signal Generator Register
+    addressOffset: 0x850
+    resetValue: 0x0
+    resetMask: 0xffffffff
+    fields:
+      SET_CNT: {description: Assert signal output when counter match this value, bitOffset: 0, bitWidth: 16, access: read-write}
+      CLR_CNT: {description: Deassert signal output when counter match this value, bitOffset: 16, bitWidth: 16, access: read-write}
+  PIGEON_1_2:
+    description: Panel Interface Signal Generator Register
+    addressOffset: 0x860
+    resetValue: 0x0
+    resetMask: 0xffffffff
+    fields:
+      SIG_LOGIC: {description: "Logic operation with another signal: DIS/AND/OR/COND", bitOffset: 0, bitWidth: 4, access: read-write}
+      SIG_ANOTHER: {description: Select another signal for logic operation or as mask or counter tick event, bitOffset: 4, bitWidth: 5, access: read-write}
+  PIGEON_2_0:
+    description: Panel Interface Signal Generator Register
+    addressOffset: 0x880
+    resetValue: 0x0
+    resetMask: 0xffffffff
+    fields:
+      EN: {description: Enable pigeon Mode on this signal, bitOffset: 0, bitWidth: 1, access: read-write}
+      POL: {description: Polarity of signal output, bitOffset: 1, bitWidth: 1, access: read-write}
+      INC_SEL: {description: Event to incrment local counter, bitOffset: 2, bitWidth: 2, access: read-write}
+      OFFSET: {description: offset on pclk unit, bitOffset: 4, bitWidth: 4, access: read-write}
+      MASK_CNT_SEL: {description: "select global counters as mask condition, use together with MASK_CNT", bitOffset: 8, bitWidth: 4, access: read-write}
+      MASK_CNT: {description: "When the global counter selected through MASK_CNT_SEL matches value in this reg, pigeon local counter start ticking", bitOffset: 12, bitWidth: 12, access: read-write}
+      STATE_MASK: {description: "state_mask = (FS|FB|FD|FE) and (LS|LB|LD|LE) , select any combination of scan states as reference point for local counter to start ticking", bitOffset: 24, bitWidth: 8, access: read-write}
+  PIGEON_2_1:
+    description: Panel Interface Signal Generator Register
+    addressOffset: 0x890
+    resetValue: 0x0
+    resetMask: 0xffffffff
+    fields:
+      SET_CNT: {description: Assert signal output when counter match this value, bitOffset: 0, bitWidth: 16, access: read-write}
+      CLR_CNT: {description: Deassert signal output when counter match this value, bitOffset: 16, bitWidth: 16, access: read-write}
+  PIGEON_2_2:
+    description: Panel Interface Signal Generator Register
+    addressOffset: 0x8a0
+    resetValue: 0x0
+    resetMask: 0xffffffff
+    fields:
+      SIG_LOGIC: {description: "Logic operation with another signal: DIS/AND/OR/COND", bitOffset: 0, bitWidth: 4, access: read-write}
+      SIG_ANOTHER: {description: Select another signal for logic operation or as mask or counter tick event, bitOffset: 4, bitWidth: 5, access: read-write}
+  PIGEON_3_0:
+    description: Panel Interface Signal Generator Register
+    addressOffset: 0x8c0
+    resetValue: 0x0
+    resetMask: 0xffffffff
+    fields:
+      EN: {description: Enable pigeon Mode on this signal, bitOffset: 0, bitWidth: 1, access: read-write}
+      POL: {description: Polarity of signal output, bitOffset: 1, bitWidth: 1, access: read-write}
+      INC_SEL: {description: Event to incrment local counter, bitOffset: 2, bitWidth: 2, access: read-write}
+      OFFSET: {description: offset on pclk unit, bitOffset: 4, bitWidth: 4, access: read-write}
+      MASK_CNT_SEL: {description: "select global counters as mask condition, use together with MASK_CNT", bitOffset: 8, bitWidth: 4, access: read-write}
+      MASK_CNT: {description: "When the global counter selected through MASK_CNT_SEL matches value in this reg, pigeon local counter start ticking", bitOffset: 12, bitWidth: 12, access: read-write}
+      STATE_MASK: {description: "state_mask = (FS|FB|FD|FE) and (LS|LB|LD|LE) , select any combination of scan states as reference point for local counter to start ticking", bitOffset: 24, bitWidth: 8, access: read-write}
+  PIGEON_3_1:
+    description: Panel Interface Signal Generator Register
+    addressOffset: 0x8d0
+    resetValue: 0x0
+    resetMask: 0xffffffff
+    fields:
+      SET_CNT: {description: Assert signal output when counter match this value, bitOffset: 0, bitWidth: 16, access: read-write}
+      CLR_CNT: {description: Deassert signal output when counter match this value, bitOffset: 16, bitWidth: 16, access: read-write}
+  PIGEON_3_2:
+    description: Panel Interface Signal Generator Register
+    addressOffset: 0x8e0
+    resetValue: 0x0
+    resetMask: 0xffffffff
+    fields:
+      SIG_LOGIC: {description: "Logic operation with another signal: DIS/AND/OR/COND", bitOffset: 0, bitWidth: 4, access: read-write}
+      SIG_ANOTHER: {description: Select another signal for logic operation or as mask or counter tick event, bitOffset: 4, bitWidth: 5, access: read-write}
+  PIGEON_4_0:
+    description: Panel Interface Signal Generator Register
+    addressOffset: 0x900
+    resetValue: 0x0
+    resetMask: 0xffffffff
+    fields:
+      EN: {description: Enable pigeon Mode on this signal, bitOffset: 0, bitWidth: 1, access: read-write}
+      POL: {description: Polarity of signal output, bitOffset: 1, bitWidth: 1, access: read-write}
+      INC_SEL: {description: Event to incrment local counter, bitOffset: 2, bitWidth: 2, access: read-write}
+      OFFSET: {description: offset on pclk unit, bitOffset: 4, bitWidth: 4, access: read-write}
+      MASK_CNT_SEL: {description: "select global counters as mask condition, use together with MASK_CNT", bitOffset: 8, bitWidth: 4, access: read-write}
+      MASK_CNT: {description: "When the global counter selected through MASK_CNT_SEL matches value in this reg, pigeon local counter start ticking", bitOffset: 12, bitWidth: 12, access: read-write}
+      STATE_MASK: {description: "state_mask = (FS|FB|FD|FE) and (LS|LB|LD|LE) , select any combination of scan states as reference point for local counter to start ticking", bitOffset: 24, bitWidth: 8, access: read-write}
+  PIGEON_4_1:
+    description: Panel Interface Signal Generator Register
+    addressOffset: 0x910
+    resetValue: 0x0
+    resetMask: 0xffffffff
+    fields:
+      SET_CNT: {description: Assert signal output when counter match this value, bitOffset: 0, bitWidth: 16, access: read-write}
+      CLR_CNT: {description: Deassert signal output when counter match this value, bitOffset: 16, bitWidth: 16, access: read-write}
+  PIGEON_4_2:
+    description: Panel Interface Signal Generator Register
+    addressOffset: 0x920
+    resetValue: 0x0
+    resetMask: 0xffffffff
+    fields:
+      SIG_LOGIC: {description: "Logic operation with another signal: DIS/AND/OR/COND", bitOffset: 0, bitWidth: 4, access: read-write}
+      SIG_ANOTHER: {description: Select another signal for logic operation or as mask or counter tick event, bitOffset: 4, bitWidth: 5, access: read-write}
+  PIGEON_5_0:
+    description: Panel Interface Signal Generator Register
+    addressOffset: 0x940
+    resetValue: 0x0
+    resetMask: 0xffffffff
+    fields:
+      EN: {description: Enable pigeon Mode on this signal, bitOffset: 0, bitWidth: 1, access: read-write}
+      POL: {description: Polarity of signal output, bitOffset: 1, bitWidth: 1, access: read-write}
+      INC_SEL: {description: Event to incrment local counter, bitOffset: 2, bitWidth: 2, access: read-write}
+      OFFSET: {description: offset on pclk unit, bitOffset: 4, bitWidth: 4, access: read-write}
+      MASK_CNT_SEL: {description: "select global counters as mask condition, use together with MASK_CNT", bitOffset: 8, bitWidth: 4, access: read-write}
+      MASK_CNT: {description: "When the global counter selected through MASK_CNT_SEL matches value in this reg, pigeon local counter start ticking", bitOffset: 12, bitWidth: 12, access: read-write}
+      STATE_MASK: {description: "state_mask = (FS|FB|FD|FE) and (LS|LB|LD|LE) , select any combination of scan states as reference point for local counter to start ticking", bitOffset: 24, bitWidth: 8, access: read-write}
+  PIGEON_5_1:
+    description: Panel Interface Signal Generator Register
+    addressOffset: 0x950
+    resetValue: 0x0
+    resetMask: 0xffffffff
+    fields:
+      SET_CNT: {description: Assert signal output when counter match this value, bitOffset: 0, bitWidth: 16, access: read-write}
+      CLR_CNT: {description: Deassert signal output when counter match this value, bitOffset: 16, bitWidth: 16, access: read-write}
+  PIGEON_5_2:
+    description: Panel Interface Signal Generator Register
+    addressOffset: 0x960
+    resetValue: 0x0
+    resetMask: 0xffffffff
+    fields:
+      SIG_LOGIC: {description: "Logic operation with another signal: DIS/AND/OR/COND", bitOffset: 0, bitWidth: 4, access: read-write}
+      SIG_ANOTHER: {description: Select another signal for logic operation or as mask or counter tick event, bitOffset: 4, bitWidth: 5, access: read-write}
+  PIGEON_6_0:
+    description: Panel Interface Signal Generator Register
+    addressOffset: 0x980
+    resetValue: 0x0
+    resetMask: 0xffffffff
+    fields:
+      EN: {description: Enable pigeon Mode on this signal, bitOffset: 0, bitWidth: 1, access: read-write}
+      POL: {description: Polarity of signal output, bitOffset: 1, bitWidth: 1, access: read-write}
+      INC_SEL: {description: Event to incrment local counter, bitOffset: 2, bitWidth: 2, access: read-write}
+      OFFSET: {description: offset on pclk unit, bitOffset: 4, bitWidth: 4, access: read-write}
+      MASK_CNT_SEL: {description: "select global counters as mask condition, use together with MASK_CNT", bitOffset: 8, bitWidth: 4, access: read-write}
+      MASK_CNT: {description: "When the global counter selected through MASK_CNT_SEL matches value in this reg, pigeon local counter start ticking", bitOffset: 12, bitWidth: 12, access: read-write}
+      STATE_MASK: {description: "state_mask = (FS|FB|FD|FE) and (LS|LB|LD|LE) , select any combination of scan states as reference point for local counter to start ticking", bitOffset: 24, bitWidth: 8, access: read-write}
+  PIGEON_6_1:
+    description: Panel Interface Signal Generator Register
+    addressOffset: 0x990
+    resetValue: 0x0
+    resetMask: 0xffffffff
+    fields:
+      SET_CNT: {description: Assert signal output when counter match this value, bitOffset: 0, bitWidth: 16, access: read-write}
+      CLR_CNT: {description: Deassert signal output when counter match this value, bitOffset: 16, bitWidth: 16, access: read-write}
+  PIGEON_6_2:
+    description: Panel Interface Signal Generator Register
+    addressOffset: 0x9a0
+    resetValue: 0x0
+    resetMask: 0xffffffff
+    fields:
+      SIG_LOGIC: {description: "Logic operation with another signal: DIS/AND/OR/COND", bitOffset: 0, bitWidth: 4, access: read-write}
+      SIG_ANOTHER: {description: Select another signal for logic operation or as mask or counter tick event, bitOffset: 4, bitWidth: 5, access: read-write}
+  PIGEON_7_0:
+    description: Panel Interface Signal Generator Register
+    addressOffset: 0x9c0
+    resetValue: 0x0
+    resetMask: 0xffffffff
+    fields:
+      EN: {description: Enable pigeon Mode on this signal, bitOffset: 0, bitWidth: 1, access: read-write}
+      POL: {description: Polarity of signal output, bitOffset: 1, bitWidth: 1, access: read-write}
+      INC_SEL: {description: Event to incrment local counter, bitOffset: 2, bitWidth: 2, access: read-write}
+      OFFSET: {description: offset on pclk unit, bitOffset: 4, bitWidth: 4, access: read-write}
+      MASK_CNT_SEL: {description: "select global counters as mask condition, use together with MASK_CNT", bitOffset: 8, bitWidth: 4, access: read-write}
+      MASK_CNT: {description: "When the global counter selected through MASK_CNT_SEL matches value in this reg, pigeon local counter start ticking", bitOffset: 12, bitWidth: 12, access: read-write}
+      STATE_MASK: {description: "state_mask = (FS|FB|FD|FE) and (LS|LB|LD|LE) , select any combination of scan states as reference point for local counter to start ticking", bitOffset: 24, bitWidth: 8, access: read-write}
+  PIGEON_7_1:
+    description: Panel Interface Signal Generator Register
+    addressOffset: 0x9d0
+    resetValue: 0x0
+    resetMask: 0xffffffff
+    fields:
+      SET_CNT: {description: Assert signal output when counter match this value, bitOffset: 0, bitWidth: 16, access: read-write}
+      CLR_CNT: {description: Deassert signal output when counter match this value, bitOffset: 16, bitWidth: 16, access: read-write}
+  PIGEON_7_2:
+    description: Panel Interface Signal Generator Register
+    addressOffset: 0x9e0
+    resetValue: 0x0
+    resetMask: 0xffffffff
+    fields:
+      SIG_LOGIC: {description: "Logic operation with another signal: DIS/AND/OR/COND", bitOffset: 0, bitWidth: 4, access: read-write}
+      SIG_ANOTHER: {description: Select another signal for logic operation or as mask or counter tick event, bitOffset: 4, bitWidth: 5, access: read-write}
+  PIGEON_8_0:
+    description: Panel Interface Signal Generator Register
+    addressOffset: 0xa00
+    resetValue: 0x0
+    resetMask: 0xffffffff
+    fields:
+      EN: {description: Enable pigeon Mode on this signal, bitOffset: 0, bitWidth: 1, access: read-write}
+      POL: {description: Polarity of signal output, bitOffset: 1, bitWidth: 1, access: read-write}
+      INC_SEL: {description: Event to incrment local counter, bitOffset: 2, bitWidth: 2, access: read-write}
+      OFFSET: {description: offset on pclk unit, bitOffset: 4, bitWidth: 4, access: read-write}
+      MASK_CNT_SEL: {description: "select global counters as mask condition, use together with MASK_CNT", bitOffset: 8, bitWidth: 4, access: read-write}
+      MASK_CNT: {description: "When the global counter selected through MASK_CNT_SEL matches value in this reg, pigeon local counter start ticking", bitOffset: 12, bitWidth: 12, access: read-write}
+      STATE_MASK: {description: "state_mask = (FS|FB|FD|FE) and (LS|LB|LD|LE) , select any combination of scan states as reference point for local counter to start ticking", bitOffset: 24, bitWidth: 8, access: read-write}
+  PIGEON_8_1:
+    description: Panel Interface Signal Generator Register
+    addressOffset: 0xa10
+    resetValue: 0x0
+    resetMask: 0xffffffff
+    fields:
+      SET_CNT: {description: Assert signal output when counter match this value, bitOffset: 0, bitWidth: 16, access: read-write}
+      CLR_CNT: {description: Deassert signal output when counter match this value, bitOffset: 16, bitWidth: 16, access: read-write}
+  PIGEON_8_2:
+    description: Panel Interface Signal Generator Register
+    addressOffset: 0xa20
+    resetValue: 0x0
+    resetMask: 0xffffffff
+    fields:
+      SIG_LOGIC: {description: "Logic operation with another signal: DIS/AND/OR/COND", bitOffset: 0, bitWidth: 4, access: read-write}
+      SIG_ANOTHER: {description: Select another signal for logic operation or as mask or counter tick event, bitOffset: 4, bitWidth: 5, access: read-write}
+  PIGEON_9_0:
+    description: Panel Interface Signal Generator Register
+    addressOffset: 0xa40
+    resetValue: 0x0
+    resetMask: 0xffffffff
+    fields:
+      EN: {description: Enable pigeon Mode on this signal, bitOffset: 0, bitWidth: 1, access: read-write}
+      POL: {description: Polarity of signal output, bitOffset: 1, bitWidth: 1, access: read-write}
+      INC_SEL: {description: Event to incrment local counter, bitOffset: 2, bitWidth: 2, access: read-write}
+      OFFSET: {description: offset on pclk unit, bitOffset: 4, bitWidth: 4, access: read-write}
+      MASK_CNT_SEL: {description: "select global counters as mask condition, use together with MASK_CNT", bitOffset: 8, bitWidth: 4, access: read-write}
+      MASK_CNT: {description: "When the global counter selected through MASK_CNT_SEL matches value in this reg, pigeon local counter start ticking", bitOffset: 12, bitWidth: 12, access: read-write}
+      STATE_MASK: {description: "state_mask = (FS|FB|FD|FE) and (LS|LB|LD|LE) , select any combination of scan states as reference point for local counter to start ticking", bitOffset: 24, bitWidth: 8, access: read-write}
+  PIGEON_9_1:
+    description: Panel Interface Signal Generator Register
+    addressOffset: 0xa50
+    resetValue: 0x0
+    resetMask: 0xffffffff
+    fields:
+      SET_CNT: {description: Assert signal output when counter match this value, bitOffset: 0, bitWidth: 16, access: read-write}
+      CLR_CNT: {description: Deassert signal output when counter match this value, bitOffset: 16, bitWidth: 16, access: read-write}
+  PIGEON_9_2:
+    description: Panel Interface Signal Generator Register
+    addressOffset: 0xa60
+    resetValue: 0x0
+    resetMask: 0xffffffff
+    fields:
+      SIG_LOGIC: {description: "Logic operation with another signal: DIS/AND/OR/COND", bitOffset: 0, bitWidth: 4, access: read-write}
+      SIG_ANOTHER: {description: Select another signal for logic operation or as mask or counter tick event, bitOffset: 4, bitWidth: 5, access: read-write}
+  PIGEON_10_0:
+    description: Panel Interface Signal Generator Register
+    addressOffset: 0xa80
+    resetValue: 0x0
+    resetMask: 0xffffffff
+    fields:
+      EN: {description: Enable pigeon Mode on this signal, bitOffset: 0, bitWidth: 1, access: read-write}
+      POL: {description: Polarity of signal output, bitOffset: 1, bitWidth: 1, access: read-write}
+      INC_SEL: {description: Event to incrment local counter, bitOffset: 2, bitWidth: 2, access: read-write}
+      OFFSET: {description: offset on pclk unit, bitOffset: 4, bitWidth: 4, access: read-write}
+      MASK_CNT_SEL: {description: "select global counters as mask condition, use together with MASK_CNT", bitOffset: 8, bitWidth: 4, access: read-write}
+      MASK_CNT: {description: "When the global counter selected through MASK_CNT_SEL matches value in this reg, pigeon local counter start ticking", bitOffset: 12, bitWidth: 12, access: read-write}
+      STATE_MASK: {description: "state_mask = (FS|FB|FD|FE) and (LS|LB|LD|LE) , select any combination of scan states as reference point for local counter to start ticking", bitOffset: 24, bitWidth: 8, access: read-write}
+  PIGEON_10_1:
+    description: Panel Interface Signal Generator Register
+    addressOffset: 0xa90
+    resetValue: 0x0
+    resetMask: 0xffffffff
+    fields:
+      SET_CNT: {description: Assert signal output when counter match this value, bitOffset: 0, bitWidth: 16, access: read-write}
+      CLR_CNT: {description: Deassert signal output when counter match this value, bitOffset: 16, bitWidth: 16, access: read-write}
+  PIGEON_10_2:
+    description: Panel Interface Signal Generator Register
+    addressOffset: 0xaa0
+    resetValue: 0x0
+    resetMask: 0xffffffff
+    fields:
+      SIG_LOGIC: {description: "Logic operation with another signal: DIS/AND/OR/COND", bitOffset: 0, bitWidth: 4, access: read-write}
+      SIG_ANOTHER: {description: Select another signal for logic operation or as mask or counter tick event, bitOffset: 4, bitWidth: 5, access: read-write}
+  PIGEON_11_0:
+    description: Panel Interface Signal Generator Register
+    addressOffset: 0xac0
+    resetValue: 0x0
+    resetMask: 0xffffffff
+    fields:
+      EN: {description: Enable pigeon Mode on this signal, bitOffset: 0, bitWidth: 1, access: read-write}
+      POL: {description: Polarity of signal output, bitOffset: 1, bitWidth: 1, access: read-write}
+      INC_SEL: {description: Event to incrment local counter, bitOffset: 2, bitWidth: 2, access: read-write}
+      OFFSET: {description: offset on pclk unit, bitOffset: 4, bitWidth: 4, access: read-write}
+      MASK_CNT_SEL: {description: "select global counters as mask condition, use together with MASK_CNT", bitOffset: 8, bitWidth: 4, access: read-write}
+      MASK_CNT: {description: "When the global counter selected through MASK_CNT_SEL matches value in this reg, pigeon local counter start ticking", bitOffset: 12, bitWidth: 12, access: read-write}
+      STATE_MASK: {description: "state_mask = (FS|FB|FD|FE) and (LS|LB|LD|LE) , select any combination of scan states as reference point for local counter to start ticking", bitOffset: 24, bitWidth: 8, access: read-write}
+  PIGEON_11_1:
+    description: Panel Interface Signal Generator Register
+    addressOffset: 0xad0
+    resetValue: 0x0
+    resetMask: 0xffffffff
+    fields:
+      SET_CNT: {description: Assert signal output when counter match this value, bitOffset: 0, bitWidth: 16, access: read-write}
+      CLR_CNT: {description: Deassert signal output when counter match this value, bitOffset: 16, bitWidth: 16, access: read-write}
+  PIGEON_11_2:
+    description: Panel Interface Signal Generator Register
+    addressOffset: 0xae0
+    resetValue: 0x0
+    resetMask: 0xffffffff
+    fields:
+      SIG_LOGIC: {description: "Logic operation with another signal: DIS/AND/OR/COND", bitOffset: 0, bitWidth: 4, access: read-write}
+      SIG_ANOTHER: {description: Select another signal for logic operation or as mask or counter tick event, bitOffset: 4, bitWidth: 5, access: read-write}
+  LUT_CTRL:
+    description: Look Up Table Control Register
+    addressOffset: 0xb00
+    resetValue: 0x1
+    resetMask: 0xffffffff
+    fields:
+      LUT_BYPASS: {description: Setting this bit will bypass the LUT memory resource completely, bitOffset: 0, bitWidth: 1, access: read-write}
+  LUT0_ADDR:
+    description: Lookup Table 0 Index Register
+    addressOffset: 0xb10
+    resetValue: 0x0
+    resetMask: 0xffffffff
+    fields:
+      ADDR: {description: LUT indexed address pointer, bitOffset: 0, bitWidth: 8, access: read-write}
+  LUT0_DATA:
+    description: Lookup Table 0 Data Register
+    addressOffset: 0xb20
+    resetValue: 0x0
+    resetMask: 0xffffffff
+    fields:
+      DATA: {description: "Writing this field will load 4 bytes, aligned to four byte boundaries, of data indexed by the ADDR field of the REG_LUT_CTRL register", bitOffset: 0, bitWidth: 32, access: read-write}
+  LUT1_ADDR:
+    description: Lookup Table 1 Index Register
+    addressOffset: 0xb30
+    resetValue: 0x0
+    resetMask: 0xffffffff
+    fields:
+      ADDR: {description: LUT indexed address pointer, bitOffset: 0, bitWidth: 8, access: read-write}
+  LUT1_DATA:
+    description: Lookup Table 1 Data Register
+    addressOffset: 0xb40
+    resetValue: 0x0
+    resetMask: 0xffffffff
+    fields:
+      DATA: {description: "Writing this field will load 4 bytes, aligned to four byte boundaries, of data indexed by the ADDR field of the REG_LUT_CTRL register", bitOffset: 0, bitWidth: 32, access: read-write}
+"CTRL,CTRL_SET,CTRL_CLR,CTRL_TOG":
+  DATA_FORMAT_24_BIT:
+    ALL_24_BITS_VALID: [0, "Data input to the block is in 24 bpp format, such that all RGB 888 data is contained in 24 bits."]
+    DROP_UPPER_2_BITS_PER_BYTE: [1, "Data input to the block is actually RGB 18 bpp, but there is 1 color per byte, hence the upper 2 bits in each byte do not contain any useful data, and should be dropped."]
+  DATA_FORMAT_18_BIT:
+    LOWER_18_BITS_VALID: [0, "Data input to the block is in 18 bpp format, such that lower 18 bits contain RGB 666 and upper 14 bits do not contain any useful data."]
+    UPPER_18_BITS_VALID: [1, "Data input to the block is in 18 bpp format, such that upper 18 bits contain RGB 666 and lower 14 bits do not contain any useful data."]
+  WORD_LENGTH:
+    V16_BIT: [0, Input data is 16 bits per pixel.]
+    V8_BIT: [1, Input data is 8 bits wide.]
+    V18_BIT: [2, Input data is 18 bits per pixel.]
+    V24_BIT: [3, Input data is 24 bits per pixel.]
+  LCD_DATABUS_WIDTH:
+    V16_BIT: [0, "16-bit data bus mode."]
+    V8_BIT: [1, "8-bit data bus mode."]
+    V18_BIT: [2, "18-bit data bus mode."]
+    V24_BIT: [3, "24-bit data bus mode."]
+  CSC_DATA_SWIZZLE:
+    NO_SWAP: [0, No byte swapping.(Little endian)]
+    BIG_ENDIAN_SWAP: [1, "Big Endian swap (swap bytes 0,3 and 1,2)."]
+    HWD_SWAP: [2, Swap half-words.]
+    HWD_BYTE_SWAP: [3, Swap bytes within each half-word.]
+  INPUT_DATA_SWIZZLE:
+    NO_SWAP: [0, No byte swapping.(Little endian)]
+    BIG_ENDIAN_SWAP: [1, "Big Endian swap (swap bytes 0,3 and 1,2)."]
+    HWD_SWAP: [2, Swap half-words.]
+    HWD_BYTE_SWAP: [3, Swap bytes within each half-word.]
+  DATA_SHIFT_DIR:
+    TXDATA_SHIFT_LEFT: [0, Data to be transmitted is shifted LEFT by SHIFT_NUM_BITS bits.]
+    TXDATA_SHIFT_RIGHT: [1, Data to be transmitted is shifted RIGHT by SHIFT_NUM_BITS bits.]
+"CTRL1,CTRL1_SET,CTRL1_CLR,CTRL1_TOG":
+  VSYNC_EDGE_IRQ:
+    NO_REQUEST: [0, No Interrupt Request Pending.]
+    REQUEST: [1, Interrupt Request Pending.]
+  CUR_FRAME_DONE_IRQ:
+    NO_REQUEST: [0, No Interrupt Request Pending.]
+    REQUEST: [1, Interrupt Request Pending.]
+  UNDERFLOW_IRQ:
+    NO_REQUEST: [0, No Interrupt Request Pending.]
+    REQUEST: [1, Interrupt Request Pending.]
+  OVERFLOW_IRQ:
+    NO_REQUEST: [0, No Interrupt Request Pending.]
+    REQUEST: [1, Interrupt Request Pending.]
+  BM_ERROR_IRQ:
+    NO_REQUEST: [0, No Interrupt Request Pending.]
+    REQUEST: [1, Interrupt Request Pending.]
+"CTRL2,CTRL2_SET,CTRL2_CLR,CTRL2_TOG":
+  EVEN_LINE_PATTERN:
+    RGB: [0, RGB]
+    RBG: [1, RBG]
+    GBR: [2, GBR]
+    GRB: [3, GRB]
+    BRG: [4, BRG]
+    BGR: [5, BGR]
+  ODD_LINE_PATTERN:
+    RGB: [0, RGB]
+    RBG: [1, RBG]
+    GBR: [2, GBR]
+    GRB: [3, GRB]
+    BRG: [4, BRG]
+    BGR: [5, BGR]
+  OUTSTANDING_REQS:
+    REQ_1: [0, REQ_1]
+    REQ_2: [1, REQ_2]
+    REQ_4: [2, REQ_4]
+    REQ_8: [3, REQ_8]
+    REQ_16: [4, REQ_16]
+"PIGEON_0_0,PIGEON_1_0,PIGEON_2_0,PIGEON_3_0,PIGEON_4_0,PIGEON_5_0,PIGEON_6_0,PIGEON_7_0,PIGEON_8_0,PIGEON_9_0,PIGEON_10_0,PIGEON_11_0":
+  POL:
+    ACTIVE_HIGH: [0, Normal Signal (Active high)]
+    ACTIVE_LOW: [1, Inverted signal (Active low)]
+  INC_SEL:
+    PCLK: [0, pclk]
+    LINE: [1, Line start pulse]
+    FRAME: [2, Frame start pulse]
+    SIG_ANOTHER: [3, Use another signal as tick event]
+  MASK_CNT_SEL:
+    HSTATE_CNT: [0, pclk counter within one hscan state]
+    HSTATE_CYCLE: [1, pclk cycle within one hscan state]
+    VSTATE_CNT: [2, line counter within one vscan state]
+    VSTATE_CYCLE: [3, line cycle within one vscan state]
+    FRAME_CNT: [4, frame counter]
+    FRAME_CYCLE: [5, frame cycle]
+    HCNT: [6, "horizontal counter (pclk counter within one line )"]
+    VCNT: [7, vertical counter (line counter within one frame)]
+  STATE_MASK:
+    FS: [1, FRAME SYNC]
+    FB: [2, FRAME BEGIN]
+    FD: [4, FRAME DATA]
+    FE: [8, FRAME END]
+    LS: [16, LINE SYNC]
+    LB: [32, LINE BEGIN]
+    LD: [64, LINE DATA]
+    LE: [128, LINE END]
+"PIGEON_0_1,PIGEON_1_1,PIGEON_2_1,PIGEON_3_1,PIGEON_4_1,PIGEON_5_1,PIGEON_6_1,PIGEON_7_1,PIGEON_8_1,PIGEON_9_1,PIGEON_10_1,PIGEON_11_1":
+  SET_CNT:
+    START_ACTIVE: [0, Start as active]
+  CLR_CNT:
+    CLEAR_USING_MASK: [0, Keep active until mask off]
+"PIGEON_0_2,PIGEON_1_2,PIGEON_2_2,PIGEON_3_2,PIGEON_4_2,PIGEON_5_2,PIGEON_6_2,PIGEON_7_2,PIGEON_8_2,PIGEON_9_2,PIGEON_10_2,PIGEON_11_2":
+  SIG_LOGIC:
+    DIS: [0, No logic operation]
+    AND: [1, "sigout = sig_another AND this_sig"]
+    OR: [2, "sigout = sig_another OR this_sig"]
+    MASK: [3, "mask = sig_another AND other_masks"]
+  SIG_ANOTHER:
+    CLEAR_USING_MASK: [0, Keep active until mask off]

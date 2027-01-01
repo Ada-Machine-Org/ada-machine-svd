@@ -1,0 +1,690 @@
+# SPDX-License-Identifier: BSD-3-Clause
+# Made by tools/import_svd.py. Do not edit: corrections go into patches/.
+_svd: ../device.svd
+_modify:
+  name: MK64F12
+  series: Kinetis_K
+  version: "1.6"
+  description: MK64F12 NXP Microcontroller
+_add:
+  FTFE_FlashConfig: {description: Flash configuration field, groupName: FTFE_FlashConfig, baseAddress: 0x0400, addressBlock: {offset: 0x0, size: 0x10, usage: registers}}
+  AIPS0: {description: AIPS-Lite Bridge, groupName: AIPS, baseAddress: 0x40000000, addressBlock: {offset: 0x0, size: 0x84, usage: registers}}
+  AIPS1: {description: AIPS-Lite Bridge, groupName: AIPS, baseAddress: 0x40080000, addressBlock: {offset: 0x0, size: 0x84, usage: registers}}
+  AXBS: {description: Crossbar switch, groupName: AXBS, baseAddress: 0x40004000, addressBlock: {offset: 0x0, size: 0xd04, usage: registers}}
+  DMA: {description: Enhanced direct memory access controller, groupName: DMA, baseAddress: 0x40008000, addressBlock: {offset: 0x0, size: 0x1200, usage: registers}}
+  FB: {description: FlexBus external bus interface, groupName: FB, baseAddress: 0x4000c000, addressBlock: {offset: 0x0, size: 0x64, usage: registers}}
+  SYSMPU: {description: Memory protection unit, groupName: SYSMPU, baseAddress: 0x4000d000, addressBlock: {offset: 0x0, size: 0x830, usage: registers}}
+  FMC: {description: Flash Memory Controller, groupName: FMC, baseAddress: 0x4001f000, addressBlock: {offset: 0x0, size: 0x280, usage: registers}}
+  FTFE: {description: Flash Memory Interface, groupName: FTFE, baseAddress: 0x40020000, addressBlock: {offset: 0x0, size: 0x18, usage: registers}}
+  DMAMUX: {description: DMA channel multiplexor, groupName: DMAMUX, baseAddress: 0x40021000, addressBlock: {offset: 0x0, size: 0x10, usage: registers}}
+  CAN0: {description: Flex Controller Area Network module, groupName: CAN, baseAddress: 0x40024000, addressBlock: {offset: 0x0, size: 0x8c0, usage: registers}}
+  RNG:
+    description: Random Number Generator Accelerator
+    groupName: RNG
+    baseAddress: 0x40029000
+    addressBlock: {offset: 0x0, size: 0x10, usage: registers}
+    interrupts:
+      RNG: {value: 23}
+  SPI0:
+    description: Serial Peripheral Interface
+    groupName: SPI
+    baseAddress: 0x4002c000
+    addressBlock: {offset: 0x0, size: 0x8c, usage: registers}
+    interrupts:
+      SPI0: {value: 26}
+  SPI1:
+    description: Serial Peripheral Interface
+    groupName: SPI
+    baseAddress: 0x4002d000
+    addressBlock: {offset: 0x0, size: 0x8c, usage: registers}
+    interrupts:
+      SPI1: {value: 27}
+  SPI2:
+    description: Serial Peripheral Interface
+    groupName: SPI
+    baseAddress: 0x400ac000
+    addressBlock: {offset: 0x0, size: 0x8c, usage: registers}
+    interrupts:
+      SPI2: {value: 65}
+  I2S0: {description: "Inter-IC Sound / Synchronous Audio Interface", groupName: I2S, baseAddress: 0x4002f000, addressBlock: {offset: 0x0, size: 0x108, usage: registers}}
+  CRC: {description: Cyclic Redundancy Check, groupName: CRC, baseAddress: 0x40032000, addressBlock: {offset: 0x0, size: 0xc, usage: registers}}
+  USBDCD:
+    description: USB Device Charger Detection module
+    groupName: USBDCD
+    baseAddress: 0x40035000
+    addressBlock: {offset: 0x0, size: 0x1c, usage: registers}
+    interrupts:
+      USBDCD: {value: 54}
+  PDB0:
+    description: Programmable Delay Block
+    groupName: PDB
+    baseAddress: 0x40036000
+    addressBlock: {offset: 0x0, size: 0x1a0, usage: registers}
+    interrupts:
+      PDB0: {value: 52}
+  PIT: {description: Periodic Interrupt Timer, groupName: PIT, baseAddress: 0x40037000, addressBlock: {offset: 0x0, size: 0x140, usage: registers}}
+  FTM0:
+    description: FlexTimer Module
+    groupName: FTM
+    baseAddress: 0x40038000
+    addressBlock: {offset: 0x0, size: 0x9c, usage: registers}
+    interrupts:
+      FTM0: {value: 42}
+  FTM1:
+    description: FlexTimer Module
+    groupName: FTM
+    baseAddress: 0x40039000
+    addressBlock: {offset: 0x0, size: 0x9c, usage: registers}
+    interrupts:
+      FTM1: {value: 43}
+  FTM2:
+    description: FlexTimer Module
+    groupName: FTM
+    baseAddress: 0x4003a000
+    addressBlock: {offset: 0x0, size: 0x9c, usage: registers}
+    interrupts:
+      FTM2: {value: 44}
+  FTM3:
+    description: FlexTimer Module
+    groupName: FTM
+    baseAddress: 0x400b9000
+    addressBlock: {offset: 0x0, size: 0x9c, usage: registers}
+    interrupts:
+      FTM3: {value: 71}
+  ADC0:
+    description: Analog-to-Digital Converter
+    groupName: ADC
+    baseAddress: 0x4003b000
+    addressBlock: {offset: 0x0, size: 0x70, usage: registers}
+    interrupts:
+      ADC0: {value: 39}
+  ADC1:
+    description: Analog-to-Digital Converter
+    groupName: ADC
+    baseAddress: 0x400bb000
+    addressBlock: {offset: 0x0, size: 0x70, usage: registers}
+    interrupts:
+      ADC1: {value: 73}
+  RTC: {description: Secure Real Time Clock, groupName: RTC, baseAddress: 0x4003d000, addressBlock: {offset: 0x0, size: 0x808, usage: registers}}
+  RFVBAT: {description: VBAT register file, groupName: RFVBAT, baseAddress: 0x4003e000, addressBlock: {offset: 0x0, size: 0x20, usage: registers}}
+  LPTMR0:
+    description: Low Power Timer
+    groupName: LPTMR
+    baseAddress: 0x40040000
+    addressBlock: {offset: 0x0, size: 0x10, usage: registers}
+    interrupts:
+      LPTMR0: {value: 58}
+  RFSYS: {description: System register file, groupName: RFSYS, baseAddress: 0x40041000, addressBlock: {offset: 0x0, size: 0x20, usage: registers}}
+  SIM: {description: System Integration Module, groupName: SIM, baseAddress: 0x40047000, addressBlock: {offset: 0x0, size: 0x1064, usage: registers}}
+  PORTA:
+    description: Pin Control and Interrupts
+    groupName: PORT
+    baseAddress: 0x40049000
+    addressBlock: {offset: 0x0, size: 0xa4, usage: registers}
+    interrupts:
+      PORTA: {value: 59}
+  PORTB:
+    description: Pin Control and Interrupts
+    groupName: PORT
+    baseAddress: 0x4004a000
+    addressBlock: {offset: 0x0, size: 0xa4, usage: registers}
+    interrupts:
+      PORTB: {value: 60}
+  PORTC:
+    description: Pin Control and Interrupts
+    groupName: PORT
+    baseAddress: 0x4004b000
+    addressBlock: {offset: 0x0, size: 0xa4, usage: registers}
+    interrupts:
+      PORTC: {value: 61}
+  PORTD:
+    description: Pin Control and Interrupts
+    groupName: PORT
+    baseAddress: 0x4004c000
+    addressBlock: {offset: 0x0, size: 0xcc, usage: registers}
+    interrupts:
+      PORTD: {value: 62}
+  PORTE:
+    description: Pin Control and Interrupts
+    groupName: PORT
+    baseAddress: 0x4004d000
+    addressBlock: {offset: 0x0, size: 0xa4, usage: registers}
+    interrupts:
+      PORTE: {value: 63}
+  WDOG:
+    description: Generation 2008 Watchdog Timer
+    groupName: WDOG
+    baseAddress: 0x40052000
+    addressBlock: {offset: 0x0, size: 0x18, usage: registers}
+    interrupts:
+      WDOG_EWM: {value: 22}
+  EWM:
+    description: External Watchdog Monitor
+    groupName: EWM
+    baseAddress: 0x40061000
+    addressBlock: {offset: 0x0, size: 0x4, usage: registers}
+    interrupts:
+      WDOG_EWM: {value: 22}
+  CMT:
+    description: Carrier Modulator Transmitter
+    groupName: CMT
+    baseAddress: 0x40062000
+    addressBlock: {offset: 0x0, size: 0xc, usage: registers}
+    interrupts:
+      CMT: {value: 45}
+  MCG: {description: Multipurpose Clock Generator module, groupName: MCG, baseAddress: 0x40064000, addressBlock: {offset: 0x0, size: 0xe, usage: registers}}
+  OSC: {description: Oscillator, groupName: OSC, baseAddress: 0x40065000, addressBlock: {offset: 0x0, size: 0x1, usage: registers}}
+  I2C0:
+    description: Inter-Integrated Circuit
+    groupName: I2C
+    baseAddress: 0x40066000
+    addressBlock: {offset: 0x0, size: 0xc, usage: registers}
+    interrupts:
+      I2C0: {value: 24}
+  I2C1:
+    description: Inter-Integrated Circuit
+    groupName: I2C
+    baseAddress: 0x40067000
+    addressBlock: {offset: 0x0, size: 0xc, usage: registers}
+    interrupts:
+      I2C1: {value: 25}
+  I2C2:
+    description: Inter-Integrated Circuit
+    groupName: I2C
+    baseAddress: 0x400e6000
+    addressBlock: {offset: 0x0, size: 0xc, usage: registers}
+    interrupts:
+      I2C2: {value: 74}
+  UART0: {description: Serial Communication Interface, groupName: UART, baseAddress: 0x4006a000, addressBlock: {offset: 0x0, size: 0x20, usage: registers}}
+  UART1: {description: Serial Communication Interface, groupName: UART, baseAddress: 0x4006b000, addressBlock: {offset: 0x0, size: 0x17, usage: registers}}
+  UART2: {description: Serial Communication Interface, groupName: UART, baseAddress: 0x4006c000, addressBlock: {offset: 0x0, size: 0x17, usage: registers}}
+  UART3: {description: Serial Communication Interface, groupName: UART, baseAddress: 0x4006d000, addressBlock: {offset: 0x0, size: 0x17, usage: registers}}
+  UART4: {description: Serial Communication Interface, groupName: UART, baseAddress: 0x400ea000, addressBlock: {offset: 0x0, size: 0x17, usage: registers}}
+  UART5: {description: Serial Communication Interface, groupName: UART, baseAddress: 0x400eb000, addressBlock: {offset: 0x0, size: 0x17, usage: registers}}
+  USB0:
+    description: "Universal Serial Bus, OTG Capable Controller"
+    groupName: USB
+    baseAddress: 0x40072000
+    addressBlock: {offset: 0x0, size: 0x15d, usage: registers}
+    interrupts:
+      USB0: {value: 53}
+  CMP0:
+    description: "High-Speed Comparator (CMP), Voltage Reference (VREF) Digital-to-Analog Converter (DAC), and Analog Mux (ANMUX)"
+    groupName: CMP
+    baseAddress: 0x40073000
+    addressBlock: {offset: 0x0, size: 0x6, usage: registers}
+    interrupts:
+      CMP0: {value: 40}
+  CMP1:
+    description: "High-Speed Comparator (CMP), Voltage Reference (VREF) Digital-to-Analog Converter (DAC), and Analog Mux (ANMUX)"
+    groupName: CMP
+    baseAddress: 0x40073008
+    addressBlock: {offset: 0x0, size: 0x6, usage: registers}
+    interrupts:
+      CMP1: {value: 41}
+  CMP2:
+    description: "High-Speed Comparator (CMP), Voltage Reference (VREF) Digital-to-Analog Converter (DAC), and Analog Mux (ANMUX)"
+    groupName: CMP
+    baseAddress: 0x40073010
+    addressBlock: {offset: 0x0, size: 0x6, usage: registers}
+    interrupts:
+      CMP2: {value: 70}
+  VREF: {description: Voltage Reference, groupName: VREF, baseAddress: 0x40074000, addressBlock: {offset: 0x0, size: 0x2, usage: registers}}
+  LLWU:
+    description: Low leakage wakeup unit
+    groupName: LLWU
+    baseAddress: 0x4007c000
+    addressBlock: {offset: 0x0, size: 0xb, usage: registers}
+    interrupts:
+      LLWU: {value: 21}
+  PMC:
+    description: Power Management Controller
+    groupName: PMC
+    baseAddress: 0x4007d000
+    addressBlock: {offset: 0x0, size: 0x3, usage: registers}
+    interrupts:
+      LVD_LVW: {value: 20}
+  SMC: {description: System Mode Controller, groupName: SMC, baseAddress: 0x4007e000, addressBlock: {offset: 0x0, size: 0x4, usage: registers}}
+  RCM: {description: Reset Control Module, groupName: RCM, baseAddress: 0x4007f000, addressBlock: {offset: 0x0, size: 0x8, usage: registers}}
+  SDHC:
+    description: Secured Digital Host Controller
+    groupName: SDHC
+    baseAddress: 0x400b1000
+    addressBlock: {offset: 0x0, size: 0x100, usage: registers}
+    interrupts:
+      SDHC: {value: 81}
+  ENET: {description: Ethernet MAC-NET Core, groupName: ENET, baseAddress: 0x400c0000, addressBlock: {offset: 0x4, size: 0x624, usage: registers}}
+  DAC0:
+    description: "12-Bit Digital-to-Analog Converter"
+    groupName: DAC
+    baseAddress: 0x400cc000
+    addressBlock: {offset: 0x0, size: 0x24, usage: registers}
+    interrupts:
+      DAC0: {value: 56}
+  DAC1:
+    description: "12-Bit Digital-to-Analog Converter"
+    groupName: DAC
+    baseAddress: 0x400cd000
+    addressBlock: {offset: 0x0, size: 0x24, usage: registers}
+    interrupts:
+      DAC1: {value: 72}
+  GPIOA:
+    description: General Purpose Input/Output
+    groupName: GPIO
+    baseAddress: 0x400ff000
+    addressBlock: {offset: 0x0, size: 0x18, usage: registers}
+    interrupts:
+      PORTA: {value: 59}
+  GPIOB:
+    description: General Purpose Input/Output
+    groupName: GPIO
+    baseAddress: 0x400ff040
+    addressBlock: {offset: 0x0, size: 0x18, usage: registers}
+    interrupts:
+      PORTB: {value: 60}
+  GPIOC:
+    description: General Purpose Input/Output
+    groupName: GPIO
+    baseAddress: 0x400ff080
+    addressBlock: {offset: 0x0, size: 0x18, usage: registers}
+    interrupts:
+      PORTC: {value: 61}
+  GPIOD:
+    description: General Purpose Input/Output
+    groupName: GPIO
+    baseAddress: 0x400ff0c0
+    addressBlock: {offset: 0x0, size: 0x18, usage: registers}
+    interrupts:
+      PORTD: {value: 62}
+  GPIOE:
+    description: General Purpose Input/Output
+    groupName: GPIO
+    baseAddress: 0x400ff100
+    addressBlock: {offset: 0x0, size: 0x18, usage: registers}
+    interrupts:
+      PORTE: {value: 63}
+  MCM:
+    description: Core Platform Miscellaneous Control Module
+    groupName: MCM
+    baseAddress: 0xe0080000
+    addressBlock: {offset: 0x8, size: 0x2c, usage: registers}
+    interrupts:
+      MCM: {value: 17}
+  CAU: {description: Memory Mapped Cryptographic Acceleration Unit (MMCAU), groupName: CAU, baseAddress: 0xe0081000, addressBlock: {offset: 0x0, size: 0xb6c, usage: registers}}
+FTFE_FlashConfig:
+  _include:
+    - ../peripherals/ftfe_flashconfig/backkey3.yaml
+    - ../peripherals/ftfe_flashconfig/fopt.yaml
+AIPS0:
+  _include:
+    - ../peripherals/aips/mpra-mk64f12.yaml
+    - ../peripherals/aips/pacra.yaml
+    - ../peripherals/aips/pacrc.yaml
+AIPS1:
+  _include:
+    - ../peripherals/aips/mpra-mk64f12.yaml
+    - ../peripherals/aips/pacrc.yaml
+    - ../peripherals/aips/pacra-mk64f12.yaml
+    - ../peripherals/aips/pacrb.yaml
+AXBS:
+  _include:
+    - ../peripherals/axbs/prs%s-mk64f12.yaml
+    - ../peripherals/axbs/crs%s.yaml
+DMA:
+  _include:
+    - ../peripherals/dma/erq.yaml
+    - ../peripherals/dma/interrupts-mk20d7.yaml
+    - ../peripherals/dma/cr-mk64f12.yaml
+FB:
+  _include:
+    - ../peripherals/fb/csar%s-mk64f12.yaml
+    - ../peripherals/fb/cscr%s.yaml
+SYSMPU:
+  _include:
+    - ../peripherals/sysmpu/cesr.yaml
+FMC:
+  _include:
+    - ../peripherals/fmc/pfapr.yaml
+    - ../peripherals/fmc/pfb0cr-mk64f12.yaml
+FTFE:
+  _include:
+    - ../peripherals/ftfe/fstat.yaml
+    - ../peripherals/ftfe/fcnfg.yaml
+    - ../peripherals/ftfe/interrupts.yaml
+DMAMUX:
+  _include:
+    - ../peripherals/dmamux/chcfg%s-mk64f12.yaml
+CAN0:
+  _include:
+    - ../peripherals/can/ecr.yaml
+    - ../peripherals/can/rxfir.yaml
+    - ../peripherals/can/mcr-mk64f12.yaml
+    - ../peripherals/can/timer.yaml
+    - ../peripherals/can/interrupts-mk64f12.yaml
+RNG:
+  _include:
+    - ../peripherals/rng/cr.yaml
+SPI0:
+  _include:
+    - ../peripherals/spi/mcr-mk64f12.yaml
+    - ../peripherals/spi/tcr.yaml
+    - ../peripherals/spi/ctar%s-mk64f12.yaml
+    - ../peripherals/spi/ctar_slave.yaml
+SPI1:
+  _include:
+    - ../peripherals/spi/mcr-mk64f12.yaml
+    - ../peripherals/spi/tcr.yaml
+    - ../peripherals/spi/ctar%s-mk64f12-spi1.yaml
+    - ../peripherals/spi/ctar_slave-mk64f12.yaml
+SPI2:
+  _include:
+    - ../peripherals/spi/mcr-mk64f12.yaml
+    - ../peripherals/spi/tcr.yaml
+    - ../peripherals/spi/ctar%s-mk64f12-spi2.yaml
+    - ../peripherals/spi/ctar_slave-mk64f12-spi2.yaml
+I2S0:
+  _include:
+    - ../peripherals/i2s/tcr2.yaml
+    - ../peripherals/i2s/mcr.yaml
+    - ../peripherals/i2s/tcsr-mk64f12.yaml
+    - ../peripherals/i2s/tcr3.yaml
+    - ../peripherals/i2s/interrupts-mk64f12.yaml
+CRC:
+  _include:
+    - ../peripherals/crc/gpolyl.yaml
+    - ../peripherals/crc/data.yaml
+USBDCD:
+  _include:
+    - ../peripherals/usbdcd/control-mk64f12.yaml
+    - ../peripherals/usbdcd/status.yaml
+PDB0:
+  _include:
+    - ../peripherals/pdb/sc-mk64f12.yaml
+    - ../peripherals/pdb/po%sdly.yaml
+PIT:
+  _include:
+    - ../peripherals/pit/mcr.yaml
+    - ../peripherals/pit/cval%s.yaml
+    - ../peripherals/pit/ldval%s-mk64f12.yaml
+    - ../peripherals/pit/interrupts-mk64f12.yaml
+FTM0:
+  _include:
+    - ../peripherals/ftm/c%sv.yaml
+    - ../peripherals/ftm/outmask.yaml
+    - ../peripherals/ftm/sc-mk64f12.yaml
+    - ../peripherals/ftm/c%ssc-mk64f12.yaml
+    - ../peripherals/ftm/mode.yaml
+FTM1:
+  _include:
+    - ../peripherals/ftm/outmask.yaml
+    - ../peripherals/ftm/c%sv-mk20d7.yaml
+    - ../peripherals/ftm/sc-mk64f12.yaml
+    - ../peripherals/ftm/mode.yaml
+    - ../peripherals/ftm/c%ssc-mk64f12-ftm1.yaml
+FTM2:
+  _include:
+    - ../peripherals/ftm/outmask.yaml
+    - ../peripherals/ftm/c%sv-mk20d7.yaml
+    - ../peripherals/ftm/sc-mk64f12.yaml
+    - ../peripherals/ftm/mode.yaml
+    - ../peripherals/ftm/c%ssc-mk64f12-ftm1.yaml
+FTM3:
+  _include:
+    - ../peripherals/ftm/c%sv.yaml
+    - ../peripherals/ftm/outmask.yaml
+    - ../peripherals/ftm/sc-mk64f12.yaml
+    - ../peripherals/ftm/c%ssc-mk64f12.yaml
+    - ../peripherals/ftm/mode.yaml
+ADC0:
+  _include:
+    - ../peripherals/adc/sc1%s.yaml
+    - ../peripherals/adc/cfg1.yaml
+ADC1:
+  _include:
+    - ../peripherals/adc/sc1%s.yaml
+    - ../peripherals/adc/cfg1.yaml
+RTC:
+  _include:
+    - ../peripherals/rtc/tsr.yaml
+    - ../peripherals/rtc/tcr.yaml
+    - ../peripherals/rtc/sr.yaml
+    - ../peripherals/rtc/lr.yaml
+    - ../peripherals/rtc/cr-mk64f12.yaml
+    - ../peripherals/rtc/war.yaml
+    - ../peripherals/rtc/interrupts-mk64f12.yaml
+RFVBAT:
+  _include:
+    - ../peripherals/rfvbat/reg%s-mk64f12.yaml
+LPTMR0:
+  _include:
+    - ../peripherals/lptmr/csr.yaml
+    - ../peripherals/lptmr/cmr.yaml
+RFSYS:
+  _include:
+    - ../peripherals/rfsys/reg%s-mk64f12.yaml
+SIM:
+  _include:
+    - ../peripherals/sim/uidml.yaml
+    - ../peripherals/sim/sopt5.yaml
+    - ../peripherals/sim/scgc4.yaml
+    - ../peripherals/sim/sopt1-mk64f12.yaml
+    - ../peripherals/sim/sopt2.yaml
+PORTA:
+  _include:
+    - ../peripherals/port/pcr0-mk64f12.yaml
+    - ../peripherals/port/pcr6-mk64f12.yaml
+    - ../peripherals/port/pcr12-mk64f12.yaml
+    - ../peripherals/port/pcr13.yaml
+    - ../peripherals/port/pcr16-mk64f12.yaml
+    - ../peripherals/port/pcr24.yaml
+    - ../peripherals/port/gpclr.yaml
+PORTB:
+  _include:
+    - ../peripherals/port/pcr6-mk64f12.yaml
+    - ../peripherals/port/pcr16-mk64f12.yaml
+    - ../peripherals/port/gpclr.yaml
+    - ../peripherals/port/pcr0-mk64f12-portb.yaml
+    - ../peripherals/port/pcr12-mk64f12-portb.yaml
+    - ../peripherals/port/pcr13-mk64f12.yaml
+    - ../peripherals/port/pcr24-mk64f12.yaml
+PORTC:
+  _include:
+    - ../peripherals/port/pcr6-mk64f12.yaml
+    - ../peripherals/port/pcr12-mk64f12.yaml
+    - ../peripherals/port/pcr13.yaml
+    - ../peripherals/port/pcr16-mk64f12.yaml
+    - ../peripherals/port/gpclr.yaml
+    - ../peripherals/port/pcr0-mk64f12-portb.yaml
+    - ../peripherals/port/pcr24-mk64f12.yaml
+PORTD:
+  _include:
+    - ../peripherals/port/dfwr.yaml
+    - ../peripherals/port/pcr6-mk64f12.yaml
+    - ../peripherals/port/pcr12-mk64f12.yaml
+    - ../peripherals/port/pcr13.yaml
+    - ../peripherals/port/gpclr.yaml
+    - ../peripherals/port/pcr0-mk64f12-portb.yaml
+    - ../peripherals/port/pcr24-mk64f12.yaml
+    - ../peripherals/port/pcr16-mk64f12-portd.yaml
+    - ../peripherals/port/dfer.yaml
+    - ../peripherals/port/dfcr.yaml
+PORTE:
+  _include:
+    - ../peripherals/port/pcr6-mk64f12.yaml
+    - ../peripherals/port/pcr12-mk64f12.yaml
+    - ../peripherals/port/pcr24.yaml
+    - ../peripherals/port/gpclr.yaml
+    - ../peripherals/port/pcr0-mk64f12-portb.yaml
+    - ../peripherals/port/pcr13-mk64f12.yaml
+    - ../peripherals/port/pcr16-mk64f12-portd.yaml
+WDOG:
+  _include:
+    - ../peripherals/wdog/stctrlh-mk64f12.yaml
+EWM:
+  _include:
+    - ../peripherals/ewm/ctrl.yaml
+    - ../peripherals/ewm/serv-mk64f12.yaml
+CMT:
+  _include:
+    - ../peripherals/cmt/cgh1.yaml
+    - ../peripherals/cmt/oc-mk64f12.yaml
+    - ../peripherals/cmt/cmd1.yaml
+MCG:
+  _include:
+    - ../peripherals/mcg/c3.yaml
+    - ../peripherals/mcg/c5.yaml
+    - ../peripherals/mcg/sc.yaml
+    - ../peripherals/mcg/c1-mk64f12.yaml
+    - ../peripherals/mcg/c2.yaml
+OSC:
+  _include:
+    - ../peripherals/osc/cr.yaml
+I2C0:
+  _include:
+    - ../peripherals/i2c/a1.yaml
+    - ../peripherals/i2c/f.yaml
+    - ../peripherals/i2c/flt.yaml
+    - ../peripherals/i2c/c2-mk64f12.yaml
+I2C1:
+  _include:
+    - ../peripherals/i2c/a1.yaml
+    - ../peripherals/i2c/f.yaml
+    - ../peripherals/i2c/flt.yaml
+    - ../peripherals/i2c/c2-mk64f12.yaml
+I2C2:
+  _include:
+    - ../peripherals/i2c/a1.yaml
+    - ../peripherals/i2c/f.yaml
+    - ../peripherals/i2c/flt.yaml
+    - ../peripherals/i2c/c2-mk64f12.yaml
+UART0:
+  _include:
+    - ../peripherals/uart/ma1.yaml
+    - ../peripherals/uart/bdl.yaml
+    - ../peripherals/uart/wp7816t1.yaml
+    - ../peripherals/uart/wn7816.yaml
+    - ../peripherals/uart/bdh-mk64f12.yaml
+    - ../peripherals/uart/c1.yaml
+    - ../peripherals/uart/c7816-mk64f12.yaml
+    - ../peripherals/uart/ie7816.yaml
+    - ../peripherals/uart/interrupts-mk64f12.yaml
+UART1:
+  _include:
+    - ../peripherals/uart/ma1.yaml
+    - ../peripherals/uart/bdl.yaml
+    - ../peripherals/uart/bdh-mk64f12.yaml
+    - ../peripherals/uart/c1.yaml
+    - ../peripherals/uart/interrupts-mk64f12-uart1.yaml
+UART2:
+  _include:
+    - ../peripherals/uart/ma1.yaml
+    - ../peripherals/uart/bdl.yaml
+    - ../peripherals/uart/bdh-mk64f12.yaml
+    - ../peripherals/uart/c1.yaml
+    - ../peripherals/uart/interrupts-mk64f12-uart2.yaml
+UART3:
+  _include:
+    - ../peripherals/uart/ma1.yaml
+    - ../peripherals/uart/bdl.yaml
+    - ../peripherals/uart/bdh-mk64f12.yaml
+    - ../peripherals/uart/c1.yaml
+    - ../peripherals/uart/interrupts-mk64f12-uart3.yaml
+UART4:
+  _include:
+    - ../peripherals/uart/ma1.yaml
+    - ../peripherals/uart/bdl.yaml
+    - ../peripherals/uart/bdh-mk64f12.yaml
+    - ../peripherals/uart/c1.yaml
+    - ../peripherals/uart/interrupts-mk64f12-uart4.yaml
+UART5:
+  _include:
+    - ../peripherals/uart/ma1.yaml
+    - ../peripherals/uart/bdl.yaml
+    - ../peripherals/uart/bdh-mk64f12.yaml
+    - ../peripherals/uart/c1.yaml
+    - ../peripherals/uart/interrupts-mk64f12-uart5.yaml
+USB0:
+  _include:
+    - ../peripherals/usb/perid.yaml
+    - ../peripherals/usb/otgstat.yaml
+    - ../peripherals/usb/usbfrmadjust.yaml
+    - ../peripherals/usb/idcomp-mk64f12.yaml
+    - ../peripherals/usb/addinfo.yaml
+CMP0:
+  _include:
+    - ../peripherals/cmp/cr0.yaml
+    - ../peripherals/cmp/fpr.yaml
+    - ../peripherals/cmp/daccr.yaml
+    - ../peripherals/cmp/cr1-mk64f12.yaml
+CMP1:
+  _include:
+    - ../peripherals/cmp/cr0.yaml
+    - ../peripherals/cmp/fpr.yaml
+    - ../peripherals/cmp/daccr.yaml
+    - ../peripherals/cmp/cr1-mk64f12.yaml
+CMP2:
+  _include:
+    - ../peripherals/cmp/cr0.yaml
+    - ../peripherals/cmp/fpr.yaml
+    - ../peripherals/cmp/daccr.yaml
+    - ../peripherals/cmp/cr1-mk64f12.yaml
+VREF:
+  _include:
+    - ../peripherals/vref/trm-mk64f12.yaml
+LLWU:
+  _include:
+    - ../peripherals/llwu/pe1.yaml
+    - ../peripherals/llwu/me.yaml
+    - ../peripherals/llwu/rst.yaml
+PMC:
+  _include:
+    - ../peripherals/pmc/lvdsc1.yaml
+    - ../peripherals/pmc/regsc.yaml
+SMC:
+  _include:
+    - ../peripherals/smc/pmprot.yaml
+    - ../peripherals/smc/pmctrl-mk64f12.yaml
+RCM:
+  _include:
+    - ../peripherals/rcm/srs0.yaml
+    - ../peripherals/rcm/srs1-mk64f12.yaml
+SDHC:
+  _include:
+    - ../peripherals/sdhc/dsaddr.yaml
+    - ../peripherals/sdhc/vendor.yaml
+ENET:
+  _include:
+    - ../peripherals/enet/eir.yaml
+    - ../peripherals/enet/mmfr.yaml
+    - ../peripherals/enet/palr.yaml
+    - ../peripherals/enet/interrupts.yaml
+DAC0:
+  _include:
+    - ../peripherals/dac/dat%sl-mk64f12.yaml
+    - ../peripherals/dac/sr.yaml
+DAC1:
+  _include:
+    - ../peripherals/dac/dat%sl-mk64f12.yaml
+    - ../peripherals/dac/sr.yaml
+GPIOA:
+  _include:
+    - ../peripherals/gpio/pdor-mk64f12.yaml
+GPIOB:
+  _include:
+    - ../peripherals/gpio/pdor-mk64f12.yaml
+GPIOC:
+  _include:
+    - ../peripherals/gpio/pdor-mk64f12.yaml
+GPIOD:
+  _include:
+    - ../peripherals/gpio/pdor-mk64f12.yaml
+GPIOE:
+  _include:
+    - ../peripherals/gpio/pdor-mk64f12.yaml
+MCM:
+  _include:
+    - ../peripherals/mcm/plasc-mk64f12.yaml
+    - ../peripherals/mcm/plamc.yaml
+CAU:
+  _include:
+    - ../peripherals/cau/cau_direct0.yaml

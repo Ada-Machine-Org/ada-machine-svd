@@ -1,0 +1,20 @@
+# SPDX-License-Identifier: BSD-3-Clause
+# Which peripheral an interrupt belongs to, if its name does not say it. See tools/owners.py
+# The channels of the KL26 have EINT, those of the others INTMAJOR
+'DMA\d+(?:_DMA\d+)?': {at: [DMA, DMA0], bit: 'INTMAJOR|EINT'}
+'DMA_ERROR': {at: DMA0, bit: 'EEI\d+'}
+'PIT\d': {at: PIT, bit: TIE}
+'LVD_LVW': {at: PMC, bit: LVDIE}
+'Read_Collision': {at: [FTFL, FTFE], bit: RDCOLLIE}
+'LLW': {at: LLWU}
+'LPTimer': {at: LPTMR0, bit: TIE}
+# The external watchdog monitor has the same one
+'Watchdog': {at: [WDOG, EWM], bit: 'IRQRSTEN|INTEN'}
+'SWI|CORE|CTI\d_ERROR|SJC': {at: VIRTUAL}
+'GPR_IRQ': {at: IOMUXC_GPR, bit: GINT}
+'ACMP(\d)': {at: 'CMP\1', bit: IER}
+'GPIO6_7_8_9': {at: [GPIO6, GPIO7, GPIO8, GPIO9], bit: IMR}
+'TEMP_(?:LOW_HIGH|PANIC)': {at: TEMPMON, bit: '.*ALARM_VALUE'}
+'USB_OTG(\d)': {at: 'USB\1', bit: UE}
+'USB_PHY(\d)': {at: 'USBPHY\1', bit: 'ENIRQ.*'}
+'XBAR1_IRQ_\d_\d': {at: XBARA1, bit: 'IEN\d'}

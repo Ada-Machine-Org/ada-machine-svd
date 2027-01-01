@@ -1,0 +1,676 @@
+# SPDX-License-Identifier: BSD-3-Clause
+# Made by tools/import_svd.py. Do not edit: corrections go into patches/.
+_add:
+  ECR:
+    description: Error Counter
+    addressOffset: 0x1c
+    resetValue: 0x0
+    resetMask: 0xffffffff
+    fields:
+      TXERRCNT: {description: Transmit Error Counter, bitOffset: 0, bitWidth: 8, access: read-write}
+      RXERRCNT: {description: Receive Error Counter, bitOffset: 8, bitWidth: 8, access: read-write}
+  CRCR:
+    description: CRC Register
+    addressOffset: 0x44
+    access: read-only
+    resetValue: 0x0
+    resetMask: 0xffffffff
+    fields:
+      TXCRC: {description: CRC Transmitted, bitOffset: 0, bitWidth: 15, access: read-only}
+      MBCRC: {description: CRC Mailbox, bitOffset: 16, bitWidth: 7, access: read-only}
+  CS0:
+    description: Message Buffer 0 CS Register
+    addressOffset: 0x80
+    resetValue: 0x0
+    resetMask: 0xffffffff
+    fields:
+      TIME_STAMP: {description: "Free-Running Counter Time stamp. This 16-bit field is a copy of the Free-Running Timer, captured for Tx and Rx frames at the time when the beginning of the Identifier field appears on the CAN bus.", bitOffset: 0, bitWidth: 16, access: read-write}
+      DLC: {description: Length of the data to be stored/transmitted., bitOffset: 16, bitWidth: 4, access: read-write}
+      RTR: {description: Remote Transmission Request. One/zero for remote/data frame., bitOffset: 20, bitWidth: 1, access: read-write}
+      IDE: {description: ID Extended. One/zero for extended/standard format frame., bitOffset: 21, bitWidth: 1, access: read-write}
+      SRR: {description: Substitute Remote Request. Contains a fixed recessive bit., bitOffset: 22, bitWidth: 1, access: read-write}
+      CODE: {description: Reserved, bitOffset: 24, bitWidth: 4, access: read-write}
+  ID0:
+    description: Message Buffer 0 ID Register
+    addressOffset: 0x84
+    resetValue: 0x0
+    resetMask: 0xffffffff
+    fields:
+      EXT: {description: Contains extended (LOW word) identifier of message buffer., bitOffset: 0, bitWidth: 18, access: read-write}
+      STD: {description: Contains standard/extended (HIGH word) identifier of message buffer., bitOffset: 18, bitWidth: 11, access: read-write}
+      PRIO: {description: Local priority. This 3-bit fieldis only used when LPRIO_EN bit is set in MCR and it only makes sense for Tx buffers. These bits are not transmitted. They are appended to the regular ID to define the transmission priority., bitOffset: 29, bitWidth: 3, access: read-write}
+  WORD00:
+    description: Message Buffer 0 WORD0 Register
+    addressOffset: 0x88
+    resetValue: 0x0
+    resetMask: 0xffffffff
+    fields:
+      DATA_BYTE_3: {description: Data byte 3 of Rx/Tx frame., bitOffset: 0, bitWidth: 8, access: read-write}
+      DATA_BYTE_2: {description: Data byte 2 of Rx/Tx frame., bitOffset: 8, bitWidth: 8, access: read-write}
+      DATA_BYTE_1: {description: Data byte 1 of Rx/Tx frame., bitOffset: 16, bitWidth: 8, access: read-write}
+      DATA_BYTE_0: {description: Data byte 0 of Rx/Tx frame., bitOffset: 24, bitWidth: 8, access: read-write}
+  WORD10:
+    description: Message Buffer 0 WORD1 Register
+    addressOffset: 0x8c
+    resetValue: 0x0
+    resetMask: 0xffffffff
+    fields:
+      DATA_BYTE_7: {description: Data byte 7 of Rx/Tx frame., bitOffset: 0, bitWidth: 8, access: read-write}
+      DATA_BYTE_6: {description: Data byte 6 of Rx/Tx frame., bitOffset: 8, bitWidth: 8, access: read-write}
+      DATA_BYTE_5: {description: Data byte 5 of Rx/Tx frame., bitOffset: 16, bitWidth: 8, access: read-write}
+      DATA_BYTE_4: {description: Data byte 4 of Rx/Tx frame., bitOffset: 24, bitWidth: 8, access: read-write}
+  CS1:
+    description: Message Buffer 1 CS Register
+    addressOffset: 0x90
+    resetValue: 0x0
+    resetMask: 0xffffffff
+    fields:
+      TIME_STAMP: {description: "Free-Running Counter Time stamp. This 16-bit field is a copy of the Free-Running Timer, captured for Tx and Rx frames at the time when the beginning of the Identifier field appears on the CAN bus.", bitOffset: 0, bitWidth: 16, access: read-write}
+      DLC: {description: Length of the data to be stored/transmitted., bitOffset: 16, bitWidth: 4, access: read-write}
+      RTR: {description: Remote Transmission Request. One/zero for remote/data frame., bitOffset: 20, bitWidth: 1, access: read-write}
+      IDE: {description: ID Extended. One/zero for extended/standard format frame., bitOffset: 21, bitWidth: 1, access: read-write}
+      SRR: {description: Substitute Remote Request. Contains a fixed recessive bit., bitOffset: 22, bitWidth: 1, access: read-write}
+      CODE: {description: Reserved, bitOffset: 24, bitWidth: 4, access: read-write}
+  ID1:
+    description: Message Buffer 1 ID Register
+    addressOffset: 0x94
+    resetValue: 0x0
+    resetMask: 0xffffffff
+    fields:
+      EXT: {description: Contains extended (LOW word) identifier of message buffer., bitOffset: 0, bitWidth: 18, access: read-write}
+      STD: {description: Contains standard/extended (HIGH word) identifier of message buffer., bitOffset: 18, bitWidth: 11, access: read-write}
+      PRIO: {description: Local priority. This 3-bit fieldis only used when LPRIO_EN bit is set in MCR and it only makes sense for Tx buffers. These bits are not transmitted. They are appended to the regular ID to define the transmission priority., bitOffset: 29, bitWidth: 3, access: read-write}
+  WORD01:
+    description: Message Buffer 1 WORD0 Register
+    addressOffset: 0x98
+    resetValue: 0x0
+    resetMask: 0xffffffff
+    fields:
+      DATA_BYTE_3: {description: Data byte 3 of Rx/Tx frame., bitOffset: 0, bitWidth: 8, access: read-write}
+      DATA_BYTE_2: {description: Data byte 2 of Rx/Tx frame., bitOffset: 8, bitWidth: 8, access: read-write}
+      DATA_BYTE_1: {description: Data byte 1 of Rx/Tx frame., bitOffset: 16, bitWidth: 8, access: read-write}
+      DATA_BYTE_0: {description: Data byte 0 of Rx/Tx frame., bitOffset: 24, bitWidth: 8, access: read-write}
+  WORD11:
+    description: Message Buffer 1 WORD1 Register
+    addressOffset: 0x9c
+    resetValue: 0x0
+    resetMask: 0xffffffff
+    fields:
+      DATA_BYTE_7: {description: Data byte 7 of Rx/Tx frame., bitOffset: 0, bitWidth: 8, access: read-write}
+      DATA_BYTE_6: {description: Data byte 6 of Rx/Tx frame., bitOffset: 8, bitWidth: 8, access: read-write}
+      DATA_BYTE_5: {description: Data byte 5 of Rx/Tx frame., bitOffset: 16, bitWidth: 8, access: read-write}
+      DATA_BYTE_4: {description: Data byte 4 of Rx/Tx frame., bitOffset: 24, bitWidth: 8, access: read-write}
+  CS2:
+    description: Message Buffer 2 CS Register
+    addressOffset: 0xa0
+    resetValue: 0x0
+    resetMask: 0xffffffff
+    fields:
+      TIME_STAMP: {description: "Free-Running Counter Time stamp. This 16-bit field is a copy of the Free-Running Timer, captured for Tx and Rx frames at the time when the beginning of the Identifier field appears on the CAN bus.", bitOffset: 0, bitWidth: 16, access: read-write}
+      DLC: {description: Length of the data to be stored/transmitted., bitOffset: 16, bitWidth: 4, access: read-write}
+      RTR: {description: Remote Transmission Request. One/zero for remote/data frame., bitOffset: 20, bitWidth: 1, access: read-write}
+      IDE: {description: ID Extended. One/zero for extended/standard format frame., bitOffset: 21, bitWidth: 1, access: read-write}
+      SRR: {description: Substitute Remote Request. Contains a fixed recessive bit., bitOffset: 22, bitWidth: 1, access: read-write}
+      CODE: {description: Reserved, bitOffset: 24, bitWidth: 4, access: read-write}
+  ID2:
+    description: Message Buffer 2 ID Register
+    addressOffset: 0xa4
+    resetValue: 0x0
+    resetMask: 0xffffffff
+    fields:
+      EXT: {description: Contains extended (LOW word) identifier of message buffer., bitOffset: 0, bitWidth: 18, access: read-write}
+      STD: {description: Contains standard/extended (HIGH word) identifier of message buffer., bitOffset: 18, bitWidth: 11, access: read-write}
+      PRIO: {description: Local priority. This 3-bit fieldis only used when LPRIO_EN bit is set in MCR and it only makes sense for Tx buffers. These bits are not transmitted. They are appended to the regular ID to define the transmission priority., bitOffset: 29, bitWidth: 3, access: read-write}
+  WORD02:
+    description: Message Buffer 2 WORD0 Register
+    addressOffset: 0xa8
+    resetValue: 0x0
+    resetMask: 0xffffffff
+    fields:
+      DATA_BYTE_3: {description: Data byte 3 of Rx/Tx frame., bitOffset: 0, bitWidth: 8, access: read-write}
+      DATA_BYTE_2: {description: Data byte 2 of Rx/Tx frame., bitOffset: 8, bitWidth: 8, access: read-write}
+      DATA_BYTE_1: {description: Data byte 1 of Rx/Tx frame., bitOffset: 16, bitWidth: 8, access: read-write}
+      DATA_BYTE_0: {description: Data byte 0 of Rx/Tx frame., bitOffset: 24, bitWidth: 8, access: read-write}
+  WORD12:
+    description: Message Buffer 2 WORD1 Register
+    addressOffset: 0xac
+    resetValue: 0x0
+    resetMask: 0xffffffff
+    fields:
+      DATA_BYTE_7: {description: Data byte 7 of Rx/Tx frame., bitOffset: 0, bitWidth: 8, access: read-write}
+      DATA_BYTE_6: {description: Data byte 6 of Rx/Tx frame., bitOffset: 8, bitWidth: 8, access: read-write}
+      DATA_BYTE_5: {description: Data byte 5 of Rx/Tx frame., bitOffset: 16, bitWidth: 8, access: read-write}
+      DATA_BYTE_4: {description: Data byte 4 of Rx/Tx frame., bitOffset: 24, bitWidth: 8, access: read-write}
+  CS3:
+    description: Message Buffer 3 CS Register
+    addressOffset: 0xb0
+    resetValue: 0x0
+    resetMask: 0xffffffff
+    fields:
+      TIME_STAMP: {description: "Free-Running Counter Time stamp. This 16-bit field is a copy of the Free-Running Timer, captured for Tx and Rx frames at the time when the beginning of the Identifier field appears on the CAN bus.", bitOffset: 0, bitWidth: 16, access: read-write}
+      DLC: {description: Length of the data to be stored/transmitted., bitOffset: 16, bitWidth: 4, access: read-write}
+      RTR: {description: Remote Transmission Request. One/zero for remote/data frame., bitOffset: 20, bitWidth: 1, access: read-write}
+      IDE: {description: ID Extended. One/zero for extended/standard format frame., bitOffset: 21, bitWidth: 1, access: read-write}
+      SRR: {description: Substitute Remote Request. Contains a fixed recessive bit., bitOffset: 22, bitWidth: 1, access: read-write}
+      CODE: {description: Reserved, bitOffset: 24, bitWidth: 4, access: read-write}
+  ID3:
+    description: Message Buffer 3 ID Register
+    addressOffset: 0xb4
+    resetValue: 0x0
+    resetMask: 0xffffffff
+    fields:
+      EXT: {description: Contains extended (LOW word) identifier of message buffer., bitOffset: 0, bitWidth: 18, access: read-write}
+      STD: {description: Contains standard/extended (HIGH word) identifier of message buffer., bitOffset: 18, bitWidth: 11, access: read-write}
+      PRIO: {description: Local priority. This 3-bit fieldis only used when LPRIO_EN bit is set in MCR and it only makes sense for Tx buffers. These bits are not transmitted. They are appended to the regular ID to define the transmission priority., bitOffset: 29, bitWidth: 3, access: read-write}
+  WORD03:
+    description: Message Buffer 3 WORD0 Register
+    addressOffset: 0xb8
+    resetValue: 0x0
+    resetMask: 0xffffffff
+    fields:
+      DATA_BYTE_3: {description: Data byte 3 of Rx/Tx frame., bitOffset: 0, bitWidth: 8, access: read-write}
+      DATA_BYTE_2: {description: Data byte 2 of Rx/Tx frame., bitOffset: 8, bitWidth: 8, access: read-write}
+      DATA_BYTE_1: {description: Data byte 1 of Rx/Tx frame., bitOffset: 16, bitWidth: 8, access: read-write}
+      DATA_BYTE_0: {description: Data byte 0 of Rx/Tx frame., bitOffset: 24, bitWidth: 8, access: read-write}
+  WORD13:
+    description: Message Buffer 3 WORD1 Register
+    addressOffset: 0xbc
+    resetValue: 0x0
+    resetMask: 0xffffffff
+    fields:
+      DATA_BYTE_7: {description: Data byte 7 of Rx/Tx frame., bitOffset: 0, bitWidth: 8, access: read-write}
+      DATA_BYTE_6: {description: Data byte 6 of Rx/Tx frame., bitOffset: 8, bitWidth: 8, access: read-write}
+      DATA_BYTE_5: {description: Data byte 5 of Rx/Tx frame., bitOffset: 16, bitWidth: 8, access: read-write}
+      DATA_BYTE_4: {description: Data byte 4 of Rx/Tx frame., bitOffset: 24, bitWidth: 8, access: read-write}
+  CS4:
+    description: Message Buffer 4 CS Register
+    addressOffset: 0xc0
+    resetValue: 0x0
+    resetMask: 0xffffffff
+    fields:
+      TIME_STAMP: {description: "Free-Running Counter Time stamp. This 16-bit field is a copy of the Free-Running Timer, captured for Tx and Rx frames at the time when the beginning of the Identifier field appears on the CAN bus.", bitOffset: 0, bitWidth: 16, access: read-write}
+      DLC: {description: Length of the data to be stored/transmitted., bitOffset: 16, bitWidth: 4, access: read-write}
+      RTR: {description: Remote Transmission Request. One/zero for remote/data frame., bitOffset: 20, bitWidth: 1, access: read-write}
+      IDE: {description: ID Extended. One/zero for extended/standard format frame., bitOffset: 21, bitWidth: 1, access: read-write}
+      SRR: {description: Substitute Remote Request. Contains a fixed recessive bit., bitOffset: 22, bitWidth: 1, access: read-write}
+      CODE: {description: Reserved, bitOffset: 24, bitWidth: 4, access: read-write}
+  ID4:
+    description: Message Buffer 4 ID Register
+    addressOffset: 0xc4
+    resetValue: 0x0
+    resetMask: 0xffffffff
+    fields:
+      EXT: {description: Contains extended (LOW word) identifier of message buffer., bitOffset: 0, bitWidth: 18, access: read-write}
+      STD: {description: Contains standard/extended (HIGH word) identifier of message buffer., bitOffset: 18, bitWidth: 11, access: read-write}
+      PRIO: {description: Local priority. This 3-bit fieldis only used when LPRIO_EN bit is set in MCR and it only makes sense for Tx buffers. These bits are not transmitted. They are appended to the regular ID to define the transmission priority., bitOffset: 29, bitWidth: 3, access: read-write}
+  WORD04:
+    description: Message Buffer 4 WORD0 Register
+    addressOffset: 0xc8
+    resetValue: 0x0
+    resetMask: 0xffffffff
+    fields:
+      DATA_BYTE_3: {description: Data byte 3 of Rx/Tx frame., bitOffset: 0, bitWidth: 8, access: read-write}
+      DATA_BYTE_2: {description: Data byte 2 of Rx/Tx frame., bitOffset: 8, bitWidth: 8, access: read-write}
+      DATA_BYTE_1: {description: Data byte 1 of Rx/Tx frame., bitOffset: 16, bitWidth: 8, access: read-write}
+      DATA_BYTE_0: {description: Data byte 0 of Rx/Tx frame., bitOffset: 24, bitWidth: 8, access: read-write}
+  WORD14:
+    description: Message Buffer 4 WORD1 Register
+    addressOffset: 0xcc
+    resetValue: 0x0
+    resetMask: 0xffffffff
+    fields:
+      DATA_BYTE_7: {description: Data byte 7 of Rx/Tx frame., bitOffset: 0, bitWidth: 8, access: read-write}
+      DATA_BYTE_6: {description: Data byte 6 of Rx/Tx frame., bitOffset: 8, bitWidth: 8, access: read-write}
+      DATA_BYTE_5: {description: Data byte 5 of Rx/Tx frame., bitOffset: 16, bitWidth: 8, access: read-write}
+      DATA_BYTE_4: {description: Data byte 4 of Rx/Tx frame., bitOffset: 24, bitWidth: 8, access: read-write}
+  CS5:
+    description: Message Buffer 5 CS Register
+    addressOffset: 0xd0
+    resetValue: 0x0
+    resetMask: 0xffffffff
+    fields:
+      TIME_STAMP: {description: "Free-Running Counter Time stamp. This 16-bit field is a copy of the Free-Running Timer, captured for Tx and Rx frames at the time when the beginning of the Identifier field appears on the CAN bus.", bitOffset: 0, bitWidth: 16, access: read-write}
+      DLC: {description: Length of the data to be stored/transmitted., bitOffset: 16, bitWidth: 4, access: read-write}
+      RTR: {description: Remote Transmission Request. One/zero for remote/data frame., bitOffset: 20, bitWidth: 1, access: read-write}
+      IDE: {description: ID Extended. One/zero for extended/standard format frame., bitOffset: 21, bitWidth: 1, access: read-write}
+      SRR: {description: Substitute Remote Request. Contains a fixed recessive bit., bitOffset: 22, bitWidth: 1, access: read-write}
+      CODE: {description: Reserved, bitOffset: 24, bitWidth: 4, access: read-write}
+  ID5:
+    description: Message Buffer 5 ID Register
+    addressOffset: 0xd4
+    resetValue: 0x0
+    resetMask: 0xffffffff
+    fields:
+      EXT: {description: Contains extended (LOW word) identifier of message buffer., bitOffset: 0, bitWidth: 18, access: read-write}
+      STD: {description: Contains standard/extended (HIGH word) identifier of message buffer., bitOffset: 18, bitWidth: 11, access: read-write}
+      PRIO: {description: Local priority. This 3-bit fieldis only used when LPRIO_EN bit is set in MCR and it only makes sense for Tx buffers. These bits are not transmitted. They are appended to the regular ID to define the transmission priority., bitOffset: 29, bitWidth: 3, access: read-write}
+  WORD05:
+    description: Message Buffer 5 WORD0 Register
+    addressOffset: 0xd8
+    resetValue: 0x0
+    resetMask: 0xffffffff
+    fields:
+      DATA_BYTE_3: {description: Data byte 3 of Rx/Tx frame., bitOffset: 0, bitWidth: 8, access: read-write}
+      DATA_BYTE_2: {description: Data byte 2 of Rx/Tx frame., bitOffset: 8, bitWidth: 8, access: read-write}
+      DATA_BYTE_1: {description: Data byte 1 of Rx/Tx frame., bitOffset: 16, bitWidth: 8, access: read-write}
+      DATA_BYTE_0: {description: Data byte 0 of Rx/Tx frame., bitOffset: 24, bitWidth: 8, access: read-write}
+  WORD15:
+    description: Message Buffer 5 WORD1 Register
+    addressOffset: 0xdc
+    resetValue: 0x0
+    resetMask: 0xffffffff
+    fields:
+      DATA_BYTE_7: {description: Data byte 7 of Rx/Tx frame., bitOffset: 0, bitWidth: 8, access: read-write}
+      DATA_BYTE_6: {description: Data byte 6 of Rx/Tx frame., bitOffset: 8, bitWidth: 8, access: read-write}
+      DATA_BYTE_5: {description: Data byte 5 of Rx/Tx frame., bitOffset: 16, bitWidth: 8, access: read-write}
+      DATA_BYTE_4: {description: Data byte 4 of Rx/Tx frame., bitOffset: 24, bitWidth: 8, access: read-write}
+  CS6:
+    description: Message Buffer 6 CS Register
+    addressOffset: 0xe0
+    resetValue: 0x0
+    resetMask: 0xffffffff
+    fields:
+      TIME_STAMP: {description: "Free-Running Counter Time stamp. This 16-bit field is a copy of the Free-Running Timer, captured for Tx and Rx frames at the time when the beginning of the Identifier field appears on the CAN bus.", bitOffset: 0, bitWidth: 16, access: read-write}
+      DLC: {description: Length of the data to be stored/transmitted., bitOffset: 16, bitWidth: 4, access: read-write}
+      RTR: {description: Remote Transmission Request. One/zero for remote/data frame., bitOffset: 20, bitWidth: 1, access: read-write}
+      IDE: {description: ID Extended. One/zero for extended/standard format frame., bitOffset: 21, bitWidth: 1, access: read-write}
+      SRR: {description: Substitute Remote Request. Contains a fixed recessive bit., bitOffset: 22, bitWidth: 1, access: read-write}
+      CODE: {description: Reserved, bitOffset: 24, bitWidth: 4, access: read-write}
+  ID6:
+    description: Message Buffer 6 ID Register
+    addressOffset: 0xe4
+    resetValue: 0x0
+    resetMask: 0xffffffff
+    fields:
+      EXT: {description: Contains extended (LOW word) identifier of message buffer., bitOffset: 0, bitWidth: 18, access: read-write}
+      STD: {description: Contains standard/extended (HIGH word) identifier of message buffer., bitOffset: 18, bitWidth: 11, access: read-write}
+      PRIO: {description: Local priority. This 3-bit fieldis only used when LPRIO_EN bit is set in MCR and it only makes sense for Tx buffers. These bits are not transmitted. They are appended to the regular ID to define the transmission priority., bitOffset: 29, bitWidth: 3, access: read-write}
+  WORD06:
+    description: Message Buffer 6 WORD0 Register
+    addressOffset: 0xe8
+    resetValue: 0x0
+    resetMask: 0xffffffff
+    fields:
+      DATA_BYTE_3: {description: Data byte 3 of Rx/Tx frame., bitOffset: 0, bitWidth: 8, access: read-write}
+      DATA_BYTE_2: {description: Data byte 2 of Rx/Tx frame., bitOffset: 8, bitWidth: 8, access: read-write}
+      DATA_BYTE_1: {description: Data byte 1 of Rx/Tx frame., bitOffset: 16, bitWidth: 8, access: read-write}
+      DATA_BYTE_0: {description: Data byte 0 of Rx/Tx frame., bitOffset: 24, bitWidth: 8, access: read-write}
+  WORD16:
+    description: Message Buffer 6 WORD1 Register
+    addressOffset: 0xec
+    resetValue: 0x0
+    resetMask: 0xffffffff
+    fields:
+      DATA_BYTE_7: {description: Data byte 7 of Rx/Tx frame., bitOffset: 0, bitWidth: 8, access: read-write}
+      DATA_BYTE_6: {description: Data byte 6 of Rx/Tx frame., bitOffset: 8, bitWidth: 8, access: read-write}
+      DATA_BYTE_5: {description: Data byte 5 of Rx/Tx frame., bitOffset: 16, bitWidth: 8, access: read-write}
+      DATA_BYTE_4: {description: Data byte 4 of Rx/Tx frame., bitOffset: 24, bitWidth: 8, access: read-write}
+  CS7:
+    description: Message Buffer 7 CS Register
+    addressOffset: 0xf0
+    resetValue: 0x0
+    resetMask: 0xffffffff
+    fields:
+      TIME_STAMP: {description: "Free-Running Counter Time stamp. This 16-bit field is a copy of the Free-Running Timer, captured for Tx and Rx frames at the time when the beginning of the Identifier field appears on the CAN bus.", bitOffset: 0, bitWidth: 16, access: read-write}
+      DLC: {description: Length of the data to be stored/transmitted., bitOffset: 16, bitWidth: 4, access: read-write}
+      RTR: {description: Remote Transmission Request. One/zero for remote/data frame., bitOffset: 20, bitWidth: 1, access: read-write}
+      IDE: {description: ID Extended. One/zero for extended/standard format frame., bitOffset: 21, bitWidth: 1, access: read-write}
+      SRR: {description: Substitute Remote Request. Contains a fixed recessive bit., bitOffset: 22, bitWidth: 1, access: read-write}
+      CODE: {description: Reserved, bitOffset: 24, bitWidth: 4, access: read-write}
+  ID7:
+    description: Message Buffer 7 ID Register
+    addressOffset: 0xf4
+    resetValue: 0x0
+    resetMask: 0xffffffff
+    fields:
+      EXT: {description: Contains extended (LOW word) identifier of message buffer., bitOffset: 0, bitWidth: 18, access: read-write}
+      STD: {description: Contains standard/extended (HIGH word) identifier of message buffer., bitOffset: 18, bitWidth: 11, access: read-write}
+      PRIO: {description: Local priority. This 3-bit fieldis only used when LPRIO_EN bit is set in MCR and it only makes sense for Tx buffers. These bits are not transmitted. They are appended to the regular ID to define the transmission priority., bitOffset: 29, bitWidth: 3, access: read-write}
+  WORD07:
+    description: Message Buffer 7 WORD0 Register
+    addressOffset: 0xf8
+    resetValue: 0x0
+    resetMask: 0xffffffff
+    fields:
+      DATA_BYTE_3: {description: Data byte 3 of Rx/Tx frame., bitOffset: 0, bitWidth: 8, access: read-write}
+      DATA_BYTE_2: {description: Data byte 2 of Rx/Tx frame., bitOffset: 8, bitWidth: 8, access: read-write}
+      DATA_BYTE_1: {description: Data byte 1 of Rx/Tx frame., bitOffset: 16, bitWidth: 8, access: read-write}
+      DATA_BYTE_0: {description: Data byte 0 of Rx/Tx frame., bitOffset: 24, bitWidth: 8, access: read-write}
+  WORD17:
+    description: Message Buffer 7 WORD1 Register
+    addressOffset: 0xfc
+    resetValue: 0x0
+    resetMask: 0xffffffff
+    fields:
+      DATA_BYTE_7: {description: Data byte 7 of Rx/Tx frame., bitOffset: 0, bitWidth: 8, access: read-write}
+      DATA_BYTE_6: {description: Data byte 6 of Rx/Tx frame., bitOffset: 8, bitWidth: 8, access: read-write}
+      DATA_BYTE_5: {description: Data byte 5 of Rx/Tx frame., bitOffset: 16, bitWidth: 8, access: read-write}
+      DATA_BYTE_4: {description: Data byte 4 of Rx/Tx frame., bitOffset: 24, bitWidth: 8, access: read-write}
+  CS8:
+    description: Message Buffer 8 CS Register
+    addressOffset: 0x100
+    resetValue: 0x0
+    resetMask: 0xffffffff
+    fields:
+      TIME_STAMP: {description: "Free-Running Counter Time stamp. This 16-bit field is a copy of the Free-Running Timer, captured for Tx and Rx frames at the time when the beginning of the Identifier field appears on the CAN bus.", bitOffset: 0, bitWidth: 16, access: read-write}
+      DLC: {description: Length of the data to be stored/transmitted., bitOffset: 16, bitWidth: 4, access: read-write}
+      RTR: {description: Remote Transmission Request. One/zero for remote/data frame., bitOffset: 20, bitWidth: 1, access: read-write}
+      IDE: {description: ID Extended. One/zero for extended/standard format frame., bitOffset: 21, bitWidth: 1, access: read-write}
+      SRR: {description: Substitute Remote Request. Contains a fixed recessive bit., bitOffset: 22, bitWidth: 1, access: read-write}
+      CODE: {description: Reserved, bitOffset: 24, bitWidth: 4, access: read-write}
+  ID8:
+    description: Message Buffer 8 ID Register
+    addressOffset: 0x104
+    resetValue: 0x0
+    resetMask: 0xffffffff
+    fields:
+      EXT: {description: Contains extended (LOW word) identifier of message buffer., bitOffset: 0, bitWidth: 18, access: read-write}
+      STD: {description: Contains standard/extended (HIGH word) identifier of message buffer., bitOffset: 18, bitWidth: 11, access: read-write}
+      PRIO: {description: Local priority. This 3-bit fieldis only used when LPRIO_EN bit is set in MCR and it only makes sense for Tx buffers. These bits are not transmitted. They are appended to the regular ID to define the transmission priority., bitOffset: 29, bitWidth: 3, access: read-write}
+  WORD08:
+    description: Message Buffer 8 WORD0 Register
+    addressOffset: 0x108
+    resetValue: 0x0
+    resetMask: 0xffffffff
+    fields:
+      DATA_BYTE_3: {description: Data byte 3 of Rx/Tx frame., bitOffset: 0, bitWidth: 8, access: read-write}
+      DATA_BYTE_2: {description: Data byte 2 of Rx/Tx frame., bitOffset: 8, bitWidth: 8, access: read-write}
+      DATA_BYTE_1: {description: Data byte 1 of Rx/Tx frame., bitOffset: 16, bitWidth: 8, access: read-write}
+      DATA_BYTE_0: {description: Data byte 0 of Rx/Tx frame., bitOffset: 24, bitWidth: 8, access: read-write}
+  WORD18:
+    description: Message Buffer 8 WORD1 Register
+    addressOffset: 0x10c
+    resetValue: 0x0
+    resetMask: 0xffffffff
+    fields:
+      DATA_BYTE_7: {description: Data byte 7 of Rx/Tx frame., bitOffset: 0, bitWidth: 8, access: read-write}
+      DATA_BYTE_6: {description: Data byte 6 of Rx/Tx frame., bitOffset: 8, bitWidth: 8, access: read-write}
+      DATA_BYTE_5: {description: Data byte 5 of Rx/Tx frame., bitOffset: 16, bitWidth: 8, access: read-write}
+      DATA_BYTE_4: {description: Data byte 4 of Rx/Tx frame., bitOffset: 24, bitWidth: 8, access: read-write}
+  CS9:
+    description: Message Buffer 9 CS Register
+    addressOffset: 0x110
+    resetValue: 0x0
+    resetMask: 0xffffffff
+    fields:
+      TIME_STAMP: {description: "Free-Running Counter Time stamp. This 16-bit field is a copy of the Free-Running Timer, captured for Tx and Rx frames at the time when the beginning of the Identifier field appears on the CAN bus.", bitOffset: 0, bitWidth: 16, access: read-write}
+      DLC: {description: Length of the data to be stored/transmitted., bitOffset: 16, bitWidth: 4, access: read-write}
+      RTR: {description: Remote Transmission Request. One/zero for remote/data frame., bitOffset: 20, bitWidth: 1, access: read-write}
+      IDE: {description: ID Extended. One/zero for extended/standard format frame., bitOffset: 21, bitWidth: 1, access: read-write}
+      SRR: {description: Substitute Remote Request. Contains a fixed recessive bit., bitOffset: 22, bitWidth: 1, access: read-write}
+      CODE: {description: Reserved, bitOffset: 24, bitWidth: 4, access: read-write}
+  ID9:
+    description: Message Buffer 9 ID Register
+    addressOffset: 0x114
+    resetValue: 0x0
+    resetMask: 0xffffffff
+    fields:
+      EXT: {description: Contains extended (LOW word) identifier of message buffer., bitOffset: 0, bitWidth: 18, access: read-write}
+      STD: {description: Contains standard/extended (HIGH word) identifier of message buffer., bitOffset: 18, bitWidth: 11, access: read-write}
+      PRIO: {description: Local priority. This 3-bit fieldis only used when LPRIO_EN bit is set in MCR and it only makes sense for Tx buffers. These bits are not transmitted. They are appended to the regular ID to define the transmission priority., bitOffset: 29, bitWidth: 3, access: read-write}
+  WORD09:
+    description: Message Buffer 9 WORD0 Register
+    addressOffset: 0x118
+    resetValue: 0x0
+    resetMask: 0xffffffff
+    fields:
+      DATA_BYTE_3: {description: Data byte 3 of Rx/Tx frame., bitOffset: 0, bitWidth: 8, access: read-write}
+      DATA_BYTE_2: {description: Data byte 2 of Rx/Tx frame., bitOffset: 8, bitWidth: 8, access: read-write}
+      DATA_BYTE_1: {description: Data byte 1 of Rx/Tx frame., bitOffset: 16, bitWidth: 8, access: read-write}
+      DATA_BYTE_0: {description: Data byte 0 of Rx/Tx frame., bitOffset: 24, bitWidth: 8, access: read-write}
+  WORD19:
+    description: Message Buffer 9 WORD1 Register
+    addressOffset: 0x11c
+    resetValue: 0x0
+    resetMask: 0xffffffff
+    fields:
+      DATA_BYTE_7: {description: Data byte 7 of Rx/Tx frame., bitOffset: 0, bitWidth: 8, access: read-write}
+      DATA_BYTE_6: {description: Data byte 6 of Rx/Tx frame., bitOffset: 8, bitWidth: 8, access: read-write}
+      DATA_BYTE_5: {description: Data byte 5 of Rx/Tx frame., bitOffset: 16, bitWidth: 8, access: read-write}
+      DATA_BYTE_4: {description: Data byte 4 of Rx/Tx frame., bitOffset: 24, bitWidth: 8, access: read-write}
+  CS10:
+    description: Message Buffer 10 CS Register
+    addressOffset: 0x120
+    resetValue: 0x0
+    resetMask: 0xffffffff
+    fields:
+      TIME_STAMP: {description: "Free-Running Counter Time stamp. This 16-bit field is a copy of the Free-Running Timer, captured for Tx and Rx frames at the time when the beginning of the Identifier field appears on the CAN bus.", bitOffset: 0, bitWidth: 16, access: read-write}
+      DLC: {description: Length of the data to be stored/transmitted., bitOffset: 16, bitWidth: 4, access: read-write}
+      RTR: {description: Remote Transmission Request. One/zero for remote/data frame., bitOffset: 20, bitWidth: 1, access: read-write}
+      IDE: {description: ID Extended. One/zero for extended/standard format frame., bitOffset: 21, bitWidth: 1, access: read-write}
+      SRR: {description: Substitute Remote Request. Contains a fixed recessive bit., bitOffset: 22, bitWidth: 1, access: read-write}
+      CODE: {description: Reserved, bitOffset: 24, bitWidth: 4, access: read-write}
+  ID10:
+    description: Message Buffer 10 ID Register
+    addressOffset: 0x124
+    resetValue: 0x0
+    resetMask: 0xffffffff
+    fields:
+      EXT: {description: Contains extended (LOW word) identifier of message buffer., bitOffset: 0, bitWidth: 18, access: read-write}
+      STD: {description: Contains standard/extended (HIGH word) identifier of message buffer., bitOffset: 18, bitWidth: 11, access: read-write}
+      PRIO: {description: Local priority. This 3-bit fieldis only used when LPRIO_EN bit is set in MCR and it only makes sense for Tx buffers. These bits are not transmitted. They are appended to the regular ID to define the transmission priority., bitOffset: 29, bitWidth: 3, access: read-write}
+  WORD010:
+    description: Message Buffer 10 WORD0 Register
+    addressOffset: 0x128
+    resetValue: 0x0
+    resetMask: 0xffffffff
+    fields:
+      DATA_BYTE_3: {description: Data byte 3 of Rx/Tx frame., bitOffset: 0, bitWidth: 8, access: read-write}
+      DATA_BYTE_2: {description: Data byte 2 of Rx/Tx frame., bitOffset: 8, bitWidth: 8, access: read-write}
+      DATA_BYTE_1: {description: Data byte 1 of Rx/Tx frame., bitOffset: 16, bitWidth: 8, access: read-write}
+      DATA_BYTE_0: {description: Data byte 0 of Rx/Tx frame., bitOffset: 24, bitWidth: 8, access: read-write}
+  WORD110:
+    description: Message Buffer 10 WORD1 Register
+    addressOffset: 0x12c
+    resetValue: 0x0
+    resetMask: 0xffffffff
+    fields:
+      DATA_BYTE_7: {description: Data byte 7 of Rx/Tx frame., bitOffset: 0, bitWidth: 8, access: read-write}
+      DATA_BYTE_6: {description: Data byte 6 of Rx/Tx frame., bitOffset: 8, bitWidth: 8, access: read-write}
+      DATA_BYTE_5: {description: Data byte 5 of Rx/Tx frame., bitOffset: 16, bitWidth: 8, access: read-write}
+      DATA_BYTE_4: {description: Data byte 4 of Rx/Tx frame., bitOffset: 24, bitWidth: 8, access: read-write}
+  CS11:
+    description: Message Buffer 11 CS Register
+    addressOffset: 0x130
+    resetValue: 0x0
+    resetMask: 0xffffffff
+    fields:
+      TIME_STAMP: {description: "Free-Running Counter Time stamp. This 16-bit field is a copy of the Free-Running Timer, captured for Tx and Rx frames at the time when the beginning of the Identifier field appears on the CAN bus.", bitOffset: 0, bitWidth: 16, access: read-write}
+      DLC: {description: Length of the data to be stored/transmitted., bitOffset: 16, bitWidth: 4, access: read-write}
+      RTR: {description: Remote Transmission Request. One/zero for remote/data frame., bitOffset: 20, bitWidth: 1, access: read-write}
+      IDE: {description: ID Extended. One/zero for extended/standard format frame., bitOffset: 21, bitWidth: 1, access: read-write}
+      SRR: {description: Substitute Remote Request. Contains a fixed recessive bit., bitOffset: 22, bitWidth: 1, access: read-write}
+      CODE: {description: Reserved, bitOffset: 24, bitWidth: 4, access: read-write}
+  ID11:
+    description: Message Buffer 11 ID Register
+    addressOffset: 0x134
+    resetValue: 0x0
+    resetMask: 0xffffffff
+    fields:
+      EXT: {description: Contains extended (LOW word) identifier of message buffer., bitOffset: 0, bitWidth: 18, access: read-write}
+      STD: {description: Contains standard/extended (HIGH word) identifier of message buffer., bitOffset: 18, bitWidth: 11, access: read-write}
+      PRIO: {description: Local priority. This 3-bit fieldis only used when LPRIO_EN bit is set in MCR and it only makes sense for Tx buffers. These bits are not transmitted. They are appended to the regular ID to define the transmission priority., bitOffset: 29, bitWidth: 3, access: read-write}
+  WORD011:
+    description: Message Buffer 11 WORD0 Register
+    addressOffset: 0x138
+    resetValue: 0x0
+    resetMask: 0xffffffff
+    fields:
+      DATA_BYTE_3: {description: Data byte 3 of Rx/Tx frame., bitOffset: 0, bitWidth: 8, access: read-write}
+      DATA_BYTE_2: {description: Data byte 2 of Rx/Tx frame., bitOffset: 8, bitWidth: 8, access: read-write}
+      DATA_BYTE_1: {description: Data byte 1 of Rx/Tx frame., bitOffset: 16, bitWidth: 8, access: read-write}
+      DATA_BYTE_0: {description: Data byte 0 of Rx/Tx frame., bitOffset: 24, bitWidth: 8, access: read-write}
+  WORD111:
+    description: Message Buffer 11 WORD1 Register
+    addressOffset: 0x13c
+    resetValue: 0x0
+    resetMask: 0xffffffff
+    fields:
+      DATA_BYTE_7: {description: Data byte 7 of Rx/Tx frame., bitOffset: 0, bitWidth: 8, access: read-write}
+      DATA_BYTE_6: {description: Data byte 6 of Rx/Tx frame., bitOffset: 8, bitWidth: 8, access: read-write}
+      DATA_BYTE_5: {description: Data byte 5 of Rx/Tx frame., bitOffset: 16, bitWidth: 8, access: read-write}
+      DATA_BYTE_4: {description: Data byte 4 of Rx/Tx frame., bitOffset: 24, bitWidth: 8, access: read-write}
+  CS12:
+    description: Message Buffer 12 CS Register
+    addressOffset: 0x140
+    resetValue: 0x0
+    resetMask: 0xffffffff
+    fields:
+      TIME_STAMP: {description: "Free-Running Counter Time stamp. This 16-bit field is a copy of the Free-Running Timer, captured for Tx and Rx frames at the time when the beginning of the Identifier field appears on the CAN bus.", bitOffset: 0, bitWidth: 16, access: read-write}
+      DLC: {description: Length of the data to be stored/transmitted., bitOffset: 16, bitWidth: 4, access: read-write}
+      RTR: {description: Remote Transmission Request. One/zero for remote/data frame., bitOffset: 20, bitWidth: 1, access: read-write}
+      IDE: {description: ID Extended. One/zero for extended/standard format frame., bitOffset: 21, bitWidth: 1, access: read-write}
+      SRR: {description: Substitute Remote Request. Contains a fixed recessive bit., bitOffset: 22, bitWidth: 1, access: read-write}
+      CODE: {description: Reserved, bitOffset: 24, bitWidth: 4, access: read-write}
+  ID12:
+    description: Message Buffer 12 ID Register
+    addressOffset: 0x144
+    resetValue: 0x0
+    resetMask: 0xffffffff
+    fields:
+      EXT: {description: Contains extended (LOW word) identifier of message buffer., bitOffset: 0, bitWidth: 18, access: read-write}
+      STD: {description: Contains standard/extended (HIGH word) identifier of message buffer., bitOffset: 18, bitWidth: 11, access: read-write}
+      PRIO: {description: Local priority. This 3-bit fieldis only used when LPRIO_EN bit is set in MCR and it only makes sense for Tx buffers. These bits are not transmitted. They are appended to the regular ID to define the transmission priority., bitOffset: 29, bitWidth: 3, access: read-write}
+  WORD012:
+    description: Message Buffer 12 WORD0 Register
+    addressOffset: 0x148
+    resetValue: 0x0
+    resetMask: 0xffffffff
+    fields:
+      DATA_BYTE_3: {description: Data byte 3 of Rx/Tx frame., bitOffset: 0, bitWidth: 8, access: read-write}
+      DATA_BYTE_2: {description: Data byte 2 of Rx/Tx frame., bitOffset: 8, bitWidth: 8, access: read-write}
+      DATA_BYTE_1: {description: Data byte 1 of Rx/Tx frame., bitOffset: 16, bitWidth: 8, access: read-write}
+      DATA_BYTE_0: {description: Data byte 0 of Rx/Tx frame., bitOffset: 24, bitWidth: 8, access: read-write}
+  WORD112:
+    description: Message Buffer 12 WORD1 Register
+    addressOffset: 0x14c
+    resetValue: 0x0
+    resetMask: 0xffffffff
+    fields:
+      DATA_BYTE_7: {description: Data byte 7 of Rx/Tx frame., bitOffset: 0, bitWidth: 8, access: read-write}
+      DATA_BYTE_6: {description: Data byte 6 of Rx/Tx frame., bitOffset: 8, bitWidth: 8, access: read-write}
+      DATA_BYTE_5: {description: Data byte 5 of Rx/Tx frame., bitOffset: 16, bitWidth: 8, access: read-write}
+      DATA_BYTE_4: {description: Data byte 4 of Rx/Tx frame., bitOffset: 24, bitWidth: 8, access: read-write}
+  CS13:
+    description: Message Buffer 13 CS Register
+    addressOffset: 0x150
+    resetValue: 0x0
+    resetMask: 0xffffffff
+    fields:
+      TIME_STAMP: {description: "Free-Running Counter Time stamp. This 16-bit field is a copy of the Free-Running Timer, captured for Tx and Rx frames at the time when the beginning of the Identifier field appears on the CAN bus.", bitOffset: 0, bitWidth: 16, access: read-write}
+      DLC: {description: Length of the data to be stored/transmitted., bitOffset: 16, bitWidth: 4, access: read-write}
+      RTR: {description: Remote Transmission Request. One/zero for remote/data frame., bitOffset: 20, bitWidth: 1, access: read-write}
+      IDE: {description: ID Extended. One/zero for extended/standard format frame., bitOffset: 21, bitWidth: 1, access: read-write}
+      SRR: {description: Substitute Remote Request. Contains a fixed recessive bit., bitOffset: 22, bitWidth: 1, access: read-write}
+      CODE: {description: Reserved, bitOffset: 24, bitWidth: 4, access: read-write}
+  ID13:
+    description: Message Buffer 13 ID Register
+    addressOffset: 0x154
+    resetValue: 0x0
+    resetMask: 0xffffffff
+    fields:
+      EXT: {description: Contains extended (LOW word) identifier of message buffer., bitOffset: 0, bitWidth: 18, access: read-write}
+      STD: {description: Contains standard/extended (HIGH word) identifier of message buffer., bitOffset: 18, bitWidth: 11, access: read-write}
+      PRIO: {description: Local priority. This 3-bit fieldis only used when LPRIO_EN bit is set in MCR and it only makes sense for Tx buffers. These bits are not transmitted. They are appended to the regular ID to define the transmission priority., bitOffset: 29, bitWidth: 3, access: read-write}
+  WORD013:
+    description: Message Buffer 13 WORD0 Register
+    addressOffset: 0x158
+    resetValue: 0x0
+    resetMask: 0xffffffff
+    fields:
+      DATA_BYTE_3: {description: Data byte 3 of Rx/Tx frame., bitOffset: 0, bitWidth: 8, access: read-write}
+      DATA_BYTE_2: {description: Data byte 2 of Rx/Tx frame., bitOffset: 8, bitWidth: 8, access: read-write}
+      DATA_BYTE_1: {description: Data byte 1 of Rx/Tx frame., bitOffset: 16, bitWidth: 8, access: read-write}
+      DATA_BYTE_0: {description: Data byte 0 of Rx/Tx frame., bitOffset: 24, bitWidth: 8, access: read-write}
+  WORD113:
+    description: Message Buffer 13 WORD1 Register
+    addressOffset: 0x15c
+    resetValue: 0x0
+    resetMask: 0xffffffff
+    fields:
+      DATA_BYTE_7: {description: Data byte 7 of Rx/Tx frame., bitOffset: 0, bitWidth: 8, access: read-write}
+      DATA_BYTE_6: {description: Data byte 6 of Rx/Tx frame., bitOffset: 8, bitWidth: 8, access: read-write}
+      DATA_BYTE_5: {description: Data byte 5 of Rx/Tx frame., bitOffset: 16, bitWidth: 8, access: read-write}
+      DATA_BYTE_4: {description: Data byte 4 of Rx/Tx frame., bitOffset: 24, bitWidth: 8, access: read-write}
+  CS14:
+    description: Message Buffer 14 CS Register
+    addressOffset: 0x160
+    resetValue: 0x0
+    resetMask: 0xffffffff
+    fields:
+      TIME_STAMP: {description: "Free-Running Counter Time stamp. This 16-bit field is a copy of the Free-Running Timer, captured for Tx and Rx frames at the time when the beginning of the Identifier field appears on the CAN bus.", bitOffset: 0, bitWidth: 16, access: read-write}
+      DLC: {description: Length of the data to be stored/transmitted., bitOffset: 16, bitWidth: 4, access: read-write}
+      RTR: {description: Remote Transmission Request. One/zero for remote/data frame., bitOffset: 20, bitWidth: 1, access: read-write}
+      IDE: {description: ID Extended. One/zero for extended/standard format frame., bitOffset: 21, bitWidth: 1, access: read-write}
+      SRR: {description: Substitute Remote Request. Contains a fixed recessive bit., bitOffset: 22, bitWidth: 1, access: read-write}
+      CODE: {description: Reserved, bitOffset: 24, bitWidth: 4, access: read-write}
+  ID14:
+    description: Message Buffer 14 ID Register
+    addressOffset: 0x164
+    resetValue: 0x0
+    resetMask: 0xffffffff
+    fields:
+      EXT: {description: Contains extended (LOW word) identifier of message buffer., bitOffset: 0, bitWidth: 18, access: read-write}
+      STD: {description: Contains standard/extended (HIGH word) identifier of message buffer., bitOffset: 18, bitWidth: 11, access: read-write}
+      PRIO: {description: Local priority. This 3-bit fieldis only used when LPRIO_EN bit is set in MCR and it only makes sense for Tx buffers. These bits are not transmitted. They are appended to the regular ID to define the transmission priority., bitOffset: 29, bitWidth: 3, access: read-write}
+  WORD014:
+    description: Message Buffer 14 WORD0 Register
+    addressOffset: 0x168
+    resetValue: 0x0
+    resetMask: 0xffffffff
+    fields:
+      DATA_BYTE_3: {description: Data byte 3 of Rx/Tx frame., bitOffset: 0, bitWidth: 8, access: read-write}
+      DATA_BYTE_2: {description: Data byte 2 of Rx/Tx frame., bitOffset: 8, bitWidth: 8, access: read-write}
+      DATA_BYTE_1: {description: Data byte 1 of Rx/Tx frame., bitOffset: 16, bitWidth: 8, access: read-write}
+      DATA_BYTE_0: {description: Data byte 0 of Rx/Tx frame., bitOffset: 24, bitWidth: 8, access: read-write}
+  WORD114:
+    description: Message Buffer 14 WORD1 Register
+    addressOffset: 0x16c
+    resetValue: 0x0
+    resetMask: 0xffffffff
+    fields:
+      DATA_BYTE_7: {description: Data byte 7 of Rx/Tx frame., bitOffset: 0, bitWidth: 8, access: read-write}
+      DATA_BYTE_6: {description: Data byte 6 of Rx/Tx frame., bitOffset: 8, bitWidth: 8, access: read-write}
+      DATA_BYTE_5: {description: Data byte 5 of Rx/Tx frame., bitOffset: 16, bitWidth: 8, access: read-write}
+      DATA_BYTE_4: {description: Data byte 4 of Rx/Tx frame., bitOffset: 24, bitWidth: 8, access: read-write}
+  CS15:
+    description: Message Buffer 15 CS Register
+    addressOffset: 0x170
+    resetValue: 0x0
+    resetMask: 0xffffffff
+    fields:
+      TIME_STAMP: {description: "Free-Running Counter Time stamp. This 16-bit field is a copy of the Free-Running Timer, captured for Tx and Rx frames at the time when the beginning of the Identifier field appears on the CAN bus.", bitOffset: 0, bitWidth: 16, access: read-write}
+      DLC: {description: Length of the data to be stored/transmitted., bitOffset: 16, bitWidth: 4, access: read-write}
+      RTR: {description: Remote Transmission Request. One/zero for remote/data frame., bitOffset: 20, bitWidth: 1, access: read-write}
+      IDE: {description: ID Extended. One/zero for extended/standard format frame., bitOffset: 21, bitWidth: 1, access: read-write}
+      SRR: {description: Substitute Remote Request. Contains a fixed recessive bit., bitOffset: 22, bitWidth: 1, access: read-write}
+      CODE: {description: Reserved, bitOffset: 24, bitWidth: 4, access: read-write}
+  ID15:
+    description: Message Buffer 15 ID Register
+    addressOffset: 0x174
+    resetValue: 0x0
+    resetMask: 0xffffffff
+    fields:
+      EXT: {description: Contains extended (LOW word) identifier of message buffer., bitOffset: 0, bitWidth: 18, access: read-write}
+      STD: {description: Contains standard/extended (HIGH word) identifier of message buffer., bitOffset: 18, bitWidth: 11, access: read-write}
+      PRIO: {description: Local priority. This 3-bit fieldis only used when LPRIO_EN bit is set in MCR and it only makes sense for Tx buffers. These bits are not transmitted. They are appended to the regular ID to define the transmission priority., bitOffset: 29, bitWidth: 3, access: read-write}
+  WORD015:
+    description: Message Buffer 15 WORD0 Register
+    addressOffset: 0x178
+    resetValue: 0x0
+    resetMask: 0xffffffff
+    fields:
+      DATA_BYTE_3: {description: Data byte 3 of Rx/Tx frame., bitOffset: 0, bitWidth: 8, access: read-write}
+      DATA_BYTE_2: {description: Data byte 2 of Rx/Tx frame., bitOffset: 8, bitWidth: 8, access: read-write}
+      DATA_BYTE_1: {description: Data byte 1 of Rx/Tx frame., bitOffset: 16, bitWidth: 8, access: read-write}
+      DATA_BYTE_0: {description: Data byte 0 of Rx/Tx frame., bitOffset: 24, bitWidth: 8, access: read-write}
+  WORD115:
+    description: Message Buffer 15 WORD1 Register
+    addressOffset: 0x17c
+    resetValue: 0x0
+    resetMask: 0xffffffff
+    fields:
+      DATA_BYTE_7: {description: Data byte 7 of Rx/Tx frame., bitOffset: 0, bitWidth: 8, access: read-write}
+      DATA_BYTE_6: {description: Data byte 6 of Rx/Tx frame., bitOffset: 8, bitWidth: 8, access: read-write}
+      DATA_BYTE_5: {description: Data byte 5 of Rx/Tx frame., bitOffset: 16, bitWidth: 8, access: read-write}
+      DATA_BYTE_4: {description: Data byte 4 of Rx/Tx frame., bitOffset: 24, bitWidth: 8, access: read-write}

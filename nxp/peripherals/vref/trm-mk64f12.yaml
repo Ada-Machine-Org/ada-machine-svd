@@ -1,0 +1,48 @@
+# SPDX-License-Identifier: BSD-3-Clause
+# Made by tools/import_svd.py. Do not edit: corrections go into patches/.
+_add:
+  TRM:
+    description: VREF Trim Register
+    addressOffset: 0x0
+    size: 8
+    resetValue: 0x0
+    resetMask: 0x40
+    fields:
+      TRIM: {description: Trim bits, bitOffset: 0, bitWidth: 6, access: read-write}
+      CHOPEN: {description: "Chop oscillator enable. When set, internal chopping operation is enabled and the internal analog offset will be minimized.", bitOffset: 6, bitWidth: 1, access: read-write}
+  SC:
+    description: VREF Status and Control Register
+    addressOffset: 0x1
+    size: 8
+    resetValue: 0x0
+    resetMask: 0xff
+    fields:
+      MODE_LV: {description: Buffer Mode selection, bitOffset: 0, bitWidth: 2, access: read-write}
+      VREFST: {description: Internal Voltage Reference stable, bitOffset: 2, bitWidth: 1, access: read-only}
+      ICOMPEN: {description: Second order curvature compensation enable, bitOffset: 5, bitWidth: 1, access: read-write}
+      REGEN: {description: Regulator enable, bitOffset: 6, bitWidth: 1, access: read-write}
+      VREFEN: {description: Internal Voltage Reference enable, bitOffset: 7, bitWidth: 1, access: read-write}
+TRM:
+  TRIM:
+    V000000: [0, Min]
+    V111111: [63, Max]
+  CHOPEN:
+    V0: [0, Chop oscillator is disabled.]
+    V1: [1, Chop oscillator is enabled.]
+SC:
+  MODE_LV:
+    V00: [0, "Bandgap on only, for stabilization and startup"]
+    V01: [1, High power buffer mode enabled]
+    V10: [2, Low-power buffer mode enabled]
+  VREFST:
+    V0: [0, The module is disabled or not stable.]
+    V1: [1, The module is stable.]
+  ICOMPEN:
+    V0: [0, Disabled]
+    V1: [1, Enabled]
+  REGEN:
+    V0: [0, Internal 1.75 V regulator is disabled.]
+    V1: [1, Internal 1.75 V regulator is enabled.]
+  VREFEN:
+    V0: [0, The module is disabled.]
+    V1: [1, The module is enabled.]

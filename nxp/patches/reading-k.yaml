@@ -1,0 +1,49 @@
+# SPDX-License-Identifier: BSD-3-Clause
+# source: zephyrproject-rtos hal_nxp 988839a, mcux/mcux-sdk-ng/drivers: DSPI_ReadData takes an entry from
+#   the FIFO through POPR. FLEXCAN_ReadRxMb: "Read CS field of Rx Message Buffer to lock Message Buffer",
+#   "Read free-running timer to unlock Rx Message Buffer". fsl_flexcan.h: reading ESR1 clears the error
+#   bits, and the SVD says "since last read of this register". UART_ClearStatusFlags: "Read base->S1 and
+#   base->D to clear the flags". FTM_ERRATA_010856: "Clear the SC[TOF] bit by reading the SC register, then
+#   writing a 0", and the same for FMS. That the other flags of the FTM work like TOF, and that EOCF goes
+#   away when MSC is read and then CMD2 or CMD4 used, is general knowledge. The SVDs have no readAction.
+# status: unverified
+# owner: Ada-Machine-Org
+# devices: mk20d7 mk6*
+"CAN?":
+  TIMER:
+    _modify:
+      TIMER: {readAction: modifyExternal}
+  ESR1:
+    _modify:
+      "STFERR,FRMERR,CRCERR,ACKERR,BIT0ERR,BIT1ERR": {readAction: clear}
+  "CS[0-9]*":
+    _modify:
+      "*": {readAction: modifyExternal}
+CMT:
+  MSC:
+    _modify:
+      EOCF: {readAction: modifyExternal}
+"FTM?":
+  SC:
+    _modify:
+      TOF: {readAction: modifyExternal}
+  "C%sSC":
+    _modify:
+      CHF: {readAction: modifyExternal}
+  STATUS:
+    _modify:
+      "*": {readAction: modifyExternal}
+  FMS:
+    _modify:
+      "FAULTF*": {readAction: modifyExternal}
+  EXTTRIG:
+    _modify:
+      TRIGF: {readAction: modifyExternal}
+"SPI?":
+  POPR:
+    _modify:
+      "*": {readAction: modifyExternal}
+"UART?":
+  S1:
+    _modify:
+      "PF,FE,NF,OR,IDLE": {readAction: modifyExternal}

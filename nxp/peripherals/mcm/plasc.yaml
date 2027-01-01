@@ -1,0 +1,84 @@
+# SPDX-License-Identifier: BSD-3-Clause
+# Made by tools/import_svd.py. Do not edit: corrections go into patches/.
+_add:
+  PLASC:
+    description: Crossbar Switch (AXBS) Slave Configuration
+    addressOffset: 0x8
+    size: 16
+    access: read-only
+    resetValue: 0x7
+    resetMask: 0xffff
+    fields:
+      ASC: {description: "Each bit in the ASC field indicates whether there is a corresponding connection to the crossbar switch's slave input port.", bitOffset: 0, bitWidth: 8, access: read-only}
+  PLAMC:
+    description: Crossbar Switch (AXBS) Master Configuration
+    addressOffset: 0xa
+    size: 16
+    access: read-only
+    resetValue: 0xd
+    resetMask: 0xffff
+    fields:
+      AMC: {description: Each bit in the AMC field indicates whether there is a corresponding connection to the AXBS master input port., bitOffset: 0, bitWidth: 8, access: read-only}
+  PLACR:
+    description: Platform Control Register
+    addressOffset: 0xc
+    resetValue: 0x0
+    resetMask: 0xffffffff
+    fields:
+      ARB: {description: Arbitration select, bitOffset: 9, bitWidth: 1, access: read-write}
+      CFCC: {description: Clear Flash Controller Cache, bitOffset: 10, bitWidth: 1, access: write-only}
+      DFCDA: {description: Disable Flash Controller Data Caching, bitOffset: 11, bitWidth: 1, access: read-write}
+      DFCIC: {description: Disable Flash Controller Instruction Caching, bitOffset: 12, bitWidth: 1, access: read-write}
+      DFCC: {description: Disable Flash Controller Cache, bitOffset: 13, bitWidth: 1, access: read-write}
+      EFDS: {description: Enable Flash Data Speculation, bitOffset: 14, bitWidth: 1, access: read-write}
+      DFCS: {description: Disable Flash Controller Speculation, bitOffset: 15, bitWidth: 1, access: read-write}
+      ESFC: {description: Enable Stalling Flash Controller, bitOffset: 16, bitWidth: 1, access: read-write}
+  CPO:
+    description: Compute Operation Control Register
+    addressOffset: 0x40
+    resetValue: 0x0
+    resetMask: 0xffffffff
+    fields:
+      CPOREQ: {description: Compute Operation Request, bitOffset: 0, bitWidth: 1, access: read-write}
+      CPOACK: {description: Compute Operation Acknowledge, bitOffset: 1, bitWidth: 1, access: read-only}
+      CPOWOI: {description: Compute Operation Wake-up on Interrupt, bitOffset: 2, bitWidth: 1, access: read-write}
+PLASC:
+  ASC:
+    V0: [0, A bus slave connection to AXBS input port n is absent.]
+    V1: [1, A bus slave connection to AXBS input port n is present.]
+PLAMC:
+  AMC:
+    V0: [0, A bus master connection to AXBS input port n is absent]
+    V1: [1, A bus master connection to AXBS input port n is present]
+PLACR:
+  ARB:
+    V0: [0, Fixed-priority arbitration for the crossbar masters]
+    V1: [1, Round-robin arbitration for the crossbar masters]
+  DFCDA:
+    V0: [0, Enable flash controller data caching]
+    V1: [1, Disable flash controller data caching.]
+  DFCIC:
+    V0: [0, Enable flash controller instruction caching.]
+    V1: [1, Disable flash controller instruction caching.]
+  DFCC:
+    V0: [0, Enable flash controller cache.]
+    V1: [1, Disable flash controller cache.]
+  EFDS:
+    V0: [0, Disable flash data speculation.]
+    V1: [1, Enable flash data speculation.]
+  DFCS:
+    V0: [0, Enable flash controller speculation.]
+    V1: [1, Disable flash controller speculation.]
+  ESFC:
+    V0: [0, Disable stalling flash controller when flash is busy.]
+    V1: [1, Enable stalling flash controller when flash is busy.]
+CPO:
+  CPOREQ:
+    V0: [0, Request is cleared.]
+    V1: [1, Request Compute Operation.]
+  CPOACK:
+    V0: [0, Compute operation entry has not completed or compute operation exit has completed.]
+    V1: [1, Compute operation entry has completed or compute operation exit has not completed.]
+  CPOWOI:
+    V0: [0, No effect.]
+    V1: [1, "When set, the CPOREQ is cleared on any interrupt or exception vector fetch."]

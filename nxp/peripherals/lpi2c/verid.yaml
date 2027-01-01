@@ -1,0 +1,626 @@
+# SPDX-License-Identifier: BSD-3-Clause
+# Made by tools/import_svd.py. Do not edit: corrections go into patches/.
+_add:
+  VERID:
+    description: Version ID
+    addressOffset: 0x0
+    access: read-only
+    resetValue: 0x1000003
+    resetMask: 0xffffffff
+    fields:
+      FEATURE: {description: Feature Specification Number, bitOffset: 0, bitWidth: 16, access: read-only}
+      MINOR: {description: Minor Version Number, bitOffset: 16, bitWidth: 8, access: read-only}
+      MAJOR: {description: Major Version Number, bitOffset: 24, bitWidth: 8, access: read-only}
+  PARAM:
+    description: Parameter
+    addressOffset: 0x4
+    access: read-only
+    resetValue: 0x202
+    resetMask: 0xffffffff
+    fields:
+      MTXFIFO: {description: Master Transmit FIFO Size, bitOffset: 0, bitWidth: 4, access: read-only}
+      MRXFIFO: {description: Master Receive FIFO Size, bitOffset: 8, bitWidth: 4, access: read-only}
+  MCR:
+    description: Master Control
+    addressOffset: 0x10
+    resetValue: 0x0
+    resetMask: 0xffffffff
+    fields:
+      MEN: {description: Master Enable, bitOffset: 0, bitWidth: 1, access: read-write}
+      RST: {description: Software Reset, bitOffset: 1, bitWidth: 1, access: read-write}
+      DOZEN: {description: Doze mode enable, bitOffset: 2, bitWidth: 1, access: read-write}
+      DBGEN: {description: Debug Enable, bitOffset: 3, bitWidth: 1, access: read-write}
+      RTF: {description: Reset Transmit FIFO, bitOffset: 8, bitWidth: 1, access: read-write}
+      RRF: {description: Reset Receive FIFO, bitOffset: 9, bitWidth: 1, access: read-write}
+  MSR:
+    description: Master Status
+    addressOffset: 0x14
+    resetValue: 0x1
+    resetMask: 0xffffffff
+    fields:
+      TDF: {description: Transmit Data Flag, bitOffset: 0, bitWidth: 1, access: read-only}
+      RDF: {description: Receive Data Flag, bitOffset: 1, bitWidth: 1, access: read-only}
+      EPF: {description: End Packet Flag, bitOffset: 8, bitWidth: 1, access: read-write, modifiedWriteValues: oneToClear}
+      SDF: {description: STOP Detect Flag, bitOffset: 9, bitWidth: 1, access: read-write, modifiedWriteValues: oneToClear}
+      NDF: {description: NACK Detect Flag, bitOffset: 10, bitWidth: 1, access: read-write, modifiedWriteValues: oneToClear}
+      ALF: {description: Arbitration Lost Flag, bitOffset: 11, bitWidth: 1, access: read-write, modifiedWriteValues: oneToClear}
+      FEF: {description: FIFO Error Flag, bitOffset: 12, bitWidth: 1, access: read-write, modifiedWriteValues: oneToClear}
+      PLTF: {description: Pin Low Timeout Flag, bitOffset: 13, bitWidth: 1, access: read-write, modifiedWriteValues: oneToClear}
+      DMF: {description: Data Match Flag, bitOffset: 14, bitWidth: 1, access: read-write, modifiedWriteValues: oneToClear}
+      MBF: {description: Master Busy Flag, bitOffset: 24, bitWidth: 1, access: read-only}
+      BBF: {description: Bus Busy Flag, bitOffset: 25, bitWidth: 1, access: read-only}
+  MIER:
+    description: Master Interrupt Enable
+    addressOffset: 0x18
+    resetValue: 0x0
+    resetMask: 0xffffffff
+    fields:
+      TDIE: {description: Transmit Data Interrupt Enable, bitOffset: 0, bitWidth: 1, access: read-write}
+      RDIE: {description: Receive Data Interrupt Enable, bitOffset: 1, bitWidth: 1, access: read-write}
+      EPIE: {description: End Packet Interrupt Enable, bitOffset: 8, bitWidth: 1, access: read-write}
+      SDIE: {description: STOP Detect Interrupt Enable, bitOffset: 9, bitWidth: 1, access: read-write}
+      NDIE: {description: NACK Detect Interrupt Enable, bitOffset: 10, bitWidth: 1, access: read-write}
+      ALIE: {description: Arbitration Lost Interrupt Enable, bitOffset: 11, bitWidth: 1, access: read-write}
+      FEIE: {description: FIFO Error Interrupt Enable, bitOffset: 12, bitWidth: 1, access: read-write}
+      PLTIE: {description: Pin Low Timeout Interrupt Enable, bitOffset: 13, bitWidth: 1, access: read-write}
+      DMIE: {description: Data Match Interrupt Enable, bitOffset: 14, bitWidth: 1, access: read-write}
+  MDER:
+    description: Master DMA Enable
+    addressOffset: 0x1c
+    resetValue: 0x0
+    resetMask: 0xffffffff
+    fields:
+      TDDE: {description: Transmit Data DMA Enable, bitOffset: 0, bitWidth: 1, access: read-write}
+      RDDE: {description: Receive Data DMA Enable, bitOffset: 1, bitWidth: 1, access: read-write}
+  MCFGR0:
+    description: Master Configuration 0
+    addressOffset: 0x20
+    resetValue: 0x0
+    resetMask: 0xffffffff
+    fields:
+      HREN: {description: Host Request Enable, bitOffset: 0, bitWidth: 1, access: read-write}
+      HRPOL: {description: Host Request Polarity, bitOffset: 1, bitWidth: 1, access: read-write}
+      HRSEL: {description: Host Request Select, bitOffset: 2, bitWidth: 1, access: read-write}
+      CIRFIFO: {description: Circular FIFO Enable, bitOffset: 8, bitWidth: 1, access: read-write}
+      RDMO: {description: Receive Data Match Only, bitOffset: 9, bitWidth: 1, access: read-write}
+  MCFGR1:
+    description: Master Configuration 1
+    addressOffset: 0x24
+    resetValue: 0x0
+    resetMask: 0xffffffff
+    fields:
+      PRESCALE: {description: Prescaler, bitOffset: 0, bitWidth: 3, access: read-write}
+      AUTOSTOP: {description: Automatic STOP Generation, bitOffset: 8, bitWidth: 1, access: read-write}
+      IGNACK: {description: IGNACK, bitOffset: 9, bitWidth: 1, access: read-write}
+      TIMECFG: {description: Timeout Configuration, bitOffset: 10, bitWidth: 1, access: read-write}
+      MATCFG: {description: Match Configuration, bitOffset: 16, bitWidth: 3, access: read-write}
+      PINCFG: {description: Pin Configuration, bitOffset: 24, bitWidth: 3, access: read-write}
+  MCFGR2:
+    description: Master Configuration 2
+    addressOffset: 0x28
+    resetValue: 0x0
+    resetMask: 0xffffffff
+    fields:
+      BUSIDLE: {description: Bus Idle Timeout, bitOffset: 0, bitWidth: 12, access: read-write}
+      FILTSCL: {description: Glitch Filter SCL, bitOffset: 16, bitWidth: 4, access: read-write}
+      FILTSDA: {description: Glitch Filter SDA, bitOffset: 24, bitWidth: 4, access: read-write}
+  MCFGR3:
+    description: Master Configuration 3
+    addressOffset: 0x2c
+    resetValue: 0x0
+    resetMask: 0xffffffff
+    fields:
+      PINLOW: {description: Pin Low Timeout, bitOffset: 8, bitWidth: 12, access: read-write}
+  MDMR:
+    description: Master Data Match
+    addressOffset: 0x40
+    resetValue: 0x0
+    resetMask: 0xffffffff
+    fields:
+      MATCH0: {description: Match 0 Value, bitOffset: 0, bitWidth: 8, access: read-write}
+      MATCH1: {description: Match 1 Value, bitOffset: 16, bitWidth: 8, access: read-write}
+  MCCR0:
+    description: Master Clock Configuration 0
+    addressOffset: 0x48
+    resetValue: 0x0
+    resetMask: 0xffffffff
+    fields:
+      CLKLO: {description: Clock Low Period, bitOffset: 0, bitWidth: 6, access: read-write}
+      CLKHI: {description: Clock High Period, bitOffset: 8, bitWidth: 6, access: read-write}
+      SETHOLD: {description: Setup Hold Delay, bitOffset: 16, bitWidth: 6, access: read-write}
+      DATAVD: {description: Data Valid Delay, bitOffset: 24, bitWidth: 6, access: read-write}
+  MCCR1:
+    description: Master Clock Configuration 1
+    addressOffset: 0x50
+    resetValue: 0x0
+    resetMask: 0xffffffff
+    fields:
+      CLKLO: {description: Clock Low Period, bitOffset: 0, bitWidth: 6, access: read-write}
+      CLKHI: {description: Clock High Period, bitOffset: 8, bitWidth: 6, access: read-write}
+      SETHOLD: {description: Setup Hold Delay, bitOffset: 16, bitWidth: 6, access: read-write}
+      DATAVD: {description: Data Valid Delay, bitOffset: 24, bitWidth: 6, access: read-write}
+  MFCR:
+    description: Master FIFO Control
+    addressOffset: 0x58
+    resetValue: 0x0
+    resetMask: 0xffffffff
+    fields:
+      TXWATER: {description: Transmit FIFO Watermark, bitOffset: 0, bitWidth: 2, access: read-write}
+      RXWATER: {description: Receive FIFO Watermark, bitOffset: 16, bitWidth: 2, access: read-write}
+  MFSR:
+    description: Master FIFO Status
+    addressOffset: 0x5c
+    access: read-only
+    resetValue: 0x0
+    resetMask: 0xffffffff
+    fields:
+      TXCOUNT: {description: Transmit FIFO Count, bitOffset: 0, bitWidth: 3, access: read-only}
+      RXCOUNT: {description: Receive FIFO Count, bitOffset: 16, bitWidth: 3, access: read-only}
+  MTDR:
+    description: Master Transmit Data
+    addressOffset: 0x60
+    access: write-only
+    resetValue: 0x0
+    resetMask: 0xffffffff
+    fields:
+      DATA: {description: Transmit Data, bitOffset: 0, bitWidth: 8, access: write-only}
+      CMD: {description: Command Data, bitOffset: 8, bitWidth: 3, access: write-only}
+  MRDR:
+    description: Master Receive Data
+    addressOffset: 0x70
+    access: read-only
+    resetValue: 0x4000
+    resetMask: 0xffffffff
+    fields:
+      DATA: {description: Receive Data, bitOffset: 0, bitWidth: 8, access: read-only}
+      RXEMPTY: {description: Receive Empty, bitOffset: 14, bitWidth: 1, access: read-only}
+  SCR:
+    description: Slave Control
+    addressOffset: 0x110
+    resetValue: 0x0
+    resetMask: 0xffffffff
+    fields:
+      SEN: {description: Slave Enable, bitOffset: 0, bitWidth: 1, access: read-write}
+      RST: {description: Software Reset, bitOffset: 1, bitWidth: 1, access: read-write}
+      FILTEN: {description: Filter Enable, bitOffset: 4, bitWidth: 1, access: read-write}
+      FILTDZ: {description: Filter Doze Enable, bitOffset: 5, bitWidth: 1, access: read-write}
+      RTF: {description: Reset Transmit FIFO, bitOffset: 8, bitWidth: 1, access: read-write}
+      RRF: {description: Reset Receive FIFO, bitOffset: 9, bitWidth: 1, access: read-write}
+  SSR:
+    description: Slave Status
+    addressOffset: 0x114
+    resetValue: 0x0
+    resetMask: 0xffffffff
+    fields:
+      TDF: {description: Transmit Data Flag, bitOffset: 0, bitWidth: 1, access: read-only}
+      RDF: {description: Receive Data Flag, bitOffset: 1, bitWidth: 1, access: read-only}
+      AVF: {description: Address Valid Flag, bitOffset: 2, bitWidth: 1, access: read-only}
+      TAF: {description: Transmit ACK Flag, bitOffset: 3, bitWidth: 1, access: read-only}
+      RSF: {description: Repeated Start Flag, bitOffset: 8, bitWidth: 1, access: read-write, modifiedWriteValues: oneToClear}
+      SDF: {description: STOP Detect Flag, bitOffset: 9, bitWidth: 1, access: read-write, modifiedWriteValues: oneToClear}
+      BEF: {description: Bit Error Flag, bitOffset: 10, bitWidth: 1, access: read-write, modifiedWriteValues: oneToClear}
+      FEF: {description: FIFO Error Flag, bitOffset: 11, bitWidth: 1, access: read-write, modifiedWriteValues: oneToClear}
+      AM0F: {description: Address Match 0 Flag, bitOffset: 12, bitWidth: 1, access: read-only}
+      AM1F: {description: Address Match 1 Flag, bitOffset: 13, bitWidth: 1, access: read-only}
+      GCF: {description: General Call Flag, bitOffset: 14, bitWidth: 1, access: read-only}
+      SARF: {description: SMBus Alert Response Flag, bitOffset: 15, bitWidth: 1, access: read-only}
+      SBF: {description: Slave Busy Flag, bitOffset: 24, bitWidth: 1, access: read-only}
+      BBF: {description: Bus Busy Flag, bitOffset: 25, bitWidth: 1, access: read-only}
+  SIER:
+    description: Slave Interrupt Enable
+    addressOffset: 0x118
+    resetValue: 0x0
+    resetMask: 0xffffffff
+    fields:
+      TDIE: {description: Transmit Data Interrupt Enable, bitOffset: 0, bitWidth: 1, access: read-write}
+      RDIE: {description: Receive Data Interrupt Enable, bitOffset: 1, bitWidth: 1, access: read-write}
+      AVIE: {description: Address Valid Interrupt Enable, bitOffset: 2, bitWidth: 1, access: read-write}
+      TAIE: {description: Transmit ACK Interrupt Enable, bitOffset: 3, bitWidth: 1, access: read-write}
+      RSIE: {description: Repeated Start Interrupt Enable, bitOffset: 8, bitWidth: 1, access: read-write}
+      SDIE: {description: STOP Detect Interrupt Enable, bitOffset: 9, bitWidth: 1, access: read-write}
+      BEIE: {description: Bit Error Interrupt Enable, bitOffset: 10, bitWidth: 1, access: read-write}
+      FEIE: {description: FIFO Error Interrupt Enable, bitOffset: 11, bitWidth: 1, access: read-write}
+      AM0IE: {description: Address Match 0 Interrupt Enable, bitOffset: 12, bitWidth: 1, access: read-write}
+      AM1IE: {description: Address Match 1 Interrupt Enable, bitOffset: 13, bitWidth: 1, access: read-write}
+      GCIE: {description: General Call Interrupt Enable, bitOffset: 14, bitWidth: 1, access: read-write}
+      SARIE: {description: SMBus Alert Response Interrupt Enable, bitOffset: 15, bitWidth: 1, access: read-write}
+  SDER:
+    description: Slave DMA Enable
+    addressOffset: 0x11c
+    resetValue: 0x0
+    resetMask: 0xffffffff
+    fields:
+      TDDE: {description: Transmit Data DMA Enable, bitOffset: 0, bitWidth: 1, access: read-write}
+      RDDE: {description: Receive Data DMA Enable, bitOffset: 1, bitWidth: 1, access: read-write}
+      AVDE: {description: Address Valid DMA Enable, bitOffset: 2, bitWidth: 1, access: read-write}
+  SCFGR1:
+    description: Slave Configuration 1
+    addressOffset: 0x124
+    resetValue: 0x0
+    resetMask: 0xffffffff
+    fields:
+      ADRSTALL: {description: Address SCL Stall, bitOffset: 0, bitWidth: 1, access: read-write}
+      RXSTALL: {description: RX SCL Stall, bitOffset: 1, bitWidth: 1, access: read-write}
+      TXDSTALL: {description: TX Data SCL Stall, bitOffset: 2, bitWidth: 1, access: read-write}
+      ACKSTALL: {description: ACK SCL Stall, bitOffset: 3, bitWidth: 1, access: read-write}
+      GCEN: {description: General Call Enable, bitOffset: 8, bitWidth: 1, access: read-write}
+      SAEN: {description: SMBus Alert Enable, bitOffset: 9, bitWidth: 1, access: read-write}
+      TXCFG: {description: Transmit Flag Configuration, bitOffset: 10, bitWidth: 1, access: read-write}
+      RXCFG: {description: Receive Data Configuration, bitOffset: 11, bitWidth: 1, access: read-write}
+      IGNACK: {description: Ignore NACK, bitOffset: 12, bitWidth: 1, access: read-write}
+      HSMEN: {description: High Speed Mode Enable, bitOffset: 13, bitWidth: 1, access: read-write}
+      ADDRCFG: {description: Address Configuration, bitOffset: 16, bitWidth: 3, access: read-write}
+  SCFGR2:
+    description: Slave Configuration 2
+    addressOffset: 0x128
+    resetValue: 0x0
+    resetMask: 0xffffffff
+    fields:
+      CLKHOLD: {description: Clock Hold Time, bitOffset: 0, bitWidth: 4, access: read-write}
+      DATAVD: {description: Data Valid Delay, bitOffset: 8, bitWidth: 6, access: read-write}
+      FILTSCL: {description: Glitch Filter SCL, bitOffset: 16, bitWidth: 4, access: read-write}
+      FILTSDA: {description: Glitch Filter SDA, bitOffset: 24, bitWidth: 4, access: read-write}
+  SAMR:
+    description: Slave Address Match
+    addressOffset: 0x140
+    resetValue: 0x0
+    resetMask: 0xffffffff
+    fields:
+      ADDR0: {description: Address 0 Value, bitOffset: 1, bitWidth: 10, access: read-write}
+      ADDR1: {description: Address 1 Value, bitOffset: 17, bitWidth: 10, access: read-write}
+  SASR:
+    description: Slave Address Status
+    addressOffset: 0x150
+    access: read-only
+    resetValue: 0x4000
+    resetMask: 0xffffffff
+    fields:
+      RADDR: {description: Received Address, bitOffset: 0, bitWidth: 11, access: read-only}
+      ANV: {description: Address Not Valid, bitOffset: 14, bitWidth: 1, access: read-only}
+  STAR:
+    description: Slave Transmit ACK
+    addressOffset: 0x154
+    resetValue: 0x0
+    resetMask: 0xffffffff
+    fields:
+      TXNACK: {description: Transmit NACK, bitOffset: 0, bitWidth: 1, access: read-write}
+  STDR:
+    description: Slave Transmit Data
+    addressOffset: 0x160
+    access: write-only
+    resetValue: 0x0
+    resetMask: 0xffffffff
+    fields:
+      DATA: {description: Transmit Data, bitOffset: 0, bitWidth: 8, access: write-only}
+  SRDR:
+    description: Slave Receive Data
+    addressOffset: 0x170
+    access: read-only
+    resetValue: 0x4000
+    resetMask: 0xffffffff
+    fields:
+      DATA: {description: Receive Data, bitOffset: 0, bitWidth: 8, access: read-only}
+      RXEMPTY: {description: Receive Empty, bitOffset: 14, bitWidth: 1, access: read-only}
+      SOF: {description: Start Of Frame, bitOffset: 15, bitWidth: 1, access: read-only}
+VERID:
+  FEATURE:
+    MASTER_ONLY: [2, "Master only, with standard feature set"]
+    MASTER_AND_SLAVE: [3, "Master and slave, with standard feature set"]
+MCR:
+  MEN:
+    DISABLED: [0, Master logic is disabled]
+    ENABLED: [1, Master logic is enabled]
+  RST:
+    NOT_RESET: [0, Master logic is not reset]
+    RESET: [1, Master logic is reset]
+  DOZEN:
+    ENABLED: [0, Master is enabled in Doze mode]
+    DISABLED: [1, Master is disabled in Doze mode]
+  DBGEN:
+    DISABLED: [0, Master is disabled in debug mode]
+    ENABLED: [1, Master is enabled in debug mode]
+  RTF:
+    NO_EFFECT: [0, No effect]
+    RESET: [1, Transmit FIFO is reset]
+  RRF:
+    NO_EFFECT: [0, No effect]
+    RESET: [1, Receive FIFO is reset]
+MSR:
+  TDF:
+    DISABLED: [0, Transmit data is not requested]
+    ENABLED: [1, Transmit data is requested]
+  RDF:
+    DISABLED: [0, Receive Data is not ready]
+    ENABLED: [1, Receive data is ready]
+  EPF:
+    NO_FLAG: [0, Master has not generated a STOP or Repeated START condition]
+    FLAG: [1, Master has generated a STOP or Repeated START condition]
+  SDF:
+    NO_FLAG: [0, Master has not generated a STOP condition]
+    FLAG: [1, Master has generated a STOP condition]
+  NDF:
+    NO_FLAG: [0, Unexpected NACK was not detected]
+    FLAG: [1, Unexpected NACK was detected]
+  ALF:
+    NO_FLAG: [0, Master has not lost arbitration]
+    FLAG: [1, Master has lost arbitration]
+  FEF:
+    NO_FLAG: [0, No error]
+    FLAG: [1, Master sending or receiving data without a START condition]
+  PLTF:
+    NO_FLAG: [0, Pin low timeout has not occurred or is disabled]
+    FLAG: [1, Pin low timeout has occurred]
+  DMF:
+    NO_FLAG: [0, Have not received matching data]
+    FLAG: [1, Have received matching data]
+  MBF:
+    IDLE: [0, I2C Master is idle]
+    BUSY: [1, I2C Master is busy]
+  BBF:
+    IDLE: [0, I2C Bus is idle]
+    BUSY: [1, I2C Bus is busy]
+MIER:
+  TDIE:
+    DISABLED: [0, Disabled]
+    ENABLED: [1, Enabled]
+  RDIE:
+    DISABLED: [0, Disabled]
+    ENABLED: [1, Enabled]
+  EPIE:
+    DISABLED: [0, Disabled]
+    ENABLED: [1, Enabled]
+  SDIE:
+    DISABLED: [0, Disabled]
+    ENABLED: [1, Enabled]
+  NDIE:
+    DISABLED: [0, Disabled]
+    ENABLED: [1, Enabled]
+  ALIE:
+    DISABLED: [0, Disabled]
+    ENABLED: [1, Enabled]
+  FEIE:
+    DISABLED: [0, Disabled]
+    ENABLED: [1, Enabled]
+  PLTIE:
+    DISABLED: [0, Disabled]
+    ENABLED: [1, Enabled]
+  DMIE:
+    DISABLED: [0, Disabled]
+    ENABLED: [1, Enabled]
+MDER:
+  TDDE:
+    DISABLED: [0, DMA request is disabled]
+    ENABLED: [1, DMA request is enabled]
+  RDDE:
+    DISABLED: [0, DMA request is disabled]
+    ENABLED: [1, DMA request is enabled]
+MCFGR0:
+  HREN:
+    DISABLED: [0, Host request input is disabled]
+    ENABLED: [1, Host request input is enabled]
+  HRPOL:
+    ACTIVE_LOW: [0, Active low]
+    ACTIVE_HIGH: [1, Active high]
+  HRSEL:
+    DISABLED: [0, Host request input is pin HREQ]
+    ENABLED: [1, Host request input is input trigger]
+  CIRFIFO:
+    DISABLED: [0, Circular FIFO is disabled]
+    ENABLED: [1, Circular FIFO is enabled]
+  RDMO:
+    DISABLED: [0, Received data is stored in the receive FIFO]
+    ENABLED: [1, "Received data is discarded unless the the Data Match Flag (MSR[DMF]) is set"]
+MCFGR1:
+  PRESCALE:
+    DIVIDE_BY_1: [0, Divide by 1]
+    DIVIDE_BY_2: [1, Divide by 2]
+    DIVIDE_BY_4: [2, Divide by 4]
+    DIVIDE_BY_8: [3, Divide by 8]
+    DIVIDE_BY_16: [4, Divide by 16]
+    DIVIDE_BY_32: [5, Divide by 32]
+    DIVIDE_BY_64: [6, Divide by 64]
+    DIVIDE_BY_128: [7, Divide by 128]
+  AUTOSTOP:
+    DISABLED: [0, No effect]
+    ENABLED: [1, STOP condition is automatically generated whenever the transmit FIFO is empty and the LPI2C master is busy]
+  IGNACK:
+    DISABLED: [0, LPI2C Master receives ACK and NACK normally]
+    ENABLED: [1, LPI2C Master treats a received NACK as if it (NACK) was an ACK]
+  TIMECFG:
+    IF_SCL_LOW: [0, "MSR[PLTF] sets if SCL is low for longer than the configured timeout"]
+    IF_SCL_OR_SDA_LOW: [1, "MSR[PLTF] sets if either SCL or SDA is low for longer than the configured timeout"]
+  MATCFG:
+    DISABLED: [0, Match is disabled]
+    FIRST_DATA_WORD_EQUALS_MATCH0_OR_MATCH1: [2, "Match is enabled (1st data word equals MDMR[MATCH0] OR MDMR[MATCH1])"]
+    ANY_DATA_WORD_EQUALS_MATCH0_OR_MATCH1: [3, "Match is enabled (any data word equals MDMR[MATCH0] OR MDMR[MATCH1])"]
+    FIRST_DATA_WORD_MATCH0_AND_SECOND_DATA_WORD_MATCH1: [4, "Match is enabled (1st data word equals MDMR[MATCH0] AND 2nd data word equals MDMR[MATCH1)"]
+    ANY_DATA_WORD_MATCH0_NEXT_DATA_WORD_MATCH1: [5, "Match is enabled (any data word equals MDMR[MATCH0] AND next data word equals MDMR[MATCH1)"]
+    FIRST_DATA_WORD_AND_MATCH1_EQUALS_MATCH0_AND_MATCH1: [6, "Match is enabled (1st data word AND MDMR[MATCH1] equals MDMR[MATCH0] AND MDMR[MATCH1])"]
+    ANY_DATA_WORD_AND_MATCH1_EQUALS_MATCH0_AND_MATCH1: [7, "Match is enabled (any data word AND MDMR[MATCH1] equals MDMR[MATCH0] AND MDMR[MATCH1])"]
+  PINCFG:
+    OPEN_DRAIN_2_PIN: [0, "2-pin open drain mode"]
+    OUTPUT_2_PIN_ONLY: [1, "2-pin output only mode (ultra-fast mode)"]
+    PUSH_PULL_2_PIN: [2, "2-pin push-pull mode"]
+    PUSH_PULL_4_PIN: [3, "4-pin push-pull mode"]
+    OPEN_DRAIN_2_PIN_W_LPI2C_SLAVE: [4, "2-pin open drain mode with separate LPI2C slave"]
+    OUTPUT_2_PIN_ONLY_W_LPI2C_SLAVE: [5, "2-pin output only mode (ultra-fast mode) with separate LPI2C slave"]
+    PUSH_PULL_2_PIN_W_LPI2C_SLAVE: [6, "2-pin push-pull mode with separate LPI2C slave"]
+    PUSH_PULL_4_PIN_W_LPI2C_SLAVE: [7, "4-pin push-pull mode (inverted outputs)"]
+MTDR:
+  CMD:
+    TRANSMIT_DATA_7_THROUGH_0: [0, "Transmit DATA[7:0]"]
+    RECEIVE_DATA_7_THROUGH_0_PLUS_ONE: [1, "Receive (DATA[7:0] + 1) bytes"]
+    GENERATE_STOP_CONDITION: [2, Generate STOP condition]
+    RECEIVE_AND_DISCARD_DATA_7_THROUGH_0_PLUS_ONE: [3, "Receive and discard (DATA[7:0] + 1) bytes"]
+    GENERATE_START_AND_TRANSMIT_ADDRESS_IN_DATA_7_THROUGH_0: [4, "Generate (repeated) START and transmit address in DATA[7:0]"]
+    GENERATE_START_AND_TRANSMIT_ADDRESS_IN_DATA_7_THROUGH_0_EXPECT_NACK: [5, "Generate (repeated) START and transmit address in DATA[7:0]. This transfer expects a NACK to be returned."]
+    GENERATE_START_AND_TRANSMIT_ADDRESS_IN_DATA_7_THROUGH_0_USING_HIGH_SPEED_MODE: [6, "Generate (repeated) START and transmit address in DATA[7:0] using high speed mode"]
+    GENERATE_START_AND_TRANSMIT_ADDRESS_IN_DATA_7_THROUGH_0_USING_HIGH_SPEED_MODE_EXPECT_NACK: [7, "Generate (repeated) START and transmit address in DATA[7:0] using high speed mode. This transfer expects a NACK to be returned."]
+MRDR:
+  RXEMPTY:
+    NOT_EMPTY: [0, Receive FIFO is not empty]
+    EMPTY: [1, Receive FIFO is empty]
+SCR:
+  SEN:
+    DISABLED: [0, I2C Slave mode is disabled]
+    ENABLED: [1, I2C Slave mode is enabled]
+  RST:
+    NOT_RESET: [0, Slave mode logic is not reset]
+    RESET: [1, Slave mode logic is reset]
+  FILTEN:
+    DISABLE: [0, Disable digital filter and output delay counter for slave mode]
+    ENABLE: [1, Enable digital filter and output delay counter for slave mode]
+  FILTDZ:
+    FILTER_ENABLED: [0, Filter remains enabled in Doze mode]
+    FILTER_DISABLED: [1, Filter is disabled in Doze mode]
+  RTF:
+    NO_EFFECT: [0, No effect]
+    NOW_EMPTY: [1, Transmit Data Register is now empty]
+  RRF:
+    NO_EFFECT: [0, No effect]
+    NOW_EMPTY: [1, Receive Data Register is now empty]
+SSR:
+  TDF:
+    NO_FLAG: [0, Transmit data not requested]
+    FLAG: [1, Transmit data is requested]
+  RDF:
+    NOT_READY: [0, Receive data is not ready]
+    READY: [1, Receive data is ready]
+  AVF:
+    NOT_VALID: [0, Address Status Register is not valid]
+    VALID: [1, Address Status Register is valid]
+  TAF:
+    NOT_REQUIRED: [0, Transmit ACK/NACK is not required]
+    REQUIRED: [1, Transmit ACK/NACK is required]
+  RSF:
+    NO_FLAG: [0, Slave has not detected a Repeated START condition]
+    FLAG: [1, Slave has detected a Repeated START condition]
+  SDF:
+    NO_FLAG: [0, Slave has not detected a STOP condition]
+    FLAG: [1, Slave has detected a STOP condition]
+  BEF:
+    NO_FLAG: [0, Slave has not detected a bit error]
+    FLAG: [1, Slave has detected a bit error]
+  FEF:
+    NO_FLAG: [0, FIFO underflow or overflow was not detected]
+    FLAG: [1, FIFO underflow or overflow was detected]
+  AM0F:
+    NO_FLAG: [0, Have not received an ADDR0 matching address]
+    FLAG: [1, Have received an ADDR0 matching address]
+  AM1F:
+    NO_FLAG: [0, Have not received an ADDR1 or ADDR0/ADDR1 range matching address]
+    FLAG: [1, Have received an ADDR1 or ADDR0/ADDR1 range matching address]
+  GCF:
+    NO_FLAG: [0, Slave has not detected the General Call Address or the General Call Address is disabled]
+    FLAG: [1, Slave has detected the General Call Address]
+  SARF:
+    NO_FLAG: [0, SMBus Alert Response is disabled or not detected]
+    FLAG: [1, SMBus Alert Response is enabled and detected]
+  SBF:
+    IDLE: [0, I2C Slave is idle]
+    BUSY: [1, I2C Slave is busy]
+  BBF:
+    IDLE: [0, I2C Bus is idle]
+    BUSY: [1, I2C Bus is busy]
+SIER:
+  TDIE:
+    DISABLED: [0, Disabled]
+    ENABLED: [1, Enabled]
+  RDIE:
+    DISABLED: [0, Disabled]
+    ENABLED: [1, Enabled]
+  AVIE:
+    DISABLED: [0, Disabled]
+    ENABLED: [1, Enabled]
+  TAIE:
+    DISABLED: [0, Disabled]
+    ENABLED: [1, Enabled]
+  RSIE:
+    DISABLED: [0, Disabled]
+    ENABLED: [1, Enabled]
+  SDIE:
+    DISABLED: [0, Disabled]
+    ENABLED: [1, Enabled]
+  BEIE:
+    DISABLED: [0, Disabled]
+    ENABLED: [1, Enabled]
+  FEIE:
+    DISABLED: [0, Disabled]
+    ENABLED: [1, Enabled]
+  AM0IE:
+    DISABLED: [0, Disabled]
+    ENABLED: [1, Enabled]
+  AM1IE:
+    DISABLED: [0, Disabled]
+    ENABLED: [1, Enabled]
+  GCIE:
+    DISABLED: [0, Disabled]
+    ENABLED: [1, Enabled]
+  SARIE:
+    DISABLED: [0, Disabled]
+    ENABLED: [1, Enabled]
+SDER:
+  TDDE:
+    DISABLED: [0, DMA request is disabled]
+    ENABLED: [1, DMA request is enabled]
+  RDDE:
+    DISABLED: [0, DMA request is disabled]
+    ENABLED: [1, DMA request is enabled]
+  AVDE:
+    DISABLED: [0, DMA request is disabled]
+    ENABLED: [1, DMA request is enabled]
+SCFGR1:
+  ADRSTALL:
+    DISABLED: [0, Clock stretching is disabled]
+    ENABLED: [1, Clock stretching is enabled]
+  RXSTALL:
+    DISABLED: [0, Clock stretching is disabled]
+    ENABLED: [1, Clock stretching is enabled]
+  TXDSTALL:
+    DISABLED: [0, Clock stretching is disabled]
+    ENABLED: [1, Clock stretching is enabled]
+  ACKSTALL:
+    DISABLED: [0, Clock stretching is disabled]
+    ENABLED: [1, Clock stretching is enabled]
+  GCEN:
+    DISABLED: [0, General Call address is disabled]
+    ENABLED: [1, General Call address is enabled]
+  SAEN:
+    DISABLE: [0, Disables match on SMBus Alert]
+    ENABLE: [1, Enables match on SMBus Alert]
+  TXCFG:
+    ASSERTS_DURING_SLAVE_TRANSMIT_TRANSFER_WHEN_TX_DATA_EMPTY: [0, Transmit Data Flag only asserts during a slave-transmit transfer when the Transmit Data register is empty]
+    ASSERTS_WHEN_TX_DATA_EMPTY: [1, Transmit Data Flag asserts whenever the Transmit Data register is empty]
+  RXCFG:
+    RETURNS_RECEIVED_DATA_AND_CLEARS_RX_DATA_FLAG: [0, Reading the Receive Data register returns received data and clears the Receive Data flag.]
+    WHEN_ADDRESS_VALID_FLAG_SET_RETURNS_ADDRESS_STATUS_AND_CLEARS_ADDRESS_VALID_FLAG: [1, "Reading the Receive Data register when the Address Valid flag (SSR[AVF]) is set, returns the Address Status register and clear the Address Valid flag. Reading the Receive Data register when the Address Valid flag is clear, returns received data and clears the Receive Data flag (MSR[RDF])."]
+  IGNACK:
+    ENDS_TRANSFER_ON_NACK: [0, Slave ends transfer when NACK is detected]
+    DOES_NOT_END_TRANSFER_ON_NACK: [1, Slave does not end transfer when NACK detected]
+  HSMEN:
+    DISABLED: [0, Disables detection of HS-mode master code]
+    ENABLED: [1, Enables detection of HS-mode master code]
+  ADDRCFG:
+    ADDRESS_MATCH0_7_BIT: [0, Address match 0 (7-bit)]
+    ADDRESS_MATCH0_10_BIT: [1, Address match 0 (10-bit)]
+    ADDRESS_MATCH0_7_BIT_OR_ADDRESS_MATCH1_7_BIT: [2, Address match 0 (7-bit) or Address match 1 (7-bit)]
+    ADDRESS_MATCH0_10_BIT_OR_ADDRESS_MATCH1_10_BIT: [3, Address match 0 (10-bit) or Address match 1 (10-bit)]
+    ADDRESS_MATCH0_7_BIT_OR_ADDRESS_MATCH1_10_BIT: [4, Address match 0 (7-bit) or Address match 1 (10-bit)]
+    ADDRESS_MATCH0_10_BIT_OR_ADDRESS_MATCH1_7_BIT: [5, Address match 0 (10-bit) or Address match 1 (7-bit)]
+    FROM_ADDRESS_MATCH0_7_BIT_TO_ADDRESS_MATCH1_7_BIT: [6, From Address match 0 (7-bit) to Address match 1 (7-bit)]
+    FROM_ADDRESS_MATCH0_10_BIT_TO_ADDRESS_MATCH1_10_BIT: [7, From Address match 0 (10-bit) to Address match 1 (10-bit)]
+SASR:
+  ANV:
+    VALID: [0, Received Address (RADDR) is valid]
+    NOT_VALID: [1, Received Address (RADDR) is not valid]
+STAR:
+  TXNACK:
+    TRANSMIT_ACK: [0, Write a Transmit ACK for each received word]
+    TRANSMIT_NACK: [1, Write a Transmit NACK for each received word]
+SRDR:
+  RXEMPTY:
+    NOT_EMPTY: [0, The Receive Data Register is not empty]
+    EMPTY: [1, The Receive Data Register is empty]
+  SOF:
+    NOT_FIRST_DATA_WORD: [0, Indicates this is not the first data word since a (repeated) START or STOP condition]
+    FIRST_DATA_WORD: [1, Indicates this is the first data word since a (repeated) START or STOP condition]

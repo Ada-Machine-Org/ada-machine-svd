@@ -1,0 +1,133 @@
+# SPDX-License-Identifier: BSD-3-Clause
+# Made by tools/import_svd.py. Do not edit: corrections go into patches/.
+_add:
+  CTRL:
+    description: MTB DWT Control Register
+    addressOffset: 0x0
+    access: read-only
+    resetValue: 0x2f000000
+    resetMask: 0xffffffff
+    fields:
+      DWTCFGCTRL: {description: DWT configuration controls, bitOffset: 0, bitWidth: 28, access: read-only}
+      NUMCMP: {description: Number of comparators, bitOffset: 28, bitWidth: 4, access: read-only}
+  COMP%s:
+    dim: 2
+    dimIncrement: 0x10
+    dimIndex: "0-1"
+    description: MTB_DWT Comparator Register
+    addressOffset: 0x20
+    resetValue: 0x0
+    resetMask: 0xffffffff
+    fields:
+      COMP: {description: Reference value for comparison, bitOffset: 0, bitWidth: 32, access: read-write}
+  MASK%s:
+    dim: 2
+    dimIncrement: 0x10
+    dimIndex: "0-1"
+    description: MTB_DWT Comparator Mask Register
+    addressOffset: 0x24
+    resetValue: 0x0
+    resetMask: 0xffffffff
+    fields:
+      MASK: {description: MASK, bitOffset: 0, bitWidth: 5, access: read-write}
+  FCT0:
+    description: MTB_DWT Comparator Function Register 0
+    addressOffset: 0x28
+    resetValue: 0x0
+    resetMask: 0xffffffff
+    fields:
+      FUNCTION: {description: Function, bitOffset: 0, bitWidth: 4, access: read-write}
+      DATAVMATCH: {description: Data Value Match, bitOffset: 8, bitWidth: 1, access: read-write}
+      DATAVSIZE: {description: Data Value Size, bitOffset: 10, bitWidth: 2, access: read-write}
+      DATAVADDR0: {description: Data Value Address 0, bitOffset: 12, bitWidth: 4, access: read-write}
+      MATCHED: {description: Comparator match, bitOffset: 24, bitWidth: 1, access: read-only}
+  FCT1:
+    description: MTB_DWT Comparator Function Register 1
+    addressOffset: 0x38
+    resetValue: 0x0
+    resetMask: 0xffffffff
+    fields:
+      FUNCTION: {description: Function, bitOffset: 0, bitWidth: 4, access: read-write}
+      MATCHED: {description: Comparator match, bitOffset: 24, bitWidth: 1, access: read-only}
+  TBCTRL:
+    description: MTB_DWT Trace Buffer Control Register
+    addressOffset: 0x200
+    resetValue: 0x20000000
+    resetMask: 0xffffffff
+    fields:
+      ACOMP0: {description: Action based on Comparator 0 match, bitOffset: 0, bitWidth: 1, access: read-write}
+      ACOMP1: {description: Action based on Comparator 1 match, bitOffset: 1, bitWidth: 1, access: read-write}
+      NUMCOMP: {description: Number of Comparators, bitOffset: 28, bitWidth: 4, access: read-only}
+  DEVICECFG:
+    description: Device Configuration Register
+    addressOffset: 0xfc8
+    access: read-only
+    resetValue: 0x0
+    resetMask: 0xffffffff
+    fields:
+      DEVICECFG: {description: Hardwired to 0x0000_0000., bitOffset: 0, bitWidth: 32, access: read-only}
+  DEVICETYPID:
+    description: Device Type Identifier Register
+    addressOffset: 0xfcc
+    access: read-only
+    resetValue: 0x4
+    resetMask: 0xffffffff
+    fields:
+      DEVICETYPID: {description: Hardwired to 0x0000_0004., bitOffset: 0, bitWidth: 32, access: read-only}
+  PERIPHID%s:
+    dim: 8
+    dimIncrement: 0x4
+    dimIndex: "4,5,6,7,0,1,2,3"
+    description: Peripheral ID Register
+    addressOffset: 0xfd0
+    access: read-only
+    resetValue: 0x0
+    resetMask: 0x0
+    fields:
+      PERIPHID: {description: "Peripheral ID1 is hardwired to 0x0000_00E0; ID2 to 0x0000_0008; and all the others to 0x0000_0000.", bitOffset: 0, bitWidth: 32, access: read-only}
+  COMPID%s:
+    dim: 4
+    dimIncrement: 0x4
+    dimIndex: "0-3"
+    description: Component ID Register
+    addressOffset: 0xff0
+    access: read-only
+    resetValue: 0x0
+    resetMask: 0x0
+    fields:
+      COMPID: {description: Component ID, bitOffset: 0, bitWidth: 32, access: read-only}
+FCT0:
+  FUNCTION:
+    V0000: [0, Disabled.]
+    V0100: [4, Instruction fetch.]
+    V0101: [5, Data operand read.]
+    V0110: [6, Data operand write.]
+    V0111: [7, "Data operand (read + write)."]
+  DATAVMATCH:
+    V0: [0, Perform address comparison.]
+    V1: [1, Perform data value comparison.]
+  DATAVSIZE:
+    V00: [0, Byte.]
+    V01: [1, Halfword.]
+    V10: [2, Word.]
+    V11: [3, Reserved. Any attempts to use this value results in UNPREDICTABLE behavior.]
+  MATCHED:
+    V0: [0, No match.]
+    V1: [1, Match occurred.]
+FCT1:
+  FUNCTION:
+    V0000: [0, Disabled.]
+    V0100: [4, Instruction fetch.]
+    V0101: [5, Data operand read.]
+    V0110: [6, Data operand write.]
+    V0111: [7, "Data operand (read + write)."]
+  MATCHED:
+    V0: [0, No match.]
+    V1: [1, Match occurred.]
+TBCTRL:
+  ACOMP0:
+    V0: [0, "Trigger TSTOP based on the assertion of MTBDWT_FCT0[MATCHED]."]
+    V1: [1, "Trigger TSTART based on the assertion of MTBDWT_FCT0[MATCHED]."]
+  ACOMP1:
+    V0: [0, "Trigger TSTOP based on the assertion of MTBDWT_FCT1[MATCHED]."]
+    V1: [1, "Trigger TSTART based on the assertion of MTBDWT_FCT1[MATCHED]."]

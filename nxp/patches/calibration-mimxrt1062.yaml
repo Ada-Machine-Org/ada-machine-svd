@@ -1,0 +1,14 @@
+# SPDX-License-Identifier: BSD-3-Clause
+# source: zephyrproject-rtos hal_nxp 988839a, mcux/mcux-sdk-ng/drivers/tempmon/fsl_tempmon.h:
+#   TEMPMON_HOTTEMPMASK, TEMPMON_HOTCOUNTMASK and TEMPMON_ROOMCOUNTMASK, which fsl_tempmon.c uses for
+#   OCOTP->ANA1. Room temperature is 25 degrees there. The SVD has one field for the whole word.
+# status: unverified
+# owner: Ada-Machine-Org
+# devices: mimxrt1062
+OCOTP:
+  ANA1:
+    _delete: [BITS]
+    _add:
+      HOT_TEMP: {description: "Higher temperature of the calibration, in degrees Celsius", bitOffset: 0, bitWidth: 8, access: read-write}
+      HOT_COUNT: {description: Count of the temperature monitor at the higher temperature, bitOffset: 8, bitWidth: 12, access: read-write}
+      ROOM_COUNT: {description: Count of the temperature monitor at 25 degrees Celsius, bitOffset: 20, bitWidth: 12, access: read-write}

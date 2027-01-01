@@ -59,6 +59,21 @@ jobs:
           cd .. && python3 tools/check_nrfx.py nrfx build/svd
       - name: Compare with the headers of Microchip
         run: python3 tools/check_sam_headers.py build/svd
+      - name: Compare with the headers of NXP
+        run: |
+          url=$(jq -r '.hal_nxp.url' nxp/sources.json)
+          commit=$(jq -r '.hal_nxp.commit' nxp/sources.json)
+          git init -q hal_nxp && cd hal_nxp
+          git sparse-checkout set mcux/mcux-sdk/devices/MK64F12 mcux/mcux-sdk/devices/MK66F18 \
+              mcux/mcux-sdk-ng/devices/RT/RT1060
+          git fetch -q --depth 1 --filter=blob:none "$url" "$commit" && git checkout -q FETCH_HEAD && cd ..
+          #  These two may be read, but not copied
+          for dev in mkl26z4 mk20d7; do
+              jq -r --arg d $dev '.headers[] | select(.device == $d) | .url' nxp/sources.json |
+                  xargs curl -sSfL --retry 3 -o $dev.h
+              echo "$(jq -r --arg d $dev '.headers[] | select(.device == $d) | .sha256' nxp/sources.json)  $dev.h" | sha256sum -c
+          done
+          python3 tools/check_nxp_headers.py hal_nxp mkl26z4.h mk20d7.h build/svd
       - uses: actions/upload-artifact@v4
         with:
           name: svd
@@ -75,4 +90,4 @@ jobs:
           key: packs-${{ hashFiles('*/sources.json') }}
       - uses: ./.github/actions/tools
       - run: python3 tools/import_avr.py --check
-      - run: python3 tools/import_svd.py --check cortexm nrf52 rp samd stm32
+      - run: python3 tools/import_svd.py --check cortexm nrf52 nxp rp samd stm32

@@ -1,0 +1,71 @@
+# SPDX-License-Identifier: BSD-3-Clause
+# Made by tools/import_svd.py. Do not edit: corrections go into patches/.
+_add:
+  ROMPATCH%sD:
+    dim: 8
+    dimIncrement: 0x4
+    dimIndex: "7,6,5,4,3,2,1,0"
+    description: ROMC Data Registers
+    addressOffset: 0xd4
+    resetValue: 0x0
+    resetMask: 0xffffffff
+    fields:
+      DATAX: {description: "Data Fix Registers - Stores the data used for 1-word data fix operations", bitOffset: 0, bitWidth: 32, access: read-write}
+  ROMPATCHCNTL:
+    description: ROMC Control Register
+    addressOffset: 0xf4
+    resetValue: 0x8400000
+    resetMask: 0xffffffff
+    fields:
+      DATAFIX: {description: "Data Fix Enable - Controls the use of the first 8 address comparators for 1-word data fix or for code patch routine", bitOffset: 0, bitWidth: 8, access: read-write}
+      DIS: {description: "ROMC Disable -- This bit, when set, disables all ROMC operations", bitOffset: 29, bitWidth: 1, access: read-write}
+  ROMPATCHENH: {description: ROMC Enable Register High, addressOffset: 0xf8, access: read-only, resetValue: 0x0, resetMask: 0xffffffff}
+  ROMPATCHENL:
+    description: ROMC Enable Register Low
+    addressOffset: 0xfc
+    resetValue: 0x0
+    resetMask: 0xffffffff
+    fields:
+      ENABLE: {description: "Enable Address Comparator - This bit enables the corresponding address comparator to trigger an event", bitOffset: 0, bitWidth: 16, access: read-write}
+  ROMPATCH%sA:
+    dim: 16
+    dimIncrement: 0x4
+    dimIndex: "0-15"
+    description: ROMC Address Registers
+    addressOffset: 0x100
+    resetValue: 0x0
+    resetMask: 0xffffffff
+    fields:
+      THUMBX: {description: "THUMB Comparator Select - Indicates that this address will trigger a THUMB opcode patch or an Arm opcode patch", bitOffset: 0, bitWidth: 1, access: read-write}
+      ADDRX: {description: "Address Comparator Registers - Indicates the memory address to be watched", bitOffset: 1, bitWidth: 22, access: read-write}
+  ROMPATCHSR:
+    description: ROMC Status Register
+    addressOffset: 0x208
+    resetValue: 0x0
+    resetMask: 0xffffffff
+    fields:
+      SOURCE: {description: "ROMC Source Number - Binary encoding of the number of the address comparator which has an address match in the most recent patch event on ROMC AHB", bitOffset: 0, bitWidth: 6, access: read-only}
+      SW: {description: "ROMC AHB Multiple Address Comparator matches Indicator - Indicates that multiple address comparator matches occurred", bitOffset: 17, bitWidth: 1, access: read-write, modifiedWriteValues: oneToClear}
+ROMPATCHCNTL:
+  DATAFIX:
+    DATAFIX_0: [0, Address comparator triggers a opcode patch]
+    DATAFIX_1: [1, Address comparator triggers a data fix]
+  DIS:
+    DIS_0: [0, Does not affect any ROMC functions (default)]
+    DIS_1: [1, "Disable all ROMC functions: data fixing, and opcode patching"]
+ROMPATCHENL:
+  ENABLE:
+    ENABLE_0: [0, Address comparator disabled]
+    ENABLE_1: [1, "Address comparator enabled, ROMC will trigger a opcode patch or data fix event upon matching of the associated address"]
+ROMPATCH%sA:
+  THUMBX:
+    THUMBX_0: [0, Arm patch]
+    THUMBX_1: [1, THUMB patch (ignore if data fix)]
+ROMPATCHSR:
+  SOURCE:
+    SOURCE_0: [0, Address Comparator 0 matched]
+    SOURCE_1: [1, Address Comparator 1 matched]
+    SOURCE_15: [15, Address Comparator 15 matched]
+  SW:
+    SW_0: [0, no event or comparator collisions]
+    SW_1: [1, a collision has occurred]

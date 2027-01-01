@@ -1,0 +1,44 @@
+# SPDX-License-Identifier: BSD-3-Clause
+# Made by tools/import_svd.py. Do not edit: corrections go into patches/.
+_add:
+  C7816:
+    description: UART 7816 Control Register
+    addressOffset: 0x18
+    size: 8
+    resetValue: 0x0
+    resetMask: 0xff
+    fields:
+      ISO_7816E: {description: ISO-7816 Functionality Enabled, bitOffset: 0, bitWidth: 1, access: read-write}
+      TTYPE: {description: Transfer Type, bitOffset: 1, bitWidth: 1, access: read-write}
+      INIT: {description: Detect Initial Character, bitOffset: 2, bitWidth: 1, access: read-write}
+      ANACK: {description: Generate NACK on Error, bitOffset: 3, bitWidth: 1, access: read-write}
+      ONACK: {description: Generate NACK on Overflow, bitOffset: 4, bitWidth: 1, access: read-write}
+  ET7816:
+    description: UART 7816 Error Threshold Register
+    addressOffset: 0x1e
+    size: 8
+    resetValue: 0x0
+    resetMask: 0xff
+    fields:
+      RXTHRESHOLD: {description: Receive NACK Threshold, bitOffset: 0, bitWidth: 4, access: read-write}
+      TXTHRESHOLD: {description: Transmit NACK Threshold, bitOffset: 4, bitWidth: 4, access: read-write}
+C7816:
+  ISO_7816E:
+    V0: [0, ISO-7816 functionality is turned off/not enabled.]
+    V1: [1, ISO-7816 functionality is turned on/enabled.]
+  TTYPE:
+    V0: [0, "T = 0 per the ISO-7816 specification."]
+    V1: [1, "T = 1 per the ISO-7816 specification."]
+  INIT:
+    V0: [0, Normal operating mode. Receiver does not seek to identify initial character.]
+    V1: [1, Receiver searches for initial character.]
+  ANACK:
+    V0: [0, No NACK is automatically generated.]
+    V1: [1, A NACK is automatically generated if a parity error is detected or if an invalid initial character is detected.]
+  ONACK:
+    V0: [0, The received data does not generate a NACK when the receipt of the data results in an overflow event.]
+    V1: [1, "If the receiver buffer overflows, a NACK is automatically sent on a received character."]
+ET7816:
+  TXTHRESHOLD:
+    V0: [0, TXT asserts on the first NACK that is received.]
+    V1: [1, TXT asserts on the second NACK that is received.]

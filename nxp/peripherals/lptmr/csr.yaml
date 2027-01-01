@@ -1,0 +1,75 @@
+# SPDX-License-Identifier: BSD-3-Clause
+# Made by tools/import_svd.py. Do not edit: corrections go into patches/.
+_add:
+  CSR:
+    description: Low Power Timer Control Status Register
+    addressOffset: 0x0
+    resetValue: 0x0
+    resetMask: 0xffffffff
+    fields:
+      TEN: {description: Timer Enable, bitOffset: 0, bitWidth: 1, access: read-write}
+      TMS: {description: Timer Mode Select, bitOffset: 1, bitWidth: 1, access: read-write}
+      TFC: {description: Timer Free-Running Counter, bitOffset: 2, bitWidth: 1, access: read-write}
+      TPP: {description: Timer Pin Polarity, bitOffset: 3, bitWidth: 1, access: read-write}
+      TPS: {description: Timer Pin Select, bitOffset: 4, bitWidth: 2, access: read-write}
+      TIE: {description: Timer Interrupt Enable, bitOffset: 6, bitWidth: 1, access: read-write}
+      TCF: {description: Timer Compare Flag, bitOffset: 7, bitWidth: 1, access: read-write}
+  PSR:
+    description: Low Power Timer Prescale Register
+    addressOffset: 0x4
+    resetValue: 0x0
+    resetMask: 0xffffffff
+    fields:
+      PCS: {description: Prescaler Clock Select, bitOffset: 0, bitWidth: 2, access: read-write}
+      PBYP: {description: Prescaler Bypass, bitOffset: 2, bitWidth: 1, access: read-write}
+      PRESCALE: {description: Prescale Value, bitOffset: 3, bitWidth: 4, access: read-write}
+CSR:
+  TEN:
+    V0: [0, LPTMR is disabled and internal logic is reset.]
+    V1: [1, LPTMR is enabled.]
+  TMS:
+    V0: [0, Time Counter mode.]
+    V1: [1, Pulse Counter mode.]
+  TFC:
+    V0: [0, CNR is reset whenever TCF is set.]
+    V1: [1, CNR is reset on overflow.]
+  TPP:
+    V0: [0, "Pulse Counter input source is active-high, and the CNR will increment on the rising-edge."]
+    V1: [1, "Pulse Counter input source is active-low, and the CNR will increment on the falling-edge."]
+  TPS:
+    V00: [0, Pulse counter input 0 is selected.]
+    V01: [1, Pulse counter input 1 is selected.]
+    V10: [2, Pulse counter input 2 is selected.]
+    V11: [3, Pulse counter input 3 is selected.]
+  TIE:
+    V0: [0, Timer interrupt disabled.]
+    V1: [1, Timer interrupt enabled.]
+  TCF:
+    V0: [0, The value of CNR is not equal to CMR and increments.]
+    V1: [1, The value of CNR is equal to CMR and increments.]
+PSR:
+  PCS:
+    V00: [0, Prescaler/glitch filter clock 0 selected.]
+    V01: [1, Prescaler/glitch filter clock 1 selected.]
+    V10: [2, Prescaler/glitch filter clock 2 selected.]
+    V11: [3, Prescaler/glitch filter clock 3 selected.]
+  PBYP:
+    V0: [0, Prescaler/glitch filter is enabled.]
+    V1: [1, Prescaler/glitch filter is bypassed.]
+  PRESCALE:
+    V0000: [0, "Prescaler divides the prescaler clock by 2; glitch filter does not support this configuration."]
+    V0001: [1, "Prescaler divides the prescaler clock by 4; glitch filter recognizes change on input pin after 2 rising clock edges."]
+    V0010: [2, "Prescaler divides the prescaler clock by 8; glitch filter recognizes change on input pin after 4 rising clock edges."]
+    V0011: [3, "Prescaler divides the prescaler clock by 16; glitch filter recognizes change on input pin after 8 rising clock edges."]
+    V0100: [4, "Prescaler divides the prescaler clock by 32; glitch filter recognizes change on input pin after 16 rising clock edges."]
+    V0101: [5, "Prescaler divides the prescaler clock by 64; glitch filter recognizes change on input pin after 32 rising clock edges."]
+    V0110: [6, "Prescaler divides the prescaler clock by 128; glitch filter recognizes change on input pin after 64 rising clock edges."]
+    V0111: [7, "Prescaler divides the prescaler clock by 256; glitch filter recognizes change on input pin after 128 rising clock edges."]
+    V1000: [8, "Prescaler divides the prescaler clock by 512; glitch filter recognizes change on input pin after 256 rising clock edges."]
+    V1001: [9, "Prescaler divides the prescaler clock by 1024; glitch filter recognizes change on input pin after 512 rising clock edges."]
+    V1010: [10, "Prescaler divides the prescaler clock by 2048; glitch filter recognizes change on input pin after 1024 rising clock edges."]
+    V1011: [11, "Prescaler divides the prescaler clock by 4096; glitch filter recognizes change on input pin after 2048 rising clock edges."]
+    V1100: [12, "Prescaler divides the prescaler clock by 8192; glitch filter recognizes change on input pin after 4096 rising clock edges."]
+    V1101: [13, "Prescaler divides the prescaler clock by 16,384; glitch filter recognizes change on input pin after 8192 rising clock edges."]
+    V1110: [14, "Prescaler divides the prescaler clock by 32,768; glitch filter recognizes change on input pin after 16,384 rising clock edges."]
+    V1111: [15, "Prescaler divides the prescaler clock by 65,536; glitch filter recognizes change on input pin after 32,768 rising clock edges."]

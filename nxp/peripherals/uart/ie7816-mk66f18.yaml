@@ -1,0 +1,160 @@
+# SPDX-License-Identifier: BSD-3-Clause
+# Made by tools/import_svd.py. Do not edit: corrections go into patches/.
+_add:
+  IE7816:
+    description: UART 7816 Interrupt Enable Register
+    addressOffset: 0x19
+    size: 8
+    resetValue: 0x0
+    resetMask: 0xff
+    fields:
+      RXTE: {description: Receive Threshold Exceeded Interrupt Enable, bitOffset: 0, bitWidth: 1, access: read-write}
+      TXTE: {description: Transmit Threshold Exceeded Interrupt Enable, bitOffset: 1, bitWidth: 1, access: read-write}
+      GTVE: {description: Guard Timer Violated Interrupt Enable, bitOffset: 2, bitWidth: 1, access: read-write}
+      ADTE: {description: ATR Duration Timer Interrupt Enable, bitOffset: 3, bitWidth: 1, access: read-write}
+      INITDE: {description: Initial Character Detected Interrupt Enable, bitOffset: 4, bitWidth: 1, access: read-write}
+      BWTE: {description: Block Wait Timer Interrupt Enable, bitOffset: 5, bitWidth: 1, access: read-write}
+      CWTE: {description: Character Wait Timer Interrupt Enable, bitOffset: 6, bitWidth: 1, access: read-write}
+      WTE: {description: Wait Timer Interrupt Enable, bitOffset: 7, bitWidth: 1, access: read-write}
+  IS7816:
+    description: UART 7816 Interrupt Status Register
+    addressOffset: 0x1a
+    size: 8
+    resetValue: 0x0
+    resetMask: 0xff
+    fields:
+      RXT: {description: Receive Threshold Exceeded Interrupt, bitOffset: 0, bitWidth: 1, access: read-write}
+      TXT: {description: Transmit Threshold Exceeded Interrupt, bitOffset: 1, bitWidth: 1, access: read-write}
+      GTV: {description: Guard Timer Violated Interrupt, bitOffset: 2, bitWidth: 1, access: read-write}
+      ADT: {description: ATR Duration Time Interrupt, bitOffset: 3, bitWidth: 1, access: read-write}
+      INITD: {description: Initial Character Detected Interrupt, bitOffset: 4, bitWidth: 1, access: read-write}
+      BWT: {description: Block Wait Timer Interrupt, bitOffset: 5, bitWidth: 1, access: read-write}
+      CWT: {description: Character Wait Timer Interrupt, bitOffset: 6, bitWidth: 1, access: read-write}
+      WT: {description: Wait Timer Interrupt, bitOffset: 7, bitWidth: 1, access: read-write}
+  WP7816:
+    description: UART 7816 Wait Parameter Register
+    addressOffset: 0x1b
+    size: 8
+    resetValue: 0x0
+    resetMask: 0xff
+    fields:
+      WTX: {description: "Wait Time Multiplier (C7816[TTYPE] = 1)", bitOffset: 0, bitWidth: 8, access: read-write}
+  AP7816A_T0:
+    description: UART 7816 ATR Duration Timer Register A
+    addressOffset: 0x3a
+    size: 8
+    resetValue: 0x0
+    resetMask: 0xff
+    fields:
+      ADTI_H: {description: "ATR Duration Time Integer High (C7816[TTYPE] = 0)", bitOffset: 0, bitWidth: 8, access: read-write}
+  AP7816B_T0:
+    description: UART 7816 ATR Duration Timer Register B
+    addressOffset: 0x3b
+    size: 8
+    resetValue: 0x0
+    resetMask: 0xff
+    fields:
+      ADTI_L: {description: "ATR Duration Time Integer Low (C7816[TTYPE] = 0)", bitOffset: 0, bitWidth: 8, access: read-write}
+  WP7816A_T0:
+    description: UART 7816 Wait Parameter Register A
+    alternateGroup: UART0
+    addressOffset: 0x3c
+    size: 8
+    resetValue: 0x0
+    resetMask: 0xff
+    fields:
+      WI_H: {description: "Wait Time Integer High (C7816[TTYPE] = 0)", bitOffset: 0, bitWidth: 8, access: read-write}
+  WP7816A_T1:
+    description: UART 7816 Wait Parameter Register A
+    alternateGroup: UART0
+    addressOffset: 0x3c
+    size: 8
+    resetValue: 0x0
+    resetMask: 0xff
+    fields:
+      BWI_H: {description: "Block Wait Time Integer High (C7816[TTYPE] = 1)", bitOffset: 0, bitWidth: 8, access: read-write}
+  WP7816B_T0:
+    description: UART 7816 Wait Parameter Register B
+    alternateGroup: UART0
+    addressOffset: 0x3d
+    size: 8
+    resetValue: 0x14
+    resetMask: 0xff
+    fields:
+      WI_L: {description: "Wait Time Integer Low (C7816[TTYPE] = 0)", bitOffset: 0, bitWidth: 8, access: read-write}
+  WP7816B_T1:
+    description: UART 7816 Wait Parameter Register B
+    alternateGroup: UART0
+    addressOffset: 0x3d
+    size: 8
+    resetValue: 0x14
+    resetMask: 0xff
+    fields:
+      BWI_L: {description: "Block Wait Time Integer Low (C7816[TTYPE] = 1)", bitOffset: 0, bitWidth: 8, access: read-write}
+  WGP7816_T1:
+    description: UART 7816 Wait and Guard Parameter Register
+    addressOffset: 0x3e
+    size: 8
+    resetValue: 0x6
+    resetMask: 0xff
+    fields:
+      BGI: {description: "Block Guard Time Integer (C7816[TTYPE] = 1)", bitOffset: 0, bitWidth: 4, access: read-write}
+      CWI1: {description: "Character Wait Time Integer 1 (C7816[TTYPE] = 1)", bitOffset: 4, bitWidth: 4, access: read-write}
+  WP7816C_T1:
+    description: UART 7816 Wait Parameter Register C
+    addressOffset: 0x3f
+    size: 8
+    resetValue: 0xb
+    resetMask: 0xff
+    fields:
+      CWI2: {description: "Character Wait Time Integer 2 (C7816[TTYPE] = 1)", bitOffset: 0, bitWidth: 5, access: read-write}
+IE7816:
+  RXTE:
+    V0: [0, "The assertion of IS7816[RXT] does not result in the generation of an interrupt."]
+    V1: [1, "The assertion of IS7816[RXT] results in the generation of an interrupt."]
+  TXTE:
+    V0: [0, "The assertion of IS7816[TXT] does not result in the generation of an interrupt."]
+    V1: [1, "The assertion of IS7816[TXT] results in the generation of an interrupt."]
+  GTVE:
+    V0: [0, "The assertion of IS7816[GTV] does not result in the generation of an interrupt."]
+    V1: [1, "The assertion of IS7816[GTV] results in the generation of an interrupt."]
+  ADTE:
+    V0: [0, "The assertion of IS7816[ADT] does not result in the generation of an interrupt."]
+    V1: [1, "The assertion of IS7816[ADT] results in the generation of an interrupt."]
+  INITDE:
+    V0: [0, "The assertion of IS7816[INITD] does not result in the generation of an interrupt."]
+    V1: [1, "The assertion of IS7816[INITD] results in the generation of an interrupt."]
+  BWTE:
+    V0: [0, "The assertion of IS7816[BWT] does not result in the generation of an interrupt."]
+    V1: [1, "The assertion of IS7816[BWT] results in the generation of an interrupt."]
+  CWTE:
+    V0: [0, "The assertion of IS7816[CWT] does not result in the generation of an interrupt."]
+    V1: [1, "The assertion of IS7816[CWT] results in the generation of an interrupt."]
+  WTE:
+    V0: [0, "The assertion of IS7816[WT] does not result in the generation of an interrupt."]
+    V1: [1, "The assertion of IS7816[WT] results in the generation of an interrupt."]
+IS7816:
+  RXT:
+    V0: [0, "The number of consecutive NACKS generated as a result of parity errors and buffer overruns is less than or equal to the value in ET7816[RXTHRESHOLD]."]
+    V1: [1, "The number of consecutive NACKS generated as a result of parity errors and buffer overruns is greater than the value in ET7816[RXTHRESHOLD]."]
+  TXT:
+    V0: [0, "The number of retries and corresponding NACKS does not exceed the value in ET7816[TXTHRESHOLD]."]
+    V1: [1, "The number of retries and corresponding NACKS exceeds the value in ET7816[TXTHRESHOLD]."]
+  GTV:
+    V0: [0, "A guard time (GT, CGT, or BGT) has not been violated."]
+    V1: [1, "A guard time (GT, CGT, or BGT) has been violated."]
+  ADT:
+    V0: [0, ATR Duration time (ADT) has not been violated.]
+    V1: [1, ATR Duration time (ADT) has been violated.]
+  INITD:
+    V0: [0, A valid initial character has not been received.]
+    V1: [1, A valid initial character has been received.]
+  BWT:
+    V0: [0, Block wait time (BWT) has not been violated.]
+    V1: [1, Block wait time (BWT) has been violated.]
+  CWT:
+    V0: [0, Character wait time (CWT) has not been violated.]
+    V1: [1, Character wait time (CWT) has been violated.]
+  WT:
+    V0: [0, Wait time (WT) has not been violated.]
+    V1: [1, Wait time (WT) has been violated.]

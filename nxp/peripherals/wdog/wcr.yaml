@@ -1,0 +1,117 @@
+# SPDX-License-Identifier: BSD-3-Clause
+# Made by tools/import_svd.py. Do not edit: corrections go into patches/.
+_add:
+  WCR:
+    description: Watchdog Control Register
+    addressOffset: 0x0
+    size: 16
+    resetValue: 0x30
+    resetMask: 0xffff
+    fields:
+      WDZST: {description: WDZST, bitOffset: 0, bitWidth: 1, access: read-write}
+      WDBG: {description: WDBG, bitOffset: 1, bitWidth: 1, access: read-write}
+      WDE: {description: WDE, bitOffset: 2, bitWidth: 1, access: read-write}
+      WDT: {description: WDT, bitOffset: 3, bitWidth: 1, access: read-write}
+      SRS: {description: SRS, bitOffset: 4, bitWidth: 1, access: read-write}
+      WDA: {description: WDA, bitOffset: 5, bitWidth: 1, access: read-write}
+      SRE: {description: "Software Reset Extension, an optional way to generate software reset", bitOffset: 6, bitWidth: 1, access: read-write}
+      WDW: {description: WDW, bitOffset: 7, bitWidth: 1, access: read-write}
+      WT: {description: WT, bitOffset: 8, bitWidth: 8, access: read-write}
+  WSR:
+    description: Watchdog Service Register
+    addressOffset: 0x2
+    size: 16
+    resetValue: 0x0
+    resetMask: 0xffff
+    fields:
+      WSR: {description: WSR, bitOffset: 0, bitWidth: 16, access: read-write}
+  WRSR:
+    description: Watchdog Reset Status Register
+    addressOffset: 0x4
+    size: 16
+    access: read-only
+    resetValue: 0x0
+    resetMask: 0xffff
+    fields:
+      SFTW: {description: SFTW, bitOffset: 0, bitWidth: 1, access: read-only}
+      TOUT: {description: TOUT, bitOffset: 1, bitWidth: 1, access: read-only}
+      POR: {description: POR, bitOffset: 4, bitWidth: 1, access: read-only}
+  WICR:
+    description: Watchdog Interrupt Control Register
+    addressOffset: 0x6
+    size: 16
+    resetValue: 0x4
+    resetMask: 0xffff
+    fields:
+      WICT: {description: WICT, bitOffset: 0, bitWidth: 8, access: read-write}
+      WTIS: {description: WTIS, bitOffset: 14, bitWidth: 1, access: read-write, modifiedWriteValues: oneToClear}
+      WIE: {description: WIE, bitOffset: 15, bitWidth: 1, access: read-write}
+  WMCR:
+    description: Watchdog Miscellaneous Control Register
+    addressOffset: 0x8
+    size: 16
+    resetValue: 0x1
+    resetMask: 0xffff
+    fields:
+      PDE: {description: PDE, bitOffset: 0, bitWidth: 1, access: read-write}
+WCR:
+  WDZST:
+    WDZST_0: [0, Continue timer operation (Default).]
+    WDZST_1: [1, Suspend the watchdog timer.]
+  WDBG:
+    WDBG_0: [0, Continue WDOG timer operation (Default).]
+    WDBG_1: [1, Suspend the watchdog timer.]
+  WDE:
+    WDE_0: [0, Disable the Watchdog (Default).]
+    WDE_1: [1, Enable the Watchdog.]
+  WDT:
+    WDT_0: [0, No effect on WDOG_B (Default).]
+    WDT_1: [1, Assert WDOG_B upon a Watchdog Time-out event.]
+  SRS:
+    SRS_0: [0, Assert system reset signal.]
+    SRS_1: [1, No effect on the system (Default).]
+  WDA:
+    WDA_0: [0, Assert WDOG_B output.]
+    WDA_1: [1, No effect on system (Default).]
+  SRE:
+    SRE_0: [0, using original way to generate software reset (default)]
+    SRE_1: [1, using new way to generate software reset.]
+  WDW:
+    WDW_0: [0, Continue WDOG timer operation (Default).]
+    WDW_1: [1, Suspend WDOG timer operation.]
+  WT:
+    WT_0: [0, "- 0.5 Seconds (Default)."]
+    WT_1: [1, "- 1.0 Seconds."]
+    WT_2: [2, "- 1.5 Seconds."]
+    WT_3: [3, "- 2.0 Seconds."]
+    WT_255: [255, "- 128 Seconds."]
+WSR:
+  WSR:
+    WSR_21845: [21845, Write to the Watchdog Service Register (WDOG_WSR).]
+    WSR_43690: [43690, Write to the Watchdog Service Register (WDOG_WSR).]
+WRSR:
+  SFTW:
+    SFTW_0: [0, Reset is not the result of a software reset.]
+    SFTW_1: [1, Reset is the result of a software reset.]
+  TOUT:
+    TOUT_0: [0, Reset is not the result of a WDOG timeout.]
+    TOUT_1: [1, Reset is the result of a WDOG timeout.]
+  POR:
+    POR_0: [0, Reset is not the result of a power on reset.]
+    POR_1: [1, Reset is the result of a power on reset.]
+WICR:
+  WICT:
+    WICT_0: [0, "WICT[7:0] = Time duration between interrupt and time-out is 0 seconds."]
+    WICT_1: [1, "WICT[7:0] = Time duration between interrupt and time-out is 0.5 seconds."]
+    WICT_4: [4, "WICT[7:0] = Time duration between interrupt and time-out is 2 seconds (Default)."]
+    WICT_255: [255, "WICT[7:0] = Time duration between interrupt and time-out is 127.5 seconds."]
+  WTIS:
+    WTIS_0: [0, No interrupt has occurred (Default).]
+    WTIS_1: [1, Interrupt has occurred]
+  WIE:
+    WIE_0: [0, Disable Interrupt (Default).]
+    WIE_1: [1, Enable Interrupt.]
+WMCR:
+  PDE:
+    PDE_0: [0, Power Down Counter of WDOG is disabled.]
+    PDE_1: [1, Power Down Counter of WDOG is enabled (Default).]

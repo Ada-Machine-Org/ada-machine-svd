@@ -1,0 +1,63 @@
+# SPDX-License-Identifier: BSD-3-Clause
+# source: zephyrproject-rtos hal_nxp 988839a, mcux/mcux-sdk-ng/drivers: PIT_ClearStatusFlags,
+#   LPTMR_ClearStatusFlags, CMP_ClearStatusFlags, ADC16_ClearStatusFlags, I2C_MasterClearStatusFlags,
+#   PORT_ClearPinsInterruptFlags, LLWU_ClearPinFilterFlag and FTFx_FSTAT in fsl_ftfx_controller.c write 1.
+#   PMC: "Writing one to this setting" clears ACKISO (fsl_pmc.h). MCG: CLOCK_SetPll0MonitorMode in
+#   mcux-sdk/devices/MK66F18/drivers/fsl_clock.c writes 1 to LOLS0. DAC_ClearBufferStatusFlags: "Write 0 to
+#   clear flags". usb_device_khci.c and usb_otg_khci.c in mcux/middleware/mcux-sdk-middleware-usb write 1 to
+#   ISTAT, ERRSTAT and OTGISTAT. That ISF in a PCR is the flag of ISFR, and is cleared in the same way, is
+#   general knowledge about this controller. The SVDs have none of this.
+# status: unverified
+# owner: Ada-Machine-Org
+# devices: mk*
+"ADC?":
+  SC3:
+    _modify:
+      CALF: {modifiedWriteValues: oneToClear}
+"CMP?":
+  SCR:
+    _modify:
+      "CFF,CFR": {modifiedWriteValues: oneToClear}
+"DAC?":
+  SR:
+    _modify:
+      "*": {modifiedWriteValues: zeroToClear}
+"FTF?":
+  FSTAT:
+    _modify:
+      "FPVIOL,ACCERR,RDCOLERR,CCIF": {modifiedWriteValues: oneToClear}
+"I2C?":
+  S:
+    _modify:
+      "IICIF,ARBL": {modifiedWriteValues: oneToClear}
+LLWU:
+  FILT?:
+    _modify:
+      FILTF: {modifiedWriteValues: oneToClear}
+LPTMR0:
+  CSR:
+    _modify:
+      TCF: {modifiedWriteValues: oneToClear}
+MCG:
+  S:
+    _modify:
+      LOLS0: {modifiedWriteValues: oneToClear}
+PIT:
+  "TFLG%s":
+    _modify:
+      TIF: {modifiedWriteValues: oneToClear}
+PMC:
+  REGSC:
+    _modify:
+      ACKISO: {modifiedWriteValues: oneToClear}
+"PORT?":
+  ISFR:
+    _modify:
+      "*": {modifiedWriteValues: oneToClear}
+  "PCR*":
+    _modify:
+      ISF: {modifiedWriteValues: oneToClear}
+USB0:
+  "ISTAT,ERRSTAT,OTGISTAT":
+    _modify:
+      "*": {modifiedWriteValues: oneToClear}

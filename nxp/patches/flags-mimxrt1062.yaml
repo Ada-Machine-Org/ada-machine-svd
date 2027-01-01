@@ -1,0 +1,64 @@
+# SPDX-License-Identifier: BSD-3-Clause
+# source: zephyrproject-rtos hal_nxp 988839a, mcux/mcux-sdk-ng/drivers: FLEXPWM_ClearFaultStatusFlags
+#   ("write-1-to-clear"), TSC_ClearInterruptStatusFlags, SPDIF_ClearStatusFlags write 1.
+#   QTMR_ClearStatusFlags: "W0C status bits". CSI: the descriptions in the SVD say "Cleared by writing 1".
+#   FLEXCAN_ClearStatusFlags, FLEXCAN_ClearMbStatusFlags and ADC_ETC_ClearInterruptStatusFlags write 1. USB:
+#   the texts in the SVD say "R/WC" or "Read/Write to Clear", and "Read Only" for fields that it has as
+#   read-write. usb_device_ehci.c in mcux/middleware/mcux-sdk-middleware-usb writes 1 to IDIS and
+#   ENDPTSETUPSTAT, whose texts do not say it. The SVD has no modifiedWriteValues for these, unlike for most
+#   others.
+# status: unverified
+# owner: Ada-Machine-Org
+# devices: mimxrt1062
+ADC_ETC:
+  DONE2_3_ERR_IRQ:
+    _modify:
+      "TRIG?_ERR": {modifiedWriteValues: oneToClear}
+CAN1:
+  ESR1:
+    _modify:
+      "WAKINT,ERRINT,BOFFINT,RWRNINT,TWRNINT": {modifiedWriteValues: oneToClear}
+  "IFLAG[12]":
+    _modify:
+      "*": {modifiedWriteValues: oneToClear}
+CSI:
+  SR:
+    _modify:
+      "SOF_INT,EOF_INT,DMA_FIELD1_DONE,DMA_FIELD0_DONE": {modifiedWriteValues: oneToClear}
+PWM1:
+  "FSTS*":
+    _modify:
+      FFLAG: {modifiedWriteValues: oneToClear}
+SPDIF:
+  SIC:
+    _modify:
+      "*": {modifiedWriteValues: oneToClear}
+TMR1:
+  "SCTRL*":
+    _modify:
+      "TCF,TOF,IEF": {modifiedWriteValues: zeroToClear}
+  "CSCTRL*":
+    _modify:
+      "TCF1,TCF2": {modifiedWriteValues: zeroToClear}
+TSC:
+  INT_STATUS:
+    _modify:
+      "*": {modifiedWriteValues: oneToClear}
+USB1:
+  USBSTS:
+    _modify:
+      "UI,UEI,PCI,FRI,SEI,AAI,URI,SRI,SLI,ULPII,TI0,TI1": {modifiedWriteValues: oneToClear}
+      "HCH,RCL,PS,AS": {access: read-only}
+  ENDPTNAK:
+    _modify:
+      "*": {modifiedWriteValues: oneToClear}
+  PORTSC1:
+    _modify:
+      "CSC,PEC,OCC": {modifiedWriteValues: oneToClear}
+      "LS,PSPD": {access: read-only}
+  OTGSC:
+    _modify:
+      "IDIS,AVVIS,ASVIS,BSVIS,BSEIS,STATUS_1MS,DPIS": {modifiedWriteValues: oneToClear}
+  "ENDPTSETUPSTAT,ENDPTCOMPLETE":
+    _modify:
+      "*": {modifiedWriteValues: oneToClear}

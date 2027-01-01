@@ -23,6 +23,7 @@ done <<END
 avr_pac attiny817 AVR_PAC.TCD0
 cortexm_pac cortex_m33 CORTEXM_PAC.SAU
 nrf52_pac nrf52840 NRF52_PAC.QSPI
+nxp_pac mimxrt1062 NXP_PAC.SEMC
 rp_pac rp2350 RP_PAC.TICKS
 samd_pac atsamd21g18a SAMD_PAC.OTP4
 stm32_pac stm32f446 STM32_PAC.SPDIFRX

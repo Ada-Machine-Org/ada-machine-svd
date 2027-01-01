@@ -1,0 +1,1312 @@
+# SPDX-License-Identifier: BSD-3-Clause
+# Made by tools/import_svd.py. Do not edit: corrections go into patches/.
+_add:
+  CR:
+    description: Control Register
+    addressOffset: 0x0
+    resetValue: 0x400
+    resetMask: 0xffffffff
+    fields:
+      EDBG: {description: Enable Debug, bitOffset: 1, bitWidth: 1, access: read-write}
+      ERCA: {description: Enable Round Robin Channel Arbitration, bitOffset: 2, bitWidth: 1, access: read-write}
+      ERGA: {description: Enable Round Robin Group Arbitration, bitOffset: 3, bitWidth: 1, access: read-write}
+      HOE: {description: Halt On Error, bitOffset: 4, bitWidth: 1, access: read-write}
+      HALT: {description: Halt DMA Operations, bitOffset: 5, bitWidth: 1, access: read-write}
+      CLM: {description: Continuous Link Mode, bitOffset: 6, bitWidth: 1, access: read-write}
+      EMLM: {description: Enable Minor Loop Mapping, bitOffset: 7, bitWidth: 1, access: read-write}
+      GRP0PRI: {description: Channel Group 0 Priority, bitOffset: 8, bitWidth: 1, access: read-write}
+      GRP1PRI: {description: Channel Group 1 Priority, bitOffset: 10, bitWidth: 1, access: read-write}
+      ECX: {description: Error Cancel Transfer, bitOffset: 16, bitWidth: 1, access: read-write}
+      CX: {description: Cancel Transfer, bitOffset: 17, bitWidth: 1, access: read-write}
+  ES:
+    description: Error Status Register
+    addressOffset: 0x4
+    access: read-only
+    resetValue: 0x0
+    resetMask: 0xffffffff
+    fields:
+      DBE: {description: Destination Bus Error, bitOffset: 0, bitWidth: 1, access: read-only}
+      SBE: {description: Source Bus Error, bitOffset: 1, bitWidth: 1, access: read-only}
+      SGE: {description: Scatter/Gather Configuration Error, bitOffset: 2, bitWidth: 1, access: read-only}
+      NCE: {description: NBYTES/CITER Configuration Error, bitOffset: 3, bitWidth: 1, access: read-only}
+      DOE: {description: Destination Offset Error, bitOffset: 4, bitWidth: 1, access: read-only}
+      DAE: {description: Destination Address Error, bitOffset: 5, bitWidth: 1, access: read-only}
+      SOE: {description: Source Offset Error, bitOffset: 6, bitWidth: 1, access: read-only}
+      SAE: {description: Source Address Error, bitOffset: 7, bitWidth: 1, access: read-only}
+      ERRCHN: {description: Error Channel Number or Canceled Channel Number, bitOffset: 8, bitWidth: 5, access: read-only}
+      CPE: {description: Channel Priority Error, bitOffset: 14, bitWidth: 1, access: read-only}
+      GPE: {description: Group Priority Error, bitOffset: 15, bitWidth: 1, access: read-only}
+      ECX: {description: Transfer Canceled, bitOffset: 16, bitWidth: 1, access: read-only}
+      VLD: {description: Logical OR of all ERR status bits, bitOffset: 31, bitWidth: 1, access: read-only}
+  ERQ:
+    description: Enable Request Register
+    addressOffset: 0xc
+    resetValue: 0x0
+    resetMask: 0xffffffff
+    fields:
+      ERQ0: {description: Enable DMA Request 0, bitOffset: 0, bitWidth: 1, access: read-write}
+      ERQ1: {description: Enable DMA Request 1, bitOffset: 1, bitWidth: 1, access: read-write}
+      ERQ2: {description: Enable DMA Request 2, bitOffset: 2, bitWidth: 1, access: read-write}
+      ERQ3: {description: Enable DMA Request 3, bitOffset: 3, bitWidth: 1, access: read-write}
+      ERQ4: {description: Enable DMA Request 4, bitOffset: 4, bitWidth: 1, access: read-write}
+      ERQ5: {description: Enable DMA Request 5, bitOffset: 5, bitWidth: 1, access: read-write}
+      ERQ6: {description: Enable DMA Request 6, bitOffset: 6, bitWidth: 1, access: read-write}
+      ERQ7: {description: Enable DMA Request 7, bitOffset: 7, bitWidth: 1, access: read-write}
+      ERQ8: {description: Enable DMA Request 8, bitOffset: 8, bitWidth: 1, access: read-write}
+      ERQ9: {description: Enable DMA Request 9, bitOffset: 9, bitWidth: 1, access: read-write}
+      ERQ10: {description: Enable DMA Request 10, bitOffset: 10, bitWidth: 1, access: read-write}
+      ERQ11: {description: Enable DMA Request 11, bitOffset: 11, bitWidth: 1, access: read-write}
+      ERQ12: {description: Enable DMA Request 12, bitOffset: 12, bitWidth: 1, access: read-write}
+      ERQ13: {description: Enable DMA Request 13, bitOffset: 13, bitWidth: 1, access: read-write}
+      ERQ14: {description: Enable DMA Request 14, bitOffset: 14, bitWidth: 1, access: read-write}
+      ERQ15: {description: Enable DMA Request 15, bitOffset: 15, bitWidth: 1, access: read-write}
+      ERQ16: {description: Enable DMA Request 16, bitOffset: 16, bitWidth: 1, access: read-write}
+      ERQ17: {description: Enable DMA Request 17, bitOffset: 17, bitWidth: 1, access: read-write}
+      ERQ18: {description: Enable DMA Request 18, bitOffset: 18, bitWidth: 1, access: read-write}
+      ERQ19: {description: Enable DMA Request 19, bitOffset: 19, bitWidth: 1, access: read-write}
+      ERQ20: {description: Enable DMA Request 20, bitOffset: 20, bitWidth: 1, access: read-write}
+      ERQ21: {description: Enable DMA Request 21, bitOffset: 21, bitWidth: 1, access: read-write}
+      ERQ22: {description: Enable DMA Request 22, bitOffset: 22, bitWidth: 1, access: read-write}
+      ERQ23: {description: Enable DMA Request 23, bitOffset: 23, bitWidth: 1, access: read-write}
+      ERQ24: {description: Enable DMA Request 24, bitOffset: 24, bitWidth: 1, access: read-write}
+      ERQ25: {description: Enable DMA Request 25, bitOffset: 25, bitWidth: 1, access: read-write}
+      ERQ26: {description: Enable DMA Request 26, bitOffset: 26, bitWidth: 1, access: read-write}
+      ERQ27: {description: Enable DMA Request 27, bitOffset: 27, bitWidth: 1, access: read-write}
+      ERQ28: {description: Enable DMA Request 28, bitOffset: 28, bitWidth: 1, access: read-write}
+      ERQ29: {description: Enable DMA Request 29, bitOffset: 29, bitWidth: 1, access: read-write}
+      ERQ30: {description: Enable DMA Request 30, bitOffset: 30, bitWidth: 1, access: read-write}
+      ERQ31: {description: Enable DMA Request 31, bitOffset: 31, bitWidth: 1, access: read-write}
+  EEI:
+    description: Enable Error Interrupt Register
+    addressOffset: 0x14
+    resetValue: 0x0
+    resetMask: 0xffffffff
+    fields:
+      EEI0: {description: Enable Error Interrupt 0, bitOffset: 0, bitWidth: 1, access: read-write}
+      EEI1: {description: Enable Error Interrupt 1, bitOffset: 1, bitWidth: 1, access: read-write}
+      EEI2: {description: Enable Error Interrupt 2, bitOffset: 2, bitWidth: 1, access: read-write}
+      EEI3: {description: Enable Error Interrupt 3, bitOffset: 3, bitWidth: 1, access: read-write}
+      EEI4: {description: Enable Error Interrupt 4, bitOffset: 4, bitWidth: 1, access: read-write}
+      EEI5: {description: Enable Error Interrupt 5, bitOffset: 5, bitWidth: 1, access: read-write}
+      EEI6: {description: Enable Error Interrupt 6, bitOffset: 6, bitWidth: 1, access: read-write}
+      EEI7: {description: Enable Error Interrupt 7, bitOffset: 7, bitWidth: 1, access: read-write}
+      EEI8: {description: Enable Error Interrupt 8, bitOffset: 8, bitWidth: 1, access: read-write}
+      EEI9: {description: Enable Error Interrupt 9, bitOffset: 9, bitWidth: 1, access: read-write}
+      EEI10: {description: Enable Error Interrupt 10, bitOffset: 10, bitWidth: 1, access: read-write}
+      EEI11: {description: Enable Error Interrupt 11, bitOffset: 11, bitWidth: 1, access: read-write}
+      EEI12: {description: Enable Error Interrupt 12, bitOffset: 12, bitWidth: 1, access: read-write}
+      EEI13: {description: Enable Error Interrupt 13, bitOffset: 13, bitWidth: 1, access: read-write}
+      EEI14: {description: Enable Error Interrupt 14, bitOffset: 14, bitWidth: 1, access: read-write}
+      EEI15: {description: Enable Error Interrupt 15, bitOffset: 15, bitWidth: 1, access: read-write}
+      EEI16: {description: Enable Error Interrupt 16, bitOffset: 16, bitWidth: 1, access: read-write}
+      EEI17: {description: Enable Error Interrupt 17, bitOffset: 17, bitWidth: 1, access: read-write}
+      EEI18: {description: Enable Error Interrupt 18, bitOffset: 18, bitWidth: 1, access: read-write}
+      EEI19: {description: Enable Error Interrupt 19, bitOffset: 19, bitWidth: 1, access: read-write}
+      EEI20: {description: Enable Error Interrupt 20, bitOffset: 20, bitWidth: 1, access: read-write}
+      EEI21: {description: Enable Error Interrupt 21, bitOffset: 21, bitWidth: 1, access: read-write}
+      EEI22: {description: Enable Error Interrupt 22, bitOffset: 22, bitWidth: 1, access: read-write}
+      EEI23: {description: Enable Error Interrupt 23, bitOffset: 23, bitWidth: 1, access: read-write}
+      EEI24: {description: Enable Error Interrupt 24, bitOffset: 24, bitWidth: 1, access: read-write}
+      EEI25: {description: Enable Error Interrupt 25, bitOffset: 25, bitWidth: 1, access: read-write}
+      EEI26: {description: Enable Error Interrupt 26, bitOffset: 26, bitWidth: 1, access: read-write}
+      EEI27: {description: Enable Error Interrupt 27, bitOffset: 27, bitWidth: 1, access: read-write}
+      EEI28: {description: Enable Error Interrupt 28, bitOffset: 28, bitWidth: 1, access: read-write}
+      EEI29: {description: Enable Error Interrupt 29, bitOffset: 29, bitWidth: 1, access: read-write}
+      EEI30: {description: Enable Error Interrupt 30, bitOffset: 30, bitWidth: 1, access: read-write}
+      EEI31: {description: Enable Error Interrupt 31, bitOffset: 31, bitWidth: 1, access: read-write}
+  CEEI:
+    description: Clear Enable Error Interrupt Register
+    addressOffset: 0x18
+    size: 8
+    access: write-only
+    resetValue: 0x0
+    resetMask: 0xff
+    fields:
+      CEEI: {description: Clear Enable Error Interrupt, bitOffset: 0, bitWidth: 5, access: write-only}
+      CAEE: {description: Clear All Enable Error Interrupts, bitOffset: 6, bitWidth: 1, access: write-only}
+      NOP: {description: No Op enable, bitOffset: 7, bitWidth: 1, access: write-only}
+  SEEI:
+    description: Set Enable Error Interrupt Register
+    addressOffset: 0x19
+    size: 8
+    access: write-only
+    resetValue: 0x0
+    resetMask: 0xff
+    fields:
+      SEEI: {description: Set Enable Error Interrupt, bitOffset: 0, bitWidth: 5, access: write-only}
+      SAEE: {description: Sets All Enable Error Interrupts, bitOffset: 6, bitWidth: 1, access: write-only}
+      NOP: {description: No Op enable, bitOffset: 7, bitWidth: 1, access: write-only}
+  CERQ:
+    description: Clear Enable Request Register
+    addressOffset: 0x1a
+    size: 8
+    access: write-only
+    resetValue: 0x0
+    resetMask: 0xff
+    fields:
+      CERQ: {description: Clear Enable Request, bitOffset: 0, bitWidth: 5, access: write-only}
+      CAER: {description: Clear All Enable Requests, bitOffset: 6, bitWidth: 1, access: write-only}
+      NOP: {description: No Op enable, bitOffset: 7, bitWidth: 1, access: write-only}
+  SERQ:
+    description: Set Enable Request Register
+    addressOffset: 0x1b
+    size: 8
+    access: write-only
+    resetValue: 0x0
+    resetMask: 0xff
+    fields:
+      SERQ: {description: Set Enable Request, bitOffset: 0, bitWidth: 5, access: write-only}
+      SAER: {description: Set All Enable Requests, bitOffset: 6, bitWidth: 1, access: write-only}
+      NOP: {description: No Op enable, bitOffset: 7, bitWidth: 1, access: write-only}
+  CDNE:
+    description: Clear DONE Status Bit Register
+    addressOffset: 0x1c
+    size: 8
+    access: write-only
+    resetValue: 0x0
+    resetMask: 0xff
+    fields:
+      CDNE: {description: Clear DONE Bit, bitOffset: 0, bitWidth: 5, access: write-only}
+      CADN: {description: Clears All DONE Bits, bitOffset: 6, bitWidth: 1, access: write-only}
+      NOP: {description: No Op enable, bitOffset: 7, bitWidth: 1, access: write-only}
+  SSRT:
+    description: Set START Bit Register
+    addressOffset: 0x1d
+    size: 8
+    access: write-only
+    resetValue: 0x0
+    resetMask: 0xff
+    fields:
+      SSRT: {description: Set START Bit, bitOffset: 0, bitWidth: 5, access: write-only}
+      SAST: {description: Set All START Bits (activates all channels), bitOffset: 6, bitWidth: 1, access: write-only}
+      NOP: {description: No Op enable, bitOffset: 7, bitWidth: 1, access: write-only}
+  CERR:
+    description: Clear Error Register
+    addressOffset: 0x1e
+    size: 8
+    access: write-only
+    resetValue: 0x0
+    resetMask: 0xff
+    fields:
+      CERR: {description: Clear Error Indicator, bitOffset: 0, bitWidth: 5, access: write-only}
+      CAEI: {description: Clear All Error Indicators, bitOffset: 6, bitWidth: 1, access: write-only}
+      NOP: {description: No Op enable, bitOffset: 7, bitWidth: 1, access: write-only}
+  CINT:
+    description: Clear Interrupt Request Register
+    addressOffset: 0x1f
+    size: 8
+    access: write-only
+    resetValue: 0x0
+    resetMask: 0xff
+    fields:
+      CINT: {description: Clear Interrupt Request, bitOffset: 0, bitWidth: 5, access: write-only}
+      CAIR: {description: Clear All Interrupt Requests, bitOffset: 6, bitWidth: 1, access: write-only}
+      NOP: {description: No Op enable, bitOffset: 7, bitWidth: 1, access: write-only}
+  INT:
+    description: Interrupt Request Register
+    addressOffset: 0x24
+    resetValue: 0x0
+    resetMask: 0xffffffff
+    fields:
+      INT0: {description: Interrupt Request 0, bitOffset: 0, bitWidth: 1, access: read-write}
+      INT1: {description: Interrupt Request 1, bitOffset: 1, bitWidth: 1, access: read-write}
+      INT2: {description: Interrupt Request 2, bitOffset: 2, bitWidth: 1, access: read-write}
+      INT3: {description: Interrupt Request 3, bitOffset: 3, bitWidth: 1, access: read-write}
+      INT4: {description: Interrupt Request 4, bitOffset: 4, bitWidth: 1, access: read-write}
+      INT5: {description: Interrupt Request 5, bitOffset: 5, bitWidth: 1, access: read-write}
+      INT6: {description: Interrupt Request 6, bitOffset: 6, bitWidth: 1, access: read-write}
+      INT7: {description: Interrupt Request 7, bitOffset: 7, bitWidth: 1, access: read-write}
+      INT8: {description: Interrupt Request 8, bitOffset: 8, bitWidth: 1, access: read-write}
+      INT9: {description: Interrupt Request 9, bitOffset: 9, bitWidth: 1, access: read-write}
+      INT10: {description: Interrupt Request 10, bitOffset: 10, bitWidth: 1, access: read-write}
+      INT11: {description: Interrupt Request 11, bitOffset: 11, bitWidth: 1, access: read-write}
+      INT12: {description: Interrupt Request 12, bitOffset: 12, bitWidth: 1, access: read-write}
+      INT13: {description: Interrupt Request 13, bitOffset: 13, bitWidth: 1, access: read-write}
+      INT14: {description: Interrupt Request 14, bitOffset: 14, bitWidth: 1, access: read-write}
+      INT15: {description: Interrupt Request 15, bitOffset: 15, bitWidth: 1, access: read-write}
+      INT16: {description: Interrupt Request 16, bitOffset: 16, bitWidth: 1, access: read-write}
+      INT17: {description: Interrupt Request 17, bitOffset: 17, bitWidth: 1, access: read-write}
+      INT18: {description: Interrupt Request 18, bitOffset: 18, bitWidth: 1, access: read-write}
+      INT19: {description: Interrupt Request 19, bitOffset: 19, bitWidth: 1, access: read-write}
+      INT20: {description: Interrupt Request 20, bitOffset: 20, bitWidth: 1, access: read-write}
+      INT21: {description: Interrupt Request 21, bitOffset: 21, bitWidth: 1, access: read-write}
+      INT22: {description: Interrupt Request 22, bitOffset: 22, bitWidth: 1, access: read-write}
+      INT23: {description: Interrupt Request 23, bitOffset: 23, bitWidth: 1, access: read-write}
+      INT24: {description: Interrupt Request 24, bitOffset: 24, bitWidth: 1, access: read-write}
+      INT25: {description: Interrupt Request 25, bitOffset: 25, bitWidth: 1, access: read-write}
+      INT26: {description: Interrupt Request 26, bitOffset: 26, bitWidth: 1, access: read-write}
+      INT27: {description: Interrupt Request 27, bitOffset: 27, bitWidth: 1, access: read-write}
+      INT28: {description: Interrupt Request 28, bitOffset: 28, bitWidth: 1, access: read-write}
+      INT29: {description: Interrupt Request 29, bitOffset: 29, bitWidth: 1, access: read-write}
+      INT30: {description: Interrupt Request 30, bitOffset: 30, bitWidth: 1, access: read-write}
+      INT31: {description: Interrupt Request 31, bitOffset: 31, bitWidth: 1, access: read-write}
+  ERR:
+    description: Error Register
+    addressOffset: 0x2c
+    resetValue: 0x0
+    resetMask: 0xffffffff
+    fields:
+      ERR0: {description: Error In Channel 0, bitOffset: 0, bitWidth: 1, access: read-write}
+      ERR1: {description: Error In Channel 1, bitOffset: 1, bitWidth: 1, access: read-write}
+      ERR2: {description: Error In Channel 2, bitOffset: 2, bitWidth: 1, access: read-write}
+      ERR3: {description: Error In Channel 3, bitOffset: 3, bitWidth: 1, access: read-write}
+      ERR4: {description: Error In Channel 4, bitOffset: 4, bitWidth: 1, access: read-write}
+      ERR5: {description: Error In Channel 5, bitOffset: 5, bitWidth: 1, access: read-write}
+      ERR6: {description: Error In Channel 6, bitOffset: 6, bitWidth: 1, access: read-write}
+      ERR7: {description: Error In Channel 7, bitOffset: 7, bitWidth: 1, access: read-write}
+      ERR8: {description: Error In Channel 8, bitOffset: 8, bitWidth: 1, access: read-write}
+      ERR9: {description: Error In Channel 9, bitOffset: 9, bitWidth: 1, access: read-write}
+      ERR10: {description: Error In Channel 10, bitOffset: 10, bitWidth: 1, access: read-write}
+      ERR11: {description: Error In Channel 11, bitOffset: 11, bitWidth: 1, access: read-write}
+      ERR12: {description: Error In Channel 12, bitOffset: 12, bitWidth: 1, access: read-write}
+      ERR13: {description: Error In Channel 13, bitOffset: 13, bitWidth: 1, access: read-write}
+      ERR14: {description: Error In Channel 14, bitOffset: 14, bitWidth: 1, access: read-write}
+      ERR15: {description: Error In Channel 15, bitOffset: 15, bitWidth: 1, access: read-write}
+      ERR16: {description: Error In Channel 16, bitOffset: 16, bitWidth: 1, access: read-write}
+      ERR17: {description: Error In Channel 17, bitOffset: 17, bitWidth: 1, access: read-write}
+      ERR18: {description: Error In Channel 18, bitOffset: 18, bitWidth: 1, access: read-write}
+      ERR19: {description: Error In Channel 19, bitOffset: 19, bitWidth: 1, access: read-write}
+      ERR20: {description: Error In Channel 20, bitOffset: 20, bitWidth: 1, access: read-write}
+      ERR21: {description: Error In Channel 21, bitOffset: 21, bitWidth: 1, access: read-write}
+      ERR22: {description: Error In Channel 22, bitOffset: 22, bitWidth: 1, access: read-write}
+      ERR23: {description: Error In Channel 23, bitOffset: 23, bitWidth: 1, access: read-write}
+      ERR24: {description: Error In Channel 24, bitOffset: 24, bitWidth: 1, access: read-write}
+      ERR25: {description: Error In Channel 25, bitOffset: 25, bitWidth: 1, access: read-write}
+      ERR26: {description: Error In Channel 26, bitOffset: 26, bitWidth: 1, access: read-write}
+      ERR27: {description: Error In Channel 27, bitOffset: 27, bitWidth: 1, access: read-write}
+      ERR28: {description: Error In Channel 28, bitOffset: 28, bitWidth: 1, access: read-write}
+      ERR29: {description: Error In Channel 29, bitOffset: 29, bitWidth: 1, access: read-write}
+      ERR30: {description: Error In Channel 30, bitOffset: 30, bitWidth: 1, access: read-write}
+      ERR31: {description: Error In Channel 31, bitOffset: 31, bitWidth: 1, access: read-write}
+  HRS:
+    description: Hardware Request Status Register
+    addressOffset: 0x34
+    access: read-only
+    resetValue: 0x0
+    resetMask: 0xffffffff
+    fields:
+      HRS0: {description: Hardware Request Status Channel 0, bitOffset: 0, bitWidth: 1, access: read-only}
+      HRS1: {description: Hardware Request Status Channel 1, bitOffset: 1, bitWidth: 1, access: read-only}
+      HRS2: {description: Hardware Request Status Channel 2, bitOffset: 2, bitWidth: 1, access: read-only}
+      HRS3: {description: Hardware Request Status Channel 3, bitOffset: 3, bitWidth: 1, access: read-only}
+      HRS4: {description: Hardware Request Status Channel 4, bitOffset: 4, bitWidth: 1, access: read-only}
+      HRS5: {description: Hardware Request Status Channel 5, bitOffset: 5, bitWidth: 1, access: read-only}
+      HRS6: {description: Hardware Request Status Channel 6, bitOffset: 6, bitWidth: 1, access: read-only}
+      HRS7: {description: Hardware Request Status Channel 7, bitOffset: 7, bitWidth: 1, access: read-only}
+      HRS8: {description: Hardware Request Status Channel 8, bitOffset: 8, bitWidth: 1, access: read-only}
+      HRS9: {description: Hardware Request Status Channel 9, bitOffset: 9, bitWidth: 1, access: read-only}
+      HRS10: {description: Hardware Request Status Channel 10, bitOffset: 10, bitWidth: 1, access: read-only}
+      HRS11: {description: Hardware Request Status Channel 11, bitOffset: 11, bitWidth: 1, access: read-only}
+      HRS12: {description: Hardware Request Status Channel 12, bitOffset: 12, bitWidth: 1, access: read-only}
+      HRS13: {description: Hardware Request Status Channel 13, bitOffset: 13, bitWidth: 1, access: read-only}
+      HRS14: {description: Hardware Request Status Channel 14, bitOffset: 14, bitWidth: 1, access: read-only}
+      HRS15: {description: Hardware Request Status Channel 15, bitOffset: 15, bitWidth: 1, access: read-only}
+      HRS16: {description: Hardware Request Status Channel 16, bitOffset: 16, bitWidth: 1, access: read-only}
+      HRS17: {description: Hardware Request Status Channel 17, bitOffset: 17, bitWidth: 1, access: read-only}
+      HRS18: {description: Hardware Request Status Channel 18, bitOffset: 18, bitWidth: 1, access: read-only}
+      HRS19: {description: Hardware Request Status Channel 19, bitOffset: 19, bitWidth: 1, access: read-only}
+      HRS20: {description: Hardware Request Status Channel 20, bitOffset: 20, bitWidth: 1, access: read-only}
+      HRS21: {description: Hardware Request Status Channel 21, bitOffset: 21, bitWidth: 1, access: read-only}
+      HRS22: {description: Hardware Request Status Channel 22, bitOffset: 22, bitWidth: 1, access: read-only}
+      HRS23: {description: Hardware Request Status Channel 23, bitOffset: 23, bitWidth: 1, access: read-only}
+      HRS24: {description: Hardware Request Status Channel 24, bitOffset: 24, bitWidth: 1, access: read-only}
+      HRS25: {description: Hardware Request Status Channel 25, bitOffset: 25, bitWidth: 1, access: read-only}
+      HRS26: {description: Hardware Request Status Channel 26, bitOffset: 26, bitWidth: 1, access: read-only}
+      HRS27: {description: Hardware Request Status Channel 27, bitOffset: 27, bitWidth: 1, access: read-only}
+      HRS28: {description: Hardware Request Status Channel 28, bitOffset: 28, bitWidth: 1, access: read-only}
+      HRS29: {description: Hardware Request Status Channel 29, bitOffset: 29, bitWidth: 1, access: read-only}
+      HRS30: {description: Hardware Request Status Channel 30, bitOffset: 30, bitWidth: 1, access: read-only}
+      HRS31: {description: Hardware Request Status Channel 31, bitOffset: 31, bitWidth: 1, access: read-only}
+  EARS:
+    description: Enable Asynchronous Request in Stop Register
+    addressOffset: 0x44
+    resetValue: 0x0
+    resetMask: 0xffffffff
+    fields:
+      EDREQ_0: {description: Enable asynchronous DMA request in stop mode for channel 0., bitOffset: 0, bitWidth: 1, access: read-write}
+      EDREQ_1: {description: Enable asynchronous DMA request in stop mode for channel 1., bitOffset: 1, bitWidth: 1, access: read-write}
+      EDREQ_2: {description: Enable asynchronous DMA request in stop mode for channel 2., bitOffset: 2, bitWidth: 1, access: read-write}
+      EDREQ_3: {description: Enable asynchronous DMA request in stop mode for channel 3., bitOffset: 3, bitWidth: 1, access: read-write}
+      EDREQ_4: {description: Enable asynchronous DMA request in stop mode for channel 4, bitOffset: 4, bitWidth: 1, access: read-write}
+      EDREQ_5: {description: Enable asynchronous DMA request in stop mode for channel 5, bitOffset: 5, bitWidth: 1, access: read-write}
+      EDREQ_6: {description: Enable asynchronous DMA request in stop mode for channel 6, bitOffset: 6, bitWidth: 1, access: read-write}
+      EDREQ_7: {description: Enable asynchronous DMA request in stop mode for channel 7, bitOffset: 7, bitWidth: 1, access: read-write}
+      EDREQ_8: {description: Enable asynchronous DMA request in stop mode for channel 8, bitOffset: 8, bitWidth: 1, access: read-write}
+      EDREQ_9: {description: Enable asynchronous DMA request in stop mode for channel 9, bitOffset: 9, bitWidth: 1, access: read-write}
+      EDREQ_10: {description: Enable asynchronous DMA request in stop mode for channel 10, bitOffset: 10, bitWidth: 1, access: read-write}
+      EDREQ_11: {description: Enable asynchronous DMA request in stop mode for channel 11, bitOffset: 11, bitWidth: 1, access: read-write}
+      EDREQ_12: {description: Enable asynchronous DMA request in stop mode for channel 12, bitOffset: 12, bitWidth: 1, access: read-write}
+      EDREQ_13: {description: Enable asynchronous DMA request in stop mode for channel 13, bitOffset: 13, bitWidth: 1, access: read-write}
+      EDREQ_14: {description: Enable asynchronous DMA request in stop mode for channel 14, bitOffset: 14, bitWidth: 1, access: read-write}
+      EDREQ_15: {description: Enable asynchronous DMA request in stop mode for channel 15, bitOffset: 15, bitWidth: 1, access: read-write}
+      EDREQ_16: {description: Enable asynchronous DMA request in stop mode for channel 16, bitOffset: 16, bitWidth: 1, access: read-write}
+      EDREQ_17: {description: Enable asynchronous DMA request in stop mode for channel 17, bitOffset: 17, bitWidth: 1, access: read-write}
+      EDREQ_18: {description: Enable asynchronous DMA request in stop mode for channel 18, bitOffset: 18, bitWidth: 1, access: read-write}
+      EDREQ_19: {description: Enable asynchronous DMA request in stop mode for channel 19, bitOffset: 19, bitWidth: 1, access: read-write}
+      EDREQ_20: {description: Enable asynchronous DMA request in stop mode for channel 20, bitOffset: 20, bitWidth: 1, access: read-write}
+      EDREQ_21: {description: Enable asynchronous DMA request in stop mode for channel 21, bitOffset: 21, bitWidth: 1, access: read-write}
+      EDREQ_22: {description: Enable asynchronous DMA request in stop mode for channel 22, bitOffset: 22, bitWidth: 1, access: read-write}
+      EDREQ_23: {description: Enable asynchronous DMA request in stop mode for channel 23, bitOffset: 23, bitWidth: 1, access: read-write}
+      EDREQ_24: {description: Enable asynchronous DMA request in stop mode for channel 24, bitOffset: 24, bitWidth: 1, access: read-write}
+      EDREQ_25: {description: Enable asynchronous DMA request in stop mode for channel 25, bitOffset: 25, bitWidth: 1, access: read-write}
+      EDREQ_26: {description: Enable asynchronous DMA request in stop mode for channel 26, bitOffset: 26, bitWidth: 1, access: read-write}
+      EDREQ_27: {description: Enable asynchronous DMA request in stop mode for channel 27, bitOffset: 27, bitWidth: 1, access: read-write}
+      EDREQ_28: {description: Enable asynchronous DMA request in stop mode for channel 28, bitOffset: 28, bitWidth: 1, access: read-write}
+      EDREQ_29: {description: Enable asynchronous DMA request in stop mode for channel 29, bitOffset: 29, bitWidth: 1, access: read-write}
+      EDREQ_30: {description: Enable asynchronous DMA request in stop mode for channel 30, bitOffset: 30, bitWidth: 1, access: read-write}
+      EDREQ_31: {description: Enable asynchronous DMA request in stop mode for channel 31, bitOffset: 31, bitWidth: 1, access: read-write}
+  DCHPRI%s:
+    dim: 32
+    dimIncrement: 0x1
+    dimIndex: "3,2,1,0,7,6,5,4,11,10,9,8,15,14,13,12,19,18,17,16,23,22,21,20,27,26,25,24,31,30,29,28"
+    description: Channel n Priority Register
+    addressOffset: 0x100
+    size: 8
+    resetValue: 0x0
+    resetMask: 0xff
+    fields:
+      CHPRI: {description: Channel n Arbitration Priority, bitOffset: 0, bitWidth: 4, access: read-write}
+      GRPPRI: {description: Channel n Current Group Priority, bitOffset: 4, bitWidth: 2, access: read-only}
+      DPA: {description: Disable Preempt Ability., bitOffset: 6, bitWidth: 1, access: read-write}
+      ECP: {description: Enable Channel Preemption., bitOffset: 7, bitWidth: 1, access: read-write}
+  TCD%s_SADDR:
+    dim: 32
+    dimIncrement: 0x20
+    dimIndex: "0-31"
+    description: TCD Source Address
+    addressOffset: 0x1000
+    resetValue: 0x0
+    resetMask: 0x0
+    fields:
+      SADDR: {description: Source Address, bitOffset: 0, bitWidth: 32, access: read-write}
+  TCD%s_SOFF:
+    dim: 32
+    dimIncrement: 0x20
+    dimIndex: "0-31"
+    description: TCD Signed Source Address Offset
+    addressOffset: 0x1004
+    size: 16
+    resetValue: 0x0
+    resetMask: 0x0
+    fields:
+      SOFF: {description: Source address signed offset, bitOffset: 0, bitWidth: 16, access: read-write}
+  TCD%s_ATTR:
+    dim: 32
+    dimIncrement: 0x20
+    dimIndex: "0-31"
+    description: TCD Transfer Attributes
+    addressOffset: 0x1006
+    size: 16
+    resetValue: 0x0
+    resetMask: 0x0
+    fields:
+      DSIZE: {description: Destination data transfer size, bitOffset: 0, bitWidth: 3, access: read-write}
+      DMOD: {description: Destination Address Modulo, bitOffset: 3, bitWidth: 5, access: read-write}
+      SSIZE: {description: Source data transfer size, bitOffset: 8, bitWidth: 3, access: read-write}
+      SMOD: {description: Source Address Modulo, bitOffset: 11, bitWidth: 5, access: read-write}
+  TCD%s_NBYTES_MLNO:
+    dim: 32
+    dimIncrement: 0x20
+    dimIndex: "0-31"
+    description: TCD Minor Byte Count (Minor Loop Mapping Disabled)
+    alternateGroup: DMA
+    addressOffset: 0x1008
+    resetValue: 0x0
+    resetMask: 0x0
+    fields:
+      NBYTES: {description: Minor Byte Transfer Count, bitOffset: 0, bitWidth: 32, access: read-write}
+  TCD%s_NBYTES_MLOFFNO:
+    dim: 32
+    dimIncrement: 0x20
+    dimIndex: "0-31"
+    description: TCD Signed Minor Loop Offset (Minor Loop Mapping Enabled and Offset Disabled)
+    alternateGroup: DMA
+    addressOffset: 0x1008
+    resetValue: 0x0
+    resetMask: 0x0
+    fields:
+      NBYTES: {description: Minor Byte Transfer Count, bitOffset: 0, bitWidth: 30, access: read-write}
+      DMLOE: {description: Destination Minor Loop Offset enable, bitOffset: 30, bitWidth: 1, access: read-write}
+      SMLOE: {description: Source Minor Loop Offset Enable, bitOffset: 31, bitWidth: 1, access: read-write}
+  TCD%s_NBYTES_MLOFFYES:
+    dim: 32
+    dimIncrement: 0x20
+    dimIndex: "0-31"
+    description: TCD Signed Minor Loop Offset (Minor Loop Mapping and Offset Enabled)
+    alternateGroup: DMA
+    addressOffset: 0x1008
+    resetValue: 0x0
+    resetMask: 0x0
+    fields:
+      NBYTES: {description: Minor Byte Transfer Count, bitOffset: 0, bitWidth: 10, access: read-write}
+      MLOFF: {description: "If SMLOE or DMLOE is set, this field represents a sign-extended offset applied to the source or destination address to form the next-state value after the minor loop completes.", bitOffset: 10, bitWidth: 20, access: read-write}
+      DMLOE: {description: Destination Minor Loop Offset enable, bitOffset: 30, bitWidth: 1, access: read-write}
+      SMLOE: {description: Source Minor Loop Offset Enable, bitOffset: 31, bitWidth: 1, access: read-write}
+  TCD%s_SLAST:
+    dim: 32
+    dimIncrement: 0x20
+    dimIndex: "0-31"
+    description: TCD Last Source Address Adjustment
+    addressOffset: 0x100c
+    resetValue: 0x0
+    resetMask: 0x0
+    fields:
+      SLAST: {description: Last Source Address Adjustment, bitOffset: 0, bitWidth: 32, access: read-write}
+  TCD%s_DADDR:
+    dim: 32
+    dimIncrement: 0x20
+    dimIndex: "0-31"
+    description: TCD Destination Address
+    addressOffset: 0x1010
+    resetValue: 0x0
+    resetMask: 0x0
+    fields:
+      DADDR: {description: Destination Address, bitOffset: 0, bitWidth: 32, access: read-write}
+  TCD%s_DOFF:
+    dim: 32
+    dimIncrement: 0x20
+    dimIndex: "0-31"
+    description: TCD Signed Destination Address Offset
+    addressOffset: 0x1014
+    size: 16
+    resetValue: 0x0
+    resetMask: 0x0
+    fields:
+      DOFF: {description: Destination Address Signed Offset, bitOffset: 0, bitWidth: 16, access: read-write}
+  TCD%s_CITER_ELINKNO:
+    dim: 32
+    dimIncrement: 0x20
+    dimIndex: "0-31"
+    description: "TCD Current Minor Loop Link, Major Loop Count (Channel Linking Disabled)"
+    alternateGroup: DMA
+    addressOffset: 0x1016
+    size: 16
+    resetValue: 0x0
+    resetMask: 0x0
+    fields:
+      CITER: {description: Current Major Iteration Count, bitOffset: 0, bitWidth: 15, access: read-write}
+      ELINK: {description: Enable channel-to-channel linking on minor-loop complete, bitOffset: 15, bitWidth: 1, access: read-write}
+  TCD%s_CITER_ELINKYES:
+    dim: 32
+    dimIncrement: 0x20
+    dimIndex: "0-31"
+    description: "TCD Current Minor Loop Link, Major Loop Count (Channel Linking Enabled)"
+    alternateGroup: DMA
+    addressOffset: 0x1016
+    size: 16
+    resetValue: 0x0
+    resetMask: 0x0
+    fields:
+      CITER: {description: Current Major Iteration Count, bitOffset: 0, bitWidth: 9, access: read-write}
+      LINKCH: {description: Minor Loop Link Channel Number, bitOffset: 9, bitWidth: 5, access: read-write}
+      ELINK: {description: Enable channel-to-channel linking on minor-loop complete, bitOffset: 15, bitWidth: 1, access: read-write}
+  TCD%s_DLASTSGA:
+    dim: 32
+    dimIncrement: 0x20
+    dimIndex: "0-31"
+    description: TCD Last Destination Address Adjustment/Scatter Gather Address
+    addressOffset: 0x1018
+    resetValue: 0x0
+    resetMask: 0x0
+    fields:
+      DLASTSGA: {description: Destination last address adjustment or the memory address for the next transfer control descriptor to be loaded into this channel (scatter/gather), bitOffset: 0, bitWidth: 32, access: read-write}
+  TCD%s_CSR:
+    dim: 32
+    dimIncrement: 0x20
+    dimIndex: "0-31"
+    description: TCD Control and Status
+    addressOffset: 0x101c
+    size: 16
+    resetValue: 0x0
+    resetMask: 0x0
+    fields:
+      START: {description: Channel Start, bitOffset: 0, bitWidth: 1, access: read-write}
+      INTMAJOR: {description: Enable an interrupt when major iteration count completes., bitOffset: 1, bitWidth: 1, access: read-write}
+      INTHALF: {description: Enable an interrupt when major counter is half complete., bitOffset: 2, bitWidth: 1, access: read-write}
+      DREQ: {description: Disable Request, bitOffset: 3, bitWidth: 1, access: read-write}
+      ESG: {description: Enable Scatter/Gather Processing, bitOffset: 4, bitWidth: 1, access: read-write}
+      MAJORELINK: {description: Enable channel-to-channel linking on major loop complete, bitOffset: 5, bitWidth: 1, access: read-write}
+      ACTIVE: {description: Channel Active, bitOffset: 6, bitWidth: 1, access: read-write}
+      DONE: {description: Channel Done, bitOffset: 7, bitWidth: 1, access: read-write}
+      MAJORLINKCH: {description: Major Loop Link Channel Number, bitOffset: 8, bitWidth: 5, access: read-write}
+      BWC: {description: Bandwidth Control, bitOffset: 14, bitWidth: 2, access: read-write}
+  TCD%s_BITER_ELINKNO:
+    dim: 32
+    dimIncrement: 0x20
+    dimIndex: "0-31"
+    description: "TCD Beginning Minor Loop Link, Major Loop Count (Channel Linking Disabled)"
+    alternateGroup: DMA
+    addressOffset: 0x101e
+    size: 16
+    resetValue: 0x0
+    resetMask: 0x0
+    fields:
+      BITER: {description: Starting Major Iteration Count, bitOffset: 0, bitWidth: 15, access: read-write}
+      ELINK: {description: Enables channel-to-channel linking on minor loop complete, bitOffset: 15, bitWidth: 1, access: read-write}
+  TCD%s_BITER_ELINKYES:
+    dim: 32
+    dimIncrement: 0x20
+    dimIndex: "0-31"
+    description: "TCD Beginning Minor Loop Link, Major Loop Count (Channel Linking Enabled)"
+    alternateGroup: DMA
+    addressOffset: 0x101e
+    size: 16
+    resetValue: 0x0
+    resetMask: 0x0
+    fields:
+      BITER: {description: Starting major iteration count, bitOffset: 0, bitWidth: 9, access: read-write}
+      LINKCH: {description: Link Channel Number, bitOffset: 9, bitWidth: 5, access: read-write}
+      ELINK: {description: Enables channel-to-channel linking on minor loop complete, bitOffset: 15, bitWidth: 1, access: read-write}
+CR:
+  EDBG:
+    V0: [0, "When in debug mode, the DMA continues to operate."]
+    V1: [1, "When in debug mode, the DMA stalls the start of a new channel. Executing channels are allowed to complete. Channel execution resumes when the system exits debug mode or the EDBG bit is cleared."]
+  ERCA:
+    V0: [0, Fixed priority arbitration is used for channel selection within each group.]
+    V1: [1, Round robin arbitration is used for channel selection within each group.]
+  ERGA:
+    V0: [0, Fixed priority arbitration is used for selection among the groups.]
+    V1: [1, Round robin arbitration is used for selection among the groups.]
+  HOE:
+    V0: [0, Normal operation]
+    V1: [1, "Any error causes the HALT bit to set. Subsequently, all service requests are ignored until the HALT bit is cleared."]
+  HALT:
+    V0: [0, Normal operation]
+    V1: [1, Stall the start of any new channels. Executing channels are allowed to complete. Channel execution resumes when this bit is cleared.]
+  CLM:
+    V0: [0, A minor loop channel link made to itself goes through channel arbitration before being activated again.]
+    V1: [1, "A minor loop channel link made to itself does not go through channel arbitration before being activated again. Upon minor loop completion, the channel activates again if that channel has a minor loop channel link enabled and the link channel is itself. This effectively applies the minor loop offsets and restarts the next minor loop."]
+  EMLM:
+    V0: [0, Disabled. TCDn.word2 is defined as a 32-bit NBYTES field.]
+    V1: [1, "Enabled. TCDn.word2 is redefined to include individual enable fields, an offset field, and the NBYTES field. The individual enable fields allow the minor loop offset to be applied to the source address, the destination address, or both. The NBYTES field is reduced when either offset is enabled."]
+  ECX:
+    V0: [0, Normal operation]
+    V1: [1, "Cancel the remaining data transfer in the same fashion as the CX bit. Stop the executing channel and force the minor loop to finish. The cancel takes effect after the last write of the current read/write sequence. The ECX bit clears itself after the cancel is honored. In addition to cancelling the transfer, ECX treats the cancel as an error condition, thus updating the Error Status register (DMAx_ES) and generating an optional error interrupt."]
+  CX:
+    V0: [0, Normal operation]
+    V1: [1, Cancel the remaining data transfer. Stop the executing channel and force the minor loop to finish. The cancel takes effect after the last write of the current read/write sequence. The CX bit clears itself after the cancel has been honored. This cancel retires the channel normally as if the minor loop was completed.]
+ES:
+  DBE:
+    V0: [0, No destination bus error]
+    V1: [1, The last recorded error was a bus error on a destination write]
+  SBE:
+    V0: [0, No source bus error]
+    V1: [1, The last recorded error was a bus error on a source read]
+  SGE:
+    V0: [0, No scatter/gather configuration error]
+    V1: [1, "The last recorded error was a configuration error detected in the TCDn_DLASTSGA field. This field is checked at the beginning of a scatter/gather operation after major loop completion if TCDn_CSR[ESG] is enabled. TCDn_DLASTSGA is not on a 32 byte boundary."]
+  NCE:
+    V0: [0, No NBYTES/CITER configuration error]
+    V1: [1, "The last recorded error was a configuration error detected in the TCDn_NBYTES or TCDn_CITER fields. TCDn_NBYTES is not a multiple of TCDn_ATTR[SSIZE] and TCDn_ATTR[DSIZE], or TCDn_CITER[CITER] is equal to zero, or TCDn_CITER[ELINK] is not equal to TCDn_BITER[ELINK]"]
+  DOE:
+    V0: [0, No destination offset configuration error]
+    V1: [1, "The last recorded error was a configuration error detected in the TCDn_DOFF field. TCDn_DOFF is inconsistent with TCDn_ATTR[DSIZE]."]
+  DAE:
+    V0: [0, No destination address configuration error]
+    V1: [1, "The last recorded error was a configuration error detected in the TCDn_DADDR field. TCDn_DADDR is inconsistent with TCDn_ATTR[DSIZE]."]
+  SOE:
+    V0: [0, No source offset configuration error]
+    V1: [1, "The last recorded error was a configuration error detected in the TCDn_SOFF field. TCDn_SOFF is inconsistent with TCDn_ATTR[SSIZE]."]
+  SAE:
+    V0: [0, No source address configuration error.]
+    V1: [1, "The last recorded error was a configuration error detected in the TCDn_SADDR field. TCDn_SADDR is inconsistent with TCDn_ATTR[SSIZE]."]
+  CPE:
+    V0: [0, No channel priority error]
+    V1: [1, The last recorded error was a configuration error in the channel priorities within a group. Channel priorities within a group are not unique.]
+  GPE:
+    V0: [0, No group priority error]
+    V1: [1, The last recorded error was a configuration error among the group priorities. All group priorities are not unique.]
+  ECX:
+    V0: [0, No canceled transfers]
+    V1: [1, The last recorded entry was a canceled transfer by the error cancel transfer input]
+  VLD:
+    V0: [0, No ERR bits are set.]
+    V1: [1, At least one ERR bit is set indicating a valid error exists that has not been cleared.]
+ERQ:
+  ERQ0:
+    V0: [0, The DMA request signal for the corresponding channel is disabled]
+    V1: [1, The DMA request signal for the corresponding channel is enabled]
+  ERQ1:
+    V0: [0, The DMA request signal for the corresponding channel is disabled]
+    V1: [1, The DMA request signal for the corresponding channel is enabled]
+  ERQ2:
+    V0: [0, The DMA request signal for the corresponding channel is disabled]
+    V1: [1, The DMA request signal for the corresponding channel is enabled]
+  ERQ3:
+    V0: [0, The DMA request signal for the corresponding channel is disabled]
+    V1: [1, The DMA request signal for the corresponding channel is enabled]
+  ERQ4:
+    V0: [0, The DMA request signal for the corresponding channel is disabled]
+    V1: [1, The DMA request signal for the corresponding channel is enabled]
+  ERQ5:
+    V0: [0, The DMA request signal for the corresponding channel is disabled]
+    V1: [1, The DMA request signal for the corresponding channel is enabled]
+  ERQ6:
+    V0: [0, The DMA request signal for the corresponding channel is disabled]
+    V1: [1, The DMA request signal for the corresponding channel is enabled]
+  ERQ7:
+    V0: [0, The DMA request signal for the corresponding channel is disabled]
+    V1: [1, The DMA request signal for the corresponding channel is enabled]
+  ERQ8:
+    V0: [0, The DMA request signal for the corresponding channel is disabled]
+    V1: [1, The DMA request signal for the corresponding channel is enabled]
+  ERQ9:
+    V0: [0, The DMA request signal for the corresponding channel is disabled]
+    V1: [1, The DMA request signal for the corresponding channel is enabled]
+  ERQ10:
+    V0: [0, The DMA request signal for the corresponding channel is disabled]
+    V1: [1, The DMA request signal for the corresponding channel is enabled]
+  ERQ11:
+    V0: [0, The DMA request signal for the corresponding channel is disabled]
+    V1: [1, The DMA request signal for the corresponding channel is enabled]
+  ERQ12:
+    V0: [0, The DMA request signal for the corresponding channel is disabled]
+    V1: [1, The DMA request signal for the corresponding channel is enabled]
+  ERQ13:
+    V0: [0, The DMA request signal for the corresponding channel is disabled]
+    V1: [1, The DMA request signal for the corresponding channel is enabled]
+  ERQ14:
+    V0: [0, The DMA request signal for the corresponding channel is disabled]
+    V1: [1, The DMA request signal for the corresponding channel is enabled]
+  ERQ15:
+    V0: [0, The DMA request signal for the corresponding channel is disabled]
+    V1: [1, The DMA request signal for the corresponding channel is enabled]
+  ERQ16:
+    V0: [0, The DMA request signal for the corresponding channel is disabled]
+    V1: [1, The DMA request signal for the corresponding channel is enabled]
+  ERQ17:
+    V0: [0, The DMA request signal for the corresponding channel is disabled]
+    V1: [1, The DMA request signal for the corresponding channel is enabled]
+  ERQ18:
+    V0: [0, The DMA request signal for the corresponding channel is disabled]
+    V1: [1, The DMA request signal for the corresponding channel is enabled]
+  ERQ19:
+    V0: [0, The DMA request signal for the corresponding channel is disabled]
+    V1: [1, The DMA request signal for the corresponding channel is enabled]
+  ERQ20:
+    V0: [0, The DMA request signal for the corresponding channel is disabled]
+    V1: [1, The DMA request signal for the corresponding channel is enabled]
+  ERQ21:
+    V0: [0, The DMA request signal for the corresponding channel is disabled]
+    V1: [1, The DMA request signal for the corresponding channel is enabled]
+  ERQ22:
+    V0: [0, The DMA request signal for the corresponding channel is disabled]
+    V1: [1, The DMA request signal for the corresponding channel is enabled]
+  ERQ23:
+    V0: [0, The DMA request signal for the corresponding channel is disabled]
+    V1: [1, The DMA request signal for the corresponding channel is enabled]
+  ERQ24:
+    V0: [0, The DMA request signal for the corresponding channel is disabled]
+    V1: [1, The DMA request signal for the corresponding channel is enabled]
+  ERQ25:
+    V0: [0, The DMA request signal for the corresponding channel is disabled]
+    V1: [1, The DMA request signal for the corresponding channel is enabled]
+  ERQ26:
+    V0: [0, The DMA request signal for the corresponding channel is disabled]
+    V1: [1, The DMA request signal for the corresponding channel is enabled]
+  ERQ27:
+    V0: [0, The DMA request signal for the corresponding channel is disabled]
+    V1: [1, The DMA request signal for the corresponding channel is enabled]
+  ERQ28:
+    V0: [0, The DMA request signal for the corresponding channel is disabled]
+    V1: [1, The DMA request signal for the corresponding channel is enabled]
+  ERQ29:
+    V0: [0, The DMA request signal for the corresponding channel is disabled]
+    V1: [1, The DMA request signal for the corresponding channel is enabled]
+  ERQ30:
+    V0: [0, The DMA request signal for the corresponding channel is disabled]
+    V1: [1, The DMA request signal for the corresponding channel is enabled]
+  ERQ31:
+    V0: [0, The DMA request signal for the corresponding channel is disabled]
+    V1: [1, The DMA request signal for the corresponding channel is enabled]
+EEI:
+  EEI0:
+    V0: [0, The error signal for corresponding channel does not generate an error interrupt]
+    V1: [1, The assertion of the error signal for corresponding channel generates an error interrupt request]
+  EEI1:
+    V0: [0, The error signal for corresponding channel does not generate an error interrupt]
+    V1: [1, The assertion of the error signal for corresponding channel generates an error interrupt request]
+  EEI2:
+    V0: [0, The error signal for corresponding channel does not generate an error interrupt]
+    V1: [1, The assertion of the error signal for corresponding channel generates an error interrupt request]
+  EEI3:
+    V0: [0, The error signal for corresponding channel does not generate an error interrupt]
+    V1: [1, The assertion of the error signal for corresponding channel generates an error interrupt request]
+  EEI4:
+    V0: [0, The error signal for corresponding channel does not generate an error interrupt]
+    V1: [1, The assertion of the error signal for corresponding channel generates an error interrupt request]
+  EEI5:
+    V0: [0, The error signal for corresponding channel does not generate an error interrupt]
+    V1: [1, The assertion of the error signal for corresponding channel generates an error interrupt request]
+  EEI6:
+    V0: [0, The error signal for corresponding channel does not generate an error interrupt]
+    V1: [1, The assertion of the error signal for corresponding channel generates an error interrupt request]
+  EEI7:
+    V0: [0, The error signal for corresponding channel does not generate an error interrupt]
+    V1: [1, The assertion of the error signal for corresponding channel generates an error interrupt request]
+  EEI8:
+    V0: [0, The error signal for corresponding channel does not generate an error interrupt]
+    V1: [1, The assertion of the error signal for corresponding channel generates an error interrupt request]
+  EEI9:
+    V0: [0, The error signal for corresponding channel does not generate an error interrupt]
+    V1: [1, The assertion of the error signal for corresponding channel generates an error interrupt request]
+  EEI10:
+    V0: [0, The error signal for corresponding channel does not generate an error interrupt]
+    V1: [1, The assertion of the error signal for corresponding channel generates an error interrupt request]
+  EEI11:
+    V0: [0, The error signal for corresponding channel does not generate an error interrupt]
+    V1: [1, The assertion of the error signal for corresponding channel generates an error interrupt request]
+  EEI12:
+    V0: [0, The error signal for corresponding channel does not generate an error interrupt]
+    V1: [1, The assertion of the error signal for corresponding channel generates an error interrupt request]
+  EEI13:
+    V0: [0, The error signal for corresponding channel does not generate an error interrupt]
+    V1: [1, The assertion of the error signal for corresponding channel generates an error interrupt request]
+  EEI14:
+    V0: [0, The error signal for corresponding channel does not generate an error interrupt]
+    V1: [1, The assertion of the error signal for corresponding channel generates an error interrupt request]
+  EEI15:
+    V0: [0, The error signal for corresponding channel does not generate an error interrupt]
+    V1: [1, The assertion of the error signal for corresponding channel generates an error interrupt request]
+  EEI16:
+    V0: [0, The error signal for corresponding channel does not generate an error interrupt]
+    V1: [1, The assertion of the error signal for corresponding channel generates an error interrupt request]
+  EEI17:
+    V0: [0, The error signal for corresponding channel does not generate an error interrupt]
+    V1: [1, The assertion of the error signal for corresponding channel generates an error interrupt request]
+  EEI18:
+    V0: [0, The error signal for corresponding channel does not generate an error interrupt]
+    V1: [1, The assertion of the error signal for corresponding channel generates an error interrupt request]
+  EEI19:
+    V0: [0, The error signal for corresponding channel does not generate an error interrupt]
+    V1: [1, The assertion of the error signal for corresponding channel generates an error interrupt request]
+  EEI20:
+    V0: [0, The error signal for corresponding channel does not generate an error interrupt]
+    V1: [1, The assertion of the error signal for corresponding channel generates an error interrupt request]
+  EEI21:
+    V0: [0, The error signal for corresponding channel does not generate an error interrupt]
+    V1: [1, The assertion of the error signal for corresponding channel generates an error interrupt request]
+  EEI22:
+    V0: [0, The error signal for corresponding channel does not generate an error interrupt]
+    V1: [1, The assertion of the error signal for corresponding channel generates an error interrupt request]
+  EEI23:
+    V0: [0, The error signal for corresponding channel does not generate an error interrupt]
+    V1: [1, The assertion of the error signal for corresponding channel generates an error interrupt request]
+  EEI24:
+    V0: [0, The error signal for corresponding channel does not generate an error interrupt]
+    V1: [1, The assertion of the error signal for corresponding channel generates an error interrupt request]
+  EEI25:
+    V0: [0, The error signal for corresponding channel does not generate an error interrupt]
+    V1: [1, The assertion of the error signal for corresponding channel generates an error interrupt request]
+  EEI26:
+    V0: [0, The error signal for corresponding channel does not generate an error interrupt]
+    V1: [1, The assertion of the error signal for corresponding channel generates an error interrupt request]
+  EEI27:
+    V0: [0, The error signal for corresponding channel does not generate an error interrupt]
+    V1: [1, The assertion of the error signal for corresponding channel generates an error interrupt request]
+  EEI28:
+    V0: [0, The error signal for corresponding channel does not generate an error interrupt]
+    V1: [1, The assertion of the error signal for corresponding channel generates an error interrupt request]
+  EEI29:
+    V0: [0, The error signal for corresponding channel does not generate an error interrupt]
+    V1: [1, The assertion of the error signal for corresponding channel generates an error interrupt request]
+  EEI30:
+    V0: [0, The error signal for corresponding channel does not generate an error interrupt]
+    V1: [1, The assertion of the error signal for corresponding channel generates an error interrupt request]
+  EEI31:
+    V0: [0, The error signal for corresponding channel does not generate an error interrupt]
+    V1: [1, The assertion of the error signal for corresponding channel generates an error interrupt request]
+CEEI:
+  CAEE:
+    V0: [0, Clear only the EEI bit specified in the CEEI field]
+    V1: [1, Clear all bits in EEI]
+  NOP:
+    V0: [0, Normal operation]
+    V1: [1, "No operation, ignore the other bits in this register"]
+SEEI:
+  SAEE:
+    V0: [0, Set only the EEI bit specified in the SEEI field.]
+    V1: [1, Sets all bits in EEI]
+  NOP:
+    V0: [0, Normal operation]
+    V1: [1, "No operation, ignore the other bits in this register"]
+CERQ:
+  CAER:
+    V0: [0, Clear only the ERQ bit specified in the CERQ field]
+    V1: [1, Clear all bits in ERQ]
+  NOP:
+    V0: [0, Normal operation]
+    V1: [1, "No operation, ignore the other bits in this register"]
+SERQ:
+  SAER:
+    V0: [0, Set only the ERQ bit specified in the SERQ field]
+    V1: [1, Set all bits in ERQ]
+  NOP:
+    V0: [0, Normal operation]
+    V1: [1, "No operation, ignore the other bits in this register"]
+CDNE:
+  CADN:
+    V0: [0, "Clears only the TCDn_CSR[DONE] bit specified in the CDNE field"]
+    V1: [1, "Clears all bits in TCDn_CSR[DONE]"]
+  NOP:
+    V0: [0, Normal operation]
+    V1: [1, "No operation, ignore the other bits in this register"]
+SSRT:
+  SAST:
+    V0: [0, "Set only the TCDn_CSR[START] bit specified in the SSRT field"]
+    V1: [1, "Set all bits in TCDn_CSR[START]"]
+  NOP:
+    V0: [0, Normal operation]
+    V1: [1, "No operation, ignore the other bits in this register"]
+CERR:
+  CAEI:
+    V0: [0, Clear only the ERR bit specified in the CERR field]
+    V1: [1, Clear all bits in ERR]
+  NOP:
+    V0: [0, Normal operation]
+    V1: [1, "No operation, ignore the other bits in this register"]
+CINT:
+  CAIR:
+    V0: [0, Clear only the INT bit specified in the CINT field]
+    V1: [1, Clear all bits in INT]
+  NOP:
+    V0: [0, Normal operation]
+    V1: [1, "No operation, ignore the other bits in this register"]
+INT:
+  INT0:
+    V0: [0, The interrupt request for corresponding channel is cleared]
+    V1: [1, The interrupt request for corresponding channel is active]
+  INT1:
+    V0: [0, The interrupt request for corresponding channel is cleared]
+    V1: [1, The interrupt request for corresponding channel is active]
+  INT2:
+    V0: [0, The interrupt request for corresponding channel is cleared]
+    V1: [1, The interrupt request for corresponding channel is active]
+  INT3:
+    V0: [0, The interrupt request for corresponding channel is cleared]
+    V1: [1, The interrupt request for corresponding channel is active]
+  INT4:
+    V0: [0, The interrupt request for corresponding channel is cleared]
+    V1: [1, The interrupt request for corresponding channel is active]
+  INT5:
+    V0: [0, The interrupt request for corresponding channel is cleared]
+    V1: [1, The interrupt request for corresponding channel is active]
+  INT6:
+    V0: [0, The interrupt request for corresponding channel is cleared]
+    V1: [1, The interrupt request for corresponding channel is active]
+  INT7:
+    V0: [0, The interrupt request for corresponding channel is cleared]
+    V1: [1, The interrupt request for corresponding channel is active]
+  INT8:
+    V0: [0, The interrupt request for corresponding channel is cleared]
+    V1: [1, The interrupt request for corresponding channel is active]
+  INT9:
+    V0: [0, The interrupt request for corresponding channel is cleared]
+    V1: [1, The interrupt request for corresponding channel is active]
+  INT10:
+    V0: [0, The interrupt request for corresponding channel is cleared]
+    V1: [1, The interrupt request for corresponding channel is active]
+  INT11:
+    V0: [0, The interrupt request for corresponding channel is cleared]
+    V1: [1, The interrupt request for corresponding channel is active]
+  INT12:
+    V0: [0, The interrupt request for corresponding channel is cleared]
+    V1: [1, The interrupt request for corresponding channel is active]
+  INT13:
+    V0: [0, The interrupt request for corresponding channel is cleared]
+    V1: [1, The interrupt request for corresponding channel is active]
+  INT14:
+    V0: [0, The interrupt request for corresponding channel is cleared]
+    V1: [1, The interrupt request for corresponding channel is active]
+  INT15:
+    V0: [0, The interrupt request for corresponding channel is cleared]
+    V1: [1, The interrupt request for corresponding channel is active]
+  INT16:
+    V0: [0, The interrupt request for corresponding channel is cleared]
+    V1: [1, The interrupt request for corresponding channel is active]
+  INT17:
+    V0: [0, The interrupt request for corresponding channel is cleared]
+    V1: [1, The interrupt request for corresponding channel is active]
+  INT18:
+    V0: [0, The interrupt request for corresponding channel is cleared]
+    V1: [1, The interrupt request for corresponding channel is active]
+  INT19:
+    V0: [0, The interrupt request for corresponding channel is cleared]
+    V1: [1, The interrupt request for corresponding channel is active]
+  INT20:
+    V0: [0, The interrupt request for corresponding channel is cleared]
+    V1: [1, The interrupt request for corresponding channel is active]
+  INT21:
+    V0: [0, The interrupt request for corresponding channel is cleared]
+    V1: [1, The interrupt request for corresponding channel is active]
+  INT22:
+    V0: [0, The interrupt request for corresponding channel is cleared]
+    V1: [1, The interrupt request for corresponding channel is active]
+  INT23:
+    V0: [0, The interrupt request for corresponding channel is cleared]
+    V1: [1, The interrupt request for corresponding channel is active]
+  INT24:
+    V0: [0, The interrupt request for corresponding channel is cleared]
+    V1: [1, The interrupt request for corresponding channel is active]
+  INT25:
+    V0: [0, The interrupt request for corresponding channel is cleared]
+    V1: [1, The interrupt request for corresponding channel is active]
+  INT26:
+    V0: [0, The interrupt request for corresponding channel is cleared]
+    V1: [1, The interrupt request for corresponding channel is active]
+  INT27:
+    V0: [0, The interrupt request for corresponding channel is cleared]
+    V1: [1, The interrupt request for corresponding channel is active]
+  INT28:
+    V0: [0, The interrupt request for corresponding channel is cleared]
+    V1: [1, The interrupt request for corresponding channel is active]
+  INT29:
+    V0: [0, The interrupt request for corresponding channel is cleared]
+    V1: [1, The interrupt request for corresponding channel is active]
+  INT30:
+    V0: [0, The interrupt request for corresponding channel is cleared]
+    V1: [1, The interrupt request for corresponding channel is active]
+  INT31:
+    V0: [0, The interrupt request for corresponding channel is cleared]
+    V1: [1, The interrupt request for corresponding channel is active]
+ERR:
+  ERR0:
+    V0: [0, An error in this channel has not occurred]
+    V1: [1, An error in this channel has occurred]
+  ERR1:
+    V0: [0, An error in this channel has not occurred]
+    V1: [1, An error in this channel has occurred]
+  ERR2:
+    V0: [0, An error in this channel has not occurred]
+    V1: [1, An error in this channel has occurred]
+  ERR3:
+    V0: [0, An error in this channel has not occurred]
+    V1: [1, An error in this channel has occurred]
+  ERR4:
+    V0: [0, An error in this channel has not occurred]
+    V1: [1, An error in this channel has occurred]
+  ERR5:
+    V0: [0, An error in this channel has not occurred]
+    V1: [1, An error in this channel has occurred]
+  ERR6:
+    V0: [0, An error in this channel has not occurred]
+    V1: [1, An error in this channel has occurred]
+  ERR7:
+    V0: [0, An error in this channel has not occurred]
+    V1: [1, An error in this channel has occurred]
+  ERR8:
+    V0: [0, An error in this channel has not occurred]
+    V1: [1, An error in this channel has occurred]
+  ERR9:
+    V0: [0, An error in this channel has not occurred]
+    V1: [1, An error in this channel has occurred]
+  ERR10:
+    V0: [0, An error in this channel has not occurred]
+    V1: [1, An error in this channel has occurred]
+  ERR11:
+    V0: [0, An error in this channel has not occurred]
+    V1: [1, An error in this channel has occurred]
+  ERR12:
+    V0: [0, An error in this channel has not occurred]
+    V1: [1, An error in this channel has occurred]
+  ERR13:
+    V0: [0, An error in this channel has not occurred]
+    V1: [1, An error in this channel has occurred]
+  ERR14:
+    V0: [0, An error in this channel has not occurred]
+    V1: [1, An error in this channel has occurred]
+  ERR15:
+    V0: [0, An error in this channel has not occurred]
+    V1: [1, An error in this channel has occurred]
+  ERR16:
+    V0: [0, An error in this channel has not occurred]
+    V1: [1, An error in this channel has occurred]
+  ERR17:
+    V0: [0, An error in this channel has not occurred]
+    V1: [1, An error in this channel has occurred]
+  ERR18:
+    V0: [0, An error in this channel has not occurred]
+    V1: [1, An error in this channel has occurred]
+  ERR19:
+    V0: [0, An error in this channel has not occurred]
+    V1: [1, An error in this channel has occurred]
+  ERR20:
+    V0: [0, An error in this channel has not occurred]
+    V1: [1, An error in this channel has occurred]
+  ERR21:
+    V0: [0, An error in this channel has not occurred]
+    V1: [1, An error in this channel has occurred]
+  ERR22:
+    V0: [0, An error in this channel has not occurred]
+    V1: [1, An error in this channel has occurred]
+  ERR23:
+    V0: [0, An error in this channel has not occurred]
+    V1: [1, An error in this channel has occurred]
+  ERR24:
+    V0: [0, An error in this channel has not occurred]
+    V1: [1, An error in this channel has occurred]
+  ERR25:
+    V0: [0, An error in this channel has not occurred]
+    V1: [1, An error in this channel has occurred]
+  ERR26:
+    V0: [0, An error in this channel has not occurred]
+    V1: [1, An error in this channel has occurred]
+  ERR27:
+    V0: [0, An error in this channel has not occurred]
+    V1: [1, An error in this channel has occurred]
+  ERR28:
+    V0: [0, An error in this channel has not occurred]
+    V1: [1, An error in this channel has occurred]
+  ERR29:
+    V0: [0, An error in this channel has not occurred]
+    V1: [1, An error in this channel has occurred]
+  ERR30:
+    V0: [0, An error in this channel has not occurred]
+    V1: [1, An error in this channel has occurred]
+  ERR31:
+    V0: [0, An error in this channel has not occurred]
+    V1: [1, An error in this channel has occurred]
+HRS:
+  HRS0:
+    V0: [0, A hardware service request for channel 0 is not present]
+    V1: [1, A hardware service request for channel 0 is present]
+  HRS1:
+    V0: [0, A hardware service request for channel 1 is not present]
+    V1: [1, A hardware service request for channel 1 is present]
+  HRS2:
+    V0: [0, A hardware service request for channel 2 is not present]
+    V1: [1, A hardware service request for channel 2 is present]
+  HRS3:
+    V0: [0, A hardware service request for channel 3 is not present]
+    V1: [1, A hardware service request for channel 3 is present]
+  HRS4:
+    V0: [0, A hardware service request for channel 4 is not present]
+    V1: [1, A hardware service request for channel 4 is present]
+  HRS5:
+    V0: [0, A hardware service request for channel 5 is not present]
+    V1: [1, A hardware service request for channel 5 is present]
+  HRS6:
+    V0: [0, A hardware service request for channel 6 is not present]
+    V1: [1, A hardware service request for channel 6 is present]
+  HRS7:
+    V0: [0, A hardware service request for channel 7 is not present]
+    V1: [1, A hardware service request for channel 7 is present]
+  HRS8:
+    V0: [0, A hardware service request for channel 8 is not present]
+    V1: [1, A hardware service request for channel 8 is present]
+  HRS9:
+    V0: [0, A hardware service request for channel 9 is not present]
+    V1: [1, A hardware service request for channel 9 is present]
+  HRS10:
+    V0: [0, A hardware service request for channel 10 is not present]
+    V1: [1, A hardware service request for channel 10 is present]
+  HRS11:
+    V0: [0, A hardware service request for channel 11 is not present]
+    V1: [1, A hardware service request for channel 11 is present]
+  HRS12:
+    V0: [0, A hardware service request for channel 12 is not present]
+    V1: [1, A hardware service request for channel 12 is present]
+  HRS13:
+    V0: [0, A hardware service request for channel 13 is not present]
+    V1: [1, A hardware service request for channel 13 is present]
+  HRS14:
+    V0: [0, A hardware service request for channel 14 is not present]
+    V1: [1, A hardware service request for channel 14 is present]
+  HRS15:
+    V0: [0, A hardware service request for channel 15 is not present]
+    V1: [1, A hardware service request for channel 15 is present]
+  HRS16:
+    V0: [0, A hardware service request for channel 16 is not present]
+    V1: [1, A hardware service request for channel 16 is present]
+  HRS17:
+    V0: [0, A hardware service request for channel 17 is not present]
+    V1: [1, A hardware service request for channel 17 is present]
+  HRS18:
+    V0: [0, A hardware service request for channel 18 is not present]
+    V1: [1, A hardware service request for channel 18 is present]
+  HRS19:
+    V0: [0, A hardware service request for channel 19 is not present]
+    V1: [1, A hardware service request for channel 19 is present]
+  HRS20:
+    V0: [0, A hardware service request for channel 20 is not present]
+    V1: [1, A hardware service request for channel 20 is present]
+  HRS21:
+    V0: [0, A hardware service request for channel 21 is not present]
+    V1: [1, A hardware service request for channel 21 is present]
+  HRS22:
+    V0: [0, A hardware service request for channel 22 is not present]
+    V1: [1, A hardware service request for channel 22 is present]
+  HRS23:
+    V0: [0, A hardware service request for channel 23 is not present]
+    V1: [1, A hardware service request for channel 23 is present]
+  HRS24:
+    V0: [0, A hardware service request for channel 24 is not present]
+    V1: [1, A hardware service request for channel 24 is present]
+  HRS25:
+    V0: [0, A hardware service request for channel 25 is not present]
+    V1: [1, A hardware service request for channel 25 is present]
+  HRS26:
+    V0: [0, A hardware service request for channel 26 is not present]
+    V1: [1, A hardware service request for channel 26 is present]
+  HRS27:
+    V0: [0, A hardware service request for channel 27 is not present]
+    V1: [1, A hardware service request for channel 27 is present]
+  HRS28:
+    V0: [0, A hardware service request for channel 28 is not present]
+    V1: [1, A hardware service request for channel 28 is present]
+  HRS29:
+    V0: [0, A hardware service request for channel 29 is not preset]
+    V1: [1, A hardware service request for channel 29 is present]
+  HRS30:
+    V0: [0, A hardware service request for channel 30 is not present]
+    V1: [1, A hardware service request for for channel 30 is present]
+  HRS31:
+    V0: [0, A hardware service request for channel 31 is not present]
+    V1: [1, A hardware service request for channel 31 is present]
+EARS:
+  EDREQ_0:
+    V0: [0, Disable asynchronous DMA request for channel 0.]
+    V1: [1, Enable asynchronous DMA request for channel 0.]
+  EDREQ_1:
+    V0: [0, Disable asynchronous DMA request for channel 1]
+    V1: [1, Enable asynchronous DMA request for channel 1.]
+  EDREQ_2:
+    V0: [0, Disable asynchronous DMA request for channel 2.]
+    V1: [1, Enable asynchronous DMA request for channel 2.]
+  EDREQ_3:
+    V0: [0, Disable asynchronous DMA request for channel 3.]
+    V1: [1, Enable asynchronous DMA request for channel 3.]
+  EDREQ_4:
+    V0: [0, Disable asynchronous DMA request for channel 4.]
+    V1: [1, Enable asynchronous DMA request for channel 4.]
+  EDREQ_5:
+    V0: [0, Disable asynchronous DMA request for channel 5.]
+    V1: [1, Enable asynchronous DMA request for channel 5.]
+  EDREQ_6:
+    V0: [0, Disable asynchronous DMA request for channel 6.]
+    V1: [1, Enable asynchronous DMA request for channel 6.]
+  EDREQ_7:
+    V0: [0, Disable asynchronous DMA request for channel 7.]
+    V1: [1, Enable asynchronous DMA request for channel 7.]
+  EDREQ_8:
+    V0: [0, Disable asynchronous DMA request for channel 8.]
+    V1: [1, Enable asynchronous DMA request for channel 8.]
+  EDREQ_9:
+    V0: [0, Disable asynchronous DMA request for channel 9.]
+    V1: [1, Enable asynchronous DMA request for channel 9.]
+  EDREQ_10:
+    V0: [0, Disable asynchronous DMA request for channel 10.]
+    V1: [1, Enable asynchronous DMA request for channel 10.]
+  EDREQ_11:
+    V0: [0, Disable asynchronous DMA request for channel 11.]
+    V1: [1, Enable asynchronous DMA request for channel 11.]
+  EDREQ_12:
+    V0: [0, Disable asynchronous DMA request for channel 12.]
+    V1: [1, Enable asynchronous DMA request for channel 12.]
+  EDREQ_13:
+    V0: [0, Disable asynchronous DMA request for channel 13.]
+    V1: [1, Enable asynchronous DMA request for channel 13.]
+  EDREQ_14:
+    V0: [0, Disable asynchronous DMA request for channel 14.]
+    V1: [1, Enable asynchronous DMA request for channel 14.]
+  EDREQ_15:
+    V0: [0, Disable asynchronous DMA request for channel 15.]
+    V1: [1, Enable asynchronous DMA request for channel 15.]
+  EDREQ_16:
+    V0: [0, Disable asynchronous DMA request for channel 16]
+    V1: [1, Enable asynchronous DMA request for channel 16]
+  EDREQ_17:
+    V0: [0, Disable asynchronous DMA request for channel 17]
+    V1: [1, Enable asynchronous DMA request for channel 17]
+  EDREQ_18:
+    V0: [0, Disable asynchronous DMA request for channel 18]
+    V1: [1, Enable asynchronous DMA request for channel 18]
+  EDREQ_19:
+    V0: [0, Disable asynchronous DMA request for channel 19]
+    V1: [1, Enable asynchronous DMA request for channel 19]
+  EDREQ_20:
+    V0: [0, Disable asynchronous DMA request for channel 20]
+    V1: [1, Enable asynchronous DMA request for channel 20]
+  EDREQ_21:
+    V0: [0, Disable asynchronous DMA request for channel 21]
+    V1: [1, Enable asynchronous DMA request for channel 21]
+  EDREQ_22:
+    V0: [0, Disable asynchronous DMA request for channel 22]
+    V1: [1, Enable asynchronous DMA request for channel 22]
+  EDREQ_23:
+    V0: [0, Disable asynchronous DMA request for channel 23]
+    V1: [1, Enable asynchronous DMA request for channel 23]
+  EDREQ_24:
+    V0: [0, Disable asynchronous DMA request for channel 24]
+    V1: [1, Enable asynchronous DMA request for channel 24]
+  EDREQ_25:
+    V0: [0, Disable asynchronous DMA request for channel 25]
+    V1: [1, Enable asynchronous DMA request for channel 25]
+  EDREQ_26:
+    V0: [0, Disable asynchronous DMA request for channel 26]
+    V1: [1, Enable asynchronous DMA request for channel 26]
+  EDREQ_27:
+    V0: [0, Disable asynchronous DMA request for channel 27]
+    V1: [1, Enable asynchronous DMA request for channel 27]
+  EDREQ_28:
+    V0: [0, Disable asynchronous DMA request for channel 28]
+    V1: [1, Enable asynchronous DMA request for channel 28]
+  EDREQ_29:
+    V0: [0, Disable asynchronous DMA request for channel 29]
+    V1: [1, Enable asynchronous DMA request for channel 29]
+  EDREQ_30:
+    V0: [0, Disable asynchronous DMA request for channel 30]
+    V1: [1, Enable asynchronous DMA request for channel 30]
+  EDREQ_31:
+    V0: [0, Disable asynchronous DMA request for channel 31]
+    V1: [1, Enable asynchronous DMA request for channel 31]
+DCHPRI%s:
+  DPA:
+    V0: [0, Channel n can suspend a lower priority channel.]
+    V1: [1, "Channel n cannot suspend any channel, regardless of channel priority."]
+  ECP:
+    V0: [0, "Channel n cannot be suspended by a higher priority channel's service request."]
+    V1: [1, Channel n can be temporarily suspended by the service request of a higher priority channel.]
+TCD%s_ATTR:
+  SSIZE:
+    V000: [0, "8-bit"]
+    V001: [1, "16-bit"]
+    V010: [2, "32-bit"]
+    V100: [4, "16-byte burst"]
+    V101: [5, "32-byte burst"]
+  SMOD:
+    V0: [0, Source address modulo feature is disabled]
+"TCD%s_NBYTES_MLOFFNO,TCD%s_NBYTES_MLOFFYES":
+  DMLOE:
+    V0: [0, The minor loop offset is not applied to the DADDR]
+    V1: [1, The minor loop offset is applied to the DADDR]
+  SMLOE:
+    V0: [0, The minor loop offset is not applied to the SADDR]
+    V1: [1, The minor loop offset is applied to the SADDR]
+"TCD%s_CITER_ELINKNO,TCD%s_CITER_ELINKYES,TCD%s_BITER_ELINKNO,TCD%s_BITER_ELINKYES":
+  ELINK:
+    V0: [0, The channel-to-channel linking is disabled]
+    V1: [1, The channel-to-channel linking is enabled]
+TCD%s_CSR:
+  START:
+    V0: [0, The channel is not explicitly started.]
+    V1: [1, The channel is explicitly started via a software initiated service request.]
+  INTMAJOR:
+    V0: [0, The end-of-major loop interrupt is disabled.]
+    V1: [1, The end-of-major loop interrupt is enabled.]
+  INTHALF:
+    V0: [0, The half-point interrupt is disabled.]
+    V1: [1, The half-point interrupt is enabled.]
+  DREQ:
+    V0: [0, "The channel's ERQ bit is not affected."]
+    V1: [1, "The channel's ERQ bit is cleared when the major loop is complete."]
+  ESG:
+    V0: [0, "The current channel's TCD is normal format."]
+    V1: [1, "The current channel's TCD specifies a scatter gather format. The DLASTSGA field provides a memory pointer to the next TCD to be loaded into this channel after the major loop completes its execution."]
+  MAJORELINK:
+    V0: [0, The channel-to-channel linking is disabled.]
+    V1: [1, The channel-to-channel linking is enabled.]
+  BWC:
+    V00: [0, No eDMA engine stalls]
+    V10: [2, eDMA engine stalls for 4 cycles after each R/W.]
+    V11: [3, eDMA engine stalls for 8 cycles after each R/W.]

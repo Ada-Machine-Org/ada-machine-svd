@@ -1,0 +1,55 @@
+# SPDX-License-Identifier: BSD-3-Clause
+# Made by tools/import_svd.py. Do not edit: corrections go into patches/.
+_add:
+  SC:
+    description: Status and Control
+    addressOffset: 0x0
+    resetValue: 0x0
+    resetMask: 0xffffffff
+    fields:
+      PS: {description: Prescale Factor Selection, bitOffset: 0, bitWidth: 3, access: read-write}
+      CMOD: {description: Clock Mode Selection, bitOffset: 3, bitWidth: 2, access: read-write}
+      CPWMS: {description: Center-Aligned PWM Select, bitOffset: 5, bitWidth: 1, access: read-write}
+      TOIE: {description: Timer Overflow Interrupt Enable, bitOffset: 6, bitWidth: 1, access: read-write}
+      TOF: {description: Timer Overflow Flag, bitOffset: 7, bitWidth: 1, access: read-write}
+      DMA: {description: DMA Enable, bitOffset: 8, bitWidth: 1, access: read-write}
+  CNT:
+    description: Counter
+    addressOffset: 0x4
+    resetValue: 0x0
+    resetMask: 0xffffffff
+    fields:
+      COUNT: {description: Counter value, bitOffset: 0, bitWidth: 16, access: read-write}
+  MOD:
+    description: Modulo
+    addressOffset: 0x8
+    resetValue: 0xffff
+    resetMask: 0xffffffff
+    fields:
+      MOD: {description: Modulo value, bitOffset: 0, bitWidth: 16, access: read-write}
+SC:
+  PS:
+    V000: [0, Divide by 1]
+    V001: [1, Divide by 2]
+    V010: [2, Divide by 4]
+    V011: [3, Divide by 8]
+    V100: [4, Divide by 16]
+    V101: [5, Divide by 32]
+    V110: [6, Divide by 64]
+    V111: [7, Divide by 128]
+  CMOD:
+    V00: [0, TPM counter is disabled]
+    V01: [1, TPM counter increments on every TPM counter clock]
+    V10: [2, TPM counter increments on rising edge of TPM_EXTCLK synchronized to the TPM counter clock]
+  CPWMS:
+    V0: [0, TPM counter operates in up counting mode.]
+    V1: [1, TPM counter operates in up-down counting mode.]
+  TOIE:
+    V0: [0, Disable TOF interrupts. Use software polling or DMA request.]
+    V1: [1, Enable TOF interrupts. An interrupt is generated when TOF equals one.]
+  TOF:
+    V0: [0, TPM counter has not overflowed.]
+    V1: [1, TPM counter has overflowed.]
+  DMA:
+    V0: [0, Disables DMA transfers.]
+    V1: [1, Enables DMA transfers.]

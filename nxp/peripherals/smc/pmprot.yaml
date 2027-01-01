@@ -1,0 +1,23 @@
+# SPDX-License-Identifier: BSD-3-Clause
+# Made by tools/import_svd.py. Do not edit: corrections go into patches/.
+_add:
+  PMPROT:
+    description: Power Mode Protection register
+    addressOffset: 0x0
+    size: 8
+    resetValue: 0x0
+    resetMask: 0xff
+    fields:
+      AVLLS: {description: Allow Very-Low-Leakage Stop Mode, bitOffset: 1, bitWidth: 1, access: read-write}
+      ALLS: {description: Allow Low-Leakage Stop Mode, bitOffset: 3, bitWidth: 1, access: read-write}
+      AVLP: {description: Allow Very-Low-Power Modes, bitOffset: 5, bitWidth: 1, access: read-write}
+PMPROT:
+  AVLLS:
+    V0: [0, Any VLLSx mode is not allowed]
+    V1: [1, Any VLLSx mode is allowed]
+  ALLS:
+    V0: [0, LLS is not allowed]
+    V1: [1, LLS is allowed]
+  AVLP:
+    V0: [0, "VLPR, VLPW, and VLPS are not allowed."]
+    V1: [1, "VLPR, VLPW, and VLPS are allowed."]

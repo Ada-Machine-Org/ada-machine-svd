@@ -1,0 +1,93 @@
+# SPDX-License-Identifier: BSD-3-Clause
+# Made by tools/import_svd.py. Do not edit: corrections go into patches/.
+_add:
+  ADDINFO:
+    description: Peripheral Additional Info register
+    addressOffset: 0xc
+    size: 8
+    access: read-only
+    resetValue: 0x1
+    resetMask: 0xff
+    fields:
+      IEHOST: {description: This bit is set if host mode is enabled., bitOffset: 0, bitWidth: 1, access: read-only}
+  OTGSTAT:
+    description: OTG Status register
+    addressOffset: 0x18
+    size: 8
+    resetValue: 0x0
+    resetMask: 0xff
+    fields:
+      AVBUSVLD: {description: A VBUS Valid, bitOffset: 0, bitWidth: 1, access: read-write}
+      BSESSEND: {description: B Session End, bitOffset: 2, bitWidth: 1, access: read-write}
+      SESS_VLD: {description: Session Valid, bitOffset: 3, bitWidth: 1, access: read-write}
+      LINESTATESTABLE: {description: Indicates that the internal signals that control the LINE_STATE_CHG field of OTGISTAT are stable for at least 1 ms, bitOffset: 5, bitWidth: 1, access: read-write}
+      ONEMSECEN: {description: "This bit is reserved for the 1ms count, but it is not useful to software.", bitOffset: 6, bitWidth: 1, access: read-write}
+      ID: {description: Indicates the current state of the ID pin on the USB connector, bitOffset: 7, bitWidth: 1, access: read-write}
+  ISTAT:
+    description: Interrupt Status register
+    addressOffset: 0x80
+    size: 8
+    resetValue: 0x0
+    resetMask: 0xff
+    fields:
+      USBRST: {description: This bit is set when the USB Module has decoded a valid USB reset, bitOffset: 0, bitWidth: 1, access: read-write}
+      ERROR: {description: This bit is set when any of the error conditions within Error Interrupt Status (ERRSTAT) register occur, bitOffset: 1, bitWidth: 1, access: read-write}
+      SOFTOK: {description: This bit is set when the USB Module receives a Start Of Frame (SOF) token, bitOffset: 2, bitWidth: 1, access: read-write}
+      TOKDNE: {description: This bit is set when the current token being processed has completed, bitOffset: 3, bitWidth: 1, access: read-write}
+      SLEEP: {description: This bit is set when the USB Module detects a constant idle on the USB bus for 3 ms, bitOffset: 4, bitWidth: 1, access: read-write}
+      RESUME: {description: This bit is set when a K-state is observed on the DP/DM signals for 2, bitOffset: 5, bitWidth: 1, access: read-write}
+      ATTACH: {description: Attach Interrupt, bitOffset: 6, bitWidth: 1, access: read-write}
+      STALL: {description: Stall Interrupt, bitOffset: 7, bitWidth: 1, access: read-write}
+  ENDPT%s:
+    dim: 16
+    dimIncrement: 0x4
+    dimIndex: "0-15"
+    description: Endpoint Control register
+    addressOffset: 0xc0
+    size: 8
+    resetValue: 0x0
+    resetMask: 0xff
+    fields:
+      EPHSHK: {description: When set this bit enables an endpoint to perform handshaking during a transaction to this endpoint, bitOffset: 0, bitWidth: 1, access: read-write}
+      EPSTALL: {description: When set this bit indicates that the endpoint is called, bitOffset: 1, bitWidth: 1, access: read-write}
+      EPTXEN: {description: "This bit, when set, enables the endpoint for TX transfers. See", bitOffset: 2, bitWidth: 1, access: read-write}
+      EPRXEN: {description: "This bit, when set, enables the endpoint for RX transfers. See", bitOffset: 3, bitWidth: 1, access: read-write}
+      EPCTLDIS: {description: "This bit, when set, disables control (SETUP) transfers", bitOffset: 4, bitWidth: 1, access: read-write}
+      RETRYDIS: {description: This is a Host mode only bit and is present in the control register for endpoint 0 (ENDPT0) only, bitOffset: 6, bitWidth: 1, access: read-write}
+      HOSTWOHUB: {description: Host without a hub This is a Host mode only field and is present in the control register for endpoint 0 (ENDPT0) only, bitOffset: 7, bitWidth: 1, access: read-write}
+  CLK_RECOVER_INT_EN:
+    description: Clock recovery combined interrupt enable
+    addressOffset: 0x154
+    size: 8
+    resetValue: 0x10
+    resetMask: 0xff
+    fields:
+      OVF_ERROR_EN: {description: Determines whether OVF_ERROR condition signal is used in generation of USB_CLK_RECOVERY_INT., bitOffset: 4, bitWidth: 1, access: read-write}
+OTGSTAT:
+  AVBUSVLD:
+    V0: [0, The VBUS voltage is below the A VBUS Valid threshold.]
+    V1: [1, The VBUS voltage is above the A VBUS Valid threshold.]
+  BSESSEND:
+    V0: [0, The VBUS voltage is above the B session end threshold.]
+    V1: [1, The VBUS voltage is below the B session end threshold.]
+  SESS_VLD:
+    V0: [0, The VBUS voltage is below the B session valid threshold]
+    V1: [1, The VBUS voltage is above the B session valid threshold.]
+  LINESTATESTABLE:
+    V0: [0, The LINE_STAT_CHG bit is not yet stable.]
+    V1: [1, The LINE_STAT_CHG bit has been debounced and is stable.]
+  ID:
+    V0: [0, Indicates a Type A cable is plugged into the USB connector.]
+    V1: [1, Indicates no cable is attached or a Type B cable is plugged into the USB connector.]
+ISTAT:
+  ATTACH:
+    V0: [0, No Attach is detected since the last time the ATTACH bit was cleared.]
+    V1: [1, A peripheral is now present and must be configured (a stable non-SE0 state is detected for more than 2.5 us).]
+ENDPT%s:
+  HOSTWOHUB:
+    V0: [0, Low-speed device connected to Host through a hub. PRE_PID will be generated as required.]
+    V1: [1, "Low-speed device directly connected. No hub, or no low-speed device attached."]
+CLK_RECOVER_INT_EN:
+  OVF_ERROR_EN:
+    V0: [0, The interrupt will be masked]
+    V1: [1, The interrupt will be enabled (default)]

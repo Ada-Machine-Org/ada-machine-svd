@@ -1,0 +1,36 @@
+# SPDX-License-Identifier: BSD-3-Clause
+# Made by tools/import_svd.py. Do not edit: corrections go into patches/.
+_add:
+  CFG1:
+    description: ADC Configuration Register 1
+    addressOffset: 0x8
+    resetValue: 0x0
+    resetMask: 0xffffffff
+    fields:
+      ADICLK: {description: Input Clock Select, bitOffset: 0, bitWidth: 2, access: read-write}
+      MODE: {description: Conversion mode selection, bitOffset: 2, bitWidth: 2, access: read-write}
+      ADLSMP: {description: Sample Time Configuration, bitOffset: 4, bitWidth: 1, access: read-write}
+      ADIV: {description: Clock Divide Select, bitOffset: 5, bitWidth: 2, access: read-write}
+      ADLPC: {description: Low-Power Configuration, bitOffset: 7, bitWidth: 1, access: read-write}
+CFG1:
+  ADICLK:
+    V00: [0, Bus clock]
+    V01: [1, Bus clock divided by 2(BUSCLK/2)]
+    V10: [2, Alternate clock (ALTCLK)]
+    V11: [3, Asynchronous clock (ADACK)]
+  MODE:
+    V00: [0, "When DIFF=0:It is single-ended 8-bit conversion; when DIFF=1, it is differential 9-bit conversion with 2's complement output."]
+    V01: [1, "When DIFF=0:It is single-ended 12-bit conversion ; when DIFF=1, it is differential 13-bit conversion with 2's complement output."]
+    V10: [2, "When DIFF=0:It is single-ended 10-bit conversion. ; when DIFF=1, it is differential 11-bit conversion with 2's complement output"]
+    V11: [3, "When DIFF=0:It is single-ended 16-bit conversion..; when DIFF=1, it is differential 16-bit conversion with 2's complement output"]
+  ADLSMP:
+    V0: [0, Short sample time.]
+    V1: [1, Long sample time.]
+  ADIV:
+    V00: [0, The divide ratio is 1 and the clock rate is input clock.]
+    V01: [1, The divide ratio is 2 and the clock rate is (input clock)/2.]
+    V10: [2, The divide ratio is 4 and the clock rate is (input clock)/4.]
+    V11: [3, The divide ratio is 8 and the clock rate is (input clock)/8.]
+  ADLPC:
+    V0: [0, Normal power configuration.]
+    V1: [1, Low-power configuration. The power is reduced at the expense of maximum clock speed.]

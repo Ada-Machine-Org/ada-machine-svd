@@ -1,0 +1,72 @@
+# SPDX-License-Identifier: BSD-3-Clause
+# source: zephyrproject-rtos hal_nxp 988839a, mcux/mcux-sdk-ng/drivers: EDMA_ClearChannelStatusFlags has
+#   CINT and CERR, which clear a bit of INT and ERR; the SVD of NXP for the i.MX RT has the same registers,
+#   with oneToClear. DSPI_ClearStatusFlags and WDOG_ClearStatusFlags write 1, UART_ClearStatusFlags also
+#   (the flags of S1 go away when S1 and then D are read). FLEXCAN_ClearStatusFlags and
+#   FLEXCAN_ClearMbStatusFlags write 1. FTM_ClearStatusFlags: "by writing a 0 to the bit while it is set";
+#   that CHF is the flag of STATUS is general knowledge. PDB_ClearStatusFlags and
+#   PDB_ClearADCPreTriggerStatusFlags write 0. fsl_smartcard_uart.c writes 1 to the flags of IS7816.
+#   SAI_TxClearStatusFlags writes 1. The SVDs have none of this.
+# status: unverified
+# owner: Ada-Machine-Org
+# devices: mk20d7 mk6*
+"CAN?":
+  ESR1:
+    _modify:
+      "WAKINT,ERRINT,BOFFINT,RWRNINT,TWRNINT": {modifiedWriteValues: oneToClear}
+  IFLAG1:
+    _modify:
+      "*": {modifiedWriteValues: oneToClear}
+DMA:
+  INT:
+    _modify:
+      "*": {modifiedWriteValues: oneToClear}
+  ERR:
+    _modify:
+      "*": {modifiedWriteValues: oneToClear}
+"FTM?":
+  SC:
+    _modify:
+      TOF: {modifiedWriteValues: zeroToClear}
+  "C%sSC":
+    _modify:
+      CHF: {modifiedWriteValues: zeroToClear}
+  STATUS:
+    _modify:
+      "*": {modifiedWriteValues: zeroToClear}
+  FMS:
+    _modify:
+      "FAULTF*": {modifiedWriteValues: zeroToClear}
+  EXTTRIG:
+    _modify:
+      TRIGF: {modifiedWriteValues: zeroToClear}
+I2S0:
+  ?CSR:
+    _modify:
+      "FEF,SEF,WSF": {modifiedWriteValues: oneToClear}
+PDB0:
+  SC:
+    _modify:
+      PDBIF: {modifiedWriteValues: zeroToClear}
+  "CH%sS":
+    _modify:
+      "*": {modifiedWriteValues: zeroToClear}
+"SPI?":
+  SR:
+    _modify:
+      "RFDF,RFOF,TFFF,TFUF,EOQF,TCF": {modifiedWriteValues: oneToClear}
+"UART?":
+  S2:
+    _modify:
+      "RXEDGIF,LBKDIF": {modifiedWriteValues: oneToClear}
+  SFIFO:
+    _modify:
+      "RXUF,TXOF": {modifiedWriteValues: oneToClear}
+UART0:
+  IS7816:
+    _modify:
+      "*": {modifiedWriteValues: oneToClear}
+WDOG:
+  STCTRLL:
+    _modify:
+      INTFLG: {modifiedWriteValues: oneToClear}

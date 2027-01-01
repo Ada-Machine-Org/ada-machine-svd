@@ -1,0 +1,96 @@
+# SPDX-License-Identifier: BSD-3-Clause
+# source: zephyrproject-rtos hal_nxp 988839a, mcux/mcux-sdk-ng/drivers: LPUART_ReadByte, LPSPI_ReadData,
+#   LPI2C_MasterReceive, LPI2C_SlaveReceive, SAI_ReadData, SPDIF_ReadLeftData, SPDIF_ReadRightData and
+#   USDHC_ReadData take an entry from a FIFO. FLEXCAN_ReadRxMb: "Read CS field of Rx Message Buffer to lock
+#   Message Buffer", "Read free-running timer to unlock Rx Message Buffer". fsl_flexcan.h: reading ESR1
+#   clears the error bits, and the SVD says "since last read of this register". fsl_enc.h: "When any of the
+#   counter registers is read, the contents of each counter register is written to the corresponding hold
+#   register". fsl_trng.c: "once ENT15 is read, the entropy value will be cleared"; ENT is one array, so all
+#   have it. PIT_GetLifetimeTimerCount: "LTMR64H should be read before LTMR64L"; that reading it latches the
+#   low half is general knowledge. So are these: reading R of the ADC clears COCO, SHIFTBUF the flag of the
+#   shifter, SRU and SRQ their flags in SIS; reading CNTR copies the counters into HOLD; reading RFIFO and
+#   STATFIFO takes an entry. The SVD has no readAction.
+# status: unverified
+# owner: Ada-Machine-Org
+# devices: mimxrt1062
+ADC1:
+  "R%s":
+    _modify:
+      CDATA: {readAction: modifyExternal}
+CAN1:
+  TIMER:
+    _modify:
+      TIMER: {readAction: modifyExternal}
+  ESR1:
+    _modify:
+      "STFERR,FRMERR,CRCERR,ACKERR,BIT0ERR,BIT1ERR": {readAction: clear}
+CAN3:
+  TIMER:
+    _modify:
+      TIMER: {readAction: modifyExternal}
+  ESR1:
+    _modify:
+      "STFERR,FRMERR,CRCERR,ACKERR,BIT0ERR,BIT1ERR,*ERR_FAST": {readAction: clear}
+  "CS%s":
+    _modify:
+      "*": {readAction: modifyExternal}
+  "MB%s_*B_CS*":
+    _modify:
+      "*": {readAction: modifyExternal}
+CSI:
+  RFIFO:
+    _modify:
+      IMAGE: {readAction: modifyExternal}
+  STATFIFO:
+    _modify:
+      STAT: {readAction: modifyExternal}
+ENC1:
+  "POSD,REV,UPOS,LPOS":
+    _modify:
+      "*": {readAction: modifyExternal}
+"FLEXIO[12]":
+  "SHIFTBUF*":
+    _modify:
+      "*": {readAction: modifyExternal}
+LPI2C1:
+  MRDR:
+    _modify:
+      "*": {readAction: modifyExternal}
+  SRDR:
+    _modify:
+      "*": {readAction: modifyExternal}
+LPSPI1:
+  RDR:
+    _modify:
+      "*": {readAction: modifyExternal}
+LPUART1:
+  DATA:
+    _modify:
+      "*": {readAction: modifyExternal}
+PIT:
+  LTMR64H:
+    _modify:
+      LTH: {readAction: modifyExternal}
+"SAI[12]":
+  "RDR*":
+    _modify:
+      "*": {readAction: modifyExternal}
+SPDIF:
+  "SR[LR]":
+    _modify:
+      "*": {readAction: modifyExternal}
+  "SR[UQ]":
+    _modify:
+      "*": {readAction: modifyExternal}
+TMR1:
+  "CNTR*":
+    _modify:
+      COUNTER: {readAction: modifyExternal}
+TRNG:
+  "ENT[[]%s]":
+    _modify:
+      ENT: {readAction: modifyExternal}
+USDHC1:
+  DATA_BUFF_ACC_PORT:
+    _modify:
+      "*": {readAction: modifyExternal}

@@ -1,0 +1,26 @@
+# SPDX-License-Identifier: BSD-3-Clause
+# Made by tools/import_svd.py. Do not edit: corrections go into patches/.
+_add:
+  SR:
+    description: RTC Status Register
+    addressOffset: 0x14
+    resetValue: 0x1
+    resetMask: 0xffffffff
+    fields:
+      TIF: {description: Time Invalid Flag, bitOffset: 0, bitWidth: 1, access: read-only}
+      TOF: {description: Time Overflow Flag, bitOffset: 1, bitWidth: 1, access: read-only}
+      TAF: {description: Time Alarm Flag, bitOffset: 2, bitWidth: 1, access: read-only}
+      TCE: {description: Time Counter Enable, bitOffset: 4, bitWidth: 1, access: read-write}
+SR:
+  TIF:
+    V0: [0, Time is valid.]
+    V1: [1, Time is invalid and time counter is read as zero.]
+  TOF:
+    V0: [0, Time overflow has not occurred.]
+    V1: [1, Time overflow has occurred and time counter is read as zero.]
+  TAF:
+    V0: [0, Time alarm has not occurred.]
+    V1: [1, Time alarm has occurred.]
+  TCE:
+    V0: [0, Time counter is disabled.]
+    V1: [1, Time counter is enabled.]

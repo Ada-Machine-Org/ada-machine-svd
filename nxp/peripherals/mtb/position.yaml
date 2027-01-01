@@ -1,0 +1,138 @@
+# SPDX-License-Identifier: BSD-3-Clause
+# Made by tools/import_svd.py. Do not edit: corrections go into patches/.
+_add:
+  POSITION:
+    description: MTB Position Register
+    addressOffset: 0x0
+    resetValue: 0x0
+    resetMask: 0x3
+    fields:
+      WRAP: {description: "This field is set to 1 automatically when the POINTER value wraps as determined by the MTB_MASTER[MASK] field in the MASTER Trace Control Register", bitOffset: 2, bitWidth: 1, access: read-write}
+      POINTER: {description: "Trace Packet Address Pointer[28:0]", bitOffset: 3, bitWidth: 29, access: read-write}
+  MASTER:
+    description: MTB Master Register
+    addressOffset: 0x4
+    resetValue: 0x80
+    resetMask: 0xffffffe0
+    fields:
+      MASK: {description: Mask, bitOffset: 0, bitWidth: 5, access: read-write}
+      TSTARTEN: {description: Trace Start Input Enable, bitOffset: 5, bitWidth: 1, access: read-write}
+      TSTOPEN: {description: Trace Stop Input Enable, bitOffset: 6, bitWidth: 1, access: read-write}
+      SFRWPRIV: {description: Special Function Register Write Privilege, bitOffset: 7, bitWidth: 1, access: read-write}
+      RAMPRIV: {description: RAM Privilege, bitOffset: 8, bitWidth: 1, access: read-write}
+      HALTREQ: {description: Halt Request, bitOffset: 9, bitWidth: 1, access: read-write}
+      EN: {description: Main Trace Enable, bitOffset: 31, bitWidth: 1, access: read-write}
+  FLOW:
+    description: MTB Flow Register
+    addressOffset: 0x8
+    resetValue: 0x0
+    resetMask: 0x4
+    fields:
+      AUTOSTOP: {description: "If this field is 1 and WATERMARK is equal to MTB_POSITION[POINTER], then MTB_MASTER[EN] is automatically set to 0", bitOffset: 0, bitWidth: 1, access: read-write}
+      AUTOHALT: {description: "If this field is 1 and WATERMARK is equal to MTB_POSITION[POINTER], then MTB_MASTER[HALTREQ] is automatically set to 1", bitOffset: 1, bitWidth: 1, access: read-write}
+      WATERMARK: {description: "WATERMARK[28:0]", bitOffset: 3, bitWidth: 29, access: read-write}
+  BASE:
+    description: MTB Base Register
+    addressOffset: 0xc
+    access: read-only
+    resetValue: 0x0
+    resetMask: 0x0
+    fields:
+      BASEADDR: {description: "This value is defined with a hardwired signal and the expression: 0x2000_0000 - (RAM_Size/4)", bitOffset: 0, bitWidth: 32, access: read-only}
+  MODECTRL:
+    description: Integration Mode Control Register
+    addressOffset: 0xf00
+    access: read-only
+    resetValue: 0x0
+    resetMask: 0xffffffff
+    fields:
+      MODECTRL: {description: Hardwired to 0x0000_0000, bitOffset: 0, bitWidth: 32, access: read-only}
+  TAGSET:
+    description: Claim TAG Set Register
+    addressOffset: 0xfa0
+    access: read-only
+    resetValue: 0x0
+    resetMask: 0xffffffff
+    fields:
+      TAGSET: {description: Hardwired to 0x0000_0000, bitOffset: 0, bitWidth: 32, access: read-only}
+  TAGCLEAR:
+    description: Claim TAG Clear Register
+    addressOffset: 0xfa4
+    access: read-only
+    resetValue: 0x0
+    resetMask: 0xffffffff
+    fields:
+      TAGCLEAR: {description: Hardwired to 0x0000_0000, bitOffset: 0, bitWidth: 32, access: read-only}
+  LOCKACCESS:
+    description: Lock Access Register
+    addressOffset: 0xfb0
+    access: read-only
+    resetValue: 0x0
+    resetMask: 0xffffffff
+    fields:
+      LOCKACCESS: {description: Hardwired to 0x0000_0000, bitOffset: 0, bitWidth: 32, access: read-only}
+  LOCKSTAT:
+    description: Lock Status Register
+    addressOffset: 0xfb4
+    access: read-only
+    resetValue: 0x0
+    resetMask: 0xffffffff
+    fields:
+      LOCKSTAT: {description: Hardwired to 0x0000_0000, bitOffset: 0, bitWidth: 32, access: read-only}
+  AUTHSTAT:
+    description: Authentication Status Register
+    addressOffset: 0xfb8
+    access: read-only
+    resetValue: 0x0
+    resetMask: 0xffffffff
+    fields:
+      BIT0: {description: Connected to DBGEN., bitOffset: 0, bitWidth: 1, access: read-only}
+      BIT1: {description: Hardwired to 1., bitOffset: 1, bitWidth: 1, access: read-only}
+      BIT2: {description: Connected to NIDEN or DBGEN signal., bitOffset: 2, bitWidth: 1, access: read-only}
+      BIT3: {description: Hardwired to 1., bitOffset: 3, bitWidth: 1, access: read-only}
+  DEVICEARCH:
+    description: Device Architecture Register
+    addressOffset: 0xfbc
+    access: read-only
+    resetValue: 0x47700a31
+    resetMask: 0xffffffff
+    fields:
+      DEVICEARCH: {description: Hardwired to 0x4770_0A31., bitOffset: 0, bitWidth: 32, access: read-only}
+  DEVICECFG:
+    description: Device Configuration Register
+    addressOffset: 0xfc8
+    access: read-only
+    resetValue: 0x0
+    resetMask: 0xffffffff
+    fields:
+      DEVICECFG: {description: Hardwired to 0x0000_0000., bitOffset: 0, bitWidth: 32, access: read-only}
+  DEVICETYPID:
+    description: Device Type Identifier Register
+    addressOffset: 0xfcc
+    access: read-only
+    resetValue: 0x31
+    resetMask: 0xffffffff
+    fields:
+      DEVICETYPID: {description: Hardwired to 0x0000_0031., bitOffset: 0, bitWidth: 32, access: read-only}
+  PERIPHID%s:
+    dim: 8
+    dimIncrement: 0x4
+    dimIndex: "4,5,6,7,0,1,2,3"
+    description: Peripheral ID Register
+    addressOffset: 0xfd0
+    access: read-only
+    resetValue: 0x0
+    resetMask: 0x0
+    fields:
+      PERIPHID: {description: "Peripheral ID4 is hardwired to 0x0000_0004; ID0 to 0x0000_0032; ID1 to 0x0000_00B9; ID2 to 0x0000_000B; and all the others to 0x0000_0000", bitOffset: 0, bitWidth: 32, access: read-only}
+  COMPID%s:
+    dim: 4
+    dimIncrement: 0x4
+    dimIndex: "0-3"
+    description: Component ID Register
+    addressOffset: 0xff0
+    access: read-only
+    resetValue: 0x0
+    resetMask: 0x0
+    fields:
+      COMPID: {description: Component ID, bitOffset: 0, bitWidth: 32, access: read-only}

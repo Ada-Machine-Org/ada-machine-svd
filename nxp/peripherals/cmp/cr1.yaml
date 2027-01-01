@@ -1,0 +1,43 @@
+# SPDX-License-Identifier: BSD-3-Clause
+# Made by tools/import_svd.py. Do not edit: corrections go into patches/.
+_add:
+  CR1:
+    description: CMP Control Register 1
+    addressOffset: 0x1
+    size: 8
+    resetValue: 0x0
+    resetMask: 0xff
+    fields:
+      EN: {description: Comparator Module Enable, bitOffset: 0, bitWidth: 1, access: read-write}
+      OPE: {description: Comparator Output Pin Enable, bitOffset: 1, bitWidth: 1, access: read-write}
+      COS: {description: Comparator Output Select, bitOffset: 2, bitWidth: 1, access: read-write}
+      INV: {description: Comparator INVERT, bitOffset: 3, bitWidth: 1, access: read-write}
+      PMODE: {description: Power Mode Select, bitOffset: 4, bitWidth: 1, access: read-write}
+      TRIGM: {description: Trigger Mode Enable, bitOffset: 5, bitWidth: 1, access: read-write}
+      WE: {description: Windowing Enable, bitOffset: 6, bitWidth: 1, access: read-write}
+      SE: {description: Sample Enable, bitOffset: 7, bitWidth: 1, access: read-write}
+CR1:
+  EN:
+    V0: [0, Analog Comparator is disabled.]
+    V1: [1, Analog Comparator is enabled.]
+  OPE:
+    V0: [0, "CMPO is not available on the associated CMPO output pin. If the comparator does not own the pin, this field has no effect."]
+    V1: [1, "CMPO is available on the associated CMPO output pin. The comparator output (CMPO) is driven out on the associated CMPO output pin if the comparator owns the pin. If the comparator does not own the field, this bit has no effect."]
+  COS:
+    V0: [0, Set the filtered comparator output (CMPO) to equal COUT.]
+    V1: [1, Set the unfiltered comparator output (CMPO) to equal COUTA.]
+  INV:
+    V0: [0, Does not invert the comparator output.]
+    V1: [1, Inverts the comparator output.]
+  PMODE:
+    V0: [0, "Low-Speed (LS) Comparison mode selected. In this mode, CMP has slower output propagation delay and lower current consumption."]
+    V1: [1, "High-Speed (HS) Comparison mode selected. In this mode, CMP has faster output propagation delay and higher current consumption."]
+  TRIGM:
+    V0: [0, Trigger mode is disabled.]
+    V1: [1, Trigger mode is enabled.]
+  WE:
+    V0: [0, Windowing mode is not selected.]
+    V1: [1, Windowing mode is selected.]
+  SE:
+    V0: [0, Sampling mode is not selected.]
+    V1: [1, Sampling mode is selected.]

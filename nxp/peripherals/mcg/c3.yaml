@@ -1,0 +1,47 @@
+# SPDX-License-Identifier: BSD-3-Clause
+# Made by tools/import_svd.py. Do not edit: corrections go into patches/.
+_add:
+  C3:
+    description: MCG Control 3 Register
+    addressOffset: 0x2
+    size: 8
+    resetValue: 0x0
+    resetMask: 0x0
+    fields:
+      SCTRIM: {description: Slow Internal Reference Clock Trim Setting, bitOffset: 0, bitWidth: 8, access: read-write}
+  C4:
+    description: MCG Control 4 Register
+    addressOffset: 0x3
+    size: 8
+    resetValue: 0x0
+    resetMask: 0xe0
+    fields:
+      SCFTRIM: {description: Slow Internal Reference Clock Fine Trim, bitOffset: 0, bitWidth: 1, access: read-write}
+      FCTRIM: {description: Fast Internal Reference Clock Trim Setting, bitOffset: 1, bitWidth: 4, access: read-write}
+      DRST_DRS: {description: DCO Range Select, bitOffset: 5, bitWidth: 2, access: read-write}
+      DMX32: {description: DCO Maximum Frequency with 32.768 kHz Reference, bitOffset: 7, bitWidth: 1, access: read-write}
+  ATCVH:
+    description: MCG Auto Trim Compare Value High Register
+    addressOffset: 0xa
+    size: 8
+    resetValue: 0x0
+    resetMask: 0xff
+    fields:
+      ATCVH: {description: ATM Compare Value High, bitOffset: 0, bitWidth: 8, access: read-write}
+  ATCVL:
+    description: MCG Auto Trim Compare Value Low Register
+    addressOffset: 0xb
+    size: 8
+    resetValue: 0x0
+    resetMask: 0xff
+    fields:
+      ATCVL: {description: ATM Compare Value Low, bitOffset: 0, bitWidth: 8, access: read-write}
+C4:
+  DRST_DRS:
+    V00: [0, "Encoding 0 - Low range (reset default)."]
+    V01: [1, "Encoding 1 - Mid range."]
+    V10: [2, "Encoding 2 - Mid-high range."]
+    V11: [3, "Encoding 3 - High range."]
+  DMX32:
+    V0: [0, "DCO has a default range of 25%."]
+    V1: [1, DCO is fine-tuned for maximum frequency with 32.768 kHz reference.]

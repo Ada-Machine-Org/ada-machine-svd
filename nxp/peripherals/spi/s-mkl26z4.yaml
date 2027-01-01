@@ -1,0 +1,103 @@
+# SPDX-License-Identifier: BSD-3-Clause
+# Made by tools/import_svd.py. Do not edit: corrections go into patches/.
+_add:
+  S:
+    description: SPI Status Register
+    addressOffset: 0x0
+    size: 8
+    resetValue: 0x20
+    resetMask: 0xff
+    fields:
+      RFIFOEF: {description: SPI read FIFO empty flag, bitOffset: 0, bitWidth: 1, access: read-only}
+      TXFULLF: {description: Transmit FIFO full flag, bitOffset: 1, bitWidth: 1, access: read-only}
+      TNEAREF: {description: Transmit FIFO nearly empty flag, bitOffset: 2, bitWidth: 1, access: read-only}
+      RNFULLF: {description: Receive FIFO nearly full flag, bitOffset: 3, bitWidth: 1, access: read-only}
+      MODF: {description: Master Mode Fault Flag, bitOffset: 4, bitWidth: 1, access: read-only}
+      SPTEF: {description: SPI Transmit Buffer Empty Flag (when FIFO is not supported or not enabled) or SPI transmit FIFO empty flag (when FIFO is supported and enabled), bitOffset: 5, bitWidth: 1, access: read-only}
+      SPMF: {description: SPI Match Flag, bitOffset: 6, bitWidth: 1, access: read-write}
+      SPRF: {description: SPI Read Buffer Full Flag (when FIFO is not supported or not enabled) or SPI read FIFO FULL flag (when FIFO is supported and enabled), bitOffset: 7, bitWidth: 1, access: read-only}
+  CI:
+    description: SPI clear interrupt register
+    addressOffset: 0xa
+    size: 8
+    resetValue: 0x0
+    resetMask: 0xff
+    fields:
+      SPRFCI: {description: Receive FIFO full flag clear interrupt, bitOffset: 0, bitWidth: 1, access: write-only}
+      SPTEFCI: {description: Transmit FIFO empty flag clear interrupt, bitOffset: 1, bitWidth: 1, access: write-only}
+      RNFULLFCI: {description: Receive FIFO nearly full flag clear interrupt, bitOffset: 2, bitWidth: 1, access: write-only}
+      TNEAREFCI: {description: Transmit FIFO nearly empty flag clear interrupt, bitOffset: 3, bitWidth: 1, access: write-only}
+      RXFOF: {description: Receive FIFO overflow flag, bitOffset: 4, bitWidth: 1, access: read-only}
+      TXFOF: {description: Transmit FIFO overflow flag, bitOffset: 5, bitWidth: 1, access: read-only}
+      RXFERR: {description: Receive FIFO error flag, bitOffset: 6, bitWidth: 1, access: read-only}
+      TXFERR: {description: Transmit FIFO error flag, bitOffset: 7, bitWidth: 1, access: read-only}
+  C3:
+    description: SPI control register 3
+    addressOffset: 0xb
+    size: 8
+    resetValue: 0x0
+    resetMask: 0xff
+    fields:
+      FIFOMODE: {description: FIFO mode enable, bitOffset: 0, bitWidth: 1, access: read-write}
+      RNFULLIEN: {description: Receive FIFO nearly full interrupt enable, bitOffset: 1, bitWidth: 1, access: read-write}
+      TNEARIEN: {description: Transmit FIFO nearly empty interrupt enable, bitOffset: 2, bitWidth: 1, access: read-write}
+      INTCLR: {description: Interrupt clearing mechanism select, bitOffset: 3, bitWidth: 1, access: read-write}
+      RNFULLF_MARK: {description: Receive FIFO nearly full watermark, bitOffset: 4, bitWidth: 1, access: read-write}
+      TNEAREF_MARK: {description: Transmit FIFO nearly empty watermark, bitOffset: 5, bitWidth: 1, access: read-write}
+S:
+  RFIFOEF:
+    V0: [0, "Read FIFO has data. Reads of the DH:DL registers in 16-bit mode or the DL register in 8-bit mode will empty the read FIFO."]
+    V1: [1, Read FIFO is empty.]
+  TXFULLF:
+    V0: [0, Transmit FIFO has less than 8 bytes]
+    V1: [1, Transmit FIFO has 8 bytes of data]
+  TNEAREF:
+    V0: [0, "Transmit FIFO has more than 16 bits (when C3[TNEAREF_MARK] is 0) or more than 32 bits (when C3[TNEAREF_MARK] is 1) remaining to transmit"]
+    V1: [1, "Transmit FIFO has an amount of data equal to or less than 16 bits (when C3[TNEAREF_MARK] is 0) or 32 bits (when C3[TNEAREF_MARK] is 1) remaining to transmit"]
+  RNFULLF:
+    V0: [0, "Receive FIFO has received less than 48 bits (when C3[RNFULLF_MARK] is 0) or less than 32 bits (when C3[RNFULLF_MARK] is 1)"]
+    V1: [1, "Receive FIFO has received data of an amount equal to or greater than 48 bits (when C3[RNFULLF_MARK] is 0) or 32 bits (when C3[RNFULLF_MARK] is 1)"]
+  MODF:
+    V0: [0, No mode fault error]
+    V1: [1, Mode fault error detected]
+  SPTEF:
+    V0: [0, SPI transmit buffer not empty (when FIFOMODE is not present or is 0) or SPI FIFO not empty (when FIFOMODE is 1)]
+    V1: [1, SPI transmit buffer empty (when FIFOMODE is not present or is 0) or SPI FIFO empty (when FIFOMODE is 1)]
+  SPMF:
+    V0: [0, "Value in the receive data buffer does not match the value in the MH:ML registers"]
+    V1: [1, "Value in the receive data buffer matches the value in the MH:ML registers"]
+  SPRF:
+    V0: [0, No data available in the receive data buffer (when FIFOMODE is not present or is 0) or Read FIFO is not full (when FIFOMODE is 1)]
+    V1: [1, Data available in the receive data buffer (when FIFOMODE is not present or is 0) or Read FIFO is full (when FIFOMODE is 1)]
+CI:
+  RXFOF:
+    V0: [0, Receive FIFO overflow condition has not occurred]
+    V1: [1, Receive FIFO overflow condition occurred]
+  TXFOF:
+    V0: [0, Transmit FIFO overflow condition has not occurred]
+    V1: [1, Transmit FIFO overflow condition occurred]
+  RXFERR:
+    V0: [0, No receive FIFO error occurred]
+    V1: [1, A receive FIFO error occurred]
+  TXFERR:
+    V0: [0, No transmit FIFO error occurred]
+    V1: [1, A transmit FIFO error occurred]
+C3:
+  FIFOMODE:
+    V0: [0, Buffer mode disabled]
+    V1: [1, Data available in the receive data buffer]
+  RNFULLIEN:
+    V0: [0, No interrupt upon RNFULLF being set]
+    V1: [1, Enable interrupts upon RNFULLF being set]
+  TNEARIEN:
+    V0: [0, No interrupt upon TNEAREF being set]
+    V1: [1, Enable interrupts upon TNEAREF being set]
+  INTCLR:
+    V0: [0, These interrupts are cleared when the corresponding flags are cleared depending on the state of the FIFOs]
+    V1: [1, These interrupts are cleared by writing the corresponding bits in the CI register]
+  RNFULLF_MARK:
+    V0: [0, RNFULLF is set when the receive FIFO has 48 bits or more]
+    V1: [1, RNFULLF is set when the receive FIFO has 32 bits or more]
+  TNEAREF_MARK:
+    V0: [0, TNEAREF is set when the transmit FIFO has 16 bits or less]
+    V1: [1, TNEAREF is set when the transmit FIFO has 32 bits or less]

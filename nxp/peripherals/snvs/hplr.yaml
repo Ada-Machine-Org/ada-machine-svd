@@ -1,0 +1,688 @@
+# SPDX-License-Identifier: BSD-3-Clause
+# Made by tools/import_svd.py. Do not edit: corrections go into patches/.
+_add:
+  HPLR:
+    description: SNVS_HP Lock Register
+    addressOffset: 0x0
+    resetValue: 0x0
+    resetMask: 0xffffffff
+    fields:
+      ZMK_WSL: {description: "Zeroizable Master Key Write Soft Lock When set, prevents any writes (software and hardware) to the ZMK registers and the ZMK_HWP, ZMK_VAL, and ZMK_ECC_EN fields of the LPMKCR", bitOffset: 0, bitWidth: 1, access: read-write}
+      ZMK_RSL: {description: "Zeroizable Master Key Read Soft Lock When set, prevents any software reads to the ZMK Registers and ZMK_ECC_VALUE field of the LPMKCR", bitOffset: 1, bitWidth: 1, access: read-write}
+      SRTC_SL: {description: "Secure Real Time Counter Soft Lock When set, prevents any writes to the SRTC Registers, SRTC_ENV, and SRTC_INV_EN bits", bitOffset: 2, bitWidth: 1, access: read-write}
+      LPCALB_SL: {description: "LP Calibration Soft Lock When set, prevents any writes to the LP Calibration Value (LPCALB_VAL) and LP Calibration Enable (LPCALB_EN)", bitOffset: 3, bitWidth: 1, access: read-write}
+      MC_SL: {description: "Monotonic Counter Soft Lock When set, prevents any writes (increments) to the MC Registers and MC_ENV bit", bitOffset: 4, bitWidth: 1, access: read-write}
+      GPR_SL: {description: "General Purpose Register Soft Lock When set, prevents any writes to the GPR", bitOffset: 5, bitWidth: 1, access: read-write}
+      LPSVCR_SL: {description: "LP Security Violation Control Register Soft Lock When set, prevents any writes to the LPSVCR", bitOffset: 6, bitWidth: 1, access: read-write}
+      LPSECR_SL: {description: "LP Security Events Configuration Register Soft Lock When set, prevents any writes to the LPSECR", bitOffset: 8, bitWidth: 1, access: read-write}
+      MKS_SL: {description: "Master Key Select Soft Lock When set, prevents any writes to the MASTER_KEY_SEL field of the LPMKCR", bitOffset: 9, bitWidth: 1, access: read-write}
+      HPSVCR_L: {description: "HP Security Violation Control Register Lock When set, prevents any writes to the HPSVCR", bitOffset: 16, bitWidth: 1, access: read-write}
+      HPSICR_L: {description: "HP Security Interrupt Control Register Lock When set, prevents any writes to the HPSICR", bitOffset: 17, bitWidth: 1, access: read-write}
+      HAC_L: {description: "High Assurance Counter Lock When set, prevents any writes to HPHACIVR, HPHACR, and HAC_EN bit of HPCOMR", bitOffset: 18, bitWidth: 1, access: read-write}
+  HPCOMR:
+    description: SNVS_HP Command Register
+    addressOffset: 0x4
+    resetValue: 0x0
+    resetMask: 0xffffffff
+    fields:
+      SSM_ST: {description: SSM State Transition Transition state of the system security monitor, bitOffset: 0, bitWidth: 1, access: write-only}
+      SSM_ST_DIS: {description: "SSM Secure to Trusted State Transition Disable When set, disables the SSM transition from secure to trusted state", bitOffset: 1, bitWidth: 1, access: read-write}
+      SSM_SFNS_DIS: {description: "SSM Soft Fail to Non-Secure State Transition Disable When set, it disables the SSM transition from soft fail to non-secure state", bitOffset: 2, bitWidth: 1, access: read-write}
+      LP_SWR: {description: "LP Software Reset When set to 1, most registers in the SNVS_LP section are reset, but the following registers are not reset by an LP software reset: Monotonic Counter Secure Real Time Counter Time Alarm Register This bit cannot be set when the LP_SWR_DIS bit is set", bitOffset: 4, bitWidth: 1, access: write-only}
+      LP_SWR_DIS: {description: "LP Software Reset Disable When set, disables the LP software reset", bitOffset: 5, bitWidth: 1, access: read-write}
+      SW_SV: {description: "Software Security Violation When set, the system security monitor treats this bit as a non-fatal security violation", bitOffset: 8, bitWidth: 1, access: read-write}
+      SW_FSV: {description: "Software Fatal Security Violation When set, the system security monitor treats this bit as a fatal security violation", bitOffset: 9, bitWidth: 1, access: read-write}
+      SW_LPSV: {description: "LP Software Security Violation When set, SNVS_LP treats this bit as a security violation", bitOffset: 10, bitWidth: 1, access: read-write}
+      PROG_ZMK: {description: Program Zeroizable Master Key This bit activates ZMK hardware programming mechanism, bitOffset: 12, bitWidth: 1, access: write-only}
+      MKS_EN: {description: "Master Key Select Enable When not set, the one time programmable (OTP) master key is selected by default", bitOffset: 13, bitWidth: 1, access: read-write}
+      HAC_EN: {description: High Assurance Counter Enable This bit controls the SSM transition from the soft fail to the hard fail state, bitOffset: 16, bitWidth: 1, access: read-write}
+      HAC_LOAD: {description: "High Assurance Counter Load When set, it loads the High Assurance Counter Register with the value of the High Assurance Counter Load Register", bitOffset: 17, bitWidth: 1, access: write-only}
+      HAC_CLEAR: {description: "High Assurance Counter Clear When set, it clears the High Assurance Counter Register", bitOffset: 18, bitWidth: 1, access: write-only}
+      HAC_STOP: {description: High Assurance Counter Stop This bit can be set only when SSM is in soft fail state, bitOffset: 19, bitWidth: 1, access: read-write}
+      NPSWA_EN: {description: "Non-Privileged Software Access Enable When set, allows non-privileged software to access all SNVS registers, including those that are privileged software read/write access only", bitOffset: 31, bitWidth: 1, access: read-write}
+  HPCR:
+    description: SNVS_HP Control Register
+    addressOffset: 0x8
+    resetValue: 0x0
+    resetMask: 0xffffffff
+    fields:
+      RTC_EN: {description: HP Real Time Counter Enable, bitOffset: 0, bitWidth: 1, access: read-write}
+      HPTA_EN: {description: "HP Time Alarm Enable When set, the time alarm interrupt is generated if the value in the HP Time Alarm Registers is equal to the value of the HP Real Time Counter", bitOffset: 1, bitWidth: 1, access: read-write}
+      DIS_PI: {description: Disable periodic interrupt in the functional interrupt, bitOffset: 2, bitWidth: 1, access: read-write}
+      PI_EN: {description: HP Periodic Interrupt Enable The periodic interrupt can be generated only if the HP Real Time Counter is enabled, bitOffset: 3, bitWidth: 1, access: read-write}
+      PI_FREQ: {description: Periodic Interrupt Frequency Defines frequency of the periodic interrupt, bitOffset: 4, bitWidth: 4, access: read-write}
+      HPCALB_EN: {description: HP Real Time Counter Calibration Enabled Indicates that the time calibration mechanism is enabled., bitOffset: 8, bitWidth: 1, access: read-write}
+      HPCALB_VAL: {description: HP Calibration Value Defines signed calibration value for the HP Real Time Counter, bitOffset: 10, bitWidth: 5, access: read-write}
+      HP_TS: {description: HP Time Synchronize, bitOffset: 16, bitWidth: 1, access: read-write}
+      BTN_CONFIG: {description: Button Configuration, bitOffset: 24, bitWidth: 3, access: read-write}
+      BTN_MASK: {description: Button interrupt mask, bitOffset: 27, bitWidth: 1, access: read-write}
+  HPSICR:
+    description: SNVS_HP Security Interrupt Control Register
+    addressOffset: 0xc
+    resetValue: 0x0
+    resetMask: 0xffffffff
+    fields:
+      SV0_EN: {description: Security Violation 0 Interrupt Enable Setting this bit to 1 enables generation of the security interrupt to the host processor upon detection of the Security Violation 0 security violation, bitOffset: 0, bitWidth: 1, access: read-write}
+      SV1_EN: {description: Security Violation 1 Interrupt Enable Setting this bit to 1 enables generation of the security interrupt to the host processor upon detection of the Security Violation 1 security violation, bitOffset: 1, bitWidth: 1, access: read-write}
+      SV2_EN: {description: Security Violation 2 Interrupt Enable Setting this bit to 1 enables generation of the security interrupt to the host processor upon detection of the Security Violation 2 security violation, bitOffset: 2, bitWidth: 1, access: read-write}
+      SV3_EN: {description: Security Violation 3 Interrupt Enable Setting this bit to 1 enables generation of the security interrupt to the host processor upon detection of the Security Violation 3 security violation, bitOffset: 3, bitWidth: 1, access: read-write}
+      SV4_EN: {description: Security Violation 4 Interrupt Enable Setting this bit to 1 enables generation of the security interrupt to the host processor upon detection of the Security Violation 4 security violation, bitOffset: 4, bitWidth: 1, access: read-write}
+      SV5_EN: {description: Security Violation 5 Interrupt Enable Setting this bit to 1 enables generation of the security interrupt to the host processor upon detection of the Security Violation 5 security violation, bitOffset: 5, bitWidth: 1, access: read-write}
+      LPSVI_EN: {description: LP Security Violation Interrupt Enable This bit enables generating of the security interrupt to the host processor upon security violation signal from the LP section, bitOffset: 31, bitWidth: 1, access: read-write}
+  HPSVCR:
+    description: SNVS_HP Security Violation Control Register
+    addressOffset: 0x10
+    resetValue: 0x0
+    resetMask: 0xffffffff
+    fields:
+      SV0_CFG: {description: Security Violation 0 Security Violation Configuration This field configures the Security Violation 0 Security Violation Input, bitOffset: 0, bitWidth: 1, access: read-write}
+      SV1_CFG: {description: Security Violation 1 Security Violation Configuration This field configures the Security Violation 1 Security Violation Input, bitOffset: 1, bitWidth: 1, access: read-write}
+      SV2_CFG: {description: Security Violation 2 Security Violation Configuration This field configures the Security Violation 2 Security Violation Input, bitOffset: 2, bitWidth: 1, access: read-write}
+      SV3_CFG: {description: Security Violation 3 Security Violation Configuration This field configures the Security Violation 3 Security Violation Input, bitOffset: 3, bitWidth: 1, access: read-write}
+      SV4_CFG: {description: Security Violation 4 Security Violation Configuration This field configures the Security Violation 4 Security Violation Input, bitOffset: 4, bitWidth: 1, access: read-write}
+      SV5_CFG: {description: Security Violation 5 Security Violation Configuration This field configures the Security Violation 5 Security Violation Input, bitOffset: 5, bitWidth: 2, access: read-write}
+      LPSV_CFG: {description: LP Security Violation Configuration This field configures the LP security violation source., bitOffset: 30, bitWidth: 2, access: read-write}
+  HPSR:
+    description: SNVS_HP Status Register
+    addressOffset: 0x14
+    resetValue: 0x8000b000
+    resetMask: 0xffffffff
+    fields:
+      HPTA: {description: HP Time Alarm Indicates that the HP Time Alarm has occurred since this bit was last cleared., bitOffset: 0, bitWidth: 1, access: read-write, modifiedWriteValues: oneToClear}
+      PI: {description: Periodic Interrupt Indicates that periodic interrupt has occurred since this bit was last cleared., bitOffset: 1, bitWidth: 1, access: read-write, modifiedWriteValues: oneToClear}
+      LPDIS: {description: "Low Power Disable If 1, the low power section has been disabled by means of an input signal to SNVS", bitOffset: 4, bitWidth: 1, access: read-only}
+      BTN: {description: Button Value of the BTN input, bitOffset: 6, bitWidth: 1, access: read-only}
+      BI: {description: Button Interrupt Signal ipi_snvs_btn_int_b was asserted., bitOffset: 7, bitWidth: 1, access: read-write, modifiedWriteValues: oneToClear}
+      SSM_STATE: {description: "System Security Monitor State This field contains the encoded state of the SSM's state machine", bitOffset: 8, bitWidth: 4, access: read-only}
+      SYS_SECURITY_CFG: {description: System Security Configuration This field reflects the three security configuration inputs to SNVS, bitOffset: 12, bitWidth: 3, access: read-only}
+      SYS_SECURE_BOOT: {description: "System Secure Boot If SYS_SECURE_BOOT is 1, the chip boots from internal ROM", bitOffset: 15, bitWidth: 1, access: read-only}
+      OTPMK_SYNDROME: {description: "One Time Programmable Master Key Syndrome In the case of a single-bit error, the eight lower bits of this value indicate the bit number of error location", bitOffset: 16, bitWidth: 9, access: read-only}
+      OTPMK_ZERO: {description: One Time Programmable Master Key is Equal to Zero, bitOffset: 27, bitWidth: 1, access: read-only}
+      ZMK_ZERO: {description: Zeroizable Master Key is Equal to Zero, bitOffset: 31, bitWidth: 1, access: read-only}
+  HPSVSR:
+    description: SNVS_HP Security Violation Status Register
+    addressOffset: 0x18
+    resetValue: 0x80000000
+    resetMask: 0xffffffff
+    fields:
+      SV0: {description: Security Violation 0 security violation was detected., bitOffset: 0, bitWidth: 1, access: read-write, modifiedWriteValues: oneToClear}
+      SV1: {description: Security Violation 1 security violation was detected., bitOffset: 1, bitWidth: 1, access: read-write, modifiedWriteValues: oneToClear}
+      SV2: {description: Security Violation 2 security violation was detected., bitOffset: 2, bitWidth: 1, access: read-write, modifiedWriteValues: oneToClear}
+      SV3: {description: Security Violation 3 security violation was detected., bitOffset: 3, bitWidth: 1, access: read-write, modifiedWriteValues: oneToClear}
+      SV4: {description: Security Violation 4 security violation was detected., bitOffset: 4, bitWidth: 1, access: read-write, modifiedWriteValues: oneToClear}
+      SV5: {description: Security Violation 5 security violation was detected., bitOffset: 5, bitWidth: 1, access: read-write, modifiedWriteValues: oneToClear}
+      SW_SV: {description: Software Security Violation This bit is a read-only copy of the SW_SV bit in the HP Command Register, bitOffset: 13, bitWidth: 1, access: read-only}
+      SW_FSV: {description: Software Fatal Security Violation This bit is a read-only copy of the SW_FSV bit in the HP Command Register, bitOffset: 14, bitWidth: 1, access: read-only}
+      SW_LPSV: {description: LP Software Security Violation This bit is a read-only copy of the SW_LPSV bit in the HP Command Register, bitOffset: 15, bitWidth: 1, access: read-only}
+      ZMK_SYNDROME: {description: Zeroizable Master Key Syndrome The ZMK syndrome indicates the single-bit error location and parity for the ZMK register, bitOffset: 16, bitWidth: 9, access: read-only}
+      ZMK_ECC_FAIL: {description: "Zeroizable Master Key Error Correcting Code Check Failure When set, this bit triggers a bad key violation to the SSM and a security violation to the SNVS_LP section, which clears security sensitive data", bitOffset: 27, bitWidth: 1, access: read-write, modifiedWriteValues: oneToClear}
+      LP_SEC_VIO: {description: LP Security Violation A security volation was detected in the SNVS low power section, bitOffset: 31, bitWidth: 1, access: read-only}
+  HPHACIVR:
+    description: SNVS_HP High Assurance Counter IV Register
+    addressOffset: 0x1c
+    resetValue: 0x0
+    resetMask: 0xffffffff
+    fields:
+      HAC_COUNTER_IV: {description: High Assurance Counter Initial Value This register is used to set the starting count value to the high assurance counter, bitOffset: 0, bitWidth: 32, access: read-write}
+  HPHACR:
+    description: SNVS_HP High Assurance Counter Register
+    addressOffset: 0x20
+    access: read-only
+    resetValue: 0x0
+    resetMask: 0xffffffff
+    fields:
+      HAC_COUNTER: {description: "High Assurance Counter When the HAC_EN bit is set and the SSM is in the soft fail state, this counter starts to count down with the system clock", bitOffset: 0, bitWidth: 32, access: read-only}
+  HPRTCMR:
+    description: SNVS_HP Real Time Counter MSB Register
+    addressOffset: 0x24
+    resetValue: 0x0
+    resetMask: 0xffffffff
+    fields:
+      RTC: {description: HP Real Time Counter The most-significant 15 bits of the RTC, bitOffset: 0, bitWidth: 15, access: read-write}
+  HPRTCLR:
+    description: SNVS_HP Real Time Counter LSB Register
+    addressOffset: 0x28
+    resetValue: 0x0
+    resetMask: 0xffffffff
+    fields:
+      RTC: {description: HP Real Time Counter least-significant 32 bits, bitOffset: 0, bitWidth: 32, access: read-write}
+  HPTAMR:
+    description: SNVS_HP Time Alarm MSB Register
+    addressOffset: 0x2c
+    resetValue: 0x0
+    resetMask: 0xffffffff
+    fields:
+      HPTA_MS: {description: "HP Time Alarm, most-significant 15 bits", bitOffset: 0, bitWidth: 15, access: read-write}
+  HPTALR:
+    description: SNVS_HP Time Alarm LSB Register
+    addressOffset: 0x30
+    resetValue: 0x0
+    resetMask: 0xffffffff
+    fields:
+      HPTA_LS: {description: "HP Time Alarm, 32 least-significant bits", bitOffset: 0, bitWidth: 32, access: read-write}
+  LPLR:
+    description: SNVS_LP Lock Register
+    addressOffset: 0x34
+    resetValue: 0x0
+    resetMask: 0xffffffff
+    fields:
+      ZMK_WHL: {description: "Zeroizable Master Key Write Hard Lock When set, prevents any writes (software and hardware) to the ZMK registers and ZMK_HWP, ZMK_VAL, and ZMK_ECC_EN fields of the LPMKCR", bitOffset: 0, bitWidth: 1, access: read-write}
+      ZMK_RHL: {description: "Zeroizable Master Key Read Hard Lock When set, prevents any software reads to the ZMK registers and ZMK_ECC_VALUE field of the LPMKCR", bitOffset: 1, bitWidth: 1, access: read-write}
+      SRTC_HL: {description: "Secure Real Time Counter Hard Lock When set, prevents any writes to the SRTC registers, SRTC_ENV, and SRTC_INV_EN bits", bitOffset: 2, bitWidth: 1, access: read-write}
+      LPCALB_HL: {description: "LP Calibration Hard Lock When set, prevents any writes to the LP Calibration Value (LPCALB_VAL) and LP Calibration Enable (LPCALB_EN)", bitOffset: 3, bitWidth: 1, access: read-write}
+      MC_HL: {description: "Monotonic Counter Hard Lock When set, prevents any writes (increments) to the MC Registers and MC_ENV bit", bitOffset: 4, bitWidth: 1, access: read-write}
+      GPR_HL: {description: "General Purpose Register Hard Lock When set, prevents any writes to the GPR", bitOffset: 5, bitWidth: 1, access: read-write}
+      LPSVCR_HL: {description: "LP Security Violation Control Register Hard Lock When set, prevents any writes to the LPSVCR", bitOffset: 6, bitWidth: 1, access: read-write}
+      LPSECR_HL: {description: "LP Security Events Configuration Register Hard Lock When set, prevents any writes to the LPSECR", bitOffset: 8, bitWidth: 1, access: read-write}
+      MKS_HL: {description: "Master Key Select Hard Lock When set, prevents any writes to the MASTER_KEY_SEL field of the LP Master Key Control Register", bitOffset: 9, bitWidth: 1, access: read-write}
+  LPCR:
+    description: SNVS_LP Control Register
+    addressOffset: 0x38
+    resetValue: 0x20
+    resetMask: 0xffffffff
+    fields:
+      SRTC_ENV: {description: "Secure Real Time Counter Enabled and Valid When set, the SRTC becomes operational", bitOffset: 0, bitWidth: 1, access: read-write}
+      LPTA_EN: {description: "LP Time Alarm Enable When set, the SNVS functional interrupt is asserted if the LP Time Alarm Register is equal to the 32 MSBs of the secure real time counter", bitOffset: 1, bitWidth: 1, access: read-write}
+      MC_ENV: {description: "Monotonic Counter Enabled and Valid When set, the MC can be incremented (by write transaction to the LPSMCMR or LPSMCLR)", bitOffset: 2, bitWidth: 1, access: read-write}
+      LPWUI_EN: {description: "LP Wake-Up Interrupt Enable This interrupt line should be connected to the external pin and is intended to inform the external chip about an SNVS_LP event (MC rollover, SRTC rollover, or time alarm )", bitOffset: 3, bitWidth: 1, access: read-write}
+      SRTC_INV_EN: {description: "If this bit is 1, in the case of a security violation the SRTC stops counting and the SRTC is invalidated (SRTC_ENV bit is cleared)", bitOffset: 4, bitWidth: 1, access: read-write}
+      DP_EN: {description: "Dumb PMIC Enabled When set, software can control the system power", bitOffset: 5, bitWidth: 1, access: read-write}
+      TOP: {description: Turn off System Power Asserting this bit causes a signal to be sent to the Power Management IC to turn off the system power, bitOffset: 6, bitWidth: 1, access: read-write}
+      LVD_EN: {description: Digital Low-Voltage Event Enable By default the detection of a low-voltage event does not cause the pmic_en_b signal to be asserted, bitOffset: 7, bitWidth: 1, access: read-write}
+      LPCALB_EN: {description: "LP Calibration Enable When set, enables the SRTC calibration mechanism", bitOffset: 8, bitWidth: 1, access: read-write}
+      LPCALB_VAL: {description: LP Calibration Value Defines signed calibration value for SRTC, bitOffset: 10, bitWidth: 5, access: read-write}
+      BTN_PRESS_TIME: {description: This field configures the button press time out values for the PMIC Logic, bitOffset: 16, bitWidth: 2, access: read-write}
+      DEBOUNCE: {description: This field configures the amount of debounce time for the BTN input signal, bitOffset: 18, bitWidth: 2, access: read-write}
+      ON_TIME: {description: The ON_TIME field is used to configure the period of time after BTN is asserted before pmic_en_b is asserted to turn on the SoC power, bitOffset: 20, bitWidth: 2, access: read-write}
+      PK_EN: {description: PMIC On Request Enable The value written to PK_EN will be asserted on output signal snvs_lp_pk_en, bitOffset: 22, bitWidth: 1, access: read-write}
+      PK_OVERRIDE: {description: PMIC On Request Override The value written to PK_OVERRIDE will be asserted on output signal snvs_lp_pk_override, bitOffset: 23, bitWidth: 1, access: read-write}
+      GPR_Z_DIS: {description: General Purpose Registers Zeroization Disable, bitOffset: 24, bitWidth: 1, access: read-write}
+  LPMKCR:
+    description: SNVS_LP Master Key Control Register
+    addressOffset: 0x3c
+    resetValue: 0x0
+    resetMask: 0xffffffff
+    fields:
+      MASTER_KEY_SEL: {description: Master Key Select These bits select the SNVS Master Key output when Master Key Select bits are enabled by MKS_EN bit in the HPCOMR, bitOffset: 0, bitWidth: 2, access: read-write}
+      ZMK_HWP: {description: "Zeroizable Master Key hardware Programming mode When set, only the hardware key programming mechanism can set the ZMK and software cannot read it", bitOffset: 2, bitWidth: 1, access: read-write}
+      ZMK_VAL: {description: "Zeroizable Master Key Valid When set, the ZMK value can be selected by the master key control block for use by cryptographic modules", bitOffset: 3, bitWidth: 1, access: read-write}
+      ZMK_ECC_EN: {description: Zeroizable Master Key Error Correcting Code Check Enable Writing one to this field automatically calculates and sets the ZMK ECC value in the ZMK_ECC_VALUE field of this register, bitOffset: 4, bitWidth: 1, access: read-write}
+      ZMK_ECC_VALUE: {description: Zeroizable Master Key Error Correcting Code Value This field is automatically calculated and set when one is written into ZMK_ECC_EN bit of this register, bitOffset: 7, bitWidth: 9, access: read-only}
+  LPSVCR:
+    description: SNVS_LP Security Violation Control Register
+    addressOffset: 0x40
+    resetValue: 0x0
+    resetMask: 0xffffffff
+    fields:
+      SV0_EN: {description: Security Violation 0 Enable This bit enables Security Violation 0 Input, bitOffset: 0, bitWidth: 1, access: read-write}
+      SV1_EN: {description: Security Violation 1 Enable This bit enables Security Violation 1 Input, bitOffset: 1, bitWidth: 1, access: read-write}
+      SV2_EN: {description: Security Violation 2 Enable This bit enables Security Violation 2 Input, bitOffset: 2, bitWidth: 1, access: read-write}
+      SV3_EN: {description: Security Violation 3 Enable This bit enables Security Violation 3 Input, bitOffset: 3, bitWidth: 1, access: read-write}
+      SV4_EN: {description: Security Violation 4 Enable This bit enables Security Violation 4 Input, bitOffset: 4, bitWidth: 1, access: read-write}
+      SV5_EN: {description: Security Violation 5 Enable This bit enables Security Violation 5 Input, bitOffset: 5, bitWidth: 1, access: read-write}
+  LPSECR:
+    description: SNVS_LP Security Events Configuration Register
+    addressOffset: 0x48
+    resetValue: 0x0
+    resetMask: 0xffffffff
+    fields:
+      SRTCR_EN: {description: "SRTC Rollover Enable When set, an SRTC rollover event generates an LP security violation.", bitOffset: 1, bitWidth: 1, access: read-write}
+      MCR_EN: {description: "MC Rollover Enable When set, an MC Rollover event generates an LP security violation.", bitOffset: 2, bitWidth: 1, access: read-write}
+      PFD_OBSERV: {description: System Power Fail Detector (PFD) Observability Flop The asynchronous reset input of this flop is connected directly to the inverted output of the PFD analog circuitry (external to the SNVS block), bitOffset: 14, bitWidth: 1, access: read-write}
+      POR_OBSERV: {description: Power On Reset (POR) Observability Flop The asynchronous reset input of this flop is connected directly to the output of the POR analog circuitry (external to the SNVS, bitOffset: 15, bitWidth: 1, access: read-write}
+      LTDC: {description: Low Temp Detect Configuration These configuration bits are wired as an output of the module., bitOffset: 16, bitWidth: 3, access: read-write}
+      HTDC: {description: High Temperature Detect Configuration These configuration bits are wired as an output of the module, bitOffset: 20, bitWidth: 3, access: read-write}
+      VRC: {description: Voltage Reference Configuration These configuration bits are wired as an output of the module., bitOffset: 24, bitWidth: 3, access: read-write}
+      OSCB: {description: "Oscillator Bypass When OSCB=1 the osc_bypass signal is asserted", bitOffset: 28, bitWidth: 1, access: read-write}
+  LPSR:
+    description: SNVS_LP Status Register
+    addressOffset: 0x4c
+    resetValue: 0x8
+    resetMask: 0xffffffff
+    fields:
+      LPTA: {description: LP Time Alarm, bitOffset: 0, bitWidth: 1, access: read-write, modifiedWriteValues: oneToClear}
+      SRTCR: {description: Secure Real Time Counter Rollover, bitOffset: 1, bitWidth: 1, access: read-write, modifiedWriteValues: oneToClear}
+      MCR: {description: Monotonic Counter Rollover, bitOffset: 2, bitWidth: 1, access: read-write, modifiedWriteValues: oneToClear}
+      LVD: {description: Digital Low Voltage Event Detected, bitOffset: 3, bitWidth: 1, access: read-write, modifiedWriteValues: oneToClear}
+      ESVD: {description: External Security Violation Detected Indicates that a security violation is detected on one of the HP security violation ports, bitOffset: 16, bitWidth: 1, access: read-write, modifiedWriteValues: oneToClear}
+      EO: {description: Emergency Off This bit is set when a power off is requested., bitOffset: 17, bitWidth: 1, access: read-write, modifiedWriteValues: oneToClear}
+      SPOF: {description: Set Power Off The SPO bit is set when the power button is pressed longer than the configured debounce time, bitOffset: 18, bitWidth: 1, access: read-write, modifiedWriteValues: oneToClear}
+      SPON: {description: "Set Power On The SPON bit is set when the set_pwr_on_irq interrupt is triggered, which happens when the power button is pressed longer than the configured debounce time", bitOffset: 19, bitWidth: 1, access: read-write, modifiedWriteValues: oneToClear}
+      LPNS: {description: LP Section is Non-Secured Indicates that LP section was provisioned/programmed in the non-secure state, bitOffset: 30, bitWidth: 1, access: read-only}
+      LPS: {description: LP Section is Secured Indicates that the LP section is provisioned/programmed in the secure or trusted state, bitOffset: 31, bitWidth: 1, access: read-only}
+  LPSRTCMR:
+    description: SNVS_LP Secure Real Time Counter MSB Register
+    addressOffset: 0x50
+    resetValue: 0x0
+    resetMask: 0xffffffff
+    fields:
+      SRTC: {description: LP Secure Real Time Counter The most-significant 15 bits of the SRTC, bitOffset: 0, bitWidth: 15, access: read-write}
+  LPSRTCLR:
+    description: SNVS_LP Secure Real Time Counter LSB Register
+    addressOffset: 0x54
+    resetValue: 0x0
+    resetMask: 0xffffffff
+    fields:
+      SRTC: {description: "LP Secure Real Time Counter least-significant 32 bits This register can be programmed only when SRTC is not active and not locked, meaning the SRTC_ENV, SRTC_SL, and SRTC_HL bits are not set", bitOffset: 0, bitWidth: 32, access: read-write}
+  LPTAR:
+    description: SNVS_LP Time Alarm Register
+    addressOffset: 0x58
+    resetValue: 0x0
+    resetMask: 0xffffffff
+    fields:
+      LPTA: {description: LP Time Alarm This register can be programmed only when the LP time alarm is disabled (LPTA_EN bit is not set), bitOffset: 0, bitWidth: 32, access: read-write}
+  LPSMCMR:
+    description: SNVS_LP Secure Monotonic Counter MSB Register
+    addressOffset: 0x5c
+    resetValue: 0x0
+    resetMask: 0xffffffff
+    fields:
+      MON_COUNTER: {description: Monotonic Counter most-significant 16 Bits Note that writing to this register does not change the value of this field to the value that was written, bitOffset: 0, bitWidth: 16, access: read-write, modifiedWriteValues: modify}
+      MC_ERA_BITS: {description: Monotonic Counter Era Bits These bits are inputs to the module and typically connect to fuses, bitOffset: 16, bitWidth: 16, access: read-only}
+  LPSMCLR:
+    description: SNVS_LP Secure Monotonic Counter LSB Register
+    addressOffset: 0x60
+    resetValue: 0x0
+    resetMask: 0xffffffff
+    fields:
+      MON_COUNTER: {description: Monotonic Counter bits Note that writing to this register does not change the value of this field to the value that was written, bitOffset: 0, bitWidth: 32, access: read-write, modifiedWriteValues: modify}
+  LPLVDR:
+    description: SNVS_LP Digital Low-Voltage Detector Register
+    addressOffset: 0x64
+    resetValue: 0x0
+    resetMask: 0xffffffff
+    fields:
+      LVD: {description: Low-Voltage Detector Value, bitOffset: 0, bitWidth: 32, access: read-write}
+  LPGPR0_legacy_alias:
+    description: SNVS_LP General Purpose Register 0 (legacy alias)
+    addressOffset: 0x68
+    resetValue: 0x0
+    resetMask: 0xffffffff
+    fields:
+      GPR: {description: "General Purpose Register When GPR_SL or GPR_HL bit is set, the register cannot be programmed.", bitOffset: 0, bitWidth: 32, access: read-write}
+  LPZMKR[%s]:
+    dim: 8
+    dimIncrement: 0x4
+    description: SNVS_LP Zeroizable Master Key Register
+    addressOffset: 0x6c
+    resetValue: 0x0
+    resetMask: 0xffffffff
+    fields:
+      ZMK: {description: Zeroizable Master Key Each of these registers contains 32 bits of the 256-bit ZMK value, bitOffset: 0, bitWidth: 32, access: read-write}
+  LPGPR_alias[%s]:
+    dim: 4
+    dimIncrement: 0x4
+    description: "SNVS_LP General Purpose Registers 0 .. 3"
+    addressOffset: 0x90
+    resetValue: 0x0
+    resetMask: 0xffffffff
+    fields:
+      GPR: {description: "General Purpose Register When GPR_SL or GPR_HL bit is set, the register cannot be programmed.", bitOffset: 0, bitWidth: 32, access: read-write}
+  LPGPR[%s]:
+    dim: 8
+    dimIncrement: 0x4
+    description: "SNVS_LP General Purpose Registers 0 .. 7"
+    addressOffset: 0x100
+    resetValue: 0x0
+    resetMask: 0xffffffff
+    fields:
+      GPR: {description: "General Purpose Register When GPR_SL or GPR_HL bit is set, the register cannot be programmed.", bitOffset: 0, bitWidth: 32, access: read-write}
+  HPVIDR1:
+    description: SNVS_HP Version ID Register 1
+    addressOffset: 0xbf8
+    access: read-only
+    resetValue: 0x3e0104
+    resetMask: 0xffffffff
+    fields:
+      MINOR_REV: {description: SNVS block minor version number, bitOffset: 0, bitWidth: 8, access: read-only}
+      MAJOR_REV: {description: SNVS block major version number, bitOffset: 8, bitWidth: 8, access: read-only}
+      IP_ID: {description: SNVS block ID, bitOffset: 16, bitWidth: 16, access: read-only}
+  HPVIDR2:
+    description: SNVS_HP Version ID Register 2
+    addressOffset: 0xbfc
+    access: read-only
+    resetValue: 0x6000000
+    resetMask: 0xffffffff
+    fields:
+      CONFIG_OPT: {description: SNVS Configuration Options, bitOffset: 0, bitWidth: 8, access: read-only}
+      ECO_REV: {description: SNVS ECO Revision, bitOffset: 8, bitWidth: 8, access: read-only}
+      INTG_OPT: {description: SNVS Integration Options, bitOffset: 16, bitWidth: 8, access: read-only}
+      IP_ERA: {description: "IP Era 00h - Era 1 or 2 03h - Era 3 04h - Era 4 05h - Era 5 06h - Era 6", bitOffset: 24, bitWidth: 8, access: read-only}
+HPLR:
+  ZMK_WSL:
+    WRITE_ALLOWED: [0, Write access is allowed]
+    WRITE_NOT_ALLOWED: [1, Write access is not allowed]
+  ZMK_RSL:
+    READ_ALLOWED: [0, Read access is allowed (only in software Programming mode)]
+    READ_NOT_ALLOWED: [1, Read access is not allowed]
+  SRTC_SL:
+    WRITE_ALLOWED: [0, Write access is allowed]
+    WRITE_NOT_ALLOWED: [1, Write access is not allowed]
+  LPCALB_SL:
+    WRITE_ALLOWED: [0, Write access is allowed]
+    WRITE_NOT_ALLOWED: [1, Write access is not allowed]
+  MC_SL:
+    WRITE_ALLOWED: [0, Write access (increment) is allowed]
+    WRITE_NOT_ALLOWED: [1, Write access (increment) is not allowed]
+  GPR_SL:
+    WRITE_ALLOWED: [0, Write access is allowed]
+    WRITE_NOT_ALLOWED: [1, Write access is not allowed]
+  LPSVCR_SL:
+    WRITE_ACCESS_ALLOWED: [0, Write access is allowed]
+    WRITE_ACCESS_NOT_ALLOWED: [1, Write access is not allowed]
+  LPSECR_SL:
+    WRITE_ACCESS_ALLOWED: [0, Write access is allowed]
+    WRITE_ACCESS_NOT_ALLOWED: [1, Write access is not allowed]
+  MKS_SL:
+    WRITE_ACCESS_ALLOWED: [0, Write access is allowed]
+    WRITE_ACCESS_NOT_ALLOWED: [1, Write access is not allowed]
+  HPSVCR_L:
+    WRITE_ACCESS_ALLOWED: [0, Write access is allowed]
+    WRITE_ACCESS_NOT_ALLOWED: [1, Write access is not allowed]
+  HPSICR_L:
+    WRITE_ACCESS_ALLOWED: [0, Write access is allowed]
+    WRITE_ACCESS_NOT_ALLOWED: [1, Write access is not allowed]
+  HAC_L:
+    WRITE_ACCESS_ALLOWED: [0, Write access is allowed]
+    WRITE_ACCESS_NOT_ALLOWED: [1, Write access is not allowed]
+HPCOMR:
+  SSM_ST_DIS:
+    ENABLED: [0, Secure to Trusted State transition is enabled]
+    DISABLED: [1, Secure to Trusted State transition is disabled]
+  SSM_SFNS_DIS:
+    ENABLED: [0, Soft Fail to Non-Secure State transition is enabled]
+    DISABLED: [1, Soft Fail to Non-Secure State transition is disabled]
+  LP_SWR:
+    NO_ACTION: [0, No Action]
+    RESET: [1, Reset LP section]
+  LP_SWR_DIS:
+    ENABLED: [0, LP software reset is enabled]
+    DISABLED: [1, LP software reset is disabled]
+  PROG_ZMK:
+    NO_ACTION: [0, No Action]
+    PROGRAM_KEY: [1, Activate hardware key programming mechanism]
+  MKS_EN:
+    SELECT_OTP: [0, OTP master key is selected as an SNVS master key]
+    SELECT_PER_LPMKCR: [1, SNVS master key is selected according to the setting of the MASTER_KEY_SEL field of LPMKCR]
+  HAC_EN:
+    DISABLED: [0, High Assurance Counter is disabled]
+    ENABLED: [1, High Assurance Counter is enabled]
+  HAC_LOAD:
+    NO_ACTION: [0, No Action]
+    LOAD_HAC: [1, Load the HAC]
+  HAC_CLEAR:
+    NO_ACTION: [0, No Action]
+    CLEAR_HAC: [1, Clear the HAC]
+HPCR:
+  RTC_EN:
+    DISABLED: [0, RTC is disabled]
+    ENABLED: [1, RTC is enabled]
+  HPTA_EN:
+    DISABLED: [0, HP Time Alarm Interrupt is disabled]
+    ENABLED: [1, HP Time Alarm Interrupt is enabled]
+  DIS_PI:
+    ENABLED: [0, Periodic interrupt will trigger a functional interrupt]
+    DISABLED: [1, Disable periodic interrupt in the function interrupt]
+  PI_EN:
+    DISABLED: [0, HP Periodic Interrupt is disabled]
+    ENABLED: [1, HP Periodic Interrupt is enabled]
+  PI_FREQ:
+    USE_BIT_0: [0, "- bit 0 of the HPRTCLR is selected as a source of the periodic interrupt"]
+    USE_BIT_1: [1, "- bit 1 of the HPRTCLR is selected as a source of the periodic interrupt"]
+    USE_BIT_2: [2, "- bit 2 of the HPRTCLR is selected as a source of the periodic interrupt"]
+    USE_BIT_3: [3, "- bit 3 of the HPRTCLR is selected as a source of the periodic interrupt"]
+    USE_BIT_4: [4, "- bit 4 of the HPRTCLR is selected as a source of the periodic interrupt"]
+    USE_BIT_5: [5, "- bit 5 of the HPRTCLR is selected as a source of the periodic interrupt"]
+    USE_BIT_6: [6, "- bit 6 of the HPRTCLR is selected as a source of the periodic interrupt"]
+    USE_BIT_7: [7, "- bit 7 of the HPRTCLR is selected as a source of the periodic interrupt"]
+    USE_BIT_8: [8, "- bit 8 of the HPRTCLR is selected as a source of the periodic interrupt"]
+    USE_BIT_9: [9, "- bit 9 of the HPRTCLR is selected as a source of the periodic interrupt"]
+    USE_BIT_10: [10, "- bit 10 of the HPRTCLR is selected as a source of the periodic interrupt"]
+    USE_BIT_11: [11, "- bit 11 of the HPRTCLR is selected as a source of the periodic interrupt"]
+    USE_BIT_12: [12, "- bit 12 of the HPRTCLR is selected as a source of the periodic interrupt"]
+    USE_BIT_13: [13, "- bit 13 of the HPRTCLR is selected as a source of the periodic interrupt"]
+    USE_BIT_14: [14, "- bit 14 of the HPRTCLR is selected as a source of the periodic interrupt"]
+    USE_BIT_1r5: [15, "- bit 15 of the HPRTCLR is selected as a source of the periodic interrupt"]
+  HPCALB_EN:
+    DISABLED: [0, HP Timer calibration disabled]
+    ENABLED: [1, HP Timer calibration enabled]
+  HPCALB_VAL:
+    ADD_0_PER_32768_TICKS: [0, "+0 counts per each 32768 ticks of the counter"]
+    ADD_1_PER_32768_TICKS: [1, "+1 counts per each 32768 ticks of the counter"]
+    ADD_2_PER_32768_TICKS: [2, "+2 counts per each 32768 ticks of the counter"]
+    ADD_15_PER_32768_TICKS: [15, "+15 counts per each 32768 ticks of the counter"]
+    SUB_16_PER_32768_TICKS: [16, "-16 counts per each 32768 ticks of the counter"]
+    SUB_15_PER_32768_TICKS: [17, "-15 counts per each 32768 ticks of the counter"]
+    SUB_2_PER_32768_TICKS: [30, "-2 counts per each 32768 ticks of the counter"]
+    SUB_1_PER_32768_TICKS: [31, "-1 counts per each 32768 ticks of the counter"]
+  HP_TS:
+    NO_ACTION: [0, No Action]
+    SYNC_TIME: [1, Synchronize the HP Time Counter to the LP Time Counter]
+HPSICR:
+  SV0_EN:
+    DISABLED: [0, Security Violation 0 Interrupt is Disabled]
+    ENABLED: [1, Security Violation 0 Interrupt is Enabled]
+  SV1_EN:
+    DISABLED: [0, Security Violation 1 Interrupt is Disabled]
+    ENABLED: [1, Security Violation 1 Interrupt is Enabled]
+  SV2_EN:
+    DISABLED: [0, Security Violation 2 Interrupt is Disabled]
+    ENABLED: [1, Security Violation 2 Interrupt is Enabled]
+  SV3_EN:
+    DISABLED: [0, Security Violation 3 Interrupt is Disabled]
+    ENABLED: [1, Security Violation 3 Interrupt is Enabled]
+  SV4_EN:
+    DISABLED: [0, Security Violation 4 Interrupt is Disabled]
+    ENABLED: [1, Security Violation 4 Interrupt is Enabled]
+  SV5_EN:
+    DISABLED: [0, Security Violation 5 Interrupt is Disabled]
+    ENABLED: [1, Security Violation 5 Interrupt is Enabled]
+  LPSVI_EN:
+    DISABLED: [0, LP Security Violation Interrupt is Disabled]
+    ENABLED: [1, LP Security Violation Interrupt is Enabled]
+HPSVCR:
+  SV0_CFG:
+    NON_FATAL: [0, Security Violation 0 is a non-fatal violation]
+    FATAL: [1, Security Violation 0 is a fatal violation]
+  SV1_CFG:
+    NON_FATAL: [0, Security Violation 1 is a non-fatal violation]
+    FATAL: [1, Security Violation 1 is a fatal violation]
+  SV2_CFG:
+    NON_FATAL: [0, Security Violation 2 is a non-fatal violation]
+    FATAL: [1, Security Violation 2 is a fatal violation]
+  SV3_CFG:
+    NON_FATAL: [0, Security Violation 3 is a non-fatal violation]
+    FATAL: [1, Security Violation 3 is a fatal violation]
+  SV4_CFG:
+    NON_FATAL: [0, Security Violation 4 is a non-fatal violation]
+    FATAL: [1, Security Violation 4 is a fatal violation]
+  SV5_CFG:
+    DISABLED: [0, Security Violation 5 is disabled]
+    NON_FATAL: [1, Security Violation 5 is a non-fatal violation]
+    FATAL: [2, Security Violation 5 is a fatal violation]
+  LPSV_CFG:
+    DISABLED: [0, LP security violation is disabled]
+    NON_FATAL: [1, LP security violation is a non-fatal violation]
+    FATAL: [2, LP security violation is a fatal violation]
+HPSR:
+  HPTA:
+    NOREPORT: [0, No time alarm interrupt occurred.]
+    REPORTED: [1, A time alarm interrupt occurred.]
+  PI:
+    NOREPORT: [0, No periodic interrupt occurred.]
+    REPORTED: [1, A periodic interrupt occurred.]
+  SSM_STATE:
+    INIT: [0, Init]
+    HARD_FAIL: [1, Hard Fail]
+    SOFT_FAIL: [3, Soft Fail]
+    INTERMEDIATE: [8, "Init Intermediate (transition state between Init and Check - SSM stays in this state only one clock cycle)"]
+    CHECK: [9, Check]
+    NON_SECURE: [11, Non-Secure]
+    TRUSTED: [13, Trusted]
+    SECURE: [15, Secure]
+  SYS_SECURITY_CFG:
+    FAB_CONFIG: [0, "Fab Configuration - the default configuration of newly fabricated chips"]
+    OPEN_CONFIG: [1, "Open Configuration - the configuration after NXP-programmable fuses have been blown"]
+    CLOSED_CONFIG: [3, "Closed Configuration - the configuration after OEM-programmable fuses have been blown"]
+    FIELD_RETURN_CONFIG: [7, "Field Return Configuration - the configuration of chips that are returned to NXP for analysis"]
+  OTPMK_ZERO:
+    OTPMK_NOT_ZERO: [0, The OTPMK is not zero.]
+    OTPMK_IS_ZERO: [1, The OTPMK is zero.]
+  ZMK_ZERO:
+    ZMK_NOT_ZERO: [0, The ZMK is not zero.]
+    ZMK_IS_ZERO: [1, The ZMK is zero.]
+HPSVSR:
+  SV0:
+    NOREPORT: [0, No Security Violation 0 security violation was detected.]
+    REPORTED: [1, Security Violation 0 security violation was detected.]
+  SV1:
+    NOREPORT: [0, No Security Violation 1 security violation was detected.]
+    REPORTED: [1, Security Violation 1 security violation was detected.]
+  SV2:
+    NOREPORT: [0, No Security Violation 2 security violation was detected.]
+    REPORTED: [1, Security Violation 2 security violation was detected.]
+  SV3:
+    NOREPORT: [0, No Security Violation 3 security violation was detected.]
+    REPORTED: [1, Security Violation 3 security violation was detected.]
+  SV4:
+    NOREPORT: [0, No Security Violation 4 security violation was detected.]
+    REPORTED: [1, Security Violation 4 security violation was detected.]
+  SV5:
+    NOREPORT: [0, No Security Violation 5 security violation was detected.]
+    REPORTED: [1, Security Violation 5 security violation was detected.]
+  ZMK_ECC_FAIL:
+    NOREPORT: [0, ZMK ECC Failure was not detected.]
+    REPORTED: [1, ZMK ECC Failure was detected.]
+LPLR:
+  ZMK_WHL:
+    WRITE_ACCESS_ALLOWED: [0, Write access is allowed.]
+    WRITE_ACCESS_NOT_ALLOWED: [1, Write access is not allowed.]
+  ZMK_RHL:
+    READ_ACCESS_ALLOWED: [0, Read access is allowed (only in software programming mode).]
+    READ_ACCESS_NOT_ALLOWED: [1, Read access is not allowed.]
+  SRTC_HL:
+    WRITE_ACCESS_ALLOWED: [0, Write access is allowed.]
+    WRITE_ACCESS_NOT_ALLOWED: [1, Write access is not allowed.]
+  LPCALB_HL:
+    WRITE_ACCESS_ALLOWED: [0, Write access is allowed.]
+    WRITE_ACCESS_NOT_ALLOWED: [1, Write access is not allowed.]
+  MC_HL:
+    WRITE_ACCESS_ALLOWED: [0, Write access (increment) is allowed.]
+    WRITE_ACCESS_NOT_ALLOWED: [1, Write access (increment) is not allowed.]
+  GPR_HL:
+    WRITE_ACCESS_ALLOWED: [0, Write access is allowed.]
+    WRITE_ACCESS_NOT_ALLOWED: [1, Write access is not allowed.]
+  LPSVCR_HL:
+    WRITE_ACCESS_ALLOWED: [0, Write access is allowed.]
+    WRITE_ACCESS_NOT_ALLOWED: [1, Write access is not allowed.]
+  LPSECR_HL:
+    WRITE_ACCESS_ALLOWED: [0, Write access is allowed.]
+    WRITE_ACCESS_NOT_ALLOWED: [1, Write access is not allowed.]
+  MKS_HL:
+    WRITE_ACCESS_ALLOWED: [0, Write access is allowed.]
+    WRITE_ACCESS_NOT_ALLOWED: [1, Write access is not allowed.]
+LPCR:
+  SRTC_ENV:
+    DISABLED: [0, SRTC is disabled or invalid.]
+    ENABLED: [1, SRTC is enabled and valid.]
+  LPTA_EN:
+    DISABLED: [0, LP time alarm interrupt is disabled.]
+    ENABLED: [1, LP time alarm interrupt is enabled.]
+  MC_ENV:
+    DISABLED: [0, MC is disabled or invalid.]
+    ENABLED: [1, MC is enabled and valid.]
+  SRTC_INV_EN:
+    KEEP_VALID: [0, "SRTC stays valid in the case of security violation (other than a software violation (HPSVSR[SW_LPSV] = 1 or HPCOMR[SW_LPSV] = 1))."]
+    INVALIDATE: [1, SRTC is invalidated in the case of security violation.]
+  DP_EN:
+    SMART_PMIC_ENABLED: [0, Smart PMIC enabled.]
+    DUMB_PMIC_ENABLED: [1, Dumb PMIC enabled.]
+  TOP:
+    KEEP_ON: [0, Leave system power on.]
+    TURN_OFF: [1, Turn off system power.]
+  LPCALB_EN:
+    DISABLED: [0, SRTC Time calibration is disabled.]
+    ENABLED: [1, SRTC Time calibration is enabled.]
+  LPCALB_VAL:
+    ADD_0_PER_32768_TICKS: [0, "+0 counts per each 32768 ticks of the counter clock"]
+    ADD_1_PER_32768_TICKS: [1, "+1 counts per each 32768 ticks of the counter clock"]
+    ADD_2_PER_32768_TICKS: [2, "+2 counts per each 32768 ticks of the counter clock"]
+    ADD_15_PER_32768_TICKS: [15, "+15 counts per each 32768 ticks of the counter clock"]
+    SUB_16_PER_32768_TICKS: [16, "-16 counts per each 32768 ticks of the counter clock"]
+    SUB_15_PER_32768_TICKS: [17, "-15 counts per each 32768 ticks of the counter clock"]
+    SUB_2_PER_32768_TICKS: [30, "-2 counts per each 32768 ticks of the counter clock"]
+    SUB_1_PER_32768_TICKS: [31, "-1 counts per each 32768 ticks of the counter clock"]
+LPMKCR:
+  MASTER_KEY_SEL:
+    SELECT_OTPMK: [0, Select one time programmable master key.]
+    SELECT_ZMK: [2, "Select zeroizable master key when MKS_EN bit is set ."]
+    SELECT_COMBO: [3, "Select combined master key when MKS_EN bit is set ."]
+  ZMK_HWP:
+    SW_PROG_MODE: [0, ZMK is in the software programming mode.]
+    HW_PROG_MODE: [1, ZMK is in the hardware programming mode.]
+  ZMK_VAL:
+    INVALID: [0, ZMK is not valid.]
+    VALID: [1, ZMK is valid.]
+  ZMK_ECC_EN:
+    DISABLED: [0, ZMK ECC check is disabled.]
+    ENABLED: [1, ZMK ECC check is enabled.]
+LPSVCR:
+  SV0_EN:
+    DISABLED: [0, Security Violation 0 is disabled in the LP domain.]
+    ENABLED: [1, Security Violation 0 is enabled in the LP domain.]
+  SV1_EN:
+    DISABLED: [0, Security Violation 1 is disabled in the LP domain.]
+    ENABLED: [1, Security Violation 1 is enabled in the LP domain.]
+  SV2_EN:
+    DISABLED: [0, Security Violation 2 is disabled in the LP domain.]
+    ENABLED: [1, Security Violation 2 is enabled in the LP domain.]
+  SV3_EN:
+    DISABLED: [0, Security Violation 3 is disabled in the LP domain.]
+    ENABLED: [1, Security Violation 3 is enabled in the LP domain.]
+  SV4_EN:
+    DISABLED: [0, Security Violation 4 is disabled in the LP domain.]
+    ENABLED: [1, Security Violation 4 is enabled in the LP domain.]
+  SV5_EN:
+    DISABLED: [0, Security Violation 5 is disabled in the LP domain.]
+    ENABLED: [1, Security Violation 5 is enabled in the LP domain.]
+LPSECR:
+  SRTCR_EN:
+    DISABLED: [0, SRTC rollover is disabled.]
+    ENABLED: [1, SRTC rollover is enabled.]
+  MCR_EN:
+    DISABLED: [0, MC rollover is disabled.]
+    ENABLED: [1, MC rollover is enabled.]
+  OSCB:
+    NOT_BYPASSED: [0, Normal SRTC clock oscillator not bypassed.]
+    BYPASSED: [1, Normal SRTC clock oscillator bypassed. Alternate clock can drive the SRTC clock source.]
+LPSR:
+  LPTA:
+    NOREPORT: [0, No time alarm interrupt occurred.]
+    REPORTED: [1, A time alarm interrupt occurred.]
+  SRTCR:
+    NOREPORT: [0, SRTC has not reached its maximum value.]
+    REPORTED: [1, SRTC has reached its maximum value.]
+  MCR:
+    NOREPORT: [0, MC has not reached its maximum value.]
+    REPORTED: [1, MC has reached its maximum value.]
+  LVD:
+    NOLOWVOLT: [0, No low voltage event detected.]
+    LOWVOLTDETECTED: [1, Low voltage event is detected.]
+  ESVD:
+    NOREPORT: [0, No external security violation.]
+    REPORTED: [1, External security violation is detected.]
+  EO:
+    NOREPORT: [0, Emergency off was not detected.]
+    REPORTED: [1, Emergency off was detected.]
+  SPOF:
+    NOREPORT: [0, Set Power Off was not detected.]
+    REPORTED: [1, Set Power Off was detected.]
+  SPON:
+    NOREPORT: [0, Set Power On Interrupt was not detected.]
+    REPORTED: [1, Set Power On Interrupt was detected.]
+  LPNS:
+    NOT_PRGRMD_IN_NON_SECURE_STATE: [0, LP section was not programmed in the non-secure state.]
+    WAS_PRGRMD_IN_NON_SECURE_STATE: [1, LP section was programmed in the non-secure state.]
+  LPS:
+    NOT_PRGRMD_IN_SECURE_OR_TRUSTED_STATE: [0, LP section was not programmed in secure or trusted state.]
+    WAS_PRGRMD_IN_SECURE_OR_TRUSTED_STATE: [1, LP section was programmed in secure or trusted state.]

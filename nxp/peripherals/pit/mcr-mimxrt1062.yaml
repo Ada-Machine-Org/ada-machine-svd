@@ -1,0 +1,72 @@
+# SPDX-License-Identifier: BSD-3-Clause
+# Made by tools/import_svd.py. Do not edit: corrections go into patches/.
+_add:
+  _clusters:
+    TIMER[%s]:
+      description: Timer array.
+      addressOffset: 0x100
+      dim: 4
+      dimIncrement: 0x10
+      registers:
+        LDVAL:
+          description: Timer Load Value Register
+          addressOffset: 0x0
+          resetValue: 0x0
+          resetMask: 0xffffffff
+          fields:
+            TSV: {description: Timer Start Value, bitOffset: 0, bitWidth: 32, access: read-write}
+        CVAL:
+          description: Current Timer Value Register
+          addressOffset: 0x4
+          access: read-only
+          resetValue: 0x0
+          resetMask: 0xffffffff
+          fields:
+            TVL: {description: Current Timer Value, bitOffset: 0, bitWidth: 32, access: read-only}
+        TCTRL:
+          description: Timer Control Register
+          addressOffset: 0x8
+          resetValue: 0x0
+          resetMask: 0xffffffff
+          fields:
+            TEN: {description: Timer Enable, bitOffset: 0, bitWidth: 1, access: read-write}
+            TIE: {description: Timer Interrupt Enable, bitOffset: 1, bitWidth: 1, access: read-write}
+            CHN: {description: Chain Mode, bitOffset: 2, bitWidth: 1, access: read-write}
+        TFLG:
+          description: Timer Flag Register
+          addressOffset: 0xc
+          resetValue: 0x0
+          resetMask: 0xffffffff
+          fields:
+            TIF: {description: Timer Interrupt Flag, bitOffset: 0, bitWidth: 1, access: read-write, modifiedWriteValues: oneToClear}
+  MCR:
+    description: PIT Module Control Register
+    addressOffset: 0x0
+    resetValue: 0x2
+    resetMask: 0xffffffff
+    fields:
+      FRZ: {description: Freeze, bitOffset: 0, bitWidth: 1, access: read-write}
+      MDIS: {description: Module Disable for PIT, bitOffset: 1, bitWidth: 1, access: read-write}
+MCR:
+  FRZ:
+    t000001: [0, Timers continue to run in Debug mode.]
+    t0000011: [1, Timers are stopped in Debug mode.]
+  MDIS:
+    t0301: [0, Clock for standard PIT timers is enabled.]
+    t00000111: [1, Clock for standard PIT timers is disabled.]
+_clusters:
+  "TIMER[[]%s]":
+    TCTRL:
+      TEN:
+        t02981: [0, Timer n is disabled.]
+        t008981: [1, Timer n is enabled.]
+      TIE:
+        t0331: [0, Interrupt requests from Timer n are disabled.]
+        t077711: [1, Interrupt is requested whenever TIF is set.]
+      CHN:
+        timer0001: [0, Timer is not chained.]
+        timer0081: [1, "Timer is chained to a previous timer. For example, for channel 2, if this field is set, Timer 2 is chained to Timer 1."]
+    TFLG:
+      TIF:
+        t0022331: [0, Timeout has not yet occurred.]
+        t0022332221: [1, Timeout has occurred.]

@@ -1,0 +1,791 @@
+# SPDX-License-Identifier: BSD-3-Clause
+# Made by tools/import_svd.py. Do not edit: corrections go into patches/.
+_add:
+  CTRL:
+    description: DCP control register 0
+    addressOffset: 0x0
+    resetValue: 0xf0800000
+    resetMask: 0xffffffff
+    fields:
+      CHANNEL_INTERRUPT_ENABLE: {description: Per-channel interrupt enable bit, bitOffset: 0, bitWidth: 8, access: read-write}
+      ENABLE_CONTEXT_SWITCHING: {description: Enable automatic context switching for the channels, bitOffset: 21, bitWidth: 1, access: read-write}
+      ENABLE_CONTEXT_CACHING: {description: The software must set this bit to enable the caching of contexts between the operations, bitOffset: 22, bitWidth: 1, access: read-write}
+      GATHER_RESIDUAL_WRITES: {description: The software must set this bit to enable the ragged writes to the unaligned buffers to be gathered between multiple write operations, bitOffset: 23, bitWidth: 1, access: read-write}
+      PRESENT_SHA: {description: Indicates whether the SHA1/SHA2 functions are present., bitOffset: 28, bitWidth: 1, access: read-only}
+      PRESENT_CRYPTO: {description: Indicates whether the crypto (cipher/hash) functions are present., bitOffset: 29, bitWidth: 1, access: read-only}
+      CLKGATE: {description: This bit must be set to zero for a normal operation, bitOffset: 30, bitWidth: 1, access: read-write}
+      SFTRST: {description: Set this bit to zero to enable a normal DCP operation, bitOffset: 31, bitWidth: 1, access: read-write}
+  CTRL_SET:
+    description: DCP control register 0
+    addressOffset: 0x4
+    resetValue: 0xf0800000
+    resetMask: 0xffffffff
+    fields:
+      CHANNEL_INTERRUPT_ENABLE: {description: Per-channel interrupt enable bit, bitOffset: 0, bitWidth: 8, access: read-write}
+      ENABLE_CONTEXT_SWITCHING: {description: Enable automatic context switching for the channels, bitOffset: 21, bitWidth: 1, access: read-write}
+      ENABLE_CONTEXT_CACHING: {description: The software must set this bit to enable the caching of contexts between the operations, bitOffset: 22, bitWidth: 1, access: read-write}
+      GATHER_RESIDUAL_WRITES: {description: The software must set this bit to enable the ragged writes to the unaligned buffers to be gathered between multiple write operations, bitOffset: 23, bitWidth: 1, access: read-write}
+      PRESENT_SHA: {description: Indicates whether the SHA1/SHA2 functions are present., bitOffset: 28, bitWidth: 1, access: read-only}
+      PRESENT_CRYPTO: {description: Indicates whether the crypto (cipher/hash) functions are present., bitOffset: 29, bitWidth: 1, access: read-only}
+      CLKGATE: {description: This bit must be set to zero for a normal operation, bitOffset: 30, bitWidth: 1, access: read-write}
+      SFTRST: {description: Set this bit to zero to enable a normal DCP operation, bitOffset: 31, bitWidth: 1, access: read-write}
+  CTRL_CLR:
+    description: DCP control register 0
+    addressOffset: 0x8
+    resetValue: 0xf0800000
+    resetMask: 0xffffffff
+    fields:
+      CHANNEL_INTERRUPT_ENABLE: {description: Per-channel interrupt enable bit, bitOffset: 0, bitWidth: 8, access: read-write}
+      ENABLE_CONTEXT_SWITCHING: {description: Enable automatic context switching for the channels, bitOffset: 21, bitWidth: 1, access: read-write}
+      ENABLE_CONTEXT_CACHING: {description: The software must set this bit to enable the caching of contexts between the operations, bitOffset: 22, bitWidth: 1, access: read-write}
+      GATHER_RESIDUAL_WRITES: {description: The software must set this bit to enable the ragged writes to the unaligned buffers to be gathered between multiple write operations, bitOffset: 23, bitWidth: 1, access: read-write}
+      PRESENT_SHA: {description: Indicates whether the SHA1/SHA2 functions are present., bitOffset: 28, bitWidth: 1, access: read-only}
+      PRESENT_CRYPTO: {description: Indicates whether the crypto (cipher/hash) functions are present., bitOffset: 29, bitWidth: 1, access: read-only}
+      CLKGATE: {description: This bit must be set to zero for a normal operation, bitOffset: 30, bitWidth: 1, access: read-write}
+      SFTRST: {description: Set this bit to zero to enable a normal DCP operation, bitOffset: 31, bitWidth: 1, access: read-write}
+  CTRL_TOG:
+    description: DCP control register 0
+    addressOffset: 0xc
+    resetValue: 0xf0800000
+    resetMask: 0xffffffff
+    fields:
+      CHANNEL_INTERRUPT_ENABLE: {description: Per-channel interrupt enable bit, bitOffset: 0, bitWidth: 8, access: read-write}
+      ENABLE_CONTEXT_SWITCHING: {description: Enable automatic context switching for the channels, bitOffset: 21, bitWidth: 1, access: read-write}
+      ENABLE_CONTEXT_CACHING: {description: The software must set this bit to enable the caching of contexts between the operations, bitOffset: 22, bitWidth: 1, access: read-write}
+      GATHER_RESIDUAL_WRITES: {description: The software must set this bit to enable the ragged writes to the unaligned buffers to be gathered between multiple write operations, bitOffset: 23, bitWidth: 1, access: read-write}
+      PRESENT_SHA: {description: Indicates whether the SHA1/SHA2 functions are present., bitOffset: 28, bitWidth: 1, access: read-only}
+      PRESENT_CRYPTO: {description: Indicates whether the crypto (cipher/hash) functions are present., bitOffset: 29, bitWidth: 1, access: read-only}
+      CLKGATE: {description: This bit must be set to zero for a normal operation, bitOffset: 30, bitWidth: 1, access: read-write}
+      SFTRST: {description: Set this bit to zero to enable a normal DCP operation, bitOffset: 31, bitWidth: 1, access: read-write}
+  STAT:
+    description: DCP status register
+    addressOffset: 0x10
+    resetValue: 0x10000000
+    resetMask: 0xffffffff
+    fields:
+      IRQ: {description: Indicates which channels have pending interrupt requests, bitOffset: 0, bitWidth: 4, access: read-write}
+      READY_CHANNELS: {description: Indicates which channels are ready to proceed with a transfer (the active channel is also included), bitOffset: 16, bitWidth: 8, access: read-only}
+      CUR_CHANNEL: {description: Current (active) channel (encoded), bitOffset: 24, bitWidth: 4, access: read-only}
+      OTP_KEY_READY: {description: "When set, it indicates that the OTP key is shifted from the fuse block and is ready for use.", bitOffset: 28, bitWidth: 1, access: read-only}
+  STAT_SET:
+    description: DCP status register
+    addressOffset: 0x14
+    resetValue: 0x10000000
+    resetMask: 0xffffffff
+    fields:
+      IRQ: {description: Indicates which channels have pending interrupt requests, bitOffset: 0, bitWidth: 4, access: read-write}
+      READY_CHANNELS: {description: Indicates which channels are ready to proceed with a transfer (the active channel is also included), bitOffset: 16, bitWidth: 8, access: read-only}
+      CUR_CHANNEL: {description: Current (active) channel (encoded), bitOffset: 24, bitWidth: 4, access: read-only}
+      OTP_KEY_READY: {description: "When set, it indicates that the OTP key is shifted from the fuse block and is ready for use.", bitOffset: 28, bitWidth: 1, access: read-only}
+  STAT_CLR:
+    description: DCP status register
+    addressOffset: 0x18
+    resetValue: 0x10000000
+    resetMask: 0xffffffff
+    fields:
+      IRQ: {description: Indicates which channels have pending interrupt requests, bitOffset: 0, bitWidth: 4, access: read-write}
+      READY_CHANNELS: {description: Indicates which channels are ready to proceed with a transfer (the active channel is also included), bitOffset: 16, bitWidth: 8, access: read-only}
+      CUR_CHANNEL: {description: Current (active) channel (encoded), bitOffset: 24, bitWidth: 4, access: read-only}
+      OTP_KEY_READY: {description: "When set, it indicates that the OTP key is shifted from the fuse block and is ready for use.", bitOffset: 28, bitWidth: 1, access: read-only}
+  STAT_TOG:
+    description: DCP status register
+    addressOffset: 0x1c
+    resetValue: 0x10000000
+    resetMask: 0xffffffff
+    fields:
+      IRQ: {description: Indicates which channels have pending interrupt requests, bitOffset: 0, bitWidth: 4, access: read-write}
+      READY_CHANNELS: {description: Indicates which channels are ready to proceed with a transfer (the active channel is also included), bitOffset: 16, bitWidth: 8, access: read-only}
+      CUR_CHANNEL: {description: Current (active) channel (encoded), bitOffset: 24, bitWidth: 4, access: read-only}
+      OTP_KEY_READY: {description: "When set, it indicates that the OTP key is shifted from the fuse block and is ready for use.", bitOffset: 28, bitWidth: 1, access: read-only}
+  CHANNELCTRL:
+    description: DCP channel control register
+    addressOffset: 0x20
+    resetValue: 0x0
+    resetMask: 0xffffffff
+    fields:
+      ENABLE_CHANNEL: {description: Setting a bit in this field enables the DMA channel associated with it, bitOffset: 0, bitWidth: 8, access: read-write}
+      HIGH_PRIORITY_CHANNEL: {description: Setting a bit in this field causes the corresponding channel to have high-priority arbitration, bitOffset: 8, bitWidth: 8, access: read-write}
+      CH0_IRQ_MERGED: {description: Indicates that the interrupt for channel 0 must be merged with the other interrupts on the shared dcp_irq interrupt, bitOffset: 16, bitWidth: 1, access: read-write}
+  CHANNELCTRL_SET:
+    description: DCP channel control register
+    addressOffset: 0x24
+    resetValue: 0x0
+    resetMask: 0xffffffff
+    fields:
+      ENABLE_CHANNEL: {description: Setting a bit in this field enables the DMA channel associated with it, bitOffset: 0, bitWidth: 8, access: read-write}
+      HIGH_PRIORITY_CHANNEL: {description: Setting a bit in this field causes the corresponding channel to have high-priority arbitration, bitOffset: 8, bitWidth: 8, access: read-write}
+      CH0_IRQ_MERGED: {description: Indicates that the interrupt for channel 0 must be merged with the other interrupts on the shared dcp_irq interrupt, bitOffset: 16, bitWidth: 1, access: read-write}
+  CHANNELCTRL_CLR:
+    description: DCP channel control register
+    addressOffset: 0x28
+    resetValue: 0x0
+    resetMask: 0xffffffff
+    fields:
+      ENABLE_CHANNEL: {description: Setting a bit in this field enables the DMA channel associated with it, bitOffset: 0, bitWidth: 8, access: read-write}
+      HIGH_PRIORITY_CHANNEL: {description: Setting a bit in this field causes the corresponding channel to have high-priority arbitration, bitOffset: 8, bitWidth: 8, access: read-write}
+      CH0_IRQ_MERGED: {description: Indicates that the interrupt for channel 0 must be merged with the other interrupts on the shared dcp_irq interrupt, bitOffset: 16, bitWidth: 1, access: read-write}
+  CHANNELCTRL_TOG:
+    description: DCP channel control register
+    addressOffset: 0x2c
+    resetValue: 0x0
+    resetMask: 0xffffffff
+    fields:
+      ENABLE_CHANNEL: {description: Setting a bit in this field enables the DMA channel associated with it, bitOffset: 0, bitWidth: 8, access: read-write}
+      HIGH_PRIORITY_CHANNEL: {description: Setting a bit in this field causes the corresponding channel to have high-priority arbitration, bitOffset: 8, bitWidth: 8, access: read-write}
+      CH0_IRQ_MERGED: {description: Indicates that the interrupt for channel 0 must be merged with the other interrupts on the shared dcp_irq interrupt, bitOffset: 16, bitWidth: 1, access: read-write}
+  CAPABILITY0:
+    description: DCP capability 0 register
+    addressOffset: 0x30
+    resetValue: 0x404
+    resetMask: 0xffffffff
+    fields:
+      NUM_KEYS: {description: Encoded value indicating the number of key-storage locations implemented in the design, bitOffset: 0, bitWidth: 8, access: read-only}
+      NUM_CHANNELS: {description: Encoded value indicating the number of channels implemented in the design, bitOffset: 8, bitWidth: 4, access: read-only}
+      DISABLE_UNIQUE_KEY: {description: Write to a 1 to disable the per-device unique key, bitOffset: 29, bitWidth: 1, access: read-write}
+      DISABLE_DECRYPT: {description: Write to 1 to disable the decryption, bitOffset: 31, bitWidth: 1, access: read-write}
+  CAPABILITY1:
+    description: DCP capability 1 register
+    addressOffset: 0x40
+    access: read-only
+    resetValue: 0x70001
+    resetMask: 0xffffffff
+    fields:
+      CIPHER_ALGORITHMS: {description: One-hot field indicating which cipher algorithms are available, bitOffset: 0, bitWidth: 16, access: read-only}
+      HASH_ALGORITHMS: {description: One-hot field indicating which hashing features are implemented in the hardware, bitOffset: 16, bitWidth: 16, access: read-only}
+  CONTEXT:
+    description: DCP context buffer pointer
+    addressOffset: 0x50
+    resetValue: 0x0
+    resetMask: 0xffffffff
+    fields:
+      ADDR: {description: Context pointer address, bitOffset: 0, bitWidth: 32, access: read-write}
+  KEY:
+    description: DCP key index
+    addressOffset: 0x60
+    resetValue: 0x0
+    resetMask: 0xffffffff
+    fields:
+      SUBWORD: {description: Key subword pointer, bitOffset: 0, bitWidth: 2, access: read-write}
+      INDEX: {description: "Key index pointer. The valid indices are 0-[number_keys].", bitOffset: 4, bitWidth: 2, access: read-write}
+  KEYDATA:
+    description: DCP key data
+    addressOffset: 0x70
+    resetValue: 0x0
+    resetMask: 0xffffffff
+    fields:
+      DATA: {description: Word 0 data for the key. This is the least-significant word., bitOffset: 0, bitWidth: 32, access: read-write}
+  PACKET0:
+    description: DCP work packet 0 status register
+    addressOffset: 0x80
+    access: read-only
+    resetValue: 0x0
+    resetMask: 0xffffffff
+    fields:
+      ADDR: {description: Next pointer register, bitOffset: 0, bitWidth: 32, access: read-only}
+  PACKET1:
+    description: DCP work packet 1 status register
+    addressOffset: 0x90
+    access: read-only
+    resetValue: 0x0
+    resetMask: 0xffffffff
+    fields:
+      INTERRUPT: {description: Reflects whether the channel must issue an interrupt upon the completion of the packet., bitOffset: 0, bitWidth: 1, access: read-only}
+      DECR_SEMAPHORE: {description: "Reflects whether the channel's semaphore must be decremented at the end of the current operation", bitOffset: 1, bitWidth: 1, access: read-only}
+      CHAIN: {description: "Reflects whether the next command pointer register must be loaded into the channel's current descriptor pointer", bitOffset: 2, bitWidth: 1, access: read-only}
+      CHAIN_CONTIGUOUS: {description: "Reflects whether the next packet's address is located following this packet's payload.", bitOffset: 3, bitWidth: 1, access: read-only}
+      ENABLE_MEMCOPY: {description: Reflects whether the selected memory-copy (memcopy) function should be enabled for this operation., bitOffset: 4, bitWidth: 1, access: read-only}
+      ENABLE_CIPHER: {description: Reflects whether the selected cipher function must be enabled for this operation., bitOffset: 5, bitWidth: 1, access: read-only}
+      ENABLE_HASH: {description: Reflects whether the selected hashing function must be enabled for this operation., bitOffset: 6, bitWidth: 1, access: read-only}
+      ENABLE_BLIT: {description: Reflects whether the DCP must perform a blit operation, bitOffset: 7, bitWidth: 1, access: read-only}
+      CIPHER_ENCRYPT: {description: "When the cipher block is enabled, this bit indicates whether the operation is encryption or decryption", bitOffset: 8, bitWidth: 1, access: read-only}
+      CIPHER_INIT: {description: Reflects whether the cipher block must load the initialization vector from the payload for this operation, bitOffset: 9, bitWidth: 1, access: read-only}
+      OTP_KEY: {description: Reflects whether a hardware-based key must be used, bitOffset: 10, bitWidth: 1, access: read-only}
+      PAYLOAD_KEY: {description: "When set, it indicates the payload contains the key", bitOffset: 11, bitWidth: 1, access: read-only}
+      HASH_INIT: {description: "Reflects whether the current hashing block is the initial block in the hashing operation, so the hash registers must be initialized before the operation", bitOffset: 12, bitWidth: 1, access: read-only}
+      HASH_TERM: {description: "Reflects whether the current hashing block is the final block in the hashing operation, so the hash padding must be applied by the hardware", bitOffset: 13, bitWidth: 1, access: read-only}
+      CHECK_HASH: {description: Reflects whether the calculated hash value must be compared to the hash provided in the payload., bitOffset: 14, bitWidth: 1, access: read-only}
+      HASH_OUTPUT: {description: "When the hashing is enabled, this bit controls whether the input or output data is hashed.", bitOffset: 15, bitWidth: 1, access: read-only}
+      CONSTANT_FILL: {description: "When this bit is set (MEMCOPY and BLIT modes only), the DCP simply fills the destination buffer with the value found in the source address field", bitOffset: 16, bitWidth: 1, access: read-only}
+      TEST_SEMA_IRQ: {description: "This bit is used to test the channel semaphore transition to 0. FOR TEST USE ONLY!", bitOffset: 17, bitWidth: 1, access: read-only}
+      KEY_BYTESWAP: {description: Reflects whether the DCP engine swaps the key bytes (big-endian key)., bitOffset: 18, bitWidth: 1, access: read-only}
+      KEY_WORDSWAP: {description: Reflects whether the DCP engine swaps the key words (big-endian key)., bitOffset: 19, bitWidth: 1, access: read-only}
+      INPUT_BYTESWAP: {description: Reflects whether the DCP engine byteswaps the input data (big-endian data)., bitOffset: 20, bitWidth: 1, access: read-only}
+      INPUT_WORDSWAP: {description: Reflects whether the DCP engine wordswaps the input data (big-endian data)., bitOffset: 21, bitWidth: 1, access: read-only}
+      OUTPUT_BYTESWAP: {description: Reflects whether the DCP engine byteswaps the output data (big-endian data)., bitOffset: 22, bitWidth: 1, access: read-only}
+      OUTPUT_WORDSWAP: {description: Reflects whether the DCP engine wordswaps the output data (big-endian data)., bitOffset: 23, bitWidth: 1, access: read-only}
+      TAG: {description: Packet Tag, bitOffset: 24, bitWidth: 8, access: read-only}
+  PACKET2:
+    description: DCP work packet 2 status register
+    addressOffset: 0xa0
+    access: read-only
+    resetValue: 0x0
+    resetMask: 0xffffffff
+    fields:
+      CIPHER_SELECT: {description: Cipher selection field, bitOffset: 0, bitWidth: 4, access: read-only}
+      CIPHER_MODE: {description: Cipher mode selection field. Reflects the mode of operation for the cipher operations., bitOffset: 4, bitWidth: 4, access: read-only}
+      KEY_SELECT: {description: Key selection field, bitOffset: 8, bitWidth: 8, access: read-only}
+      HASH_SELECT: {description: Hash Selection Field, bitOffset: 16, bitWidth: 4, access: read-only}
+      CIPHER_CFG: {description: Cipher configuration bits. Optional configuration bits are required for the ciphers., bitOffset: 24, bitWidth: 8, access: read-only}
+  PACKET3:
+    description: DCP work packet 3 status register
+    addressOffset: 0xb0
+    access: read-only
+    resetValue: 0x0
+    resetMask: 0xffffffff
+    fields:
+      ADDR: {description: Source buffer address pointer, bitOffset: 0, bitWidth: 32, access: read-only}
+  PACKET4:
+    description: DCP work packet 4 status register
+    addressOffset: 0xc0
+    access: read-only
+    resetValue: 0x0
+    resetMask: 0xffffffff
+    fields:
+      ADDR: {description: Destination buffer address pointer, bitOffset: 0, bitWidth: 32, access: read-only}
+  PACKET5:
+    description: DCP work packet 5 status register
+    addressOffset: 0xd0
+    access: read-only
+    resetValue: 0x0
+    resetMask: 0xffffffff
+    fields:
+      COUNT: {description: Byte count register. This value is the working value and updates as the operation proceeds., bitOffset: 0, bitWidth: 32, access: read-only}
+  PACKET6:
+    description: DCP work packet 6 status register
+    addressOffset: 0xe0
+    access: read-only
+    resetValue: 0x0
+    resetMask: 0xffffffff
+    fields:
+      ADDR: {description: This regiser reflects the payload pointer for the current control packet., bitOffset: 0, bitWidth: 32, access: read-only}
+  CH0CMDPTR:
+    description: DCP channel 0 command pointer address register
+    addressOffset: 0x100
+    resetValue: 0x0
+    resetMask: 0xffffffff
+    fields:
+      ADDR: {description: Pointer to the descriptor structure to be processed for channel 0., bitOffset: 0, bitWidth: 32, access: read-write}
+  CH0SEMA:
+    description: DCP channel 0 semaphore register
+    addressOffset: 0x110
+    resetValue: 0x0
+    resetMask: 0xffffffff
+    fields:
+      INCREMENT: {description: The value written to this field is added to the semaphore count in an atomic way such that the simultaneous software adds and DCP hardware substracts happening on the same clock are protected, bitOffset: 0, bitWidth: 8, access: read-write}
+      VALUE: {description: This read-only field shows the current (instantaneous) value of the semaphore counter., bitOffset: 16, bitWidth: 8, access: read-only}
+  CH0STAT:
+    description: DCP channel 0 status register
+    addressOffset: 0x120
+    resetValue: 0x0
+    resetMask: 0xffffffff
+    fields:
+      HASH_MISMATCH: {description: This bit indicates that a hashing check operation mismatched for the control packets that enable the HASH_CHECK bit, bitOffset: 1, bitWidth: 1, access: read-write}
+      ERROR_SETUP: {description: This bit indicates that the hardware detected an invalid programming configuration (such as a buffer length that is not a multiple of the natural data size for the operation), bitOffset: 2, bitWidth: 1, access: read-write}
+      ERROR_PACKET: {description: "This bit indicates that a bus error occurred when reading the packet or payload, or when writing the status back to the packet payload", bitOffset: 3, bitWidth: 1, access: read-write}
+      ERROR_SRC: {description: This bit indicates that a bus error occurred when reading from the source buffer, bitOffset: 4, bitWidth: 1, access: read-write}
+      ERROR_DST: {description: This bit indicates that a bus error occurred when storing to the destination buffer, bitOffset: 5, bitWidth: 1, access: read-write}
+      ERROR_PAGEFAULT: {description: This bit indicates that a page fault occurred while converting a virtual address to a physical address, bitOffset: 6, bitWidth: 1, access: read-write}
+      ERROR_CODE: {description: Indicates the additional error codes for some of the error conditions, bitOffset: 16, bitWidth: 8, access: read-write}
+      TAG: {description: Indicates the tag from the last completed packet in the command structure, bitOffset: 24, bitWidth: 8, access: read-only}
+  CH0STAT_SET:
+    description: DCP channel 0 status register
+    addressOffset: 0x124
+    resetValue: 0x0
+    resetMask: 0xffffffff
+    fields:
+      HASH_MISMATCH: {description: This bit indicates that a hashing check operation mismatched for the control packets that enable the HASH_CHECK bit, bitOffset: 1, bitWidth: 1, access: read-write}
+      ERROR_SETUP: {description: This bit indicates that the hardware detected an invalid programming configuration (such as a buffer length that is not a multiple of the natural data size for the operation), bitOffset: 2, bitWidth: 1, access: read-write}
+      ERROR_PACKET: {description: "This bit indicates that a bus error occurred when reading the packet or payload, or when writing the status back to the packet payload", bitOffset: 3, bitWidth: 1, access: read-write}
+      ERROR_SRC: {description: This bit indicates that a bus error occurred when reading from the source buffer, bitOffset: 4, bitWidth: 1, access: read-write}
+      ERROR_DST: {description: This bit indicates that a bus error occurred when storing to the destination buffer, bitOffset: 5, bitWidth: 1, access: read-write}
+      ERROR_PAGEFAULT: {description: This bit indicates that a page fault occurred while converting a virtual address to a physical address, bitOffset: 6, bitWidth: 1, access: read-write}
+      ERROR_CODE: {description: Indicates the additional error codes for some of the error conditions, bitOffset: 16, bitWidth: 8, access: read-write}
+      TAG: {description: Indicates the tag from the last completed packet in the command structure, bitOffset: 24, bitWidth: 8, access: read-only}
+  CH0STAT_CLR:
+    description: DCP channel 0 status register
+    addressOffset: 0x128
+    resetValue: 0x0
+    resetMask: 0xffffffff
+    fields:
+      HASH_MISMATCH: {description: This bit indicates that a hashing check operation mismatched for the control packets that enable the HASH_CHECK bit, bitOffset: 1, bitWidth: 1, access: read-write}
+      ERROR_SETUP: {description: This bit indicates that the hardware detected an invalid programming configuration (such as a buffer length that is not a multiple of the natural data size for the operation), bitOffset: 2, bitWidth: 1, access: read-write}
+      ERROR_PACKET: {description: "This bit indicates that a bus error occurred when reading the packet or payload, or when writing the status back to the packet payload", bitOffset: 3, bitWidth: 1, access: read-write}
+      ERROR_SRC: {description: This bit indicates that a bus error occurred when reading from the source buffer, bitOffset: 4, bitWidth: 1, access: read-write}
+      ERROR_DST: {description: This bit indicates that a bus error occurred when storing to the destination buffer, bitOffset: 5, bitWidth: 1, access: read-write}
+      ERROR_PAGEFAULT: {description: This bit indicates that a page fault occurred while converting a virtual address to a physical address, bitOffset: 6, bitWidth: 1, access: read-write}
+      ERROR_CODE: {description: Indicates the additional error codes for some of the error conditions, bitOffset: 16, bitWidth: 8, access: read-write}
+      TAG: {description: Indicates the tag from the last completed packet in the command structure, bitOffset: 24, bitWidth: 8, access: read-only}
+  CH0STAT_TOG:
+    description: DCP channel 0 status register
+    addressOffset: 0x12c
+    resetValue: 0x0
+    resetMask: 0xffffffff
+    fields:
+      HASH_MISMATCH: {description: This bit indicates that a hashing check operation mismatched for the control packets that enable the HASH_CHECK bit, bitOffset: 1, bitWidth: 1, access: read-write}
+      ERROR_SETUP: {description: This bit indicates that the hardware detected an invalid programming configuration (such as a buffer length that is not a multiple of the natural data size for the operation), bitOffset: 2, bitWidth: 1, access: read-write}
+      ERROR_PACKET: {description: "This bit indicates that a bus error occurred when reading the packet or payload, or when writing the status back to the packet payload", bitOffset: 3, bitWidth: 1, access: read-write}
+      ERROR_SRC: {description: This bit indicates that a bus error occurred when reading from the source buffer, bitOffset: 4, bitWidth: 1, access: read-write}
+      ERROR_DST: {description: This bit indicates that a bus error occurred when storing to the destination buffer, bitOffset: 5, bitWidth: 1, access: read-write}
+      ERROR_PAGEFAULT: {description: This bit indicates that a page fault occurred while converting a virtual address to a physical address, bitOffset: 6, bitWidth: 1, access: read-write}
+      ERROR_CODE: {description: Indicates the additional error codes for some of the error conditions, bitOffset: 16, bitWidth: 8, access: read-write}
+      TAG: {description: Indicates the tag from the last completed packet in the command structure, bitOffset: 24, bitWidth: 8, access: read-only}
+  CH0OPTS:
+    description: DCP channel 0 options register
+    addressOffset: 0x130
+    resetValue: 0x0
+    resetMask: 0xffffffff
+    fields:
+      RECOVERY_TIMER: {description: This field indicates the recovery time for the channel, bitOffset: 0, bitWidth: 16, access: read-write}
+  CH0OPTS_SET:
+    description: DCP channel 0 options register
+    addressOffset: 0x134
+    resetValue: 0x0
+    resetMask: 0xffffffff
+    fields:
+      RECOVERY_TIMER: {description: This field indicates the recovery time for the channel, bitOffset: 0, bitWidth: 16, access: read-write}
+  CH0OPTS_CLR:
+    description: DCP channel 0 options register
+    addressOffset: 0x138
+    resetValue: 0x0
+    resetMask: 0xffffffff
+    fields:
+      RECOVERY_TIMER: {description: This field indicates the recovery time for the channel, bitOffset: 0, bitWidth: 16, access: read-write}
+  CH0OPTS_TOG:
+    description: DCP channel 0 options register
+    addressOffset: 0x13c
+    resetValue: 0x0
+    resetMask: 0xffffffff
+    fields:
+      RECOVERY_TIMER: {description: This field indicates the recovery time for the channel, bitOffset: 0, bitWidth: 16, access: read-write}
+  CH1CMDPTR:
+    description: DCP channel 1 command pointer address register
+    addressOffset: 0x140
+    resetValue: 0x0
+    resetMask: 0xffffffff
+    fields:
+      ADDR: {description: Pointer to the descriptor structure to be processed for channel 1., bitOffset: 0, bitWidth: 32, access: read-write}
+  CH1SEMA:
+    description: DCP channel 1 semaphore register
+    addressOffset: 0x150
+    resetValue: 0x0
+    resetMask: 0xffffffff
+    fields:
+      INCREMENT: {description: "The value written to this field is added to the semaphore count in an atomic way, such that the simultaneous software adds and the DCP hardware substracts happening on the same clock are protected", bitOffset: 0, bitWidth: 8, access: read-write}
+      VALUE: {description: This read-only field shows the current (instantaneous) value of the semaphore counter., bitOffset: 16, bitWidth: 8, access: read-only}
+  CH1STAT:
+    description: DCP channel 1 status register
+    addressOffset: 0x160
+    resetValue: 0x0
+    resetMask: 0xffffffff
+    fields:
+      HASH_MISMATCH: {description: This bit indicates that a hashing check operation is mismatched for the control packets that enable the HASH_CHECK bit, bitOffset: 1, bitWidth: 1, access: read-write}
+      ERROR_SETUP: {description: This bit indicates that the hardware detected an invalid programming configuration (such as a buffer length that is not a multiple of the natural data size for the operation), bitOffset: 2, bitWidth: 1, access: read-write}
+      ERROR_PACKET: {description: "This bit indicates that a bus error occurred when reading the packet or payload, or when writing the status back to the packet paylaod", bitOffset: 3, bitWidth: 1, access: read-write}
+      ERROR_SRC: {description: This bit indicates that a bus error occurred when reading from the source buffer, bitOffset: 4, bitWidth: 1, access: read-write}
+      ERROR_DST: {description: This bit indicates that a bus error occurred when storing to the destination buffer, bitOffset: 5, bitWidth: 1, access: read-write}
+      ERROR_PAGEFAULT: {description: This bit indicates that a page fault occurred while converting a virtual address to a physical address, bitOffset: 6, bitWidth: 1, access: read-write}
+      ERROR_CODE: {description: Indicates the additional error codes for some of the error conditions., bitOffset: 16, bitWidth: 8, access: read-write}
+      TAG: {description: Indicates the tag from the last completed packet in the command structure., bitOffset: 24, bitWidth: 8, access: read-only}
+  CH1STAT_SET:
+    description: DCP channel 1 status register
+    addressOffset: 0x164
+    resetValue: 0x0
+    resetMask: 0xffffffff
+    fields:
+      HASH_MISMATCH: {description: This bit indicates that a hashing check operation is mismatched for the control packets that enable the HASH_CHECK bit, bitOffset: 1, bitWidth: 1, access: read-write}
+      ERROR_SETUP: {description: This bit indicates that the hardware detected an invalid programming configuration (such as a buffer length that is not a multiple of the natural data size for the operation), bitOffset: 2, bitWidth: 1, access: read-write}
+      ERROR_PACKET: {description: "This bit indicates that a bus error occurred when reading the packet or payload, or when writing the status back to the packet paylaod", bitOffset: 3, bitWidth: 1, access: read-write}
+      ERROR_SRC: {description: This bit indicates that a bus error occurred when reading from the source buffer, bitOffset: 4, bitWidth: 1, access: read-write}
+      ERROR_DST: {description: This bit indicates that a bus error occurred when storing to the destination buffer, bitOffset: 5, bitWidth: 1, access: read-write}
+      ERROR_PAGEFAULT: {description: This bit indicates that a page fault occurred while converting a virtual address to a physical address, bitOffset: 6, bitWidth: 1, access: read-write}
+      ERROR_CODE: {description: Indicates the additional error codes for some of the error conditions., bitOffset: 16, bitWidth: 8, access: read-write}
+      TAG: {description: Indicates the tag from the last completed packet in the command structure., bitOffset: 24, bitWidth: 8, access: read-only}
+  CH1STAT_CLR:
+    description: DCP channel 1 status register
+    addressOffset: 0x168
+    resetValue: 0x0
+    resetMask: 0xffffffff
+    fields:
+      HASH_MISMATCH: {description: This bit indicates that a hashing check operation is mismatched for the control packets that enable the HASH_CHECK bit, bitOffset: 1, bitWidth: 1, access: read-write}
+      ERROR_SETUP: {description: This bit indicates that the hardware detected an invalid programming configuration (such as a buffer length that is not a multiple of the natural data size for the operation), bitOffset: 2, bitWidth: 1, access: read-write}
+      ERROR_PACKET: {description: "This bit indicates that a bus error occurred when reading the packet or payload, or when writing the status back to the packet paylaod", bitOffset: 3, bitWidth: 1, access: read-write}
+      ERROR_SRC: {description: This bit indicates that a bus error occurred when reading from the source buffer, bitOffset: 4, bitWidth: 1, access: read-write}
+      ERROR_DST: {description: This bit indicates that a bus error occurred when storing to the destination buffer, bitOffset: 5, bitWidth: 1, access: read-write}
+      ERROR_PAGEFAULT: {description: This bit indicates that a page fault occurred while converting a virtual address to a physical address, bitOffset: 6, bitWidth: 1, access: read-write}
+      ERROR_CODE: {description: Indicates the additional error codes for some of the error conditions., bitOffset: 16, bitWidth: 8, access: read-write}
+      TAG: {description: Indicates the tag from the last completed packet in the command structure., bitOffset: 24, bitWidth: 8, access: read-only}
+  CH1STAT_TOG:
+    description: DCP channel 1 status register
+    addressOffset: 0x16c
+    resetValue: 0x0
+    resetMask: 0xffffffff
+    fields:
+      HASH_MISMATCH: {description: This bit indicates that a hashing check operation is mismatched for the control packets that enable the HASH_CHECK bit, bitOffset: 1, bitWidth: 1, access: read-write}
+      ERROR_SETUP: {description: This bit indicates that the hardware detected an invalid programming configuration (such as a buffer length that is not a multiple of the natural data size for the operation), bitOffset: 2, bitWidth: 1, access: read-write}
+      ERROR_PACKET: {description: "This bit indicates that a bus error occurred when reading the packet or payload, or when writing the status back to the packet paylaod", bitOffset: 3, bitWidth: 1, access: read-write}
+      ERROR_SRC: {description: This bit indicates that a bus error occurred when reading from the source buffer, bitOffset: 4, bitWidth: 1, access: read-write}
+      ERROR_DST: {description: This bit indicates that a bus error occurred when storing to the destination buffer, bitOffset: 5, bitWidth: 1, access: read-write}
+      ERROR_PAGEFAULT: {description: This bit indicates that a page fault occurred while converting a virtual address to a physical address, bitOffset: 6, bitWidth: 1, access: read-write}
+      ERROR_CODE: {description: Indicates the additional error codes for some of the error conditions., bitOffset: 16, bitWidth: 8, access: read-write}
+      TAG: {description: Indicates the tag from the last completed packet in the command structure., bitOffset: 24, bitWidth: 8, access: read-only}
+  CH1OPTS:
+    description: DCP channel 1 options register
+    addressOffset: 0x170
+    resetValue: 0x0
+    resetMask: 0xffffffff
+    fields:
+      RECOVERY_TIMER: {description: This field indicates the recovery time for the channel, bitOffset: 0, bitWidth: 16, access: read-write}
+  CH1OPTS_SET:
+    description: DCP channel 1 options register
+    addressOffset: 0x174
+    resetValue: 0x0
+    resetMask: 0xffffffff
+    fields:
+      RECOVERY_TIMER: {description: This field indicates the recovery time for the channel, bitOffset: 0, bitWidth: 16, access: read-write}
+  CH1OPTS_CLR:
+    description: DCP channel 1 options register
+    addressOffset: 0x178
+    resetValue: 0x0
+    resetMask: 0xffffffff
+    fields:
+      RECOVERY_TIMER: {description: This field indicates the recovery time for the channel, bitOffset: 0, bitWidth: 16, access: read-write}
+  CH1OPTS_TOG:
+    description: DCP channel 1 options register
+    addressOffset: 0x17c
+    resetValue: 0x0
+    resetMask: 0xffffffff
+    fields:
+      RECOVERY_TIMER: {description: This field indicates the recovery time for the channel, bitOffset: 0, bitWidth: 16, access: read-write}
+  CH2CMDPTR:
+    description: DCP channel 2 command pointer address register
+    addressOffset: 0x180
+    resetValue: 0x0
+    resetMask: 0xffffffff
+    fields:
+      ADDR: {description: Pointer to the descriptor structure to be processed for channel 2., bitOffset: 0, bitWidth: 32, access: read-write}
+  CH2SEMA:
+    description: DCP channel 2 semaphore register
+    addressOffset: 0x190
+    resetValue: 0x0
+    resetMask: 0xffffffff
+    fields:
+      INCREMENT: {description: "The value written to this field is added to the semaphore count in an atomic way, such that the simultaneous software adds and DCP hardware substracts happening on the same clock are protected", bitOffset: 0, bitWidth: 8, access: read-write}
+      VALUE: {description: This read-only field shows the current (instantaneous) value of the semaphore counter., bitOffset: 16, bitWidth: 8, access: read-only}
+  CH2STAT:
+    description: DCP channel 2 status register
+    addressOffset: 0x1a0
+    resetValue: 0x0
+    resetMask: 0xffffffff
+    fields:
+      HASH_MISMATCH: {description: This bit indicates that a hashing check operation is mismatched for the control packets that enable the HASH_CHECK bit, bitOffset: 1, bitWidth: 1, access: read-write}
+      ERROR_SETUP: {description: This bit indicates that the hardware detected an invalid programming configuration (such as a buffer length that is not a multiple of the natural data size for the operation), bitOffset: 2, bitWidth: 1, access: read-write}
+      ERROR_PACKET: {description: "This bit indicates that a bus error occurred when reading the packet or payload, or when writing the status back to the packet paylaod", bitOffset: 3, bitWidth: 1, access: read-write}
+      ERROR_SRC: {description: This bit indicates that a bus error occurred when reading from the source buffer, bitOffset: 4, bitWidth: 1, access: read-write}
+      ERROR_DST: {description: This bit indicates that a bus error occurred when storing to the destination buffer, bitOffset: 5, bitWidth: 1, access: read-write}
+      ERROR_PAGEFAULT: {description: This bit indicates that a page fault occurred while converting a virtual address to a physical address, bitOffset: 6, bitWidth: 1, access: read-write}
+      ERROR_CODE: {description: Indicates additional error codes for some of the error conditions., bitOffset: 16, bitWidth: 8, access: read-write}
+      TAG: {description: Indicates the tag from the last completed packet in the command structure., bitOffset: 24, bitWidth: 8, access: read-only}
+  CH2STAT_SET:
+    description: DCP channel 2 status register
+    addressOffset: 0x1a4
+    resetValue: 0x0
+    resetMask: 0xffffffff
+    fields:
+      HASH_MISMATCH: {description: This bit indicates that a hashing check operation is mismatched for the control packets that enable the HASH_CHECK bit, bitOffset: 1, bitWidth: 1, access: read-write}
+      ERROR_SETUP: {description: This bit indicates that the hardware detected an invalid programming configuration (such as a buffer length that is not a multiple of the natural data size for the operation), bitOffset: 2, bitWidth: 1, access: read-write}
+      ERROR_PACKET: {description: "This bit indicates that a bus error occurred when reading the packet or payload, or when writing the status back to the packet paylaod", bitOffset: 3, bitWidth: 1, access: read-write}
+      ERROR_SRC: {description: This bit indicates that a bus error occurred when reading from the source buffer, bitOffset: 4, bitWidth: 1, access: read-write}
+      ERROR_DST: {description: This bit indicates that a bus error occurred when storing to the destination buffer, bitOffset: 5, bitWidth: 1, access: read-write}
+      ERROR_PAGEFAULT: {description: This bit indicates that a page fault occurred while converting a virtual address to a physical address, bitOffset: 6, bitWidth: 1, access: read-write}
+      ERROR_CODE: {description: Indicates additional error codes for some of the error conditions., bitOffset: 16, bitWidth: 8, access: read-write}
+      TAG: {description: Indicates the tag from the last completed packet in the command structure., bitOffset: 24, bitWidth: 8, access: read-only}
+  CH2STAT_CLR:
+    description: DCP channel 2 status register
+    addressOffset: 0x1a8
+    resetValue: 0x0
+    resetMask: 0xffffffff
+    fields:
+      HASH_MISMATCH: {description: This bit indicates that a hashing check operation is mismatched for the control packets that enable the HASH_CHECK bit, bitOffset: 1, bitWidth: 1, access: read-write}
+      ERROR_SETUP: {description: This bit indicates that the hardware detected an invalid programming configuration (such as a buffer length that is not a multiple of the natural data size for the operation), bitOffset: 2, bitWidth: 1, access: read-write}
+      ERROR_PACKET: {description: "This bit indicates that a bus error occurred when reading the packet or payload, or when writing the status back to the packet paylaod", bitOffset: 3, bitWidth: 1, access: read-write}
+      ERROR_SRC: {description: This bit indicates that a bus error occurred when reading from the source buffer, bitOffset: 4, bitWidth: 1, access: read-write}
+      ERROR_DST: {description: This bit indicates that a bus error occurred when storing to the destination buffer, bitOffset: 5, bitWidth: 1, access: read-write}
+      ERROR_PAGEFAULT: {description: This bit indicates that a page fault occurred while converting a virtual address to a physical address, bitOffset: 6, bitWidth: 1, access: read-write}
+      ERROR_CODE: {description: Indicates additional error codes for some of the error conditions., bitOffset: 16, bitWidth: 8, access: read-write}
+      TAG: {description: Indicates the tag from the last completed packet in the command structure., bitOffset: 24, bitWidth: 8, access: read-only}
+  CH2STAT_TOG:
+    description: DCP channel 2 status register
+    addressOffset: 0x1ac
+    resetValue: 0x0
+    resetMask: 0xffffffff
+    fields:
+      HASH_MISMATCH: {description: This bit indicates that a hashing check operation is mismatched for the control packets that enable the HASH_CHECK bit, bitOffset: 1, bitWidth: 1, access: read-write}
+      ERROR_SETUP: {description: This bit indicates that the hardware detected an invalid programming configuration (such as a buffer length that is not a multiple of the natural data size for the operation), bitOffset: 2, bitWidth: 1, access: read-write}
+      ERROR_PACKET: {description: "This bit indicates that a bus error occurred when reading the packet or payload, or when writing the status back to the packet paylaod", bitOffset: 3, bitWidth: 1, access: read-write}
+      ERROR_SRC: {description: This bit indicates that a bus error occurred when reading from the source buffer, bitOffset: 4, bitWidth: 1, access: read-write}
+      ERROR_DST: {description: This bit indicates that a bus error occurred when storing to the destination buffer, bitOffset: 5, bitWidth: 1, access: read-write}
+      ERROR_PAGEFAULT: {description: This bit indicates that a page fault occurred while converting a virtual address to a physical address, bitOffset: 6, bitWidth: 1, access: read-write}
+      ERROR_CODE: {description: Indicates additional error codes for some of the error conditions., bitOffset: 16, bitWidth: 8, access: read-write}
+      TAG: {description: Indicates the tag from the last completed packet in the command structure., bitOffset: 24, bitWidth: 8, access: read-only}
+  CH2OPTS:
+    description: DCP channel 2 options register
+    addressOffset: 0x1b0
+    resetValue: 0x0
+    resetMask: 0xffffffff
+    fields:
+      RECOVERY_TIMER: {description: This field indicates the recovery time for the channel, bitOffset: 0, bitWidth: 16, access: read-write}
+  CH2OPTS_SET:
+    description: DCP channel 2 options register
+    addressOffset: 0x1b4
+    resetValue: 0x0
+    resetMask: 0xffffffff
+    fields:
+      RECOVERY_TIMER: {description: This field indicates the recovery time for the channel, bitOffset: 0, bitWidth: 16, access: read-write}
+  CH2OPTS_CLR:
+    description: DCP channel 2 options register
+    addressOffset: 0x1b8
+    resetValue: 0x0
+    resetMask: 0xffffffff
+    fields:
+      RECOVERY_TIMER: {description: This field indicates the recovery time for the channel, bitOffset: 0, bitWidth: 16, access: read-write}
+  CH2OPTS_TOG:
+    description: DCP channel 2 options register
+    addressOffset: 0x1bc
+    resetValue: 0x0
+    resetMask: 0xffffffff
+    fields:
+      RECOVERY_TIMER: {description: This field indicates the recovery time for the channel, bitOffset: 0, bitWidth: 16, access: read-write}
+  CH3CMDPTR:
+    description: DCP channel 3 command pointer address register
+    addressOffset: 0x1c0
+    resetValue: 0x0
+    resetMask: 0xffffffff
+    fields:
+      ADDR: {description: Pointer to the descriptor structure to be processed for channel 3., bitOffset: 0, bitWidth: 32, access: read-write}
+  CH3SEMA:
+    description: DCP channel 3 semaphore register
+    addressOffset: 0x1d0
+    resetValue: 0x0
+    resetMask: 0xffffffff
+    fields:
+      INCREMENT: {description: "The value written to this field is added to the semaphore count in an atomic way, such that the simultaneous software adds and DCP hardware substracts happening on the same clock are protected", bitOffset: 0, bitWidth: 8, access: read-write}
+      VALUE: {description: This read-only field shows the current (instantaneous) value of the semaphore counter., bitOffset: 16, bitWidth: 8, access: read-only}
+  CH3STAT:
+    description: DCP channel 3 status register
+    addressOffset: 0x1e0
+    resetValue: 0x0
+    resetMask: 0xffffffff
+    fields:
+      HASH_MISMATCH: {description: This bit indicates that a hashing check operation is mismatched for the control packets that enable the HASH_CHECK bit, bitOffset: 1, bitWidth: 1, access: read-write}
+      ERROR_SETUP: {description: This bit indicates that the hardware detected an invalid programming configuration (such as a buffer length that is not a multiple of the natural data size for the operation), bitOffset: 2, bitWidth: 1, access: read-write}
+      ERROR_PACKET: {description: This bit indicates that a bus error occurred when reading the packet or payload or when writing the status back to the packet paylaod, bitOffset: 3, bitWidth: 1, access: read-write}
+      ERROR_SRC: {description: This bit indicates that a bus error occurred when reading from the source buffer, bitOffset: 4, bitWidth: 1, access: read-write}
+      ERROR_DST: {description: This bit indicates that a bus error occurred when storing to the destination buffer, bitOffset: 5, bitWidth: 1, access: read-write}
+      ERROR_PAGEFAULT: {description: This bit indicates that a page fault occurred while converting a virtual address to a physical address, bitOffset: 6, bitWidth: 1, access: read-write}
+      ERROR_CODE: {description: Indicates additional error codes for some of the error conditions., bitOffset: 16, bitWidth: 8, access: read-write}
+      TAG: {description: Indicates the tag from the last completed packet in the command structure., bitOffset: 24, bitWidth: 8, access: read-only}
+  CH3STAT_SET:
+    description: DCP channel 3 status register
+    addressOffset: 0x1e4
+    resetValue: 0x0
+    resetMask: 0xffffffff
+    fields:
+      HASH_MISMATCH: {description: This bit indicates that a hashing check operation is mismatched for the control packets that enable the HASH_CHECK bit, bitOffset: 1, bitWidth: 1, access: read-write}
+      ERROR_SETUP: {description: This bit indicates that the hardware detected an invalid programming configuration (such as a buffer length that is not a multiple of the natural data size for the operation), bitOffset: 2, bitWidth: 1, access: read-write}
+      ERROR_PACKET: {description: This bit indicates that a bus error occurred when reading the packet or payload or when writing the status back to the packet paylaod, bitOffset: 3, bitWidth: 1, access: read-write}
+      ERROR_SRC: {description: This bit indicates that a bus error occurred when reading from the source buffer, bitOffset: 4, bitWidth: 1, access: read-write}
+      ERROR_DST: {description: This bit indicates that a bus error occurred when storing to the destination buffer, bitOffset: 5, bitWidth: 1, access: read-write}
+      ERROR_PAGEFAULT: {description: This bit indicates that a page fault occurred while converting a virtual address to a physical address, bitOffset: 6, bitWidth: 1, access: read-write}
+      ERROR_CODE: {description: Indicates additional error codes for some of the error conditions., bitOffset: 16, bitWidth: 8, access: read-write}
+      TAG: {description: Indicates the tag from the last completed packet in the command structure., bitOffset: 24, bitWidth: 8, access: read-only}
+  CH3STAT_CLR:
+    description: DCP channel 3 status register
+    addressOffset: 0x1e8
+    resetValue: 0x0
+    resetMask: 0xffffffff
+    fields:
+      HASH_MISMATCH: {description: This bit indicates that a hashing check operation is mismatched for the control packets that enable the HASH_CHECK bit, bitOffset: 1, bitWidth: 1, access: read-write}
+      ERROR_SETUP: {description: This bit indicates that the hardware detected an invalid programming configuration (such as a buffer length that is not a multiple of the natural data size for the operation), bitOffset: 2, bitWidth: 1, access: read-write}
+      ERROR_PACKET: {description: This bit indicates that a bus error occurred when reading the packet or payload or when writing the status back to the packet paylaod, bitOffset: 3, bitWidth: 1, access: read-write}
+      ERROR_SRC: {description: This bit indicates that a bus error occurred when reading from the source buffer, bitOffset: 4, bitWidth: 1, access: read-write}
+      ERROR_DST: {description: This bit indicates that a bus error occurred when storing to the destination buffer, bitOffset: 5, bitWidth: 1, access: read-write}
+      ERROR_PAGEFAULT: {description: This bit indicates that a page fault occurred while converting a virtual address to a physical address, bitOffset: 6, bitWidth: 1, access: read-write}
+      ERROR_CODE: {description: Indicates additional error codes for some of the error conditions., bitOffset: 16, bitWidth: 8, access: read-write}
+      TAG: {description: Indicates the tag from the last completed packet in the command structure., bitOffset: 24, bitWidth: 8, access: read-only}
+  CH3STAT_TOG:
+    description: DCP channel 3 status register
+    addressOffset: 0x1ec
+    resetValue: 0x0
+    resetMask: 0xffffffff
+    fields:
+      HASH_MISMATCH: {description: This bit indicates that a hashing check operation is mismatched for the control packets that enable the HASH_CHECK bit, bitOffset: 1, bitWidth: 1, access: read-write}
+      ERROR_SETUP: {description: This bit indicates that the hardware detected an invalid programming configuration (such as a buffer length that is not a multiple of the natural data size for the operation), bitOffset: 2, bitWidth: 1, access: read-write}
+      ERROR_PACKET: {description: This bit indicates that a bus error occurred when reading the packet or payload or when writing the status back to the packet paylaod, bitOffset: 3, bitWidth: 1, access: read-write}
+      ERROR_SRC: {description: This bit indicates that a bus error occurred when reading from the source buffer, bitOffset: 4, bitWidth: 1, access: read-write}
+      ERROR_DST: {description: This bit indicates that a bus error occurred when storing to the destination buffer, bitOffset: 5, bitWidth: 1, access: read-write}
+      ERROR_PAGEFAULT: {description: This bit indicates that a page fault occurred while converting a virtual address to a physical address, bitOffset: 6, bitWidth: 1, access: read-write}
+      ERROR_CODE: {description: Indicates additional error codes for some of the error conditions., bitOffset: 16, bitWidth: 8, access: read-write}
+      TAG: {description: Indicates the tag from the last completed packet in the command structure., bitOffset: 24, bitWidth: 8, access: read-only}
+  CH3OPTS:
+    description: DCP channel 3 options register
+    addressOffset: 0x1f0
+    resetValue: 0x0
+    resetMask: 0xffffffff
+    fields:
+      RECOVERY_TIMER: {description: This field indicates the recovery time for the channel, bitOffset: 0, bitWidth: 16, access: read-write}
+  CH3OPTS_SET:
+    description: DCP channel 3 options register
+    addressOffset: 0x1f4
+    resetValue: 0x0
+    resetMask: 0xffffffff
+    fields:
+      RECOVERY_TIMER: {description: This field indicates the recovery time for the channel, bitOffset: 0, bitWidth: 16, access: read-write}
+  CH3OPTS_CLR:
+    description: DCP channel 3 options register
+    addressOffset: 0x1f8
+    resetValue: 0x0
+    resetMask: 0xffffffff
+    fields:
+      RECOVERY_TIMER: {description: This field indicates the recovery time for the channel, bitOffset: 0, bitWidth: 16, access: read-write}
+  CH3OPTS_TOG:
+    description: DCP channel 3 options register
+    addressOffset: 0x1fc
+    resetValue: 0x0
+    resetMask: 0xffffffff
+    fields:
+      RECOVERY_TIMER: {description: This field indicates the recovery time for the channel, bitOffset: 0, bitWidth: 16, access: read-write}
+  DBGSELECT:
+    description: DCP debug select register
+    addressOffset: 0x400
+    resetValue: 0x0
+    resetMask: 0xffffffff
+    fields:
+      INDEX: {description: Selects a value to read via the debug data register., bitOffset: 0, bitWidth: 8, access: read-write}
+  DBGDATA:
+    description: DCP debug data register
+    addressOffset: 0x410
+    access: read-only
+    resetValue: 0x0
+    resetMask: 0xffffffff
+    fields:
+      DATA: {description: Debug data, bitOffset: 0, bitWidth: 32, access: read-only}
+  PAGETABLE:
+    description: DCP page table register
+    addressOffset: 0x420
+    resetValue: 0x0
+    resetMask: 0xffffffff
+    fields:
+      ENABLE: {description: Page table enable control, bitOffset: 0, bitWidth: 1, access: read-write}
+      FLUSH: {description: "Page table flush control. To flush the TLB, write this bit to 1 and then back to 0.", bitOffset: 1, bitWidth: 1, access: read-write}
+      BASE: {description: Page table base address, bitOffset: 2, bitWidth: 30, access: read-write}
+  VERSION:
+    description: DCP version register
+    addressOffset: 0x430
+    access: read-only
+    resetValue: 0x2010000
+    resetMask: 0xffffffff
+    fields:
+      STEP: {description: Fixed read-only value reflecting the stepping of the version of the design implementation., bitOffset: 0, bitWidth: 16, access: read-only}
+      MINOR: {description: Fixed read-only value reflecting the MINOR version of the design implementation., bitOffset: 16, bitWidth: 8, access: read-only}
+      MAJOR: {description: Fixed read-only value reflecting the MAJOR version of the design implementation., bitOffset: 24, bitWidth: 8, access: read-only}
+"CTRL,CTRL_SET,CTRL_CLR,CTRL_TOG":
+  CHANNEL_INTERRUPT_ENABLE:
+    CH0: [1, CH0]
+    CH1: [2, CH1]
+    CH2: [4, CH2]
+    CH3: [8, CH3]
+  PRESENT_SHA:
+    Absent: [0, Absent]
+    Present: [1, Present]
+  PRESENT_CRYPTO:
+    Absent: [0, Absent]
+    Present: [1, Present]
+"STAT,STAT_SET,STAT_CLR,STAT_TOG":
+  READY_CHANNELS:
+    CH0: [1, CH0]
+    CH1: [2, CH1]
+    CH2: [4, CH2]
+    CH3: [8, CH3]
+  CUR_CHANNEL:
+    None: [0, None]
+    CH0: [1, CH0]
+    CH1: [2, CH1]
+    CH2: [3, CH2]
+    CH3: [4, CH3]
+"CHANNELCTRL,CHANNELCTRL_SET,CHANNELCTRL_CLR,CHANNELCTRL_TOG":
+  ENABLE_CHANNEL:
+    CH0: [1, CH0]
+    CH1: [2, CH1]
+    CH2: [4, CH2]
+    CH3: [8, CH3]
+  HIGH_PRIORITY_CHANNEL:
+    CH0: [1, CH0]
+    CH1: [2, CH1]
+    CH2: [4, CH2]
+    CH3: [8, CH3]
+CAPABILITY1:
+  CIPHER_ALGORITHMS:
+    AES128: [1, AES128]
+  HASH_ALGORITHMS:
+    SHA1: [1, SHA1]
+    CRC32: [2, CRC32]
+    SHA256: [4, SHA256]
+PACKET1:
+  CIPHER_ENCRYPT:
+    DECRYPT: [0, DECRYPT]
+    ENCRYPT: [1, ENCRYPT]
+  HASH_OUTPUT:
+    INPUT: [0, INPUT]
+    OUTPUT: [1, OUTPUT]
+PACKET2:
+  CIPHER_SELECT:
+    AES128: [0, AES128]
+  CIPHER_MODE:
+    ECB: [0, ECB]
+    CBC: [1, CBC]
+  KEY_SELECT:
+    KEY0: [0, KEY0]
+    KEY1: [1, KEY1]
+    KEY2: [2, KEY2]
+    KEY3: [3, KEY3]
+    UNIQUE_KEY: [254, UNIQUE_KEY]
+    OTP_KEY: [255, OTP_KEY]
+  HASH_SELECT:
+    SHA1: [0, SHA1]
+    CRC32: [1, CRC32]
+    SHA256: [2, SHA256]
+"CH0STAT,CH0STAT_SET,CH0STAT_CLR,CH0STAT_TOG":
+  ERROR_CODE:
+    NEXT_CHAIN_IS_0: [1, Error signalled because the next pointer is 0x00000000]
+    NO_CHAIN: [2, Error signalled because the semaphore is non-zero and neither chain bit is set]
+    CONTEXT_ERROR: [3, Error signalled because an error is reported reading/writing the context buffer]
+    PAYLOAD_ERROR: [4, Error signalled because an error is reported reading/writing the payload]
+    INVALID_MODE: [5, "Error signalled because the control packet specifies an invalid mode select (for instance, blit + hash)"]
+"CH1STAT,CH1STAT_SET,CH1STAT_CLR,CH1STAT_TOG":
+  ERROR_CODE:
+    NEXT_CHAIN_IS_0: [1, Error is signalled because the next pointer is 0x00000000.]
+    NO_CHAIN: [2, Error is signalled because the semaphore is of a non-zero value and neither of the chain bits is set.]
+    CONTEXT_ERROR: [3, Error is signalled because an error was reported when reading/writing the context buffer.]
+    PAYLOAD_ERROR: [4, Error is signalled because an error was reported when reading/writing the payload.]
+    INVALID_MODE: [5, "Error is signalled because the control packet specifies an invalid mode select (for example, blit + hash)."]
+"CH2STAT,CH2STAT_SET,CH2STAT_CLR,CH2STAT_TOG":
+  ERROR_CODE:
+    NEXT_CHAIN_IS_0: [1, Error is signalled because the next pointer is 0x00000000.]
+    NO_CHAIN: [2, Error is signalled because the semaphore is of a non-zero value and neither of the chain bits is set.]
+    CONTEXT_ERROR: [3, Error is signalled because an error was reported while reading/writing the context buffer.]
+    PAYLOAD_ERROR: [4, Error is signalled because an error was reported while reading/writing the payload.]
+    INVALID_MODE: [5, "Error is signalled because the control packet specifies an invalid mode select (for instance, blit + hash)."]
+"CH3STAT,CH3STAT_SET,CH3STAT_CLR,CH3STAT_TOG":
+  ERROR_CODE:
+    NEXT_CHAIN_IS_0: [1, Error is signalled because the next pointer is 0x00000000.]
+    NO_CHAIN: [2, Error is signalled because the semaphore is of a non-zero value and neither of the chain bits is set.]
+    CONTEXT_ERROR: [3, Error is signalled because an error was reported while reading/writing the context buffer.]
+    PAYLOAD_ERROR: [4, Error is signalled because an error was reported while reading/writing the payload.]
+    INVALID_MODE: [5, "Error is signalled because the control packet specifies an invalid mode select (for example, blit + hash)."]
+DBGSELECT:
+  INDEX:
+    CONTROL: [1, CONTROL]
+    OTPKEY0: [16, OTPKEY0]
+    OTPKEY1: [17, OTPKEY1]
+    OTPKEY2: [18, OTPKEY2]
+    OTPKEY3: [19, OTPKEY3]

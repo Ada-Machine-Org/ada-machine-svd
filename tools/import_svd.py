@@ -25,9 +25,15 @@ fragments:
 - lsb and msb of a field are bitOffset and bitWidth.
 - What is only for the header files, or for a debugger, is left out (UNUSED).
 - The name of a value begins with a letter: V8K for 8K.
+- A value with bits that don't matter, as #1xx, is the lowest number that it stands for. It is left out if another
+  value of the field has that one: #0x and #x0.
+- Registers that "arrays" of sources.json names are written as an array: peripheral -> expressions for the
+  name, in which the group is the index. They must be equal.
+- What is there twice in <cpu> is there once.
+- A derived peripheral has no address block if it is that of the other one.
 - A peripheral has a groupName. If there is none, it is the name without the
   number at its end, and that of a derived peripheral is that of the other one.
-- The peripherals in "without" of sources.json are left out. The core peripherals of a
+- The peripherals in "without" of sources.json, for a family or a device, are left out. The core peripherals of a
   Cortex-M are the same for every vendor, and a family of their own describes them.
 - From the packs of Microchip: modifiedWriteValues of a register is at its fields, and if it
   has none, at one for the whole register. A reset value that the register has anyway is left out.
@@ -53,7 +59,8 @@ import svd
 import vendor
 
 
-UNUSED = 'headerStructName', 'alternatePeripheral', 'dataType', 'headerSystemFilename', 'headerDefinitionsPrefix'
+UNUSED = ('alternatePeripheral', 'dataType', 'headerDefinitionsPrefix', 'headerStructName', 'headerSystemFilename',
+          'prependToName')
 
 
 def inherit(x, tags, below):
@@ -67,13 +74,38 @@ def inherit(x, tags, below):
             x.remove(e)
 
 
+def binary(values):
+    """Write #101 and #1xx of a list of values as numbers"""
+    loose = []
+    for x in values:
+        text = x.findtext('value') or ''
+        if text[:1] == '#':
+            x.find('value').text = str(int(text[1:].replace('x', '0'), 2))
+            loose += [x] if 'x' in text else []
+    numbers = [int(x.findtext('value') or '-1', 0) for x in values]
+    for x in loose:
+        if numbers.count(int(x.findtext('value'))) > 1:
+            values.remove(x)
+
+
 def convert(root):
     for x in root.iter():
         if x.text:
             x.text = ' '.join(x.text.split())
-    for x in root.find('cpu'):
+    cpu = root.find('cpu')
+    for x in list(cpu):
+        if [fragments.plain(y) for y in cpu].count(fragments.plain(x)) > 1:
+            cpu.remove(x)
+    for x in cpu:
         if x.tag.endswith('Present') or x.tag == 'vendorSystickConfig':
             x.text = {'0': 'false', '1': 'true'}.get(x.text, x.text)
+    for x in root.iter('enumeratedValues'):
+        binary(x)
+    for x in root.iter('dimIndex'):
+        #  As svdtools writes it
+        n = x.text.split(',')
+        if all(i.isdigit() for i in n) and n == [str(int(n[0]) + i) for i in range(len(n))]:
+            x.text = f'{n[0]}-{n[-1]}'
     for x in root.iter('enumeratedValue'):
         if x.findtext('name')[0].isdigit():
             x.find('name').text = 'V' + x.findtext('name')
@@ -97,8 +129,12 @@ def convert(root):
     if root.find('access') is None:
         root.insert(list(root).index(root.find('peripherals')), fragments.ET.Element('access'))
         root.find('access').text = 'read-write'
-    groups = {}
-    for p in root.iter('peripheral'):
+    groups, pers = {}, {p.findtext('name'): p for p in root.iter('peripheral')}
+    for p in pers.values():
+        block, other = p.find('addressBlock'), pers.get(p.get('derivedFrom'))
+        if None not in (block, other) and fragments.plain(block) == fragments.plain(other.find('addressBlock')):
+            p.remove(block)
+    for p in pers.values():
         name = p.findtext('name')
         groups[name] = p.findtext('groupName') or groups.get(p.get('derivedFrom')) or \
             re.sub(r'^([A-Z]+\d?[A-Z]+)\d$', r'\1', name)
@@ -156,6 +192,31 @@ def resolve(root):
             del x.attrib['derivedFrom']
     fill(root)
     return root
+
+
+def array(root, peripheral, pattern):
+    """Make arrays of the registers whose name is the same but for the index, which is group 1 of the pattern"""
+    registers = next(p for p in root.iter('peripheral') if p.findtext('name') == peripheral).find('registers')
+    groups = {}
+    for r in registers.findall('register'):
+        m = re.fullmatch(pattern, r.findtext('name'))
+        if m:
+            name = f'{m[0][:m.start(1)]}%s{m[0][m.end(1):]}'
+            groups.setdefault(name, []).append((int(m[1]), fragments.number(r.findtext('addressOffset')), r))
+            r.find('name').text = name
+            r.find('description').text = re.sub(rf'\b{m[1]}\b', '%s', r.findtext('description'), count=1)
+            r.remove(r.find('addressOffset'))
+    for name, found in groups.items():
+        found.sort(key=lambda x: x[0])
+        (first, offset, r), count, step = found[0], len(found), found[1][1] - found[0][1] if found[1:] else 0
+        if [x[:2] for x in found] != [(first + i, offset + i * step) for i in range(count)] or count < 2 or \
+                any(fragments.plain(x[2]) != fragments.plain(r) for x in found):
+            raise fragments.SvdError(f'{peripheral}.{name}: not an array')
+        for k, v in (('addressOffset', offset), ('dim', count), ('dimIncrement', step),
+                     ('dimIndex', f'{first}-{first + count - 1}')):
+            fragments.ET.SubElement(r, k).text = str(v)
+        for _, _, x in found[1:]:
+            registers.remove(x)
 
 
 def stm32_rs(entry):
@@ -238,14 +299,21 @@ def main():
         if not sources.keys() & {'svd', 'packs', 'stm32-rs'}:
             print(f'{family}: by hand, nothing to import')
             continue
-        found = {e['device']: fragments.read(io.BytesIO(vendor.download(e))) for e in sources.get('svd', ())}
+        entries = {e['device']: e for e in sources.get('svd', ())}
+        found = {d: fragments.read(io.BytesIO(vendor.download(e))) for d, e in entries.items()}
         if 'stm32-rs' in sources:
             found.update(stm32_rs(sources['stm32-rs']))
         for e in sources.get('packs', ()):
             found.update(pack(e))
         leave_out(sources.get('without', ()), found)
+        for d, e in entries.items():
+            leave_out(e.get('without', ()), {d: found[d]})
         found = {d: convert(r) for d, r in found.items()}
         devices = {d: resolve(copy.deepcopy(r)) for d, r in found.items()}
+        for d, e in entries.items():
+            for p, patterns in e.get('arrays', {}).items():
+                for pattern in patterns:
+                    array(devices[d], p, pattern)
         bad |= vendor.store(family, devices, sources['licence'], 'import_svd.py', a.check, found)
     return bad
 

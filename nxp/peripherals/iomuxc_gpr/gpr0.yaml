@@ -1,0 +1,1419 @@
+# SPDX-License-Identifier: BSD-3-Clause
+# Made by tools/import_svd.py. Do not edit: corrections go into patches/.
+_add:
+  GPR0: {description: GPR0 General Purpose Register, addressOffset: 0x0, access: read-only, resetValue: 0x0, resetMask: 0xffffffff}
+  GPR1:
+    description: GPR1 General Purpose Register
+    addressOffset: 0x4
+    resetValue: 0x0
+    resetMask: 0xffffffff
+    fields:
+      SAI1_MCLK1_SEL: {description: SAI1 MCLK1 source select, bitOffset: 0, bitWidth: 3, access: read-write}
+      SAI1_MCLK2_SEL: {description: SAI1 MCLK2 source select, bitOffset: 3, bitWidth: 3, access: read-write}
+      SAI1_MCLK3_SEL: {description: SAI1 MCLK3 source select, bitOffset: 6, bitWidth: 2, access: read-write}
+      SAI2_MCLK3_SEL: {description: SAI2 MCLK3 source select, bitOffset: 8, bitWidth: 2, access: read-write}
+      SAI3_MCLK3_SEL: {description: SAI3 MCLK3 source select, bitOffset: 10, bitWidth: 2, access: read-write}
+      GINT: {description: Global Interrupt, bitOffset: 12, bitWidth: 1, access: read-write}
+      ENET1_CLK_SEL: {description: ENET1 reference clock mode select., bitOffset: 13, bitWidth: 1, access: read-write}
+      ENET2_CLK_SEL: {description: ENET2 reference clock mode select., bitOffset: 14, bitWidth: 1, access: read-write}
+      ENET1_TX_CLK_DIR: {description: ENET1_TX_CLK data direction control, bitOffset: 17, bitWidth: 1, access: read-write}
+      ENET2_TX_CLK_DIR: {description: ENET2_TX_CLK data direction control, bitOffset: 18, bitWidth: 1, access: read-write}
+      SAI1_MCLK_DIR: {description: sai1.MCLK signal direction control, bitOffset: 19, bitWidth: 1, access: read-write}
+      SAI2_MCLK_DIR: {description: sai2.MCLK signal direction control, bitOffset: 20, bitWidth: 1, access: read-write}
+      SAI3_MCLK_DIR: {description: sai3.MCLK signal direction control, bitOffset: 21, bitWidth: 1, access: read-write}
+      EXC_MON: {description: Exclusive monitor response select of illegal command, bitOffset: 22, bitWidth: 1, access: read-write}
+      ENET_IPG_CLK_S_EN: {description: ENET and ENET2 ipg_clk_s clock gating enable, bitOffset: 23, bitWidth: 1, access: read-write}
+      CM7_FORCE_HCLK_EN: {description: Arm CM7 platform AHB clock enable, bitOffset: 31, bitWidth: 1, access: read-write}
+  GPR2:
+    description: GPR2 General Purpose Register
+    addressOffset: 0x8
+    resetValue: 0x0
+    resetMask: 0xffffffff
+    fields:
+      AXBS_L_AHBXL_HIGH_PRIORITY: {description: AXBS_L AHBXL master has higher priority.Do not set both DMA and AHBXL to high priority., bitOffset: 0, bitWidth: 1, access: read-write}
+      AXBS_L_DMA_HIGH_PRIORITY: {description: AXBS_L DMA master has higher priority.Do not set both DMA and AHBXL to high priority., bitOffset: 1, bitWidth: 1, access: read-write}
+      AXBS_L_FORCE_ROUND_ROBIN: {description: Force Round Robin in AXBS_L, bitOffset: 2, bitWidth: 1, access: read-write}
+      AXBS_P_M0_HIGH_PRIORITY: {description: AXBS_P M0 master has higher priority.Do not set both M1 and M0 to high priority., bitOffset: 3, bitWidth: 1, access: read-write}
+      AXBS_P_M1_HIGH_PRIORITY: {description: AXBS_P M1 master has higher priority.Do not set both M1 and M0 to high priority., bitOffset: 4, bitWidth: 1, access: read-write}
+      AXBS_P_FORCE_ROUND_ROBIN: {description: Force Round Robin in AXBS_P. This bit can override master M0 M1 high priority configuration., bitOffset: 5, bitWidth: 1, access: read-write}
+      CANFD_FILTER_BYPASS: {description: Disable CANFD filter, bitOffset: 6, bitWidth: 1, access: read-write}
+      L2_MEM_EN_POWERSAVING: {description: enable power saving features on L2 memory, bitOffset: 12, bitWidth: 1, access: read-write}
+      RAM_AUTO_CLK_GATING_EN: {description: Automatically gate off RAM clock when RAM is not accessed., bitOffset: 13, bitWidth: 1, access: read-write}
+      L2_MEM_DEEPSLEEP: {description: "control how memory enter Deep Sleep mode (shutdown periphery power, but maintain memory contents, outputs of memory are pulled low)", bitOffset: 14, bitWidth: 1, access: read-write}
+      MQS_CLK_DIV: {description: "Divider ratio control for mclk from hmclk. mclk frequency = 1/(n+1) * hmclk frequency.", bitOffset: 16, bitWidth: 8, access: read-write}
+      MQS_SW_RST: {description: MQS software reset, bitOffset: 24, bitWidth: 1, access: read-write}
+      MQS_EN: {description: MQS enable., bitOffset: 25, bitWidth: 1, access: read-write}
+      MQS_OVERSAMPLE: {description: Used to control the PWM oversampling rate compared with mclk., bitOffset: 26, bitWidth: 1, access: read-write}
+      QTIMER1_TMR_CNTS_FREEZE: {description: QTIMER1 timer counter freeze, bitOffset: 28, bitWidth: 1, access: read-write}
+      QTIMER2_TMR_CNTS_FREEZE: {description: QTIMER2 timer counter freeze, bitOffset: 29, bitWidth: 1, access: read-write}
+      QTIMER3_TMR_CNTS_FREEZE: {description: QTIMER3 timer counter freeze, bitOffset: 30, bitWidth: 1, access: read-write}
+      QTIMER4_TMR_CNTS_FREEZE: {description: QTIMER4 timer counter freeze, bitOffset: 31, bitWidth: 1, access: read-write}
+  GPR3:
+    description: GPR3 General Purpose Register
+    addressOffset: 0xc
+    resetValue: 0xf0f0
+    resetMask: 0xffffffff
+    fields:
+      OCRAM_CTL: {description: "OCRAM_CTL[3] - write address pipeline control bit", bitOffset: 0, bitWidth: 4, access: read-write}
+      DCP_KEY_SEL: {description: Select 128-bit dcp key from 256-bit key from SNVS Master Key, bitOffset: 4, bitWidth: 1, access: read-write}
+      OCRAM2_CTL: {description: "OCRAM2_CTL[3] - write address pipeline control bit", bitOffset: 8, bitWidth: 4, access: read-write}
+      AXBS_L_HALT_REQ: {description: Request to halt axbs_l, bitOffset: 15, bitWidth: 1, access: read-write}
+      OCRAM_STATUS: {description: "This field shows the OCRAM pipeline settings status, controlled by OCRAM_CTL bits respectively", bitOffset: 16, bitWidth: 4, access: read-only}
+      OCRAM2_STATUS: {description: "This field shows the OCRAM2 pipeline settings status, controlled by OCRAM2_CTL bits respectively", bitOffset: 24, bitWidth: 4, access: read-only}
+      AXBS_L_HALTED: {description: This bit shows the status of axbs_l, bitOffset: 31, bitWidth: 1, access: read-write}
+  GPR4:
+    description: GPR4 General Purpose Register
+    addressOffset: 0x10
+    resetValue: 0x0
+    resetMask: 0xffffffff
+    fields:
+      EDMA_STOP_REQ: {description: EDMA stop request., bitOffset: 0, bitWidth: 1, access: read-write}
+      CAN1_STOP_REQ: {description: CAN1 stop request., bitOffset: 1, bitWidth: 1, access: read-write}
+      CAN2_STOP_REQ: {description: CAN2 stop request., bitOffset: 2, bitWidth: 1, access: read-write}
+      TRNG_STOP_REQ: {description: TRNG stop request., bitOffset: 3, bitWidth: 1, access: read-write}
+      ENET_STOP_REQ: {description: ENET stop request., bitOffset: 4, bitWidth: 1, access: read-write}
+      SAI1_STOP_REQ: {description: SAI1 stop request., bitOffset: 5, bitWidth: 1, access: read-write}
+      SAI2_STOP_REQ: {description: SAI2 stop request., bitOffset: 6, bitWidth: 1, access: read-write}
+      SAI3_STOP_REQ: {description: SAI3 stop request., bitOffset: 7, bitWidth: 1, access: read-write}
+      ENET2_STOP_REQ: {description: ENET2 stop request., bitOffset: 8, bitWidth: 1, access: read-write}
+      SEMC_STOP_REQ: {description: SEMC stop request., bitOffset: 9, bitWidth: 1, access: read-write}
+      PIT_STOP_REQ: {description: PIT stop request., bitOffset: 10, bitWidth: 1, access: read-write}
+      FLEXSPI_STOP_REQ: {description: FlexSPI stop request., bitOffset: 11, bitWidth: 1, access: read-write}
+      FLEXIO1_STOP_REQ: {description: FlexIO1 stop request., bitOffset: 12, bitWidth: 1, access: read-write}
+      FLEXIO2_STOP_REQ: {description: FlexIO2 stop request., bitOffset: 13, bitWidth: 1, access: read-write}
+      FLEXIO3_STOP_REQ: {description: On-platform flexio3 stop request., bitOffset: 14, bitWidth: 1, access: read-write}
+      FLEXSPI2_STOP_REQ: {description: FlexSPI2 stop request., bitOffset: 15, bitWidth: 1, access: read-write}
+      EDMA_STOP_ACK: {description: EDMA stop acknowledge. This is a status (read-only) bit, bitOffset: 16, bitWidth: 1, access: read-only}
+      CAN1_STOP_ACK: {description: CAN1 stop acknowledge., bitOffset: 17, bitWidth: 1, access: read-only}
+      CAN2_STOP_ACK: {description: CAN2 stop acknowledge., bitOffset: 18, bitWidth: 1, access: read-only}
+      TRNG_STOP_ACK: {description: TRNG stop acknowledge, bitOffset: 19, bitWidth: 1, access: read-only}
+      ENET_STOP_ACK: {description: ENET stop acknowledge., bitOffset: 20, bitWidth: 1, access: read-only}
+      SAI1_STOP_ACK: {description: SAI1 stop acknowledge, bitOffset: 21, bitWidth: 1, access: read-only}
+      SAI2_STOP_ACK: {description: SAI2 stop acknowledge, bitOffset: 22, bitWidth: 1, access: read-only}
+      SAI3_STOP_ACK: {description: SAI3 stop acknowledge, bitOffset: 23, bitWidth: 1, access: read-only}
+      ENET2_STOP_ACK: {description: ENET2 stop acknowledge., bitOffset: 24, bitWidth: 1, access: read-only}
+      SEMC_STOP_ACK: {description: SEMC stop acknowledge, bitOffset: 25, bitWidth: 1, access: read-only}
+      PIT_STOP_ACK: {description: PIT stop acknowledge, bitOffset: 26, bitWidth: 1, access: read-only}
+      FLEXSPI_STOP_ACK: {description: FLEXSPI stop acknowledge, bitOffset: 27, bitWidth: 1, access: read-only}
+      FLEXIO1_STOP_ACK: {description: FLEXIO1 stop acknowledge, bitOffset: 28, bitWidth: 1, access: read-only}
+      FLEXIO2_STOP_ACK: {description: FLEXIO2 stop acknowledge, bitOffset: 29, bitWidth: 1, access: read-only}
+      FLEXIO3_STOP_ACK: {description: On-platform FLEXIO3 stop acknowledge, bitOffset: 30, bitWidth: 1, access: read-only}
+      FLEXSPI2_STOP_ACK: {description: FLEXSPI2 stop acknowledge, bitOffset: 31, bitWidth: 1, access: read-only}
+  GPR5:
+    description: GPR5 General Purpose Register
+    addressOffset: 0x14
+    resetValue: 0x0
+    resetMask: 0xffffffff
+    fields:
+      WDOG1_MASK: {description: WDOG1 Timeout Mask, bitOffset: 6, bitWidth: 1, access: read-write}
+      WDOG2_MASK: {description: WDOG2 Timeout Mask, bitOffset: 7, bitWidth: 1, access: read-write}
+      GPT2_CAPIN1_SEL: {description: GPT2 input capture channel 1 source select, bitOffset: 23, bitWidth: 1, access: read-write}
+      GPT2_CAPIN2_SEL: {description: GPT2 input capture channel 2 source select, bitOffset: 24, bitWidth: 1, access: read-write}
+      ENET_EVENT3IN_SEL: {description: ENET input timer event3 source select, bitOffset: 25, bitWidth: 1, access: read-write}
+      ENET2_EVENT3IN_SEL: {description: ENET2 input timer event3 source select, bitOffset: 26, bitWidth: 1, access: read-write}
+      VREF_1M_CLK_GPT1: {description: GPT1 1 MHz clock source select, bitOffset: 28, bitWidth: 1, access: read-write}
+      VREF_1M_CLK_GPT2: {description: GPT2 1 MHz clock source select, bitOffset: 29, bitWidth: 1, access: read-write}
+  GPR6:
+    description: GPR6 General Purpose Register
+    addressOffset: 0x18
+    resetValue: 0x0
+    resetMask: 0xffffffff
+    fields:
+      QTIMER1_TRM0_INPUT_SEL: {description: QTIMER1 TMR0 input select, bitOffset: 0, bitWidth: 1, access: read-write}
+      QTIMER1_TRM1_INPUT_SEL: {description: QTIMER1 TMR1 input select, bitOffset: 1, bitWidth: 1, access: read-write}
+      QTIMER1_TRM2_INPUT_SEL: {description: QTIMER1 TMR2 input select, bitOffset: 2, bitWidth: 1, access: read-write}
+      QTIMER1_TRM3_INPUT_SEL: {description: QTIMER1 TMR3 input select, bitOffset: 3, bitWidth: 1, access: read-write}
+      QTIMER2_TRM0_INPUT_SEL: {description: QTIMER2 TMR0 input select, bitOffset: 4, bitWidth: 1, access: read-write}
+      QTIMER2_TRM1_INPUT_SEL: {description: QTIMER2 TMR1 input select, bitOffset: 5, bitWidth: 1, access: read-write}
+      QTIMER2_TRM2_INPUT_SEL: {description: QTIMER2 TMR2 input select, bitOffset: 6, bitWidth: 1, access: read-write}
+      QTIMER2_TRM3_INPUT_SEL: {description: QTIMER2 TMR3 input select, bitOffset: 7, bitWidth: 1, access: read-write}
+      QTIMER3_TRM0_INPUT_SEL: {description: QTIMER3 TMR0 input select, bitOffset: 8, bitWidth: 1, access: read-write}
+      QTIMER3_TRM1_INPUT_SEL: {description: QTIMER3 TMR1 input select, bitOffset: 9, bitWidth: 1, access: read-write}
+      QTIMER3_TRM2_INPUT_SEL: {description: QTIMER3 TMR2 input select, bitOffset: 10, bitWidth: 1, access: read-write}
+      QTIMER3_TRM3_INPUT_SEL: {description: QTIMER3 TMR3 input select, bitOffset: 11, bitWidth: 1, access: read-write}
+      QTIMER4_TRM0_INPUT_SEL: {description: QTIMER4 TMR0 input select, bitOffset: 12, bitWidth: 1, access: read-write}
+      QTIMER4_TRM1_INPUT_SEL: {description: QTIMER4 TMR1 input select, bitOffset: 13, bitWidth: 1, access: read-write}
+      QTIMER4_TRM2_INPUT_SEL: {description: QTIMER4 TMR2 input select, bitOffset: 14, bitWidth: 1, access: read-write}
+      QTIMER4_TRM3_INPUT_SEL: {description: QTIMER4 TMR3 input select, bitOffset: 15, bitWidth: 1, access: read-write}
+      IOMUXC_XBAR_DIR_SEL_4: {description: IOMUXC XBAR_INOUT4 function direction select, bitOffset: 16, bitWidth: 1, access: read-write}
+      IOMUXC_XBAR_DIR_SEL_5: {description: IOMUXC XBAR_INOUT5 function direction select, bitOffset: 17, bitWidth: 1, access: read-write}
+      IOMUXC_XBAR_DIR_SEL_6: {description: IOMUXC XBAR_INOUT6 function direction select, bitOffset: 18, bitWidth: 1, access: read-write}
+      IOMUXC_XBAR_DIR_SEL_7: {description: IOMUXC XBAR_INOUT7 function direction select, bitOffset: 19, bitWidth: 1, access: read-write}
+      IOMUXC_XBAR_DIR_SEL_8: {description: IOMUXC XBAR_INOUT8 function direction select, bitOffset: 20, bitWidth: 1, access: read-write}
+      IOMUXC_XBAR_DIR_SEL_9: {description: IOMUXC XBAR_INOUT9 function direction select, bitOffset: 21, bitWidth: 1, access: read-write}
+      IOMUXC_XBAR_DIR_SEL_10: {description: IOMUXC XBAR_INOUT10 function direction select, bitOffset: 22, bitWidth: 1, access: read-write}
+      IOMUXC_XBAR_DIR_SEL_11: {description: IOMUXC XBAR_INOUT11 function direction select, bitOffset: 23, bitWidth: 1, access: read-write}
+      IOMUXC_XBAR_DIR_SEL_12: {description: IOMUXC XBAR_INOUT12 function direction select, bitOffset: 24, bitWidth: 1, access: read-write}
+      IOMUXC_XBAR_DIR_SEL_13: {description: IOMUXC XBAR_INOUT13 function direction select, bitOffset: 25, bitWidth: 1, access: read-write}
+      IOMUXC_XBAR_DIR_SEL_14: {description: IOMUXC XBAR_INOUT14 function direction select, bitOffset: 26, bitWidth: 1, access: read-write}
+      IOMUXC_XBAR_DIR_SEL_15: {description: IOMUXC XBAR_INOUT15 function direction select, bitOffset: 27, bitWidth: 1, access: read-write}
+      IOMUXC_XBAR_DIR_SEL_16: {description: IOMUXC XBAR_INOUT16 function direction select, bitOffset: 28, bitWidth: 1, access: read-write}
+      IOMUXC_XBAR_DIR_SEL_17: {description: IOMUXC XBAR_INOUT17 function direction select, bitOffset: 29, bitWidth: 1, access: read-write}
+      IOMUXC_XBAR_DIR_SEL_18: {description: IOMUXC XBAR_INOUT18 function direction select, bitOffset: 30, bitWidth: 1, access: read-write}
+      IOMUXC_XBAR_DIR_SEL_19: {description: IOMUXC XBAR_INOUT19 function direction select, bitOffset: 31, bitWidth: 1, access: read-write}
+  GPR7:
+    description: GPR7 General Purpose Register
+    addressOffset: 0x1c
+    resetValue: 0x0
+    resetMask: 0xffffffff
+    fields:
+      LPI2C1_STOP_REQ: {description: LPI2C1 stop request, bitOffset: 0, bitWidth: 1, access: read-write}
+      LPI2C2_STOP_REQ: {description: LPI2C2 stop request, bitOffset: 1, bitWidth: 1, access: read-write}
+      LPI2C3_STOP_REQ: {description: LPI2C3 stop request, bitOffset: 2, bitWidth: 1, access: read-write}
+      LPI2C4_STOP_REQ: {description: LPI2C4 stop request, bitOffset: 3, bitWidth: 1, access: read-write}
+      LPSPI1_STOP_REQ: {description: LPSPI1 stop request, bitOffset: 4, bitWidth: 1, access: read-write}
+      LPSPI2_STOP_REQ: {description: LPSPI2 stop request, bitOffset: 5, bitWidth: 1, access: read-write}
+      LPSPI3_STOP_REQ: {description: LPSPI3 stop request, bitOffset: 6, bitWidth: 1, access: read-write}
+      LPSPI4_STOP_REQ: {description: LPSPI4 stop request, bitOffset: 7, bitWidth: 1, access: read-write}
+      LPUART1_STOP_REQ: {description: LPUART1 stop request, bitOffset: 8, bitWidth: 1, access: read-write}
+      LPUART2_STOP_REQ: {description: LPUART1 stop request, bitOffset: 9, bitWidth: 1, access: read-write}
+      LPUART3_STOP_REQ: {description: LPUART3 stop request, bitOffset: 10, bitWidth: 1, access: read-write}
+      LPUART4_STOP_REQ: {description: LPUART4 stop request, bitOffset: 11, bitWidth: 1, access: read-write}
+      LPUART5_STOP_REQ: {description: LPUART5 stop request, bitOffset: 12, bitWidth: 1, access: read-write}
+      LPUART6_STOP_REQ: {description: LPUART6 stop request, bitOffset: 13, bitWidth: 1, access: read-write}
+      LPUART7_STOP_REQ: {description: LPUART7 stop request, bitOffset: 14, bitWidth: 1, access: read-write}
+      LPUART8_STOP_REQ: {description: LPUART8 stop request, bitOffset: 15, bitWidth: 1, access: read-write}
+      LPI2C1_STOP_ACK: {description: LPI2C1 stop acknowledge, bitOffset: 16, bitWidth: 1, access: read-only}
+      LPI2C2_STOP_ACK: {description: LPI2C2 stop acknowledge, bitOffset: 17, bitWidth: 1, access: read-only}
+      LPI2C3_STOP_ACK: {description: LPI2C3 stop acknowledge, bitOffset: 18, bitWidth: 1, access: read-only}
+      LPI2C4_STOP_ACK: {description: LPI2C4 stop acknowledge, bitOffset: 19, bitWidth: 1, access: read-only}
+      LPSPI1_STOP_ACK: {description: LPSPI1 stop acknowledge, bitOffset: 20, bitWidth: 1, access: read-only}
+      LPSPI2_STOP_ACK: {description: LPSPI2 stop acknowledge, bitOffset: 21, bitWidth: 1, access: read-only}
+      LPSPI3_STOP_ACK: {description: LPSPI3 stop acknowledge, bitOffset: 22, bitWidth: 1, access: read-only}
+      LPSPI4_STOP_ACK: {description: LPSPI4 stop acknowledge, bitOffset: 23, bitWidth: 1, access: read-only}
+      LPUART1_STOP_ACK: {description: LPUART1 stop acknowledge, bitOffset: 24, bitWidth: 1, access: read-only}
+      LPUART2_STOP_ACK: {description: LPUART1 stop acknowledge, bitOffset: 25, bitWidth: 1, access: read-only}
+      LPUART3_STOP_ACK: {description: LPUART3 stop acknowledge, bitOffset: 26, bitWidth: 1, access: read-only}
+      LPUART4_STOP_ACK: {description: LPUART4 stop acknowledge, bitOffset: 27, bitWidth: 1, access: read-only}
+      LPUART5_STOP_ACK: {description: LPUART5 stop acknowledge, bitOffset: 28, bitWidth: 1, access: read-only}
+      LPUART6_STOP_ACK: {description: LPUART6 stop acknowledge, bitOffset: 29, bitWidth: 1, access: read-only}
+      LPUART7_STOP_ACK: {description: LPUART7 stop acknowledge, bitOffset: 30, bitWidth: 1, access: read-only}
+      LPUART8_STOP_ACK: {description: LPUART8 stop acknowledge, bitOffset: 31, bitWidth: 1, access: read-only}
+  GPR8:
+    description: GPR8 General Purpose Register
+    addressOffset: 0x20
+    resetValue: 0x0
+    resetMask: 0xffffffff
+    fields:
+      LPI2C1_IPG_STOP_MODE: {description: "LPI2C1 stop mode selection, cannot change when ipg_stop is asserted.", bitOffset: 0, bitWidth: 1, access: read-write}
+      LPI2C1_IPG_DOZE: {description: LPI2C1 ipg_doze mode, bitOffset: 1, bitWidth: 1, access: read-write}
+      LPI2C2_IPG_STOP_MODE: {description: "LPI2C2 stop mode selection, cannot change when ipg_stop is asserted.", bitOffset: 2, bitWidth: 1, access: read-write}
+      LPI2C2_IPG_DOZE: {description: LPI2C2 ipg_doze mode, bitOffset: 3, bitWidth: 1, access: read-write}
+      LPI2C3_IPG_STOP_MODE: {description: "LPI2C3 stop mode selection, cannot change when ipg_stop is asserted.", bitOffset: 4, bitWidth: 1, access: read-write}
+      LPI2C3_IPG_DOZE: {description: LPI2C3 ipg_doze mode, bitOffset: 5, bitWidth: 1, access: read-write}
+      LPI2C4_IPG_STOP_MODE: {description: "LPI2C4 stop mode selection, cannot change when ipg_stop is asserted.", bitOffset: 6, bitWidth: 1, access: read-write}
+      LPI2C4_IPG_DOZE: {description: LPI2C4 ipg_doze mode, bitOffset: 7, bitWidth: 1, access: read-write}
+      LPSPI1_IPG_STOP_MODE: {description: "LPSPI1 stop mode selection, cannot change when ipg_stop is asserted.", bitOffset: 8, bitWidth: 1, access: read-write}
+      LPSPI1_IPG_DOZE: {description: LPSPI1 ipg_doze mode, bitOffset: 9, bitWidth: 1, access: read-write}
+      LPSPI2_IPG_STOP_MODE: {description: "LPSPI2 stop mode selection, cannot change when ipg_stop is asserted.", bitOffset: 10, bitWidth: 1, access: read-write}
+      LPSPI2_IPG_DOZE: {description: LPSPI2 ipg_doze mode, bitOffset: 11, bitWidth: 1, access: read-write}
+      LPSPI3_IPG_STOP_MODE: {description: "LPSPI3 stop mode selection, cannot change when ipg_stop is asserted.", bitOffset: 12, bitWidth: 1, access: read-write}
+      LPSPI3_IPG_DOZE: {description: LPSPI3 ipg_doze mode, bitOffset: 13, bitWidth: 1, access: read-write}
+      LPSPI4_IPG_STOP_MODE: {description: "LPSPI4 stop mode selection, cannot change when ipg_stop is asserted.", bitOffset: 14, bitWidth: 1, access: read-write}
+      LPSPI4_IPG_DOZE: {description: LPSPI4 ipg_doze mode, bitOffset: 15, bitWidth: 1, access: read-write}
+      LPUART1_IPG_STOP_MODE: {description: "LPUART1 stop mode selection, cannot change when ipg_stop is asserted.", bitOffset: 16, bitWidth: 1, access: read-write}
+      LPUART1_IPG_DOZE: {description: LPUART1 ipg_doze mode, bitOffset: 17, bitWidth: 1, access: read-write}
+      LPUART2_IPG_STOP_MODE: {description: "LPUART2 stop mode selection, cannot change when ipg_stop is asserted.", bitOffset: 18, bitWidth: 1, access: read-write}
+      LPUART2_IPG_DOZE: {description: LPUART2 ipg_doze mode, bitOffset: 19, bitWidth: 1, access: read-write}
+      LPUART3_IPG_STOP_MODE: {description: "LPUART3 stop mode selection, cannot change when ipg_stop is asserted.", bitOffset: 20, bitWidth: 1, access: read-write}
+      LPUART3_IPG_DOZE: {description: LPUART3 ipg_doze mode, bitOffset: 21, bitWidth: 1, access: read-write}
+      LPUART4_IPG_STOP_MODE: {description: "LPUART4 stop mode selection, cannot change when ipg_stop is asserted.", bitOffset: 22, bitWidth: 1, access: read-write}
+      LPUART4_IPG_DOZE: {description: LPUART4 ipg_doze mode, bitOffset: 23, bitWidth: 1, access: read-write}
+      LPUART5_IPG_STOP_MODE: {description: "LPUART5 stop mode selection, cannot change when ipg_stop is asserted.", bitOffset: 24, bitWidth: 1, access: read-write}
+      LPUART5_IPG_DOZE: {description: LPUART5 ipg_doze mode, bitOffset: 25, bitWidth: 1, access: read-write}
+      LPUART6_IPG_STOP_MODE: {description: "LPUART6 stop mode selection, cannot change when ipg_stop is asserted.", bitOffset: 26, bitWidth: 1, access: read-write}
+      LPUART6_IPG_DOZE: {description: LPUART6 ipg_doze mode, bitOffset: 27, bitWidth: 1, access: read-write}
+      LPUART7_IPG_STOP_MODE: {description: "LPUART7 stop mode selection, cannot change when ipg_stop is asserted.", bitOffset: 28, bitWidth: 1, access: read-write}
+      LPUART7_IPG_DOZE: {description: LPUART7 ipg_doze mode, bitOffset: 29, bitWidth: 1, access: read-write}
+      LPUART8_IPG_STOP_MODE: {description: "LPUART8 stop mode selection, cannot change when ipg_stop is asserted.", bitOffset: 30, bitWidth: 1, access: read-write}
+      LPUART8_IPG_DOZE: {description: LPUART8 ipg_doze mode, bitOffset: 31, bitWidth: 1, access: read-write}
+  GPR9: {description: GPR9 General Purpose Register, addressOffset: 0x24, access: read-only, resetValue: 0x0, resetMask: 0xffffffff}
+  GPR10:
+    description: GPR10 General Purpose Register
+    addressOffset: 0x28
+    resetValue: 0x7
+    resetMask: 0xffffffff
+    fields:
+      NIDEN: {description: Arm non-secure (non-invasive) debug enable, bitOffset: 0, bitWidth: 1, access: read-write}
+      DBG_EN: {description: Arm invasive debug enable, bitOffset: 1, bitWidth: 1, access: read-write}
+      SEC_ERR_RESP: {description: Security error response enable for all security gaskets (on both AHB and AXI buses), bitOffset: 2, bitWidth: 1, access: read-write}
+      DCPKEY_OCOTP_OR_KEYMUX: {description: DCP Key selection bit., bitOffset: 4, bitWidth: 1, access: read-write}
+      OCRAM_TZ_EN: {description: OCRAM TrustZone (TZ) enable., bitOffset: 8, bitWidth: 1, access: read-write}
+      OCRAM_TZ_ADDR: {description: OCRAM TrustZone (TZ) start address, bitOffset: 9, bitWidth: 7, access: read-write}
+      LOCK_NIDEN: {description: Lock NIDEN field for changes, bitOffset: 16, bitWidth: 1, access: read-write}
+      LOCK_DBG_EN: {description: Lock DBG_EN field for changes, bitOffset: 17, bitWidth: 1, access: read-write}
+      LOCK_SEC_ERR_RESP: {description: Lock SEC_ERR_RESP field for changes, bitOffset: 18, bitWidth: 1, access: read-write}
+      LOCK_DCPKEY_OCOTP_OR_KEYMUX: {description: Lock DCP Key OCOTP/Key MUX selection bit, bitOffset: 20, bitWidth: 1, access: read-write}
+      LOCK_OCRAM_TZ_EN: {description: Lock OCRAM_TZ_EN field for changes, bitOffset: 24, bitWidth: 1, access: read-write}
+      LOCK_OCRAM_TZ_ADDR: {description: Lock OCRAM_TZ_ADDR field for changes, bitOffset: 25, bitWidth: 7, access: read-write}
+  GPR11:
+    description: GPR11 General Purpose Register
+    addressOffset: 0x2c
+    resetValue: 0x0
+    resetMask: 0xffffffff
+    fields:
+      M7_APC_AC_R0_CTRL: {description: Access control of memory region-0, bitOffset: 0, bitWidth: 2, access: read-write}
+      M7_APC_AC_R1_CTRL: {description: Access control of memory region-1, bitOffset: 2, bitWidth: 2, access: read-write}
+      M7_APC_AC_R2_CTRL: {description: Access control of memory region-2, bitOffset: 4, bitWidth: 2, access: read-write}
+      M7_APC_AC_R3_CTRL: {description: Access control of memory region-3, bitOffset: 6, bitWidth: 2, access: read-write}
+      BEE_DE_RX_EN: {description: "BEE data decryption of memory region-n (n = 3 to 0)", bitOffset: 8, bitWidth: 4, access: read-write}
+  GPR12:
+    description: GPR12 General Purpose Register
+    addressOffset: 0x30
+    resetValue: 0x0
+    resetMask: 0xffffffff
+    fields:
+      FLEXIO1_IPG_STOP_MODE: {description: FlexIO1 stop mode selection. Cannot change when ipg_stop is asserted., bitOffset: 0, bitWidth: 1, access: read-write}
+      FLEXIO1_IPG_DOZE: {description: FLEXIO1 ipg_doze mode, bitOffset: 1, bitWidth: 1, access: read-write}
+      FLEXIO2_IPG_STOP_MODE: {description: FlexIO2 stop mode selection. Cannot change when ipg_stop is asserted., bitOffset: 2, bitWidth: 1, access: read-write}
+      FLEXIO2_IPG_DOZE: {description: FLEXIO2 ipg_doze mode, bitOffset: 3, bitWidth: 1, access: read-write}
+      ACMP_IPG_STOP_MODE: {description: ACMP stop mode selection. Cannot change when ipg_stop is asserted., bitOffset: 4, bitWidth: 1, access: read-write}
+      FLEXIO3_IPG_STOP_MODE: {description: FlexIO3 stop mode selection. Cannot change when ipg_stop is asserted., bitOffset: 5, bitWidth: 1, access: read-write}
+      FLEXIO3_IPG_DOZE: {description: FLEXIO3 ipg_doze mode, bitOffset: 6, bitWidth: 1, access: read-write}
+  GPR13:
+    description: GPR13 General Purpose Register
+    addressOffset: 0x34
+    resetValue: 0x0
+    resetMask: 0xffffffff
+    fields:
+      ARCACHE_USDHC: {description: uSDHC block cacheable attribute value of AXI read transactions, bitOffset: 0, bitWidth: 1, access: read-write}
+      AWCACHE_USDHC: {description: uSDHC block cacheable attribute value of AXI write transactions, bitOffset: 1, bitWidth: 1, access: read-write}
+      CANFD_STOP_REQ: {description: CANFD stop request., bitOffset: 4, bitWidth: 1, access: read-write}
+      CACHE_ENET: {description: ENET block cacheable attribute value of AXI transactions, bitOffset: 7, bitWidth: 1, access: read-write}
+      CACHE_USB: {description: USB block cacheable attribute value of AXI transactions, bitOffset: 13, bitWidth: 1, access: read-write}
+      CANFD_STOP_ACK: {description: CANFD stop acknowledge., bitOffset: 20, bitWidth: 1, access: read-only}
+  GPR14:
+    description: GPR14 General Purpose Register
+    addressOffset: 0x38
+    resetValue: 0x0
+    resetMask: 0xffffffff
+    fields:
+      ACMP1_CMP_IGEN_TRIM_DN: {description: "reduces ACMP1 internal bias current by 30%", bitOffset: 0, bitWidth: 1, access: read-write}
+      ACMP2_CMP_IGEN_TRIM_DN: {description: "reduces ACMP2 internal bias current by 30%", bitOffset: 1, bitWidth: 1, access: read-write}
+      ACMP3_CMP_IGEN_TRIM_DN: {description: "reduces ACMP3 internal bias current by 30%", bitOffset: 2, bitWidth: 1, access: read-write}
+      ACMP4_CMP_IGEN_TRIM_DN: {description: "reduces ACMP4 internal bias current by 30%", bitOffset: 3, bitWidth: 1, access: read-write}
+      ACMP1_CMP_IGEN_TRIM_UP: {description: "increases ACMP1 internal bias current by 30%", bitOffset: 4, bitWidth: 1, access: read-write}
+      ACMP2_CMP_IGEN_TRIM_UP: {description: "increases ACMP2 internal bias current by 30%", bitOffset: 5, bitWidth: 1, access: read-write}
+      ACMP3_CMP_IGEN_TRIM_UP: {description: "increases ACMP3 internal bias current by 30%", bitOffset: 6, bitWidth: 1, access: read-write}
+      ACMP4_CMP_IGEN_TRIM_UP: {description: "increases ACMP4 internal bias current by 30%", bitOffset: 7, bitWidth: 1, access: read-write}
+      ACMP1_SAMPLE_SYNC_EN: {description: ACMP1 sample_lv source select, bitOffset: 8, bitWidth: 1, access: read-write}
+      ACMP2_SAMPLE_SYNC_EN: {description: ACMP2 sample_lv source select, bitOffset: 9, bitWidth: 1, access: read-write}
+      ACMP3_SAMPLE_SYNC_EN: {description: ACMP3 sample_lv source select, bitOffset: 10, bitWidth: 1, access: read-write}
+      ACMP4_SAMPLE_SYNC_EN: {description: ACMP4 sample_lv source select, bitOffset: 11, bitWidth: 1, access: read-write}
+  GPR15: {description: GPR15 General Purpose Register, addressOffset: 0x3c, access: read-only, resetValue: 0xffffffff, resetMask: 0xffffffff}
+  GPR16:
+    description: GPR16 General Purpose Register
+    addressOffset: 0x40
+    resetValue: 0x200003
+    resetMask: 0xffffffff
+    fields:
+      FLEXRAM_BANK_CFG_SEL: {description: FlexRAM bank config source select, bitOffset: 2, bitWidth: 1, access: read-write}
+      CM7_INIT_VTOR: {description: Vector table offset register out of reset, bitOffset: 7, bitWidth: 25, access: read-write}
+  GPR17:
+    description: GPR17 General Purpose Register
+    addressOffset: 0x44
+    resetValue: 0x0
+    resetMask: 0xffffffff
+    fields:
+      FLEXRAM_BANK_CFG: {description: FlexRAM bank config value, bitOffset: 0, bitWidth: 32, access: read-write}
+  GPR18:
+    description: GPR18 General Purpose Register
+    addressOffset: 0x48
+    resetValue: 0x0
+    resetMask: 0xffffffff
+    fields:
+      LOCK_M7_APC_AC_R0_BOT: {description: lock M7_APC_AC_R0_BOT field for changes, bitOffset: 0, bitWidth: 1, access: read-write}
+      M7_APC_AC_R0_BOT: {description: APC end address of memory region-0, bitOffset: 3, bitWidth: 29, access: read-write}
+  GPR19:
+    description: GPR19 General Purpose Register
+    addressOffset: 0x4c
+    resetValue: 0x0
+    resetMask: 0xffffffff
+    fields:
+      LOCK_M7_APC_AC_R0_TOP: {description: lock M7_APC_AC_R0_TOP field for changes, bitOffset: 0, bitWidth: 1, access: read-write}
+      M7_APC_AC_R0_TOP: {description: APC start address of memory region-0, bitOffset: 3, bitWidth: 29, access: read-write}
+  GPR20:
+    description: GPR20 General Purpose Register
+    addressOffset: 0x50
+    resetValue: 0x0
+    resetMask: 0xffffffff
+    fields:
+      LOCK_M7_APC_AC_R1_BOT: {description: lock M7_APC_AC_R1_BOT field for changes, bitOffset: 0, bitWidth: 1, access: read-write}
+      M7_APC_AC_R1_BOT: {description: APC end address of memory region-1, bitOffset: 3, bitWidth: 29, access: read-write}
+  GPR21:
+    description: GPR21 General Purpose Register
+    addressOffset: 0x54
+    resetValue: 0x0
+    resetMask: 0xffffffff
+    fields:
+      LOCK_M7_APC_AC_R1_TOP: {description: lock M7_APC_AC_R1_TOP field for changes, bitOffset: 0, bitWidth: 1, access: read-write}
+      M7_APC_AC_R1_TOP: {description: APC start address of memory region-1, bitOffset: 3, bitWidth: 29, access: read-write}
+  GPR22:
+    description: GPR22 General Purpose Register
+    addressOffset: 0x58
+    resetValue: 0x0
+    resetMask: 0xffffffff
+    fields:
+      LOCK_M7_APC_AC_R2_BOT: {description: lock M7_APC_AC_R2_BOT field for changes, bitOffset: 0, bitWidth: 1, access: read-write}
+      M7_APC_AC_R2_BOT: {description: APC end address of memory region-2, bitOffset: 3, bitWidth: 29, access: read-write}
+  GPR23:
+    description: GPR23 General Purpose Register
+    addressOffset: 0x5c
+    resetValue: 0x0
+    resetMask: 0xffffffff
+    fields:
+      LOCK_M7_APC_AC_R2_TOP: {description: lock M7_APC_AC_R2_TOP field for changes, bitOffset: 0, bitWidth: 1, access: read-write}
+      M7_APC_AC_R2_TOP: {description: APC start address of memory region-2, bitOffset: 3, bitWidth: 29, access: read-write}
+  GPR24:
+    description: GPR24 General Purpose Register
+    addressOffset: 0x60
+    resetValue: 0x0
+    resetMask: 0xffffffff
+    fields:
+      LOCK_M7_APC_AC_R3_BOT: {description: lock M7_APC_AC_R3_BOT field for changes, bitOffset: 0, bitWidth: 1, access: read-write}
+      M7_APC_AC_R3_BOT: {description: APC end address of memory region-3, bitOffset: 3, bitWidth: 29, access: read-write}
+  GPR25:
+    description: GPR25 General Purpose Register
+    addressOffset: 0x64
+    resetValue: 0x0
+    resetMask: 0xffffffff
+    fields:
+      LOCK_M7_APC_AC_R3_TOP: {description: lock M7_APC_AC_R3_TOP field for changes, bitOffset: 0, bitWidth: 1, access: read-write}
+      M7_APC_AC_R3_TOP: {description: APC start address of memory region-3, bitOffset: 3, bitWidth: 29, access: read-write}
+  GPR26:
+    description: GPR26 General Purpose Register
+    addressOffset: 0x68
+    resetValue: 0x0
+    resetMask: 0xffffffff
+    fields:
+      GPIO_MUX1_GPIO_SEL: {description: "GPIO1 and GPIO6 share same IO MUX function, GPIO_MUX1 selects one GPIO function.", bitOffset: 0, bitWidth: 32, access: read-write}
+  GPR27:
+    description: GPR27 General Purpose Register
+    addressOffset: 0x6c
+    resetValue: 0x0
+    resetMask: 0xffffffff
+    fields:
+      GPIO_MUX2_GPIO_SEL: {description: "GPIO2 and GPIO7 share same IO MUX function, GPIO_MUX2 selects one GPIO function.", bitOffset: 0, bitWidth: 32, access: read-write}
+  GPR28:
+    description: GPR28 General Purpose Register
+    addressOffset: 0x70
+    resetValue: 0x0
+    resetMask: 0xffffffff
+    fields:
+      GPIO_MUX3_GPIO_SEL: {description: "GPIO3 and GPIO8 share same IO MUX function, GPIO_MUX3 selects one GPIO function.", bitOffset: 0, bitWidth: 32, access: read-write}
+  GPR29:
+    description: GPR29 General Purpose Register
+    addressOffset: 0x74
+    resetValue: 0x0
+    resetMask: 0xffffffff
+    fields:
+      GPIO_MUX4_GPIO_SEL: {description: "GPIO4 and GPIO9 share same IO MUX function, GPIO_MUX4 selects one GPIO function.", bitOffset: 0, bitWidth: 32, access: read-write}
+  GPR30:
+    description: GPR30 General Purpose Register
+    addressOffset: 0x78
+    resetValue: 0x0
+    resetMask: 0xffffffff
+    fields:
+      FLEXSPI_REMAP_ADDR_START: {description: Start address of flexspi1 and flexspi2, bitOffset: 12, bitWidth: 20, access: read-write}
+  GPR31:
+    description: GPR31 General Purpose Register
+    addressOffset: 0x7c
+    resetValue: 0x0
+    resetMask: 0xffffffff
+    fields:
+      FLEXSPI_REMAP_ADDR_END: {description: End address of flexspi1 and flexspi2, bitOffset: 12, bitWidth: 20, access: read-write}
+  GPR32:
+    description: GPR32 General Purpose Register
+    addressOffset: 0x80
+    resetValue: 0x0
+    resetMask: 0xffffffff
+    fields:
+      FLEXSPI_REMAP_ADDR_OFFSET: {description: Offset address of flexspi1 and flexspi2, bitOffset: 12, bitWidth: 20, access: read-write}
+  GPR33:
+    description: GPR33 General Purpose Register
+    addressOffset: 0x84
+    resetValue: 0x7
+    resetMask: 0xffffffff
+    fields:
+      OCRAM2_TZ_EN: {description: OCRAM2 TrustZone (TZ) enable., bitOffset: 0, bitWidth: 1, access: read-write}
+      OCRAM2_TZ_ADDR: {description: OCRAM2 TrustZone (TZ) start address, bitOffset: 1, bitWidth: 7, access: read-write}
+      LOCK_OCRAM2_TZ_EN: {description: Lock OCRAM2_TZ_EN field for changes, bitOffset: 16, bitWidth: 1, access: read-write}
+      LOCK_OCRAM2_TZ_ADDR: {description: Lock OCRAM2_TZ_ADDR field for changes, bitOffset: 17, bitWidth: 7, access: read-write}
+  GPR34:
+    description: GPR34 General Purpose Register
+    addressOffset: 0x88
+    resetValue: 0x0
+    resetMask: 0xffffffff
+    fields:
+      SIP_TEST_MUX_BOOT_PIN_SEL: {description: Boot Pin select in SIP_TEST_MUX, bitOffset: 0, bitWidth: 8, access: read-write}
+      SIP_TEST_MUX_QSPI_SIP_EN: {description: Enable SIP_TEST_MUX, bitOffset: 8, bitWidth: 1, access: read-write}
+GPR1:
+  SAI1_MCLK1_SEL:
+    SAI1_MCLK1_SEL_0: [0, ccm.ssi1_clk_root]
+    SAI1_MCLK1_SEL_1: [1, ccm.ssi2_clk_root]
+    SAI1_MCLK1_SEL_2: [2, ccm.ssi3_clk_root]
+    SAI1_MCLK1_SEL_3: [3, iomux.sai1_ipg_clk_sai_mclk]
+    SAI1_MCLK1_SEL_4: [4, iomux.sai2_ipg_clk_sai_mclk]
+    SAI1_MCLK1_SEL_5: [5, iomux.sai3_ipg_clk_sai_mclk]
+  SAI1_MCLK2_SEL:
+    SAI1_MCLK2_SEL_0: [0, ccm.ssi1_clk_root]
+    SAI1_MCLK2_SEL_1: [1, ccm.ssi2_clk_root]
+    SAI1_MCLK2_SEL_2: [2, ccm.ssi3_clk_root]
+    SAI1_MCLK2_SEL_3: [3, iomux.sai1_ipg_clk_sai_mclk]
+    SAI1_MCLK2_SEL_4: [4, iomux.sai2_ipg_clk_sai_mclk]
+    SAI1_MCLK2_SEL_5: [5, iomux.sai3_ipg_clk_sai_mclk]
+  SAI1_MCLK3_SEL:
+    SAI1_MCLK3_SEL_0: [0, ccm.spdif0_clk_root]
+    SAI1_MCLK3_SEL_1: [1, iomux.spdif_tx_clk2]
+    SAI1_MCLK3_SEL_2: [2, spdif.spdif_srclk]
+    SAI1_MCLK3_SEL_3: [3, spdif.spdif_outclock]
+  SAI2_MCLK3_SEL:
+    SAI2_MCLK3_SEL_0: [0, ccm.spdif0_clk_root]
+    SAI2_MCLK3_SEL_1: [1, iomux.spdif_tx_clk2]
+    SAI2_MCLK3_SEL_2: [2, spdif.spdif_srclk]
+    SAI2_MCLK3_SEL_3: [3, spdif.spdif_outclock]
+  SAI3_MCLK3_SEL:
+    SAI3_MCLK3_SEL_0: [0, ccm.spdif0_clk_root]
+    SAI3_MCLK3_SEL_1: [1, iomux.spdif_tx_clk2]
+    SAI3_MCLK3_SEL_2: [2, spdif.spdif_srclk]
+    SAI3_MCLK3_SEL_3: [3, spdif.spdif_outclock]
+  GINT:
+    GINT_0: [0, Global interrupt request is not asserted.]
+    GINT_1: [1, Global interrupt request is asserted.]
+  ENET1_CLK_SEL:
+    ENET1_CLK_SEL_0: [0, ENET1 TX reference clock driven by ref_enetpll. This clock is also output to pins via the IOMUX. ENET_REF_CLK1 function.]
+    ENET1_CLK_SEL_1: [1, "Gets ENET1 TX reference clock from the ENET1_TX_CLK pin. In this use case, an external OSC provides the clock for both the external PHY and the internal controller."]
+  ENET2_CLK_SEL:
+    ENET2_CLK_SEL_0: [0, ENET2 TX reference clock driven by ref_enetpll. This clock is also output to pins via the IOMUX. ENET2_REF_CLK function.]
+    ENET2_CLK_SEL_1: [1, "Gets ENET2 TX reference clock from the ENET2_TX_CLK pin. In this use case, an external OSC provides the clock for both the external PHY and the internal controller."]
+  ENET1_TX_CLK_DIR:
+    ENET1_TX_CLK_DIR_0: [0, ENET1_TX_CLK output driver is disabled]
+    ENET1_TX_CLK_DIR_1: [1, ENET1_TX_CLK output driver is enabled]
+  ENET2_TX_CLK_DIR:
+    ENET2_TX_CLK_DIR_0: [0, ENET2_TX_CLK output driver is disabled]
+    ENET2_TX_CLK_DIR_1: [1, ENET2_TX_CLK output driver is enabled]
+  SAI1_MCLK_DIR:
+    SAI1_MCLK_DIR_0: [0, sai1.MCLK is input signal]
+    SAI1_MCLK_DIR_1: [1, sai1.MCLK is output signal]
+  SAI2_MCLK_DIR:
+    SAI2_MCLK_DIR_0: [0, sai2.MCLK is input signal]
+    SAI2_MCLK_DIR_1: [1, sai2.MCLK is output signal]
+  SAI3_MCLK_DIR:
+    SAI3_MCLK_DIR_0: [0, sai3.MCLK is input signal]
+    SAI3_MCLK_DIR_1: [1, sai3.MCLK is output signal]
+  EXC_MON:
+    EXC_MON_0: [0, OKAY response]
+    EXC_MON_1: [1, SLVError response (default)]
+  ENET_IPG_CLK_S_EN:
+    ENET_IPG_CLK_S_EN_0: [0, ipg_clk_s is gated when there is no IPS access]
+    ENET_IPG_CLK_S_EN_1: [1, ipg_clk_s is always on]
+  CM7_FORCE_HCLK_EN:
+    CM7_FORCE_HCLK_EN_0: [0, AHB clock is not running (gated) when CM7 is sleeping and TCM is not accessible.]
+    CM7_FORCE_HCLK_EN_1: [1, AHB clock is running (enabled) when CM7 is sleeping and TCM is accessible.]
+GPR2:
+  AXBS_L_AHBXL_HIGH_PRIORITY:
+    AXBS_L_AHBXL_HIGH_PRIORITY_0: [0, AXBS_L AHBXL master does not have high priority]
+    AXBS_L_AHBXL_HIGH_PRIORITY_1: [1, AXBS_P AHBXL master has high priority]
+  AXBS_L_DMA_HIGH_PRIORITY:
+    AXBS_L_DMA_HIGH_PRIORITY_0: [0, AXBS_L DMA master does not have high priority]
+    AXBS_L_DMA_HIGH_PRIORITY_1: [1, AXBS_L DMA master has high priority]
+  AXBS_L_FORCE_ROUND_ROBIN:
+    AXBS_L_FORCE_ROUND_ROBIN_0: [0, "AXBS_L masters are not arbitored in round robin, depending on DMA and AHBXL master priority settings."]
+    AXBS_L_FORCE_ROUND_ROBIN_1: [1, AXBS_L masters are arbitored in round robin]
+  AXBS_P_M0_HIGH_PRIORITY:
+    AXBS_P_M0_HIGH_PRIORITY_0: [0, "AXBS_P M0 master doesn't have high priority"]
+    AXBS_P_M0_HIGH_PRIORITY_1: [1, AXBS_P M0 master has high priority]
+  AXBS_P_M1_HIGH_PRIORITY:
+    AXBS_P_M1_HIGH_PRIORITY_0: [0, AXBS_P M1 master does not have high priority]
+    AXBS_P_M1_HIGH_PRIORITY_1: [1, AXBS_P M1 master has high priority]
+  AXBS_P_FORCE_ROUND_ROBIN:
+    AXBS_P_FORCE_ROUND_ROBIN_0: [0, "AXBS_P masters are not arbitored in round robin, depending on M0/M1 master priority settings."]
+    AXBS_P_FORCE_ROUND_ROBIN_1: [1, AXBS_P masters are arbitored in round robin]
+  CANFD_FILTER_BYPASS:
+    CANFD_FILTER_BYPASS_0: [0, enable CANFD filter]
+    CANFD_FILTER_BYPASS_1: [1, disable CANFD filter]
+  L2_MEM_EN_POWERSAVING:
+    L2_MEM_EN_POWERSAVING_0: [0, "none memory power saving features enabled, SHUTDOWN/DEEPSLEEP/LIGHTSLEEP will have no effect"]
+    L2_MEM_EN_POWERSAVING_1: [1, "memory power saving features enabled, set SHUTDOWN/DEEPSLEEP/LIGHTSLEEP (priority high to low) to enable power saving levels"]
+  RAM_AUTO_CLK_GATING_EN:
+    RAM_AUTO_CLK_GATING_EN_0: [0, disable automatically gate off RAM clock]
+    RAM_AUTO_CLK_GATING_EN_1: [1, enable automatically gate off RAM clock]
+  L2_MEM_DEEPSLEEP:
+    L2_MEM_DEEPSLEEP_0: [0, "no force sleep control supported, memory deep sleep mode only entered when whole system in stop mode"]
+    L2_MEM_DEEPSLEEP_1: [1, force memory into deep sleep mode]
+  MQS_CLK_DIV:
+    DIVIDE_1: [0, "mclk frequency = 1/1 * hmclk frequency"]
+    DIVIDE_2: [1, "mclk frequency = 1/2 * hmclk frequency"]
+    DIVIDE_3: [2, "mclk frequency = 1/3 * hmclk frequency"]
+    DIVIDE_4: [3, "mclk frequency = 1/4 * hmclk frequency"]
+    DIVIDE_5: [4, "mclk frequency = 1/5 * hmclk frequency"]
+    DIVIDE_6: [5, "mclk frequency = 1/6 * hmclk frequency"]
+    DIVIDE_7: [6, "mclk frequency = 1/7 * hmclk frequency"]
+    DIVIDE_8: [7, "mclk frequency = 1/8 * hmclk frequency"]
+    DIVIDE_9: [8, "mclk frequency = 1/9 * hmclk frequency"]
+    DIVIDE_10: [9, "mclk frequency = 1/10 * hmclk frequency"]
+    DIVIDE_11: [10, "mclk frequency = 1/11 * hmclk frequency"]
+    DIVIDE_12: [11, "mclk frequency = 1/12 * hmclk frequency"]
+    DIVIDE_13: [12, "mclk frequency = 1/13 * hmclk frequency"]
+    DIVIDE_14: [13, "mclk frequency = 1/14 * hmclk frequency"]
+    DIVIDE_15: [14, "mclk frequency = 1/15 * hmclk frequency"]
+    DIVIDE_16: [15, "mclk frequency = 1/16 * hmclk frequency"]
+    DIVIDE_17: [16, "mclk frequency = 1/17 * hmclk frequency"]
+    DIVIDE_18: [17, "mclk frequency = 1/18 * hmclk frequency"]
+    DIVIDE_19: [18, "mclk frequency = 1/19 * hmclk frequency"]
+    DIVIDE_20: [19, "mclk frequency = 1/20 * hmclk frequency"]
+    DIVIDE_21: [20, "mclk frequency = 1/21 * hmclk frequency"]
+    DIVIDE_22: [21, "mclk frequency = 1/22 * hmclk frequency"]
+    DIVIDE_23: [22, "mclk frequency = 1/23 * hmclk frequency"]
+    DIVIDE_24: [23, "mclk frequency = 1/24 * hmclk frequency"]
+    DIVIDE_25: [24, "mclk frequency = 1/25 * hmclk frequency"]
+    DIVIDE_26: [25, "mclk frequency = 1/26 * hmclk frequency"]
+    DIVIDE_27: [26, "mclk frequency = 1/27 * hmclk frequency"]
+    DIVIDE_28: [27, "mclk frequency = 1/28 * hmclk frequency"]
+    DIVIDE_29: [28, "mclk frequency = 1/29 * hmclk frequency"]
+    DIVIDE_30: [29, "mclk frequency = 1/30 * hmclk frequency"]
+    DIVIDE_31: [30, "mclk frequency = 1/31 * hmclk frequency"]
+    DIVIDE_32: [31, "mclk frequency = 1/32 * hmclk frequency"]
+    DIVIDE_33: [32, "mclk frequency = 1/33 * hmclk frequency"]
+    DIVIDE_34: [33, "mclk frequency = 1/34 * hmclk frequency"]
+    DIVIDE_35: [34, "mclk frequency = 1/35 * hmclk frequency"]
+    DIVIDE_36: [35, "mclk frequency = 1/36 * hmclk frequency"]
+    DIVIDE_37: [36, "mclk frequency = 1/37 * hmclk frequency"]
+    DIVIDE_38: [37, "mclk frequency = 1/38 * hmclk frequency"]
+    DIVIDE_39: [38, "mclk frequency = 1/39 * hmclk frequency"]
+    DIVIDE_40: [39, "mclk frequency = 1/40 * hmclk frequency"]
+    DIVIDE_41: [40, "mclk frequency = 1/41 * hmclk frequency"]
+    DIVIDE_42: [41, "mclk frequency = 1/42 * hmclk frequency"]
+    DIVIDE_43: [42, "mclk frequency = 1/43 * hmclk frequency"]
+    DIVIDE_44: [43, "mclk frequency = 1/44 * hmclk frequency"]
+    DIVIDE_45: [44, "mclk frequency = 1/45 * hmclk frequency"]
+    DIVIDE_46: [45, "mclk frequency = 1/46 * hmclk frequency"]
+    DIVIDE_47: [46, "mclk frequency = 1/47 * hmclk frequency"]
+    DIVIDE_48: [47, "mclk frequency = 1/48 * hmclk frequency"]
+    DIVIDE_49: [48, "mclk frequency = 1/49 * hmclk frequency"]
+    DIVIDE_50: [49, "mclk frequency = 1/50 * hmclk frequency"]
+    DIVIDE_51: [50, "mclk frequency = 1/51 * hmclk frequency"]
+    DIVIDE_52: [51, "mclk frequency = 1/52 * hmclk frequency"]
+    DIVIDE_53: [52, "mclk frequency = 1/53 * hmclk frequency"]
+    DIVIDE_54: [53, "mclk frequency = 1/54 * hmclk frequency"]
+    DIVIDE_55: [54, "mclk frequency = 1/55 * hmclk frequency"]
+    DIVIDE_56: [55, "mclk frequency = 1/56 * hmclk frequency"]
+    DIVIDE_57: [56, "mclk frequency = 1/57 * hmclk frequency"]
+    DIVIDE_58: [57, "mclk frequency = 1/58 * hmclk frequency"]
+    DIVIDE_59: [58, "mclk frequency = 1/59 * hmclk frequency"]
+    DIVIDE_60: [59, "mclk frequency = 1/60 * hmclk frequency"]
+    DIVIDE_61: [60, "mclk frequency = 1/61 * hmclk frequency"]
+    DIVIDE_62: [61, "mclk frequency = 1/62 * hmclk frequency"]
+    DIVIDE_63: [62, "mclk frequency = 1/63 * hmclk frequency"]
+    DIVIDE_64: [63, "mclk frequency = 1/64 * hmclk frequency"]
+    DIVIDE_65: [64, "mclk frequency = 1/65 * hmclk frequency"]
+    DIVIDE_66: [65, "mclk frequency = 1/66 * hmclk frequency"]
+    DIVIDE_67: [66, "mclk frequency = 1/67 * hmclk frequency"]
+    DIVIDE_68: [67, "mclk frequency = 1/68 * hmclk frequency"]
+    DIVIDE_69: [68, "mclk frequency = 1/69 * hmclk frequency"]
+    DIVIDE_70: [69, "mclk frequency = 1/70 * hmclk frequency"]
+    DIVIDE_71: [70, "mclk frequency = 1/71 * hmclk frequency"]
+    DIVIDE_72: [71, "mclk frequency = 1/72 * hmclk frequency"]
+    DIVIDE_73: [72, "mclk frequency = 1/73 * hmclk frequency"]
+    DIVIDE_74: [73, "mclk frequency = 1/74 * hmclk frequency"]
+    DIVIDE_75: [74, "mclk frequency = 1/75 * hmclk frequency"]
+    DIVIDE_76: [75, "mclk frequency = 1/76 * hmclk frequency"]
+    DIVIDE_77: [76, "mclk frequency = 1/77 * hmclk frequency"]
+    DIVIDE_78: [77, "mclk frequency = 1/78 * hmclk frequency"]
+    DIVIDE_79: [78, "mclk frequency = 1/79 * hmclk frequency"]
+    DIVIDE_80: [79, "mclk frequency = 1/80 * hmclk frequency"]
+    DIVIDE_81: [80, "mclk frequency = 1/81 * hmclk frequency"]
+    DIVIDE_82: [81, "mclk frequency = 1/82 * hmclk frequency"]
+    DIVIDE_83: [82, "mclk frequency = 1/83 * hmclk frequency"]
+    DIVIDE_84: [83, "mclk frequency = 1/84 * hmclk frequency"]
+    DIVIDE_85: [84, "mclk frequency = 1/85 * hmclk frequency"]
+    DIVIDE_86: [85, "mclk frequency = 1/86 * hmclk frequency"]
+    DIVIDE_87: [86, "mclk frequency = 1/87 * hmclk frequency"]
+    DIVIDE_88: [87, "mclk frequency = 1/88 * hmclk frequency"]
+    DIVIDE_89: [88, "mclk frequency = 1/89 * hmclk frequency"]
+    DIVIDE_90: [89, "mclk frequency = 1/90 * hmclk frequency"]
+    DIVIDE_91: [90, "mclk frequency = 1/91 * hmclk frequency"]
+    DIVIDE_92: [91, "mclk frequency = 1/92 * hmclk frequency"]
+    DIVIDE_93: [92, "mclk frequency = 1/93 * hmclk frequency"]
+    DIVIDE_94: [93, "mclk frequency = 1/94 * hmclk frequency"]
+    DIVIDE_95: [94, "mclk frequency = 1/95 * hmclk frequency"]
+    DIVIDE_96: [95, "mclk frequency = 1/96 * hmclk frequency"]
+    DIVIDE_97: [96, "mclk frequency = 1/97 * hmclk frequency"]
+    DIVIDE_98: [97, "mclk frequency = 1/98 * hmclk frequency"]
+    DIVIDE_99: [98, "mclk frequency = 1/99 * hmclk frequency"]
+    DIVIDE_100: [99, "mclk frequency = 1/100 * hmclk frequency"]
+    DIVIDE_101: [100, "mclk frequency = 1/101 * hmclk frequency"]
+    DIVIDE_102: [101, "mclk frequency = 1/102 * hmclk frequency"]
+    DIVIDE_103: [102, "mclk frequency = 1/103 * hmclk frequency"]
+    DIVIDE_104: [103, "mclk frequency = 1/104 * hmclk frequency"]
+    DIVIDE_105: [104, "mclk frequency = 1/105 * hmclk frequency"]
+    DIVIDE_106: [105, "mclk frequency = 1/106 * hmclk frequency"]
+    DIVIDE_107: [106, "mclk frequency = 1/107 * hmclk frequency"]
+    DIVIDE_108: [107, "mclk frequency = 1/108 * hmclk frequency"]
+    DIVIDE_109: [108, "mclk frequency = 1/109 * hmclk frequency"]
+    DIVIDE_110: [109, "mclk frequency = 1/110 * hmclk frequency"]
+    DIVIDE_111: [110, "mclk frequency = 1/111 * hmclk frequency"]
+    DIVIDE_112: [111, "mclk frequency = 1/112 * hmclk frequency"]
+    DIVIDE_113: [112, "mclk frequency = 1/113 * hmclk frequency"]
+    DIVIDE_114: [113, "mclk frequency = 1/114 * hmclk frequency"]
+    DIVIDE_115: [114, "mclk frequency = 1/115 * hmclk frequency"]
+    DIVIDE_116: [115, "mclk frequency = 1/116 * hmclk frequency"]
+    DIVIDE_117: [116, "mclk frequency = 1/117 * hmclk frequency"]
+    DIVIDE_118: [117, "mclk frequency = 1/118 * hmclk frequency"]
+    DIVIDE_119: [118, "mclk frequency = 1/119 * hmclk frequency"]
+    DIVIDE_120: [119, "mclk frequency = 1/120 * hmclk frequency"]
+    DIVIDE_121: [120, "mclk frequency = 1/121 * hmclk frequency"]
+    DIVIDE_122: [121, "mclk frequency = 1/122 * hmclk frequency"]
+    DIVIDE_123: [122, "mclk frequency = 1/123 * hmclk frequency"]
+    DIVIDE_124: [123, "mclk frequency = 1/124 * hmclk frequency"]
+    DIVIDE_125: [124, "mclk frequency = 1/125 * hmclk frequency"]
+    DIVIDE_126: [125, "mclk frequency = 1/126 * hmclk frequency"]
+    DIVIDE_127: [126, "mclk frequency = 1/127 * hmclk frequency"]
+    DIVIDE_128: [127, "mclk frequency = 1/128 * hmclk frequency"]
+    DIVIDE_129: [128, "mclk frequency = 1/129 * hmclk frequency"]
+    DIVIDE_130: [129, "mclk frequency = 1/130 * hmclk frequency"]
+    DIVIDE_131: [130, "mclk frequency = 1/131 * hmclk frequency"]
+    DIVIDE_132: [131, "mclk frequency = 1/132 * hmclk frequency"]
+    DIVIDE_133: [132, "mclk frequency = 1/133 * hmclk frequency"]
+    DIVIDE_134: [133, "mclk frequency = 1/134 * hmclk frequency"]
+    DIVIDE_135: [134, "mclk frequency = 1/135 * hmclk frequency"]
+    DIVIDE_136: [135, "mclk frequency = 1/136 * hmclk frequency"]
+    DIVIDE_137: [136, "mclk frequency = 1/137 * hmclk frequency"]
+    DIVIDE_138: [137, "mclk frequency = 1/138 * hmclk frequency"]
+    DIVIDE_139: [138, "mclk frequency = 1/139 * hmclk frequency"]
+    DIVIDE_140: [139, "mclk frequency = 1/140 * hmclk frequency"]
+    DIVIDE_141: [140, "mclk frequency = 1/141 * hmclk frequency"]
+    DIVIDE_142: [141, "mclk frequency = 1/142 * hmclk frequency"]
+    DIVIDE_143: [142, "mclk frequency = 1/143 * hmclk frequency"]
+    DIVIDE_144: [143, "mclk frequency = 1/144 * hmclk frequency"]
+    DIVIDE_145: [144, "mclk frequency = 1/145 * hmclk frequency"]
+    DIVIDE_146: [145, "mclk frequency = 1/146 * hmclk frequency"]
+    DIVIDE_147: [146, "mclk frequency = 1/147 * hmclk frequency"]
+    DIVIDE_148: [147, "mclk frequency = 1/148 * hmclk frequency"]
+    DIVIDE_149: [148, "mclk frequency = 1/149 * hmclk frequency"]
+    DIVIDE_150: [149, "mclk frequency = 1/150 * hmclk frequency"]
+    DIVIDE_151: [150, "mclk frequency = 1/151 * hmclk frequency"]
+    DIVIDE_152: [151, "mclk frequency = 1/152 * hmclk frequency"]
+    DIVIDE_153: [152, "mclk frequency = 1/153 * hmclk frequency"]
+    DIVIDE_154: [153, "mclk frequency = 1/154 * hmclk frequency"]
+    DIVIDE_155: [154, "mclk frequency = 1/155 * hmclk frequency"]
+    DIVIDE_156: [155, "mclk frequency = 1/156 * hmclk frequency"]
+    DIVIDE_157: [156, "mclk frequency = 1/157 * hmclk frequency"]
+    DIVIDE_158: [157, "mclk frequency = 1/158 * hmclk frequency"]
+    DIVIDE_159: [158, "mclk frequency = 1/159 * hmclk frequency"]
+    DIVIDE_160: [159, "mclk frequency = 1/160 * hmclk frequency"]
+    DIVIDE_161: [160, "mclk frequency = 1/161 * hmclk frequency"]
+    DIVIDE_162: [161, "mclk frequency = 1/162 * hmclk frequency"]
+    DIVIDE_163: [162, "mclk frequency = 1/163 * hmclk frequency"]
+    DIVIDE_164: [163, "mclk frequency = 1/164 * hmclk frequency"]
+    DIVIDE_165: [164, "mclk frequency = 1/165 * hmclk frequency"]
+    DIVIDE_166: [165, "mclk frequency = 1/166 * hmclk frequency"]
+    DIVIDE_167: [166, "mclk frequency = 1/167 * hmclk frequency"]
+    DIVIDE_168: [167, "mclk frequency = 1/168 * hmclk frequency"]
+    DIVIDE_169: [168, "mclk frequency = 1/169 * hmclk frequency"]
+    DIVIDE_170: [169, "mclk frequency = 1/170 * hmclk frequency"]
+    DIVIDE_171: [170, "mclk frequency = 1/171 * hmclk frequency"]
+    DIVIDE_172: [171, "mclk frequency = 1/172 * hmclk frequency"]
+    DIVIDE_173: [172, "mclk frequency = 1/173 * hmclk frequency"]
+    DIVIDE_174: [173, "mclk frequency = 1/174 * hmclk frequency"]
+    DIVIDE_175: [174, "mclk frequency = 1/175 * hmclk frequency"]
+    DIVIDE_176: [175, "mclk frequency = 1/176 * hmclk frequency"]
+    DIVIDE_177: [176, "mclk frequency = 1/177 * hmclk frequency"]
+    DIVIDE_178: [177, "mclk frequency = 1/178 * hmclk frequency"]
+    DIVIDE_179: [178, "mclk frequency = 1/179 * hmclk frequency"]
+    DIVIDE_180: [179, "mclk frequency = 1/180 * hmclk frequency"]
+    DIVIDE_181: [180, "mclk frequency = 1/181 * hmclk frequency"]
+    DIVIDE_182: [181, "mclk frequency = 1/182 * hmclk frequency"]
+    DIVIDE_183: [182, "mclk frequency = 1/183 * hmclk frequency"]
+    DIVIDE_184: [183, "mclk frequency = 1/184 * hmclk frequency"]
+    DIVIDE_185: [184, "mclk frequency = 1/185 * hmclk frequency"]
+    DIVIDE_186: [185, "mclk frequency = 1/186 * hmclk frequency"]
+    DIVIDE_187: [186, "mclk frequency = 1/187 * hmclk frequency"]
+    DIVIDE_188: [187, "mclk frequency = 1/188 * hmclk frequency"]
+    DIVIDE_189: [188, "mclk frequency = 1/189 * hmclk frequency"]
+    DIVIDE_190: [189, "mclk frequency = 1/190 * hmclk frequency"]
+    DIVIDE_191: [190, "mclk frequency = 1/191 * hmclk frequency"]
+    DIVIDE_192: [191, "mclk frequency = 1/192 * hmclk frequency"]
+    DIVIDE_193: [192, "mclk frequency = 1/193 * hmclk frequency"]
+    DIVIDE_194: [193, "mclk frequency = 1/194 * hmclk frequency"]
+    DIVIDE_195: [194, "mclk frequency = 1/195 * hmclk frequency"]
+    DIVIDE_196: [195, "mclk frequency = 1/196 * hmclk frequency"]
+    DIVIDE_197: [196, "mclk frequency = 1/197 * hmclk frequency"]
+    DIVIDE_198: [197, "mclk frequency = 1/198 * hmclk frequency"]
+    DIVIDE_199: [198, "mclk frequency = 1/199 * hmclk frequency"]
+    DIVIDE_200: [199, "mclk frequency = 1/200 * hmclk frequency"]
+    DIVIDE_201: [200, "mclk frequency = 1/201 * hmclk frequency"]
+    DIVIDE_202: [201, "mclk frequency = 1/202 * hmclk frequency"]
+    DIVIDE_203: [202, "mclk frequency = 1/203 * hmclk frequency"]
+    DIVIDE_204: [203, "mclk frequency = 1/204 * hmclk frequency"]
+    DIVIDE_205: [204, "mclk frequency = 1/205 * hmclk frequency"]
+    DIVIDE_206: [205, "mclk frequency = 1/206 * hmclk frequency"]
+    DIVIDE_207: [206, "mclk frequency = 1/207 * hmclk frequency"]
+    DIVIDE_208: [207, "mclk frequency = 1/208 * hmclk frequency"]
+    DIVIDE_209: [208, "mclk frequency = 1/209 * hmclk frequency"]
+    DIVIDE_210: [209, "mclk frequency = 1/210 * hmclk frequency"]
+    DIVIDE_211: [210, "mclk frequency = 1/211 * hmclk frequency"]
+    DIVIDE_212: [211, "mclk frequency = 1/212 * hmclk frequency"]
+    DIVIDE_213: [212, "mclk frequency = 1/213 * hmclk frequency"]
+    DIVIDE_214: [213, "mclk frequency = 1/214 * hmclk frequency"]
+    DIVIDE_215: [214, "mclk frequency = 1/215 * hmclk frequency"]
+    DIVIDE_216: [215, "mclk frequency = 1/216 * hmclk frequency"]
+    DIVIDE_217: [216, "mclk frequency = 1/217 * hmclk frequency"]
+    DIVIDE_218: [217, "mclk frequency = 1/218 * hmclk frequency"]
+    DIVIDE_219: [218, "mclk frequency = 1/219 * hmclk frequency"]
+    DIVIDE_220: [219, "mclk frequency = 1/220 * hmclk frequency"]
+    DIVIDE_221: [220, "mclk frequency = 1/221 * hmclk frequency"]
+    DIVIDE_222: [221, "mclk frequency = 1/222 * hmclk frequency"]
+    DIVIDE_223: [222, "mclk frequency = 1/223 * hmclk frequency"]
+    DIVIDE_224: [223, "mclk frequency = 1/224 * hmclk frequency"]
+    DIVIDE_225: [224, "mclk frequency = 1/225 * hmclk frequency"]
+    DIVIDE_226: [225, "mclk frequency = 1/226 * hmclk frequency"]
+    DIVIDE_227: [226, "mclk frequency = 1/227 * hmclk frequency"]
+    DIVIDE_228: [227, "mclk frequency = 1/228 * hmclk frequency"]
+    DIVIDE_229: [228, "mclk frequency = 1/229 * hmclk frequency"]
+    DIVIDE_230: [229, "mclk frequency = 1/230 * hmclk frequency"]
+    DIVIDE_231: [230, "mclk frequency = 1/231 * hmclk frequency"]
+    DIVIDE_232: [231, "mclk frequency = 1/232 * hmclk frequency"]
+    DIVIDE_233: [232, "mclk frequency = 1/233 * hmclk frequency"]
+    DIVIDE_234: [233, "mclk frequency = 1/234 * hmclk frequency"]
+    DIVIDE_235: [234, "mclk frequency = 1/235 * hmclk frequency"]
+    DIVIDE_236: [235, "mclk frequency = 1/236 * hmclk frequency"]
+    DIVIDE_237: [236, "mclk frequency = 1/237 * hmclk frequency"]
+    DIVIDE_238: [237, "mclk frequency = 1/238 * hmclk frequency"]
+    DIVIDE_239: [238, "mclk frequency = 1/239 * hmclk frequency"]
+    DIVIDE_240: [239, "mclk frequency = 1/240 * hmclk frequency"]
+    DIVIDE_241: [240, "mclk frequency = 1/241 * hmclk frequency"]
+    DIVIDE_242: [241, "mclk frequency = 1/242 * hmclk frequency"]
+    DIVIDE_243: [242, "mclk frequency = 1/243 * hmclk frequency"]
+    DIVIDE_244: [243, "mclk frequency = 1/244 * hmclk frequency"]
+    DIVIDE_245: [244, "mclk frequency = 1/245 * hmclk frequency"]
+    DIVIDE_246: [245, "mclk frequency = 1/246 * hmclk frequency"]
+    DIVIDE_247: [246, "mclk frequency = 1/247 * hmclk frequency"]
+    DIVIDE_248: [247, "mclk frequency = 1/248 * hmclk frequency"]
+    DIVIDE_249: [248, "mclk frequency = 1/249 * hmclk frequency"]
+    DIVIDE_250: [249, "mclk frequency = 1/250 * hmclk frequency"]
+    DIVIDE_251: [250, "mclk frequency = 1/251 * hmclk frequency"]
+    DIVIDE_252: [251, "mclk frequency = 1/252 * hmclk frequency"]
+    DIVIDE_253: [252, "mclk frequency = 1/253 * hmclk frequency"]
+    DIVIDE_254: [253, "mclk frequency = 1/254 * hmclk frequency"]
+    DIVIDE_255: [254, "mclk frequency = 1/255 * hmclk frequency"]
+    DIVIDE_256: [255, "mclk frequency = 1/256 * hmclk frequency"]
+  MQS_SW_RST:
+    MQS_SW_RST_0: [0, Exit software reset for MQS]
+    MQS_SW_RST_1: [1, Enable software reset for MQS]
+  MQS_EN:
+    MQS_EN_0: [0, Disable MQS]
+    MQS_EN_1: [1, Enable MQS]
+  MQS_OVERSAMPLE:
+    MQS_OVERSAMPLE_0: [0, "32"]
+    MQS_OVERSAMPLE_1: [1, "64"]
+  QTIMER1_TMR_CNTS_FREEZE:
+    QTIMER1_TMR_CNTS_FREEZE_0: [0, timer counter work normally]
+    QTIMER1_TMR_CNTS_FREEZE_1: [1, reset counter and ouput flags]
+  QTIMER2_TMR_CNTS_FREEZE:
+    QTIMER2_TMR_CNTS_FREEZE_0: [0, timer counter work normally]
+    QTIMER2_TMR_CNTS_FREEZE_1: [1, reset counter and ouput flags]
+  QTIMER3_TMR_CNTS_FREEZE:
+    QTIMER3_TMR_CNTS_FREEZE_0: [0, timer counter work normally]
+    QTIMER3_TMR_CNTS_FREEZE_1: [1, reset counter and ouput flags]
+  QTIMER4_TMR_CNTS_FREEZE:
+    QTIMER4_TMR_CNTS_FREEZE_0: [0, timer counter work normally]
+    QTIMER4_TMR_CNTS_FREEZE_1: [1, reset counter and ouput flags]
+GPR3:
+  DCP_KEY_SEL:
+    DCP_KEY_SEL_0: [0, "Select [127:0] from SNVS Master Key as dcp key"]
+    DCP_KEY_SEL_1: [1, "Select [255:128] from SNVS Master Key as dcp key"]
+  AXBS_L_HALT_REQ:
+    AXBS_L_HALT_REQ_0: [0, axbs_l normal run]
+    AXBS_L_HALT_REQ_1: [1, request to halt axbs_l]
+  AXBS_L_HALTED:
+    AXBS_L_HALTED_0: [0, axbs_l is not halted]
+    AXBS_L_HALTED_1: [1, axbs_l is in halted status]
+GPR4:
+  EDMA_STOP_REQ:
+    EDMA_STOP_REQ_0: [0, stop request off]
+    EDMA_STOP_REQ_1: [1, stop request on]
+  CAN1_STOP_REQ:
+    CAN1_STOP_REQ_0: [0, stop request off]
+    CAN1_STOP_REQ_1: [1, stop request on]
+  CAN2_STOP_REQ:
+    CAN2_STOP_REQ_0: [0, stop request off]
+    CAN2_STOP_REQ_1: [1, stop request on]
+  TRNG_STOP_REQ:
+    TRNG_STOP_REQ_0: [0, stop request off]
+    TRNG_STOP_REQ_1: [1, stop request on]
+  ENET_STOP_REQ:
+    ENET_STOP_REQ_0: [0, stop request off]
+    ENET_STOP_REQ_1: [1, stop request on]
+  SAI1_STOP_REQ:
+    SAI1_STOP_REQ_0: [0, stop request off]
+    SAI1_STOP_REQ_1: [1, stop request on]
+  SAI2_STOP_REQ:
+    SAI2_STOP_REQ_0: [0, stop request off]
+    SAI2_STOP_REQ_1: [1, stop request on]
+  SAI3_STOP_REQ:
+    SAI3_STOP_REQ_0: [0, stop request off]
+    SAI3_STOP_REQ_1: [1, stop request on]
+  ENET2_STOP_REQ:
+    ENET2_STOP_REQ_0: [0, stop request off]
+    ENET2_STOP_REQ_1: [1, stop request on]
+  SEMC_STOP_REQ:
+    SEMC_STOP_REQ_0: [0, stop request off]
+    SEMC_STOP_REQ_1: [1, stop request on]
+  PIT_STOP_REQ:
+    PIT_STOP_REQ_0: [0, stop request off]
+    PIT_STOP_REQ_1: [1, stop request on]
+  FLEXSPI_STOP_REQ:
+    FLEXSPI_STOP_REQ_0: [0, stop request off]
+    FLEXSPI_STOP_REQ_1: [1, stop request on]
+  FLEXIO1_STOP_REQ:
+    FLEXIO1_STOP_REQ_0: [0, stop request off]
+    FLEXIO1_STOP_REQ_1: [1, stop request on]
+  FLEXIO2_STOP_REQ:
+    FLEXIO2_STOP_REQ_0: [0, stop request off]
+    FLEXIO2_STOP_REQ_1: [1, stop request on]
+  FLEXIO3_STOP_REQ:
+    FLEXIO3_STOP_REQ_0: [0, stop request off]
+    FLEXIO3_STOP_REQ_1: [1, stop request on]
+  FLEXSPI2_STOP_REQ:
+    FLEXSPI2_STOP_REQ_0: [0, stop request off]
+    FLEXSPI2_STOP_REQ_1: [1, stop request on]
+  EDMA_STOP_ACK:
+    EDMA_STOP_ACK_0: [0, EDMA stop acknowledge is not asserted]
+    EDMA_STOP_ACK_1: [1, EDMA stop acknowledge is asserted (EDMA is in STOP mode).]
+  CAN1_STOP_ACK:
+    CAN1_STOP_ACK_0: [0, CAN1 stop acknowledge is not asserted]
+    CAN1_STOP_ACK_1: [1, CAN1 stop acknowledge is asserted]
+  CAN2_STOP_ACK:
+    CAN2_STOP_ACK_0: [0, CAN2 stop acknowledge is not asserted]
+    CAN2_STOP_ACK_1: [1, CAN2 stop acknowledge is asserted]
+  TRNG_STOP_ACK:
+    TRNG_STOP_ACK_0: [0, TRNG stop acknowledge is not asserted]
+    TRNG_STOP_ACK_1: [1, TRNG stop acknowledge is asserted]
+  ENET_STOP_ACK:
+    ENET_STOP_ACK_0: [0, ENET1 stop acknowledge is not asserted]
+    ENET_STOP_ACK_1: [1, ENET1 stop acknowledge is asserted]
+  SAI1_STOP_ACK:
+    SAI1_STOP_ACK_0: [0, SAI1 stop acknowledge is not asserted]
+    SAI1_STOP_ACK_1: [1, SAI1 stop acknowledge is asserted]
+  SAI2_STOP_ACK:
+    SAI2_STOP_ACK_0: [0, SAI2 stop acknowledge is not asserted]
+    SAI2_STOP_ACK_1: [1, SAI2 stop acknowledge is asserted]
+  SAI3_STOP_ACK:
+    SAI3_STOP_ACK_0: [0, SAI3 stop acknowledge is not asserted]
+    SAI3_STOP_ACK_1: [1, SAI3 stop acknowledge is asserted]
+  ENET2_STOP_ACK:
+    ENET2_STOP_ACK_0: [0, ENET2 stop acknowledge is not asserted]
+    ENET2_STOP_ACK_1: [1, ENET2 stop acknowledge is asserted]
+  SEMC_STOP_ACK:
+    SEMC_STOP_ACK_0: [0, SEMC stop acknowledge is not asserted]
+    SEMC_STOP_ACK_1: [1, SEMC stop acknowledge is asserted]
+  PIT_STOP_ACK:
+    PIT_STOP_ACK_0: [0, PIT stop acknowledge is not asserted]
+    PIT_STOP_ACK_1: [1, PIT stop acknowledge is asserted]
+  FLEXSPI_STOP_ACK:
+    FLEXSPI_STOP_ACK_0: [0, FLEXSPI stop acknowledge is not asserted]
+    FLEXSPI_STOP_ACK_1: [1, FLEXSPI stop acknowledge is asserted]
+  FLEXIO1_STOP_ACK:
+    FLEXIO1_STOP_ACK_0: [0, FLEXIO1 stop acknowledge is not asserted]
+    FLEXIO1_STOP_ACK_1: [1, FLEXIO1 stop acknowledge is asserted]
+  FLEXIO2_STOP_ACK:
+    FLEXIO2_STOP_ACK_0: [0, FLEXIO2 stop acknowledge is not asserted]
+    FLEXIO2_STOP_ACK_1: [1, FLEXIO2 stop acknowledge is asserted (FLEXIO2 is in STOP mode)]
+  FLEXIO3_STOP_ACK:
+    FLEXIO3_STOP_ACK_0: [0, FLEXIO3 stop acknowledge is not asserted]
+    FLEXIO3_STOP_ACK_1: [1, FLEXIO3 stop acknowledge is asserted]
+  FLEXSPI2_STOP_ACK:
+    FLEXSPI2_STOP_ACK_0: [0, FLEXSPI2 stop acknowledge is not asserted]
+    FLEXSPI2_STOP_ACK_1: [1, FLEXSPI2 stop acknowledge is asserted]
+GPR5:
+  WDOG1_MASK:
+    WDOG1_MASK_0: [0, WDOG1 Timeout behaves normally]
+    WDOG1_MASK_1: [1, WDOG1 Timeout is masked]
+  WDOG2_MASK:
+    WDOG2_MASK_0: [0, WDOG2 Timeout behaves normally]
+    WDOG2_MASK_1: [1, WDOG2 Timeout is masked]
+  GPT2_CAPIN1_SEL:
+    GPT2_CAPIN1_SEL_0: [0, source from GPT2_CAPTURE1]
+    GPT2_CAPIN1_SEL_1: [1, source from ENET_1588_EVENT3_OUT (chnnal 3 of IEEE 1588 timer)]
+  GPT2_CAPIN2_SEL:
+    GPT2_CAPIN2_SEL_0: [0, source from GPT2_CAPTURE2]
+    GPT2_CAPIN2_SEL_1: [1, source from ENET2_1588_EVENT3_OUT (chnnal 3 of IEEE 1588 timer)]
+  ENET_EVENT3IN_SEL:
+    ENET_EVENT3IN_SEL_0: [0, event3 source input from ENET_1588_EVENT3_IN]
+    ENET_EVENT3IN_SEL_1: [1, event3 source input from GPT2.GPT_COMPARE1]
+  ENET2_EVENT3IN_SEL:
+    ENET2_EVENT3IN_SEL_0: [0, event3 source input from ENET2_1588_EVENT3_IN]
+    ENET2_EVENT3IN_SEL_1: [1, event3 source input from GPT2.GPT_COMPARE2]
+  VREF_1M_CLK_GPT1:
+    VREF_1M_CLK_GPT1_0: [0, GPT1 ipg_clk_highfreq driven by IPG_PERCLK]
+    VREF_1M_CLK_GPT1_1: [1, GPT1 ipg_clk_highfreq driven by anatop 1 MHz clock]
+  VREF_1M_CLK_GPT2:
+    VREF_1M_CLK_GPT2_0: [0, GPT2 ipg_clk_highfreq driven by IPG_PERCLK]
+    VREF_1M_CLK_GPT2_1: [1, GPT2 ipg_clk_highfreq driven by anatop 1 MHz clock]
+GPR6:
+  QTIMER1_TRM0_INPUT_SEL:
+    QTIMER1_TRM0_INPUT_SEL_0: [0, input from IOMUX]
+    QTIMER1_TRM0_INPUT_SEL_1: [1, input from XBAR]
+  QTIMER1_TRM1_INPUT_SEL:
+    QTIMER1_TRM1_INPUT_SEL_0: [0, input from IOMUX]
+    QTIMER1_TRM1_INPUT_SEL_1: [1, input from XBAR]
+  QTIMER1_TRM2_INPUT_SEL:
+    QTIMER1_TRM2_INPUT_SEL_0: [0, input from IOMUX]
+    QTIMER1_TRM2_INPUT_SEL_1: [1, input from XBAR]
+  QTIMER1_TRM3_INPUT_SEL:
+    QTIMER1_TRM3_INPUT_SEL_0: [0, input from IOMUX]
+    QTIMER1_TRM3_INPUT_SEL_1: [1, input from XBAR]
+  QTIMER2_TRM0_INPUT_SEL:
+    QTIMER2_TRM0_INPUT_SEL_0: [0, input from IOMUX]
+    QTIMER2_TRM0_INPUT_SEL_1: [1, input from XBAR]
+  QTIMER2_TRM1_INPUT_SEL:
+    QTIMER2_TRM1_INPUT_SEL_0: [0, input from IOMUX]
+    QTIMER2_TRM1_INPUT_SEL_1: [1, input from XBAR]
+  QTIMER2_TRM2_INPUT_SEL:
+    QTIMER2_TRM2_INPUT_SEL_0: [0, input from IOMUX]
+    QTIMER2_TRM2_INPUT_SEL_1: [1, input from XBAR]
+  QTIMER2_TRM3_INPUT_SEL:
+    QTIMER2_TRM3_INPUT_SEL_0: [0, input from IOMUX]
+    QTIMER2_TRM3_INPUT_SEL_1: [1, input from XBAR]
+  QTIMER3_TRM0_INPUT_SEL:
+    QTIMER3_TRM0_INPUT_SEL_0: [0, input from IOMUX]
+    QTIMER3_TRM0_INPUT_SEL_1: [1, input from XBAR]
+  QTIMER3_TRM1_INPUT_SEL:
+    QTIMER3_TRM1_INPUT_SEL_0: [0, input from IOMUX]
+    QTIMER3_TRM1_INPUT_SEL_1: [1, input from XBAR]
+  QTIMER3_TRM2_INPUT_SEL:
+    QTIMER3_TRM2_INPUT_SEL_0: [0, input from IOMUX]
+    QTIMER3_TRM2_INPUT_SEL_1: [1, input from XBAR]
+  QTIMER3_TRM3_INPUT_SEL:
+    QTIMER3_TRM3_INPUT_SEL_0: [0, input from IOMUX]
+    QTIMER3_TRM3_INPUT_SEL_1: [1, input from XBAR]
+  QTIMER4_TRM0_INPUT_SEL:
+    QTIMER4_TRM0_INPUT_SEL_0: [0, input from IOMUX]
+    QTIMER4_TRM0_INPUT_SEL_1: [1, input from XBAR]
+  QTIMER4_TRM1_INPUT_SEL:
+    QTIMER4_TRM1_INPUT_SEL_0: [0, input from IOMUX]
+    QTIMER4_TRM1_INPUT_SEL_1: [1, input from XBAR]
+  QTIMER4_TRM2_INPUT_SEL:
+    QTIMER4_TRM2_INPUT_SEL_0: [0, input from IOMUX]
+    QTIMER4_TRM2_INPUT_SEL_1: [1, input from XBAR]
+  QTIMER4_TRM3_INPUT_SEL:
+    QTIMER4_TRM3_INPUT_SEL_0: [0, input from IOMUX]
+    QTIMER4_TRM3_INPUT_SEL_1: [1, input from XBAR]
+  IOMUXC_XBAR_DIR_SEL_4:
+    IOMUXC_XBAR_DIR_SEL_4_0: [0, XBAR_INOUT as input]
+    IOMUXC_XBAR_DIR_SEL_4_1: [1, XBAR_INOUT as output]
+  IOMUXC_XBAR_DIR_SEL_5:
+    IOMUXC_XBAR_DIR_SEL_5_0: [0, XBAR_INOUT as input]
+    IOMUXC_XBAR_DIR_SEL_5_1: [1, XBAR_INOUT as output]
+  IOMUXC_XBAR_DIR_SEL_6:
+    IOMUXC_XBAR_DIR_SEL_6_0: [0, XBAR_INOUT as input]
+    IOMUXC_XBAR_DIR_SEL_6_1: [1, XBAR_INOUT as output]
+  IOMUXC_XBAR_DIR_SEL_7:
+    IOMUXC_XBAR_DIR_SEL_7_0: [0, XBAR_INOUT as input]
+    IOMUXC_XBAR_DIR_SEL_7_1: [1, XBAR_INOUT as output]
+  IOMUXC_XBAR_DIR_SEL_8:
+    IOMUXC_XBAR_DIR_SEL_8_0: [0, XBAR_INOUT as input]
+    IOMUXC_XBAR_DIR_SEL_8_1: [1, XBAR_INOUT as output]
+  IOMUXC_XBAR_DIR_SEL_9:
+    IOMUXC_XBAR_DIR_SEL_9_0: [0, XBAR_INOUT as input]
+    IOMUXC_XBAR_DIR_SEL_9_1: [1, XBAR_INOUT as output]
+  IOMUXC_XBAR_DIR_SEL_10:
+    IOMUXC_XBAR_DIR_SEL_10_0: [0, XBAR_INOUT as input]
+    IOMUXC_XBAR_DIR_SEL_10_1: [1, XBAR_INOUT as output]
+  IOMUXC_XBAR_DIR_SEL_11:
+    IOMUXC_XBAR_DIR_SEL_11_0: [0, XBAR_INOUT as input]
+    IOMUXC_XBAR_DIR_SEL_11_1: [1, XBAR_INOUT as output]
+  IOMUXC_XBAR_DIR_SEL_12:
+    IOMUXC_XBAR_DIR_SEL_12_0: [0, XBAR_INOUT as input]
+    IOMUXC_XBAR_DIR_SEL_12_1: [1, XBAR_INOUT as output]
+  IOMUXC_XBAR_DIR_SEL_13:
+    IOMUXC_XBAR_DIR_SEL_13_0: [0, XBAR_INOUT as input]
+    IOMUXC_XBAR_DIR_SEL_13_1: [1, XBAR_INOUT as output]
+  IOMUXC_XBAR_DIR_SEL_14:
+    IOMUXC_XBAR_DIR_SEL_14_0: [0, XBAR_INOUT as input]
+    IOMUXC_XBAR_DIR_SEL_14_1: [1, XBAR_INOUT as output]
+  IOMUXC_XBAR_DIR_SEL_15:
+    IOMUXC_XBAR_DIR_SEL_15_0: [0, XBAR_INOUT as input]
+    IOMUXC_XBAR_DIR_SEL_15_1: [1, XBAR_INOUT as output]
+  IOMUXC_XBAR_DIR_SEL_16:
+    IOMUXC_XBAR_DIR_SEL_16_0: [0, XBAR_INOUT as input]
+    IOMUXC_XBAR_DIR_SEL_16_1: [1, XBAR_INOUT as output]
+  IOMUXC_XBAR_DIR_SEL_17:
+    IOMUXC_XBAR_DIR_SEL_17_0: [0, XBAR_INOUT as input]
+    IOMUXC_XBAR_DIR_SEL_17_1: [1, XBAR_INOUT as output]
+  IOMUXC_XBAR_DIR_SEL_18:
+    IOMUXC_XBAR_DIR_SEL_18_0: [0, XBAR_INOUT as input]
+    IOMUXC_XBAR_DIR_SEL_18_1: [1, XBAR_INOUT as output]
+  IOMUXC_XBAR_DIR_SEL_19:
+    IOMUXC_XBAR_DIR_SEL_19_0: [0, XBAR_INOUT as input]
+    IOMUXC_XBAR_DIR_SEL_19_1: [1, XBAR_INOUT as output]
+GPR7:
+  LPI2C1_STOP_REQ:
+    LPI2C1_STOP_REQ_0: [0, stop request off]
+    LPI2C1_STOP_REQ_1: [1, stop request on]
+  LPI2C2_STOP_REQ:
+    LPI2C2_STOP_REQ_0: [0, stop request off]
+    LPI2C2_STOP_REQ_1: [1, stop request on]
+  LPI2C3_STOP_REQ:
+    LPI2C3_STOP_REQ_0: [0, stop request off]
+    LPI2C3_STOP_REQ_1: [1, stop request on]
+  LPI2C4_STOP_REQ:
+    LPI2C4_STOP_REQ_0: [0, stop request off]
+    LPI2C4_STOP_REQ_1: [1, stop request on]
+  LPSPI1_STOP_REQ:
+    LPSPI1_STOP_REQ_0: [0, stop request off]
+    LPSPI1_STOP_REQ_1: [1, stop request on]
+  LPSPI2_STOP_REQ:
+    LPSPI2_STOP_REQ_0: [0, stop request off]
+    LPSPI2_STOP_REQ_1: [1, stop request on]
+  LPSPI3_STOP_REQ:
+    LPSPI3_STOP_REQ_0: [0, stop request off]
+    LPSPI3_STOP_REQ_1: [1, stop request on]
+  LPSPI4_STOP_REQ:
+    LPSPI4_STOP_REQ_0: [0, stop request off]
+    LPSPI4_STOP_REQ_1: [1, stop request on]
+  LPUART1_STOP_REQ:
+    LPUART1_STOP_REQ_0: [0, stop request off]
+    LPUART1_STOP_REQ_1: [1, stop request on]
+  LPUART2_STOP_REQ:
+    LPUART2_STOP_REQ_0: [0, stop request off]
+    LPUART2_STOP_REQ_1: [1, stop request on]
+  LPUART3_STOP_REQ:
+    LPUART3_STOP_REQ_0: [0, stop request off]
+    LPUART3_STOP_REQ_1: [1, stop request on]
+  LPUART4_STOP_REQ:
+    LPUART4_STOP_REQ_0: [0, stop request off]
+    LPUART4_STOP_REQ_1: [1, stop request on]
+  LPUART5_STOP_REQ:
+    LPUART5_STOP_REQ_0: [0, stop request off]
+    LPUART5_STOP_REQ_1: [1, stop request on]
+  LPUART6_STOP_REQ:
+    LPUART6_STOP_REQ_0: [0, stop request off]
+    LPUART6_STOP_REQ_1: [1, stop request on]
+  LPUART7_STOP_REQ:
+    LPUART7_STOP_REQ_0: [0, stop request off]
+    LPUART7_STOP_REQ_1: [1, stop request on]
+  LPUART8_STOP_REQ:
+    LPUART8_STOP_REQ_0: [0, stop request off]
+    LPUART8_STOP_REQ_1: [1, stop request on]
+  LPI2C1_STOP_ACK:
+    LPI2C1_STOP_ACK_0: [0, stop acknowledge is not asserted]
+    LPI2C1_STOP_ACK_1: [1, stop acknowledge is asserted (the module is in Stop mode)]
+  LPI2C2_STOP_ACK:
+    LPI2C2_STOP_ACK_0: [0, stop acknowledge is not asserted]
+    LPI2C2_STOP_ACK_1: [1, stop acknowledge is asserted]
+  LPI2C3_STOP_ACK:
+    LPI2C3_STOP_ACK_0: [0, stop acknowledge is not asserted]
+    LPI2C3_STOP_ACK_1: [1, stop acknowledge is asserted]
+  LPI2C4_STOP_ACK:
+    LPI2C4_STOP_ACK_0: [0, stop acknowledge is not asserted]
+    LPI2C4_STOP_ACK_1: [1, stop acknowledge is asserted]
+  LPSPI1_STOP_ACK:
+    LPSPI1_STOP_ACK_0: [0, stop acknowledge is not asserted]
+    LPSPI1_STOP_ACK_1: [1, stop acknowledge is asserted]
+  LPSPI2_STOP_ACK:
+    LPSPI2_STOP_ACK_0: [0, stop acknowledge is not asserted]
+    LPSPI2_STOP_ACK_1: [1, stop acknowledge is asserted]
+  LPSPI3_STOP_ACK:
+    LPSPI3_STOP_ACK_0: [0, stop acknowledge is not asserted]
+    LPSPI3_STOP_ACK_1: [1, stop acknowledge is asserted]
+  LPSPI4_STOP_ACK:
+    LPSPI4_STOP_ACK_0: [0, stop acknowledge is not asserted]
+    LPSPI4_STOP_ACK_1: [1, stop acknowledge is asserted]
+  LPUART1_STOP_ACK:
+    LPUART1_STOP_ACK_0: [0, stop acknowledge is not asserted]
+    LPUART1_STOP_ACK_1: [1, stop acknowledge is asserted]
+  LPUART2_STOP_ACK:
+    LPUART2_STOP_ACK_0: [0, stop acknowledge is not asserted]
+    LPUART2_STOP_ACK_1: [1, stop acknowledge is asserted]
+  LPUART3_STOP_ACK:
+    LPUART3_STOP_ACK_0: [0, stop acknowledge is not asserted]
+    LPUART3_STOP_ACK_1: [1, stop acknowledge is asserted]
+  LPUART4_STOP_ACK:
+    LPUART4_STOP_ACK_0: [0, stop acknowledge is not asserted]
+    LPUART4_STOP_ACK_1: [1, stop acknowledge is asserted]
+  LPUART5_STOP_ACK:
+    LPUART5_STOP_ACK_0: [0, stop acknowledge is not asserted]
+    LPUART5_STOP_ACK_1: [1, stop acknowledge is asserted]
+  LPUART6_STOP_ACK:
+    LPUART6_STOP_ACK_0: [0, stop acknowledge is not asserted]
+    LPUART6_STOP_ACK_1: [1, stop acknowledge is asserted]
+  LPUART7_STOP_ACK:
+    LPUART7_STOP_ACK_0: [0, stop acknowledge is not asserted]
+    LPUART7_STOP_ACK_1: [1, stop acknowledge is asserted]
+  LPUART8_STOP_ACK:
+    LPUART8_STOP_ACK_0: [0, stop acknowledge is not asserted]
+    LPUART8_STOP_ACK_1: [1, stop acknowledge is asserted (the module is in Stop mode)]
+GPR8:
+  LPI2C1_IPG_STOP_MODE:
+    LPI2C1_IPG_STOP_MODE_0: [0, the module is functional in Stop mode]
+    LPI2C1_IPG_STOP_MODE_1: [1, "the module is NOT functional in Stop mode, when this bit is equal to 1 and ipg_stop is asserted"]
+  LPI2C1_IPG_DOZE:
+    LPI2C1_IPG_DOZE_0: [0, not in doze mode]
+    LPI2C1_IPG_DOZE_1: [1, in doze mode]
+  LPI2C2_IPG_STOP_MODE:
+    LPI2C2_IPG_STOP_MODE_0: [0, the module is functional in Stop mode]
+    LPI2C2_IPG_STOP_MODE_1: [1, "the module is NOT functional in Stop mode, when this bit is equal to 1 and ipg_stop is asserted"]
+  LPI2C2_IPG_DOZE:
+    LPI2C2_IPG_DOZE_0: [0, not in doze mode]
+    LPI2C2_IPG_DOZE_1: [1, in doze mode]
+  LPI2C3_IPG_STOP_MODE:
+    LPI2C3_IPG_STOP_MODE_0: [0, the module is functional in Stop mode]
+    LPI2C3_IPG_STOP_MODE_1: [1, "the module is NOT functional in Stop mode, when this bit is equal to 1 and ipg_stop is asserted"]
+  LPI2C3_IPG_DOZE:
+    LPI2C3_IPG_DOZE_0: [0, not in doze mode]
+    LPI2C3_IPG_DOZE_1: [1, in doze mode]
+  LPI2C4_IPG_STOP_MODE:
+    LPI2C4_IPG_STOP_MODE_0: [0, the module is functional in Stop mode]
+    LPI2C4_IPG_STOP_MODE_1: [1, "the module is NOT functional in Stop mode, when this bit is equal to 1 and ipg_stop is asserted"]
+  LPI2C4_IPG_DOZE:
+    LPI2C4_IPG_DOZE_0: [0, not in doze mode]
+    LPI2C4_IPG_DOZE_1: [1, in doze mode]
+  LPSPI1_IPG_STOP_MODE:
+    LPSPI1_IPG_STOP_MODE_0: [0, the module is functional in Stop mode]
+    LPSPI1_IPG_STOP_MODE_1: [1, "the module is NOT functional in Stop mode, when this bit is equal to 1 and ipg_stop is asserted"]
+  LPSPI1_IPG_DOZE:
+    LPSPI1_IPG_DOZE_0: [0, not in doze mode]
+    LPSPI1_IPG_DOZE_1: [1, in doze mode]
+  LPSPI2_IPG_STOP_MODE:
+    LPSPI2_IPG_STOP_MODE_0: [0, the module is functional in Stop mode]
+    LPSPI2_IPG_STOP_MODE_1: [1, "the module is NOT functional in Stop mode, when this bit is equal to 1 and ipg_stop is asserted"]
+  LPSPI2_IPG_DOZE:
+    LPSPI2_IPG_DOZE_0: [0, not in doze mode]
+    LPSPI2_IPG_DOZE_1: [1, in doze mode]
+  LPSPI3_IPG_STOP_MODE:
+    LPSPI3_IPG_STOP_MODE_0: [0, the module is functional in Stop mode]
+    LPSPI3_IPG_STOP_MODE_1: [1, "the module is NOT functional in Stop mode, when this bit is equal to 1 and ipg_stop is asserted"]
+  LPSPI3_IPG_DOZE:
+    LPSPI3_IPG_DOZE_0: [0, not in doze mode]
+    LPSPI3_IPG_DOZE_1: [1, in doze mode]
+  LPSPI4_IPG_STOP_MODE:
+    LPSPI4_IPG_STOP_MODE_0: [0, the module is functional in Stop mode]
+    LPSPI4_IPG_STOP_MODE_1: [1, "the module is NOT functional in Stop mode, when this bit is equal to 1 and ipg_stop is asserted"]
+  LPSPI4_IPG_DOZE:
+    LPSPI4_IPG_DOZE_0: [0, not in doze mode]
+    LPSPI4_IPG_DOZE_1: [1, in doze mode]
+  LPUART1_IPG_STOP_MODE:
+    LPUART1_IPG_STOP_MODE_0: [0, the module is functional in Stop mode]
+    LPUART1_IPG_STOP_MODE_1: [1, "the module is NOT functional in Stop mode, when this bit is equal to 1 and ipg_stop is asserted"]
+  LPUART1_IPG_DOZE:
+    LPUART1_IPG_DOZE_0: [0, not in doze mode]
+    LPUART1_IPG_DOZE_1: [1, in doze mode]
+  LPUART2_IPG_STOP_MODE:
+    LPUART2_IPG_STOP_MODE_0: [0, the module is functional in Stop mode]
+    LPUART2_IPG_STOP_MODE_1: [1, "the module is NOT functional in Stop mode, when this bit is equal to 1 and ipg_stop is asserted"]
+  LPUART2_IPG_DOZE:
+    LPUART2_IPG_DOZE_0: [0, not in doze mode]
+    LPUART2_IPG_DOZE_1: [1, in doze mode]
+  LPUART3_IPG_STOP_MODE:
+    LPUART3_IPG_STOP_MODE_0: [0, the module is functional in Stop mode]
+    LPUART3_IPG_STOP_MODE_1: [1, "the module is NOT functional in Stop mode, when this bit is equal to 1 and ipg_stop is asserted"]
+  LPUART3_IPG_DOZE:
+    LPUART3_IPG_DOZE_0: [0, not in doze mode]
+    LPUART3_IPG_DOZE_1: [1, in doze mode]
+  LPUART4_IPG_STOP_MODE:
+    LPUART4_IPG_STOP_MODE_0: [0, the module is functional in Stop mode]
+    LPUART4_IPG_STOP_MODE_1: [1, "the module is NOT functional in Stop mode, when this bit is equal to 1 and ipg_stop is asserted"]
+  LPUART4_IPG_DOZE:
+    LPUART4_IPG_DOZE_0: [0, not in doze mode]
+    LPUART4_IPG_DOZE_1: [1, in doze mode]
+  LPUART5_IPG_STOP_MODE:
+    LPUART5_IPG_STOP_MODE_0: [0, the module is functional in Stop mode]
+    LPUART5_IPG_STOP_MODE_1: [1, "the module is NOT functional in Stop mode, when this bit is equal to 1 and ipg_stop is asserted"]
+  LPUART5_IPG_DOZE:
+    LPUART5_IPG_DOZE_0: [0, not in doze mode]
+    LPUART5_IPG_DOZE_1: [1, in doze mode]
+  LPUART6_IPG_STOP_MODE:
+    LPUART6_IPG_STOP_MODE_0: [0, the module is functional in Stop mode]
+    LPUART6_IPG_STOP_MODE_1: [1, "the module is NOT functional in Stop mode, when this bit is equal to 1 and ipg_stop is asserted"]
+  LPUART6_IPG_DOZE:
+    LPUART6_IPG_DOZE_0: [0, not in doze mode]
+    LPUART6_IPG_DOZE_1: [1, in doze mode]
+  LPUART7_IPG_STOP_MODE:
+    LPUART7_IPG_STOP_MODE_0: [0, the module is functional in Stop mode]
+    LPUART7_IPG_STOP_MODE_1: [1, "the module is NOT functional in Stop mode, when this bit is equal to 1 and ipg_stop is asserted"]
+  LPUART7_IPG_DOZE:
+    LPUART7_IPG_DOZE_0: [0, not in doze mode]
+    LPUART7_IPG_DOZE_1: [1, in doze mode]
+  LPUART8_IPG_STOP_MODE:
+    LPUART8_IPG_STOP_MODE_0: [0, the module is functional in Stop mode]
+    LPUART8_IPG_STOP_MODE_1: [1, "the module is NOT functional in Stop mode, when this bit is equal to 1 and ipg_stop is asserted"]
+  LPUART8_IPG_DOZE:
+    LPUART8_IPG_DOZE_0: [0, not in doze mode]
+    LPUART8_IPG_DOZE_1: [1, in doze mode]
+GPR10:
+  NIDEN:
+    NIDEN_0: [0, Debug turned off.]
+    NIDEN_1: [1, Debug enabled (default).]
+  DBG_EN:
+    DBG_EN_0: [0, Debug turned off.]
+    DBG_EN_1: [1, Debug enabled (default).]
+  SEC_ERR_RESP:
+    SEC_ERR_RESP_0: [0, OKEY response]
+    SEC_ERR_RESP_1: [1, SLVError (default)]
+  DCPKEY_OCOTP_OR_KEYMUX:
+    DCPKEY_OCOTP_OR_KEYMUX_0: [0, Select key from SNVS Master Key.]
+    DCPKEY_OCOTP_OR_KEYMUX_1: [1, Select key from OCOTP (SW_GP2).]
+  OCRAM_TZ_EN:
+    OCRAM_TZ_EN_0: [0, The TrustZone feature is disabled. Entire OCRAM space is available for all access types (secure/non-secure/user/supervisor).]
+    OCRAM_TZ_EN_1: [1, "The TrustZone feature is enabled. Access to address in the range specified by [ENDADDR:STARTADDR] follows the execution mode access policy described in CSU chapter."]
+  LOCK_NIDEN:
+    LOCK_NIDEN_0: [0, Field is not locked]
+    LOCK_NIDEN_1: [1, Field is locked (read access only)]
+  LOCK_DBG_EN:
+    LOCK_DBG_EN_0: [0, Field is not locked]
+    LOCK_DBG_EN_1: [1, Field is locked (read access only)]
+  LOCK_SEC_ERR_RESP:
+    LOCK_SEC_ERR_RESP_0: [0, Field is not locked]
+    LOCK_SEC_ERR_RESP_1: [1, Field is locked (read access only)]
+  LOCK_DCPKEY_OCOTP_OR_KEYMUX:
+    LOCK_DCPKEY_OCOTP_OR_KEYMUX_0: [0, Field is not locked]
+    LOCK_DCPKEY_OCOTP_OR_KEYMUX_1: [1, Field is locked (read access only)]
+  LOCK_OCRAM_TZ_EN:
+    LOCK_OCRAM_TZ_EN_0: [0, Field is not locked]
+    LOCK_OCRAM_TZ_EN_1: [1, Field is locked (read access only)]
+  LOCK_OCRAM_TZ_ADDR:
+    LOCK_OCRAM_TZ_ADDR_0: [0, Field is not locked]
+    LOCK_OCRAM_TZ_ADDR_1: [1, Field is locked (read access only)]
+GPR11:
+  M7_APC_AC_R0_CTRL:
+    M7_APC_AC_R0_CTRL_0: [0, No access protection]
+    M7_APC_AC_R0_CTRL_1: [1, M7 debug protection enabled]
+  M7_APC_AC_R1_CTRL:
+    M7_APC_AC_R1_CTRL_0: [0, No access protection]
+    M7_APC_AC_R1_CTRL_1: [1, M7 debug protection enabled]
+  M7_APC_AC_R2_CTRL:
+    M7_APC_AC_R2_CTRL_0: [0, No access protection]
+    M7_APC_AC_R2_CTRL_1: [1, M7 debug protection enabled]
+  M7_APC_AC_R3_CTRL:
+    M7_APC_AC_R3_CTRL_0: [0, No access protection]
+    M7_APC_AC_R3_CTRL_1: [1, M7 debug protection enabled]
+GPR12:
+  FLEXIO1_IPG_STOP_MODE:
+    FLEXIO1_IPG_STOP_MODE_0: [0, FlexIO1 is functional in Stop mode.]
+    FLEXIO1_IPG_STOP_MODE_1: [1, "When this bit is equal to 1'b1 and ipg_stop is asserted, FlexIO1 is not functional in Stop mode."]
+  FLEXIO1_IPG_DOZE:
+    FLEXIO1_IPG_DOZE_0: [0, FLEXIO1 is not in doze mode]
+    FLEXIO1_IPG_DOZE_1: [1, FLEXIO1 is in doze mode]
+  FLEXIO2_IPG_STOP_MODE:
+    FLEXIO2_IPG_STOP_MODE_0: [0, FlexIO2 is functional in Stop mode.]
+    FLEXIO2_IPG_STOP_MODE_1: [1, "When this bit is equal to 1'b1 and ipg_stop is asserted, FlexIO2 is not functional in Stop mode."]
+  FLEXIO2_IPG_DOZE:
+    FLEXIO2_IPG_DOZE_0: [0, FLEXIO2 is not in doze mode]
+    FLEXIO2_IPG_DOZE_1: [1, FLEXIO2 is in doze mode]
+  ACMP_IPG_STOP_MODE:
+    ACMP_IPG_STOP_MODE_0: [0, ACMP is functional in Stop mode.]
+    ACMP_IPG_STOP_MODE_1: [1, "When this bit is equal to 1'b1 and ipg_stop is asserted, ACMP is not functional in Stop mode."]
+  FLEXIO3_IPG_STOP_MODE:
+    FLEXIO3_IPG_STOP_MODE_0: [0, FlexIO3 is functional in Stop mode.]
+    FLEXIO3_IPG_STOP_MODE_1: [1, "When this bit is equal to 1'b1 and ipg_stop is asserted, FlexIO3 is not functional in Stop mode."]
+  FLEXIO3_IPG_DOZE:
+    FLEXIO3_IPG_DOZE_0: [0, FLEXIO3 is not in doze mode]
+    FLEXIO3_IPG_DOZE_1: [1, FLEXIO3 is in doze mode]
+GPR13:
+  ARCACHE_USDHC:
+    ARCACHE_USDHC_0: [0, Cacheable attribute is off for read transactions.]
+    ARCACHE_USDHC_1: [1, Cacheable attribute is on for read transactions.]
+  AWCACHE_USDHC:
+    AWCACHE_USDHC_0: [0, Cacheable attribute is off for write transactions.]
+    AWCACHE_USDHC_1: [1, Cacheable attribute is on for write transactions.]
+  CANFD_STOP_REQ:
+    CANFD_STOP_REQ_0: [0, stop request off]
+    CANFD_STOP_REQ_1: [1, stop request on]
+  CACHE_ENET:
+    CACHE_ENET_0: [0, Cacheable attribute is off for read/write transactions.]
+    CACHE_ENET_1: [1, Cacheable attribute is on for read/write transactions.]
+  CACHE_USB:
+    CACHE_USB_0: [0, Cacheable attribute is off for read/write transactions.]
+    CACHE_USB_1: [1, Cacheable attribute is on for read/write transactions.]
+  CANFD_STOP_ACK:
+    CANFD_STOP_ACK_0: [0, CANFD stop acknowledge is not asserted]
+    CANFD_STOP_ACK_1: [1, CANFD stop acknowledge is asserted]
+GPR14:
+  ACMP1_CMP_IGEN_TRIM_DN:
+    ACMP1_CMP_IGEN_TRIM_DN_0: [0, no reduce]
+    ACMP1_CMP_IGEN_TRIM_DN_1: [1, reduces]
+  ACMP2_CMP_IGEN_TRIM_DN:
+    ACMP2_CMP_IGEN_TRIM_DN_0: [0, no reduce]
+    ACMP2_CMP_IGEN_TRIM_DN_1: [1, reduces]
+  ACMP3_CMP_IGEN_TRIM_DN:
+    ACMP3_CMP_IGEN_TRIM_DN_0: [0, no reduce]
+    ACMP3_CMP_IGEN_TRIM_DN_1: [1, reduces]
+  ACMP4_CMP_IGEN_TRIM_DN:
+    ACMP4_CMP_IGEN_TRIM_DN_0: [0, no reduce]
+    ACMP4_CMP_IGEN_TRIM_DN_1: [1, reduces]
+  ACMP1_CMP_IGEN_TRIM_UP:
+    ACMP1_CMP_IGEN_TRIM_UP_0: [0, no increase]
+    ACMP1_CMP_IGEN_TRIM_UP_1: [1, increases]
+  ACMP2_CMP_IGEN_TRIM_UP:
+    ACMP2_CMP_IGEN_TRIM_UP_0: [0, no increase]
+    ACMP2_CMP_IGEN_TRIM_UP_1: [1, increases]
+  ACMP3_CMP_IGEN_TRIM_UP:
+    ACMP3_CMP_IGEN_TRIM_UP_0: [0, no increase]
+    ACMP3_CMP_IGEN_TRIM_UP_1: [1, increases]
+  ACMP4_CMP_IGEN_TRIM_UP:
+    ACMP4_CMP_IGEN_TRIM_UP_0: [0, no increase]
+    ACMP4_CMP_IGEN_TRIM_UP_1: [1, increases]
+  ACMP1_SAMPLE_SYNC_EN:
+    ACMP1_SAMPLE_SYNC_EN_0: [0, select XBAR output]
+    ACMP1_SAMPLE_SYNC_EN_1: [1, select synced sample_lv]
+  ACMP2_SAMPLE_SYNC_EN:
+    ACMP2_SAMPLE_SYNC_EN_0: [0, select XBAR output]
+    ACMP2_SAMPLE_SYNC_EN_1: [1, select synced sample_lv]
+  ACMP3_SAMPLE_SYNC_EN:
+    ACMP3_SAMPLE_SYNC_EN_0: [0, select XBAR output]
+    ACMP3_SAMPLE_SYNC_EN_1: [1, select synced sample_lv]
+  ACMP4_SAMPLE_SYNC_EN:
+    ACMP4_SAMPLE_SYNC_EN_0: [0, select XBAR output]
+    ACMP4_SAMPLE_SYNC_EN_1: [1, select synced sample_lv]
+GPR16:
+  FLEXRAM_BANK_CFG_SEL:
+    FLEXRAM_BANK_CFG_SEL_0: [0, use fuse value to config]
+    FLEXRAM_BANK_CFG_SEL_1: [1, use FLEXRAM_BANK_CFG to config]
+GPR18:
+  LOCK_M7_APC_AC_R0_BOT:
+    LOCK_M7_APC_AC_R0_BOT_0: [0, "Register field [31:1] is not locked"]
+    LOCK_M7_APC_AC_R0_BOT_1: [1, "Register field [31:1] is locked (read access only)"]
+GPR19:
+  LOCK_M7_APC_AC_R0_TOP:
+    LOCK_M7_APC_AC_R0_TOP_0: [0, "Register field [31:1] is not locked"]
+    LOCK_M7_APC_AC_R0_TOP_1: [1, "Register field [31:1] is locked (read access only)"]
+GPR20:
+  LOCK_M7_APC_AC_R1_BOT:
+    LOCK_M7_APC_AC_R1_BOT_0: [0, "Register field [31:1] is not locked"]
+    LOCK_M7_APC_AC_R1_BOT_1: [1, "Register field [31:1] is locked (read access only)"]
+GPR21:
+  LOCK_M7_APC_AC_R1_TOP:
+    LOCK_M7_APC_AC_R1_TOP_0: [0, "Register field [31:1] is not locked"]
+    LOCK_M7_APC_AC_R1_TOP_1: [1, "Register field [31:1] is locked (read access only)"]
+GPR22:
+  LOCK_M7_APC_AC_R2_BOT:
+    LOCK_M7_APC_AC_R2_BOT_0: [0, "Register field [31:1] is not locked"]
+    LOCK_M7_APC_AC_R2_BOT_1: [1, "Register field [31:1] is locked (read access only)"]
+GPR23:
+  LOCK_M7_APC_AC_R2_TOP:
+    LOCK_M7_APC_AC_R2_TOP_0: [0, "Register field [31:1] is not locked"]
+    LOCK_M7_APC_AC_R2_TOP_1: [1, "Register field [31:1] is locked (read access only)"]
+GPR24:
+  LOCK_M7_APC_AC_R3_BOT:
+    LOCK_M7_APC_AC_R3_BOT_0: [0, "Register field [31:1] is not locked"]
+    LOCK_M7_APC_AC_R3_BOT_1: [1, "Register field [31:1] is locked (read access only)"]
+GPR25:
+  LOCK_M7_APC_AC_R3_TOP:
+    LOCK_M7_APC_AC_R3_TOP_0: [0, "Register field [31:1] is not locked"]
+    LOCK_M7_APC_AC_R3_TOP_1: [1, "Register field [31:1] is locked (read access only)"]
+GPR33:
+  OCRAM2_TZ_EN:
+    OCRAM2_TZ_EN_0: [0, The TrustZone feature is disabled. Entire OCRAM2 space is available for all access types (secure/non-secure/user/supervisor).]
+    OCRAM2_TZ_EN_1: [1, "The TrustZone feature is enabled. Access to address in the range specified by [ENDADDR:STARTADDR] follows the execution mode access policy described in CSU chapter."]
+  LOCK_OCRAM2_TZ_EN:
+    LOCK_OCRAM2_TZ_EN_0: [0, Field is not locked]
+    LOCK_OCRAM2_TZ_EN_1: [1, Field is locked (read access only)]
+  LOCK_OCRAM2_TZ_ADDR:
+    LOCK_OCRAM2_TZ_ADDR_0: [0, Field is not locked]
+    LOCK_OCRAM2_TZ_ADDR_1: [1, Field is locked (read access only)]
+GPR34:
+  SIP_TEST_MUX_QSPI_SIP_EN:
+    SIP_TEST_MUX_QSPI_SIP_EN_0: [0, SIP_TEST_MUX is disabled]
+    SIP_TEST_MUX_QSPI_SIP_EN_1: [1, SIP_TEST_MUX is enabled]

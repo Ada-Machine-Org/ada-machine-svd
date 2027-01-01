@@ -1,0 +1,87 @@
+# SPDX-License-Identifier: BSD-3-Clause
+# Made by tools/import_svd.py. Do not edit: corrections go into patches/.
+_add:
+  PMPROT:
+    description: Power Mode Protection register
+    addressOffset: 0x0
+    size: 8
+    resetValue: 0x0
+    resetMask: 0xff
+    fields:
+      AVLLS: {description: Allow Very-Low-Leakage Stop Mode, bitOffset: 1, bitWidth: 1, access: read-write}
+      ALLS: {description: Allow Low-Leakage Stop Mode, bitOffset: 3, bitWidth: 1, access: read-write}
+      AVLP: {description: Allow Very-Low-Power Modes, bitOffset: 5, bitWidth: 1, access: read-write}
+      AHSRUN: {description: Allow High Speed Run mode, bitOffset: 7, bitWidth: 1, access: read-write}
+  PMCTRL:
+    description: Power Mode Control register
+    addressOffset: 0x1
+    size: 8
+    resetValue: 0x0
+    resetMask: 0xff
+    fields:
+      STOPM: {description: Stop Mode Control, bitOffset: 0, bitWidth: 3, access: read-write}
+      STOPA: {description: Stop Aborted, bitOffset: 3, bitWidth: 1, access: read-only}
+      RUNM: {description: Run Mode Control, bitOffset: 5, bitWidth: 2, access: read-write}
+  STOPCTRL:
+    description: Stop Control Register
+    addressOffset: 0x2
+    size: 8
+    resetValue: 0x3
+    resetMask: 0xff
+    fields:
+      LLSM: {description: LLS or VLLS Mode Control, bitOffset: 0, bitWidth: 3, access: read-write}
+      RAM2PO: {description: RAM2 Power Option, bitOffset: 4, bitWidth: 1, access: read-write}
+      PORPO: {description: POR Power Option, bitOffset: 5, bitWidth: 1, access: read-write}
+      PSTOPO: {description: Partial Stop Option, bitOffset: 6, bitWidth: 2, access: read-write}
+  PMSTAT:
+    description: Power Mode Status register
+    addressOffset: 0x3
+    size: 8
+    access: read-only
+    resetValue: 0x1
+    resetMask: 0xff
+    fields:
+      PMSTAT: {description: Power Mode Status, bitOffset: 0, bitWidth: 8, access: read-only}
+PMPROT:
+  AVLLS:
+    V0: [0, Any VLLSx mode is not allowed]
+    V1: [1, Any VLLSx mode is allowed]
+  ALLS:
+    V0: [0, Any LLSx mode is not allowed]
+    V1: [1, Any LLSx mode is allowed]
+  AVLP:
+    V0: [0, "VLPR, VLPW, and VLPS are not allowed."]
+    V1: [1, "VLPR, VLPW, and VLPS are allowed."]
+  AHSRUN:
+    V0: [0, HSRUN is not allowed]
+    V1: [1, HSRUN is allowed]
+PMCTRL:
+  STOPM:
+    V000: [0, Normal Stop (STOP)]
+    V010: [2, Very-Low-Power Stop (VLPS)]
+    V011: [3, Low-Leakage Stop (LLSx)]
+    V100: [4, Very-Low-Leakage Stop (VLLSx)]
+    V110: [6, Reseved]
+  STOPA:
+    V0: [0, The previous stop mode entry was successsful.]
+    V1: [1, The previous stop mode entry was aborted.]
+  RUNM:
+    V00: [0, Normal Run mode (RUN)]
+    V10: [2, Very-Low-Power Run mode (VLPR)]
+    V11: [3, High Speed Run mode (HSRUN)]
+STOPCTRL:
+  LLSM:
+    V000: [0, "VLLS0 if PMCTRL[STOPM]=VLLSx, reserved if PMCTRL[STOPM]=LLSx"]
+    V001: [1, "VLLS1 if PMCTRL[STOPM]=VLLSx, reserved if PMCTRL[STOPM]=LLSx"]
+    V010: [2, "VLLS2 if PMCTRL[STOPM]=VLLSx, LLS2 if PMCTRL[STOPM]=LLSx"]
+    V011: [3, "VLLS3 if PMCTRL[STOPM]=VLLSx, LLS3 if PMCTRL[STOPM]=LLSx"]
+  RAM2PO:
+    V0: [0, RAM2 not powered in LLS2/VLLS2]
+    V1: [1, RAM2 powered in LLS2/VLLS2]
+  PORPO:
+    V0: [0, POR detect circuit is enabled in VLLS0]
+    V1: [1, POR detect circuit is disabled in VLLS0]
+  PSTOPO:
+    V00: [0, "STOP - Normal Stop mode"]
+    V01: [1, "PSTOP1 - Partial Stop with both system and bus clocks disabled"]
+    V10: [2, "PSTOP2 - Partial Stop with system clock disabled and bus clock enabled"]

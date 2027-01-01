@@ -1,0 +1,29 @@
+# SPDX-License-Identifier: BSD-3-Clause
+# Made by tools/import_svd.py. Do not edit: corrections go into patches/.
+_add:
+  C%sSC:
+    dim: 8
+    dimIncrement: 0x8
+    dimIndex: "0-7"
+    description: Channel (n) Status and Control
+    addressOffset: 0xc
+    resetValue: 0x0
+    resetMask: 0xffffffff
+    fields:
+      DMA: {description: DMA Enable, bitOffset: 0, bitWidth: 1, access: read-write}
+      ELSA: {description: Edge or Level Select, bitOffset: 2, bitWidth: 1, access: read-write}
+      ELSB: {description: Edge or Level Select, bitOffset: 3, bitWidth: 1, access: read-write}
+      MSA: {description: Channel Mode Select, bitOffset: 4, bitWidth: 1, access: read-write}
+      MSB: {description: Channel Mode Select, bitOffset: 5, bitWidth: 1, access: read-write}
+      CHIE: {description: Channel Interrupt Enable, bitOffset: 6, bitWidth: 1, access: read-write}
+      CHF: {description: Channel Flag, bitOffset: 7, bitWidth: 1, access: read-only}
+C%sSC:
+  DMA:
+    V0: [0, Disable DMA transfers.]
+    V1: [1, Enable DMA transfers.]
+  CHIE:
+    V0: [0, Disable channel interrupts. Use software polling.]
+    V1: [1, Enable channel interrupts.]
+  CHF:
+    V0: [0, No channel event has occurred.]
+    V1: [1, A channel event has occurred.]
