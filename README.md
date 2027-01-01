@@ -212,7 +212,11 @@ stm32_pac.Device = "stm32f446"
 alr with stm32_pac --use=../stm32_pac-2027.1.1
 ```
 
-The package is `STM32_PAC` for all of the family, with a child for each kind of peripheral.
+The package is `STM32_PAC` for all of the family, with a child for each kind of peripheral. A crate has each package
+only once: what several chips share is in `src/UNIT/DEVICE`, with the name of the first of them, and the rest in
+`src/DEVICE`. `stm32_pac_sources.gpr` says which of these directories a chip has. The README of each crate tells how to
+use it without Alire. `tools/release.py` checks that each chip gets from the crate exactly the packages that svdgen made
+for it, and that no licence or copyright is lost.
 
 On an AVR, the registers of `USART1` are in two packages: with general names in `AVR_PAC.USART`, so that one driver is for
 the USARTs of many chips, and with those of the data sheet in `AVR_PAC.USART1`.
