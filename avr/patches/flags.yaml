@@ -1,0 +1,93 @@
+# SPDX-License-Identifier: Apache-2.0
+# source: Flags of the ATtiny and ATmega that are cleared by writing 1. The data sheets say so for each one: "cleared
+#   by writing a logic one to the flag", or "to its bit location". For most chips DS40002061A (ATmega48A to 328P),
+#   DS40002211A (ATmega640 to 2561), DS40002070B (ATmega164A to 1284P), DS40001906C (ATmega328PB), 2467
+#   (ATmega128), 2513 (ATmega162), 0945 (ATmega103), 2543 (ATtiny2313), 8303 (ATtiny1634) and others. RXS only
+#   where UCSRnD says so, LCDIF: 8018 (ATmega169P), 2552 (ATmega329), TWSSRA: 8235, 8263, 8303, 8371, 8495, PSC, CAN,
+#   LIN and the flags of four comparators: 7647 (ATmega16M1 to 64C1), LIN also 8265 (ATtiny87), WDEWIF: 7799
+#   (ATmega8U2 to 32U2), battery chips: 8024 (ATmega8HVA, 16HVA), 8042 (ATmega16HVB, 32HVB), TRX24 and SYMCNT:
+#   8266 (ATmega128RFA1), 8393 (ATmega64RFR2 to 2564RFR2), FPF1: 2588 (ATtiny261, 461, 861), 8197 (the same with A),
+#   FPF4: 7766 (ATmega16U4, 32U4). These two are in a control register: a write of another bit also clears them.
+#   Not read: ATmega64A, 16HVA2, 406, 64HVE, 64HVE2, 32U6, ATmegaS128, S64M1, ATtiny11, 12 and 22. Their timers,
+#   interrupts, watchdog, TWI and ADC have the same flags. What only ATmega406, 64HVE and 64HVE2 have is not here.
+#   Cleared by writing 0, so not here: MCUSR, CANSTMOB and the interrupt flags of USB. XFDIF: only a reset clears it.
+# status: unverified
+# owner: Ada-Machine-Org
+# devices: atmega103 atmega12* atmega16 atmega161 atmega162 atmega163 atmega164* atmega165* atmega168*
+#   atmega169* atmega16a atmega16h* atmega16m1 atmega16u* atmega2* atmega32 atmega323 atmega324* atmega325*
+#   atmega328* atmega329* atmega32a atmega32c1 atmega32h* atmega32m1 atmega32u* atmega406 atmega48 atmega48a
+#   atmega48p* atmega6* atmega8 atmega85* atmega88* atmega8a atmega8hva atmega8u2 atmegas* attiny10* attiny11
+#   attiny12 attiny13* attiny15 attiny1634 attiny167 attiny20 attiny22 attiny23* attiny24* attiny25 attiny26*
+#   attiny4 attiny40 attiny43* attiny44* attiny45 attiny46* attiny48 attiny5 attiny828 attiny84* attiny85
+#   attiny86* attiny87 attiny88 attiny9
+"?~EXINT":
+  "?~EIFR,GIFR,PCIFR":
+    _modify:
+      "?~INTF*,PCIF*": {modifiedWriteValues: oneToClear}
+"TC[0-9]":
+  "?~TIFR,TIFR[0-9],ETIFR":
+    _modify:
+      "TOV*,OCF*,ICF*": {modifiedWriteValues: oneToClear}
+  "?~TCCR1D,TCCR4D":
+    _modify:
+      "?~FPF1,FPF4": {modifiedWriteValues: oneToClear}
+"?~WDT":
+  "?~WDTCR,WDTCSR,WDTCKD":
+    _modify:
+      "?~WDIF,WDTIF,WDEWIF": {modifiedWriteValues: oneToClear}
+"?~AC":
+  "?~ACSR,ACSRA,ACSR[01]A":
+    _modify:
+      "?~ACI,ACI[01],AC[0-3]IF": {modifiedWriteValues: oneToClear}
+"?~ADC":
+  "?~ADCSR,ADCSRA":
+    _modify:
+      ADIF: {modifiedWriteValues: oneToClear}
+"?~USART*":
+  "?~USR,UCSRA,UCSR[0-9]A":
+    _modify:
+      "TXC,TXC[0-9]": {modifiedWriteValues: oneToClear}
+  "?~UCSRD,UCSR[0-9]D":
+    _modify:
+      "?~RXS,RXS[0-9]": {modifiedWriteValues: oneToClear}
+"?~TWI,TWI[01]":
+  "?~TWCR,TWCR[01]":
+    _modify:
+      "TWINT,TWINT1": {modifiedWriteValues: oneToClear}
+  "?~TWBCSR":
+    _modify:
+      TWBCIF: {modifiedWriteValues: oneToClear}
+  "?~TWSSRA":
+    _modify:
+      "TWDIF,TWASIF,TWC,TWBE": {modifiedWriteValues: oneToClear}
+"?~USI":
+  USISR:
+    _modify:
+      "USISIF,USIOIF,USIPF": {modifiedWriteValues: oneToClear}
+"?~LCD":
+  LCDCRA:
+    _modify:
+      LCDIF: {modifiedWriteValues: oneToClear}
+"?~PSC":
+  "?~PIFR":
+    _modify:
+      "PEOP,PEV": {modifiedWriteValues: oneToClear}
+"?~CAN":
+  CANGIT:
+    _modify:
+      "BOFFIT,OVRTIM,BXOK,SERG,CERG,FERG,AERG": {modifiedWriteValues: oneToClear}
+"?~LINUART":
+  LINSIR:
+    _modify:
+      "LERR,LIDOK,LTXOK,LRXOK": {modifiedWriteValues: oneToClear}
+"?~TRX24":
+  BATMON:
+    _modify:
+      BAT_LOW: {modifiedWriteValues: oneToClear}
+  "?~IRQ_STATUS,IRQ_STATUS1":
+    _modify:
+      "*": {modifiedWriteValues: oneToClear}
+"?~SYMCNT":
+  SCIRQS:
+    _modify:
+      "*": {modifiedWriteValues: oneToClear}

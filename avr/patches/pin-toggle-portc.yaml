@@ -1,0 +1,15 @@
+# SPDX-License-Identifier: Apache-2.0
+# source: As in pin-toggle.yaml, for chips with another port C: it is read-only in the data sheets 8024 (ATmega8HVA,
+#   16HVA) and 8042 (ATmega16HVB, 32HVB), section PINC, and its register has two fields in the device files of the
+#   chips of 7799 (ATmega8U2, 16U2, 32U2). The data sheet of ATmega16HVA2 was not read.
+# status: unverified
+# owner: Ada-Machine-Org
+# devices: atmega16h* atmega16u2 atmega32h* atmega32u2 atmega8hva atmega8u2
+"PORT[ABD]":
+  "PIN[ABD]":
+    _add:
+      PINS: {description: Writing changes PORTx, bitOffset: 0, bitWidth: 8, modifiedWriteValues: oneToToggle}
+PORTC:
+  PINC:
+    _modify:
+      "?~PINC7_4,PINC2_0": {modifiedWriteValues: oneToToggle}

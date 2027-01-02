@@ -1,0 +1,23 @@
+# SPDX-License-Identifier: Apache-2.0
+# source: "Writing a logic one to PINxn toggles the value of PORTxn, independent on the value of DDRxn", section
+#   Toggling the Pin of the data sheets DS40002061A (ATmega48A to 328P), DS40002211A (ATmega640 to 2561), DS40002070B
+#   (ATmega164A to 1284P), DS40001906C (ATmega328PB), DS40001908A (ATmega324PB), 2514, 8018 and 8284 (ATmega169), 2570
+#   (ATmega325), 2552 (ATmega329), 2593 (ATmega644), 7647 (ATmega16M1 to 64C1), 7766 (ATmega16U4, 32U4), 8266 and 8393
+#   (ATmega with radio), DS40002060A (ATtiny4 to 10), 2535 and DS40002307A (ATtiny13), 2543 and 8246 (ATtiny2313),
+#   DS40002269A (ATtiny24A), 2586 (ATtiny25), 2588 and 8197 (ATtiny261), 8048 (ATtiny43U), 8008 (ATtiny48), 42505
+#   (ATtiny102), 8235, 8263, 8265, 8303, 8371 and 8495 (ATtiny20, 40, 87, 1634, 828 and 441).
+#   ATmega32U6 and ATmegaS64M1 were not read, their ports are those of ATmega32U4 and ATmega64M1.
+#   The PINx of the older chips are read-only, so they are not here: ATmega103, 128, 16, 161, 162, 163, 32, 323, 64, 8,
+#   8515, 8535, ATtiny11, 12, 15, 22, 26. ATmega406, 64HVE and 64HVE2: the data sheet was not read.
+# status: unverified
+# owner: Ada-Machine-Org
+# devices: atmega1280 atmega1281 atmega1284* atmega128r* atmega164* atmega165* atmega168* atmega169* atmega16m1
+#   atmega16u4 atmega2* atmega324* atmega325* atmega328* atmega329* atmega32c1 atmega32m1 atmega32u4 atmega32u6
+#   atmega48 atmega48a atmega48p* atmega640 atmega644* atmega645* atmega649* atmega64c1 atmega64m1 atmega64rfr2
+#   atmega88* atmegas64m1 attiny10* attiny13* attiny1634 attiny167 attiny20 attiny23* attiny24* attiny25
+#   attiny261* attiny4 attiny40 attiny43* attiny44* attiny45 attiny46* attiny48 attiny5 attiny828 attiny84*
+#   attiny85 attiny86* attiny87 attiny88 attiny9
+"PORT[A-L]":
+  "PIN[A-L]":
+    _add:
+      PINS: {description: Writing changes PORTx, bitOffset: 0, bitWidth: 8, modifiedWriteValues: oneToToggle}
