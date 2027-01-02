@@ -73,7 +73,8 @@ python3 tools/import_avr.py               # avr, from the packs of Microchip
 python3 tools/import_svd.py stm32         # every other family, from the SVDs of its vendor
 ```
 
-- **The vendor is wrong:** add a patch. It names its devices, so one file corrects all of them.
+- **The vendor is wrong:** add a patch. It names its devices, so one file corrects all of them. A name that begins with
+  `?~` may be missing in some of these. svdtools says nothing if it is missing in all, so look at the result.
 - **The vendor has no file, or none with a free licence:** add a device to `additions/`. It includes the fragments of similar
   chips, and has the other registers in itself.
 
@@ -81,6 +82,8 @@ Some device files have a field for the number in a register, and others have non
 them equal: no field if the number uses all bits, and a field if the bits above it are reserved, as in `UBRR0`. So the
 register is a number or a record in Ada, and every value that the hardware returns is valid. A number with a range would
 not be: if a reserved bit is set for any reason, it is invalid, and GNATprove assumes that what it reads is valid.
+A field that has all bits changes no type. Some patches add one, since svdtools takes `readAction` and
+`modifiedWriteValues` only for a field.
 
 Both begin with a header, and so does a fragment made by hand, which `svd.py check` wants to see:
 
