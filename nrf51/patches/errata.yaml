@@ -1,0 +1,55 @@
+# SPDX-License-Identifier: BSD-3-Clause
+# source: system_nrf51.c (workarounds 26 and 76) and nrf51_erratas.h (ROM) in mdk of nrfx 2.11.0 (commit 2527e3c8449c).
+#   system_nrf51.c is Apache-2.0, by Arm and Nordic: only addresses and values are from it. Nordic has no name and no
+#   description for these addresses. The names are ours. The code says nothing about the reset values, and, for those
+#   that it only writes, whether they can be read.
+# status: unverified
+# owner: Ada-Machine-Org
+# devices: nrf51
+_add:
+  ERRATA_76:
+    description: "Two registers for the workaround of erratum 76. Not documented: Nordic uses them only in system_nrf51.c, and the names are ours"
+    groupName: ERRATA_76
+    baseAddress: 0x4006E000
+    addressBlock: {offset: 0x0, size: 0x1000, usage: registers}
+    registers:
+      KEY:
+        description: "If this is not 1, the workaround writes 0x00009375 and waits until it is 1. Not documented: Nordic uses it only in system_nrf51.c"
+        addressOffset: 0xC00
+        resetMask: 0x0
+      VALUE:
+        description: "The workaround writes 0x000000C0, after KEY is 1. Not documented: Nordic uses it only in system_nrf51.c"
+        addressOffset: 0xC14
+        resetMask: 0x0
+  ROM:
+    description: "Two registers about the chip, for the workarounds of its errata. Not documented: Nordic uses them only in nrf51_erratas.h, and the names are ours"
+    groupName: ROM
+    baseAddress: 0xF0000000
+    addressBlock: {offset: 0x0, size: 0x1000, usage: registers}
+    registers:
+      PART:
+        description: "Which chip this is. Not documented: Nordic uses it only in nrf51_erratas.h"
+        addressOffset: 0xFE0
+        access: read-only
+        resetMask: 0x0
+        fields:
+          PART: {description: "Chip. The workarounds are only for a chip with 1 here", bitOffset: 0, bitWidth: 8}
+      VARIANT:
+        description: "Which revision of the chip this is. Not documented: Nordic uses it only in nrf51_erratas.h"
+        addressOffset: 0xFE8
+        access: read-only
+        resetMask: 0x0
+        fields:
+          VARIANT: {description: Revision, bitOffset: 4, bitWidth: 4}
+GPIOTE:
+  _add:
+    ERRATA_26:
+      description: "Erratum 26: its workaround writes 0x00008000. Not documented: Nordic uses it only in system_nrf51.c, and the name is ours"
+      addressOffset: 0xC18
+      resetMask: 0x0
+POWER:
+  _add:
+    ERRATA_26:
+      description: "Erratum 26: its workaround writes 0xC007FFDF. Not documented: Nordic uses it only in system_nrf51.c, and the name is ours"
+      addressOffset: 0x504
+      resetMask: 0x0

@@ -1,0 +1,226 @@
+# SPDX-License-Identifier: BSD-3-Clause
+# Made by tools/import_svd.py. Do not edit: corrections go into patches/.
+_add:
+  TASKS_STARTRX: {description: Start UART receiver., addressOffset: 0x0, access: write-only}
+  TASKS_STOPRX: {description: Stop UART receiver., addressOffset: 0x4, access: write-only}
+  TASKS_STARTTX: {description: Start UART transmitter., addressOffset: 0x8, access: write-only}
+  TASKS_STOPTX: {description: Stop UART transmitter., addressOffset: 0xc, access: write-only}
+  TASKS_SUSPEND: {description: Suspend UART., addressOffset: 0x1c, access: write-only}
+  EVENTS_CTS: {description: CTS activated., addressOffset: 0x100}
+  EVENTS_NCTS: {description: CTS deactivated., addressOffset: 0x104}
+  EVENTS_RXDRDY: {description: Data received in RXD., addressOffset: 0x108}
+  EVENTS_TXDRDY: {description: Data sent from TXD., addressOffset: 0x11c}
+  EVENTS_ERROR: {description: Error detected., addressOffset: 0x124}
+  EVENTS_RXTO: {description: Receiver timeout., addressOffset: 0x144}
+  SHORTS:
+    description: Shortcuts for UART.
+    addressOffset: 0x200
+    fields:
+      CTS_STARTRX: {description: Shortcut between CTS event and STARTRX task., bitOffset: 3, bitWidth: 1}
+      NCTS_STOPRX: {description: Shortcut between NCTS event and STOPRX task., bitOffset: 4, bitWidth: 1}
+  INTENSET:
+    description: Interrupt enable set register.
+    addressOffset: 0x304
+    fields:
+      CTS: {description: Enable interrupt on CTS event., bitOffset: 0, bitWidth: 1}
+      NCTS: {description: Enable interrupt on NCTS event., bitOffset: 1, bitWidth: 1}
+      RXDRDY: {description: Enable interrupt on RXRDY event., bitOffset: 2, bitWidth: 1}
+      TXDRDY: {description: Enable interrupt on TXRDY event., bitOffset: 7, bitWidth: 1}
+      ERROR: {description: Enable interrupt on ERROR event., bitOffset: 9, bitWidth: 1}
+      RXTO: {description: Enable interrupt on RXTO event., bitOffset: 17, bitWidth: 1}
+  INTENCLR:
+    description: Interrupt enable clear register.
+    addressOffset: 0x308
+    fields:
+      CTS: {description: Disable interrupt on CTS event., bitOffset: 0, bitWidth: 1}
+      NCTS: {description: Disable interrupt on NCTS event., bitOffset: 1, bitWidth: 1}
+      RXDRDY: {description: Disable interrupt on RXRDY event., bitOffset: 2, bitWidth: 1}
+      TXDRDY: {description: Disable interrupt on TXRDY event., bitOffset: 7, bitWidth: 1}
+      ERROR: {description: Disable interrupt on ERROR event., bitOffset: 9, bitWidth: 1}
+      RXTO: {description: Disable interrupt on RXTO event., bitOffset: 17, bitWidth: 1}
+  ERRORSRC:
+    description: Error source. Write error field to 1 to clear error.
+    addressOffset: 0x480
+    fields:
+      OVERRUN: {description: A start bit is received while the previous data still lies in RXD. (Data loss)., bitOffset: 0, bitWidth: 1}
+      PARITY: {description: A character with bad parity is received. Only checked if HW parity control is enabled., bitOffset: 1, bitWidth: 1}
+      FRAMING: {description: A valid stop bit is not detected on the serial data input after all bits in a character have been received., bitOffset: 2, bitWidth: 1}
+      BREAK: {description: "The serial data input is '0' for longer than the length of a data frame.", bitOffset: 3, bitWidth: 1}
+  ENABLE:
+    description: Enable UART and acquire IOs.
+    addressOffset: 0x500
+    fields:
+      ENABLE: {description: Enable or disable UART and acquire IOs., bitOffset: 0, bitWidth: 3}
+  PSELRTS: {description: Pin select for RTS., addressOffset: 0x508, resetValue: 0xffffffff}
+  PSELTXD: {description: Pin select for TXD., addressOffset: 0x50c, resetValue: 0xffffffff}
+  PSELCTS: {description: Pin select for CTS., addressOffset: 0x510, resetValue: 0xffffffff}
+  PSELRXD: {description: Pin select for RXD., addressOffset: 0x514, resetValue: 0xffffffff}
+  RXD:
+    description: "RXD register. On read action the buffer pointer is displaced. Once read the character is consumed. If read when no character available, the UART will stop working."
+    addressOffset: 0x518
+    access: read-only
+    fields:
+      RXD: {description: RX data from previous transfer. Double buffered., bitOffset: 0, bitWidth: 8, readAction: modifyExternal}
+  TXD:
+    description: TXD register.
+    addressOffset: 0x51c
+    access: write-only
+    fields:
+      TXD: {description: TX data for transfer., bitOffset: 0, bitWidth: 8}
+  BAUDRATE:
+    description: UART Baudrate.
+    addressOffset: 0x524
+    fields:
+      BAUDRATE: {description: UART baudrate., bitOffset: 0, bitWidth: 32}
+  CONFIG:
+    description: Configuration of parity and hardware flow control register.
+    addressOffset: 0x56c
+    fields:
+      HWFC: {description: Hardware flow control., bitOffset: 0, bitWidth: 1}
+      PARITY: {description: Include parity bit., bitOffset: 1, bitWidth: 3}
+  POWER:
+    description: Peripheral power control.
+    addressOffset: 0xffc
+    fields:
+      POWER: {description: Peripheral power control., bitOffset: 0, bitWidth: 1}
+SHORTS:
+  CTS_STARTRX:
+    Disabled: [0, Shortcut disabled.]
+    Enabled: [1, Shortcut enabled.]
+  NCTS_STOPRX:
+    Disabled: [0, Shortcut disabled.]
+    Enabled: [1, Shortcut enabled.]
+INTENSET:
+  CTS:
+    _read:
+      Disabled: [0, Interrupt disabled.]
+      Enabled: [1, Interrupt enabled.]
+    _write:
+      Set: [1, Enable interrupt on write.]
+  NCTS:
+    _read:
+      Disabled: [0, Interrupt disabled.]
+      Enabled: [1, Interrupt enabled.]
+    _write:
+      Set: [1, Enable interrupt on write.]
+  RXDRDY:
+    _read:
+      Disabled: [0, Interrupt disabled.]
+      Enabled: [1, Interrupt enabled.]
+    _write:
+      Set: [1, Enable interrupt on write.]
+  TXDRDY:
+    _read:
+      Disabled: [0, Interrupt disabled.]
+      Enabled: [1, Interrupt enabled.]
+    _write:
+      Set: [1, Enable interrupt on write.]
+  ERROR:
+    _read:
+      Disabled: [0, Interrupt disabled.]
+      Enabled: [1, Interrupt enabled.]
+    _write:
+      Set: [1, Enable interrupt on write.]
+  RXTO:
+    _read:
+      Disabled: [0, Interrupt disabled.]
+      Enabled: [1, Interrupt enabled.]
+    _write:
+      Set: [1, Enable interrupt on write.]
+INTENCLR:
+  CTS:
+    _read:
+      Disabled: [0, Interrupt disabled.]
+      Enabled: [1, Interrupt enabled.]
+    _write:
+      Clear: [1, Disable interrupt on write.]
+  NCTS:
+    _read:
+      Disabled: [0, Interrupt disabled.]
+      Enabled: [1, Interrupt enabled.]
+    _write:
+      Clear: [1, Disable interrupt on write.]
+  RXDRDY:
+    _read:
+      Disabled: [0, Interrupt disabled.]
+      Enabled: [1, Interrupt enabled.]
+    _write:
+      Clear: [1, Disable interrupt on write.]
+  TXDRDY:
+    _read:
+      Disabled: [0, Interrupt disabled.]
+      Enabled: [1, Interrupt enabled.]
+    _write:
+      Clear: [1, Disable interrupt on write.]
+  ERROR:
+    _read:
+      Disabled: [0, Interrupt disabled.]
+      Enabled: [1, Interrupt enabled.]
+    _write:
+      Clear: [1, Disable interrupt on write.]
+  RXTO:
+    _read:
+      Disabled: [0, Interrupt disabled.]
+      Enabled: [1, Interrupt enabled.]
+    _write:
+      Clear: [1, Disable interrupt on write.]
+ERRORSRC:
+  OVERRUN:
+    _read:
+      NotPresent: [0, Error not present.]
+      Present: [1, Error present.]
+    _write:
+      Clear: [1, Clear error on write.]
+  PARITY:
+    _read:
+      NotPresent: [0, Error not present.]
+      Present: [1, Error present.]
+    _write:
+      Clear: [1, Clear error on write.]
+  FRAMING:
+    _read:
+      NotPresent: [0, Error not present.]
+      Present: [1, Error present.]
+    _write:
+      Clear: [1, Clear error on write.]
+  BREAK:
+    _read:
+      NotPresent: [0, Error not present.]
+      Present: [1, Error present.]
+    _write:
+      Clear: [1, Clear error on write.]
+ENABLE:
+  ENABLE:
+    Disabled: [0, UART disabled.]
+    Enabled: [4, UART enabled.]
+BAUDRATE:
+  BAUDRATE:
+    Baud1200: [323584, "1200 baud."]
+    Baud2400: [643072, "2400 baud."]
+    Baud4800: [1290240, "4800 baud."]
+    Baud9600: [2576384, "9600 baud."]
+    Baud14400: [3866624, "14400 baud."]
+    Baud19200: [5152768, "19200 baud."]
+    Baud28800: [7729152, "28800 baud."]
+    Baud31250: [8388608, "31250 baud."]
+    Baud38400: [10309632, "38400 baud."]
+    Baud56000: [15007744, "56000 baud."]
+    Baud57600: [15462400, "57600 baud."]
+    Baud76800: [20615168, "76800 baud."]
+    Baud115200: [30924800, "115200 baud."]
+    Baud230400: [61845504, "230400 baud."]
+    Baud250000: [67108864, "250000 baud."]
+    Baud460800: [123695104, "460800 baud."]
+    Baud921600: [247386112, "921600 baud."]
+    Baud1M: [268435456, "1M baud."]
+CONFIG:
+  HWFC:
+    Disabled: [0, Hardware flow control disabled.]
+    Enabled: [1, Hardware flow control enabled.]
+  PARITY:
+    Excluded: [0, Parity bit excluded.]
+    Included: [7, Parity bit included.]
+POWER:
+  POWER:
+    Disabled: [0, Module power disabled.]
+    Enabled: [1, Module power enabled.]

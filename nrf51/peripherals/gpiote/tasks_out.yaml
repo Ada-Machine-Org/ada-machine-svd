@@ -1,0 +1,118 @@
+# SPDX-License-Identifier: BSD-3-Clause
+# Made by tools/import_svd.py. Do not edit: corrections go into patches/.
+_add:
+  TASKS_OUT[%s]: {dim: 4, dimIncrement: 0x4, description: Tasks asssociated with GPIOTE channels., addressOffset: 0x0, access: write-only}
+  EVENTS_IN[%s]: {dim: 4, dimIncrement: 0x4, description: Tasks asssociated with GPIOTE channels., addressOffset: 0x100}
+  EVENTS_PORT: {description: Event generated from multiple pins., addressOffset: 0x17c}
+  INTENSET:
+    description: Interrupt enable set register.
+    addressOffset: 0x304
+    fields:
+      IN0: {description: "Enable interrupt on IN[0] event.", bitOffset: 0, bitWidth: 1}
+      IN1: {description: "Enable interrupt on IN[1] event.", bitOffset: 1, bitWidth: 1}
+      IN2: {description: "Enable interrupt on IN[2] event.", bitOffset: 2, bitWidth: 1}
+      IN3: {description: "Enable interrupt on IN[3] event.", bitOffset: 3, bitWidth: 1}
+      PORT: {description: Enable interrupt on PORT event., bitOffset: 31, bitWidth: 1}
+  INTENCLR:
+    description: Interrupt enable clear register.
+    addressOffset: 0x308
+    fields:
+      IN0: {description: "Disable interrupt on IN[0] event.", bitOffset: 0, bitWidth: 1}
+      IN1: {description: "Disable interrupt on IN[1] event.", bitOffset: 1, bitWidth: 1}
+      IN2: {description: "Disable interrupt on IN[2] event.", bitOffset: 2, bitWidth: 1}
+      IN3: {description: "Disable interrupt on IN[3] event.", bitOffset: 3, bitWidth: 1}
+      PORT: {description: Disable interrupt on PORT event., bitOffset: 31, bitWidth: 1}
+  CONFIG[%s]:
+    dim: 4
+    dimIncrement: 0x4
+    description: Channel configuration registers.
+    addressOffset: 0x510
+    fields:
+      MODE: {description: Mode, bitOffset: 0, bitWidth: 2}
+      PSEL: {description: Pin select., bitOffset: 8, bitWidth: 5}
+      POLARITY: {description: "Effects on output when in Task mode, or events on input that generates an event.", bitOffset: 16, bitWidth: 2}
+      OUTINIT: {description: Initial value of the output when the GPIOTE channel is configured as a Task., bitOffset: 20, bitWidth: 1}
+  POWER:
+    description: Peripheral power control.
+    addressOffset: 0xffc
+    fields:
+      POWER: {description: Peripheral power control., bitOffset: 0, bitWidth: 1}
+INTENSET:
+  IN0:
+    _read:
+      Disabled: [0, Interrupt disabled.]
+      Enabled: [1, Interrupt enabled.]
+    _write:
+      Set: [1, Enable interrupt on write.]
+  IN1:
+    _read:
+      Disabled: [0, Interrupt disabled.]
+      Enabled: [1, Interrupt enabled.]
+    _write:
+      Set: [1, Enable interrupt on write.]
+  IN2:
+    _read:
+      Disabled: [0, Interrupt disabled.]
+      Enabled: [1, Interrupt enabled.]
+    _write:
+      Set: [1, Enable interrupt on write.]
+  IN3:
+    _read:
+      Disabled: [0, Interrupt disabled.]
+      Enabled: [1, Interrupt enabled.]
+    _write:
+      Set: [1, Enable interrupt on write.]
+  PORT:
+    _read:
+      Disabled: [0, Interrupt disabled.]
+      Enabled: [1, Interrupt enabled.]
+    _write:
+      Set: [1, Enable interrupt on write.]
+INTENCLR:
+  IN0:
+    _read:
+      Disabled: [0, Interrupt disabled.]
+      Enabled: [1, Interrupt enabled.]
+    _write:
+      Clear: [1, Disable interrupt on write.]
+  IN1:
+    _read:
+      Disabled: [0, Interrupt disabled.]
+      Enabled: [1, Interrupt enabled.]
+    _write:
+      Clear: [1, Disable interrupt on write.]
+  IN2:
+    _read:
+      Disabled: [0, Interrupt disabled.]
+      Enabled: [1, Interrupt enabled.]
+    _write:
+      Clear: [1, Disable interrupt on write.]
+  IN3:
+    _read:
+      Disabled: [0, Interrupt disabled.]
+      Enabled: [1, Interrupt enabled.]
+    _write:
+      Clear: [1, Disable interrupt on write.]
+  PORT:
+    _read:
+      Disabled: [0, Interrupt disabled.]
+      Enabled: [1, Interrupt enabled.]
+    _write:
+      Clear: [1, Disable interrupt on write.]
+"CONFIG[[]%s]":
+  MODE:
+    Disabled: [0, Disabled.]
+    Event: [1, Channel configure in event mode.]
+    Task: [3, Channel configure in task mode.]
+  POLARITY:
+    None: [0, No task or event.]
+    LoToHi: [1, Low to high.]
+    HiToLo: [2, High to low.]
+    Toggle: [3, Toggle.]
+  OUTINIT:
+    Low: [0, Initial low output when in task mode.]
+    High: [1, Initial high output when in task mode.]
+POWER:
+  POWER:
+    Disabled: [0, Module power disabled.]
+    Enabled: [1, Module power enabled.]

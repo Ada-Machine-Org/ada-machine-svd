@@ -1,0 +1,151 @@
+# SPDX-License-Identifier: BSD-3-Clause
+# Made by tools/import_svd.py. Do not edit: corrections go into patches/.
+_add:
+  TASKS_START: {description: Start the watchdog., addressOffset: 0x0, access: write-only}
+  EVENTS_TIMEOUT: {description: Watchdog timeout., addressOffset: 0x100}
+  INTENSET:
+    description: Interrupt enable set register.
+    addressOffset: 0x304
+    fields:
+      TIMEOUT: {description: Enable interrupt on TIMEOUT event., bitOffset: 0, bitWidth: 1}
+  INTENCLR:
+    description: Interrupt enable clear register.
+    addressOffset: 0x308
+    fields:
+      TIMEOUT: {description: Disable interrupt on TIMEOUT event., bitOffset: 0, bitWidth: 1}
+  RUNSTATUS:
+    description: Watchdog running status.
+    addressOffset: 0x400
+    access: read-only
+    fields:
+      RUNSTATUS: {description: Watchdog running status., bitOffset: 0, bitWidth: 1}
+  REQSTATUS:
+    description: Request status.
+    addressOffset: 0x404
+    access: read-only
+    resetValue: 0x1
+    fields:
+      RR0: {description: "Request status for RR[0].", bitOffset: 0, bitWidth: 1}
+      RR1: {description: "Request status for RR[1].", bitOffset: 1, bitWidth: 1}
+      RR2: {description: "Request status for RR[2].", bitOffset: 2, bitWidth: 1}
+      RR3: {description: "Request status for RR[3].", bitOffset: 3, bitWidth: 1}
+      RR4: {description: "Request status for RR[4].", bitOffset: 4, bitWidth: 1}
+      RR5: {description: "Request status for RR[5].", bitOffset: 5, bitWidth: 1}
+      RR6: {description: "Request status for RR[6].", bitOffset: 6, bitWidth: 1}
+      RR7: {description: "Request status for RR[7].", bitOffset: 7, bitWidth: 1}
+  CRV: {description: Counter reload value in number of 32kiHz clock cycles., addressOffset: 0x504, resetValue: 0xffffffff}
+  RREN:
+    description: Reload request enable.
+    addressOffset: 0x508
+    resetValue: 0x1
+    fields:
+      RR0: {description: "Enable or disable RR[0] register.", bitOffset: 0, bitWidth: 1}
+      RR1: {description: "Enable or disable RR[1] register.", bitOffset: 1, bitWidth: 1}
+      RR2: {description: "Enable or disable RR[2] register.", bitOffset: 2, bitWidth: 1}
+      RR3: {description: "Enable or disable RR[3] register.", bitOffset: 3, bitWidth: 1}
+      RR4: {description: "Enable or disable RR[4] register.", bitOffset: 4, bitWidth: 1}
+      RR5: {description: "Enable or disable RR[5] register.", bitOffset: 5, bitWidth: 1}
+      RR6: {description: "Enable or disable RR[6] register.", bitOffset: 6, bitWidth: 1}
+      RR7: {description: "Enable or disable RR[7] register.", bitOffset: 7, bitWidth: 1}
+  CONFIG:
+    description: Configuration register.
+    addressOffset: 0x50c
+    resetValue: 0x1
+    fields:
+      SLEEP: {description: Configure the watchdog to pause or not while the CPU is sleeping., bitOffset: 0, bitWidth: 1}
+      HALT: {description: Configure the watchdog to pause or not while the CPU is halted by the debugger., bitOffset: 3, bitWidth: 1}
+  RR[%s]:
+    dim: 8
+    dimIncrement: 0x4
+    description: Reload requests registers.
+    addressOffset: 0x600
+    access: write-only
+    fields:
+      RR: {description: Reload register., bitOffset: 0, bitWidth: 32}
+  POWER:
+    description: Peripheral power control.
+    addressOffset: 0xffc
+    fields:
+      POWER: {description: Peripheral power control., bitOffset: 0, bitWidth: 1}
+INTENSET:
+  TIMEOUT:
+    _read:
+      Disabled: [0, Interrupt disabled.]
+      Enabled: [1, Interrupt enabled.]
+    _write:
+      Set: [1, Enable interrupt on write.]
+INTENCLR:
+  TIMEOUT:
+    _read:
+      Disabled: [0, Interrupt disabled.]
+      Enabled: [1, Interrupt enabled.]
+    _write:
+      Clear: [1, Disable interrupt on write.]
+RUNSTATUS:
+  RUNSTATUS:
+    NotRunning: [0, Watchdog timer is not running.]
+    Running: [1, Watchdog timer is running.]
+REQSTATUS:
+  RR0:
+    DisabledOrRequested: [0, "RR[0] register is not enabled or has already requested reload."]
+    EnabledAndUnrequested: [1, "RR[0] register is enabled and has not jet requested."]
+  RR1:
+    DisabledOrRequested: [0, "RR[1] register is not enabled or has already requested reload."]
+    EnabledAndUnrequested: [1, "RR[1] register is enabled and has not jet requested."]
+  RR2:
+    DisabledOrRequested: [0, "RR[2] register is not enabled or has already requested reload."]
+    EnabledAndUnrequested: [1, "RR[2] register is enabled and has not jet requested."]
+  RR3:
+    DisabledOrRequested: [0, "RR[3] register is not enabled or has already requested reload."]
+    EnabledAndUnrequested: [1, "RR[3] register is enabled and has not jet requested."]
+  RR4:
+    DisabledOrRequested: [0, "RR[4] register is not enabled or has already requested reload."]
+    EnabledAndUnrequested: [1, "RR[4] register is enabled and has not jet requested."]
+  RR5:
+    DisabledOrRequested: [0, "RR[5] register is not enabled or has already requested reload."]
+    EnabledAndUnrequested: [1, "RR[5] register is enabled and has not jet requested."]
+  RR6:
+    DisabledOrRequested: [0, "RR[6] register is not enabled or has already requested reload."]
+    EnabledAndUnrequested: [1, "RR[6] register is enabled and has not jet requested."]
+  RR7:
+    DisabledOrRequested: [0, "RR[7] register is not enabled or has already requested reload."]
+    EnabledAndUnrequested: [1, "RR[7] register is enabled and has not jet requested."]
+RREN:
+  RR0:
+    Disabled: [0, "RR[0] register is disabled."]
+    Enabled: [1, "RR[0] register is enabled."]
+  RR1:
+    Disabled: [0, "RR[1] register is disabled."]
+    Enabled: [1, "RR[1] register is enabled."]
+  RR2:
+    Disabled: [0, "RR[2] register is disabled."]
+    Enabled: [1, "RR[2] register is enabled."]
+  RR3:
+    Disabled: [0, "RR[3] register is disabled."]
+    Enabled: [1, "RR[3] register is enabled."]
+  RR4:
+    Disabled: [0, "RR[4] register is disabled."]
+    Enabled: [1, "RR[4] register is enabled."]
+  RR5:
+    Disabled: [0, "RR[5] register is disabled."]
+    Enabled: [1, "RR[5] register is enabled."]
+  RR6:
+    Disabled: [0, "RR[6] register is disabled."]
+    Enabled: [1, "RR[6] register is enabled."]
+  RR7:
+    Disabled: [0, "RR[7] register is disabled."]
+    Enabled: [1, "RR[7] register is enabled."]
+CONFIG:
+  SLEEP:
+    Pause: [0, Pause watchdog while the CPU is asleep.]
+    Run: [1, Do not pause watchdog while the CPU is asleep.]
+  HALT:
+    Pause: [0, Pause watchdog while the CPU is halted by the debugger.]
+    Run: [1, Do not pause watchdog while the CPU is halted by the debugger.]
+"RR[[]%s]":
+  RR:
+    Reload: [1850885685, Value to request a reload of the watchdog timer.]
+POWER:
+  POWER:
+    Disabled: [0, Module power disabled.]
+    Enabled: [1, Module power enabled.]

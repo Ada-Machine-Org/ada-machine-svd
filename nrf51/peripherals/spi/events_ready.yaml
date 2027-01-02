@@ -1,0 +1,92 @@
+# SPDX-License-Identifier: BSD-3-Clause
+# Made by tools/import_svd.py. Do not edit: corrections go into patches/.
+_add:
+  EVENTS_READY: {description: TXD byte sent and RXD byte received., addressOffset: 0x108}
+  INTENSET:
+    description: Interrupt enable set register.
+    addressOffset: 0x304
+    fields:
+      READY: {description: Enable interrupt on READY event., bitOffset: 2, bitWidth: 1}
+  INTENCLR:
+    description: Interrupt enable clear register.
+    addressOffset: 0x308
+    fields:
+      READY: {description: Disable interrupt on READY event., bitOffset: 2, bitWidth: 1}
+  ENABLE:
+    description: Enable SPI.
+    addressOffset: 0x500
+    fields:
+      ENABLE: {description: Enable or disable SPI., bitOffset: 0, bitWidth: 3}
+  PSELSCK: {description: Pin select for SCK., addressOffset: 0x508, resetValue: 0xffffffff}
+  PSELMOSI: {description: Pin select for MOSI., addressOffset: 0x50c, resetValue: 0xffffffff}
+  PSELMISO: {description: Pin select for MISO., addressOffset: 0x510, resetValue: 0xffffffff}
+  RXD:
+    description: RX data.
+    addressOffset: 0x518
+    access: read-only
+    fields:
+      RXD: {description: RX data from last transfer., bitOffset: 0, bitWidth: 8, readAction: modifyExternal}
+  TXD:
+    description: TX data.
+    addressOffset: 0x51c
+    fields:
+      TXD: {description: TX data for next transfer., bitOffset: 0, bitWidth: 8}
+  FREQUENCY:
+    description: SPI frequency
+    addressOffset: 0x524
+    resetValue: 0x4000000
+    fields:
+      FREQUENCY: {description: SPI data rate., bitOffset: 0, bitWidth: 32}
+  CONFIG:
+    description: Configuration register.
+    addressOffset: 0x554
+    fields:
+      ORDER: {description: Bit order., bitOffset: 0, bitWidth: 1}
+      CPHA: {description: Serial clock (SCK) phase., bitOffset: 1, bitWidth: 1}
+      CPOL: {description: Serial clock (SCK) polarity., bitOffset: 2, bitWidth: 1}
+  POWER:
+    description: Peripheral power control.
+    addressOffset: 0xffc
+    fields:
+      POWER: {description: Peripheral power control., bitOffset: 0, bitWidth: 1}
+INTENSET:
+  READY:
+    _read:
+      Disabled: [0, Interrupt disabled.]
+      Enabled: [1, Interrupt enabled.]
+    _write:
+      Set: [1, Enable interrupt on write.]
+INTENCLR:
+  READY:
+    _read:
+      Disabled: [0, Interrupt disabled.]
+      Enabled: [1, Interrupt enabled.]
+    _write:
+      Clear: [1, Disable interrupt on write.]
+ENABLE:
+  ENABLE:
+    Disabled: [0, Disabled SPI.]
+    Enabled: [1, Enable SPI.]
+FREQUENCY:
+  FREQUENCY:
+    K125: [33554432, "125kbps."]
+    K250: [67108864, "250kbps."]
+    K500: [134217728, "500kbps."]
+    M1: [268435456, "1Mbps."]
+    M2: [536870912, "2Mbps."]
+    M4: [1073741824, "4Mbps."]
+    M8: [2147483648, "8Mbps."]
+CONFIG:
+  ORDER:
+    MsbFirst: [0, Most significant bit transmitted out first.]
+    LsbFirst: [1, Least significant bit transmitted out first.]
+  CPHA:
+    Leading: [0, Sample on leading edge of the clock. Shift serial data on trailing edge.]
+    Trailing: [1, Sample on trailing edge of the clock. Shift serial data on leading edge.]
+  CPOL:
+    ActiveHigh: [0, Active high.]
+    ActiveLow: [1, Active low.]
+POWER:
+  POWER:
+    Disabled: [0, Module power disabled.]
+    Enabled: [1, Module power enabled.]

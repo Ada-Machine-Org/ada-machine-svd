@@ -1,0 +1,40 @@
+# SPDX-License-Identifier: BSD-3-Clause
+# Made by tools/import_svd.py. Do not edit: corrections go into patches/.
+_add:
+  TASKS_START: {description: Start temperature measurement., addressOffset: 0x0, access: write-only}
+  TASKS_STOP: {description: Stop temperature measurement., addressOffset: 0x4, access: write-only}
+  EVENTS_DATARDY: {description: "Temperature measurement complete, data ready event.", addressOffset: 0x100}
+  INTENSET:
+    description: Interrupt enable set register.
+    addressOffset: 0x304
+    fields:
+      DATARDY: {description: Enable interrupt on DATARDY event., bitOffset: 0, bitWidth: 1}
+  INTENCLR:
+    description: Interrupt enable clear register.
+    addressOffset: 0x308
+    fields:
+      DATARDY: {description: Disable interrupt on DATARDY event., bitOffset: 0, bitWidth: 1}
+  TEMP: {description: "Die temperature in degC, 2's complement format, 0.25 degC pecision.", addressOffset: 0x508, access: read-only}
+  POWER:
+    description: Peripheral power control.
+    addressOffset: 0xffc
+    fields:
+      POWER: {description: Peripheral power control., bitOffset: 0, bitWidth: 1}
+INTENSET:
+  DATARDY:
+    _read:
+      Disabled: [0, Interrupt disabled.]
+      Enabled: [1, Interrupt enabled.]
+    _write:
+      Set: [1, Enable interrupt on write.]
+INTENCLR:
+  DATARDY:
+    _read:
+      Disabled: [0, Interrupt disabled.]
+      Enabled: [1, Interrupt enabled.]
+    _write:
+      Clear: [1, Disable interrupt on write.]
+POWER:
+  POWER:
+    Disabled: [0, Module power disabled.]
+    Enabled: [1, Module power enabled.]

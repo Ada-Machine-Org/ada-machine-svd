@@ -1,0 +1,174 @@
+# SPDX-License-Identifier: BSD-3-Clause
+# Made by tools/import_svd.py. Do not edit: corrections go into patches/.
+_add:
+  TASKS_ACQUIRE: {description: Acquire SPI semaphore., addressOffset: 0x24, access: write-only}
+  TASKS_RELEASE: {description: Release SPI semaphore., addressOffset: 0x28, access: write-only}
+  EVENTS_END: {description: Granted transaction completed., addressOffset: 0x104}
+  EVENTS_ENDRX: {description: End of RXD buffer reached, addressOffset: 0x110}
+  EVENTS_ACQUIRED: {description: Semaphore acquired., addressOffset: 0x128}
+  SHORTS:
+    description: Shortcuts for SPIS.
+    addressOffset: 0x200
+    fields:
+      END_ACQUIRE: {description: Shortcut between END event and the ACQUIRE task., bitOffset: 2, bitWidth: 1}
+  INTENSET:
+    description: Interrupt enable set register.
+    addressOffset: 0x304
+    fields:
+      END: {description: Enable interrupt on END event., bitOffset: 1, bitWidth: 1}
+      ENDRX: {description: enable interrupt on ENDRX event., bitOffset: 4, bitWidth: 1}
+      ACQUIRED: {description: Enable interrupt on ACQUIRED event., bitOffset: 10, bitWidth: 1}
+  INTENCLR:
+    description: Interrupt enable clear register.
+    addressOffset: 0x308
+    fields:
+      END: {description: Disable interrupt on END event., bitOffset: 1, bitWidth: 1}
+      ENDRX: {description: Disable interrupt on ENDRX event., bitOffset: 4, bitWidth: 1}
+      ACQUIRED: {description: Disable interrupt on ACQUIRED event., bitOffset: 10, bitWidth: 1}
+  SEMSTAT:
+    description: Semaphore status.
+    addressOffset: 0x400
+    access: read-only
+    resetValue: 0x1
+    fields:
+      SEMSTAT: {description: Semaphore status., bitOffset: 0, bitWidth: 2}
+  STATUS:
+    description: Status from last transaction.
+    addressOffset: 0x440
+    fields:
+      OVERREAD: {description: "TX buffer overread detected, and prevented.", bitOffset: 0, bitWidth: 1}
+      OVERFLOW: {description: "RX buffer overflow detected, and prevented.", bitOffset: 1, bitWidth: 1}
+  ENABLE:
+    description: Enable SPIS.
+    addressOffset: 0x500
+    fields:
+      ENABLE: {description: Enable or disable SPIS., bitOffset: 0, bitWidth: 3}
+  PSELSCK: {description: Pin select for SCK., addressOffset: 0x508, resetValue: 0xffffffff}
+  PSELMISO: {description: Pin select for MISO., addressOffset: 0x50c, resetValue: 0xffffffff}
+  PSELMOSI: {description: Pin select for MOSI., addressOffset: 0x510, resetValue: 0xffffffff}
+  PSELCSN: {description: Pin select for CSN., addressOffset: 0x514, resetValue: 0xffffffff}
+  RXDPTR: {description: RX data pointer., addressOffset: 0x534}
+  MAXRX:
+    description: Maximum number of bytes in the receive buffer.
+    addressOffset: 0x538
+    fields:
+      MAXRX: {description: Maximum number of bytes in the receive buffer., bitOffset: 0, bitWidth: 8}
+  AMOUNTRX:
+    description: Number of bytes received in last granted transaction.
+    addressOffset: 0x53c
+    access: read-only
+    fields:
+      AMOUNTRX: {description: Number of bytes received in last granted transaction., bitOffset: 0, bitWidth: 8}
+  TXDPTR: {description: TX data pointer., addressOffset: 0x544}
+  MAXTX:
+    description: Maximum number of bytes in the transmit buffer.
+    addressOffset: 0x548
+    fields:
+      MAXTX: {description: Maximum number of bytes in the transmit buffer., bitOffset: 0, bitWidth: 8}
+  AMOUNTTX:
+    description: Number of bytes transmitted in last granted transaction.
+    addressOffset: 0x54c
+    access: read-only
+    fields:
+      AMOUNTTX: {description: Number of bytes transmitted in last granted transaction., bitOffset: 0, bitWidth: 8}
+  CONFIG:
+    description: Configuration register.
+    addressOffset: 0x554
+    fields:
+      ORDER: {description: Bit order., bitOffset: 0, bitWidth: 1}
+      CPHA: {description: Serial clock (SCK) phase., bitOffset: 1, bitWidth: 1}
+      CPOL: {description: Serial clock (SCK) polarity., bitOffset: 2, bitWidth: 1}
+  DEF:
+    description: Default character.
+    addressOffset: 0x55c
+    fields:
+      DEF: {description: Default character., bitOffset: 0, bitWidth: 8}
+  ORC:
+    description: Over-read character.
+    addressOffset: 0x5c0
+    fields:
+      ORC: {description: Over-read character., bitOffset: 0, bitWidth: 8}
+  POWER:
+    description: Peripheral power control.
+    addressOffset: 0xffc
+    fields:
+      POWER: {description: Peripheral power control., bitOffset: 0, bitWidth: 1}
+SHORTS:
+  END_ACQUIRE:
+    Disabled: [0, Shortcut disabled.]
+    Enabled: [1, Shortcut enabled.]
+INTENSET:
+  END:
+    _read:
+      Disabled: [0, Interrupt disabled.]
+      Enabled: [1, Interrupt enabled.]
+    _write:
+      Set: [1, Enable interrupt on write.]
+  ENDRX:
+    _read:
+      Disabled: [0, Interrupt disabled.]
+      Enabled: [1, Interrupt enabled.]
+    _write:
+      Set: [1, Enable interrupt on write.]
+  ACQUIRED:
+    _read:
+      Disabled: [0, Interrupt disabled.]
+      Enabled: [1, Interrupt enabled.]
+    _write:
+      Set: [1, Enable interrupt on write.]
+INTENCLR:
+  END:
+    _read:
+      Disabled: [0, Interrupt disabled.]
+      Enabled: [1, Interrupt enabled.]
+    _write:
+      Clear: [1, Disable interrupt on write.]
+  ENDRX:
+    _read:
+      Disabled: [0, Interrupt disabled.]
+      Enabled: [1, Interrupt enabled.]
+    _write:
+      Clear: [1, Disable interrupt on write.]
+  ACQUIRED:
+    _read:
+      Disabled: [0, Interrupt disabled.]
+      Enabled: [1, Interrupt enabled.]
+    _write:
+      Clear: [1, Disable interrupt on write.]
+SEMSTAT:
+  SEMSTAT:
+    Free: [0, Semaphore is free.]
+    CPU: [1, Semaphore is assigned to the CPU.]
+    SPIS: [2, Semaphore is assigned to the SPIS.]
+    CPUPending: [3, "Semaphore is assigned to the SPIS, but a handover to the CPU is pending."]
+STATUS:
+  OVERREAD:
+    _read:
+      NotPresent: [0, Error not present.]
+      Present: [1, Error present.]
+    _write:
+      Clear: [1, Clear on write.]
+  OVERFLOW:
+    _read:
+      NotPresent: [0, Error not present.]
+      Present: [1, Error present.]
+    _write:
+      Clear: [1, Clear on write.]
+ENABLE:
+  ENABLE:
+    Disabled: [0, Disabled SPIS.]
+    Enabled: [2, Enable SPIS.]
+CONFIG:
+  ORDER:
+    MsbFirst: [0, Most significant bit transmitted out first.]
+    LsbFirst: [1, Least significant bit transmitted out first.]
+  CPHA:
+    Leading: [0, Sample on leading edge of the clock. Shift serial data on trailing edge.]
+    Trailing: [1, Sample on trailing edge of the clock. Shift serial data on leading edge.]
+  CPOL:
+    ActiveHigh: [0, Active high.]
+    ActiveLow: [1, Active low.]
+POWER:
+  POWER:
+    Disabled: [0, Module power disabled.]
+    Enabled: [1, Module power enabled.]

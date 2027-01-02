@@ -1,0 +1,178 @@
+# SPDX-License-Identifier: BSD-3-Clause
+# Made by tools/import_svd.py. Do not edit: corrections go into patches/.
+_add:
+  TASKS_START: {description: Start the comparator., addressOffset: 0x0, access: write-only}
+  TASKS_STOP: {description: Stop the comparator., addressOffset: 0x4, access: write-only}
+  TASKS_SAMPLE: {description: Sample comparator value., addressOffset: 0x8, access: write-only}
+  EVENTS_READY: {description: LPCOMP is ready and output is valid., addressOffset: 0x100}
+  EVENTS_DOWN: {description: Input voltage crossed the threshold going down., addressOffset: 0x104}
+  EVENTS_UP: {description: Input voltage crossed the threshold going up., addressOffset: 0x108}
+  EVENTS_CROSS: {description: Input voltage crossed the threshold in any direction., addressOffset: 0x10c}
+  SHORTS:
+    description: Shortcuts for the LPCOMP.
+    addressOffset: 0x200
+    fields:
+      READY_SAMPLE: {description: Shortcut between READY event and SAMPLE task., bitOffset: 0, bitWidth: 1}
+      READY_STOP: {description: Shortcut between RADY event and STOP task., bitOffset: 1, bitWidth: 1}
+      DOWN_STOP: {description: Shortcut between DOWN event and STOP task., bitOffset: 2, bitWidth: 1}
+      UP_STOP: {description: Shortcut between UP event and STOP task., bitOffset: 3, bitWidth: 1}
+      CROSS_STOP: {description: Shortcut between CROSS event and STOP task., bitOffset: 4, bitWidth: 1}
+  INTENSET:
+    description: Interrupt enable set register.
+    addressOffset: 0x304
+    fields:
+      READY: {description: Enable interrupt on READY event., bitOffset: 0, bitWidth: 1}
+      DOWN: {description: Enable interrupt on DOWN event., bitOffset: 1, bitWidth: 1}
+      UP: {description: Enable interrupt on UP event., bitOffset: 2, bitWidth: 1}
+      CROSS: {description: Enable interrupt on CROSS event., bitOffset: 3, bitWidth: 1}
+  INTENCLR:
+    description: Interrupt enable clear register.
+    addressOffset: 0x308
+    fields:
+      READY: {description: Disable interrupt on READY event., bitOffset: 0, bitWidth: 1}
+      DOWN: {description: Disable interrupt on DOWN event., bitOffset: 1, bitWidth: 1}
+      UP: {description: Disable interrupt on UP event., bitOffset: 2, bitWidth: 1}
+      CROSS: {description: Disable interrupt on CROSS event., bitOffset: 3, bitWidth: 1}
+  RESULT:
+    description: Result of last compare.
+    addressOffset: 0x400
+    access: read-only
+    fields:
+      RESULT: {description: Result of last compare. Decision point SAMPLE task., bitOffset: 0, bitWidth: 1}
+  ENABLE:
+    description: Enable the LPCOMP.
+    addressOffset: 0x500
+    fields:
+      ENABLE: {description: Enable or disable LPCOMP., bitOffset: 0, bitWidth: 2}
+  PSEL:
+    description: Input pin select.
+    addressOffset: 0x504
+    fields:
+      PSEL: {description: Analog input pin select., bitOffset: 0, bitWidth: 3}
+  REFSEL:
+    description: Reference select.
+    addressOffset: 0x508
+    fields:
+      REFSEL: {description: Reference select., bitOffset: 0, bitWidth: 3}
+  EXTREFSEL:
+    description: External reference select.
+    addressOffset: 0x50c
+    fields:
+      EXTREFSEL: {description: External analog reference pin selection., bitOffset: 0, bitWidth: 1}
+  ANADETECT:
+    description: Analog detect configuration.
+    addressOffset: 0x520
+    fields:
+      ANADETECT: {description: Analog detect configuration., bitOffset: 0, bitWidth: 2}
+  POWER:
+    description: Peripheral power control.
+    addressOffset: 0xffc
+    fields:
+      POWER: {description: Peripheral power control., bitOffset: 0, bitWidth: 1}
+SHORTS:
+  READY_SAMPLE:
+    Disabled: [0, Shortcut disabled.]
+    Enabled: [1, Shortcut enabled.]
+  READY_STOP:
+    Disabled: [0, Shortcut disabled.]
+    Enabled: [1, Shortcut enabled.]
+  DOWN_STOP:
+    Disabled: [0, Shortcut disabled.]
+    Enabled: [1, Shortcut enabled.]
+  UP_STOP:
+    Disabled: [0, Shortcut disabled.]
+    Enabled: [1, Shortcut enabled.]
+  CROSS_STOP:
+    Disabled: [0, Shortcut disabled.]
+    Enabled: [1, Shortcut enabled.]
+INTENSET:
+  READY:
+    _read:
+      Disabled: [0, Interrupt disabled.]
+      Enabled: [1, Interrupt enabled.]
+    _write:
+      Set: [1, Enable interrupt on write.]
+  DOWN:
+    _read:
+      Disabled: [0, Interrupt disabled.]
+      Enabled: [1, Interrupt enabled.]
+    _write:
+      Set: [1, Enable interrupt on write.]
+  UP:
+    _read:
+      Disabled: [0, Interrupt disabled.]
+      Enabled: [1, Interrupt enabled.]
+    _write:
+      Set: [1, Enable interrupt on write.]
+  CROSS:
+    _read:
+      Disabled: [0, Interrupt disabled.]
+      Enabled: [1, Interrupt enabled.]
+    _write:
+      Set: [1, Enable interrupt on write.]
+INTENCLR:
+  READY:
+    _read:
+      Disabled: [0, Interrupt disabled.]
+      Enabled: [1, Interrupt enabled.]
+    _write:
+      Clear: [1, Disable interrupt on write.]
+  DOWN:
+    _read:
+      Disabled: [0, Interrupt disabled.]
+      Enabled: [1, Interrupt enabled.]
+    _write:
+      Clear: [1, Disable interrupt on write.]
+  UP:
+    _read:
+      Disabled: [0, Interrupt disabled.]
+      Enabled: [1, Interrupt enabled.]
+    _write:
+      Clear: [1, Disable interrupt on write.]
+  CROSS:
+    _read:
+      Disabled: [0, Interrupt disabled.]
+      Enabled: [1, Interrupt enabled.]
+    _write:
+      Clear: [1, Disable interrupt on write.]
+RESULT:
+  RESULT:
+    Below: [0, Input voltage is bellow the reference threshold.]
+    Above: [1, Input voltage is above the reference threshold.]
+ENABLE:
+  ENABLE:
+    Disabled: [0, Disabled LPCOMP.]
+    Enabled: [1, Enable LPCOMP.]
+PSEL:
+  PSEL:
+    AnalogInput0: [0, Use analog input 0 as analog input.]
+    AnalogInput1: [1, Use analog input 1 as analog input.]
+    AnalogInput2: [2, Use analog input 2 as analog input.]
+    AnalogInput3: [3, Use analog input 3 as analog input.]
+    AnalogInput4: [4, Use analog input 4 as analog input.]
+    AnalogInput5: [5, Use analog input 5 as analog input.]
+    AnalogInput6: [6, Use analog input 6 as analog input.]
+    AnalogInput7: [7, Use analog input 7 as analog input.]
+REFSEL:
+  REFSEL:
+    SupplyOneEighthPrescaling: [0, Use supply with a 1/8 prescaler as reference.]
+    SupplyTwoEighthsPrescaling: [1, Use supply with a 2/8 prescaler as reference.]
+    SupplyThreeEighthsPrescaling: [2, Use supply with a 3/8 prescaler as reference.]
+    SupplyFourEighthsPrescaling: [3, Use supply with a 4/8 prescaler as reference.]
+    SupplyFiveEighthsPrescaling: [4, Use supply with a 5/8 prescaler as reference.]
+    SupplySixEighthsPrescaling: [5, Use supply with a 6/8 prescaler as reference.]
+    SupplySevenEighthsPrescaling: [6, Use supply with a 7/8 prescaler as reference.]
+    ARef: [7, Use external analog reference as reference.]
+EXTREFSEL:
+  EXTREFSEL:
+    AnalogReference0: [0, Use analog reference 0 as reference.]
+    AnalogReference1: [1, Use analog reference 1 as reference.]
+ANADETECT:
+  ANADETECT:
+    Cross: [0, "Generate ANADETEC on crossing, both upwards and downwards crossing."]
+    Up: [1, Generate ANADETEC on upwards crossing only.]
+    Down: [2, Generate ANADETEC on downwards crossing only.]
+POWER:
+  POWER:
+    Disabled: [0, Module power disabled.]
+    Enabled: [1, Module power enabled.]

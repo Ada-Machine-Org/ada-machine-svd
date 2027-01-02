@@ -1,0 +1,112 @@
+# SPDX-License-Identifier: BSD-3-Clause
+# Made by tools/import_svd.py. Do not edit: corrections go into patches/.
+_add:
+  TASKS_KSGEN: {description: Start generation of key-stream. This operation will stop by itself when completed., addressOffset: 0x0, access: write-only}
+  TASKS_CRYPT: {description: Start encrypt/decrypt. This operation will stop by itself when completed., addressOffset: 0x4, access: write-only}
+  TASKS_STOP: {description: Stop encrypt/decrypt., addressOffset: 0x8, access: write-only}
+  EVENTS_ENDKSGEN: {description: Keystream generation completed., addressOffset: 0x100}
+  EVENTS_ENDCRYPT: {description: Encrypt/decrypt completed., addressOffset: 0x104}
+  EVENTS_ERROR: {description: Error happened., addressOffset: 0x108}
+  SHORTS:
+    description: Shortcuts for the CCM.
+    addressOffset: 0x200
+    fields:
+      ENDKSGEN_CRYPT: {description: Shortcut between ENDKSGEN event and CRYPT task., bitOffset: 0, bitWidth: 1}
+  INTENSET:
+    description: Interrupt enable set register.
+    addressOffset: 0x304
+    fields:
+      ENDKSGEN: {description: Enable interrupt on ENDKSGEN event., bitOffset: 0, bitWidth: 1}
+      ENDCRYPT: {description: Enable interrupt on ENDCRYPT event., bitOffset: 1, bitWidth: 1}
+      ERROR: {description: Enable interrupt on ERROR event., bitOffset: 2, bitWidth: 1}
+  INTENCLR:
+    description: Interrupt enable clear register.
+    addressOffset: 0x308
+    fields:
+      ENDKSGEN: {description: Disable interrupt on ENDKSGEN event., bitOffset: 0, bitWidth: 1}
+      ENDCRYPT: {description: Disable interrupt on ENDCRYPT event., bitOffset: 1, bitWidth: 1}
+      ERROR: {description: Disable interrupt on ERROR event., bitOffset: 2, bitWidth: 1}
+  MICSTATUS:
+    description: CCM RX MIC check result.
+    addressOffset: 0x400
+    access: read-only
+    fields:
+      MICSTATUS: {description: Result of the MIC check performed during the previous CCM RX STARTCRYPT, bitOffset: 0, bitWidth: 1}
+  ENABLE:
+    description: CCM enable.
+    addressOffset: 0x500
+    fields:
+      ENABLE: {description: CCM enable., bitOffset: 0, bitWidth: 2}
+  MODE:
+    description: Operation mode.
+    addressOffset: 0x504
+    resetValue: 0x1
+    fields:
+      MODE: {description: CCM mode operation., bitOffset: 0, bitWidth: 1}
+  CNFPTR: {description: Pointer to a data structure holding AES key and NONCE vector., addressOffset: 0x508}
+  INPTR: {description: Pointer to the input packet., addressOffset: 0x50c}
+  OUTPTR: {description: Pointer to the output packet., addressOffset: 0x510}
+  SCRATCHPTR: {description: Pointer to a scratch data area used for temporary storage during resolution. A minimum of 43 bytes must be reserved., addressOffset: 0x514}
+  POWER:
+    description: Peripheral power control.
+    addressOffset: 0xffc
+    fields:
+      POWER: {description: Peripheral power control., bitOffset: 0, bitWidth: 1}
+SHORTS:
+  ENDKSGEN_CRYPT:
+    Disabled: [0, Shortcut disabled.]
+    Enabled: [1, Shortcut enabled.]
+INTENSET:
+  ENDKSGEN:
+    _read:
+      Disabled: [0, Interrupt disabled.]
+      Enabled: [1, Interrupt enabled.]
+    _write:
+      Set: [1, Enable interrupt on write.]
+  ENDCRYPT:
+    _read:
+      Disabled: [0, Interrupt disabled.]
+      Enabled: [1, Interrupt enabled.]
+    _write:
+      Set: [1, Enable interrupt on write.]
+  ERROR:
+    _read:
+      Disabled: [0, Interrupt disabled.]
+      Enabled: [1, Interrupt enabled.]
+    _write:
+      Set: [1, Enable interrupt on write.]
+INTENCLR:
+  ENDKSGEN:
+    _read:
+      Disabled: [0, Interrupt disabled.]
+      Enabled: [1, Interrupt enabled.]
+    _write:
+      Clear: [1, Disable interrupt on write.]
+  ENDCRYPT:
+    _read:
+      Disabled: [0, Interrupt disabled.]
+      Enabled: [1, Interrupt enabled.]
+    _write:
+      Clear: [1, Disable interrupt on write.]
+  ERROR:
+    _read:
+      Disabled: [0, Interrupt disabled.]
+      Enabled: [1, Interrupt enabled.]
+    _write:
+      Clear: [1, Disable interrupt on write.]
+MICSTATUS:
+  MICSTATUS:
+    CheckFailed: [0, MIC check failed.]
+    CheckPassed: [1, MIC check passed.]
+ENABLE:
+  ENABLE:
+    Disabled: [0, CCM is disabled.]
+    Enabled: [2, CCM is enabled.]
+MODE:
+  MODE:
+    Encryption: [0, CCM mode TX]
+    Decryption: [1, CCM mode TX]
+POWER:
+  POWER:
+    Disabled: [0, Module power disabled.]
+    Enabled: [1, Module power enabled.]

@@ -1,0 +1,51 @@
+# SPDX-License-Identifier: BSD-3-Clause
+# source: The SVD itself: the only value that these fields have for writing is Set or Clear, and it is 1. ERRORSRC also
+#   has it in its description: "Write error field to 1 to clear error". RESETREAS: "A field is cleared by writing '1' to
+#   it", hal/nrf_power.h of nrfx 2.11.0 (commit 2527e3c8449c). The SVD has modifiedWriteValues for no register.
+# status: unverified
+# owner: Ada-Machine-Org
+# devices: nrf51
+"AAR,ADC,CCM,CLOCK,ECB,GPIOTE,LPCOMP,POWER,QDEC,RADIO,RNG,RTC0,SPI0,SPIS1,TEMP,TIMER0,TWI0,UART0,WDT":
+  INTENSET:
+    _modify:
+      "*": {modifiedWriteValues: oneToSet}
+  INTENCLR:
+    _modify:
+      "*": {modifiedWriteValues: oneToClear}
+GPIO:
+  "OUTSET,DIRSET":
+    _modify:
+      "*": {modifiedWriteValues: oneToSet}
+  "OUTCLR,DIRCLR":
+    _modify:
+      "*": {modifiedWriteValues: oneToClear}
+MPU:
+  "PROTENSET0,PROTENSET1":
+    _modify:
+      "*": {modifiedWriteValues: oneToSet}
+POWER:
+  RESETREAS:
+    _modify:
+      "*": {modifiedWriteValues: oneToClear}
+PPI:
+  CHENSET:
+    _modify:
+      "*": {modifiedWriteValues: oneToSet}
+  CHENCLR:
+    _modify:
+      "*": {modifiedWriteValues: oneToClear}
+RTC0:
+  EVTENSET:
+    _modify:
+      "*": {modifiedWriteValues: oneToSet}
+  EVTENCLR:
+    _modify:
+      "*": {modifiedWriteValues: oneToClear}
+SPIS1:
+  STATUS:
+    _modify:
+      "*": {modifiedWriteValues: oneToClear}
+"TWI0,UART0":
+  ERRORSRC:
+    _modify:
+      "*": {modifiedWriteValues: oneToClear}

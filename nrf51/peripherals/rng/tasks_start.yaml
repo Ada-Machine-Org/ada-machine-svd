@@ -1,0 +1,63 @@
+# SPDX-License-Identifier: BSD-3-Clause
+# Made by tools/import_svd.py. Do not edit: corrections go into patches/.
+_add:
+  TASKS_START: {description: Start the random number generator., addressOffset: 0x0, access: write-only}
+  TASKS_STOP: {description: Stop the random number generator., addressOffset: 0x4, access: write-only}
+  EVENTS_VALRDY: {description: New random number generated and written to VALUE register., addressOffset: 0x100}
+  SHORTS:
+    description: Shortcuts for the RNG.
+    addressOffset: 0x200
+    fields:
+      VALRDY_STOP: {description: Shortcut between VALRDY event and STOP task., bitOffset: 0, bitWidth: 1}
+  INTENSET:
+    description: Interrupt enable set register
+    addressOffset: 0x304
+    fields:
+      VALRDY: {description: Enable interrupt on VALRDY event., bitOffset: 0, bitWidth: 1}
+  INTENCLR:
+    description: Interrupt enable clear register
+    addressOffset: 0x308
+    fields:
+      VALRDY: {description: Disable interrupt on VALRDY event., bitOffset: 0, bitWidth: 1}
+  CONFIG:
+    description: Configuration register.
+    addressOffset: 0x504
+    fields:
+      DERCEN: {description: Digital error correction enable., bitOffset: 0, bitWidth: 1}
+  VALUE:
+    description: RNG random number.
+    addressOffset: 0x508
+    access: read-only
+    fields:
+      VALUE: {description: Generated random number., bitOffset: 0, bitWidth: 8}
+  POWER:
+    description: Peripheral power control.
+    addressOffset: 0xffc
+    fields:
+      POWER: {description: Peripheral power control., bitOffset: 0, bitWidth: 1}
+SHORTS:
+  VALRDY_STOP:
+    Disabled: [0, Shortcut disabled.]
+    Enabled: [1, Shortcut enabled.]
+INTENSET:
+  VALRDY:
+    _read:
+      Disabled: [0, Interrupt disabled.]
+      Enabled: [1, Interrupt enabled.]
+    _write:
+      Set: [1, Enable interrupt on write.]
+INTENCLR:
+  VALRDY:
+    _read:
+      Disabled: [0, Interrupt disabled.]
+      Enabled: [1, Interrupt enabled.]
+    _write:
+      Clear: [1, Disable interrupt on write.]
+CONFIG:
+  DERCEN:
+    Disabled: [0, Digital error correction disabled.]
+    Enabled: [1, Digital error correction enabled.]
+POWER:
+  POWER:
+    Disabled: [0, Module power disabled.]
+    Enabled: [1, Module power enabled.]

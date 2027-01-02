@@ -1,0 +1,160 @@
+# SPDX-License-Identifier: BSD-3-Clause
+# Made by tools/import_svd.py. Do not edit: corrections go into patches/.
+_add:
+  TASKS_HFCLKSTART: {description: Start HFCLK clock source., addressOffset: 0x0, access: write-only}
+  TASKS_HFCLKSTOP: {description: Stop HFCLK clock source., addressOffset: 0x4, access: write-only}
+  TASKS_LFCLKSTART: {description: Start LFCLK clock source., addressOffset: 0x8, access: write-only}
+  TASKS_LFCLKSTOP: {description: Stop LFCLK clock source., addressOffset: 0xc, access: write-only}
+  TASKS_CAL: {description: Start calibration of LFCLK RC oscillator., addressOffset: 0x10, access: write-only}
+  TASKS_CTSTART: {description: Start calibration timer., addressOffset: 0x14, access: write-only}
+  TASKS_CTSTOP: {description: Stop calibration timer., addressOffset: 0x18, access: write-only}
+  EVENTS_HFCLKSTARTED: {description: HFCLK oscillator started., addressOffset: 0x100}
+  EVENTS_LFCLKSTARTED: {description: LFCLK oscillator started., addressOffset: 0x104}
+  EVENTS_DONE: {description: Calibration of LFCLK RC oscillator completed., addressOffset: 0x10c}
+  EVENTS_CTTO: {description: Calibration timer timeout., addressOffset: 0x110}
+  INTENSET:
+    description: Interrupt enable set register.
+    addressOffset: 0x304
+    fields:
+      HFCLKSTARTED: {description: Enable interrupt on HFCLKSTARTED event., bitOffset: 0, bitWidth: 1}
+      LFCLKSTARTED: {description: Enable interrupt on LFCLKSTARTED event., bitOffset: 1, bitWidth: 1}
+      DONE: {description: Enable interrupt on DONE event., bitOffset: 3, bitWidth: 1}
+      CTTO: {description: Enable interrupt on CTTO event., bitOffset: 4, bitWidth: 1}
+  INTENCLR:
+    description: Interrupt enable clear register.
+    addressOffset: 0x308
+    fields:
+      HFCLKSTARTED: {description: Disable interrupt on HFCLKSTARTED event., bitOffset: 0, bitWidth: 1}
+      LFCLKSTARTED: {description: Disable interrupt on LFCLKSTARTED event., bitOffset: 1, bitWidth: 1}
+      DONE: {description: Disable interrupt on DONE event., bitOffset: 3, bitWidth: 1}
+      CTTO: {description: Disable interrupt on CTTO event., bitOffset: 4, bitWidth: 1}
+  HFCLKRUN:
+    description: Task HFCLKSTART trigger status.
+    addressOffset: 0x408
+    access: read-only
+    fields:
+      STATUS: {description: Task HFCLKSTART trigger status., bitOffset: 0, bitWidth: 1}
+  HFCLKSTAT:
+    description: High frequency clock status.
+    addressOffset: 0x40c
+    access: read-only
+    fields:
+      SRC: {description: Active clock source for the HF clock., bitOffset: 0, bitWidth: 1}
+      STATE: {description: State for the HFCLK., bitOffset: 16, bitWidth: 1}
+  LFCLKRUN:
+    description: Task LFCLKSTART triggered status.
+    addressOffset: 0x414
+    access: read-only
+    fields:
+      STATUS: {description: Task LFCLKSTART triggered status., bitOffset: 0, bitWidth: 1}
+  LFCLKSTAT:
+    description: Low frequency clock status.
+    addressOffset: 0x418
+    access: read-only
+    fields:
+      SRC: {description: Active clock source for the LF clock., bitOffset: 0, bitWidth: 2}
+      STATE: {description: State for the LF clock., bitOffset: 16, bitWidth: 1}
+  LFCLKSRCCOPY:
+    description: "Clock source for the LFCLK clock, set when task LKCLKSTART is triggered."
+    addressOffset: 0x41c
+    access: read-only
+    fields:
+      SRC: {description: "Clock source for the LFCLK clock, set when task LKCLKSTART is triggered.", bitOffset: 0, bitWidth: 2}
+  LFCLKSRC:
+    description: Clock source for the LFCLK clock.
+    addressOffset: 0x518
+    fields:
+      SRC: {description: Clock source., bitOffset: 0, bitWidth: 2}
+  CTIV:
+    description: Calibration timer interval.
+    addressOffset: 0x538
+    fields:
+      CTIV: {description: Calibration timer interval in 0.25s resolution., bitOffset: 0, bitWidth: 7}
+  XTALFREQ:
+    description: Crystal frequency.
+    addressOffset: 0x550
+    resetValue: 0xffffffff
+    fields:
+      XTALFREQ: {description: External Xtal frequency selection., bitOffset: 0, bitWidth: 8}
+INTENSET:
+  HFCLKSTARTED:
+    _read:
+      Disabled: [0, Interrupt disabled.]
+      Enabled: [1, Interrupt enabled.]
+    _write:
+      Set: [1, Enable interrupt on write.]
+  LFCLKSTARTED:
+    _read:
+      Disabled: [0, Interrupt disabled.]
+      Enabled: [1, Interrupt enabled.]
+    _write:
+      Set: [1, Enable interrupt on write.]
+  DONE:
+    _read:
+      Disabled: [0, Interrupt disabled.]
+      Enabled: [1, Interrupt enabled.]
+    _write:
+      Set: [1, Enable interrupt on write.]
+  CTTO:
+    _read:
+      Disabled: [0, Interrupt disabled.]
+      Enabled: [1, Interrupt enabled.]
+    _write:
+      Set: [1, Enable interrupt on write.]
+INTENCLR:
+  HFCLKSTARTED:
+    _read:
+      Disabled: [0, Interrupt disabled.]
+      Enabled: [1, Interrupt enabled.]
+    _write:
+      Clear: [1, Disable interrupt on write.]
+  LFCLKSTARTED:
+    _read:
+      Disabled: [0, Interrupt disabled.]
+      Enabled: [1, Interrupt enabled.]
+    _write:
+      Clear: [1, Disable interrupt on write.]
+  DONE:
+    _read:
+      Disabled: [0, Interrupt disabled.]
+      Enabled: [1, Interrupt enabled.]
+    _write:
+      Clear: [1, Disable interrupt on write.]
+  CTTO:
+    _read:
+      Disabled: [0, Interrupt disabled.]
+      Enabled: [1, Interrupt enabled.]
+    _write:
+      Clear: [1, Disable interrupt on write.]
+HFCLKRUN:
+  STATUS:
+    NotTriggered: [0, Task HFCLKSTART has not been triggered.]
+    Triggered: [1, Task HFCLKSTART has been triggered.]
+HFCLKSTAT:
+  SRC:
+    RC: [0, Internal 16MHz RC oscillator running and generating the HFCLK clock.]
+    Xtal: [1, External 16MHz/32MHz crystal oscillator running and generating the HFCLK clock.]
+  STATE:
+    NotRunning: [0, HFCLK clock not running.]
+    Running: [1, HFCLK clock running.]
+LFCLKRUN:
+  STATUS:
+    NotTriggered: [0, Task LFCLKSTART has not been triggered.]
+    Triggered: [1, Task LFCLKSTART has been triggered.]
+LFCLKSTAT:
+  SRC:
+    RC: [0, Internal 32KiHz RC oscillator running and generating the LFCLK clock.]
+    Xtal: [1, External 32KiHz crystal oscillator running and generating the LFCLK clock.]
+    Synth: [2, Internal 32KiHz synthesizer from the HFCLK running and generating the LFCLK clock.]
+  STATE:
+    NotRunning: [0, LFCLK clock not running.]
+    Running: [1, LFCLK clock running.]
+"LFCLKSRCCOPY,LFCLKSRC":
+  SRC:
+    RC: [0, Internal 32KiHz RC oscillator.]
+    Xtal: [1, External 32KiHz crystal.]
+    Synth: [2, Internal 32KiHz synthesizer from HFCLK system clock.]
+XTALFREQ:
+  XTALFREQ:
+    V16MHz: [255, "16MHz xtal is used as source for the HFCLK oscillator."]
+    V32MHz: [0, "32MHz xtal is used as source for the HFCLK oscillator."]

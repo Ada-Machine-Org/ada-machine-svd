@@ -1,18 +1,18 @@
 #!/usr/bin/env python3
 # SPDX-License-Identifier: Apache-2.0
-"""Compare the nRF52 with the C headers of Nordic.
+"""Compare the nRF51 or the nRF52 with the C headers of Nordic.
 
-    check_nrfx.py NRFX DIR
+    check_nrfx.py FAMILY NRFX DIR
 
-NRFX is a checkout of the commit in nrf52/sources.json, DIR has DEVICE.svd. Compared in both
-directions are the address and the kind of every peripheral, the address, size, access and number
-of every register, the name, bits and values of every field, and the interrupts. The headers have no
+FAMILY is nrf51 or nrf52, NRFX a checkout of the commit in FAMILY/sources.json, DIR has DEVICE.svd. Compared in both
+directions are the processor, the address and the kind of every peripheral, the address, size, access and
+number of every register, the name, bits and values of every field, and the interrupts. The headers have no
 reset values, and do not say what reading or writing changes. They are made from the same source as
 the SVDs, so this finds mistakes of the conversion, but hardly any of Nordic.
 
-The registers ERRATA_* and the peripheral ROM are from nrf52/patches, and are not in these headers. Their
-addresses have to be in the code that Nordic has for the errata, and every address there has to be in an
-SVD or in NO_NAME. On which chips the code uses them is not compared.
+The registers and peripherals ERRATA_* and the peripheral ROM are from FAMILY/patches, and are not in these headers.
+Their addresses have to be in the code that Nordic has for the errata, and every address there has to be in an
+SVD or in no_name of FAMILIES. On which chips the code uses them is not compared.
 """
 import collections
 import re
@@ -21,11 +21,17 @@ import sys
 import fragments
 import svd
 
-HEADERS = {'nrf52832': ('nrf52.h', 'nrf52_bitfields.h'),
-           **{d: (f'{d}/{d}.h', f'{d}/{d}_bitfields.h') for d in ('nrf52833', 'nrf52840')}}
+Family = collections.namedtuple('Family', 'mdk headers code no_name')
+#  mdk: the directory in nrfx. headers: of each device. code: with the workarounds for the errata, and no_name what
+#  the SVDs don't have of it: errata 16, 37 and 57, which only the first revision of the nRF52832 has
+FAMILIES = {
+    'nrf51': Family('mdk', {'nrf51': ('nrf51.h', 'nrf51_bitfields.h')}, ('system_nrf51.c', 'nrf51_erratas.h'), set()),
+    'nrf52': Family('bsp/stable/mdk/nrf52',
+                    {'nrf52832': ('nrf52.h', 'nrf52_bitfields.h'),
+                     **{d: (f'{d}/{d}.h', f'{d}/{d}_bitfields.h') for d in ('nrf52833', 'nrf52840')}},
+                    ('system_nrf52.c', 'nrf52_erratas.h'),
+                    {0x4007C074, 0x400005A0, 0x40005610, 0x40005614, 0x40005618, 0x40005688})}
 ACCESS = {'__IM': {'read-only'}, '__OM': {'write-only', 'writeOnce'}, '__IOM': {'read-write', 'read-writeOnce'}}
-#  Errata 16, 37 and 57, which only the first revision of the nRF52832 has
-NO_NAME = {0x4007C074, 0x400005A0, 0x40005610, 0x40005614, 0x40005618, 0x40005688}
 
 
 def read(path):
@@ -45,6 +51,8 @@ class Header:
         if bases:
             raise ValueError(f'{path}: {" ".join(bases)} has only an address')
         self.interrupts = {n: int(v) for n, v in re.findall(r'(\w+)_IRQn\s*=\s*(\d+)', text)}
+        self.cpu = {n: int(v, 0) for n, v in re.findall(r'#define __(CM\w+_REV|NVIC_PRIO_BITS|Vendor_SysTickConfig|'
+                                                        r'[MF]PU_PRESENT)\s+(\w+?)U?\s', text)}
 
     def members(self, body):
         """name -> (access or type, offset, number of elements), and the size"""
@@ -88,10 +96,18 @@ def bitfields(path):
     return out
 
 
-def compare(dev, mdk, directory):
-    header, bits = (f'{mdk}/{n}' for n in HEADERS[dev])
-    have, bits = Header(header), bitfields(bits)
-    pers, bad, counts = fragments.peripherals(fragments.read(f'{directory}/{dev}.svd')), [], collections.Counter()
+def processor(cpu):
+    """<cpu> of an SVD, as the #defines of a header"""
+    revision = re.fullmatch(r'r(\d+)p(\d+)', cpu.findtext('revision'))
+    flags = {'Vendor_SysTickConfig': 'vendorSystickConfig', 'MPU_PRESENT': 'mpuPresent', 'FPU_PRESENT': 'fpuPresent'}
+    return {f'{cpu.findtext("name")}_REV': int(revision[1]) << 8 | int(revision[2]),
+            'NVIC_PRIO_BITS': int(cpu.findtext('nvicPrioBits')),
+            **{n: int(cpu.findtext(e) == 'true') for n, e in flags.items()}}
+
+
+def compare(dev, header, bits, directory):
+    have, bits, root = Header(header), bitfields(bits), fragments.read(f'{directory}/{dev}.svd')
+    pers, bad, counts = fragments.peripherals(root), [], collections.Counter()
     irqs, left, own, others = {}, dict(bits), set(), set()
 
     def differ(where, mine, theirs):
@@ -137,10 +153,10 @@ def compare(dev, mdk, directory):
 
     for p, x in pers.items():
         irqs.update({n: i['value'] for n, i in x['interrupts'].items()})
-        if p == 'ROM':
-            own |= {x['baseAddress'] + r['addressOffset'] for r in x['registers'].values()}
         if p not in have.peripherals:
-            if p != 'ROM':
+            if p == 'ROM' or p.startswith('ERRATA_'):
+                own |= {x['baseAddress'] + r['addressOffset'] for r in x['registers'].values()}
+            else:
                 bad.append(f'{dev} {p} is not in the header')
             continue
         kind, base = have.peripherals.pop(p)
@@ -153,6 +169,7 @@ def compare(dev, mdk, directory):
             compare_registers(p, kind, kind[4:], x['registers'], base)
     bad += [f'{dev} {p} is only in the header' for p in have.peripherals]
     bad += [f'{dev} {n} is only in the header of the fields' for n in left]
+    differ('processor', processor(root.find('cpu')), have.cpu)
     mine, theirs = irqs.items(), have.interrupts.items()
     differ('interrupts', sorted(mine - theirs), sorted(theirs - mine))
     counts['interrupts'] = len(irqs)
@@ -161,17 +178,19 @@ def compare(dev, mdk, directory):
 
 
 def main():
-    if len(sys.argv) != 3:
+    if len(sys.argv) != 4 or sys.argv[1] not in FAMILIES:
         sys.exit(__doc__)
-    mdk, bad, own, others = f'{sys.argv[1]}/bsp/stable/mdk/nrf52', [], set(), set(NO_NAME)
-    for dev in svd.Family(f'{svd.ROOT}/nrf52').devices:
-        more, mine, named = compare(dev, mdk, sys.argv[2])
+    name, nrfx, directory = sys.argv[1:]
+    family = FAMILIES[name]
+    mdk, bad, own, others = f'{nrfx}/{family.mdk}', [], set(), set(family.no_name)
+    for dev in svd.Family(f'{svd.ROOT}/{name}').devices:
+        more, mine, named = compare(dev, *(f'{mdk}/{n}' for n in family.headers[dev]), directory)
         bad += more
         own |= mine
         others |= named
-    code = {int(a, 16) for n in ('system_nrf52.c', 'nrf52_erratas.h')
-            for a in re.findall(r'uint32_t \*\) ?(0x[0-9A-F]{8})(?:ul)?\b', read(f'{mdk}/{n}'))}
-    bad += [f'{a:#x} is not in the code for the errata' for a in sorted((own | NO_NAME) - code)]
+    code = {int(a, 16) for n in family.code
+            for a in re.findall(r'uint32_t (?:volatile )?\*\) ?(0x[0-9A-F]{8})(?:ul)?\b', read(f'{mdk}/{n}'))}
+    bad += [f'{a:#x} is not in the code for the errata' for a in sorted((own | family.no_name) - code)]
     bad += [f'{a:#x} is only in the code for the errata' for a in sorted(code - own - others)]
     print('\n'.join(bad) or 'as in the headers')
     return bool(bad)

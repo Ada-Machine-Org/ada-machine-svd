@@ -1,0 +1,44 @@
+# SPDX-License-Identifier: BSD-3-Clause
+# Made by tools/import_svd.py. Do not edit: corrections go into patches/.
+_add:
+  READY:
+    description: Ready flag.
+    addressOffset: 0x400
+    access: read-only
+    fields:
+      READY: {description: NVMC ready., bitOffset: 0, bitWidth: 1}
+  CONFIG:
+    description: Configuration register.
+    addressOffset: 0x504
+    fields:
+      WEN: {description: Program write enable., bitOffset: 0, bitWidth: 2}
+  ERASEPAGE: {description: Register for erasing a non-protected non-volatile memory page., addressOffset: 0x508}
+  ERASEPCR1: {description: Register for erasing a non-protected non-volatile memory page., alternateRegister: ERASEPAGE, addressOffset: 0x508}
+  ERASEALL:
+    description: Register for erasing all non-volatile user memory.
+    addressOffset: 0x50c
+    fields:
+      ERASEALL: {description: Starts the erasing of all user NVM (code region 0/1 and UICR registers)., bitOffset: 0, bitWidth: 1}
+  ERASEPCR0: {description: Register for erasing a protected non-volatile memory page., addressOffset: 0x510}
+  ERASEUICR:
+    description: Register for start erasing User Information Congfiguration Registers.
+    addressOffset: 0x514
+    fields:
+      ERASEUICR: {description: It can only be used when all contents of code region 1 are erased., bitOffset: 0, bitWidth: 1}
+READY:
+  READY:
+    Busy: [0, NVMC is busy (on-going write or erase operation).]
+    Ready: [1, NVMC is ready.]
+CONFIG:
+  WEN:
+    Ren: [0, Read only access.]
+    Wen: [1, Write enabled.]
+    Een: [2, Erase enabled.]
+ERASEALL:
+  ERASEALL:
+    NoOperation: [0, No operation.]
+    Erase: [1, Start chip erase.]
+ERASEUICR:
+  ERASEUICR:
+    NoOperation: [0, No operation.]
+    Erase: [1, Start UICR erase.]

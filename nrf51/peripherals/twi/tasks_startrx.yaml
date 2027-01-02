@@ -1,0 +1,194 @@
+# SPDX-License-Identifier: BSD-3-Clause
+# Made by tools/import_svd.py. Do not edit: corrections go into patches/.
+_add:
+  TASKS_STARTRX: {description: Start 2-Wire master receive sequence., addressOffset: 0x0, access: write-only}
+  TASKS_STARTTX: {description: Start 2-Wire master transmit sequence., addressOffset: 0x8, access: write-only}
+  TASKS_STOP: {description: Stop 2-Wire transaction., addressOffset: 0x14, access: write-only}
+  TASKS_SUSPEND: {description: Suspend 2-Wire transaction., addressOffset: 0x1c, access: write-only}
+  TASKS_RESUME: {description: Resume 2-Wire transaction., addressOffset: 0x20, access: write-only}
+  EVENTS_STOPPED: {description: Two-wire stopped., addressOffset: 0x104}
+  EVENTS_RXDREADY: {description: Two-wire ready to deliver new RXD byte received., addressOffset: 0x108}
+  EVENTS_TXDSENT: {description: Two-wire finished sending last TXD byte., addressOffset: 0x11c}
+  EVENTS_ERROR: {description: Two-wire error detected., addressOffset: 0x124}
+  EVENTS_BB: {description: Two-wire byte boundary., addressOffset: 0x138}
+  EVENTS_SUSPENDED: {description: Two-wire suspended., addressOffset: 0x148}
+  SHORTS:
+    description: Shortcuts for TWI.
+    addressOffset: 0x200
+    fields:
+      BB_SUSPEND: {description: Shortcut between BB event and the SUSPEND task., bitOffset: 0, bitWidth: 1}
+      BB_STOP: {description: Shortcut between BB event and the STOP task., bitOffset: 1, bitWidth: 1}
+  INTENSET:
+    description: Interrupt enable set register.
+    addressOffset: 0x304
+    fields:
+      STOPPED: {description: Enable interrupt on STOPPED event., bitOffset: 1, bitWidth: 1}
+      RXDREADY: {description: Enable interrupt on READY event., bitOffset: 2, bitWidth: 1}
+      TXDSENT: {description: Enable interrupt on TXDSENT event., bitOffset: 7, bitWidth: 1}
+      ERROR: {description: Enable interrupt on ERROR event., bitOffset: 9, bitWidth: 1}
+      BB: {description: Enable interrupt on BB event., bitOffset: 14, bitWidth: 1}
+      SUSPENDED: {description: Enable interrupt on SUSPENDED event., bitOffset: 18, bitWidth: 1}
+  INTENCLR:
+    description: Interrupt enable clear register.
+    addressOffset: 0x308
+    fields:
+      STOPPED: {description: Disable interrupt on STOPPED event., bitOffset: 1, bitWidth: 1}
+      RXDREADY: {description: Disable interrupt on RXDREADY event., bitOffset: 2, bitWidth: 1}
+      TXDSENT: {description: Disable interrupt on TXDSENT event., bitOffset: 7, bitWidth: 1}
+      ERROR: {description: Disable interrupt on ERROR event., bitOffset: 9, bitWidth: 1}
+      BB: {description: Disable interrupt on BB event., bitOffset: 14, bitWidth: 1}
+      SUSPENDED: {description: Disable interrupt on SUSPENDED event., bitOffset: 18, bitWidth: 1}
+  ERRORSRC:
+    description: Two-wire error source. Write error field to 1 to clear error.
+    addressOffset: 0x4c4
+    fields:
+      OVERRUN: {description: Byte received in RXD register before read of the last received byte (data loss)., bitOffset: 0, bitWidth: 1}
+      ANACK: {description: NACK received after sending the address., bitOffset: 1, bitWidth: 1}
+      DNACK: {description: NACK received after sending a data byte., bitOffset: 2, bitWidth: 1}
+  ENABLE:
+    description: Enable two-wire master.
+    addressOffset: 0x500
+    fields:
+      ENABLE: {description: Enable or disable W2M, bitOffset: 0, bitWidth: 3}
+  PSELSCL: {description: Pin select for SCL., addressOffset: 0x508, resetValue: 0xffffffff}
+  PSELSDA: {description: Pin select for SDA., addressOffset: 0x50c, resetValue: 0xffffffff}
+  RXD:
+    description: RX data register.
+    addressOffset: 0x518
+    access: read-only
+    fields:
+      RXD: {description: RX data from last transfer., bitOffset: 0, bitWidth: 8, readAction: modifyExternal}
+  TXD:
+    description: TX data register.
+    addressOffset: 0x51c
+    fields:
+      TXD: {description: TX data for next transfer., bitOffset: 0, bitWidth: 8}
+  FREQUENCY:
+    description: Two-wire frequency.
+    addressOffset: 0x524
+    resetValue: 0x4000000
+    fields:
+      FREQUENCY: {description: Two-wire master clock frequency., bitOffset: 0, bitWidth: 32}
+  ADDRESS:
+    description: Address used in the two-wire transfer.
+    addressOffset: 0x588
+    fields:
+      ADDRESS: {description: Two-wire address., bitOffset: 0, bitWidth: 7}
+  POWER:
+    description: Peripheral power control.
+    addressOffset: 0xffc
+    fields:
+      POWER: {description: Peripheral power control., bitOffset: 0, bitWidth: 1}
+SHORTS:
+  BB_SUSPEND:
+    Disabled: [0, Shortcut disabled.]
+    Enabled: [1, Shortcut enabled.]
+  BB_STOP:
+    Disabled: [0, Shortcut disabled.]
+    Enabled: [1, Shortcut enabled.]
+INTENSET:
+  STOPPED:
+    _read:
+      Disabled: [0, Interrupt disabled.]
+      Enabled: [1, Interrupt enabled.]
+    _write:
+      Set: [1, Enable interrupt on write.]
+  RXDREADY:
+    _read:
+      Disabled: [0, Interrupt disabled.]
+      Enabled: [1, Interrupt enabled.]
+    _write:
+      Set: [1, Enable interrupt on write.]
+  TXDSENT:
+    _read:
+      Disabled: [0, Interrupt disabled.]
+      Enabled: [1, Interrupt enabled.]
+    _write:
+      Set: [1, Enable interrupt on write.]
+  ERROR:
+    _read:
+      Disabled: [0, Interrupt disabled.]
+      Enabled: [1, Interrupt enabled.]
+    _write:
+      Set: [1, Enable interrupt on write.]
+  BB:
+    _read:
+      Disabled: [0, Interrupt disabled.]
+      Enabled: [1, Interrupt enabled.]
+    _write:
+      Set: [1, Enable interrupt on write.]
+  SUSPENDED:
+    _read:
+      Disabled: [0, Interrupt disabled.]
+      Enabled: [1, Interrupt enabled.]
+    _write:
+      Set: [1, Enable interrupt on write.]
+INTENCLR:
+  STOPPED:
+    _read:
+      Disabled: [0, Interrupt disabled.]
+      Enabled: [1, Interrupt enabled.]
+    _write:
+      Clear: [1, Disable interrupt on write.]
+  RXDREADY:
+    _read:
+      Disabled: [0, Interrupt disabled.]
+      Enabled: [1, Interrupt enabled.]
+    _write:
+      Clear: [1, Disable interrupt on write.]
+  TXDSENT:
+    _read:
+      Disabled: [0, Interrupt disabled.]
+      Enabled: [1, Interrupt enabled.]
+    _write:
+      Clear: [1, Disable interrupt on write.]
+  ERROR:
+    _read:
+      Disabled: [0, Interrupt disabled.]
+      Enabled: [1, Interrupt enabled.]
+    _write:
+      Clear: [1, Disable interrupt on write.]
+  BB:
+    _read:
+      Disabled: [0, Interrupt disabled.]
+      Enabled: [1, Interrupt enabled.]
+    _write:
+      Clear: [1, Disable interrupt on write.]
+  SUSPENDED:
+    _read:
+      Disabled: [0, Interrupt disabled.]
+      Enabled: [1, Interrupt enabled.]
+    _write:
+      Clear: [1, Disable interrupt on write.]
+ERRORSRC:
+  OVERRUN:
+    _read:
+      NotPresent: [0, Error not present.]
+      Present: [1, Error present.]
+    _write:
+      Clear: [1, Clear error on write.]
+  ANACK:
+    _read:
+      NotPresent: [0, Error not present.]
+      Present: [1, Error present.]
+    _write:
+      Clear: [1, Clear error on write.]
+  DNACK:
+    _read:
+      NotPresent: [0, Error not present.]
+      Present: [1, Error present.]
+    _write:
+      Clear: [1, Clear error on write.]
+ENABLE:
+  ENABLE:
+    Disabled: [0, Disabled.]
+    Enabled: [5, Enabled.]
+FREQUENCY:
+  FREQUENCY:
+    K100: [26738688, "100 kbps."]
+    K250: [67108864, "250 kbps."]
+    K400: [107479040, "400 kbps (actual rate 410.256 kbps)."]
+POWER:
+  POWER:
+    Disabled: [0, Module power disabled.]
+    Enabled: [1, Module power enabled.]

@@ -1,0 +1,149 @@
+# SPDX-License-Identifier: BSD-3-Clause
+# Made by tools/import_svd.py. Do not edit: corrections go into patches/.
+_add:
+  TASKS_START: {description: Start Timer., addressOffset: 0x0, access: write-only}
+  TASKS_STOP: {description: Stop Timer., addressOffset: 0x4, access: write-only}
+  TASKS_COUNT: {description: Increment Timer (In counter mode)., addressOffset: 0x8, access: write-only}
+  TASKS_CLEAR: {description: Clear timer., addressOffset: 0xc, access: write-only}
+  TASKS_SHUTDOWN: {description: Shutdown timer., addressOffset: 0x10, access: write-only}
+  TASKS_CAPTURE[%s]: {dim: 4, dimIncrement: 0x4, description: "Capture Timer value to CC[n] registers.", addressOffset: 0x40, access: write-only}
+  EVENTS_COMPARE[%s]: {dim: 4, dimIncrement: 0x4, description: "Compare event on CC[n] match.", addressOffset: 0x140}
+  SHORTS:
+    description: Shortcuts for Timer.
+    addressOffset: 0x200
+    fields:
+      COMPARE0_CLEAR: {description: "Shortcut between CC[0] event and the CLEAR task.", bitOffset: 0, bitWidth: 1}
+      COMPARE1_CLEAR: {description: "Shortcut between CC[1] event and the CLEAR task.", bitOffset: 1, bitWidth: 1}
+      COMPARE2_CLEAR: {description: "Shortcut between CC[2] event and the CLEAR task.", bitOffset: 2, bitWidth: 1}
+      COMPARE3_CLEAR: {description: "Shortcut between CC[3] event and the CLEAR task.", bitOffset: 3, bitWidth: 1}
+      COMPARE0_STOP: {description: "Shortcut between CC[0] event and the STOP task.", bitOffset: 8, bitWidth: 1}
+      COMPARE1_STOP: {description: "Shortcut between CC[1] event and the STOP task.", bitOffset: 9, bitWidth: 1}
+      COMPARE2_STOP: {description: "Shortcut between CC[2] event and the STOP task.", bitOffset: 10, bitWidth: 1}
+      COMPARE3_STOP: {description: "Shortcut between CC[3] event and the STOP task.", bitOffset: 11, bitWidth: 1}
+  INTENSET:
+    description: Interrupt enable set register.
+    addressOffset: 0x304
+    fields:
+      COMPARE0: {description: "Enable interrupt on COMPARE[0]", bitOffset: 16, bitWidth: 1}
+      COMPARE1: {description: "Enable interrupt on COMPARE[1]", bitOffset: 17, bitWidth: 1}
+      COMPARE2: {description: "Enable interrupt on COMPARE[2]", bitOffset: 18, bitWidth: 1}
+      COMPARE3: {description: "Enable interrupt on COMPARE[3]", bitOffset: 19, bitWidth: 1}
+  INTENCLR:
+    description: Interrupt enable clear register.
+    addressOffset: 0x308
+    fields:
+      COMPARE0: {description: "Disable interrupt on COMPARE[0]", bitOffset: 16, bitWidth: 1}
+      COMPARE1: {description: "Disable interrupt on COMPARE[1]", bitOffset: 17, bitWidth: 1}
+      COMPARE2: {description: "Disable interrupt on COMPARE[2]", bitOffset: 18, bitWidth: 1}
+      COMPARE3: {description: "Disable interrupt on COMPARE[3]", bitOffset: 19, bitWidth: 1}
+  MODE:
+    description: Timer Mode selection.
+    addressOffset: 0x504
+    fields:
+      MODE: {description: Select Normal or Counter mode., bitOffset: 0, bitWidth: 1}
+  BITMODE:
+    description: Sets timer behaviour.
+    addressOffset: 0x508
+    fields:
+      BITMODE: {description: Sets timer behaviour ro be like the implementation of a timer with width as indicated., bitOffset: 0, bitWidth: 2}
+  PRESCALER:
+    description: "4-bit prescaler to source clock frequency (max value 9). Source clock frequency is divided by 2^SCALE."
+    addressOffset: 0x510
+    resetValue: 0x4
+    fields:
+      PRESCALER: {description: Timer PRESCALER value. Max value is 9., bitOffset: 0, bitWidth: 4}
+  CC[%s]: {dim: 4, dimIncrement: 0x4, description: Capture/compare registers., addressOffset: 0x540}
+  POWER:
+    description: Peripheral power control.
+    addressOffset: 0xffc
+    fields:
+      POWER: {description: Peripheral power control., bitOffset: 0, bitWidth: 1}
+SHORTS:
+  COMPARE0_CLEAR:
+    Disabled: [0, Shortcut disabled.]
+    Enabled: [1, Shortcut enabled.]
+  COMPARE1_CLEAR:
+    Disabled: [0, Shortcut disabled.]
+    Enabled: [1, Shortcut enabled.]
+  COMPARE2_CLEAR:
+    Disabled: [0, Shortcut disabled.]
+    Enabled: [1, Shortcut enabled.]
+  COMPARE3_CLEAR:
+    Disabled: [0, Shortcut disabled.]
+    Enabled: [1, Shortcut enabled.]
+  COMPARE0_STOP:
+    Disabled: [0, Shortcut disabled.]
+    Enabled: [1, Shortcut enabled.]
+  COMPARE1_STOP:
+    Disabled: [0, Shortcut disabled.]
+    Enabled: [1, Shortcut enabled.]
+  COMPARE2_STOP:
+    Disabled: [0, Shortcut disabled.]
+    Enabled: [1, Shortcut enabled.]
+  COMPARE3_STOP:
+    Disabled: [0, Shortcut disabled.]
+    Enabled: [1, Shortcut enabled.]
+INTENSET:
+  COMPARE0:
+    _read:
+      Disabled: [0, Interrupt disabled.]
+      Enabled: [1, Interrupt enabled.]
+    _write:
+      Set: [1, Enable interrupt on write.]
+  COMPARE1:
+    _read:
+      Disabled: [0, Interrupt disabled.]
+      Enabled: [1, Interrupt enabled.]
+    _write:
+      Set: [1, Enable interrupt on write.]
+  COMPARE2:
+    _read:
+      Disabled: [0, Interrupt disabled.]
+      Enabled: [1, Interrupt enabled.]
+    _write:
+      Set: [1, Enable interrupt on write.]
+  COMPARE3:
+    _read:
+      Disabled: [0, Interrupt disabled.]
+      Enabled: [1, Interrupt enabled.]
+    _write:
+      Set: [1, Enable interrupt on write.]
+INTENCLR:
+  COMPARE0:
+    _read:
+      Disabled: [0, Interrupt disabled.]
+      Enabled: [1, Interrupt enabled.]
+    _write:
+      Clear: [1, Disable interrupt on write.]
+  COMPARE1:
+    _read:
+      Disabled: [0, Interrupt disabled.]
+      Enabled: [1, Interrupt enabled.]
+    _write:
+      Clear: [1, Disable interrupt on write.]
+  COMPARE2:
+    _read:
+      Disabled: [0, Interrupt disabled.]
+      Enabled: [1, Interrupt enabled.]
+    _write:
+      Clear: [1, Disable interrupt on write.]
+  COMPARE3:
+    _read:
+      Disabled: [0, Interrupt disabled.]
+      Enabled: [1, Interrupt enabled.]
+    _write:
+      Clear: [1, Disable interrupt on write.]
+MODE:
+  MODE:
+    Counter: [1, Timer in Counter mode.]
+    Timer: [0, Timer in Normal mode.]
+BITMODE:
+  BITMODE:
+    V16Bit: [0, "16-bit timer behaviour."]
+    V08Bit: [1, "8-bit timer behaviour."]
+    V24Bit: [2, "24-bit timer behaviour."]
+    V32Bit: [3, "32-bit timer behaviour."]
+POWER:
+  POWER:
+    Disabled: [0, Module power disabled.]
+    Enabled: [1, Module power enabled.]

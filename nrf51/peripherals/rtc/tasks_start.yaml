@@ -1,0 +1,254 @@
+# SPDX-License-Identifier: BSD-3-Clause
+# Made by tools/import_svd.py. Do not edit: corrections go into patches/.
+_add:
+  TASKS_START: {description: Start RTC Counter., addressOffset: 0x0, access: write-only}
+  TASKS_STOP: {description: Stop RTC Counter., addressOffset: 0x4, access: write-only}
+  TASKS_CLEAR: {description: Clear RTC Counter., addressOffset: 0x8, access: write-only}
+  TASKS_TRIGOVRFLW: {description: Set COUNTER to 0xFFFFFFF0., addressOffset: 0xc, access: write-only}
+  EVENTS_TICK: {description: Event on COUNTER increment., addressOffset: 0x100}
+  EVENTS_OVRFLW: {description: Event on COUNTER overflow., addressOffset: 0x104}
+  EVENTS_COMPARE[%s]: {dim: 4, dimIncrement: 0x4, description: "Compare event on CC[n] match.", addressOffset: 0x140}
+  INTENSET:
+    description: Interrupt enable set register.
+    addressOffset: 0x304
+    fields:
+      TICK: {description: Enable interrupt on TICK event., bitOffset: 0, bitWidth: 1}
+      OVRFLW: {description: Enable interrupt on OVRFLW event., bitOffset: 1, bitWidth: 1}
+      COMPARE0: {description: "Enable interrupt on COMPARE[0] event.", bitOffset: 16, bitWidth: 1}
+      COMPARE1: {description: "Enable interrupt on COMPARE[1] event.", bitOffset: 17, bitWidth: 1}
+      COMPARE2: {description: "Enable interrupt on COMPARE[2] event.", bitOffset: 18, bitWidth: 1}
+      COMPARE3: {description: "Enable interrupt on COMPARE[3] event.", bitOffset: 19, bitWidth: 1}
+  INTENCLR:
+    description: Interrupt enable clear register.
+    addressOffset: 0x308
+    fields:
+      TICK: {description: Disable interrupt on TICK event., bitOffset: 0, bitWidth: 1}
+      OVRFLW: {description: Disable interrupt on OVRFLW event., bitOffset: 1, bitWidth: 1}
+      COMPARE0: {description: "Disable interrupt on COMPARE[0] event.", bitOffset: 16, bitWidth: 1}
+      COMPARE1: {description: "Disable interrupt on COMPARE[1] event.", bitOffset: 17, bitWidth: 1}
+      COMPARE2: {description: "Disable interrupt on COMPARE[2] event.", bitOffset: 18, bitWidth: 1}
+      COMPARE3: {description: "Disable interrupt on COMPARE[3] event.", bitOffset: 19, bitWidth: 1}
+  EVTEN:
+    description: Configures event enable routing to PPI for each RTC event.
+    addressOffset: 0x340
+    fields:
+      TICK: {description: TICK event enable., bitOffset: 0, bitWidth: 1}
+      OVRFLW: {description: OVRFLW event enable., bitOffset: 1, bitWidth: 1}
+      COMPARE0: {description: "COMPARE[0] event enable.", bitOffset: 16, bitWidth: 1}
+      COMPARE1: {description: "COMPARE[1] event enable.", bitOffset: 17, bitWidth: 1}
+      COMPARE2: {description: "COMPARE[2] event enable.", bitOffset: 18, bitWidth: 1}
+      COMPARE3: {description: "COMPARE[3] event enable.", bitOffset: 19, bitWidth: 1}
+  EVTENSET:
+    description: Enable events routing to PPI. The reading of this register gives the value of EVTEN.
+    addressOffset: 0x344
+    fields:
+      TICK: {description: Enable routing to PPI of TICK event., bitOffset: 0, bitWidth: 1}
+      OVRFLW: {description: Enable routing to PPI of OVRFLW event., bitOffset: 1, bitWidth: 1}
+      COMPARE0: {description: "Enable routing to PPI of COMPARE[0] event.", bitOffset: 16, bitWidth: 1}
+      COMPARE1: {description: "Enable routing to PPI of COMPARE[1] event.", bitOffset: 17, bitWidth: 1}
+      COMPARE2: {description: "Enable routing to PPI of COMPARE[2] event.", bitOffset: 18, bitWidth: 1}
+      COMPARE3: {description: "Enable routing to PPI of COMPARE[3] event.", bitOffset: 19, bitWidth: 1}
+  EVTENCLR:
+    description: Disable events routing to PPI. The reading of this register gives the value of EVTEN.
+    addressOffset: 0x348
+    fields:
+      TICK: {description: Disable routing to PPI of TICK event., bitOffset: 0, bitWidth: 1}
+      OVRFLW: {description: Disable routing to PPI of OVRFLW event., bitOffset: 1, bitWidth: 1}
+      COMPARE0: {description: "Disable routing to PPI of COMPARE[0] event.", bitOffset: 16, bitWidth: 1}
+      COMPARE1: {description: "Disable routing to PPI of COMPARE[1] event.", bitOffset: 17, bitWidth: 1}
+      COMPARE2: {description: "Disable routing to PPI of COMPARE[2] event.", bitOffset: 18, bitWidth: 1}
+      COMPARE3: {description: "Disable routing to PPI of COMPARE[3] event.", bitOffset: 19, bitWidth: 1}
+  COUNTER:
+    description: Current COUNTER value.
+    addressOffset: 0x504
+    access: read-only
+    fields:
+      COUNTER: {description: Counter value., bitOffset: 0, bitWidth: 24}
+  PRESCALER:
+    description: "12-bit prescaler for COUNTER frequency (32768/(PRESCALER+1)). Must be written when RTC is STOPed."
+    addressOffset: 0x508
+    fields:
+      PRESCALER: {description: RTC PRESCALER value., bitOffset: 0, bitWidth: 12}
+  CC[%s]:
+    dim: 4
+    dimIncrement: 0x4
+    description: Capture/compare registers.
+    addressOffset: 0x540
+    fields:
+      COMPARE: {description: Compare value., bitOffset: 0, bitWidth: 24}
+  POWER:
+    description: Peripheral power control.
+    addressOffset: 0xffc
+    fields:
+      POWER: {description: Peripheral power control., bitOffset: 0, bitWidth: 1}
+INTENSET:
+  TICK:
+    _read:
+      Disabled: [0, Interrupt disabled.]
+      Enabled: [1, Interrupt enabled.]
+    _write:
+      Set: [1, Enable interrupt on write.]
+  OVRFLW:
+    _read:
+      Disabled: [0, Interrupt disabled.]
+      Enabled: [1, Interrupt enabled.]
+    _write:
+      Set: [1, Enable interrupt on write.]
+  COMPARE0:
+    _read:
+      Disabled: [0, Interrupt disabled.]
+      Enabled: [1, Interrupt enabled.]
+    _write:
+      Set: [1, Enable interrupt on write.]
+  COMPARE1:
+    _read:
+      Disabled: [0, Interrupt disabled.]
+      Enabled: [1, Interrupt enabled.]
+    _write:
+      Set: [1, Enable interrupt on write.]
+  COMPARE2:
+    _read:
+      Disabled: [0, Interrupt disabled.]
+      Enabled: [1, Interrupt enabled.]
+    _write:
+      Set: [1, Enable interrupt on write.]
+  COMPARE3:
+    _read:
+      Disabled: [0, Interrupt disabled.]
+      Enabled: [1, Interrupt enabled.]
+    _write:
+      Set: [1, Enable interrupt on write.]
+INTENCLR:
+  TICK:
+    _read:
+      Disabled: [0, Interrupt disabled.]
+      Enabled: [1, Interrupt enabled.]
+    _write:
+      Clear: [1, Disable interrupt on write.]
+  OVRFLW:
+    _read:
+      Disabled: [0, Interrupt disabled.]
+      Enabled: [1, Interrupt enabled.]
+    _write:
+      Clear: [1, Disable interrupt on write.]
+  COMPARE0:
+    _read:
+      Disabled: [0, Interrupt disabled.]
+      Enabled: [1, Interrupt enabled.]
+    _write:
+      Clear: [1, Disable interrupt on write.]
+  COMPARE1:
+    _read:
+      Disabled: [0, Interrupt disabled.]
+      Enabled: [1, Interrupt enabled.]
+    _write:
+      Clear: [1, Disable interrupt on write.]
+  COMPARE2:
+    _read:
+      Disabled: [0, Interrupt disabled.]
+      Enabled: [1, Interrupt enabled.]
+    _write:
+      Clear: [1, Disable interrupt on write.]
+  COMPARE3:
+    _read:
+      Disabled: [0, Interrupt disabled.]
+      Enabled: [1, Interrupt enabled.]
+    _write:
+      Clear: [1, Disable interrupt on write.]
+EVTEN:
+  TICK:
+    Disabled: [0, Event disabled.]
+    Enabled: [1, Event enabled.]
+  OVRFLW:
+    Disabled: [0, Event disabled.]
+    Enabled: [1, Event enabled.]
+  COMPARE0:
+    Disabled: [0, Event disabled.]
+    Enabled: [1, Event enabled.]
+  COMPARE1:
+    Disabled: [0, Event disabled.]
+    Enabled: [1, Event enabled.]
+  COMPARE2:
+    Disabled: [0, Event disabled.]
+    Enabled: [1, Event enabled.]
+  COMPARE3:
+    Disabled: [0, Event disabled.]
+    Enabled: [1, Event enabled.]
+EVTENSET:
+  TICK:
+    _read:
+      Disabled: [0, Event disabled.]
+      Enabled: [1, Event enabled.]
+    _write:
+      Set: [1, Enable event on write.]
+  OVRFLW:
+    _read:
+      Disabled: [0, Event disabled.]
+      Enabled: [1, Event enabled.]
+    _write:
+      Set: [1, Enable event on write.]
+  COMPARE0:
+    _read:
+      Disabled: [0, Event disabled.]
+      Enabled: [1, Event enabled.]
+    _write:
+      Set: [1, Enable event on write.]
+  COMPARE1:
+    _read:
+      Disabled: [0, Event disabled.]
+      Enabled: [1, Event enabled.]
+    _write:
+      Set: [1, Enable event on write.]
+  COMPARE2:
+    _read:
+      Disabled: [0, Event disabled.]
+      Enabled: [1, Event enabled.]
+    _write:
+      Set: [1, Enable event on write.]
+  COMPARE3:
+    _read:
+      Disabled: [0, Event disabled.]
+      Enabled: [1, Event enabled.]
+    _write:
+      Set: [1, Enable event on write.]
+EVTENCLR:
+  TICK:
+    _read:
+      Disabled: [0, Event disabled.]
+      Enabled: [1, Event enabled.]
+    _write:
+      Clear: [1, Disable event on write.]
+  OVRFLW:
+    _read:
+      Disabled: [0, Event disabled.]
+      Enabled: [1, Event enabled.]
+    _write:
+      Clear: [1, Disable event on write.]
+  COMPARE0:
+    _read:
+      Disabled: [0, Event disabled.]
+      Enabled: [1, Event enabled.]
+    _write:
+      Clear: [1, Disable event on write.]
+  COMPARE1:
+    _read:
+      Disabled: [0, Event disabled.]
+      Enabled: [1, Event enabled.]
+    _write:
+      Clear: [1, Disable event on write.]
+  COMPARE2:
+    _read:
+      Disabled: [0, Event disabled.]
+      Enabled: [1, Event enabled.]
+    _write:
+      Clear: [1, Disable event on write.]
+  COMPARE3:
+    _read:
+      Disabled: [0, Event disabled.]
+      Enabled: [1, Event enabled.]
+    _write:
+      Clear: [1, Disable event on write.]
+POWER:
+  POWER:
+    Disabled: [0, Module power disabled.]
+    Enabled: [1, Module power enabled.]

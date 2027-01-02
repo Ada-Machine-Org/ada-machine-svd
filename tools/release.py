@@ -56,6 +56,7 @@ REPOSITORY = 'https://github.com/Ada-Machine-Org/ada-machine-svd'
 #  Family -> what the crate is for (at most 72 characters with the text around it), licence and its file
 FAMILIES = {'avr': ('ATmega and ATtiny', 'Apache-2.0', 'LICENSE'),
             'cortexm': ('Cortex-M0+, M4, M7 and M33', 'Apache-2.0', 'LICENSE'),
+            'nrf51': ('the nRF51 series', 'BSD-3-Clause', 'nrf51/LICENSE'),
             'nrf52': ('nRF52832, nRF52833 and nRF52840', 'BSD-3-Clause', 'nrf52/LICENSE'),
             'nxp': ('the chips of Teensy LC, 3 and 4', 'BSD-3-Clause', 'nxp/LICENSE'),
             'esp': ('ESP8266, ESP32, ESP32-S3 and ESP32-C3', 'Apache-2.0', 'LICENSE'),

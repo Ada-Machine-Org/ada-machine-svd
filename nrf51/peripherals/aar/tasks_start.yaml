@@ -1,0 +1,93 @@
+# SPDX-License-Identifier: BSD-3-Clause
+# Made by tools/import_svd.py. Do not edit: corrections go into patches/.
+_add:
+  TASKS_START: {description: Start resolving addresses based on IRKs specified in the IRK data structure., addressOffset: 0x0, access: write-only}
+  TASKS_STOP: {description: Stop resolving addresses., addressOffset: 0x8, access: write-only}
+  EVENTS_END: {description: Address resolution procedure completed., addressOffset: 0x100}
+  EVENTS_RESOLVED: {description: Address resolved., addressOffset: 0x104}
+  EVENTS_NOTRESOLVED: {description: Address not resolved., addressOffset: 0x108}
+  INTENSET:
+    description: Interrupt enable set register.
+    addressOffset: 0x304
+    fields:
+      END: {description: Enable interrupt on END event., bitOffset: 0, bitWidth: 1}
+      RESOLVED: {description: Enable interrupt on RESOLVED event., bitOffset: 1, bitWidth: 1}
+      NOTRESOLVED: {description: Enable interrupt on NOTRESOLVED event., bitOffset: 2, bitWidth: 1}
+  INTENCLR:
+    description: Interrupt enable clear register.
+    addressOffset: 0x308
+    fields:
+      END: {description: Disable interrupt on ENDKSGEN event., bitOffset: 0, bitWidth: 1}
+      RESOLVED: {description: Disable interrupt on RESOLVED event., bitOffset: 1, bitWidth: 1}
+      NOTRESOLVED: {description: Disable interrupt on NOTRESOLVED event., bitOffset: 2, bitWidth: 1}
+  STATUS:
+    description: Resolution status.
+    addressOffset: 0x400
+    access: read-only
+    fields:
+      STATUS: {description: The IRK used last time an address was resolved., bitOffset: 0, bitWidth: 4}
+  ENABLE:
+    description: Enable AAR.
+    addressOffset: 0x500
+    fields:
+      ENABLE: {description: Enable AAR., bitOffset: 0, bitWidth: 2}
+  NIRK:
+    description: Number of Identity root Keys in the IRK data structure.
+    addressOffset: 0x504
+    resetValue: 0x1
+    fields:
+      NIRK: {description: Number of Identity root Keys in the IRK data structure., bitOffset: 0, bitWidth: 5}
+  IRKPTR: {description: Pointer to the IRK data structure., addressOffset: 0x508}
+  ADDRPTR: {description: Pointer to the resolvable address (6 bytes)., addressOffset: 0x510}
+  SCRATCHPTR: {description: Pointer to a scratch data area used for temporary storage during resolution. A minimum of 3 bytes must be reserved., addressOffset: 0x514}
+  POWER:
+    description: Peripheral power control.
+    addressOffset: 0xffc
+    fields:
+      POWER: {description: Peripheral power control., bitOffset: 0, bitWidth: 1}
+INTENSET:
+  END:
+    _read:
+      Disabled: [0, Interrupt disabled.]
+      Enabled: [1, Interrupt enabled.]
+    _write:
+      Set: [1, Enable interrupt on write.]
+  RESOLVED:
+    _read:
+      Disabled: [0, Interrupt disabled.]
+      Enabled: [1, Interrupt enabled.]
+    _write:
+      Set: [1, Enable interrupt on write.]
+  NOTRESOLVED:
+    _read:
+      Disabled: [0, Interrupt disabled.]
+      Enabled: [1, Interrupt enabled.]
+    _write:
+      Set: [1, Enable interrupt on write.]
+INTENCLR:
+  END:
+    _read:
+      Disabled: [0, Interrupt disabled.]
+      Enabled: [1, Interrupt enabled.]
+    _write:
+      Clear: [1, Disable interrupt on write.]
+  RESOLVED:
+    _read:
+      Disabled: [0, Interrupt disabled.]
+      Enabled: [1, Interrupt enabled.]
+    _write:
+      Clear: [1, Disable interrupt on write.]
+  NOTRESOLVED:
+    _read:
+      Disabled: [0, Interrupt disabled.]
+      Enabled: [1, Interrupt enabled.]
+    _write:
+      Clear: [1, Disable interrupt on write.]
+ENABLE:
+  ENABLE:
+    Disabled: [0, Disabled AAR.]
+    Enabled: [3, Enable AAR.]
+POWER:
+  POWER:
+    Disabled: [0, Module power disabled.]
+    Enabled: [1, Module power enabled.]

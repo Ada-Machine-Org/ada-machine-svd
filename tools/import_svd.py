@@ -20,10 +20,10 @@ fragments:
   Registers of the same kind share it in the fragments anyway.
 - Text has no line breaks.
 - A register whose access is not given is read-write.
-- The size and access that a peripheral or a cluster has for its registers are at the registers, and what
-  reading or writing a register does is at its fields.
+- The size, access and reset value that a peripheral or a cluster has for its registers are at the registers, and
+  what reading or writing a register does is at its fields. A derived peripheral must have the same ones.
 - lsb and msb of a field are bitOffset and bitWidth.
-- What is only for the header files, or for a debugger, is left out (UNUSED).
+- What is only for the header files, or for a debugger, is left out (UNUSED). So is the version of a peripheral.
 - The name of a value begins with a letter: V8K for 8K.
 - A value with bits that don't matter, as #1xx, is the lowest number that it stands for. It is left out if another
   value of the field has that one: #0x and #x0.
@@ -38,7 +38,7 @@ fragments:
 - From the packs of Microchip: modifiedWriteValues of a register is at its fields, and if it
   has none, at one for the whole register. A reset value that the register has anyway is left out.
   So is useEnumeratedValues, which only some packs have, and there for every field whose
-  values have names, and what svdtools has no place for: version, prependToName, headerStructName
+  values have names, and what svdtools has no place for: prependToName, headerStructName
   and alternateCluster. Clusters that begin at the same address are always views of it.
   The name of a field has no _ at its end, and a value is PSZ_8 if its name was 8, for PSZ: so
   the newer ones of the packs have it.
@@ -66,6 +66,7 @@ import svd
 import vendor
 
 
+FOR_REGISTERS = 'size', 'access', 'resetValue'
 UNUSED = ('alternatePeripheral', 'dataType', 'headerDefinitionsPrefix', 'headerStructName', 'headerSystemFilename',
           'prependToName')
 
@@ -148,18 +149,26 @@ def convert(root):
             low, high = (int(f.findtext(t), 0) for t in ('lsb', 'msb'))
             f.find('lsb').text, f.find('msb').text = str(low), str(high - low + 1)
             f.find('lsb').tag, f.find('msb').tag = 'bitOffset', 'bitWidth'
+    pers = {p.findtext('name'): p for p in root.iter('peripheral')}
+    for p in pers.values():
+        if p.get('derivedFrom') and p.find('registers') is None:
+            for x in [x for x in p if x.tag in FOR_REGISTERS]:
+                if x.text == pers[p.get('derivedFrom')].findtext(x.tag):        # Else the import fails
+                    p.remove(x)
     #  From the inside to the outside: the nearest one counts
     for x in root.iter('cluster'):
-        inherit(x, ('size', 'access'), 'register')
+        inherit(x, FOR_REGISTERS, 'register')
     for x in root.iter('peripheral'):
-        inherit(x, ('size', 'access'), 'registers//register')
+        inherit(x, FOR_REGISTERS, 'registers//register')
     for x in root.iter('register'):
         inherit(x, fragments.ACTIONS, 'fields/field')
     if root.find('access') is None:
         root.insert(list(root).index(root.find('peripherals')), fragments.ET.Element('access'))
         root.find('access').text = 'read-write'
-    groups, pers = {}, {p.findtext('name'): p for p in root.iter('peripheral')}
+    groups = {}
     for p in pers.values():
+        if p.find('version') is not None:
+            p.remove(p.find('version'))
         block, other = p.find('addressBlock'), pers.get(p.get('derivedFrom'))
         if None not in (block, other) and fragments.plain(block) == fragments.plain(other.find('addressBlock')):
             p.remove(block)
@@ -268,7 +277,6 @@ def microchip(root):
     for x in list(root.iter()):
         for c in list(x):
             if c.tag in ('prependToName', 'headerStructName', 'alternateCluster') or \
-                    c.tag == 'version' and x.tag == 'peripheral' or \
                     c.tag == 'description' and not c.text and x.tag != 'cluster' or \
                     c.tag == 'writeConstraint' and c.find('useEnumeratedValues') is not None or \
                     c.tag == 'resetValue' and x.tag == 'register' and \

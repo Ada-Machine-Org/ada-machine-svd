@@ -59,12 +59,14 @@ jobs:
         run: python3 tools/check_cmsis_core.py build/svd
       - name: Compare with the headers of Nordic
         run: |
-          url=$(jq -r '.nrfx.url' nrf52/sources.json)
-          commit=$(jq -r '.nrfx.commit' nrf52/sources.json)
-          git init -q nrfx && cd nrfx
-          git sparse-checkout set bsp/stable/mdk/nrf52
-          git fetch -q --depth 1 --filter=blob:none "$url" "$commit" && git checkout -q FETCH_HEAD
-          cd .. && python3 tools/check_nrfx.py nrfx build/svd
+          for family in nrf51 nrf52; do
+              url=$(jq -r '.nrfx.url' $family/sources.json)
+              commit=$(jq -r '.nrfx.commit' $family/sources.json)
+              git init -q nrfx-$family && cd nrfx-$family
+              git sparse-checkout set mdk bsp/stable/mdk/nrf52
+              git fetch -q --depth 1 --filter=blob:none "$url" "$commit" && git checkout -q FETCH_HEAD
+              cd .. && python3 tools/check_nrfx.py $family nrfx-$family build/svd
+          done
       - name: Compare with the headers of Microchip
         run: python3 tools/check_sam_headers.py build/svd
       - name: Compare with the headers of NXP
@@ -98,4 +100,4 @@ jobs:
           key: packs-${{ hashFiles('*/sources.json') }}
       - uses: ./.github/actions/tools
       - run: python3 tools/import_avr.py --check
-      - run: python3 tools/import_svd.py --check cortexm esp nrf52 nxp rp samd stm32
+      - run: python3 tools/import_svd.py --check cortexm esp nrf51 nrf52 nxp rp samd stm32

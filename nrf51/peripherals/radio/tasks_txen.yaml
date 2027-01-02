@@ -1,0 +1,503 @@
+# SPDX-License-Identifier: BSD-3-Clause
+# Made by tools/import_svd.py. Do not edit: corrections go into patches/.
+_add:
+  TASKS_TXEN: {description: Enable radio in TX mode., addressOffset: 0x0, access: write-only}
+  TASKS_RXEN: {description: Enable radio in RX mode., addressOffset: 0x4, access: write-only}
+  TASKS_START: {description: Start radio., addressOffset: 0x8, access: write-only}
+  TASKS_STOP: {description: Stop radio., addressOffset: 0xc, access: write-only}
+  TASKS_DISABLE: {description: Disable radio., addressOffset: 0x10, access: write-only}
+  TASKS_RSSISTART: {description: Start the RSSI and take one sample of the receive signal strength., addressOffset: 0x14, access: write-only}
+  TASKS_RSSISTOP: {description: Stop the RSSI measurement., addressOffset: 0x18, access: write-only}
+  TASKS_BCSTART: {description: Start the bit counter., addressOffset: 0x1c, access: write-only}
+  TASKS_BCSTOP: {description: Stop the bit counter., addressOffset: 0x20, access: write-only}
+  EVENTS_READY: {description: Ready event., addressOffset: 0x100}
+  EVENTS_ADDRESS: {description: Address event., addressOffset: 0x104}
+  EVENTS_PAYLOAD: {description: Payload event., addressOffset: 0x108}
+  EVENTS_END: {description: End event., addressOffset: 0x10c}
+  EVENTS_DISABLED: {description: Disable event., addressOffset: 0x110}
+  EVENTS_DEVMATCH: {description: A device address match occurred on the last received packet., addressOffset: 0x114}
+  EVENTS_DEVMISS: {description: No device address match occurred on the last received packet., addressOffset: 0x118}
+  EVENTS_RSSIEND: {description: Sampling of the receive signal strength complete. A new RSSI sample is ready for readout at the RSSISAMPLE register., addressOffset: 0x11c}
+  EVENTS_BCMATCH: {description: Bit counter reached bit count value specified in BCC register., addressOffset: 0x128}
+  SHORTS:
+    description: Shortcuts for the radio.
+    addressOffset: 0x200
+    fields:
+      READY_START: {description: Shortcut between READY event and START task., bitOffset: 0, bitWidth: 1}
+      END_DISABLE: {description: Shortcut between END event and DISABLE task., bitOffset: 1, bitWidth: 1}
+      DISABLED_TXEN: {description: Shortcut between DISABLED event and TXEN task., bitOffset: 2, bitWidth: 1}
+      DISABLED_RXEN: {description: Shortcut between DISABLED event and RXEN task., bitOffset: 3, bitWidth: 1}
+      ADDRESS_RSSISTART: {description: Shortcut between ADDRESS event and RSSISTART task., bitOffset: 4, bitWidth: 1}
+      END_START: {description: Shortcut between END event and START task., bitOffset: 5, bitWidth: 1}
+      ADDRESS_BCSTART: {description: Shortcut between ADDRESS event and BCSTART task., bitOffset: 6, bitWidth: 1}
+      DISABLED_RSSISTOP: {description: Shortcut between DISABLED event and RSSISTOP task., bitOffset: 8, bitWidth: 1}
+  INTENSET:
+    description: Interrupt enable set register.
+    addressOffset: 0x304
+    fields:
+      READY: {description: Enable interrupt on READY event., bitOffset: 0, bitWidth: 1}
+      ADDRESS: {description: Enable interrupt on ADDRESS event., bitOffset: 1, bitWidth: 1}
+      PAYLOAD: {description: Enable interrupt on PAYLOAD event., bitOffset: 2, bitWidth: 1}
+      END: {description: Enable interrupt on END event., bitOffset: 3, bitWidth: 1}
+      DISABLED: {description: Enable interrupt on DISABLED event., bitOffset: 4, bitWidth: 1}
+      DEVMATCH: {description: Enable interrupt on DEVMATCH event., bitOffset: 5, bitWidth: 1}
+      DEVMISS: {description: Enable interrupt on DEVMISS event., bitOffset: 6, bitWidth: 1}
+      RSSIEND: {description: Enable interrupt on RSSIEND event., bitOffset: 7, bitWidth: 1}
+      BCMATCH: {description: Enable interrupt on BCMATCH event., bitOffset: 10, bitWidth: 1}
+  INTENCLR:
+    description: Interrupt enable clear register.
+    addressOffset: 0x308
+    fields:
+      READY: {description: Disable interrupt on READY event., bitOffset: 0, bitWidth: 1}
+      ADDRESS: {description: Disable interrupt on ADDRESS event., bitOffset: 1, bitWidth: 1}
+      PAYLOAD: {description: Disable interrupt on PAYLOAD event., bitOffset: 2, bitWidth: 1}
+      END: {description: Disable interrupt on END event., bitOffset: 3, bitWidth: 1}
+      DISABLED: {description: Disable interrupt on DISABLED event., bitOffset: 4, bitWidth: 1}
+      DEVMATCH: {description: Disable interrupt on DEVMATCH event., bitOffset: 5, bitWidth: 1}
+      DEVMISS: {description: Disable interrupt on DEVMISS event., bitOffset: 6, bitWidth: 1}
+      RSSIEND: {description: Disable interrupt on RSSIEND event., bitOffset: 7, bitWidth: 1}
+      BCMATCH: {description: Disable interrupt on BCMATCH event., bitOffset: 10, bitWidth: 1}
+  CRCSTATUS:
+    description: CRC status of received packet.
+    addressOffset: 0x400
+    access: read-only
+    fields:
+      CRCSTATUS: {description: CRC status of received packet., bitOffset: 0, bitWidth: 1}
+  RXMATCH:
+    description: Received address.
+    addressOffset: 0x408
+    access: read-only
+    fields:
+      RXMATCH: {description: Logical address in which previous packet was received., bitOffset: 0, bitWidth: 3}
+  RXCRC:
+    description: Received CRC.
+    addressOffset: 0x40c
+    access: read-only
+    fields:
+      RXCRC: {description: CRC field of previously received packet., bitOffset: 0, bitWidth: 24}
+  DAI:
+    description: Device address match index.
+    addressOffset: 0x410
+    access: read-only
+    fields:
+      DAI: {description: "Index (n) of device address (see DAB[n] and DAP[n]) that obtained an address match.", bitOffset: 0, bitWidth: 3}
+  PACKETPTR: {description: "Packet pointer. Decision point: START task.", addressOffset: 0x504}
+  FREQUENCY:
+    description: Frequency.
+    addressOffset: 0x508
+    resetValue: 0x2
+    fields:
+      FREQUENCY: {description: "Radio channel frequency offset in MHz: RF Frequency = 2400 + FREQUENCY (MHz). Decision point: TXEN or RXEN task.", bitOffset: 0, bitWidth: 7}
+  TXPOWER:
+    description: Output power.
+    addressOffset: 0x50c
+    fields:
+      TXPOWER: {description: "Radio output power. Decision point: TXEN task.", bitOffset: 0, bitWidth: 8}
+  MODE:
+    description: Data rate and modulation.
+    addressOffset: 0x510
+    fields:
+      MODE: {description: "Radio data rate and modulation setting. Decision point: TXEN or RXEN task.", bitOffset: 0, bitWidth: 2}
+  PCNF0:
+    description: Packet configuration 0.
+    addressOffset: 0x514
+    fields:
+      LFLEN: {description: "Length of length field in number of bits. Decision point: START task.", bitOffset: 0, bitWidth: 4}
+      S0LEN: {description: "Length of S0 field in number of bytes. Decision point: START task.", bitOffset: 8, bitWidth: 1}
+      S1LEN: {description: "Length of S1 field in number of bits. Decision point: START task.", bitOffset: 16, bitWidth: 4}
+  PCNF1:
+    description: Packet configuration 1.
+    addressOffset: 0x518
+    fields:
+      MAXLEN: {description: Maximum length of packet payload in number of bytes., bitOffset: 0, bitWidth: 8}
+      STATLEN: {description: "Static length in number of bytes. Decision point: START task.", bitOffset: 8, bitWidth: 8}
+      BALEN: {description: "Base address length in number of bytes. Decision point: START task.", bitOffset: 16, bitWidth: 3}
+      ENDIAN: {description: "On air endianness of packet length field. Decision point: START task.", bitOffset: 24, bitWidth: 1}
+      WHITEEN: {description: Packet whitening enable., bitOffset: 25, bitWidth: 1}
+  BASE0: {description: "Radio base address 0. Decision point: START task.", addressOffset: 0x51c}
+  BASE1: {description: "Radio base address 1. Decision point: START task.", addressOffset: 0x520}
+  PREFIX0:
+    description: Prefixes bytes for logical addresses 0 to 3.
+    addressOffset: 0x524
+    fields:
+      AP0: {description: "Address prefix 0. Decision point: START task.", bitOffset: 0, bitWidth: 8}
+      AP1: {description: "Address prefix 1. Decision point: START task.", bitOffset: 8, bitWidth: 8}
+      AP2: {description: "Address prefix 2. Decision point: START task.", bitOffset: 16, bitWidth: 8}
+      AP3: {description: "Address prefix 3. Decision point: START task.", bitOffset: 24, bitWidth: 8}
+  PREFIX1:
+    description: Prefixes bytes for logical addresses 4 to 7.
+    addressOffset: 0x528
+    fields:
+      AP4: {description: "Address prefix 4. Decision point: START task.", bitOffset: 0, bitWidth: 8}
+      AP5: {description: "Address prefix 5. Decision point: START task.", bitOffset: 8, bitWidth: 8}
+      AP6: {description: "Address prefix 6. Decision point: START task.", bitOffset: 16, bitWidth: 8}
+      AP7: {description: "Address prefix 7. Decision point: START task.", bitOffset: 24, bitWidth: 8}
+  TXADDRESS:
+    description: Transmit address select.
+    addressOffset: 0x52c
+    fields:
+      TXADDRESS: {description: "Logical address to be used when transmitting a packet. Decision point: START task.", bitOffset: 0, bitWidth: 3}
+  RXADDRESSES:
+    description: Receive address select.
+    addressOffset: 0x530
+    fields:
+      ADDR0: {description: "Enable reception on logical address 0. Decision point: START task.", bitOffset: 0, bitWidth: 1}
+      ADDR1: {description: "Enable reception on logical address 1. Decision point: START task.", bitOffset: 1, bitWidth: 1}
+      ADDR2: {description: "Enable reception on logical address 2. Decision point: START task.", bitOffset: 2, bitWidth: 1}
+      ADDR3: {description: "Enable reception on logical address 3. Decision point: START task.", bitOffset: 3, bitWidth: 1}
+      ADDR4: {description: "Enable reception on logical address 4. Decision point: START task.", bitOffset: 4, bitWidth: 1}
+      ADDR5: {description: "Enable reception on logical address 5. Decision point: START task.", bitOffset: 5, bitWidth: 1}
+      ADDR6: {description: "Enable reception on logical address 6. Decision point: START task.", bitOffset: 6, bitWidth: 1}
+      ADDR7: {description: "Enable reception on logical address 7. Decision point: START task.", bitOffset: 7, bitWidth: 1}
+  CRCCNF:
+    description: CRC configuration.
+    addressOffset: 0x534
+    fields:
+      LEN: {description: "CRC length. Decision point: START task.", bitOffset: 0, bitWidth: 2}
+      SKIPADDR: {description: "Leave packet address field out of the CRC calculation. Decision point: START task.", bitOffset: 8, bitWidth: 1}
+  CRCPOLY:
+    description: CRC polynomial.
+    addressOffset: 0x538
+    fields:
+      CRCPOLY: {description: "CRC polynomial. Decision point: START task.", bitOffset: 0, bitWidth: 24}
+  CRCINIT:
+    description: CRC initial value.
+    addressOffset: 0x53c
+    fields:
+      CRCINIT: {description: "Initial value for CRC calculation. Decision point: START task.", bitOffset: 0, bitWidth: 24}
+  TEST:
+    description: Test features enable register.
+    addressOffset: 0x540
+    fields:
+      CONSTCARRIER: {description: "Constant carrier. Decision point: TXEN task.", bitOffset: 0, bitWidth: 1}
+      PLLLOCK: {description: "PLL lock. Decision point: TXEN or RXEN task.", bitOffset: 1, bitWidth: 1}
+  TIFS:
+    description: Inter Frame Spacing in microseconds.
+    addressOffset: 0x544
+    fields:
+      TIFS: {description: "Inter frame spacing in microseconds. Decision point: START rask", bitOffset: 0, bitWidth: 8}
+  RSSISAMPLE:
+    description: RSSI sample.
+    addressOffset: 0x548
+    access: read-only
+    fields:
+      RSSISAMPLE: {description: "RSSI sample result. The result is read as a positive value so that ReceivedSignalStrength = -RSSISAMPLE dBm", bitOffset: 0, bitWidth: 7}
+  STATE:
+    description: Current radio state.
+    addressOffset: 0x550
+    access: read-only
+    fields:
+      STATE: {description: Current radio state., bitOffset: 0, bitWidth: 4}
+  DATAWHITEIV:
+    description: Data whitening initial value.
+    addressOffset: 0x554
+    resetValue: 0x40
+    fields:
+      DATAWHITEIV: {description: "Data whitening initial value. Bit 0 corresponds to Position 0 of the LSFR, Bit 1 to position 5... Decision point: TXEN or RXEN task.", bitOffset: 0, bitWidth: 7}
+  BCC: {description: Bit counter compare., addressOffset: 0x560}
+  DAB[%s]: {dim: 8, dimIncrement: 0x4, description: Device address base segment., addressOffset: 0x600}
+  DAP[%s]:
+    dim: 8
+    dimIncrement: 0x4
+    description: Device address prefix.
+    addressOffset: 0x620
+    fields:
+      DAP: {description: Device address prefix., bitOffset: 0, bitWidth: 16}
+  DACNF:
+    description: Device address match configuration.
+    addressOffset: 0x640
+    fields:
+      ENA0: {description: Enable or disable device address matching using device address 0., bitOffset: 0, bitWidth: 1}
+      ENA1: {description: Enable or disable device address matching using device address 1., bitOffset: 1, bitWidth: 1}
+      ENA2: {description: Enable or disable device address matching using device address 2., bitOffset: 2, bitWidth: 1}
+      ENA3: {description: Enable or disable device address matching using device address 3., bitOffset: 3, bitWidth: 1}
+      ENA4: {description: Enable or disable device address matching using device address 4., bitOffset: 4, bitWidth: 1}
+      ENA5: {description: Enable or disable device address matching using device address 5., bitOffset: 5, bitWidth: 1}
+      ENA6: {description: Enable or disable device address matching using device address 6., bitOffset: 6, bitWidth: 1}
+      ENA7: {description: Enable or disable device address matching using device address 7., bitOffset: 7, bitWidth: 1}
+      TXADD0: {description: TxAdd for device address 0., bitOffset: 8, bitWidth: 1}
+      TXADD1: {description: TxAdd for device address 1., bitOffset: 9, bitWidth: 1}
+      TXADD2: {description: TxAdd for device address 2., bitOffset: 10, bitWidth: 1}
+      TXADD3: {description: TxAdd for device address 3., bitOffset: 11, bitWidth: 1}
+      TXADD4: {description: TxAdd for device address 4., bitOffset: 12, bitWidth: 1}
+      TXADD5: {description: TxAdd for device address 5., bitOffset: 13, bitWidth: 1}
+      TXADD6: {description: TxAdd for device address 6., bitOffset: 14, bitWidth: 1}
+      TXADD7: {description: TxAdd for device address 7., bitOffset: 15, bitWidth: 1}
+  OVERRIDE0:
+    description: Trim value override register 0.
+    addressOffset: 0x724
+    fields:
+      OVERRIDE0: {description: Trim value override 0., bitOffset: 0, bitWidth: 32}
+  OVERRIDE1:
+    description: Trim value override register 1.
+    addressOffset: 0x728
+    fields:
+      OVERRIDE1: {description: Trim value override 1., bitOffset: 0, bitWidth: 32}
+  OVERRIDE2:
+    description: Trim value override register 2.
+    addressOffset: 0x72c
+    fields:
+      OVERRIDE2: {description: Trim value override 2., bitOffset: 0, bitWidth: 32}
+  OVERRIDE3:
+    description: Trim value override register 3.
+    addressOffset: 0x730
+    fields:
+      OVERRIDE3: {description: Trim value override 3., bitOffset: 0, bitWidth: 32}
+  OVERRIDE4:
+    description: Trim value override register 4.
+    addressOffset: 0x734
+    fields:
+      OVERRIDE4: {description: Trim value override 4., bitOffset: 0, bitWidth: 28}
+      ENABLE: {description: Enable or disable override of default trim values., bitOffset: 31, bitWidth: 1}
+  POWER:
+    description: Peripheral power control.
+    addressOffset: 0xffc
+    fields:
+      POWER: {description: Peripheral power control., bitOffset: 0, bitWidth: 1}
+SHORTS:
+  READY_START:
+    Disabled: [0, Shortcut disabled.]
+    Enabled: [1, Shortcut enabled.]
+  END_DISABLE:
+    Disabled: [0, Shortcut disabled.]
+    Enabled: [1, Shortcut enabled.]
+  DISABLED_TXEN:
+    Disabled: [0, Shortcut disabled.]
+    Enabled: [1, Shortcut enabled.]
+  DISABLED_RXEN:
+    Disabled: [0, Shortcut disabled.]
+    Enabled: [1, Shortcut enabled.]
+  ADDRESS_RSSISTART:
+    Disabled: [0, Shortcut disabled.]
+    Enabled: [1, Shortcut enabled.]
+  END_START:
+    Disabled: [0, Shortcut disabled.]
+    Enabled: [1, Shortcut enabled.]
+  ADDRESS_BCSTART:
+    Disabled: [0, Shortcut disabled.]
+    Enabled: [1, Shortcut enabled.]
+  DISABLED_RSSISTOP:
+    Disabled: [0, Shortcut disabled.]
+    Enabled: [1, Shortcut enabled.]
+INTENSET:
+  READY:
+    _read:
+      Disabled: [0, Interrupt disabled.]
+      Enabled: [1, Interrupt enabled.]
+    _write:
+      Set: [1, Enable interrupt on write.]
+  ADDRESS:
+    _read:
+      Disabled: [0, Interrupt disabled.]
+      Enabled: [1, Interrupt enabled.]
+    _write:
+      Set: [1, Enable interrupt on write.]
+  PAYLOAD:
+    _read:
+      Disabled: [0, Interrupt disabled.]
+      Enabled: [1, Interrupt enabled.]
+    _write:
+      Set: [1, Enable interrupt on write.]
+  END:
+    _read:
+      Disabled: [0, Interrupt disabled.]
+      Enabled: [1, Interrupt enabled.]
+    _write:
+      Set: [1, Enable interrupt on write.]
+  DISABLED:
+    _read:
+      Disabled: [0, Interrupt disabled.]
+      Enabled: [1, Interrupt enabled.]
+    _write:
+      Set: [1, Enable interrupt on write.]
+  DEVMATCH:
+    _read:
+      Disabled: [0, Interrupt disabled.]
+      Enabled: [1, Interrupt enabled.]
+    _write:
+      Set: [1, Enable interrupt on write.]
+  DEVMISS:
+    _read:
+      Disabled: [0, Interrupt disabled.]
+      Enabled: [1, Interrupt enabled.]
+    _write:
+      Set: [1, Enable interrupt on write.]
+  RSSIEND:
+    _read:
+      Disabled: [0, Interrupt disabled.]
+      Enabled: [1, Interrupt enabled.]
+    _write:
+      Set: [1, Enable interrupt on write.]
+  BCMATCH:
+    _read:
+      Disabled: [0, Interrupt disabled.]
+      Enabled: [1, Interrupt enabled.]
+    _write:
+      Set: [1, Enable interrupt on write.]
+INTENCLR:
+  READY:
+    _read:
+      Disabled: [0, Interrupt disabled.]
+      Enabled: [1, Interrupt enabled.]
+    _write:
+      Clear: [1, Disable interrupt on write.]
+  ADDRESS:
+    _read:
+      Disabled: [0, Interrupt disabled.]
+      Enabled: [1, Interrupt enabled.]
+    _write:
+      Clear: [1, Disable interrupt on write.]
+  PAYLOAD:
+    _read:
+      Disabled: [0, Interrupt disabled.]
+      Enabled: [1, Interrupt enabled.]
+    _write:
+      Clear: [1, Disable interrupt on write.]
+  END:
+    _read:
+      Disabled: [0, Interrupt disabled.]
+      Enabled: [1, Interrupt enabled.]
+    _write:
+      Clear: [1, Disable interrupt on write.]
+  DISABLED:
+    _read:
+      Disabled: [0, Interrupt disabled.]
+      Enabled: [1, Interrupt enabled.]
+    _write:
+      Clear: [1, Disable interrupt on write.]
+  DEVMATCH:
+    _read:
+      Disabled: [0, Interrupt disabled.]
+      Enabled: [1, Interrupt enabled.]
+    _write:
+      Clear: [1, Disable interrupt on write.]
+  DEVMISS:
+    _read:
+      Disabled: [0, Interrupt disabled.]
+      Enabled: [1, Interrupt enabled.]
+    _write:
+      Clear: [1, Disable interrupt on write.]
+  RSSIEND:
+    _read:
+      Disabled: [0, Interrupt disabled.]
+      Enabled: [1, Interrupt enabled.]
+    _write:
+      Clear: [1, Disable interrupt on write.]
+  BCMATCH:
+    _read:
+      Disabled: [0, Interrupt disabled.]
+      Enabled: [1, Interrupt enabled.]
+    _write:
+      Clear: [1, Disable interrupt on write.]
+CRCSTATUS:
+  CRCSTATUS:
+    CRCError: [0, Packet received with CRC error.]
+    CRCOk: [1, Packet received with CRC ok.]
+TXPOWER:
+  TXPOWER:
+    Pos4dBm: [4, "+4dBm."]
+    V0dBm: [0, "0dBm."]
+    Neg4dBm: [252, "-4dBm."]
+    Neg8dBm: [248, "-8dBm."]
+    Neg12dBm: [244, "-12dBm."]
+    Neg16dBm: [240, "-16dBm."]
+    Neg20dBm: [236, "-20dBm."]
+    Neg30dBm: [216, "-30dBm."]
+MODE:
+  MODE:
+    Nrf_1Mbit: [0, "1Mbit/s Nordic propietary radio mode."]
+    Nrf_2Mbit: [1, "2Mbit/s Nordic propietary radio mode."]
+    Nrf_250Kbit: [2, "250kbit/s Nordic propietary radio mode."]
+    Ble_1Mbit: [3, "1Mbit/s Bluetooth Low Energy"]
+PCNF1:
+  ENDIAN:
+    Little: [0, Least significant bit on air first]
+    Big: [1, Most significant bit on air first]
+  WHITEEN:
+    Disabled: [0, Whitening disabled.]
+    Enabled: [1, Whitening enabled.]
+RXADDRESSES:
+  ADDR0:
+    Disabled: [0, Reception disabled.]
+    Enabled: [1, Reception enabled.]
+  ADDR1:
+    Disabled: [0, Reception disabled.]
+    Enabled: [1, Reception enabled.]
+  ADDR2:
+    Disabled: [0, Reception disabled.]
+    Enabled: [1, Reception enabled.]
+  ADDR3:
+    Disabled: [0, Reception disabled.]
+    Enabled: [1, Reception enabled.]
+  ADDR4:
+    Disabled: [0, Reception disabled.]
+    Enabled: [1, Reception enabled.]
+  ADDR5:
+    Disabled: [0, Reception disabled.]
+    Enabled: [1, Reception enabled.]
+  ADDR6:
+    Disabled: [0, Reception disabled.]
+    Enabled: [1, Reception enabled.]
+  ADDR7:
+    Disabled: [0, Reception disabled.]
+    Enabled: [1, Reception enabled.]
+CRCCNF:
+  LEN:
+    Disabled: [0, CRC calculation disabled.]
+    One: [1, One byte long CRC.]
+    Two: [2, Two bytes long CRC.]
+    Three: [3, Three bytes long CRC.]
+  SKIPADDR:
+    Include: [0, Include packet address in CRC calculation.]
+    Skip: [1, Packet address is skipped in CRC calculation. The CRC calculation will start at the first byte after the address.]
+TEST:
+  CONSTCARRIER:
+    Disabled: [0, Constant carrier disabled.]
+    Enabled: [1, Constant carrier enabled.]
+  PLLLOCK:
+    Disabled: [0, PLL lock disabled.]
+    Enabled: [1, PLL lock enabled.]
+STATE:
+  STATE:
+    Disabled: [0, Radio is in the Disabled state.]
+    RxRu: [1, Radio is in the Rx Ramp Up state.]
+    RxIdle: [2, Radio is in the Rx Idle state.]
+    Rx: [3, Radio is in the Rx state.]
+    RxDisable: [4, Radio is in the Rx Disable state.]
+    TxRu: [9, Radio is in the Tx Ramp Up state.]
+    TxIdle: [10, Radio is in the Tx Idle state.]
+    Tx: [11, Radio is in the Tx state.]
+    TxDisable: [12, Radio is in the Tx Disable state.]
+DACNF:
+  ENA0:
+    Disabled: [0, Disabled.]
+    Enabled: [1, Enabled.]
+  ENA1:
+    Disabled: [0, Disabled.]
+    Enabled: [1, Enabled.]
+  ENA2:
+    Disabled: [0, Disabled.]
+    Enabled: [1, Enabled.]
+  ENA3:
+    Disabled: [0, Disabled.]
+    Enabled: [1, Enabled.]
+  ENA4:
+    Disabled: [0, Disabled.]
+    Enabled: [1, Enabled.]
+  ENA5:
+    Disabled: [0, Disabled.]
+    Enabled: [1, Enabled.]
+  ENA6:
+    Disabled: [0, Disabled.]
+    Enabled: [1, Enabled.]
+  ENA7:
+    Disabled: [0, Disabled.]
+    Enabled: [1, Enabled.]
+OVERRIDE4:
+  ENABLE:
+    Disabled: [0, Override trim values disabled.]
+    Enabled: [1, Override trim values enabled.]
+POWER:
+  POWER:
+    Disabled: [0, Module power disabled.]
+    Enabled: [1, Module power enabled.]

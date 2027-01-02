@@ -9,6 +9,7 @@ for those whose vendor publishes no SVD. Register packages in Ada are generated 
 |---|---|---|
 | `avr` | 208 ATmega and ATtiny | 196 from the device files (ATDF) of Microchip, 12 by hand |
 | `cortexm` | the processors Cortex-M0+, M4, M7 and M33 | by hand, after the C headers of Arm |
+| `nrf51` | the nRF51 series (nRF51422, nRF51801, nRF51802, nRF51822 and nRF51824), one SVD for all | the SVD in nrfx 2.11.0 of Nordic |
 | `nrf52` | nRF52832, nRF52833 and nRF52840 | the SVDs in nrfx of Nordic |
 | `nxp` | MKL26Z4, MK20D7, MK64F12, MK66F18 and MIMXRT1062: the chips of the Teensy LC, 3.1/3.2, 3.5, 3.6 and 4.0/4.1 | the SVDs of NXP |
 | `esp` | ESP8266, ESP32, ESP32-S3 and ESP32-C3 | the [SVDs of Espressif](https://github.com/espressif/svd), the ESP8266 by hand |
@@ -152,14 +153,30 @@ addresses and positions and the access of each register in both directions with 
 [CMSIS_6](https://github.com/ARM-software/CMSIS_6). `cortexm/differences.txt` has the rest. The headers don't know
 the access of a single field, what reading and writing changes, values and reset values: no check compares these.
 
-For the nRF52, CI compares the address of every peripheral, the address, size and access of every register, the
-name, bits and values of every field, and the interrupts in both directions with the C headers of
+For the nRF52, CI compares the processor, the address of every peripheral, the address, size and access of every
+register, the name, bits and values of every field, and the interrupts in both directions with the C headers of
 [nrfx](https://github.com/NordicSemiconductor/nrfx), and there is no difference. They come from the same source, as
 those of the RPs, and they have no reset values and do not say what a read or a write changes. Nordic has one
 description for all peripherals of a kind: `TIMER0` to `TIMER2` have only the first four `CC` and `RTC0` the first
 three, and `P1` has fewer pins than `P0`. The start-up code of Nordic uses a few addresses without a name or a
 description for the errata. `nrf52/patches` has those that our runtimes need, as registers `ERRATA_*` and the
 peripheral `ROM`; CI only looks whether the addresses are in that code.
+
+The nRF51 is a family of its own. CI compares it in the same way with the headers in nrfx 2.11.0, because newer versions
+no longer have it, and there is no difference either. Nordic has one SVD for the whole series, so there is one device,
+`nrf51`. The chips differ in flash and RAM, and no SVD here has the memories of a Nordic chip: the linker scripts in
+nrfx have them. `RTC0` has only the first three `CC`, and `TIMER1` and `TIMER2` count only to 16 bits. The first
+revisions have no `LPCOMP`. `nrf51/patches` has what is set or cleared by writing 1, which the SVD says nowhere, and the
+addresses for the errata, here also as the peripheral `ERRATA_76`.
+
+The processor of the nRF51 is a Cortex-M0. `cortexm` has only the Cortex-M0+, and nobody has checked what of it fits:
+the nRF51 has no `VTOR`, for example. The `MPU` of the nRF51 is one of Nordic, not that of Arm.
+
+No other source confirms the reset values of the nRF51, and some look wrong. The SVD gives none for `UART0.BAUDRATE`,
+`LPCOMP.REFSEL` and the register `POWER` at 0xFFC of 17 peripherals and those derived from them, so they are 0 here,
+and 0 in `POWER` means off. The SVDs of the nRF52 have another value for the first two and for `RADIO.POWER`. Give
+these registers a value yourself, and do not rely on the defaults of their types. Nordic's start-up code names
+erratum 59: the reset value of `MPU.DISABLEINDEBUG` is not right on some revisions of the chip.
 
 For the SAMDs, CI compares the fragments with the SVDs in the packs, and every register, field, value, access,
 reset value and interrupt in both directions with the C headers in them. They come from the same source, too, so
@@ -252,6 +269,7 @@ Apache-2.0, see `LICENSE`, except where the table says something else. Sources o
 | `avr/additions` | fragments of the above; addresses, bits and vectors after avr-libc (Modified BSD) | Apache-2.0 |
 | `avr/patches` | what the header of each file names | Apache-2.0 |
 | `cortexm` | CMSIS_6 of Arm, and a few fields from packs of Microchip, versions and SHA-256 in `cortexm/sources.json`. Names and positions of the bits of ACTLR in the Cortex-M33 after the SVD of the RP2350 (BSD-3-Clause) | Apache-2.0 |
+| `nrf51` | nrfx of Nordic, commit and SHA-256 in `nrf51/sources.json` | BSD-3-Clause, see `nrf51/LICENSE` |
 | `nrf52` | nrfx of Nordic, commit and SHA-256 in `nrf52/sources.json` | BSD-3-Clause, see `nrf52/LICENSE` |
 | `nxp` | SVDs of NXP from [mcux-soc-svd](https://github.com/nxp-mcuxpresso/mcux-soc-svd) (MIMXRT1062) and the mirror [cmsis-svd-data](https://github.com/cmsis-svd/cmsis-svd-data) (the others), commits and SHA-256 in `nxp/sources.json` | BSD-3-Clause, see `nxp/LICENSE` and below |
 | `esp/peripherals`, `esp/devices` | SVDs of Espressif, commit and SHA-256 in `esp/sources.json` | Apache-2.0 |

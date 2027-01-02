@@ -8,7 +8,7 @@ trap 'rm -rf "$work"' EXIT
 trap 'exit 1' HUP INT TERM
 (cd "$dir" && sha256sum -c --quiet SHA256SUMS)
 cd "$work"
-#  Crate, chip, and a peripheral that only this chip of the family has
+#  Crate, chip, and a peripheral that only this chip of the family has. nrf51 has only one chip, so any will do there
 while read -r crate device child; do
     mkdir -p "$crate" "plain/use_$crate"
     tar -xzf "$dir/$crate"-*.tar.gz -C "$crate" --strip-components=1
@@ -34,6 +34,7 @@ done <<END
 avr_pac attiny817 AVR_PAC.TCD0
 cortexm_pac cortex_m33 CORTEXM_PAC.SAU
 esp_pac esp32s3 ESP_PAC.LCD_CAM
+nrf51_pac nrf51 NRF51_PAC.LPCOMP
 nrf52_pac nrf52840 NRF52_PAC.QSPI
 nxp_pac mimxrt1062 NXP_PAC.SEMC
 rp_pac rp2350 RP_PAC.TICKS

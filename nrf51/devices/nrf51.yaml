@@ -1,0 +1,263 @@
+# SPDX-License-Identifier: BSD-3-Clause
+# Made by tools/import_svd.py. Do not edit: corrections go into patches/.
+_svd: ../device.svd
+_modify:
+  name: nrf51
+  series: nrf51
+  version: "522"
+  description: nRF51 reference description for radio MCU with ARM 32-bit Cortex-M0 Microcontroller at 16MHz CPU clock
+_add:
+  POWER:
+    description: Power Control.
+    groupName: POWER
+    baseAddress: 0x40000000
+    addressBlock: {offset: 0x0, size: 0x1000, usage: registers}
+    interrupts:
+      POWER_CLOCK: {value: 0}
+  CLOCK:
+    description: Clock control.
+    groupName: CLOCK
+    baseAddress: 0x40000000
+    addressBlock: {offset: 0x0, size: 0x1000, usage: registers}
+    interrupts:
+      POWER_CLOCK: {value: 0}
+  MPU: {description: Memory Protection Unit., groupName: MPU, baseAddress: 0x40000000, addressBlock: {offset: 0x0, size: 0x1000, usage: registers}}
+  RADIO:
+    description: The radio.
+    groupName: RADIO
+    baseAddress: 0x40001000
+    addressBlock: {offset: 0x0, size: 0x1000, usage: registers}
+    interrupts:
+      RADIO: {value: 1}
+  UART0:
+    description: Universal Asynchronous Receiver/Transmitter.
+    groupName: UART
+    baseAddress: 0x40002000
+    addressBlock: {offset: 0x0, size: 0x1000, usage: registers}
+    interrupts:
+      UART0: {value: 2}
+  SPI0:
+    description: SPI master 0.
+    groupName: SPI
+    baseAddress: 0x40003000
+    addressBlock: {offset: 0x0, size: 0x1000, usage: registers}
+    interrupts:
+      SPI0_TWI0: {value: 3}
+  TWI0:
+    description: Two-wire interface master 0.
+    groupName: TWI
+    baseAddress: 0x40003000
+    addressBlock: {offset: 0x0, size: 0x1000, usage: registers}
+    interrupts:
+      SPI0_TWI0: {value: 3}
+  SPI1:
+    description: SPI master 1.
+    groupName: SPI
+    derivedFrom: SPI0
+    baseAddress: 0x40004000
+    interrupts:
+      SPI1_TWI1: {value: 4}
+  TWI1:
+    description: Two-wire interface master 1.
+    groupName: TWI
+    derivedFrom: TWI0
+    baseAddress: 0x40004000
+    interrupts:
+      SPI1_TWI1: {value: 4}
+  SPIS1:
+    description: SPI slave 1.
+    groupName: SPIS
+    baseAddress: 0x40004000
+    addressBlock: {offset: 0x0, size: 0x1000, usage: registers}
+    interrupts:
+      SPI1_TWI1: {value: 4}
+  GPIOTE:
+    description: GPIO tasks and events.
+    groupName: GPIOTE
+    baseAddress: 0x40006000
+    addressBlock: {offset: 0x0, size: 0x1000, usage: registers}
+    interrupts:
+      GPIOTE: {value: 6}
+  ADC:
+    description: Analog to digital converter.
+    groupName: ADC
+    baseAddress: 0x40007000
+    addressBlock: {offset: 0x0, size: 0x1000, usage: registers}
+    interrupts:
+      ADC: {value: 7}
+  TIMER0:
+    description: Timer 0.
+    groupName: TIMER
+    baseAddress: 0x40008000
+    addressBlock: {offset: 0x0, size: 0x1000, usage: registers}
+    interrupts:
+      TIMER0: {value: 8}
+  TIMER1:
+    description: Timer 1.
+    groupName: TIMER
+    derivedFrom: TIMER0
+    baseAddress: 0x40009000
+    interrupts:
+      TIMER1: {value: 9}
+  TIMER2:
+    description: Timer 2.
+    groupName: TIMER
+    derivedFrom: TIMER0
+    baseAddress: 0x4000a000
+    interrupts:
+      TIMER2: {value: 10}
+  RTC0:
+    description: Real time counter 0.
+    groupName: RTC
+    baseAddress: 0x4000b000
+    addressBlock: {offset: 0x0, size: 0x1000, usage: registers}
+    interrupts:
+      RTC0: {value: 11}
+  TEMP:
+    description: Temperature Sensor.
+    groupName: TEMP
+    baseAddress: 0x4000c000
+    addressBlock: {offset: 0x0, size: 0x1000, usage: registers}
+    interrupts:
+      TEMP: {value: 12}
+  RNG:
+    description: Random Number Generator.
+    groupName: RNG
+    baseAddress: 0x4000d000
+    addressBlock: {offset: 0x0, size: 0x1000, usage: registers}
+    interrupts:
+      RNG: {value: 13}
+  ECB:
+    description: AES ECB Mode Encryption.
+    groupName: ECB
+    baseAddress: 0x4000e000
+    addressBlock: {offset: 0x0, size: 0x1000, usage: registers}
+    interrupts:
+      ECB: {value: 14}
+  AAR:
+    description: Accelerated Address Resolver.
+    groupName: AAR
+    baseAddress: 0x4000f000
+    addressBlock: {offset: 0x0, size: 0x1000, usage: registers}
+    interrupts:
+      CCM_AAR: {value: 15}
+  CCM:
+    description: AES CCM Mode Encryption.
+    groupName: CCM
+    baseAddress: 0x4000f000
+    addressBlock: {offset: 0x0, size: 0x1000, usage: registers}
+    interrupts:
+      CCM_AAR: {value: 15}
+  WDT:
+    description: Watchdog Timer.
+    groupName: WDT
+    baseAddress: 0x40010000
+    addressBlock: {offset: 0x0, size: 0x1000, usage: registers}
+    interrupts:
+      WDT: {value: 16}
+  RTC1:
+    description: Real time counter 1.
+    groupName: RTC
+    derivedFrom: RTC0
+    baseAddress: 0x40011000
+    interrupts:
+      RTC1: {value: 17}
+  QDEC:
+    description: Rotary decoder.
+    groupName: QDEC
+    baseAddress: 0x40012000
+    addressBlock: {offset: 0x0, size: 0x1000, usage: registers}
+    interrupts:
+      QDEC: {value: 18}
+  LPCOMP:
+    description: Low power comparator.
+    groupName: LPCOMP
+    baseAddress: 0x40013000
+    addressBlock: {offset: 0x0, size: 0x1000, usage: registers}
+    interrupts:
+      LPCOMP: {value: 19}
+  SWI: {description: SW Interrupts., groupName: SWI, baseAddress: 0x40014000, addressBlock: {offset: 0x0, size: 0x6000, usage: registers}}
+  NVMC: {description: Non Volatile Memory Controller., groupName: NVMC, baseAddress: 0x4001e000, addressBlock: {offset: 0x0, size: 0x1000, usage: registers}}
+  PPI: {description: PPI controller., groupName: PPI, baseAddress: 0x4001f000, addressBlock: {offset: 0x0, size: 0x1000, usage: registers}}
+  FICR: {description: Factory Information Configuration., groupName: FICR, baseAddress: 0x10000000, addressBlock: {offset: 0x0, size: 0x1000, usage: registers}}
+  UICR: {description: User Information Configuration., groupName: UICR, baseAddress: 0x10001000, addressBlock: {offset: 0x0, size: 0x1000, usage: registers}}
+  GPIO: {description: General purpose input and output., groupName: GPIO, baseAddress: 0x50000000, addressBlock: {offset: 0x0, size: 0x1000, usage: registers}}
+POWER:
+  _include:
+    - ../peripherals/power/tasks_constlat.yaml
+CLOCK:
+  _include:
+    - ../peripherals/clock/tasks_hfclkstart.yaml
+MPU:
+  _include:
+    - ../peripherals/mpu/perr0.yaml
+RADIO:
+  _include:
+    - ../peripherals/radio/tasks_txen.yaml
+UART0:
+  _include:
+    - ../peripherals/uart/tasks_startrx.yaml
+SPI0:
+  _include:
+    - ../peripherals/spi/events_ready.yaml
+TWI0:
+  _include:
+    - ../peripherals/twi/tasks_startrx.yaml
+SPIS1:
+  _include:
+    - ../peripherals/spis/tasks_acquire.yaml
+GPIOTE:
+  _include:
+    - ../peripherals/gpiote/tasks_out.yaml
+ADC:
+  _include:
+    - ../peripherals/adc/tasks_start.yaml
+TIMER0:
+  _include:
+    - ../peripherals/timer/tasks_start.yaml
+RTC0:
+  _include:
+    - ../peripherals/rtc/tasks_start.yaml
+TEMP:
+  _include:
+    - ../peripherals/temp/tasks_start.yaml
+RNG:
+  _include:
+    - ../peripherals/rng/tasks_start.yaml
+ECB:
+  _include:
+    - ../peripherals/ecb/tasks_startecb.yaml
+AAR:
+  _include:
+    - ../peripherals/aar/tasks_start.yaml
+CCM:
+  _include:
+    - ../peripherals/ccm/tasks_ksgen.yaml
+WDT:
+  _include:
+    - ../peripherals/wdt/tasks_start.yaml
+QDEC:
+  _include:
+    - ../peripherals/qdec/tasks_start.yaml
+LPCOMP:
+  _include:
+    - ../peripherals/lpcomp/tasks_start.yaml
+SWI:
+  _include:
+    - ../peripherals/swi/unused.yaml
+    - ../peripherals/swi/interrupts.yaml
+NVMC:
+  _include:
+    - ../peripherals/nvmc/ready.yaml
+PPI:
+  _include:
+    - ../peripherals/ppi/tasks_chg.yaml
+FICR:
+  _include:
+    - ../peripherals/ficr/codepagesize.yaml
+UICR:
+  _include:
+    - ../peripherals/uicr/clenr0.yaml
+GPIO:
+  _include:
+    - ../peripherals/gpio/out.yaml

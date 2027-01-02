@@ -1,0 +1,60 @@
+# SPDX-License-Identifier: BSD-3-Clause
+# Made by tools/import_svd.py. Do not edit: corrections go into patches/.
+_add:
+  CODEPAGESIZE: {description: Code memory page size in bytes., addressOffset: 0x10, access: read-only, resetValue: 0xffffffff}
+  CODESIZE: {description: Code memory size in pages., addressOffset: 0x14, access: read-only, resetValue: 0xffffffff}
+  CLENR0: {description: Length of code region 0 in bytes., addressOffset: 0x28, access: read-only, resetValue: 0xffffffff}
+  PPFC:
+    description: Pre-programmed factory code present.
+    addressOffset: 0x2c
+    access: read-only
+    resetValue: 0xffffffff
+    fields:
+      PPFC: {description: Pre-programmed factory code present., bitOffset: 0, bitWidth: 8}
+  NUMRAMBLOCK: {description: Number of individualy controllable RAM blocks., addressOffset: 0x34, access: read-only, resetValue: 0xffffffff}
+  SIZERAMBLOCKS: {description: Size of RAM blocks in bytes., addressOffset: 0x38, access: read-only, resetValue: 0xffffffff}
+  SIZERAMBLOCK[%s]: {dim: 4, dimIncrement: 0x4, description: Deprecated array of size of RAM block in bytes. This name is kept for backward compatinility purposes. Use SIZERAMBLOCKS instead., alternateRegister: SIZERAMBLOCKS, addressOffset: 0x38, access: read-only, resetValue: 0xffffffff}
+  CONFIGID:
+    description: Configuration identifier.
+    addressOffset: 0x5c
+    access: read-only
+    resetValue: 0xffffffff
+    fields:
+      HWID: {description: Hardware Identification Number., bitOffset: 0, bitWidth: 16}
+      FWID: {description: Firmware Identification Number pre-loaded into the flash., bitOffset: 16, bitWidth: 16}
+  DEVICEID[%s]: {dim: 2, dimIncrement: 0x4, description: Device identifier., addressOffset: 0x60, access: read-only, resetValue: 0xffffffff}
+  ER[%s]: {dim: 4, dimIncrement: 0x4, description: Encryption root., addressOffset: 0x80, access: read-only, resetValue: 0xffffffff}
+  IR[%s]: {dim: 4, dimIncrement: 0x4, description: Identity root., addressOffset: 0x90, access: read-only, resetValue: 0xffffffff}
+  DEVICEADDRTYPE:
+    description: Device address type.
+    addressOffset: 0xa0
+    access: read-only
+    resetValue: 0xffffffff
+    fields:
+      DEVICEADDRTYPE: {description: Device address type., bitOffset: 0, bitWidth: 1}
+  DEVICEADDR[%s]: {dim: 2, dimIncrement: 0x4, description: Device address., addressOffset: 0xa4, access: read-only, resetValue: 0xffffffff}
+  OVERRIDEEN:
+    description: Radio calibration override enable.
+    addressOffset: 0xac
+    access: read-only
+    resetValue: 0xffffffff
+    fields:
+      NRF_1MBIT: {description: Override default values for NRF_1Mbit mode., bitOffset: 0, bitWidth: 1}
+      BLE_1MBIT: {description: Override default values for BLE_1Mbit mode., bitOffset: 3, bitWidth: 1}
+  NRF_1MBIT[%s]: {dim: 5, dimIncrement: 0x4, description: Override values for the OVERRIDEn registers in RADIO for NRF_1Mbit mode., addressOffset: 0xb0, access: read-only, resetValue: 0xffffffff}
+  BLE_1MBIT[%s]: {dim: 5, dimIncrement: 0x4, description: Override values for the OVERRIDEn registers in RADIO for BLE_1Mbit mode., addressOffset: 0xec, access: read-only, resetValue: 0xffffffff}
+PPFC:
+  PPFC:
+    NotPresent: [255, Not present.]
+    Present: [0, Present.]
+DEVICEADDRTYPE:
+  DEVICEADDRTYPE:
+    Public: [0, Public address.]
+    Random: [1, Random address.]
+OVERRIDEEN:
+  NRF_1MBIT:
+    Override: [0, Override the default values for NRF_1Mbit mode.]
+    NotOverride: [1, Do not override the default values for NRF_1Mbit mode.]
+  BLE_1MBIT:
+    Override: [0, Override the default values for BLE_1Mbit mode.]
+    NotOverride: [1, Do not override the default values for BLE_1Mbit mode.]

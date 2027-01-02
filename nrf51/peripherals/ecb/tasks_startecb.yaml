@@ -1,0 +1,55 @@
+# SPDX-License-Identifier: BSD-3-Clause
+# Made by tools/import_svd.py. Do not edit: corrections go into patches/.
+_add:
+  TASKS_STARTECB: {description: "Start ECB block encrypt. If a crypto operation is running, this will not initiate a new encryption and the ERRORECB event will be triggered.", addressOffset: 0x0, access: write-only}
+  TASKS_STOPECB: {description: "Stop current ECB encryption. If a crypto operation is running, this will will trigger the ERRORECB event.", addressOffset: 0x4, access: write-only}
+  EVENTS_ENDECB: {description: ECB block encrypt complete., addressOffset: 0x100}
+  EVENTS_ERRORECB: {description: ECB block encrypt aborted due to a STOPECB task or due to an error., addressOffset: 0x104}
+  INTENSET:
+    description: Interrupt enable set register.
+    addressOffset: 0x304
+    fields:
+      ENDECB: {description: Enable interrupt on ENDECB event., bitOffset: 0, bitWidth: 1}
+      ERRORECB: {description: Enable interrupt on ERRORECB event., bitOffset: 1, bitWidth: 1}
+  INTENCLR:
+    description: Interrupt enable clear register.
+    addressOffset: 0x308
+    fields:
+      ENDECB: {description: Disable interrupt on ENDECB event., bitOffset: 0, bitWidth: 1}
+      ERRORECB: {description: Disable interrupt on ERRORECB event., bitOffset: 1, bitWidth: 1}
+  ECBDATAPTR: {description: ECB block encrypt memory pointer., addressOffset: 0x504}
+  POWER:
+    description: Peripheral power control.
+    addressOffset: 0xffc
+    fields:
+      POWER: {description: Peripheral power control., bitOffset: 0, bitWidth: 1}
+INTENSET:
+  ENDECB:
+    _read:
+      Disabled: [0, Interrupt disabled.]
+      Enabled: [1, Interrupt enabled.]
+    _write:
+      Set: [1, Enable interrupt on write.]
+  ERRORECB:
+    _read:
+      Disabled: [0, Interrupt disabled.]
+      Enabled: [1, Interrupt enabled.]
+    _write:
+      Set: [1, Enable interrupt on write.]
+INTENCLR:
+  ENDECB:
+    _read:
+      Disabled: [0, Interrupt disabled.]
+      Enabled: [1, Interrupt enabled.]
+    _write:
+      Clear: [1, Disable interrupt on write.]
+  ERRORECB:
+    _read:
+      Disabled: [0, Interrupt disabled.]
+      Enabled: [1, Interrupt enabled.]
+    _write:
+      Clear: [1, Disable interrupt on write.]
+POWER:
+  POWER:
+    Disabled: [0, Module power disabled.]
+    Enabled: [1, Module power enabled.]

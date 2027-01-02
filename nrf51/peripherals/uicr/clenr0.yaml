@@ -1,0 +1,39 @@
+# SPDX-License-Identifier: BSD-3-Clause
+# Made by tools/import_svd.py. Do not edit: corrections go into patches/.
+_add:
+  CLENR0: {description: Length of code region 0., addressOffset: 0x0, resetValue: 0xffffffff}
+  RBPCONF:
+    description: Readback protection configuration.
+    addressOffset: 0x4
+    resetValue: 0xffffffff
+    fields:
+      PR0: {description: Readback protect region 0. Will be ignored if pre-programmed factory code is present on the chip., bitOffset: 0, bitWidth: 8}
+      PALL: {description: Readback protect all code in the device., bitOffset: 8, bitWidth: 8}
+  XTALFREQ:
+    description: Reset value for CLOCK XTALFREQ register.
+    addressOffset: 0x8
+    resetValue: 0xffffffff
+    fields:
+      XTALFREQ: {description: Reset value for CLOCK XTALFREQ register., bitOffset: 0, bitWidth: 8}
+  FWID:
+    description: Firmware ID.
+    addressOffset: 0x10
+    access: read-only
+    resetValue: 0xffffffff
+    fields:
+      FWID: {description: Identification number for the firmware loaded into the chip., bitOffset: 0, bitWidth: 16}
+  BOOTLOADERADDR: {description: Bootloader start address., addressOffset: 0x14, resetValue: 0xffffffff}
+  NRFFW[%s]: {dim: 15, dimIncrement: 0x4, description: Reserved for Nordic firmware design., alternateRegister: BOOTLOADERADDR, addressOffset: 0x14, resetValue: 0xffffffff}
+  NRFHW[%s]: {dim: 12, dimIncrement: 0x4, description: Reserved for Nordic hardware design., addressOffset: 0x50, resetValue: 0xffffffff}
+  CUSTOMER[%s]: {dim: 32, dimIncrement: 0x4, description: Reserved for customer., addressOffset: 0x80, resetValue: 0xffffffff}
+RBPCONF:
+  PR0:
+    Disabled: [255, Disabled.]
+    Enabled: [0, Enabled.]
+  PALL:
+    Disabled: [255, Disabled.]
+    Enabled: [0, Enabled.]
+XTALFREQ:
+  XTALFREQ:
+    V16MHz: [255, "16MHz Xtal is used."]
+    V32MHz: [0, "32MHz Xtal is used."]

@@ -1,0 +1,189 @@
+# SPDX-License-Identifier: BSD-3-Clause
+# Made by tools/import_svd.py. Do not edit: corrections go into patches/.
+_add:
+  TASKS_CONSTLAT: {description: Enable constant latency mode., addressOffset: 0x78, access: write-only}
+  TASKS_LOWPWR: {description: Enable low power mode (variable latency)., addressOffset: 0x7c, access: write-only}
+  EVENTS_POFWARN: {description: Power failure warning., addressOffset: 0x108}
+  INTENSET:
+    description: Interrupt enable set register.
+    addressOffset: 0x304
+    fields:
+      POFWARN: {description: Enable interrupt on POFWARN event., bitOffset: 2, bitWidth: 1}
+  INTENCLR:
+    description: Interrupt enable clear register.
+    addressOffset: 0x308
+    fields:
+      POFWARN: {description: Disable interrupt on POFWARN event., bitOffset: 2, bitWidth: 1}
+  RESETREAS:
+    description: Reset reason.
+    addressOffset: 0x400
+    fields:
+      RESETPIN: {description: Reset from pin-reset detected., bitOffset: 0, bitWidth: 1}
+      DOG: {description: Reset from watchdog detected., bitOffset: 1, bitWidth: 1}
+      SREQ: {description: Reset from AIRCR.SYSRESETREQ detected., bitOffset: 2, bitWidth: 1}
+      LOCKUP: {description: Reset from CPU lock-up detected., bitOffset: 3, bitWidth: 1}
+      OFF: {description: Reset from wake-up from OFF mode detected by the use of DETECT signal from GPIO., bitOffset: 16, bitWidth: 1}
+      LPCOMP: {description: Reset from wake-up from OFF mode detected by the use of ANADETECT signal from LPCOMP., bitOffset: 17, bitWidth: 1}
+      DIF: {description: Reset from wake-up from OFF mode detected by entering into debug interface mode., bitOffset: 18, bitWidth: 1}
+  RAMSTATUS:
+    description: Ram status register.
+    addressOffset: 0x428
+    access: read-only
+    fields:
+      RAMBLOCK0: {description: RAM block 0 status., bitOffset: 0, bitWidth: 1}
+      RAMBLOCK1: {description: RAM block 1 status., bitOffset: 1, bitWidth: 1}
+      RAMBLOCK2: {description: RAM block 2 status., bitOffset: 2, bitWidth: 1}
+      RAMBLOCK3: {description: RAM block 3 status., bitOffset: 3, bitWidth: 1}
+  SYSTEMOFF:
+    description: System off register.
+    addressOffset: 0x500
+    access: write-only
+    fields:
+      SYSTEMOFF: {description: Enter system off mode., bitOffset: 0, bitWidth: 1}
+  POFCON:
+    description: Power failure configuration.
+    addressOffset: 0x510
+    fields:
+      POF: {description: Power failure comparator enable., bitOffset: 0, bitWidth: 1}
+      THRESHOLD: {description: Set threshold level., bitOffset: 1, bitWidth: 2}
+  GPREGRET:
+    description: General purpose retention register. This register is a retained register.
+    addressOffset: 0x51c
+    fields:
+      GPREGRET: {description: General purpose retention register., bitOffset: 0, bitWidth: 8}
+  RAMON:
+    description: Ram on/off.
+    addressOffset: 0x524
+    resetValue: 0x3
+    fields:
+      ONRAM0: {description: RAM block 0 behaviour in ON mode., bitOffset: 0, bitWidth: 1}
+      ONRAM1: {description: RAM block 1 behaviour in ON mode., bitOffset: 1, bitWidth: 1}
+      OFFRAM0: {description: RAM block 0 behaviour in OFF mode., bitOffset: 16, bitWidth: 1}
+      OFFRAM1: {description: RAM block 1 behaviour in OFF mode., bitOffset: 17, bitWidth: 1}
+  RESET:
+    description: Pin reset functionality configuration register. This register is a retained register.
+    addressOffset: 0x544
+    fields:
+      RESET: {description: Enable or disable pin reset in debug interface mode., bitOffset: 0, bitWidth: 1}
+  RAMONB:
+    description: Ram on/off.
+    addressOffset: 0x554
+    resetValue: 0x3
+    fields:
+      ONRAM2: {description: RAM block 2 behaviour in ON mode., bitOffset: 0, bitWidth: 1}
+      ONRAM3: {description: RAM block 3 behaviour in ON mode., bitOffset: 1, bitWidth: 1}
+      OFFRAM2: {description: RAM block 2 behaviour in OFF mode., bitOffset: 16, bitWidth: 1}
+      OFFRAM3: {description: RAM block 3 behaviour in OFF mode., bitOffset: 17, bitWidth: 1}
+  DCDCEN:
+    description: DCDC converter enable configuration register.
+    addressOffset: 0x578
+    fields:
+      DCDCEN: {description: Enable DCDC converter., bitOffset: 0, bitWidth: 1}
+  DCDCFORCE:
+    description: DCDC power-up force register.
+    addressOffset: 0xa08
+    fields:
+      FORCEOFF: {description: DCDC power-up force off., bitOffset: 0, bitWidth: 1}
+      FORCEON: {description: DCDC power-up force on., bitOffset: 1, bitWidth: 1}
+INTENSET:
+  POFWARN:
+    _read:
+      Disabled: [0, Interrupt disabled.]
+      Enabled: [1, Interrupt enabled.]
+    _write:
+      Set: [1, Enable interrupt on write.]
+INTENCLR:
+  POFWARN:
+    _read:
+      Disabled: [0, Interrupt disabled.]
+      Enabled: [1, Interrupt enabled.]
+    _write:
+      Clear: [1, Disable interrupt on write.]
+RESETREAS:
+  RESETPIN:
+    NotDetected: [0, Reset not detected.]
+    Detected: [1, Reset detected.]
+  DOG:
+    NotDetected: [0, Reset not detected.]
+    Detected: [1, Reset detected.]
+  SREQ:
+    NotDetected: [0, Reset not detected.]
+    Detected: [1, Reset detected.]
+  LOCKUP:
+    NotDetected: [0, Reset not detected.]
+    Detected: [1, Reset detected.]
+  OFF:
+    NotDetected: [0, Reset not detected.]
+    Detected: [1, Reset detected.]
+  LPCOMP:
+    NotDetected: [0, Reset not detected.]
+    Detected: [1, Reset detected.]
+  DIF:
+    NotDetected: [0, Reset not detected.]
+    Detected: [1, Reset detected.]
+RAMSTATUS:
+  RAMBLOCK0:
+    "Off": [0, RAM block 0 is off or powering up.]
+    "On": [1, RAM block 0 is on.]
+  RAMBLOCK1:
+    "Off": [0, RAM block 1 is off or powering up.]
+    "On": [1, RAM block 1 is on.]
+  RAMBLOCK2:
+    "Off": [0, RAM block 2 is off or powering up.]
+    "On": [1, RAM block 2 is on.]
+  RAMBLOCK3:
+    "Off": [0, RAM block 3 is off or powering up.]
+    "On": [1, RAM block 3 is on.]
+SYSTEMOFF:
+  SYSTEMOFF:
+    Enter: [1, Enter system off mode.]
+POFCON:
+  POF:
+    Disabled: [0, Disabled.]
+    Enabled: [1, Enabled.]
+  THRESHOLD:
+    V21: [0, Set threshold to 2.1Volts.]
+    V23: [1, Set threshold to 2.3Volts.]
+    V25: [2, Set threshold to 2.5Volts.]
+    V27: [3, Set threshold to 2.7Volts.]
+RAMON:
+  ONRAM0:
+    RAM0Off: [0, RAM block 0 OFF in ON mode.]
+    RAM0On: [1, RAM block 0 ON in ON mode.]
+  ONRAM1:
+    RAM1Off: [0, RAM block 1 OFF in ON mode.]
+    RAM1On: [1, RAM block 1 ON in ON mode.]
+  OFFRAM0:
+    RAM0Off: [0, RAM block 0 OFF in OFF mode.]
+    RAM0On: [1, RAM block 0 ON in OFF mode.]
+  OFFRAM1:
+    RAM1Off: [0, RAM block 1 OFF in OFF mode.]
+    RAM1On: [1, RAM block 1 ON in OFF mode.]
+RESET:
+  RESET:
+    Disabled: [0, Pin reset in debug interface mode disabled.]
+    Enabled: [1, Pin reset in debug interface mode enabled.]
+RAMONB:
+  ONRAM2:
+    RAM2Off: [0, RAM block 2 OFF in ON mode.]
+    RAM2On: [1, RAM block 2 ON in ON mode.]
+  ONRAM3:
+    RAM3Off: [0, RAM block 33 OFF in ON mode.]
+    RAM3On: [1, RAM block 3 ON in ON mode.]
+  OFFRAM2:
+    RAM2Off: [0, RAM block 2 OFF in OFF mode.]
+    RAM2On: [1, RAM block 2 ON in OFF mode.]
+  OFFRAM3:
+    RAM3Off: [0, RAM block 3 OFF in OFF mode.]
+    RAM3On: [1, RAM block 3 ON in OFF mode.]
+DCDCEN:
+  DCDCEN:
+    Disabled: [0, DCDC converter disabled.]
+    Enabled: [1, DCDC converter enabled.]
+DCDCFORCE:
+  FORCEOFF:
+    NoForce: [0, No force.]
+    Force: [1, Force.]
+  FORCEON:
+    NoForce: [0, No force.]
+    Force: [1, Force.]
