@@ -172,11 +172,12 @@ addresses for the errata, here also as the peripheral `ERRATA_76`.
 The processor of the nRF51 is a Cortex-M0. `cortexm` has only the Cortex-M0+, and nobody has checked what of it fits:
 the nRF51 has no `VTOR`, for example. The `MPU` of the nRF51 is one of Nordic, not that of Arm.
 
-No other source confirms the reset values of the nRF51, and some look wrong. The SVD gives none for `UART0.BAUDRATE`,
-`LPCOMP.REFSEL` and the register `POWER` at 0xFFC of 17 peripherals and those derived from them, so they are 0 here,
-and 0 in `POWER` means off. The SVDs of the nRF52 have another value for the first two and for `RADIO.POWER`. Give
-these registers a value yourself, and do not rely on the defaults of their types. Nordic's start-up code names
-erratum 59: the reset value of `MPU.DISABLEINDEBUG` is not right on some revisions of the chip.
+The headers have no reset values. The SVD gives none for `UART0.BAUDRATE`, `NVMC.READY` and the register `POWER` at 0xFFC of 17
+peripherals and those derived from them, and 0 would be wrong: `nrf51/patches/reset-values.yaml` has what one nRF51822 has after
+a reset. `LPCOMP.REFSEL` is 0 there, other than in the SVDs of the nRF52. The other registers of that chip had the values of
+the SVD, except for a few that show its state, as `POWER.RESETREAS`; `FICR`, `UICR` and `UART0.RXD` were not read. Other
+revisions were not tried. Nordic's start-up code names erratum 59: the reset value of `MPU.DISABLEINDEBUG` is not right on some
+revisions of the chip.
 
 For the SAMDs, CI compares the fragments with the SVDs in the packs, and every register, field, value, access,
 reset value and interrupt in both directions with the C headers in them. They come from the same source, too, so

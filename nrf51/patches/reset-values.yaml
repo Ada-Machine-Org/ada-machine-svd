@@ -1,0 +1,19 @@
+# SPDX-License-Identifier: BSD-3-Clause
+# source: Measured on one nRF51822 (HWID 0x0084 in FICR.CONFIGID, VARIANT 9) through SWD, with the processor stopped at the
+#   reset vector, before the first instruction. BAUDRATE and every POWER got another value first, and had these again after
+#   a reset by AIRCR.SYSRESETREQ. Only WDT.POWER kept what was written: it is 1 again after a reset by the pin. READY was
+#   1 in every reading. The SVD gives no value for these registers, and the Reference Manual was not compared. The SVDs of
+#   the nRF52 have the same for BAUDRATE and RADIO.POWER. LPCOMP.REFSEL is not here: it is 0 after a reset, as in the
+#   SVD, and not 4 as in the nRF52.
+# status: verified-nrf51-2027-01-02
+# owner: Ada-Machine-Org
+# devices: nrf51
+"AAR,ADC,CCM,ECB,GPIOTE,LPCOMP,QDEC,RADIO,RNG,RTC0,SPI0,SPIS1,TEMP,TIMER0,TWI0,UART0,WDT":
+  _modify:
+    POWER: {resetValue: 0x1}
+NVMC:
+  _modify:
+    READY: {resetValue: 0x1}
+UART0:
+  _modify:
+    BAUDRATE: {resetValue: 0x04000000}
