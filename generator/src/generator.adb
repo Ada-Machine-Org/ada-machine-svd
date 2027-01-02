@@ -146,9 +146,8 @@ package body Generator is
      (To                       : in out Source;
       R                        : SVD.Register;
       Name, Type_Name, Address : String;
-      Aligned                  : Boolean;
+      Alignment                : Positive;
       Width                    : Positive);
-   --  Aligned: the address is a multiple of the size
 
    function Remark (R : SVD.Register) return String;
    function Remark
@@ -165,6 +164,12 @@ package body Generator is
 
    function Aligned (Address : SVD.Word; R : SVD.Register) return Boolean
    is (Address mod SVD.Word (R.Size / 8) = 0);
+
+   function Alignment_Of
+     (R : SVD.Register; D : SVD.Device; G : Groups.Group) return Positive;
+   --  Its size in bytes, up to the width of the bus, if the addresses in all these
+   --  peripherals are multiples of it. Otherwise 1: a pair of bytes at an odd
+   --  address, or a register of 24 bits
 
    type Package_Names is record
       S       : Scope;
@@ -713,7 +718,13 @@ package body Generator is
          "record"
          & ASCII.LF
          & Raw (Rec)
-         & "   end record with Object_Size => "
+         & "   end record with "
+         --  For the other sizes GNATprove knows it. What a remote chip sends can be at
+         --  any place in a buffer
+         & (if O = On_Chip and then R.Size in 16 | 32 | 64
+            then ""
+            else "Alignment => 1, ")
+         & "Object_Size => "
          & Image (R.Size)
          & ", Size => "
          & Image (R.Size)
@@ -771,6 +782,24 @@ package body Generator is
       return To_String (Result);
    end Aspects;
 
+   ------------------
+   -- Alignment_Of --
+   ------------------
+
+   function Alignment_Of
+     (R : SVD.Register; D : SVD.Device; G : Groups.Group) return Positive
+   is
+      Bytes : constant Positive := Integer'Min (R.Size, D.Width) / 8;
+   begin
+      return
+        (if R.Size in 8 | 16 | 32 | 64
+           and then
+             (for all M of G.Members =>
+                (D.Peripherals (M).Base + R.Offset) mod SVD.Word (Bytes) = 0)
+         then Bytes
+         else 1);
+   end Alignment_Of;
+
    --------------------
    -- Declare_Object --
    --------------------
@@ -779,16 +808,8 @@ package body Generator is
      (To                       : in out Source;
       R                        : SVD.Register;
       Name, Type_Name, Address : String;
-      Aligned                  : Boolean;
-      Width                    : Positive)
-   is
-      Alignment : constant String :=
-        (if (R.Size in 16 | 32 | 64 and then not Aligned)
-           or else (R.Size not in 16 | 32 | 64 and then Has_Record (R))
-         then ", Alignment => 1"
-         else "");
-      --  A pair of bytes of an 8-bit chip, at an odd address. For the other sizes
-      --  it keeps GNAT from a check at run time, for which it would warn
+      Alignment                : Positive;
+      Width                    : Positive) is
    begin
       Put (To, "      " & Name & " : " & Type_Name);
       Put
@@ -797,8 +818,10 @@ package body Generator is
          & Aspects (R, Width)
          & ", Address => System'To_Address ("
          & Address
-         & ")"
-         & Alignment
+         --  GNATprove needs it to prove the address. If Base is not known when it
+         --  compiles, GNAT makes a check at run time, and no pragma removes it
+         & "), Alignment => "
+         & Image (Alignment)
          & ";");
       Comment (To, Remark (R), 6);
       Put (To, "");
@@ -921,17 +944,15 @@ package body Generator is
       S.Used.Union (Taken);
       for I in P.Registers.First_Index .. P.Registers.Last_Index loop
          declare
-            R          : SVD.Register renames P.Registers (I);
-            Label      : constant String := N.Labels (I);
-            Kind       : constant String :=
+            R         : SVD.Register renames P.Registers (I);
+            Label     : constant String := N.Labels (I);
+            Kind      : constant String :=
               Declare_Register_Type (R, Type_Name_Of (Label, S), S, On_Chip);
-            Address    : constant String :=
+            Address   : constant String :=
               (if Generic_One
                then "Base + " & Hex (R.Offset)
                else Hex (P.Base + R.Offset));
-            Everywhere : constant Boolean :=
-              (for all M of G.Members =>
-                 Aligned (D.Peripherals (M).Base + R.Offset, R));
+            Alignment : constant Positive := Alignment_Of (R, D, G);
          begin
             if R.Count > 1 then
                --  The element is volatile, so that each access is to a whole one
@@ -978,12 +999,12 @@ package body Generator is
                   Put (S.Decls, "");
                   N.Kinds.Append (Many);
                   Declare_Object
-                    (Objects, R, Label, Many, Address, Everywhere, 1);
+                    (Objects, R, Label, Many, Address, Alignment, 1);
                end;
             else
                N.Kinds.Append (Kind);
                Declare_Object
-                 (Objects, R, Label, Kind, Address, Everywhere, D.Width);
+                 (Objects, R, Label, Kind, Address, Alignment, D.Width);
             end if;
          end;
       end loop;
@@ -1020,6 +1041,31 @@ package body Generator is
       Unit    : constant String := Root & "." & To_String (G.Name);
       Objects : Source;
       Result  : Source := Head (D);
+
+      function Legal_Base return String;
+      --  For which other Base the alignment of each register is right, too. Nothing
+      --  if it does not matter
+
+      function Legal_Base return String is
+         Most : Positive := 1;
+      begin
+         for R of G.Shape.Registers loop
+            Most := Integer'Max (@, Alignment_Of (R, D, G));
+         end loop;
+         declare
+            --  The same for all members, or Alignment_Of would be less
+            Rest : constant Natural :=
+              Natural (D.Peripherals (G.Members (1)).Base mod SVD.Word (Most));
+         begin
+            return
+              (if Most = 1
+               then ""
+               else
+                 "A multiple of "
+                 & Image (Most)
+                 & (if Rest = 0 then "" else ", plus " & Image (Rest)));
+         end;
+      end Legal_Base;
 
       function Numbers (Member : Positive) return String;
       --  The other actuals of an instance
@@ -1069,6 +1115,7 @@ package body Generator is
          Put (Result, "   generic");
          Put
            (Result, "      Base : System.Storage_Elements.Integer_Address;");
+         Comment (Result, Legal_Base, 6);
          for F of N.Formals loop
             Put (Result, "      " & F & " : Integer;");
          end loop;
@@ -1076,6 +1123,17 @@ package body Generator is
          Put
            (Result,
             "      use type System.Storage_Elements.Integer_Address;");
+         if Legal_Base /= "" then
+            --  In a program without exception handlers it comes for each register. It
+            --  has no effect on the program that makes the instance, as ".X" would
+            Put
+              (Result,
+               "      pragma Warnings (GNAT, Off, ""*address value may be incompatible*"");");
+            Comment
+              (Result,
+               "If Base is not known, GNAT checks the alignment at run time",
+               6);
+         end if;
          Put (Result, "");
          for I in N.Marks.First_Index .. N.Marks.Last_Index loop
             Put

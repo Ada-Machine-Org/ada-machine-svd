@@ -4,7 +4,8 @@
 Reads the SVD itself, without the code of the generator. Compares for each register
 the names of the peripheral and of itself, address, size, reset value, access, and
 the names, bits and access of its fields; and the interrupts, of the
-chip and of each peripheral. A register whose fields
+chip and of each peripheral. Each register must have the largest alignment that is right for its
+addresses, and for each other Base that the comment allows. A register whose fields
 are over each other is only a number in Ada. It does not compare the names of values,
 and not descriptions.
 
@@ -149,6 +150,12 @@ def full(size):
     return 'Volatile_Full_Access' if size <= width and size in (8, 16, 32, 64) else 'Volatile'
 
 
+def aligned(size, addresses):
+    """The bytes of a register, up to the width of the bus, if all its addresses are multiples of it"""
+    n = min(size, width) // 8
+    return n if size in (8, 16, 32, 64) and all(a % n == 0 for a in addresses) else 1
+
+
 def inherit(e, props):
     return [get(e, t) or p for t, p in zip(('size', 'access', 'resetValue'), props)]
 
@@ -199,7 +206,7 @@ for p in root.iter('peripheral'):
         if r is not None:
             walk(ada(name), r, num(own(p, 'baseAddress')) + shift, '', inherit(p, inherited))
 
-got = collections.defaultdict(list)
+got, bad = collections.defaultdict(list), []
 brought = collections.defaultdict(list)    # Peripheral -> its interrupts: role, number, names in the SVD
 general = collections.defaultdict(list)    # The same, of packages with general names
 there, renamed = {}, []                    # Objects with general names, and what has the names of the data sheet
@@ -223,6 +230,8 @@ def records(text):
     result = {}
     for m in re.finditer(r'type (\w+) is record (.*?) end record with (.*?); for \1 use record (.*?) end record;', text):
         size = int(re.search(r'\bObject_Size => (\d+)', m[3])[1])
+        #  GNATprove knows that of the others
+        assert ('Alignment => 1,' in m[3]) == (size not in (16, 32, 64)), m[1]
         place = {n: (int(a), int(b)) for n, a, b in re.findall(r'(\w+) at 0 range (\d+) \.\. (\d+);', m[4])}
         reset, fields = 0, []
         for n, t, v, c in re.findall(r'(\w+) : (\w+) := (.*?);(?: <(\d+)>)?', m[2]):
@@ -306,10 +315,15 @@ for t in texts.values():
         for known in element, array:
             if first in known:
                 known[n] = known[first]
-    bases, actual = [], {}
+    bases, actual, most = [], {}, 1
     for n, x, more in re.findall(r'package (\w+) is new Instance \((?:Base => )?(16#[0-9A-F_]+#)(.*?)\);', t):
         bases.append((n.lower(), hexadecimal(x)))
         actual[n.lower()] = dict(re.findall(r', (\w+) => (\w+)', more))
+    legal = re.search(r'\bBase : System\.Storage_Elements\.Integer_Address;(?: <(\d+)>)?', t)
+    legal = re.fullmatch(r'A multiple of (\d+)(?:, plus (\d+))?', comments[int(legal[1])].strip()
+                         ) if legal and legal[1] else None
+    every, plus = (int(legal[1]), int(legal[2] or 0)) if legal else (1, 0)
+    bad += [f'{unit}.{n}: the base is not {legal[0]}' for n, b in bases if b % every != plus]
     nothing = re.findall(r"(\w+) : constant := Integer'First;", t)
     for role, value, remark in re.findall(
             r'(?:(\w+)_)?Interrupt(?:_\d+)? : constant(?: Integer)? := (\w+);(?: <(\d+)>)?', t):
@@ -321,8 +335,9 @@ for t in texts.values():
             if actual[u][value] not in nothing:
                 (general if unit in shared else brought)[u].append(
                     (role, int(actual[u][value]), said_as.split(': ')[0].split(', ')))
-    for name, kind, aspects, address, remark in re.findall(
-            r"(\w+) : (\w+) with ([^;]*?), Address => System'To_Address \((.*?)\)[^;]*;(?: <(\d+)>)?", t):
+    for name, kind, aspects, address, alignment, remark in re.findall(
+            r"(\w+) : (\w+) with ([^;]*?), Address => System'To_Address \((.*?)\), Alignment => (\d+);(?: <(\d+)>)?",
+            t):
         remark = comments[int(remark)] if remark else ''
         aspects = set(aspects.split(', '))
         count, step = 1, 0
@@ -337,14 +352,21 @@ for t in texts.values():
             reset = re.search(r'Reset value (16#[0-9A-F_]+#)\.$', remark.strip())
             reset = hexadecimal(reset[1]) if reset else 0
         assert not step or step == size
-        for u, b in bases if 'Base' in address else [(unit, 0)]:
+        offset, places = hexadecimal(address), bases if 'Base' in address else [(unit, 0)]
+        alignment = int(alignment)
+        most = max(most, alignment)
+        if alignment != aligned(size, [b + offset for _, b in places]) or 'Base' in address and (
+                (plus + offset) % alignment or every % alignment):
+            bad.append(f'{unit}.{name}: Alignment => {alignment} is not right')
+        for u, b in places:
             if unit in shared:
                 there[f'{unit}.{u}.{name.lower()}'] = u, real(name, remark, u), remark
             for k in range(count):
-                got[b + hexadecimal(address) + k * step // 8].append(
+                got[b + offset + k * step // 8].append(
                     (Register(u, real(name, remark, u), None, size,
                               [(a, z, real(n, c, u), c, gap) for a, z, n, c, gap in fields],
                               reset, aspects, remark), count))
+    bad += [f'{unit}: each base is a multiple of {most}, not of {every}'] * (bool(bases) and most != every)
 
 
 def stem(name):
@@ -384,7 +406,6 @@ def same(w, g, count):
         a[:2] == b[:2] and like(b[2], a[2], names) and a[3] in b[3] for a, b in zip(w.fields, fields))
 
 
-bad = []
 for at in sorted(want.keys() | got.keys()):
     rest = list(got.get(at, []))
     for w in want.get(at, []):

@@ -122,7 +122,8 @@ is
      Async_Readers,
      Async_Writers,
      Effective_Writes,
-     Address => System'To_Address (16#4000_0000#);
+     Address   => System'To_Address (16#4000_0000#),
+     Alignment => 4;
    --  Values of its own
 
    R1 : R1_Register
@@ -132,7 +133,8 @@ is
      Async_Readers,
      Async_Writers,
      Effective_Writes,
-     Address => System'To_Address (16#4000_0004#);
+     Address   => System'To_Address (16#4000_0004#),
+     Alignment => 4;
    --  The same names, other values: the nearest list counts
 
    SA : SA_Register
@@ -142,7 +144,8 @@ is
      Async_Readers,
      Async_Writers,
      Effective_Writes,
-     Address => System'To_Address (16#4000_0010#);
+     Address   => System'To_Address (16#4000_0010#),
+     Alignment => 4;
    --  Copy A
 
    SB : SB_Register
@@ -152,7 +155,8 @@ is
      Async_Readers,
      Async_Writers,
      Effective_Writes,
-     Address => System'To_Address (16#4000_0014#);
+     Address   => System'To_Address (16#4000_0014#),
+     Alignment => 4;
    --  Copy B
 
    U0 : U0_Register
@@ -162,7 +166,8 @@ is
      Async_Readers,
      Async_Writers,
      Effective_Writes,
-     Address => System'To_Address (16#4000_0018#);
+     Address   => System'To_Address (16#4000_0018#),
+     Alignment => 4;
    --  Its own dim, so not the names A and B. Channel 0 of DMA0
 
    U1 : U1_Register
@@ -172,7 +177,8 @@ is
      Async_Readers,
      Async_Writers,
      Effective_Writes,
-     Address => System'To_Address (16#4000_001C#);
+     Address   => System'To_Address (16#4000_001C#),
+     Alignment => 4;
    --  Its own dim, so not the names A and B. Channel 1 of DMA1
 
    TA : TA_Register
@@ -182,7 +188,8 @@ is
      Async_Readers,
      Async_Writers,
      Effective_Writes,
-     Address => System'To_Address (16#4000_0020#);
+     Address   => System'To_Address (16#4000_0020#),
+     Alignment => 4;
    --  Copy A
 
    TB : TB_Register
@@ -192,7 +199,8 @@ is
      Async_Readers,
      Async_Writers,
      Effective_Writes,
-     Address => System'To_Address (16#4000_0024#);
+     Address   => System'To_Address (16#4000_0024#),
+     Alignment => 4;
    --  Copy B
 
    ONE : ONE_Register
@@ -202,7 +210,8 @@ is
      Async_Readers,
      Async_Writers,
      Effective_Writes,
-     Address => System'To_Address (16#4000_0028#);
+     Address   => System'To_Address (16#4000_0028#),
+     Alignment => 4;
    --  Copy n
 
    MANY : MANY_Array
@@ -212,7 +221,8 @@ is
      Async_Readers,
      Async_Writers,
      Effective_Writes,
-     Address => System'To_Address (16#4000_0030#);
+     Address   => System'To_Address (16#4000_0030#),
+     Alignment => 4;
    --  Buffer n
 
    CH0_CTRL : Bits_32
@@ -222,7 +232,8 @@ is
      Async_Readers,
      Async_Writers,
      Effective_Writes,
-     Address => System'To_Address (16#4000_0040#);
+     Address   => System'To_Address (16#4000_0040#),
+     Alignment => 4;
    --  Reset value 16#10#.
 
    CH1_CTRL : Bits_32
@@ -232,7 +243,8 @@ is
      Async_Readers,
      Async_Writers,
      Effective_Writes,
-     Address => System'To_Address (16#4000_0048#);
+     Address   => System'To_Address (16#4000_0048#),
+     Alignment => 4;
    --  Reset value 16#10#.
 
    DH0_CTRL : Bits_32
@@ -242,7 +254,8 @@ is
      Async_Readers,
      Async_Writers,
      Effective_Writes,
-     Address => System'To_Address (16#4000_0050#);
+     Address   => System'To_Address (16#4000_0050#),
+     Alignment => 4;
    --  Reset value 16#10#.
 
    DH1_CTRL : Bits_32
@@ -252,7 +265,8 @@ is
      Async_Readers,
      Async_Writers,
      Effective_Writes,
-     Address => System'To_Address (16#4000_0058#);
+     Address   => System'To_Address (16#4000_0058#),
+     Alignment => 4;
    --  Reset value 16#10#.
 
    FIRST_CR : Bits_8
@@ -262,7 +276,8 @@ is
      Async_Readers,
      Async_Writers,
      Effective_Writes,
-     Address => System'To_Address (16#4000_0070#);
+     Address   => System'To_Address (16#4000_0070#),
+     Alignment => 1;
 
    CR : Bits_16
    with
@@ -271,7 +286,8 @@ is
      Async_Readers,
      Async_Writers,
      Effective_Writes,
-     Address => System'To_Address (16#4000_0074#);
+     Address   => System'To_Address (16#4000_0074#),
+     Alignment => 2;
 
    LAST_CR2 : Bits_16
    with
@@ -280,7 +296,8 @@ is
      Async_Readers,
      Async_Writers,
      Effective_Writes,
-     Address => System'To_Address (16#4000_0078#);
+     Address   => System'To_Address (16#4000_0078#),
+     Alignment => 2;
 
    PATHS_CR : Bits_8
    with
@@ -289,7 +306,8 @@ is
      Async_Readers,
      Async_Writers,
      Effective_Writes,
-     Address => System'To_Address (16#4000_0060#);
+     Address   => System'To_Address (16#4000_0060#),
+     Alignment => 1;
 
    FROM_PERIPHERAL : Bits_16
    with
@@ -298,6 +316,7 @@ is
      Async_Readers,
      Async_Writers,
      Effective_Writes,
-     Address => System'To_Address (16#4000_0064#);
+     Address   => System'To_Address (16#4000_0064#),
+     Alignment => 2;
 
 end Cases.BASES;

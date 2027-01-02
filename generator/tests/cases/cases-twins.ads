@@ -164,7 +164,8 @@ is
      Async_Readers,
      Async_Writers,
      Effective_Writes,
-     Address => System'To_Address (16#4000_D000#);
+     Address   => System'To_Address (16#4000_D000#),
+     Alignment => 4;
 
    EQUAL : EQUAL_Register
    with
@@ -173,7 +174,8 @@ is
      Async_Readers,
      Async_Writers,
      Effective_Writes,
-     Address => System'To_Address (16#4000_D004#);
+     Address   => System'To_Address (16#4000_D004#),
+     Alignment => 4;
 
    SEVERAL : SEVERAL_Array
    with
@@ -182,7 +184,8 @@ is
      Async_Readers,
      Async_Writers,
      Effective_Writes,
-     Address => System'To_Address (16#4000_D008#);
+     Address   => System'To_Address (16#4000_D008#),
+     Alignment => 4;
 
    OTHER_RESET : OTHER_RESET_Register
    with
@@ -191,7 +194,8 @@ is
      Async_Readers,
      Async_Writers,
      Effective_Writes,
-     Address => System'To_Address (16#4000_D010#);
+     Address   => System'To_Address (16#4000_D010#),
+     Alignment => 4;
 
    OTHER_FIELD : OTHER_FIELD_Register
    with
@@ -200,7 +204,8 @@ is
      Async_Readers,
      Async_Writers,
      Effective_Writes,
-     Address => System'To_Address (16#4000_D014#);
+     Address   => System'To_Address (16#4000_D014#),
+     Alignment => 4;
 
    OTHER_TEXT : OTHER_TEXT_Register
    with
@@ -209,7 +214,8 @@ is
      Async_Readers,
      Async_Writers,
      Effective_Writes,
-     Address => System'To_Address (16#4000_D018#);
+     Address   => System'To_Address (16#4000_D018#),
+     Alignment => 4;
 
    CHANNEL0_CTRL : CHANNEL0_CTRL_Register
    with
@@ -218,7 +224,8 @@ is
      Async_Readers,
      Async_Writers,
      Effective_Writes,
-     Address => System'To_Address (16#4000_D020#);
+     Address   => System'To_Address (16#4000_D020#),
+     Alignment => 4;
    --  Of a channel: the number makes no difference
 
    CHANNEL1_CTRL : CHANNEL1_CTRL_Register
@@ -228,7 +235,8 @@ is
      Async_Readers,
      Async_Writers,
      Effective_Writes,
-     Address => System'To_Address (16#4000_D024#);
+     Address   => System'To_Address (16#4000_D024#),
+     Alignment => 4;
    --  Of a channel: the number makes no difference
 
    CHANNEL2_CTRL : CHANNEL2_CTRL_Register
@@ -238,7 +246,8 @@ is
      Async_Readers,
      Async_Writers,
      Effective_Writes,
-     Address => System'To_Address (16#4000_D02C#);
+     Address   => System'To_Address (16#4000_D02C#),
+     Alignment => 4;
    --  Of a channel: the number makes no difference
 
    COPY0 : COPY0_Register
@@ -248,7 +257,8 @@ is
      Async_Readers,
      Async_Writers,
      Effective_Writes,
-     Address => System'To_Address (16#4000_D030#);
+     Address   => System'To_Address (16#4000_D030#),
+     Alignment => 4;
    --  Of a channel: the number makes no difference
 
    COPY1 : COPY1_Register
@@ -258,7 +268,8 @@ is
      Async_Readers,
      Async_Writers,
      Effective_Writes,
-     Address => System'To_Address (16#4000_D034#);
+     Address   => System'To_Address (16#4000_D034#),
+     Alignment => 4;
    --  Of a channel: the number makes no difference
 
    GROUP0_PINS : GROUP0_PINS_Array
@@ -268,7 +279,8 @@ is
      Async_Readers,
      Async_Writers,
      Effective_Writes,
-     Address => System'To_Address (16#4000_D040#);
+     Address   => System'To_Address (16#4000_D040#),
+     Alignment => 4;
 
    GROUP1_PINS : GROUP1_PINS_Array
    with
@@ -277,7 +289,8 @@ is
      Async_Readers,
      Async_Writers,
      Effective_Writes,
-     Address => System'To_Address (16#4000_D048#);
+     Address   => System'To_Address (16#4000_D048#),
+     Alignment => 4;
 
    GROUP2_PINS : GROUP2_PINS_Array
    with
@@ -286,6 +299,7 @@ is
      Async_Readers,
      Async_Writers,
      Effective_Writes,
-     Address => System'To_Address (16#4000_D050#);
+     Address   => System'To_Address (16#4000_D050#),
+     Alignment => 4;
 
 end Cases.TWINS;

@@ -18,7 +18,11 @@ is
       --  Stops both
       Reserved_2 : Bits_6 := 16#0#;
    end record
-   with Object_Size => 8, Size => 8, Bit_Order => System.Low_Order_First;
+   with
+     Alignment   => 1,
+     Object_Size => 8,
+     Size        => 8,
+     Bit_Order   => System.Low_Order_First;
    for SYNC_Register use
      record
        PSR10      at 0 range 0 .. 0;
@@ -33,7 +37,11 @@ is
       --  Its short name is a word of Ada
       Reserved_3 : Bits_5 := 16#0#;
    end record
-   with Object_Size => 8, Size => 8, Bit_Order => System.Low_Order_First;
+   with
+     Alignment   => 1,
+     Object_Size => 8,
+     Size        => 8,
+     Bit_Order   => System.Low_Order_First;
    for TCR1_Register use
      record
        WGM13_2    at 0 range 0 .. 1;
@@ -73,7 +81,8 @@ is
      Async_Readers,
      Async_Writers,
      Effective_Writes,
-     Address => System'To_Address (16#4000_E105#);
+     Address   => System'To_Address (16#4000_E105#),
+     Alignment => 1;
    --  Count
 
 end Cases.TMR1;

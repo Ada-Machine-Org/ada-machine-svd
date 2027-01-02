@@ -22,8 +22,12 @@ bin/svdgen pac atmega328p.svd ATmega328P src
 With `--check` it writes nothing, and fails if a file would change. It also names files of an earlier
 run that it would not make any more.
 
-In `remote` mode, `<endian>` counts for every register with more than one byte. If a chip sends some of
-them in the other order, as the calibration of the BME280, the SVD must describe those byte by byte.
+In `remote` mode, `<endian>` counts for every register with more than one byte. If a chip sends some of them in the
+other order, as the calibration of the BME280, the SVD must describe those byte by byte.
+
+The records of `remote` have an alignment of 1, because the bytes of a message can be anywhere in a buffer. So
+`Ada.Unchecked_Conversion` between a record and an array of bytes, or one `Storage_Element`, needs no other type in
+between, also for GNATprove.
 
 svdgen refuses an SVD with a mistake that would make a wrong package, and says where it is: a value that
 does not fit into its field, a register of 12 bits, or a `derivedFrom` that can mean two registers.
@@ -46,6 +50,15 @@ of 24, 40, 48 or 56 bits do not compile.
   [example below](#names-with-the-number-of-the-peripheral). On an AVR, these are the records of 16 bits. They can't have
   `Volatile_Full_Access`. If you assign an aggregate to the register itself, the compiler may read it and write it in
   several steps, and GNAT with GCC even writes the low byte first. The same is so for a single component.
+- **Each object says its alignment**, and GNATprove needs it to prove the address. It is the size of the register in
+  bytes, up to the width of the bus, so always 1 on an AVR. It is also 1 if an address is not a multiple of it. An
+  `Instance` of your own can have any `Base` that is right for its registers. The comment there says which:
+  `A multiple of 4`. GNATprove checks each instance, and says `address in address clause might not be an integral
+  multiple of alignment of object` if a `Base` is wrong.
+  For a `Base` that the compiler does not know, as a parameter, GNAT makes this check when the program runs, and calls
+  the last chance handler if it is wrong. So the machine code is larger than with the packages before 2027.01.003. With
+  `pragma Suppress`, `-gnatp` and `pragma Restrictions (No_Exceptions)` the check is still there. To remove it, write
+  `pragma Restrictions (No_Elaboration_Code);` at the top of the file that makes the instance.
 - **Equal peripherals share their types.** The package has a generic `Instance` with the registers, and
   an instance for each peripheral. A driver takes any of them:
   `generic with package U is new Chip.UART.Instance (<>);`
@@ -241,13 +254,13 @@ says: hardware may change them, and writing has an effect. Reading has one only 
 sh tests/run.sh CHIP.svd...
 ```
 
-This makes the packages of each chip, compiles them with all warnings as errors, and compares them with
-the SVD, which `tests/check_pac.py` reads without the code of the generator: name, address, size, reset
-value and access of every register, bits, names and access of every field, and the interrupts of the chip and
-of each peripheral. It does not compare the names of values. `tests/cases.svd` has what few chips need, with the packages that must
-come out. `tests/twins.adb` uses equal types of one package, `tests/general.adb` the general names and those of the
-data sheet, and `tests/errors.py` puts mistakes into the SVD. After a change that is meant to change the
-packages:
+This makes the packages of each chip, compiles them with all warnings as errors, and compares them with the SVD,
+which `tests/check_pac.py` reads without the code of the generator: name, address, size, alignment, reset value
+and access of every register, bits, names and access of every field, and the interrupts of the chip and of each
+peripheral. It does not compare the names of values. `tests/cases.svd` has what few chips need, with the
+packages that must come out. `tests/twins.adb` uses equal types of one package, `tests/general.adb` the general
+names and those of the data sheet, and `tests/errors.py` puts mistakes into the SVD. After a change that is
+meant to change the packages:
 
 ```bash
 bin/svdgen pac tests/cases.svd Cases tests/cases

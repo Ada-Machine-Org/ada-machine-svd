@@ -52,6 +52,7 @@ package SVD is
       Read_Action       : Boolean := False;
       Writing           : Text;
       Reset             : Word := 0;
+      Has_Reset         : Boolean := False;  --  The file says what Reset is
       Count             : Positive :=
         1;     --  More than 1: an array without gaps
       Array_Name        : Text;

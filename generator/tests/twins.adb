@@ -108,5 +108,11 @@ begin
       "an element of an array");
    Check
      (SPEED_Field'Size = 1 and then EQUAL_Register'Object_Size = 32, "sizes");
+   Check
+     (FIRST_Register'Alignment = 4
+      and then EQUAL_Register'Alignment = 4
+      and then EQUAL'Alignment = 4
+      and then SEVERAL'Alignment = 4,
+      "alignments");
    Check (THIRD_NOTATION_Field'Enum_Rep (D) = 3, "the numbers of the values");
 end Twins;

@@ -41,7 +41,11 @@ is
       --  Too late. LATEn or LATE in the data sheet. Read only.
       Reserved_6 : Bits_2 := 16#0#;
    end record
-   with Object_Size => 8, Size => 8, Bit_Order => System.Low_Order_First;
+   with
+     Alignment   => 1,
+     Object_Size => 8,
+     Size        => 8,
+     Bit_Order   => System.Low_Order_First;
    for SCRA_Register use
      record
        U2X        at 0 range 0 .. 0;
@@ -61,7 +65,11 @@ is
       --  It has no number
       Reserved_4 : Bits_4 := 16#0#;
    end record
-   with Object_Size => 8, Size => 8, Bit_Order => System.Low_Order_First;
+   with
+     Alignment   => 1,
+     Object_Size => 8,
+     Size        => 8,
+     Bit_Order   => System.Low_Order_First;
    for SCRB_Register use
      record
        TXB8       at 0 range 0 .. 0;
@@ -117,7 +125,8 @@ is
         Async_Readers,
         Async_Writers,
         Effective_Writes,
-        Address => System'To_Address (Base + 16#2#);
+        Address   => System'To_Address (Base + 16#2#),
+        Alignment => 1;
       --  Data. SDRn in the data sheet
 
       SSR : Bits_8
@@ -125,7 +134,8 @@ is
         Volatile_Full_Access,
         Import,
         Async_Writers,
-        Address => System'To_Address (Base + 16#3#);
+        Address   => System'To_Address (Base + 16#3#),
+        Alignment => 1;
       --  State. SSRn in the data sheet. Read only.
 
       SBUF : SBUF_Array
@@ -135,7 +145,8 @@ is
         Async_Readers,
         Async_Writers,
         Effective_Writes,
-        Address => System'To_Address (Base + 16#4#);
+        Address   => System'To_Address (Base + 16#4#),
+        Alignment => 1;
       --  Buffer. SBUFn in the data sheet
 
    end Instance;

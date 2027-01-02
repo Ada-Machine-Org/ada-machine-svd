@@ -39,7 +39,8 @@ is
      Async_Readers,
      Async_Writers,
      Effective_Writes,
-     Address => System'To_Address (16#4000_3000#);
+     Address   => System'To_Address (16#4000_3000#),
+     Alignment => 4;
 
    A : A_Register
    with
@@ -48,6 +49,7 @@ is
      Async_Readers,
      Async_Writers,
      Effective_Writes,
-     Address => System'To_Address (16#4000_3004#);
+     Address   => System'To_Address (16#4000_3004#),
+     Alignment => 4;
 
 end Cases.NAMES;

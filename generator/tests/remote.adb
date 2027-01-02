@@ -29,5 +29,10 @@ begin
       raise Program_Error with "mode";
    elsif To_Humidity ([16#12#, 16#34#]).Value /= 16#1234# then
       raise Program_Error with "humidity";
+   elsif CTRL_MEAS_Register'Alignment /= 1
+     or else PRESS_Register'Alignment /= 1
+     or else HUM_Register'Alignment /= 1
+   then
+      raise Program_Error with "a byte of a buffer can be at any address";
    end if;
 end Remote;

@@ -30,10 +30,13 @@ is
 
    generic
       Base : System.Storage_Elements.Integer_Address;
+      --  A multiple of 4
       N10_Interrupt_Number : Integer;
       N1_Interrupt_Number : Integer;
    package Instance is
       use type System.Storage_Elements.Integer_Address;
+      pragma Warnings (GNAT, Off, "*address value may be incompatible*");
+      --  If Base is not known, GNAT checks the alignment at run time
 
       N10_Interrupt : constant Integer := N10_Interrupt_Number;
       --  PAIR0_10, PAIR1_10
@@ -47,7 +50,8 @@ is
         Async_Readers,
         Async_Writers,
         Effective_Writes,
-        Address => System'To_Address (Base + 16#0#);
+        Address   => System'To_Address (Base + 16#0#),
+        Alignment => 4;
 
    end Instance;
 

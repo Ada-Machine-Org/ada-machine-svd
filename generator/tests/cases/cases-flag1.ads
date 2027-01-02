@@ -16,7 +16,8 @@ is
      Async_Readers,
      Async_Writers,
      Effective_Writes,
-     Address => System'To_Address (16#4000_8100#);
+     Address   => System'To_Address (16#4000_8100#),
+     Alignment => 4;
    --  Write 0 to clear.
 
 end Cases.FLAG1;

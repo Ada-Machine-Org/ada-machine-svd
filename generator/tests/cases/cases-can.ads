@@ -15,8 +15,11 @@ is
 
    generic
       Base : System.Storage_Elements.Integer_Address;
+      --  A multiple of 4
    package Instance is
       use type System.Storage_Elements.Integer_Address;
+      pragma Warnings (GNAT, Off, "*address value may be incompatible*");
+      --  If Base is not known, GNAT checks the alignment at run time
 
       CCR : Bits_32
       with
@@ -25,7 +28,8 @@ is
         Async_Readers,
         Async_Writers,
         Effective_Writes,
-        Address => System'To_Address (Base + 16#0#);
+        Address   => System'To_Address (Base + 16#0#),
+        Alignment => 4;
       --  With the number. CCRn in the data sheet
 
       CSR : Bits_32
@@ -35,7 +39,8 @@ is
         Async_Readers,
         Async_Writers,
         Effective_Writes,
-        Address => System'To_Address (Base + 16#4#);
+        Address   => System'To_Address (Base + 16#4#),
+        Alignment => 4;
       --  With the number. CSRn in the data sheet
 
       CTX : Bits_32
@@ -45,7 +50,8 @@ is
         Async_Readers,
         Async_Writers,
         Effective_Writes,
-        Address => System'To_Address (Base + 16#8#);
+        Address   => System'To_Address (Base + 16#8#),
+        Alignment => 4;
       --  With the number. CTXn in the data sheet
 
       MB0 : Bits_32
@@ -55,7 +61,8 @@ is
         Async_Readers,
         Async_Writers,
         Effective_Writes,
-        Address => System'To_Address (Base + 16#10#);
+        Address   => System'To_Address (Base + 16#10#),
+        Alignment => 4;
       --  Buffer 0
 
       MB1 : Bits_32
@@ -65,7 +72,8 @@ is
         Async_Readers,
         Async_Writers,
         Effective_Writes,
-        Address => System'To_Address (Base + 16#14#);
+        Address   => System'To_Address (Base + 16#14#),
+        Alignment => 4;
       --  Buffer 1
 
    end Instance;

@@ -21,6 +21,7 @@ is
      Async_Readers,
      Async_Writers,
      Effective_Writes,
-     Address => System'To_Address (16#4000_1000#);
+     Address   => System'To_Address (16#4000_1000#),
+     Alignment => 2;
 
 end Cases.PATHS;

@@ -16,10 +16,13 @@ is
 
    generic
       Base : System.Storage_Elements.Integer_Address;
+      --  A multiple of 4
       EV_Interrupt_2_Number : Integer;
       ER_Interrupt_Number_2 : Integer;
    package Instance is
       use type System.Storage_Elements.Integer_Address;
+      pragma Warnings (GNAT, Off, "*address value may be incompatible*");
+      --  If Base is not known, GNAT checks the alignment at run time
 
       EV_Interrupt_2 : constant Integer := EV_Interrupt_2_Number;
       --  BUS1_EV, BUS2_EV_TOM1
@@ -33,7 +36,8 @@ is
         Async_Readers,
         Async_Writers,
         Effective_Writes,
-        Address => System'To_Address (Base + 16#0#);
+        Address   => System'To_Address (Base + 16#0#),
+        Alignment => 4;
 
       ER_Interrupt_Number : Bits_32
       with
@@ -42,7 +46,8 @@ is
         Async_Readers,
         Async_Writers,
         Effective_Writes,
-        Address => System'To_Address (Base + 16#4#);
+        Address   => System'To_Address (Base + 16#4#),
+        Alignment => 4;
 
       NO_INTERRUPT : Bits_32
       with
@@ -51,7 +56,8 @@ is
         Async_Readers,
         Async_Writers,
         Effective_Writes,
-        Address => System'To_Address (Base + 16#8#);
+        Address   => System'To_Address (Base + 16#8#),
+        Alignment => 4;
 
    end Instance;
 
