@@ -1,0 +1,49 @@
+# SPDX-License-Identifier: Apache-2.0
+# source: Data sheet DS60001507N (SAM D5x/E5x), table 10-1: a SERCOM has an interrupt for each of the bits 0, 1 and 2
+#   of its INTFLAG, and one for the bits 3, 4, 5 and 7. The flags are in the sections INTFLAG of USART, SPI, I2C host
+#   (I2CM) and I2C client (I2CS). The SVDs describe all four as "Serial Communication Interface".
+# status: unverified
+# owner: Ada-Machine-Org
+# devices: atsamd51* atsame5*
+SERCOM0:
+  _modify:
+    _interrupts:
+      SERCOM0_0: {description: &bit0 "INTFLAG bit 0: DRE of USART and SPI, MB of I2CM, PREC of I2CS"}
+      SERCOM0_1: {description: &bit1 "INTFLAG bit 1: TXC of USART and SPI, SB of I2CM, AMATCH of I2CS"}
+      SERCOM0_2: {description: &bit2 "INTFLAG bit 2: RXC of USART and SPI, DRDY of I2CS"}
+      SERCOM0_OTHER: {description: &rest "INTFLAG bits 3 to 7: ERROR, also RXS, CTSIC and RXBRK of USART, SSL of SPI"}
+SERCOM1:
+  _modify:
+    _interrupts:
+      SERCOM1_0: {description: *bit0}
+      SERCOM1_1: {description: *bit1}
+      SERCOM1_2: {description: *bit2}
+      SERCOM1_OTHER: {description: *rest}
+SERCOM2:
+  _modify:
+    _interrupts:
+      SERCOM2_0: {description: *bit0}
+      SERCOM2_1: {description: *bit1}
+      SERCOM2_2: {description: *bit2}
+      SERCOM2_OTHER: {description: *rest}
+SERCOM3:
+  _modify:
+    _interrupts:
+      SERCOM3_0: {description: *bit0}
+      SERCOM3_1: {description: *bit1}
+      SERCOM3_2: {description: *bit2}
+      SERCOM3_OTHER: {description: *rest}
+SERCOM4:
+  _modify:
+    _interrupts:
+      SERCOM4_0: {description: *bit0}
+      SERCOM4_1: {description: *bit1}
+      SERCOM4_2: {description: *bit2}
+      SERCOM4_OTHER: {description: *rest}
+SERCOM5:
+  _modify:
+    _interrupts:
+      SERCOM5_0: {description: *bit0}
+      SERCOM5_1: {description: *bit1}
+      SERCOM5_2: {description: *bit2}
+      SERCOM5_OTHER: {description: *rest}
