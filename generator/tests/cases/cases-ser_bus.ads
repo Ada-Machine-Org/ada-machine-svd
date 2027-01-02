@@ -48,6 +48,10 @@ is
         Alignment => 1;
       --  Control A. SCRnA in the data sheet
 
+      Base_Address : constant System.Storage_Elements.Integer_Address := Base;
+      --  For a DMA, and for the same registers at another place
+      SCRA_Address : constant System.Storage_Elements.Integer_Address := Base;
+
    end Instance;
 
    package SER0_BUS is new Instance (16#4000_E000#);

@@ -20,4 +20,8 @@ is
      Alignment => 4;
    --  Write 0 to clear.
 
+   Base_Address : constant := 16#4000_8100#;
+   --  For a DMA, and for the same registers at another place
+   SR_Address   : constant := 16#4000_8100#;
+
 end Cases.FLAG1;

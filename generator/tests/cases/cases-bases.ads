@@ -319,4 +319,27 @@ is
      Address   => System'To_Address (16#4000_0064#),
      Alignment => 2;
 
+   Base_Address            : constant := 16#4000_0000#;
+   --  For a DMA, and for the same registers at another place
+   R0_Address              : constant := 16#4000_0000#;
+   R1_Address              : constant := 16#4000_0004#;
+   SA_Address              : constant := 16#4000_0010#;
+   SB_Address              : constant := 16#4000_0014#;
+   U0_Address              : constant := 16#4000_0018#;
+   U1_Address              : constant := 16#4000_001C#;
+   TA_Address              : constant := 16#4000_0020#;
+   TB_Address              : constant := 16#4000_0024#;
+   ONE_Address             : constant := 16#4000_0028#;
+   MANY_Address            : constant := 16#4000_0030#;
+   --  Of the first element. The next one is 4 bytes behind it
+   CH0_CTRL_Address        : constant := 16#4000_0040#;
+   CH1_CTRL_Address        : constant := 16#4000_0048#;
+   DH0_CTRL_Address        : constant := 16#4000_0050#;
+   DH1_CTRL_Address        : constant := 16#4000_0058#;
+   FIRST_CR_Address        : constant := 16#4000_0070#;
+   CR_Address              : constant := 16#4000_0074#;
+   LAST_CR2_Address        : constant := 16#4000_0078#;
+   PATHS_CR_Address        : constant := 16#4000_0060#;
+   FROM_PERIPHERAL_Address : constant := 16#4000_0064#;
+
 end Cases.BASES;

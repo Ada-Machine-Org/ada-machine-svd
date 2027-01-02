@@ -122,4 +122,13 @@ is
      Alignment => 4;
    --  Write only, and once.
 
+   Base_Address     : constant := 16#4000_2000#;
+   --  For a DMA, and for the same registers at another place
+   MIXED_Address    : constant := 16#4000_2400#;
+   FLAGS_Address    : constant := 16#4000_2010#;
+   CONTROL_Address  : constant := 16#4000_2014#;
+   PORT_OUT_Address : constant := 16#4000_2004#;
+   STATUS_Address   : constant := 16#4000_2008#;
+   ONCE_Address     : constant := 16#4000_200C#;
+
 end Cases.VALUES;

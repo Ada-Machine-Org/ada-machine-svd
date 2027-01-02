@@ -93,6 +93,14 @@ is
         Alignment => 1;
       --  Count. TCNTn in the data sheet
 
+      Base_Address : constant System.Storage_Elements.Integer_Address := Base;
+      --  For a DMA, and for the same registers at another place
+      SYNC_Address : constant System.Storage_Elements.Integer_Address :=
+        Base + 16#C#;
+      TCR_Address  : constant System.Storage_Elements.Integer_Address := Base;
+      TCNT_Address : constant System.Storage_Elements.Integer_Address :=
+        Base + 16#1#;
+
    end Instance;
 
    package TMR0 is new

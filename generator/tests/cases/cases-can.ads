@@ -76,6 +76,18 @@ is
         Alignment => 4;
       --  Buffer 1
 
+      Base_Address : constant System.Storage_Elements.Integer_Address := Base;
+      --  For a DMA, and for the same registers at another place
+      CCR_Address  : constant System.Storage_Elements.Integer_Address := Base;
+      CSR_Address  : constant System.Storage_Elements.Integer_Address :=
+        Base + 16#4#;
+      CTX_Address  : constant System.Storage_Elements.Integer_Address :=
+        Base + 16#8#;
+      MB0_Address  : constant System.Storage_Elements.Integer_Address :=
+        Base + 16#10#;
+      MB1_Address  : constant System.Storage_Elements.Integer_Address :=
+        Base + 16#14#;
+
    end Instance;
 
    package CAN0 is new Instance (16#4000_E300#);

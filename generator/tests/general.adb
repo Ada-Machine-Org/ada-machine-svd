@@ -3,7 +3,8 @@
 --  SER has general names for SER0, SER1 and SER2, so one driver is for all of them.
 --  SER1 has the names of the data sheet for the same registers
 
-with System; use System;
+with System;                  use System;
+with System.Storage_Elements; use System.Storage_Elements;
 with Cases.GP;
 with Cases.GPB;
 with Cases.SER;
@@ -17,6 +18,9 @@ procedure General is
    package Driver is
       function Where return Address
       is (U.SDR'Address);
+      function Place return Integer_Address
+      is (U.SDR_Address);
+      --  The same as a number, which is possible in SPARK, too
       function Interrupt return Integer
       is (U.RX_Interrupt);
       function Has_Sent return Boolean
@@ -53,11 +57,22 @@ procedure General is
       end if;
    end Check;
 
+   Distance : constant := SDR1_Address - Cases.SER1.Base_Address;
+   --  Static
+
    Same : constant Cases.SER.SCRA_Register := SCR1A_Register'(others => <>);
 begin
    Check (Stop_Bits (Same.STOP) = 2, "the value after a reset");
    Check (D1.Where = SDR1'Address, "the address of a name");
    Check (D0.Where /= D1.Where, "two addresses");
+   Check
+     (D1.Place = To_Integer (D1.Where)
+      and then D1.Place = SDR1_Address
+      and then D0.Place = Cases.SER0.Base_Address + Distance,
+      "an address as a number");
+   Check
+     (To_Integer (SBUF1 (1)'Address) = SBUF1_Address + 1,
+      "the address of an element");
    Check
      (D0.Interrupt = 20 and then D1.Interrupt = Cases.SER1.RX_Interrupt,
       "interrupts");

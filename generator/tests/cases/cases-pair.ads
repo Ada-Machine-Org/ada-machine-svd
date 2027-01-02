@@ -53,6 +53,10 @@ is
         Address   => System'To_Address (Base + 16#0#),
         Alignment => 4;
 
+      Base_Address : constant System.Storage_Elements.Integer_Address := Base;
+      --  For a DMA, and for the same registers at another place
+      R_Address    : constant System.Storage_Elements.Integer_Address := Base;
+
    end Instance;
 
    package PAIR0 is new

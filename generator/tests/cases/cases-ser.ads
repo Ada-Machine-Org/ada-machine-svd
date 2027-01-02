@@ -149,6 +149,19 @@ is
         Alignment => 1;
       --  Buffer. SBUFn in the data sheet
 
+      Base_Address : constant System.Storage_Elements.Integer_Address := Base;
+      --  For a DMA, and for the same registers at another place
+      SCRA_Address : constant System.Storage_Elements.Integer_Address := Base;
+      SCRB_Address : constant System.Storage_Elements.Integer_Address :=
+        Base + 16#1#;
+      SDR_Address  : constant System.Storage_Elements.Integer_Address :=
+        Base + 16#2#;
+      SSR_Address  : constant System.Storage_Elements.Integer_Address :=
+        Base + 16#3#;
+      SBUF_Address : constant System.Storage_Elements.Integer_Address :=
+        Base + 16#4#;
+      --  Of the first element. The next one is 1 byte behind it
+
    end Instance;
 
    package SER0 is new

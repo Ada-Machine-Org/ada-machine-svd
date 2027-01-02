@@ -19,4 +19,11 @@ is
    --  Port A data, with the name of the package
    GPCRA : GP.GPCR_Register renames GP.GPA.GPCR;
    --  Port A control
+
+   Base_Address  : constant := 16#4000_E200#;
+   --  For a DMA, and for the same registers at another place
+   PINA_Address  : constant := 16#4000_E200#;
+   GPA_Address   : constant := 16#4000_E201#;
+   GPCRA_Address : constant := 16#4000_E202#;
+
 end Cases.GPA;

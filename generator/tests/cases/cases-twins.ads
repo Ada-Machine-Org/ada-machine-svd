@@ -302,4 +302,25 @@ is
      Address   => System'To_Address (16#4000_D050#),
      Alignment => 4;
 
+   Base_Address          : constant := 16#4000_D000#;
+   --  For a DMA, and for the same registers at another place
+   FIRST_Address         : constant := 16#4000_D000#;
+   EQUAL_Address         : constant := 16#4000_D004#;
+   SEVERAL_Address       : constant := 16#4000_D008#;
+   --  Of the first element. The next one is 4 bytes behind it
+   OTHER_RESET_Address   : constant := 16#4000_D010#;
+   OTHER_FIELD_Address   : constant := 16#4000_D014#;
+   OTHER_TEXT_Address    : constant := 16#4000_D018#;
+   CHANNEL0_CTRL_Address : constant := 16#4000_D020#;
+   CHANNEL1_CTRL_Address : constant := 16#4000_D024#;
+   CHANNEL2_CTRL_Address : constant := 16#4000_D02C#;
+   COPY0_Address         : constant := 16#4000_D030#;
+   COPY1_Address         : constant := 16#4000_D034#;
+   GROUP0_PINS_Address   : constant := 16#4000_D040#;
+   --  Of the first element. The next one is 4 bytes behind it
+   GROUP1_PINS_Address   : constant := 16#4000_D048#;
+   --  Of the first element. The next one is 4 bytes behind it
+   GROUP2_PINS_Address   : constant := 16#4000_D050#;
+   --  Of the first element. The next one is 4 bytes behind it
+
 end Cases.TWINS;

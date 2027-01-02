@@ -125,8 +125,11 @@ README = '''\
 
 The registers of {what} as packages in Ada and SPARK, made by svdgen from the SVDs of
 [ada-machine-svd]({repository}), version {version}. The package is `{Pac}`, with a child for each
-kind of peripheral, whatever the chip is. Each peripheral has the numbers of its interrupts. Choose the chip in
-the `alire.toml` of your program:
+kind of peripheral, whatever the chip is. Each peripheral has the numbers of its interrupts, and each register also has
+its address as a constant, for a DMA: `NAME_Address`. What a driver must know, also for SPARK, is in the
+[documentation]({repository}/blob/{version}/generator/README.md#what-the-packages-look-like).
+
+Choose the chip in the `alire.toml` of your program:
 
 ```toml
 [configuration.values]

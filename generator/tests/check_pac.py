@@ -5,7 +5,8 @@ Reads the SVD itself, without the code of the generator. Compares for each regis
 the names of the peripheral and of itself, address, size, reset value, access, and
 the names, bits and access of its fields; and the interrupts, of the
 chip and of each peripheral. Each register must have the largest alignment that is right for its
-addresses, and for each other Base that the comment allows. A register whose fields
+addresses, and for each other Base that the comment allows. Each has a constant with its address,
+and the peripheral, too. A register whose fields
 are over each other is only a number in Ada. It does not compare the names of values,
 and not descriptions.
 
@@ -142,6 +143,7 @@ REMARKS = {'read-only': 'Read only.', 'write-only': 'Write only.', 'writeonce': 
            'read-writeonce': 'Can be written once.', 'read-write': ''}
 Register = collections.namedtuple('Register', 'peripheral name array size fields reset aspects remark')
 want = collections.defaultdict(list)
+placed = collections.defaultdict(set)      # Peripheral -> its addresses. Two can have one name in Ada
 labels = collections.defaultdict(list)     # Peripheral -> names of its registers, and those of arrays
 width = num(own(root, 'width') or '32')
 
@@ -203,6 +205,7 @@ inherited = inherit(root, ['32', 'read-write', '0'])
 for p in root.iter('peripheral'):
     r = part(p, 'registers')
     for name, shift in copies(p):
+        placed[ada(name)].add(num(own(p, 'baseAddress')) + shift)
         if r is not None:
             walk(ada(name), r, num(own(p, 'baseAddress')) + shift, '', inherit(p, inherited))
 
@@ -218,6 +221,21 @@ def hexadecimal(s):
 
 def said(text):
     return re.sub(r'\s+', ' ', re.sub(r'^ *-- ', '', text, flags=re.M))
+
+
+def misplaced(unit, text, bases, objects):
+    """What is wrong with the constants for addresses: first that of the peripheral, then those of the objects, with
+    their distance if it is an array. From Base, if they are for all instances"""
+    given = [(n, hexadecimal(x) if x else 0, comments[int(c)] if c else '') for n, x, c in re.findall(
+        r'(\w+) : constant(?: System\.Storage_Elements\.Integer_Address)? := (?:Base(?: \+ )?)?(16#[0-9A-F_]+#)?;'
+        r'(?: <(\d+)>)?', text)]
+    if len(given) != len(objects) + 1 or not re.fullmatch(r'base_address(_\d+)?', given[0][0].lower()) \
+            or given[0][1] not in bases:
+        return [f'{unit}: {len(given)} addresses for {len(objects)} registers, the first is {given[:1]}']
+    return [f'{unit}: {name}, {x:#x}, is not the address of {w}, {at:#x}'
+            for (name, x, remark), (w, at, step) in zip(given[1:], objects)
+            if x != at or not re.fullmatch(rf'{w}_address(_\d+)?', name.lower())
+            or (f'next one is {step} byte' in remark) != (step > 0)]
 
 
 def equal(text):
@@ -301,13 +319,15 @@ for t in texts.values():
     common |= {n: b for n, b in types(t).items() if re.fullmatch(r'Bits_\d+', n)}
 RENAMES = r'(\w+) : [\w.]+ renames (?:\w+\.)*?(\w+\.\w+\.\w+);(?: <(\d+)>)?'
 shared = {x.split('.')[0].lower() for t in texts.values() for _, x, _ in re.findall(RENAMES, t)}
+outside = []                               # Where the addresses are for objects of another package
 for t in texts.values():
     widths = common | types(re.sub(r' <\d+>', '', t))
     record = records(t)
     t = re.sub(r'(?<!;) <\d+>', '', t)
     unit = re.search(r'package [\w.]*?(\w+) with SPARK_Mode', t)[1].lower()
-    renamed += [(unit, n.lower(), x.lower(), comments[int(c)] if c else '')
-                for n, x, c in re.findall(RENAMES, t)]
+    mine = [(unit, n.lower(), x.lower(), comments[int(c)] if c else '') for n, x, c in re.findall(RENAMES, t)]
+    renamed += mine
+    outside += [(unit, t, mine)] if mine else []
     element = {n: (b, a) for n, b, a in re.findall(r'type (\w+) is new (\w+) with (\w+);', t)}
     array = {n: (int(c) + 1, e, int(s)) for n, c, e, s in re.findall(
         r'type (\w+) is array \(0 \.\. (\d+)\) of (\w+) with Component_Size => (\d+);', t)}
@@ -315,7 +335,7 @@ for t in texts.values():
         for known in element, array:
             if first in known:
                 known[n] = known[first]
-    bases, actual, most = [], {}, 1
+    bases, actual, objects, most = [], {}, [], 1
     for n, x, more in re.findall(r'package (\w+) is new Instance \((?:Base => )?(16#[0-9A-F_]+#)(.*?)\);', t):
         bases.append((n.lower(), hexadecimal(x)))
         actual[n.lower()] = dict(re.findall(r', (\w+) => (\w+)', more))
@@ -358,15 +378,21 @@ for t in texts.values():
         if alignment != aligned(size, [b + offset for _, b in places]) or 'Base' in address and (
                 (plus + offset) % alignment or every % alignment):
             bad.append(f'{unit}.{name}: Alignment => {alignment} is not right')
+        objects.append((name.lower(), offset, size // 8 if count > 1 else 0))
         for u, b in places:
             if unit in shared:
-                there[f'{unit}.{u}.{name.lower()}'] = u, real(name, remark, u), remark
+                there[f'{unit}.{u}.{name.lower()}'] = u, real(name, remark, u), remark, b + offset, objects[-1][2]
             for k in range(count):
                 got[b + offset + k * step // 8].append(
                     (Register(u, real(name, remark, u), None, size,
                               [(a, z, real(n, c, u), c, gap) for a, z, n, c, gap in fields],
                               reset, aspects, remark), count))
     bad += [f'{unit}: each base is a multiple of {most}, not of {every}'] * (bool(bases) and most != every)
+    if objects:
+        own_bases = set().union(*(a for u, a in placed.items() if re.fullmatch(rf'{u}(_k)?(_\d+)?', unit)))
+        bad += misplaced(unit, t, {0} if bases else own_bases, objects)
+for unit, t, mine in outside:
+    bad += misplaced(unit, t, placed[unit], [(n, *there[x][3:]) for _, n, x, _ in mine])
 
 
 def stem(name):
@@ -417,7 +443,7 @@ for at in sorted(want.keys() | got.keys()):
     bad += [f'{at:#x}: {g[0]} is not in the SVD' for g in rest] if not bad else []
 
 for unit, name, x, remark in renamed:
-    u, possible, said_there = there.pop(x, ('', (), ''))
+    u, possible, said_there, *_ = there.pop(x, ('', (), ''))
     if u != unit or not any(like(name, n, possible) for n in possible) or any(
             r in said_there and r not in remark for r in REMARKS.values()):
         bad.append(f'{unit}.{name} is not {x}')

@@ -84,6 +84,17 @@ is
         Address   => System'To_Address (Base + 16#4#),
         Alignment => 1;
 
+      Base_Address   : constant System.Storage_Elements.Integer_Address :=
+        Base;
+      --  For a DMA, and for the same registers at another place
+      COUNT_Address  : constant System.Storage_Elements.Integer_Address :=
+        Base;
+      NEXT_Address   : constant System.Storage_Elements.Integer_Address :=
+        Base + 16#3#;
+      SAMPLE_Address : constant System.Storage_Elements.Integer_Address :=
+        Base + 16#4#;
+      --  Of the first element. The next one is 3 bytes behind it
+
    end Instance;
 
    package TIM0 is new Instance (Base => 16#4000_6000#, Interrupt_Number => 7);

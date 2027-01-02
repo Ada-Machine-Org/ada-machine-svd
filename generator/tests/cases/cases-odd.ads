@@ -26,6 +26,10 @@ is
         Address   => System'To_Address (Base + 16#0#),
         Alignment => 1;
 
+      Base_Address : constant System.Storage_Elements.Integer_Address := Base;
+      --  For a DMA, and for the same registers at another place
+      PAIR_Address : constant System.Storage_Elements.Integer_Address := Base;
+
    end Instance;
 
    package ODD0 is new Instance (16#4000_9000#);

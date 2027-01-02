@@ -43,4 +43,10 @@ is
      Alignment => 1;
    --  Data
 
+   Base_Address : constant := 16#4000_E400#;
+   --  For a DMA, and for the same registers at another place
+   CR_Address   : constant := 16#4000_E400#;
+   SR_Address   : constant := 16#4000_E401#;
+   DR3_Address  : constant := 16#4000_E402#;
+
 end Cases.FEW3;

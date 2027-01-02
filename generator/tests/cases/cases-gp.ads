@@ -67,6 +67,14 @@ is
         Alignment => 1;
       --  Port x control. GPCRx in the data sheet
 
+      Base_Address : constant System.Storage_Elements.Integer_Address := Base;
+      --  For a DMA, and for the same registers at another place
+      PIN_Address  : constant System.Storage_Elements.Integer_Address := Base;
+      GP_Address   : constant System.Storage_Elements.Integer_Address :=
+        Base + 16#1#;
+      GPCR_Address : constant System.Storage_Elements.Integer_Address :=
+        Base + 16#2#;
+
    end Instance;
 
    package GPA is new Instance (16#4000_E200#);

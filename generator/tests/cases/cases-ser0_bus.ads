@@ -16,4 +16,9 @@ is
 
    SCR0A : SER_BUS.SCRA_Register renames SER_BUS.SER0_BUS.SCRA;
    --  Control A
+
+   Base_Address  : constant := 16#4000_E000#;
+   --  For a DMA, and for the same registers at another place
+   SCR0A_Address : constant := 16#4000_E000#;
+
 end Cases.SER0_BUS;

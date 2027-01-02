@@ -85,4 +85,10 @@ is
      Alignment => 1;
    --  Count
 
+   Base_Address  : constant := 16#4000_E104#;
+   --  For a DMA, and for the same registers at another place
+   SYNC_Address  : constant := 16#4000_E10C#;
+   TCR1_Address  : constant := 16#4000_E104#;
+   TCNT1_Address : constant := 16#4000_E105#;
+
 end Cases.TMR1;

@@ -180,6 +180,8 @@ package body Generator is
       Marks   : Name_Vectors.Vector;     --  The interrupts
       Formals : Name_Vectors.Vector;     --  Their numbers, if it is generic
       Nothing : Unbounded_String;        --  That of No_Interrupt
+      Places  : Name_Vectors.Vector;     --  The addresses of the registers
+      Base    : Unbounded_String;        --  The address of the peripheral
    end record;
    --  What the package for some peripherals declares
 
@@ -193,6 +195,12 @@ package body Generator is
 
    function Constants (N : Package_Names) return Source;
    --  The numbers of the interrupts, if it is for one peripheral
+
+   function Addresses
+     (G : Groups.Group; Generic_One : Boolean; N : Package_Names)
+      return Source;
+   --  A constant for the address of each register: SPARK does not allow 'Address in
+   --  a program that gives it to a DMA
 
    procedure Add_Registers
      (Files       : in out File_Maps.Map;
@@ -1024,7 +1032,59 @@ package body Generator is
       end loop;
       N.Nothing :=
         To_Unbounded_String (Unique ("No_Interrupt", S.Used, S.Codes));
+      --  The last ones, so that no other name depends on them
+      N.Base := To_Unbounded_String (Unique ("Base_Address", S.Used, S.Codes));
+      for L of N.Labels loop
+         N.Places.Append (Unique (L & "_Address", S.Used, S.Codes));
+      end loop;
    end Declare_Registers;
+
+   ---------------
+   -- Addresses --
+   ---------------
+
+   function Addresses
+     (G : Groups.Group; Generic_One : Boolean; N : Package_Names) return Source
+   is
+      P      : SVD.Peripheral renames G.Shape;
+      Result : Source;
+
+      procedure Add (Name : String; Offset : SVD.Word);
+
+      procedure Add (Name : String; Offset : SVD.Word) is
+      begin
+         Put
+           (Result,
+            (if Generic_One
+             then
+               "      "
+               & Name
+               & " : constant System.Storage_Elements.Integer_Address := Base"
+               & (if Offset = 0 then "" else " + " & Hex (Offset))
+             else "   " & Name & " : constant := " & Hex (P.Base + Offset))
+            & ";");
+      end Add;
+   begin
+      Add (To_String (N.Base), 0);
+      Comment
+        (Result,
+         "For a DMA, and for the same registers at another place",
+         (if Generic_One then 6 else 3));
+      for I in P.Registers.First_Index .. P.Registers.Last_Index loop
+         Add (N.Places (I), P.Registers (I).Offset);
+         if P.Registers (I).Count > 1 then
+            Comment
+              (Result,
+               "Of the first element. The next one is "
+               & Image (P.Registers (I).Size / 8)
+               & (if P.Registers (I).Size = 8 then " byte" else " bytes")
+               & " behind it",
+               (if Generic_One then 6 else 3));
+         end if;
+      end loop;
+      Put (Result, "");
+      return Result;
+   end Addresses;
 
    -------------------
    -- Add_Registers --
@@ -1148,7 +1208,9 @@ package body Generator is
          if not N.Marks.Is_Empty then
             Put (Result, "");
          end if;
-         Put (Result, Raw (Objects) & "   end Instance;");
+         Put (Result, Raw (Objects));
+         Put
+           (Result, Raw (Addresses (G, Generic_One, N)) & "   end Instance;");
          Put (Result, "");
          for I in N.Members.First_Index .. N.Members.Last_Index loop
             Put
@@ -1164,6 +1226,7 @@ package body Generator is
       else
          Put (Result, Raw (Constants (N)));
          Put (Result, Raw (Objects));
+         Put (Result, Raw (Addresses (G, Generic_One, N)));
       end if;
       Put (Result, "end " & Unit & ";");
       Files.Insert (File_Name (Unit), Contents (Result));
@@ -1287,6 +1350,8 @@ package body Generator is
                & ";");
             Comment (Result, Remark (P.Registers (I)), 3);
          end loop;
+         Put (Result, "");
+         Put (Result, Raw (Addresses (G, False, Mine)));
       end;
       Put (Result, "end " & Unit & ";");
       Files.Insert (File_Name (Unit), Contents (Result));

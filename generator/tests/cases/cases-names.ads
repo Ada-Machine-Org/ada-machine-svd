@@ -52,4 +52,9 @@ is
      Address   => System'To_Address (16#4000_3004#),
      Alignment => 4;
 
+   Base_Address      : constant := 16#4000_3000#;
+   --  For a DMA, and for the same registers at another place
+   BITS_32_K_Address : constant := 16#4000_3000#;
+   A_Address         : constant := 16#4000_3004#;
+
 end Cases.NAMES;

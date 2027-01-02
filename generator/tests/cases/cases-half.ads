@@ -39,6 +39,12 @@ is
         Address   => System'To_Address (Base + 16#2#),
         Alignment => 4;
 
+      Base_Address  : constant System.Storage_Elements.Integer_Address := Base;
+      --  For a DMA, and for the same registers at another place
+      FIRST_Address : constant System.Storage_Elements.Integer_Address := Base;
+      WORD_Address  : constant System.Storage_Elements.Integer_Address :=
+        Base + 16#2#;
+
    end Instance;
 
    package HALF0 is new Instance (16#4000_F002#);

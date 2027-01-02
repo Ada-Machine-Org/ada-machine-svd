@@ -70,6 +70,8 @@ of 24, 40, 48 or 56 bits do not compile.
   every runtime. The child `Interrupts` has all interrupts of the chip with the names of the manufacturer.
   A peripheral without registers has no package, so its interrupts are only there.
   An interrupt is not inherited with `derivedFrom`, and one that several peripherals share must be in each of them.
+- **Each register has its address as a constant, too:** `UARTDR_Address` for `UARTDR`, and `Base_Address` for the
+  peripheral. See [below](#addresses-for-a-dma).
 - **Registers and fields of the same kind share one type.** If two equal types of a package have names that differ only
   in numbers, the second one is a subtype: `subtype CHANNEL7_CHCTRLA_Register is CHANNEL0_CHCTRLA_Register;`. So one
   procedure is for all channels of a DMA controller, or for all pins of a port. See [below](#one-procedure-for-all-channels).
@@ -120,6 +122,24 @@ procedure Pull (Pin : in out GROUP0_PINCFG_Element);
 ...
 Pull (GROUP1_PINCFG (4));
 ```
+
+### Addresses for a DMA
+
+SPARK allows `U.UARTDR'Address` only to place another object. A driver that gives the address to a DMA takes the constant:
+
+```ada
+Channel.Send (Data, To => Bits_32 (U.UARTDR_Address));
+```
+
+- In an `Instance`, these constants are of the type `System.Storage_Elements.Integer_Address`. GNATprove knows their
+  values. For the linker they are data, 2 or 4 bytes each. Link with `-Wl,--gc-sections`, or all of them are in the
+  program.
+- In a package without `Instance`, and in one with the names of the data sheet, they are named numbers. So they are
+  static, and need no conversion: `To => STM32_PAC.DCMI.DR_Address`.
+- For an array of registers, it is the address of the first element, and the comment says how far it is to the next one:
+  `U.BUF_Address + 4 * Integer_Address (I)` if the first index is 0 and the comment says 4 bytes.
+- `Base_Address` is for what the SVD does not have, for example the same registers at another place where a 1 sets or
+  clears a bit: `package Setting is new UART.Instance (U.Base_Address + 16#2000#, U.Interrupt);` on an RP2040.
 
 ### Names with the number of the peripheral
 
@@ -257,10 +277,10 @@ sh tests/run.sh CHIP.svd...
 This makes the packages of each chip, compiles them with all warnings as errors, and compares them with the SVD,
 which `tests/check_pac.py` reads without the code of the generator: name, address, size, alignment, reset value
 and access of every register, bits, names and access of every field, and the interrupts of the chip and of each
-peripheral. It does not compare the names of values. `tests/cases.svd` has what few chips need, with the
-packages that must come out. `tests/twins.adb` uses equal types of one package, `tests/general.adb` the general
-names and those of the data sheet, and `tests/errors.py` puts mistakes into the SVD. After a change that is
-meant to change the packages:
+peripheral. It also looks at the constants for the addresses. It does not compare the names of values.
+`tests/cases.svd` has what few chips need, with the packages that must come out. `tests/twins.adb` uses equal
+types of one package, `tests/general.adb` the general names and those of the data sheet, and `tests/errors.py`
+puts mistakes into the SVD. After a change that is meant to change the packages:
 
 ```bash
 bin/svdgen pac tests/cases.svd Cases tests/cases

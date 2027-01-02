@@ -59,6 +59,16 @@ is
         Address   => System'To_Address (Base + 16#8#),
         Alignment => 4;
 
+      Base_Address                :
+        constant System.Storage_Elements.Integer_Address := Base;
+      --  For a DMA, and for the same registers at another place
+      EV_INTERRUPT_Address        :
+        constant System.Storage_Elements.Integer_Address := Base;
+      ER_Interrupt_Number_Address :
+        constant System.Storage_Elements.Integer_Address := Base + 16#4#;
+      NO_INTERRUPT_Address        :
+        constant System.Storage_Elements.Integer_Address := Base + 16#8#;
+
    end Instance;
 
    package BUS1 is new

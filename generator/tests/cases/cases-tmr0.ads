@@ -24,4 +24,11 @@ is
    --  Control
    TCNT0 : Bits_8 renames TMR.TMR0.TCNT;
    --  Count
+
+   Base_Address  : constant := 16#4000_E100#;
+   --  For a DMA, and for the same registers at another place
+   SYNC_Address  : constant := 16#4000_E10C#;
+   TCR0_Address  : constant := 16#4000_E100#;
+   TCNT0_Address : constant := 16#4000_E101#;
+
 end Cases.TMR0;

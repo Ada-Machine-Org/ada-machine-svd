@@ -24,4 +24,8 @@ is
      Address   => System'To_Address (16#4000_1000#),
      Alignment => 2;
 
+   Base_Address : constant := 16#4000_1000#;
+   --  For a DMA, and for the same registers at another place
+   CR_Address   : constant := 16#4000_1000#;
+
 end Cases.PATHS;
