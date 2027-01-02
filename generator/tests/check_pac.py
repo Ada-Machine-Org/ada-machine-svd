@@ -3,7 +3,7 @@
 
 Reads the SVD itself, without the code of the generator. Compares for each register
 the names of the peripheral and of itself, address, size, reset value, access, and
-the names, bits and access of its fields; and the interrupts, of the
+the names, bits and access of its fields, and what a read does; and the interrupts, of the
 chip and of each peripheral. Each register must have the largest alignment that is right for its
 addresses, and for each other Base that the comment allows. Each has a constant with its address,
 and the peripheral, too. A register whose fields
@@ -141,6 +141,15 @@ def ada(name):
 #  What a comment says that the types can't. A description may have the same words
 REMARKS = {'read-only': 'Read only.', 'write-only': 'Write only.', 'writeonce': 'Write only, and once.',
            'read-writeonce': 'Can be written once.', 'read-write': ''}
+READS = {'': '', 'modifyExternal': 'Reading changes something else.'}
+
+
+def remarks(e, access):
+    """Of a field or a register: its access, and what a read does"""
+    action = get(e, 'readAction')
+    return REMARKS[access], READS.get(action, 'Reading changes it.')
+
+
 Register = collections.namedtuple('Register', 'peripheral name array size fields reset aspects remark')
 want = collections.defaultdict(list)
 placed = collections.defaultdict(set)      # Peripheral -> its addresses. Two can have one name in Ada
@@ -185,7 +194,7 @@ def walk(unit, node, address, prefix, props):
                 if x.tag == 'field':
                     low, high = bits(x)
                     how = (get(x, 'access') or access).lower()
-                    fields += [(low + s, high + s, ada(n), REMARKS[how] if how != access else '')
+                    fields += [(low + s, high + s, ada(n), remarks(x, how if how != access else 'read-write'))
                                for n, s in copies(x)]
                     matters |= bool(get(x, 'readAction'))
             fields.sort()
@@ -198,7 +207,7 @@ def walk(unit, node, address, prefix, props):
             aspects |= {'Async_Readers', 'Effective_Writes'} if matters or access != 'read-only' else set()
             want[at].append(Register(
                 unit, ada(prefix + name), ada(prefix + fill(own(e, 'name'), '')), size, fields, reset, aspects,
-                REMARKS[access]))
+                remarks(e, access) if readable else (REMARKS[access],)))
 
 
 inherited = inherit(root, ['32', 'read-write', '0'])
@@ -413,23 +422,27 @@ def like(mine, theirs, others):
 units = [ada(n) for p in root.iter('peripheral') for n, _ in copies(p)]
 
 
+def has(comment, remark):
+    return all(x in comment for x in remark)
+
+
 def same(w, g, count):
     if not like(g.peripheral, w.peripheral, units):
         return False
     names = labels[w.peripheral]
     if not (like(g.name, w.array, names) if count > 1 else like(g.name, w.name, names)):
         return False
-    if (w.size, w.aspects, w.reset) != (g.size, g.aspects, g.reset) or w.remark not in g.remark:
+    if (w.size, w.aspects, w.reset) != (g.size, g.aspects, g.reset) or not has(g.remark, w.remark):
         return False
     #  A field of the chip may have the name of a gap
     bits = {f[:2] for f in w.fields}
     fields = [f for f in g.fields if not f[4] or f[:2] in bits]
     if len(w.fields) < 2 and len(fields) < 2 and all(f[:2] == (0, w.size - 1) for f in w.fields + fields):
         #  One field that fills the register is no record, except for 24 bits
-        return all(f[3] in g.remark + ''.join(x[3] for x in fields) for f in w.fields)
+        return all(has(g.remark + ''.join(x[3] for x in fields), f[3]) for f in w.fields)
     names = [f[2] for f in w.fields]
     return len(w.fields) == len(fields) and all(
-        a[:2] == b[:2] and like(b[2], a[2], names) and a[3] in b[3] for a, b in zip(w.fields, fields))
+        a[:2] == b[:2] and like(b[2], a[2], names) and has(b[3], a[3]) for a, b in zip(w.fields, fields))
 
 
 for at in sorted(want.keys() | got.keys()):

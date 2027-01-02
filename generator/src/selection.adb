@@ -30,6 +30,9 @@ package body Selection is
      (Into : in out SVD.Register; R : SVD.Register; Same_Bits : Boolean);
    --  What both can do. With Same_Bits, Into also gets the fields of R
 
+   function Of_Fields (R : SVD.Register) return SVD.Read_Effect;
+   --  That of the register with those of its fields
+
    procedure Find
      (D       : SVD.Device;
       Path    : String;
@@ -236,6 +239,19 @@ package body Selection is
       return Result;
    end Paths;
 
+   ---------------
+   -- Of_Fields --
+   ---------------
+
+   function Of_Fields (R : SVD.Register) return SVD.Read_Effect is
+      Result : SVD.Read_Effect := R.Read_Action;
+   begin
+      for F of R.Fields loop
+         Result := SVD.Read_Effect'Max (@, F.Read_Action);
+      end loop;
+      return Result;
+   end Of_Fields;
+
    -----------
    -- Merge --
    -----------
@@ -246,7 +262,7 @@ package body Selection is
       if Into.Kind /= R.Kind then
          Into.Kind := SVD.Read_Write;
       end if;
-      Into.Read_Action := @ or R.Read_Action;
+      Into.Read_Action := SVD.Read_Effect'Max (@, R.Read_Action);
       if Into.Writing /= R.Writing then
          Into.Writing := Null_Unbounded_String;
       end if;
@@ -364,8 +380,7 @@ package body Selection is
                        with Path & " is no range in " & To_String (D.Name);
                   end if;
                   R.Description := Null_Unbounded_String;
-                  R.Read_Action :=
-                    @ or else (for some F of R.Fields => F.Read_Action);
+                  R.Read_Action := Of_Fields (R);
                   Row := R.Name;
                   while Next < P.Registers (Goal).Offset loop
                      Next := @ + Step;
@@ -377,9 +392,7 @@ package body Selection is
                         then
                            Merge (R, Other, Same_Bits => False);
                            R.Read_Action :=
-                             @
-                             or else
-                               (for some F of Other.Fields => F.Read_Action);
+                             SVD.Read_Effect'Max (@, Of_Fields (Other));
                            R.Fields := Common (@, Other.Fields);
                            Append (Row, " " & Other.Name);
                            Met := True;

@@ -75,6 +75,13 @@ package body SVD is
 
    function Kind_Of (E : Node; S : String) return Access_Kind;
 
+   function Effect_Of (E : Node) return Read_Effect
+   is (if Get (E, "readAction") = ""
+       then None
+       elsif Get (E, "readAction") = "modifyExternal"
+       then Elsewhere
+       else Here);
+
    function Inherit (P : Properties; E : Node) return Properties;
 
    type Copies is record
@@ -906,7 +913,7 @@ package body SVD is
                              (if Kind = ""
                               then To.Kind
                               else Kind_Of (N, Kind)),
-                           Read_Action => Get (N, "readAction") /= "",
+                           Read_Action => Effect_Of (N),
                            Writing     => +Get (N, "modifiedWriteValues"),
                            Values      => Values_Of (N, Low, High)));
                   end;
@@ -971,7 +978,7 @@ package body SVD is
                   Offset      => Offset + Place (N, "addressOffset", 2 ** 32),
                   Size        => Mine.Size,
                   Kind        => Mine.Kind,
-                  Read_Action => Get (N, "readAction") /= "",
+                  Read_Action => Effect_Of (N),
                   Writing     => +Get (N, "modifiedWriteValues"),
                   Reset       => Mine.Reset,
                   Has_Reset   => Mine.Has_Reset,

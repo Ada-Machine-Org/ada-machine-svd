@@ -15,6 +15,7 @@ package body Generator is
    use type SVD.Word;
    use type SVD.Value;
    use type SVD.Access_Kind;
+   use type SVD.Read_Effect;
    use type Ada.Containers.Count_Type;
 
    package Text_Maps is new
@@ -134,7 +135,8 @@ package body Generator is
    function Reading_Matters (R : SVD.Register) return Boolean
    is (Readable (R)
        and then
-         (R.Read_Action or else (for some F of R.Fields => F.Read_Action)));
+         (R.Read_Action /= SVD.None
+          or else (for some F of R.Fields => F.Read_Action /= SVD.None)));
 
    function Aspects
      (R : SVD.Register; Width : Positive; Always : Boolean := False)
@@ -363,6 +365,12 @@ package body Generator is
        then "A write sets it."
        else "");
 
+   function Remark (E : SVD.Read_Effect) return String
+   is (case E is
+         when SVD.None      => "",
+         when SVD.Elsewhere => "Reading changes something else.",
+         when SVD.Here      => "Reading changes it.");
+
    function Remark (F : SVD.Field; Of_Register : SVD.Access_Kind) return String
    is (Join
          (Join
@@ -370,7 +378,7 @@ package body Generator is
                (To_String (F.Description),
                 (if F.Kind = Of_Register then "" else Remark (F.Kind))),
              Writing (To_String (F.Writing))),
-          (if F.Read_Action then "Reading changes it." else "")));
+          Remark (F.Read_Action)));
 
    function Remark (R : SVD.Register) return String is
       Text : constant String :=
@@ -378,9 +386,7 @@ package body Generator is
           (Join
              (Join (To_String (R.Description), Remark (R.Kind)),
               Writing (To_String (R.Writing))),
-           (if R.Read_Action and then Readable (R)
-            then "Reading changes it."
-            else ""));
+           (if Readable (R) then Remark (R.Read_Action) else ""));
    begin
       if Has_Record (R) then
          return Text;
