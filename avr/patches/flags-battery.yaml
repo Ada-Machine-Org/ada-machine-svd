@@ -1,0 +1,31 @@
+# SPDX-License-Identifier: Apache-2.0
+# source: Flags that are cleared by writing 1, "by writing a logic one to the flag" or "to it": sections BPIFR, CADCSRB,
+#   VADCSR, ROCR, BGCSR and CHGDCSR of the data sheets 8024 (ATmega8HVA, 16HVA) and 8042 (ATmega16HVB, 32HVB). That of
+#   the ATmega16HVA2 was not read, its modules are the same.
+# status: unverified
+# owner: Ada-Machine-Org
+# devices: atmega16h* atmega32h* atmega8hva
+BATTERY_PROTECTION:
+  BPIFR:
+    _modify:
+      "*": {modifiedWriteValues: oneToClear}
+COULOMB_COUNTER:
+  CADCSRB:
+    _modify:
+      "CADACIF,CADRCIF,CADICIF": {modifiedWriteValues: oneToClear}
+ADC:
+  VADCSR:
+    _modify:
+      VADCCIF: {modifiedWriteValues: oneToClear}
+VOLTAGE_REGULATOR:
+  ROCR:
+    _modify:
+      ROCWIF: {modifiedWriteValues: oneToClear}
+"?~BANDGAP":
+  "?~BGCSR":
+    _modify:
+      BGSCDIF: {modifiedWriteValues: oneToClear}
+"?~CHARGER_DETECT":
+  CHGDCSR:
+    _modify:
+      CHGDIF: {modifiedWriteValues: oneToClear}

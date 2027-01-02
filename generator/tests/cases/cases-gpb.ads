@@ -19,4 +19,11 @@ is
    --  Port B data, with the name of the package
    GPCRB : GP.GPCR_Register renames GP.GPB.GPCR;
    --  Port B control
+
+   Base_Address  : constant := 16#4000_E203#;
+   --  For a DMA, and for the same registers at another place
+   PINB_Address  : constant := 16#4000_E203#;
+   GPB_Address   : constant := 16#4000_E204#;
+   GPCRB_Address : constant := 16#4000_E205#;
+
 end Cases.GPB;

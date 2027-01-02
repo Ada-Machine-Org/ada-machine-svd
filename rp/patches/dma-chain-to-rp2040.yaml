@@ -1,0 +1,15 @@
+# SPDX-License-Identifier: BSD-3-Clause
+# source: The text of the RP2350 in src/rp2350/hardware_regs/include/hardware/regs/dma.h of pico-sdk 2.3.1. The RP2040
+#   is the same there: DMA_CHn_CTRL_TRIG_CHAIN_TO_RESET is 0 for all 12 channels (src/rp2040/.../dma.h), but its text
+#   lacks the note.
+# status: unverified
+# owner: Ada-Machine-Org
+# devices: rp2040
+DMA:
+  "CH*_CTRL_TRIG":
+    _modify:
+      CHAIN_TO:
+        description: >-
+          When this channel completes, it will trigger the channel indicated by CHAIN_TO. Disable by setting
+          CHAIN_TO = _(this channel)_. Note this field resets to 0, so channels 1 and above will chain to channel 0
+          by default. Set this field to avoid this behaviour.

@@ -62,7 +62,8 @@ is
      Async_Readers,
      Async_Writers,
      Effective_Writes,
-     Address => System'To_Address (16#4000_2400#);
+     Address   => System'To_Address (16#4000_2400#),
+     Alignment => 4;
 
    FLAGS : Bits_32
    with
@@ -71,7 +72,8 @@ is
      Async_Readers,
      Async_Writers,
      Effective_Writes,
-     Address => System'To_Address (16#4000_2010#);
+     Address   => System'To_Address (16#4000_2010#),
+     Alignment => 4;
    --  Interrupts. PENDING: One bit for each. Write 1 to clear. Reset value
    --  16#8000_0001#.
 
@@ -82,7 +84,8 @@ is
      Async_Readers,
      Async_Writers,
      Effective_Writes,
-     Address => System'To_Address (16#4000_2014#);
+     Address   => System'To_Address (16#4000_2014#),
+     Alignment => 4;
 
    PORT_OUT : Bits_32
    with
@@ -91,7 +94,8 @@ is
      Async_Readers,
      Async_Writers,
      Effective_Writes,
-     Address => System'To_Address (16#4000_2004#);
+     Address   => System'To_Address (16#4000_2004#),
+     Alignment => 4;
    --  SPARK must not believe that it gives back what was written. Write
    --  only.
 
@@ -103,7 +107,8 @@ is
      Async_Writers,
      Effective_Writes,
      Effective_Reads,
-     Address => System'To_Address (16#4000_2008#);
+     Address   => System'To_Address (16#4000_2008#),
+     Alignment => 4;
    --  Read only.
 
    ONCE : Bits_32
@@ -113,7 +118,17 @@ is
      Async_Readers,
      Async_Writers,
      Effective_Writes,
-     Address => System'To_Address (16#4000_200C#);
+     Address   => System'To_Address (16#4000_200C#),
+     Alignment => 4;
    --  Write only, and once.
+
+   Base_Address     : constant := 16#4000_2000#;
+   --  For a DMA, and for the same registers at another place
+   MIXED_Address    : constant := 16#4000_2400#;
+   FLAGS_Address    : constant := 16#4000_2010#;
+   CONTROL_Address  : constant := 16#4000_2014#;
+   PORT_OUT_Address : constant := 16#4000_2004#;
+   STATUS_Address   : constant := 16#4000_2008#;
+   ONCE_Address     : constant := 16#4000_200C#;
 
 end Cases.VALUES;

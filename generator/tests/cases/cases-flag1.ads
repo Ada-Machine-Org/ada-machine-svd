@@ -16,7 +16,12 @@ is
      Async_Readers,
      Async_Writers,
      Effective_Writes,
-     Address => System'To_Address (16#4000_8100#);
+     Address   => System'To_Address (16#4000_8100#),
+     Alignment => 4;
    --  Write 0 to clear.
+
+   Base_Address : constant := 16#4000_8100#;
+   --  For a DMA, and for the same registers at another place
+   SR_Address   : constant := 16#4000_8100#;
 
 end Cases.FLAG1;

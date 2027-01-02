@@ -125,8 +125,11 @@ README = '''\
 
 The registers of {what} as packages in Ada and SPARK, made by svdgen from the SVDs of
 [ada-machine-svd]({repository}), version {version}. The package is `{Pac}`, with a child for each
-kind of peripheral, whatever the chip is. Each peripheral has the numbers of its interrupts. Choose the chip in
-the `alire.toml` of your program:
+kind of peripheral, whatever the chip is. Each peripheral has the numbers of its interrupts, and each register also has
+its address as a constant, for a DMA: `NAME_Address`. What a driver must know, also for SPARK, is in the
+[documentation]({repository}/blob/{version}/generator/README.md#what-the-packages-look-like).
+
+Choose the chip in the `alire.toml` of your program:
 
 ```toml
 [configuration.values]
@@ -174,6 +177,13 @@ their kind. In `AVR_PAC.USART`, `UCSRB` is `UCSR0B` of `USART0` and `UCSR1B` of 
 peripheral that differs from the others in more than the number has only the names of the data sheet. The
 [documentation]({repository}/blob/{version}/generator/README.md#names-with-the-number-of-the-peripheral) has the rules
 and an example.
+
+'''
+
+#  For the AVRs, whose bus has 8 bits
+WIDE = '''\
+Write a record of 16 bits, as `UBRR`, from a constant or a variable, as in the example there. If you assign an aggregate
+or a single component to the register itself, the compiler may write it in several steps, and the low byte first.
 
 '''
 
@@ -432,6 +442,7 @@ def pack(version, directory, tool, out, previous):
             sources, places = once(t, more['name'])
             #  Only a package with the names of the data sheet has a renaming
             general = GENERAL.format(**more) if any(b' renames ' in s for s in sources.values()) else ''
+            general += WIDE if f == 'avr' else ''
             name = f'{more["name"]}-{crate}'
             archive(f'{out}/{name}.tar.gz', name, {
                 **sources, 'LICENSE': licences[text], 'alire.toml': MANIFEST.format(**more).encode(),

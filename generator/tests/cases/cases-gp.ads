@@ -19,7 +19,11 @@ is
       --  All of them
       Reserved_2 : Bits_6 := 16#0#;
    end record
-   with Object_Size => 8, Size => 8, Bit_Order => System.Low_Order_First;
+   with
+     Alignment   => 1,
+     Object_Size => 8,
+     Size        => 8,
+     Bit_Order   => System.Low_Order_First;
    for GPCR_Register use
      record
        PU         at 0 range 0 .. 0;
@@ -37,7 +41,8 @@ is
         Volatile_Full_Access,
         Import,
         Async_Writers,
-        Address => System'To_Address (Base + 16#0#);
+        Address   => System'To_Address (Base + 16#0#),
+        Alignment => 1;
       --  Port x input. PINx in the data sheet. Read only.
 
       GP : Bits_8
@@ -47,7 +52,8 @@ is
         Async_Readers,
         Async_Writers,
         Effective_Writes,
-        Address => System'To_Address (Base + 16#1#);
+        Address   => System'To_Address (Base + 16#1#),
+        Alignment => 1;
       --  Port x data, with the name of the package. GPx in the data sheet
 
       GPCR : GPCR_Register
@@ -60,6 +66,14 @@ is
         Address   => System'To_Address (Base + 16#2#),
         Alignment => 1;
       --  Port x control. GPCRx in the data sheet
+
+      Base_Address : constant System.Storage_Elements.Integer_Address := Base;
+      --  For a DMA, and for the same registers at another place
+      PIN_Address  : constant System.Storage_Elements.Integer_Address := Base;
+      GP_Address   : constant System.Storage_Elements.Integer_Address :=
+        Base + 16#1#;
+      GPCR_Address : constant System.Storage_Elements.Integer_Address :=
+        Base + 16#2#;
 
    end Instance;
 

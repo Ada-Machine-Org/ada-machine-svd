@@ -20,7 +20,11 @@ is
       --  Stops both
       Reserved_2 : Bits_6 := 16#0#;
    end record
-   with Object_Size => 8, Size => 8, Bit_Order => System.Low_Order_First;
+   with
+     Alignment   => 1,
+     Object_Size => 8,
+     Size        => 8,
+     Bit_Order   => System.Low_Order_First;
    for SYNC_Register use
      record
        PSR10      at 0 range 0 .. 0;
@@ -35,7 +39,11 @@ is
       --  Its short name is a word of Ada. DOn in the data sheet
       Reserved_3 : Bits_5 := 16#0#;
    end record
-   with Object_Size => 8, Size => 8, Bit_Order => System.Low_Order_First;
+   with
+     Alignment   => 1,
+     Object_Size => 8,
+     Size        => 8,
+     Bit_Order   => System.Low_Order_First;
    for TCR_Register use
      record
        WGM3_2     at 0 range 0 .. 1;
@@ -81,8 +89,17 @@ is
         Async_Readers,
         Async_Writers,
         Effective_Writes,
-        Address => System'To_Address (Base + 16#1#);
+        Address   => System'To_Address (Base + 16#1#),
+        Alignment => 1;
       --  Count. TCNTn in the data sheet
+
+      Base_Address : constant System.Storage_Elements.Integer_Address := Base;
+      --  For a DMA, and for the same registers at another place
+      SYNC_Address : constant System.Storage_Elements.Integer_Address :=
+        Base + 16#C#;
+      TCR_Address  : constant System.Storage_Elements.Integer_Address := Base;
+      TCNT_Address : constant System.Storage_Elements.Integer_Address :=
+        Base + 16#1#;
 
    end Instance;
 

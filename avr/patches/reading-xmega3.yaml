@@ -1,0 +1,53 @@
+# SPDX-License-Identifier: Apache-2.0
+# source: What a read does in the ATtiny of series 0, 1 and 2 and the ATmega of series 0 (avrxmega3 for the compiler).
+#   Data sheets DS40002318A (ATtiny202 to 406), DS40002288A (ATtiny417 to 817), DS40002204A (ATtiny1614 to 1617),
+#   DS40002234A (ATtiny1624 to 1627) and DS40002173A (ATmega4808, 4809), section of each register or its flag:
+#   USART: a byte out of the buffer, by RXDATAL or RXDATAH, as CHSIZE says. SPI: DATA clears IF and WRCOL after
+#   INTFLAGS was read, or takes a byte out of the buffer. TWI: MDATA clears RIF, WIF and CLKHOLD, SDATA clears DIF,
+#   and with SMEN a read also answers on the bus. ADC: RES and RESULT clear RESRDY, SAMPLE clears SAMPRDY. TCB: CCMP
+#   clears CAPT in the modes that capture. TCD: CAPTUREA and CAPTUREB take no new value until they are read. The
+#   data sheets of the other chips were not read.
+# status: unverified
+# owner: Ada-Machine-Org
+# devices: atmega160* atmega320* atmega480* atmega80* attiny160* attiny161* attiny162* attiny202 attiny204
+#   attiny21* attiny3* attiny402 attiny404 attiny406 attiny41* attiny42* attiny80* attiny81* attiny824 attiny826
+#   attiny827
+USART0:
+  RXDATAL:
+    _modify:
+      DATA: {readAction: modify}
+  RXDATAH:
+    _modify:
+      "*": {readAction: modify}
+SPI0:
+  DATA:
+    _add:
+      DATA: {bitOffset: 0, bitWidth: 8, readAction: modify}
+TWI0:
+  MDATA:
+    _add:
+      MDATA: {bitOffset: 0, bitWidth: 8, readAction: modifyExternal}
+  SDATA:
+    _add:
+      SDATA: {bitOffset: 0, bitWidth: 8, readAction: modifyExternal}
+ADC0:
+  "?~RES":
+    _add:
+      RES: {bitOffset: 0, bitWidth: 16, readAction: modifyExternal}
+  "?~RESULT":
+    _add:
+      RESULT: {bitOffset: 0, bitWidth: 32, readAction: modifyExternal}
+  "?~SAMPLE":
+    _add:
+      SAMPLE: {bitOffset: 0, bitWidth: 16, readAction: modifyExternal}
+TCB0:
+  CCMP:
+    _add:
+      CCMP: {bitOffset: 0, bitWidth: 16, readAction: modifyExternal}
+"?~TCD0":
+  CAPTUREA:
+    _add:
+      CAPTUREA: {bitOffset: 0, bitWidth: 16, readAction: modify}
+  CAPTUREB:
+    _add:
+      CAPTUREB: {bitOffset: 0, bitWidth: 16, readAction: modify}

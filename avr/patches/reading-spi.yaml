@@ -1,0 +1,18 @@
+# SPDX-License-Identifier: Apache-2.0
+# source: "Reading the register causes the Shift Register Receive buffer to be read", and SPIF and WCOL go away when
+#   SPSR was read with the flag set and then SPDR is accessed: sections SPDR and SPSR of the data sheets DS40002061A
+#   (ATmega48A to 328P), DS40002211A (ATmega640 to 2561), 2467 (ATmega128), 8303 (ATtiny1634), 8235 (ATtiny20) and
+#   others. Not every data sheet was read: the SPI is the same. Reading only SPSR clears nothing, so it has no
+#   readAction.
+# status: unverified
+# owner: Ada-Machine-Org
+# devices: atmega103 atmega128 atmega1280 atmega1281 atmega1284 atmega1284rfr2 atmega128a atmega128r* atmega16
+#   atmega161 atmega162 atmega163 atmega164* atmega165* atmega168* atmega169* atmega16a atmega16h* atmega16m1
+#   atmega16u* atmega2* atmega32 atmega323 atmega324* atmega325* atmega328* atmega329* atmega32a atmega32c1
+#   atmega32h* atmega32m1 atmega32u* atmega48 atmega48a atmega48p* atmega6* atmega8 atmega85* atmega88* atmega8a
+#   atmega8hva atmega8u2 atmegas* attiny167 attiny20 attiny40 attiny441 attiny48 attiny828 attiny841 attiny87
+#   attiny88
+"SPI,SPI[01]":
+  "SPDR,SPDR[01]":
+    _add:
+      SPDR: {bitOffset: 0, bitWidth: 8, readAction: modify}

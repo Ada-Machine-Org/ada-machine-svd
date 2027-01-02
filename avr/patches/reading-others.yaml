@@ -1,0 +1,64 @@
+# SPDX-License-Identifier: Apache-2.0
+# source: What a read does in the other registers of the ATtiny and ATmega. Data sheets:
+#   TWSD: "Accessing TWSD will clear the slave interrupt flags and the TWCH bit": 8303 (ATtiny1634), 8263 (ATtiny40),
+#   8371 (ATtiny828), 8495 (ATtiny441, 841). 8235 (ATtiny20) says it only for the data interrupt flag in Smart Mode.
+#   ADCL: "When ADCL is read, the ADC Data Register is not updated until ADCH is read": 42505 (ATtiny102, 104), which
+#   have two registers of 8 bits. Where ADC is one of 16 bits, one read does both, so it has no readAction.
+#   CADAC0: the same until CADAC3 is read: 8024 (ATmega8HVA, 16HVA), 8042 (ATmega16HVB, 32HVB).
+#   LINDAT: the index goes to the next byte, and in UART mode LRXOK and LERR are cleared: 8265 (ATtiny87, 167), 7647
+#   (ATmega16M1 to 64C1). CANMSG: the index in CANPAGE goes to the next byte: 7647.
+#   UEDATX: a byte out of the FIFO of the endpoint: 7766 (ATmega16U4, 32U4), 7799 (ATmega8U2 to 32U2).
+#   AES_KEY, AES_STATE: each access goes to the next of the 16 bytes, one to AES_STATE also clears AES_DONE, and
+#   reading AES_CTRL goes back to the first byte. "The AES_ER flag is cleared automatically during the read access to
+#   the AES_STATUS register": 8266 (ATmega128RFA1), 8393 (ATmega64RFR2 to 2564RFR2).
+#   Not read: ATmega16HVA2, ATmega64HVE, 64HVE2, ATmega32U6, ATmegaS64M1. They have the same modules.
+#   Not here: registers where a read only copies a second byte to TEMP, such as TCNT1L, TCNT4 and SCCNTLL.
+# status: unverified
+# owner: Ada-Machine-Org
+# devices: atmega1284rfr2 atmega128r* atmega16h* atmega16m1 atmega16u* atmega2564rfr2 atmega256rfr2 atmega32c1
+#   atmega32h* atmega32m1 atmega32u2 atmega32u4 atmega644rfr2 atmega64c1 atmega64h* atmega64m1 atmega64rfr2
+#   atmega8hva atmega8u2 atmegas64m1 attiny102 attiny104 attiny1634 attiny167 attiny20 attiny40 attiny441
+#   attiny828 attiny841 attiny87
+"?~TWI":
+  "?~TWSD":
+    _add:
+      TWSD: {bitOffset: 0, bitWidth: 8, readAction: modifyExternal}
+"?~ADC":
+  "?~ADCL":
+    _add:
+      ADCL: {bitOffset: 0, bitWidth: 8, readAction: modifyExternal}
+  "?~ADCH":
+    _add:
+      ADCH: {bitOffset: 0, bitWidth: 8, readAction: modifyExternal}
+"?~LINUART":
+  LINDAT:
+    _modify:
+      LDATA: {readAction: modify}
+"?~TRX24":
+  AES_KEY:
+    _add:
+      AES_KEY: {bitOffset: 0, bitWidth: 8, readAction: modify}
+  AES_STATE:
+    _add:
+      AES_STATE: {bitOffset: 0, bitWidth: 8, readAction: modify}
+  AES_CTRL:
+    _modify:
+      "*": {readAction: modifyExternal}
+  AES_STATUS:
+    _modify:
+      AES_ER: {readAction: clear}
+"?~CAN":
+  CANMSG:
+    _modify:
+      "?~MSG": {readAction: modify}
+"?~USB_DEVICE":
+  UEDATX:
+    _modify:
+      "?~DAT": {readAction: modify}
+"?~COULOMB_COUNTER":
+  CADAC0:
+    _add:
+      CADAC0: {bitOffset: 0, bitWidth: 8, readAction: modifyExternal}
+  CADAC3:
+    _modify:
+      "?~CADAC31_24": {readAction: modifyExternal}

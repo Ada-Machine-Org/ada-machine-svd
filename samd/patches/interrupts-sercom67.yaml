@@ -1,0 +1,19 @@
+# SPDX-License-Identifier: Apache-2.0
+# source: As in interrupts-sercom.yaml, for the chips that have SERCOM6 and SERCOM7.
+# status: unverified
+# owner: Ada-Machine-Org
+# devices: atsamd51n* atsamd51p* atsame5*n* atsame54p*
+SERCOM6:
+  _modify:
+    _interrupts:
+      SERCOM6_0: {description: &bit0 "INTFLAG bit 0: DRE of USART and SPI, MB of I2CM, PREC of I2CS"}
+      SERCOM6_1: {description: &bit1 "INTFLAG bit 1: TXC of USART and SPI, SB of I2CM, AMATCH of I2CS"}
+      SERCOM6_2: {description: &bit2 "INTFLAG bit 2: RXC of USART and SPI, DRDY of I2CS"}
+      SERCOM6_OTHER: {description: &rest "INTFLAG bits 3 to 7: ERROR, also RXS, CTSIC and RXBRK of USART, SSL of SPI"}
+SERCOM7:
+  _modify:
+    _interrupts:
+      SERCOM7_0: {description: *bit0}
+      SERCOM7_1: {description: *bit1}
+      SERCOM7_2: {description: *bit2}
+      SERCOM7_OTHER: {description: *rest}

@@ -22,4 +22,13 @@ is
    --  Buffer 0
    MB1  : Bits_32 renames CAN.CAN0.MB1;
    --  Buffer 1
+
+   Base_Address : constant := 16#4000_E300#;
+   --  For a DMA, and for the same registers at another place
+   CCR0_Address : constant := 16#4000_E300#;
+   CSR0_Address : constant := 16#4000_E304#;
+   CTX0_Address : constant := 16#4000_E308#;
+   MB0_Address  : constant := 16#4000_E310#;
+   MB1_Address  : constant := 16#4000_E314#;
+
 end Cases.CAN0;

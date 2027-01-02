@@ -1,0 +1,98 @@
+# SPDX-License-Identifier: Apache-2.0
+# source: The ATtiny of series 0, 1 and 2 and the ATmega of series 0 (avrxmega3 for the compiler): flags that are
+#   cleared by writing 1 to them, and DIRSET, DIRCLR, DIRTGL, OUTSET, OUTCLR, OUTTGL and IN of a port, where
+#   "Writing a '1' to bit n will toggle the corresponding bit in PORTx.OUT". Data sheets DS40002318A (ATtiny202 to
+#   406), DS40002288A (ATtiny417 to 817), DS40002204A (ATtiny1614 to 1617), DS40002234A (ATtiny1624 to 1627) and
+#   DS40002173A (ATmega4808, 4809), section of each register. Those of the other chips were not read.
+#   Not here, as the data sheets do not say that writing 1 clears them: VLMIF, IF and WRCOL of SPI, CLKHOLD of SSTATUS,
+#   DREIF. RXCIF of a USART only goes away when the data is read. BUFOVF of SPI is in flags-attiny.yaml: the data sheet
+#   of the ATmega4809 says to write 0 to it.
+#   Where INTFLAGS has the same fields as INTCTRL, also in their descriptions, the packages have one type derived from
+#   the other, and a program may convert between them. modifiedWriteValues for the fields would end that, so there
+#   the description of the register says it: NVMCTRL, PITINTFLAGS, SINGLE of TCA0, TCB0 and TCD0.
+# status: unverified
+# owner: Ada-Machine-Org
+# devices: atmega160* atmega320* atmega480* atmega80* attiny160* attiny161* attiny162* attiny202 attiny204
+#   attiny21* attiny3* attiny402 attiny404 attiny406 attiny41* attiny42* attiny80* attiny81* attiny824 attiny826
+#   attiny827
+RSTCTRL:
+  RSTFR:
+    _modify:
+      "*": {modifiedWriteValues: oneToClear}
+NVMCTRL:
+  _modify:
+    INTFLAGS: {description: &flags Interrupt Flags. Write 1 to clear.}
+PORTA:
+  "DIRCLR,OUTCLR":
+    _add:
+      PINS: {bitOffset: 0, bitWidth: 8, modifiedWriteValues: oneToClear}
+  "DIRSET,OUTSET":
+    _add:
+      PINS: {bitOffset: 0, bitWidth: 8, modifiedWriteValues: oneToSet}
+  "DIRTGL,OUTTGL":
+    _add:
+      PINS: {bitOffset: 0, bitWidth: 8, modifiedWriteValues: oneToToggle}
+  IN:
+    _add:
+      PINS: {description: Writing changes OUT, bitOffset: 0, bitWidth: 8, modifiedWriteValues: oneToToggle}
+  INTFLAGS:
+    _modify:
+      INT: {modifiedWriteValues: oneToClear}
+VPORTA:
+  IN:
+    _add:
+      PINS: {description: Writing changes OUT, bitOffset: 0, bitWidth: 8, modifiedWriteValues: oneToToggle}
+  INTFLAGS:
+    _modify:
+      INT: {modifiedWriteValues: oneToClear}
+AC0:
+  STATUS:
+    _modify:
+      CMP: {modifiedWriteValues: oneToClear}
+ADC0:
+  INTFLAGS:
+    _modify:
+      "*": {modifiedWriteValues: oneToClear}
+"?~CCL":
+  "?~INTFLAGS":
+    _modify:
+      INT: {modifiedWriteValues: oneToClear}
+RTC:
+  INTFLAGS:
+    _modify:
+      "*": {modifiedWriteValues: oneToClear}
+  _modify:
+    PITINTFLAGS: {description: PIT Interrupt Flags. Write 1 to clear.}
+SPI0:
+  INTFLAGS_BUFFERED:
+    _modify:
+      "RXCIF,TXCIF,SSIF": {modifiedWriteValues: oneToClear}
+TCA0:
+  _clusters:
+    SINGLE:
+      _modify:
+        INTFLAGS: {description: *flags}
+    SPLIT:
+      INTFLAGS:
+        _modify:
+          "*": {modifiedWriteValues: oneToClear}
+TCB0:
+  _modify:
+    INTFLAGS: {description: *flags}
+"?~TCD0":
+  _modify:
+    INTFLAGS: {description: *flags}
+  STATUS:
+    _modify:
+      "PWMACTA,PWMACTB": {modifiedWriteValues: oneToClear}
+TWI0:
+  MSTATUS:
+    _modify:
+      "RIF,WIF,CLKHOLD,ARBLOST,BUSERR": {modifiedWriteValues: oneToClear}
+  SSTATUS:
+    _modify:
+      "DIF,APIF,COLL,BUSERR": {modifiedWriteValues: oneToClear}
+USART0:
+  STATUS:
+    _modify:
+      "TXCIF,RXSIF,ISFIF,BDF": {modifiedWriteValues: oneToClear}

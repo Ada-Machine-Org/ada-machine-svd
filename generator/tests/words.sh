@@ -16,5 +16,6 @@ rm -rf "$out/words"; mkdir -p "$out/words"; cd "$out/words" || exit 1
 gcc -c -gnatc -gnatwae -gnatw.X -gnat2022 -I"$here/words" "$here"/words/words*.ads "$here/words/state.ads" || bad=1
 gcc -c -gnatc -gnat2022 -I"$here/words" -gnatec="$here/words/names.adc" "$here/words/state-regs.ads" || bad=1
 printf '#include "words.h"\n.long VALUES_MIXED_MODE_FAST + NAMES_A, BASES_MANY\n' > words.S
-gcc -c -I"$here/words" words.S && [ "$(objcopy -O binary -j .text words.o /dev/stdout | od -An -tx4 | tr -d ' ')" = 4000300740000030 ] || bad=1
+gcc -c -I"$here/words" words.S && objcopy -O binary -j .text words.o words.bin &&
+  [ "$(od -An -tx4 words.bin | tr -d ' ')" = 4000300740000030 ] || bad=1
 [ -z "$bad" ] || { echo "registers as words: FAILED"; exit 1; }

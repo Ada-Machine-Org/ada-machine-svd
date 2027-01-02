@@ -15,6 +15,7 @@ package body Generator is
    use type SVD.Word;
    use type SVD.Value;
    use type SVD.Access_Kind;
+   use type SVD.Read_Effect;
    use type Ada.Containers.Count_Type;
 
    package Text_Maps is new
@@ -134,7 +135,8 @@ package body Generator is
    function Reading_Matters (R : SVD.Register) return Boolean
    is (Readable (R)
        and then
-         (R.Read_Action or else (for some F of R.Fields => F.Read_Action)));
+         (R.Read_Action /= SVD.None
+          or else (for some F of R.Fields => F.Read_Action /= SVD.None)));
 
    function Aspects
      (R : SVD.Register; Width : Positive; Always : Boolean := False)
@@ -146,14 +148,41 @@ package body Generator is
      (To                       : in out Source;
       R                        : SVD.Register;
       Name, Type_Name, Address : String;
-      Aligned                  : Boolean;
-      Width                    : Positive);
-   --  Aligned: the address is a multiple of the size
+      Alignment                : Positive;
+      Width                    : Positive;
+      Is_Array                 : Boolean);
+   --  Is_Array: only the access to one element can be at once
 
    function Remark (R : SVD.Register) return String;
    function Remark
      (F : SVD.Field; Of_Register : SVD.Access_Kind) return String;
    --  The description, and what the types can't say
+
+   function Cleared_By_Zero (R : SVD.Register) return Boolean
+   is (Has_Record (R)
+       and then Writable (R)
+       and then
+         (for some F of R.Fields =>
+            F.Kind /= SVD.Read_Only
+            and then F.Writing = "zeroToClear"
+            and then
+              (for some Other of R.Fields =>
+                 Other.Kind /= SVD.Read_Only and then Other.Low /= F.Low)));
+   --  It has a flag that a program clears with 0, and another field to write
+
+   function Advice (R : SVD.Register) return String;
+   function Advice (R : SVD.Register; Width : Positive) return String;
+   --  What a program must know before it writes this object. Empty if there is
+   --  nothing
+
+   function No_Reset (P : SVD.Peripheral) return String
+   is (if (for some R of P.Registers => R.Has_Reset)
+         or else not (for some R of P.Registers => Has_Record (R))
+       then ""
+       else
+         "The SVD does not say which values these registers have after a reset. So "
+         & "the defaults are 0, and others => <> also clears bits that are 1 after a "
+         & "reset");
 
    function Remark (K : SVD.Access_Kind) return String
    is (case K is
@@ -166,6 +195,12 @@ package body Generator is
    function Aligned (Address : SVD.Word; R : SVD.Register) return Boolean
    is (Address mod SVD.Word (R.Size / 8) = 0);
 
+   function Alignment_Of
+     (R : SVD.Register; D : SVD.Device; G : Groups.Group) return Positive;
+   --  Its size in bytes, up to the width of the bus, if the addresses in all these
+   --  peripherals are multiples of it. Otherwise 1: a pair of bytes at an odd
+   --  address, or a register of 24 bits
+
    type Package_Names is record
       S       : Scope;
       Labels  : Name_Vectors.Vector;     --  The registers
@@ -175,6 +210,8 @@ package body Generator is
       Marks   : Name_Vectors.Vector;     --  The interrupts
       Formals : Name_Vectors.Vector;     --  Their numbers, if it is generic
       Nothing : Unbounded_String;        --  That of No_Interrupt
+      Places  : Name_Vectors.Vector;     --  The addresses of the registers
+      Base    : Unbounded_String;        --  The address of the peripheral
    end record;
    --  What the package for some peripherals declares
 
@@ -188,6 +225,12 @@ package body Generator is
 
    function Constants (N : Package_Names) return Source;
    --  The numbers of the interrupts, if it is for one peripheral
+
+   function Addresses
+     (G : Groups.Group; Generic_One : Boolean; N : Package_Names)
+      return Source;
+   --  A constant for the address of each register: SPARK does not allow 'Address in
+   --  a program that gives it to a DMA
 
    procedure Add_Registers
      (Files       : in out File_Maps.Map;
@@ -350,6 +393,12 @@ package body Generator is
        then "A write sets it."
        else "");
 
+   function Remark (E : SVD.Read_Effect) return String
+   is (case E is
+         when SVD.None      => "",
+         when SVD.Elsewhere => "Reading changes something else.",
+         when SVD.Here      => "Reading changes it.");
+
    function Remark (F : SVD.Field; Of_Register : SVD.Access_Kind) return String
    is (Join
          (Join
@@ -357,7 +406,7 @@ package body Generator is
                (To_String (F.Description),
                 (if F.Kind = Of_Register then "" else Remark (F.Kind))),
              Writing (To_String (F.Writing))),
-          (if F.Read_Action then "Reading changes it." else "")));
+          Remark (F.Read_Action)));
 
    function Remark (R : SVD.Register) return String is
       Text : constant String :=
@@ -365,9 +414,7 @@ package body Generator is
           (Join
              (Join (To_String (R.Description), Remark (R.Kind)),
               Writing (To_String (R.Writing))),
-           (if R.Read_Action and then Readable (R)
-            then "Reading changes it."
-            else ""));
+           (if Readable (R) then Remark (R.Read_Action) else ""));
    begin
       if Has_Record (R) then
          return Text;
@@ -397,6 +444,61 @@ package body Generator is
                  & Remark (R.Fields (1), R.Kind))),
            (if R.Reset = 0 then "" else "Reset value " & Hex (R.Reset) & "."));
    end Remark;
+
+   ------------
+   -- Advice --
+   ------------
+
+   function Advice (R : SVD.Register) return String is
+      Flag_Is_Read : constant Boolean :=
+        (for some F of R.Fields =>
+           F.Kind /= SVD.Read_Only
+           and then F.Writing = "zeroToClear"
+           and then F.Read_Action = SVD.Elsewhere);
+      --  Such a flag may need a read before 0 clears it, as in the timers FTM of NXP
+      Has_Others   : constant Boolean :=
+        (for some F of R.Fields =>
+           F.Kind /= SVD.Read_Only and then F.Writing /= "zeroToClear");
+      --  Fields that must keep their values, as the clock of a timer
+   begin
+      return
+        (if not Cleared_By_Zero (R)
+         then ""
+         else
+           "The defaults are the values after a reset. So others => <> writes 0 to "
+           & "flags"
+           & (if Flag_Is_Read
+              then
+                ". But 0 may only clear a flag that the program has read as 1 before, so "
+                & "read the register first"
+              else
+                " and clears them, seen or not. A write of one component reads the "
+                & "register and writes all of it, so it also clears a flag that is set in "
+                & "between")
+           & ". To clear one flag, assign "
+           & (if Flag_Is_Read or else Has_Others
+              then
+                "a copy of the register with 0 or False in this flag, and 1 or True in "
+              else "the whole record, with 1 or True in ")
+           & "each other flag that 0 clears"
+           & (if not Has_Others
+              then ""
+              elsif Flag_Is_Read
+              then ". With others => <>, the other fields would change, too"
+              else
+                ". With others => <>, the other fields would change, too. To change one of "
+                & "these, assign a copy with 1 or True in all flags that 0 clears"));
+   end Advice;
+
+   function Advice (R : SVD.Register; Width : Positive) return String
+   is (Join
+         ((if Has_Record (R) and then Writable (R) and then R.Size > Width
+           then
+             "Assign a constant or a variable, not an aggregate or a component: the "
+             & "register is wider than the bus, and GNAT writes the fields one after "
+             & "the other"
+           else ""),
+          Advice (R)));
 
    ---------------------
    -- Without_Numbers --
@@ -713,7 +815,13 @@ package body Generator is
          "record"
          & ASCII.LF
          & Raw (Rec)
-         & "   end record with Object_Size => "
+         & "   end record with "
+         --  For the other sizes GNATprove knows it. What a remote chip sends can be at
+         --  any place in a buffer
+         & (if O = On_Chip and then R.Size in 16 | 32 | 64
+            then ""
+            else "Alignment => 1, ")
+         & "Object_Size => "
          & Image (R.Size)
          & ", Size => "
          & Image (R.Size)
@@ -771,6 +879,24 @@ package body Generator is
       return To_String (Result);
    end Aspects;
 
+   ------------------
+   -- Alignment_Of --
+   ------------------
+
+   function Alignment_Of
+     (R : SVD.Register; D : SVD.Device; G : Groups.Group) return Positive
+   is
+      Bytes : constant Positive := Integer'Min (R.Size, D.Width) / 8;
+   begin
+      return
+        (if R.Size in 8 | 16 | 32 | 64
+           and then
+             (for all M of G.Members =>
+                (D.Peripherals (M).Base + R.Offset) mod SVD.Word (Bytes) = 0)
+         then Bytes
+         else 1);
+   end Alignment_Of;
+
    --------------------
    -- Declare_Object --
    --------------------
@@ -779,28 +905,23 @@ package body Generator is
      (To                       : in out Source;
       R                        : SVD.Register;
       Name, Type_Name, Address : String;
-      Aligned                  : Boolean;
-      Width                    : Positive)
-   is
-      Alignment : constant String :=
-        (if (R.Size in 16 | 32 | 64 and then not Aligned)
-           or else (R.Size not in 16 | 32 | 64 and then Has_Record (R))
-         then ", Alignment => 1"
-         else "");
-      --  A pair of bytes of an 8-bit chip, at an odd address. For the other sizes
-      --  it keeps GNAT from a check at run time, for which it would warn
+      Alignment                : Positive;
+      Width                    : Positive;
+      Is_Array                 : Boolean) is
    begin
       Put (To, "      " & Name & " : " & Type_Name);
       Put
         (To,
          "        with "
-         & Aspects (R, Width)
+         & Aspects (R, (if Is_Array then 1 else Width))
          & ", Address => System'To_Address ("
          & Address
-         & ")"
-         & Alignment
+         --  GNATprove needs it to prove the address. If Base is not known when it
+         --  compiles, GNAT makes a check at run time, and no pragma removes it
+         & "), Alignment => "
+         & Image (Alignment)
          & ";");
-      Comment (To, Remark (R), 6);
+      Comment (To, Join (Remark (R), Advice (R, Width)), 6);
       Put (To, "");
    end Declare_Object;
 
@@ -921,17 +1042,15 @@ package body Generator is
       S.Used.Union (Taken);
       for I in P.Registers.First_Index .. P.Registers.Last_Index loop
          declare
-            R          : SVD.Register renames P.Registers (I);
-            Label      : constant String := N.Labels (I);
-            Kind       : constant String :=
+            R         : SVD.Register renames P.Registers (I);
+            Label     : constant String := N.Labels (I);
+            Kind      : constant String :=
               Declare_Register_Type (R, Type_Name_Of (Label, S), S, On_Chip);
-            Address    : constant String :=
+            Address   : constant String :=
               (if Generic_One
                then "Base + " & Hex (R.Offset)
                else Hex (P.Base + R.Offset));
-            Everywhere : constant Boolean :=
-              (for all M of G.Members =>
-                 Aligned (D.Peripherals (M).Base + R.Offset, R));
+            Alignment : constant Positive := Alignment_Of (R, D, G);
          begin
             if R.Count > 1 then
                --  The element is volatile, so that each access is to a whole one
@@ -978,12 +1097,19 @@ package body Generator is
                   Put (S.Decls, "");
                   N.Kinds.Append (Many);
                   Declare_Object
-                    (Objects, R, Label, Many, Address, Everywhere, 1);
+                    (Objects,
+                     R,
+                     Label,
+                     Many,
+                     Address,
+                     Alignment,
+                     D.Width,
+                     True);
                end;
             else
                N.Kinds.Append (Kind);
                Declare_Object
-                 (Objects, R, Label, Kind, Address, Everywhere, D.Width);
+                 (Objects, R, Label, Kind, Address, Alignment, D.Width, False);
             end if;
          end;
       end loop;
@@ -1003,7 +1129,59 @@ package body Generator is
       end loop;
       N.Nothing :=
         To_Unbounded_String (Unique ("No_Interrupt", S.Used, S.Codes));
+      --  The last ones, so that no other name depends on them
+      N.Base := To_Unbounded_String (Unique ("Base_Address", S.Used, S.Codes));
+      for L of N.Labels loop
+         N.Places.Append (Unique (L & "_Address", S.Used, S.Codes));
+      end loop;
    end Declare_Registers;
+
+   ---------------
+   -- Addresses --
+   ---------------
+
+   function Addresses
+     (G : Groups.Group; Generic_One : Boolean; N : Package_Names) return Source
+   is
+      P      : SVD.Peripheral renames G.Shape;
+      Result : Source;
+
+      procedure Add (Name : String; Offset : SVD.Word);
+
+      procedure Add (Name : String; Offset : SVD.Word) is
+      begin
+         Put
+           (Result,
+            (if Generic_One
+             then
+               "      "
+               & Name
+               & " : constant System.Storage_Elements.Integer_Address := Base"
+               & (if Offset = 0 then "" else " + " & Hex (Offset))
+             else "   " & Name & " : constant := " & Hex (P.Base + Offset))
+            & ";");
+      end Add;
+   begin
+      Add (To_String (N.Base), 0);
+      Comment
+        (Result,
+         "For a DMA, and for the same registers at another place",
+         (if Generic_One then 6 else 3));
+      for I in P.Registers.First_Index .. P.Registers.Last_Index loop
+         Add (N.Places (I), P.Registers (I).Offset);
+         if P.Registers (I).Count > 1 then
+            Comment
+              (Result,
+               "Of the first element. The next one is "
+               & Image (P.Registers (I).Size / 8)
+               & (if P.Registers (I).Size = 8 then " byte" else " bytes")
+               & " behind it",
+               (if Generic_One then 6 else 3));
+         end if;
+      end loop;
+      Put (Result, "");
+      return Result;
+   end Addresses;
 
    -------------------
    -- Add_Registers --
@@ -1020,6 +1198,31 @@ package body Generator is
       Unit    : constant String := Root & "." & To_String (G.Name);
       Objects : Source;
       Result  : Source := Head (D);
+
+      function Legal_Base return String;
+      --  For which other Base the alignment of each register is right, too. Nothing
+      --  if it does not matter
+
+      function Legal_Base return String is
+         Most : Positive := 1;
+      begin
+         for R of G.Shape.Registers loop
+            Most := Integer'Max (@, Alignment_Of (R, D, G));
+         end loop;
+         declare
+            --  The same for all members, or Alignment_Of would be less
+            Rest : constant Natural :=
+              Natural (D.Peripherals (G.Members (1)).Base mod SVD.Word (Most));
+         begin
+            return
+              (if Most = 1
+               then ""
+               else
+                 "A multiple of "
+                 & Image (Most)
+                 & (if Rest = 0 then "" else ", plus " & Image (Rest)));
+         end;
+      end Legal_Base;
 
       function Numbers (Member : Positive) return String;
       --  The other actuals of an instance
@@ -1051,7 +1254,10 @@ package body Generator is
          "package "
          & Unit
          & " with SPARK_Mode, Preelaborate, No_Elaboration_Code_All is");
-      Comment (Result, To_String (G.Shape.Description), 3);
+      Comment
+        (Result,
+         Join (To_String (G.Shape.Description), No_Reset (G.Shape)),
+         3);
       Put (Result, "");
       Put (Result, Raw (N.S.Decls));
       if Generic_One then
@@ -1069,6 +1275,7 @@ package body Generator is
          Put (Result, "   generic");
          Put
            (Result, "      Base : System.Storage_Elements.Integer_Address;");
+         Comment (Result, Legal_Base, 6);
          for F of N.Formals loop
             Put (Result, "      " & F & " : Integer;");
          end loop;
@@ -1076,6 +1283,17 @@ package body Generator is
          Put
            (Result,
             "      use type System.Storage_Elements.Integer_Address;");
+         if Legal_Base /= "" then
+            --  In a program without exception handlers it comes for each register. It
+            --  has no effect on the program that makes the instance, as ".X" would
+            Put
+              (Result,
+               "      pragma Warnings (GNAT, Off, ""*address value may be incompatible*"");");
+            Comment
+              (Result,
+               "If Base is not known, GNAT checks the alignment at run time",
+               6);
+         end if;
          Put (Result, "");
          for I in N.Marks.First_Index .. N.Marks.Last_Index loop
             Put
@@ -1090,7 +1308,9 @@ package body Generator is
          if not N.Marks.Is_Empty then
             Put (Result, "");
          end if;
-         Put (Result, Raw (Objects) & "   end Instance;");
+         Put (Result, Raw (Objects));
+         Put
+           (Result, Raw (Addresses (G, Generic_One, N)) & "   end Instance;");
          Put (Result, "");
          for I in N.Members.First_Index .. N.Members.Last_Index loop
             Put
@@ -1106,6 +1326,7 @@ package body Generator is
       else
          Put (Result, Raw (Constants (N)));
          Put (Result, Raw (Objects));
+         Put (Result, Raw (Addresses (G, Generic_One, N)));
       end if;
       Put (Result, "end " & Unit & ";");
       Files.Insert (File_Name (Unit), Contents (Result));
@@ -1152,10 +1373,12 @@ package body Generator is
          Comment
            (Result,
             Join
-              (To_String (P.Description),
-               "The names of the data sheet for the registers of "
-               & Source
-               & ". Only the components of the records have other names"),
+              (Join
+                 (To_String (P.Description),
+                  "The names of the data sheet for the registers of "
+                  & Source
+                  & ". Only the components of the records have other names"),
+               No_Reset (P)),
             3);
          Put (Result, "");
          for I in Mine.S.Named.First_Index .. Mine.S.Named.Last_Index loop
@@ -1227,8 +1450,14 @@ package body Generator is
                & "."
                & N.Labels (I)
                & ";");
-            Comment (Result, Remark (P.Registers (I)), 3);
+            Comment
+              (Result,
+               Join
+                 (Remark (P.Registers (I)), Advice (P.Registers (I), D.Width)),
+               3);
          end loop;
+         Put (Result, "");
+         Put (Result, Raw (Addresses (G, False, Mine)));
       end;
       Put (Result, "end " & Unit & ";");
       Files.Insert (File_Name (Unit), Contents (Result));

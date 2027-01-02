@@ -1,0 +1,13 @@
+# SPDX-License-Identifier: Apache-2.0
+# source: BUFOVF, as the data sheets DS40002318A (ATtiny202 to 406), DS40002288A (ATtiny417 to 817), DS40002204A
+#   (ATtiny1614 to 1617) and DS40002234A (ATtiny1624 to 1627) say: "This flag is cleared when the DATA register is read,
+#   or by writing a '1' to its bit location", section INTFLAGS of SPI in the buffer mode. Not for the ATmega of series
+#   0, see flags-xmega3.yaml. The data sheets of the other chips were not read.
+# status: unverified
+# owner: Ada-Machine-Org
+# devices: attiny160* attiny161* attiny162* attiny202 attiny204 attiny21* attiny3* attiny402 attiny404 attiny406
+#   attiny41* attiny42* attiny80* attiny81* attiny824 attiny826 attiny827
+SPI0:
+  INTFLAGS_BUFFERED:
+    _modify:
+      BUFOVF: {modifiedWriteValues: oneToClear}

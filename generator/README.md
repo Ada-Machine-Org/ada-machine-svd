@@ -22,8 +22,12 @@ bin/svdgen pac atmega328p.svd ATmega328P src
 With `--check` it writes nothing, and fails if a file would change. It also names files of an earlier
 run that it would not make any more.
 
-In `remote` mode, `<endian>` counts for every register with more than one byte. If a chip sends some of
-them in the other order, as the calibration of the BME280, the SVD must describe those byte by byte.
+In `remote` mode, `<endian>` counts for every register with more than one byte. If a chip sends some of them in the
+other order, as the calibration of the BME280, the SVD must describe those byte by byte.
+
+The records of `remote` have an alignment of 1, because the bytes of a message can be anywhere in a buffer. So
+`Ada.Unchecked_Conversion` between a record and an array of bytes, or one `Storage_Element`, needs no other type in
+between, also for GNATprove.
 
 svdgen refuses an SVD with a mistake that would make a wrong package, and says where it is: a value that
 does not fit into its field, a register of 12 bits, or a `derivedFrom` that can mean two registers.
@@ -42,6 +46,20 @@ of 24, 40, 48 or 56 bits do not compile.
   `Volatile` if the register is wider than the bus. A copy in a local variable is an ordinary variable,
   so it is legal in SPARK, and changing three fields of it does not cost three accesses. Only the element
   of an array of registers has a volatile type: convert it to `NAME_Register` for a copy.
+- **Write a record that is wider than the bus from a constant or a variable**, as `UBRR` in the
+  [example below](#names-with-the-number-of-the-peripheral). On an AVR, these are the records of 16 bits. They can't have
+  `Volatile_Full_Access`. If you assign an aggregate to the register itself, the compiler may read it and write it in
+  several steps, and GNAT with GCC even writes the low byte first. The same is so for a single component. The comment at
+  each of these registers says it, too.
+- **Each object says its alignment**, and GNATprove needs it to prove the address. It is the size of the register in
+  bytes, up to the width of the bus, so always 1 on an AVR. It is also 1 if an address is not a multiple of it. An
+  `Instance` of your own can have any `Base` that is right for its registers. The comment there says which:
+  `A multiple of 4`. GNATprove checks each instance, and says `address in address clause might not be an integral
+  multiple of alignment of object` if a `Base` is wrong.
+  For a `Base` that the compiler does not know, as a parameter, GNAT makes this check when the program runs, and calls
+  the last chance handler if it is wrong. So the machine code is larger than with the packages before 2027.01.003. With
+  `pragma Suppress`, `-gnatp` and `pragma Restrictions (No_Exceptions)` the check is still there. To remove it, write
+  `pragma Restrictions (No_Elaboration_Code);` at the top of the file that makes the instance.
 - **Equal peripherals share their types.** The package has a generic `Instance` with the registers, and
   an instance for each peripheral. A driver takes any of them:
   `generic with package U is new Chip.UART.Instance (<>);`
@@ -53,6 +71,8 @@ of 24, 40, 48 or 56 bits do not compile.
   every runtime. The child `Interrupts` has all interrupts of the chip with the names of the manufacturer.
   A peripheral without registers has no package, so its interrupts are only there.
   An interrupt is not inherited with `derivedFrom`, and one that several peripherals share must be in each of them.
+- **Each register has its address as a constant, too:** `UARTDR_Address` for `UARTDR`, and `Base_Address` for the
+  peripheral. See [below](#addresses-for-a-dma).
 - **Registers and fields of the same kind share one type.** If two equal types of a package have names that differ only
   in numbers, the second one is a subtype: `subtype CHANNEL7_CHCTRLA_Register is CHANNEL0_CHCTRLA_Register;`. So one
   procedure is for all channels of a DMA controller, or for all pins of a port. See [below](#one-procedure-for-all-channels).
@@ -68,6 +88,12 @@ of 24, 40, 48 or 56 bits do not compile.
 - **Fields over each other** can't be a record. Such a register is a number, and svdgen says so.
 - **A register of 24 bits is always a record**, with the component `Value` if it has no fields. A number
   of 24 bits would be 32 bits in memory, and writing it would change the byte behind it.
+- **The defaults of a record are the values after a reset**, and two comments say where this needs care:
+  - A register with flags that 0 clears, as `SR` of a USART or a timer of an STM32. See
+    [below](#flags-that-0-clears).
+  - A package whose SVD has no values after a reset, as those of all AVRs without UPDI. There, the defaults are 0, and
+    `others => <>` also clears bits that are 1 after a reset. Write all components that matter, or change a copy of
+    the register.
 - **Read only and write only are comments**, for a register, and for a field that differs from it. Ada
   can't forbid it, and changing one field of a write-only register reads it.
 - Each file begins with the licence and the copyright that the SVD has in `licenseText`.
@@ -104,6 +130,61 @@ procedure Pull (Pin : in out GROUP0_PINCFG_Element);
 Pull (GROUP1_PINCFG (4));
 ```
 
+### Addresses for a DMA
+
+SPARK allows `U.UARTDR'Address` only to place another object. A driver that gives the address to a DMA takes the constant:
+
+```ada
+Channel.Send (Data, To => Bits_32 (U.UARTDR_Address));
+```
+
+- In an `Instance`, these constants are of the type `System.Storage_Elements.Integer_Address`. GNATprove knows their
+  values. For the linker they are data, 2 or 4 bytes each. Link with `-Wl,--gc-sections`, or all of them are in the
+  program.
+- In a package without `Instance`, and in one with the names of the data sheet, they are named numbers. So they are
+  static, and need no conversion: `To => STM32_PAC.DCMI.DR_Address`.
+- For an array of registers, it is the address of the first element, and the comment says how far it is to the next one:
+  `U.BUF_Address + 4 * Integer_Address (I)` if the first index is 0 and the comment says 4 bytes.
+- `Base_Address` is for what the SVD does not have, for example the same registers at another place where a 1 sets or
+  clears a bit: `package Setting is new UART.Instance (U.Base_Address + 16#2000#, U.Interrupt);` on an RP2040.
+
+### Flags that 0 clears
+
+`SR` of a USART in an STM32F4 has `RXNE`, `LBD` and `CTS`, which are 0 after a reset, and `TC`, which is 1. Writing 0
+clears each of them, and writing 1 does nothing.
+
+```ada
+USART2.SR    := (TC => False, others => <>);  --  Wrong: also clears RXNE, LBD and CTS
+USART2.SR.TC := False;                        --  Wrong: can clear a flag that is set in between
+```
+
+The first line writes the defaults, and these are 0. The second one reads the register, changes one bit and writes all
+of them. A flag that is set after the read was still 0 in the copy, so the write clears it, and the program never sees
+it. Write the whole record, with 1 in the other flags:
+
+```ada
+USART2.SR := (TC => False, RXNE | LBD | CTS => True, others => <>);
+```
+
+`TCF`, `TOF` and `IEF` in `SCTRL0` of a timer of the i.MX RT1062 are such flags, too, but this register also has fields
+that must keep their values. `others => <>` would switch off the output and the interrupts. Change a copy, with 1 in
+each flag that must stay. This is also the way to change one of the other fields:
+
+```ada
+Value : SCTRL0_Register := TMR1.SCTRL0;
+...
+Value.TCF := False;
+Value.TOF := True;
+Value.IEF := True;
+TMR1.SCTRL0 := Value;
+```
+
+On some chips, 0 only clears a flag that the program has read as 1 before. So it is with the timers `FTM` of the Teensy
+3.1 to 3.6, where the SVD says that reading `TOF` changes something. Without the read, the flag stays, and the interrupt
+comes again. The way with the copy is right for them, too.
+
+The comment at each register says which of these it is, as far as the SVD knows.
+
 ### Names with the number of the peripheral
 
 On an AVR, `USART0` has the register `UCSR0B` with the bit `TXEN0`, and `USART1` has `UCSR1B` with `TXEN1`. `PORTB` has
@@ -122,13 +203,14 @@ with AVR_PAC.USART;
 generic
    with package U is new AVR_PAC.USART.Instance (<>);
 package Serial is
-   procedure Start (Divider : AVR_PAC.Bits_16);
+   procedure Start (Divider : AVR_PAC.Bits_12);
 end Serial;
 
 package body Serial is
-   procedure Start (Divider : AVR_PAC.Bits_16) is
+   procedure Start (Divider : AVR_PAC.Bits_12) is
+      Rate : constant AVR_PAC.USART.UBRR_Register := (UBRR => Divider, others => <>);
    begin
-      U.UBRR  := Divider;
+      U.UBRR  := Rate;
       U.UCSRB := (TXEN => True, RXEN => True, others => <>);
    end Start;
 end Serial;
@@ -154,11 +236,14 @@ What to know:
   `use` of two of them they are ambiguous: use only one, or write `USART0.V1_BIT`.
 - `USART0` is a child of `AVR_PAC` and an instance in `AVR_PAC.USART`. With `use AVR_PAC, AVR_PAC.USART;` the name alone
   means neither: write `AVR_PAC.USART0` or `USART.USART0`.
-- The types are those of the device file, and it can differ for equal peripherals. `UBRR` is a number, but on the
-  ATmega16U2, ATmega169PA, ATmega328 and ATmega1284P it is a record with the component `UBRR`, so the driver above is
-  not for them. The ATmega64, ATmega128 and ATmega162 have `UBRRH` and `UBRRL`. Other registers that are a record on one
-  chip and a number on the others: `UBRRH` on the ATmega162, `OCRB` of `TC16` on the ATmega324PA, and `TCH` of `TC10` on
-  the ATmega16U4. `TCCRC` of `TC16` is a number on the ATmega64HVE, and a record on the others.
+- The driver above is for a USART with a number and the baud rate in one register, `UBRR0` to `UBRR3`. It is not for
+  `USART1` of the ATtiny441 and ATtiny841: this has no `Instance`, because only `USART0` has the register `REMAP`.
+- Other AVRs need another driver. The ATmega64, ATmega128 and ATmega162 have `UBRRH` and `UBRRL`. Of these, only the
+  ATmega162 has `UBRRH` as a record, because it has one more bit there, `URSEL`. Newer chips, as the ATmega4809 and the
+  ATtiny817, have `BAUD`. The ATmega165, ATmega169, ATtiny102, ATtiny104 and ATtiny828 have one `USART` without a number,
+  so there is no `Instance` of it.
+- `TCCRC` of `TC16` is a number on the ATmega64HVE and a record on the others: we found no data sheet of this chip that
+  says what its bits are.
 
 How svdgen decides:
 
@@ -181,6 +266,58 @@ How svdgen decides:
 
 Peripherals that are equal with their names, as the ports of an STM32, have one package with a generic `Instance` and no
 second one.
+
+### What GNATprove says about a driver
+
+**A loop that waits for a bit.** A register is volatile, so SPARK does not allow it in the condition of a loop. Copy it
+first:
+
+```ada
+loop
+   declare
+      Flags : constant UARTFR_Register := U.UARTFR;
+   begin
+      exit when not Flags.TXFF;
+   end;
+end loop;
+```
+
+GNATprove then warns that this `statement has no effect`. It knows that hardware changes the register, but not that
+waiting matters. In a real driver, count the turns and return a status, so that the loop ends also if the hardware
+does not answer. Then the loop has an effect, and the warning is gone.
+
+**Data races.** If the main program is part of the proof, GNATprove looks for data races, and a driver with an interrupt
+gets messages for each register that the handler and a task use:
+
+```
+high: possible data race when accessing variable "rp_pac.uart.uart0.uartdr"
+```
+
+It also says so if only the operations of one protected object use the register, where there is no race. The reason:
+for SPARK, a register is not synchronized. A variable would be with `Part_Of` the protected object, but a variable of
+another package can't have this. Or it would be with `Atomic`. The registers are `Volatile_Full_Access`, and we do not
+change that: GNAT-LLVM would add instructions to each access, `cli` on an AVR and `dmb` on a Cortex-M, and GNATprove
+would be silent about real races, too. `U.UCSRB.UDRIE := True` is a read and a write also with `Atomic`, and an
+interrupt can come in between.
+
+What to do:
+
+- Use the registers only in operations of one protected object, and attach its handler in the same object. The steps
+  that come before the first interrupt belong into an operation of it, too.
+- Write one handler for all interrupts of a peripheral, with one `pragma Attach_Handler` for each. With two handlers,
+  each register that both use gets one more message:
+
+  ```ada
+  procedure Handle;
+  pragma Attach_Handler (Handle, Interrupt_ID (U.RX_Interrupt));
+  pragma Attach_Handler (Handle, Interrupt_ID (U.UDRE_Interrupt));
+  ```
+
+- If you accept the messages that are left, with a list or a filter, know what that means: **the list also hides real
+  races.** A proof with such a list says nothing about races on these registers. Look with another check, or by
+  reading, that no code outside of the protected object uses them.
+
+`this interrupt might be reserved` is another message for a handler. It comes from the runtime, not from these packages.
 
 ## Registers for a runtime
 
@@ -233,13 +370,14 @@ says: hardware may change them, and writing has an effect. Reading has one only 
 sh tests/run.sh CHIP.svd...
 ```
 
-This makes the packages of each chip, compiles them with all warnings as errors, and compares them with
-the SVD, which `tests/check_pac.py` reads without the code of the generator: name, address, size, reset
-value and access of every register, bits, names and access of every field, and the interrupts of the chip and
-of each peripheral. It does not compare the names of values. `tests/cases.svd` has what few chips need, with the packages that must
-come out. `tests/twins.adb` uses equal types of one package, `tests/general.adb` the general names and those of the
-data sheet, and `tests/errors.py` puts mistakes into the SVD. After a change that is meant to change the
-packages:
+This makes the packages of each chip, compiles them with all warnings as errors, and compares them with the SVD,
+which `tests/check_pac.py` reads without the code of the generator: name, address, size, alignment, reset value
+and access of every register, bits, names and access of every field, and the interrupts of the chip and of each
+peripheral. It also looks at the constants for the addresses, and at the comments that say what a write does to
+other bits. It does not compare the names of values. `tests/cases.svd` has what few chips need, with the
+packages that must come out. `tests/twins.adb` uses equal types of one package, `tests/general.adb` the general
+names and those of the data sheet, and `tests/errors.py` puts mistakes into the SVD. After a change that is
+meant to change the packages:
 
 ```bash
 bin/svdgen pac tests/cases.svd Cases tests/cases

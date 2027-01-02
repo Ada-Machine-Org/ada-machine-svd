@@ -17,7 +17,8 @@ is
      Async_Readers,
      Async_Writers,
      Effective_Writes,
-     Address => System'To_Address (16#4000_E400#);
+     Address   => System'To_Address (16#4000_E400#),
+     Alignment => 1;
    --  Control
 
    SR : Bits_8
@@ -27,7 +28,8 @@ is
      Async_Readers,
      Async_Writers,
      Effective_Writes,
-     Address => System'To_Address (16#4000_E401#);
+     Address   => System'To_Address (16#4000_E401#),
+     Alignment => 1;
    --  State
 
    DR3 : Bits_8
@@ -37,7 +39,14 @@ is
      Async_Readers,
      Async_Writers,
      Effective_Writes,
-     Address => System'To_Address (16#4000_E402#);
+     Address   => System'To_Address (16#4000_E402#),
+     Alignment => 1;
    --  Data
+
+   Base_Address : constant := 16#4000_E400#;
+   --  For a DMA, and for the same registers at another place
+   CR_Address   : constant := 16#4000_E400#;
+   SR_Address   : constant := 16#4000_E401#;
+   DR3_Address  : constant := 16#4000_E402#;
 
 end Cases.FEW3;

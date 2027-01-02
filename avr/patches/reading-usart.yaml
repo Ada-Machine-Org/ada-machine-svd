@@ -1,0 +1,17 @@
+# SPDX-License-Identifier: Apache-2.0
+# source: Reading UDRn takes a byte out of the receive buffer: "The FIFO will change its state whenever the receive
+#   buffer is accessed", section UDRn of the data sheets DS40002061A (ATmega48A to 328P), DS40002211A (ATmega640 to
+#   2561), DS40002070B (ATmega164A to 1284P), 2467 (ATmega128), 2513 (ATmega162), 8303 (ATtiny1634), 8495 (ATtiny441,
+#   841) and others. RXCn goes away with the last byte. Not every data sheet was read: the USART is the same. The
+#   device files say nothing, so SPARK could take a read for one without effect.
+# status: unverified
+# owner: Ada-Machine-Org
+# devices: atmega103 atmega12* atmega16 atmega161 atmega162 atmega163 atmega164* atmega165* atmega168*
+#   atmega169* atmega16a atmega16u* atmega2* atmega32 atmega323 atmega324* atmega325* atmega328* atmega329*
+#   atmega32a atmega32u* atmega48 atmega48a atmega48p* atmega64 atmega640 atmega644* atmega645* atmega649*
+#   atmega64a atmega64rfr2 atmega8 atmega85* atmega88* atmega8a atmega8u2 atmegas128 attiny102 attiny104
+#   attiny1634 attiny23* attiny4313 attiny441 attiny828 attiny841
+"USART,USART[0-9]":
+  "?~UDR,UDR[0-9]":
+    _add:
+      UDR: {bitOffset: 0, bitWidth: 8, readAction: modify}

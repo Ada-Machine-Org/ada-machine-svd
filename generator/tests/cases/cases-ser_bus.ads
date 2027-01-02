@@ -20,7 +20,11 @@ is
       BUS        : Boolean := False;
       --  Bus. BUSn in the data sheet
    end record
-   with Object_Size => 8, Size => 8, Bit_Order => System.Low_Order_First;
+   with
+     Alignment   => 1,
+     Object_Size => 8,
+     Size        => 8,
+     Bit_Order   => System.Low_Order_First;
    for SCRA_Register use
      record
        Reserved_0 at 0 range 0 .. 5;
@@ -43,6 +47,10 @@ is
         Address   => System'To_Address (Base + 16#0#),
         Alignment => 1;
       --  Control A. SCRnA in the data sheet
+
+      Base_Address : constant System.Storage_Elements.Integer_Address := Base;
+      --  For a DMA, and for the same registers at another place
+      SCRA_Address : constant System.Storage_Elements.Integer_Address := Base;
 
    end Instance;
 

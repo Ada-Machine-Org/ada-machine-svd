@@ -29,11 +29,15 @@ package SVD is
    package Value_Vectors is new Ada.Containers.Vectors (Positive, Value);
    package Value_Sorting is new Value_Vectors.Generic_Sorting;
 
+   type Read_Effect is (None, Elsewhere, Here);
+   --  What a read changes: nothing, something else (modifyExternal), or the
+   --  register. Of two, the larger one says more
+
    type Field is record
       Name, Description : Text;
       Low, High         : Natural := 0;
       Kind              : Access_Kind := Read_Write;
-      Read_Action       : Boolean := False;  --  Reading changes something
+      Read_Action       : Read_Effect := None;
       Writing           : Text;              --  modifiedWriteValues
       Values            : Value_Vectors.Vector;
    end record;
@@ -49,9 +53,10 @@ package SVD is
       Offset            : Word := 0;         --  In the peripheral
       Size              : Positive := 32;    --  Bits
       Kind              : Access_Kind := Read_Write;
-      Read_Action       : Boolean := False;
+      Read_Action       : Read_Effect := None;
       Writing           : Text;
       Reset             : Word := 0;
+      Has_Reset         : Boolean := False;  --  The file says what Reset is
       Count             : Positive :=
         1;     --  More than 1: an array without gaps
       Array_Name        : Text;

@@ -39,4 +39,14 @@ is
    --  State. Read only.
    SBUF0 : SER.SBUF_Array renames SER.SER0.SBUF;
    --  Buffer
+
+   Base_Address  : constant := 16#4000_E000#;
+   --  For a DMA, and for the same registers at another place
+   SCR0A_Address : constant := 16#4000_E000#;
+   SCR0B_Address : constant := 16#4000_E001#;
+   SDR0_Address  : constant := 16#4000_E002#;
+   SSR0_Address  : constant := 16#4000_E003#;
+   SBUF0_Address : constant := 16#4000_E004#;
+   --  Of the first element. The next one is 1 byte behind it
+
 end Cases.SER0;

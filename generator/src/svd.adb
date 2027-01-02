@@ -67,12 +67,20 @@ package body SVD is
    is (Node_Type (N) = Element_Node and then Node_Name (N) = Tag);
 
    type Properties is record
-      Size  : Positive := 32;
-      Kind  : Access_Kind := Read_Write;
-      Reset : Word := 0;
+      Size      : Positive := 32;
+      Kind      : Access_Kind := Read_Write;
+      Reset     : Word := 0;
+      Has_Reset : Boolean := False;
    end record;
 
    function Kind_Of (E : Node; S : String) return Access_Kind;
+
+   function Effect_Of (E : Node) return Read_Effect
+   is (if Get (E, "readAction") = ""
+       then None
+       elsif Get (E, "readAction") = "modifyExternal"
+       then Elsewhere
+       else Here);
 
    function Inherit (P : Properties; E : Node) return Properties;
 
@@ -611,6 +619,7 @@ package body SVD is
       end if;
       if Get (E, "resetValue") /= "" then
          Result.Reset := Number (E, "resetValue");
+         Result.Has_Reset := True;
       end if;
       return Result;
    end Inherit;
@@ -904,7 +913,7 @@ package body SVD is
                              (if Kind = ""
                               then To.Kind
                               else Kind_Of (N, Kind)),
-                           Read_Action => Get (N, "readAction") /= "",
+                           Read_Action => Effect_Of (N),
                            Writing     => +Get (N, "modifiedWriteValues"),
                            Values      => Values_Of (N, Low, High)));
                   end;
@@ -969,9 +978,10 @@ package body SVD is
                   Offset      => Offset + Place (N, "addressOffset", 2 ** 32),
                   Size        => Mine.Size,
                   Kind        => Mine.Kind,
-                  Read_Action => Get (N, "readAction") /= "",
+                  Read_Action => Effect_Of (N),
                   Writing     => +Get (N, "modifiedWriteValues"),
                   Reset       => Mine.Reset,
+                  Has_Reset   => Mine.Has_Reset,
                   others      => <>);
             begin
                if Mine.Size > 64 or else Mine.Size mod 8 /= 0 then

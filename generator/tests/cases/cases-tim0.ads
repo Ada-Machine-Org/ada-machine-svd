@@ -14,7 +14,11 @@ is
    type COUNT_Register is record
       Value : Bits_24 := 16#12_3456#;
    end record
-   with Object_Size => 24, Size => 24, Bit_Order => System.Low_Order_First;
+   with
+     Alignment   => 1,
+     Object_Size => 24,
+     Size        => 24,
+     Bit_Order   => System.Low_Order_First;
    for COUNT_Register use
      record
        Value at 0 range 0 .. 23;
@@ -23,7 +27,11 @@ is
    type SAMPLE_Register is record
       Value : Bits_24 := 16#0#;
    end record
-   with Object_Size => 24, Size => 24, Bit_Order => System.Low_Order_First;
+   with
+     Alignment   => 1,
+     Object_Size => 24,
+     Size        => 24,
+     Bit_Order   => System.Low_Order_First;
    for SAMPLE_Register use
      record
        Value at 0 range 0 .. 23;
@@ -63,7 +71,8 @@ is
         Async_Readers,
         Async_Writers,
         Effective_Writes,
-        Address => System'To_Address (Base + 16#3#);
+        Address   => System'To_Address (Base + 16#3#),
+        Alignment => 1;
 
       SAMPLE : SAMPLE_Array
       with
@@ -74,6 +83,17 @@ is
         Effective_Writes,
         Address   => System'To_Address (Base + 16#4#),
         Alignment => 1;
+
+      Base_Address   : constant System.Storage_Elements.Integer_Address :=
+        Base;
+      --  For a DMA, and for the same registers at another place
+      COUNT_Address  : constant System.Storage_Elements.Integer_Address :=
+        Base;
+      NEXT_Address   : constant System.Storage_Elements.Integer_Address :=
+        Base + 16#3#;
+      SAMPLE_Address : constant System.Storage_Elements.Integer_Address :=
+        Base + 16#4#;
+      --  Of the first element. The next one is 3 bytes behind it
 
    end Instance;
 
