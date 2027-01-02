@@ -266,6 +266,58 @@ How svdgen decides:
 Peripherals that are equal with their names, as the ports of an STM32, have one package with a generic `Instance` and no
 second one.
 
+### What GNATprove says about a driver
+
+**A loop that waits for a bit.** A register is volatile, so SPARK does not allow it in the condition of a loop. Copy it
+first:
+
+```ada
+loop
+   declare
+      Flags : constant UARTFR_Register := U.UARTFR;
+   begin
+      exit when not Flags.TXFF;
+   end;
+end loop;
+```
+
+GNATprove then warns that this `statement has no effect`. It knows that hardware changes the register, but not that
+waiting matters. In a real driver, count the turns and return a status, so that the loop ends also if the hardware
+does not answer. Then the loop has an effect, and the warning is gone.
+
+**Data races.** If the main program is part of the proof, GNATprove looks for data races, and a driver with an interrupt
+gets messages for each register that the handler and a task use:
+
+```
+high: possible data race when accessing variable "rp_pac.uart.uart0.uartdr"
+```
+
+It also says so if only the operations of one protected object use the register, where there is no race. The reason:
+for SPARK, a register is not synchronized. A variable would be with `Part_Of` the protected object, but a variable of
+another package can't have this. Or it would be with `Atomic`. The registers are `Volatile_Full_Access`, and we do not
+change that: GNAT-LLVM would add instructions to each access, `cli` on an AVR and `dmb` on a Cortex-M, and GNATprove
+would be silent about real races, too. `U.UCSRB.UDRIE := True` is a read and a write also with `Atomic`, and an
+interrupt can come in between.
+
+What to do:
+
+- Use the registers only in operations of one protected object, and attach its handler in the same object. The steps
+  that come before the first interrupt belong into an operation of it, too.
+- Write one handler for all interrupts of a peripheral, with one `pragma Attach_Handler` for each. With two handlers,
+  each register that both use gets one more message:
+
+  ```ada
+  procedure Handle;
+  pragma Attach_Handler (Handle, Interrupt_ID (U.RX_Interrupt));
+  pragma Attach_Handler (Handle, Interrupt_ID (U.UDRE_Interrupt));
+  ```
+
+- If you accept the messages that are left, with a list or a filter, know what that means: **the list also hides real
+  races.** A proof with such a list says nothing about races on these registers. Look with another check, or by
+  reading, that no code outside of the protected object uses them.
+
+`this interrupt might be reserved` is another message for a handler. It comes from the runtime, not from these packages.
+
 ## Registers for a runtime
 
 A runtime needs only a few registers, and has them in packages of its own. `svdgen private` writes such a
