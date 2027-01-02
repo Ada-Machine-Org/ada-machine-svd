@@ -274,6 +274,15 @@
           <field><name>CLOCK</name><bitRange>[1:0]</bitRange></field>
           <field><name>OVERFLOW</name><bitRange>[2:2]</bitRange><modifiedWriteValues>zeroToClear</modifiedWriteValues><readAction>modifyExternal</readAction></field></fields></register>
       </registers></peripheral>
+    <peripheral><name>WIDE</name><description>Registers wider than the bus</description><baseAddress>0x4000F200</baseAddress>
+      <registers>
+        <register><name>PAIR</name><addressOffset>0</addressOffset><size>64</size><fields>
+          <field><name>LOW</name><bitRange>[31:0]</bitRange></field>
+          <field><name>HIGH</name><bitRange>[63:32]</bitRange></field></fields></register>
+        <register><name>SEEN</name><addressOffset>8</addressOffset><size>64</size><access>read-only</access><fields>
+          <field><name>LOW</name><bitRange>[31:0]</bitRange></field></fields></register>
+        <register><name>NUMBER</name><addressOffset>16</addressOffset><size>64</size></register>
+      </registers></peripheral>
     <peripheral><name>VIRTUAL</name><description>It has no registers</description><baseAddress>0</baseAddress>
       <interrupt><name>LONELY</name><value>15</value></interrupt></peripheral>
   </peripherals>

@@ -26,4 +26,5 @@ is
    type Bits_30 is mod 2 ** 30 with Size => 30;
    type Bits_31 is mod 2 ** 31 with Size => 31;
    subtype Bits_32 is Interfaces.Unsigned_32;
+   subtype Bits_64 is Interfaces.Unsigned_64;
 end Cases;

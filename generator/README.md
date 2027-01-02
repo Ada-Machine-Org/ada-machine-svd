@@ -49,7 +49,8 @@ of 24, 40, 48 or 56 bits do not compile.
 - **Write a record that is wider than the bus from a constant or a variable**, as `UBRR` in the
   [example below](#names-with-the-number-of-the-peripheral). On an AVR, these are the records of 16 bits. They can't have
   `Volatile_Full_Access`. If you assign an aggregate to the register itself, the compiler may read it and write it in
-  several steps, and GNAT with GCC even writes the low byte first. The same is so for a single component.
+  several steps, and GNAT with GCC even writes the low byte first. The same is so for a single component. The comment at
+  each of these registers says it, too.
 - **Each object says its alignment**, and GNATprove needs it to prove the address. It is the size of the register in
   bytes, up to the width of the bus, so always 1 on an AVR. It is also 1 if an address is not a multiple of it. An
   `Instance` of your own can have any `Base` that is right for its registers. The comment there says which:

@@ -149,7 +149,9 @@ package body Generator is
       R                        : SVD.Register;
       Name, Type_Name, Address : String;
       Alignment                : Positive;
-      Width                    : Positive);
+      Width                    : Positive;
+      Is_Array                 : Boolean);
+   --  Is_Array: only the access to one element can be at once
 
    function Remark (R : SVD.Register) return String;
    function Remark
@@ -169,6 +171,7 @@ package body Generator is
    --  It has a flag that a program clears with 0, and another field to write
 
    function Advice (R : SVD.Register) return String;
+   function Advice (R : SVD.Register; Width : Positive) return String;
    --  What a program must know before it writes this object. Empty if there is
    --  nothing
 
@@ -486,6 +489,16 @@ package body Generator is
                 ". With others => <>, the other fields would change, too. To change one of "
                 & "these, assign a copy with 1 or True in all flags that 0 clears"));
    end Advice;
+
+   function Advice (R : SVD.Register; Width : Positive) return String
+   is (Join
+         ((if Has_Record (R) and then Writable (R) and then R.Size > Width
+           then
+             "Assign a constant or a variable, not an aggregate or a component: the "
+             & "register is wider than the bus, and GNAT writes the fields one after "
+             & "the other"
+           else ""),
+          Advice (R)));
 
    ---------------------
    -- Without_Numbers --
@@ -893,13 +906,14 @@ package body Generator is
       R                        : SVD.Register;
       Name, Type_Name, Address : String;
       Alignment                : Positive;
-      Width                    : Positive) is
+      Width                    : Positive;
+      Is_Array                 : Boolean) is
    begin
       Put (To, "      " & Name & " : " & Type_Name);
       Put
         (To,
          "        with "
-         & Aspects (R, Width)
+         & Aspects (R, (if Is_Array then 1 else Width))
          & ", Address => System'To_Address ("
          & Address
          --  GNATprove needs it to prove the address. If Base is not known when it
@@ -907,7 +921,7 @@ package body Generator is
          & "), Alignment => "
          & Image (Alignment)
          & ";");
-      Comment (To, Join (Remark (R), Advice (R)), 6);
+      Comment (To, Join (Remark (R), Advice (R, Width)), 6);
       Put (To, "");
    end Declare_Object;
 
@@ -1083,12 +1097,19 @@ package body Generator is
                   Put (S.Decls, "");
                   N.Kinds.Append (Many);
                   Declare_Object
-                    (Objects, R, Label, Many, Address, Alignment, 1);
+                    (Objects,
+                     R,
+                     Label,
+                     Many,
+                     Address,
+                     Alignment,
+                     D.Width,
+                     True);
                end;
             else
                N.Kinds.Append (Kind);
                Declare_Object
-                 (Objects, R, Label, Kind, Address, Alignment, D.Width);
+                 (Objects, R, Label, Kind, Address, Alignment, D.Width, False);
             end if;
          end;
       end loop;
@@ -1431,7 +1452,8 @@ package body Generator is
                & ";");
             Comment
               (Result,
-               Join (Remark (P.Registers (I)), Advice (P.Registers (I))),
+               Join
+                 (Remark (P.Registers (I)), Advice (P.Registers (I), D.Width)),
                3);
          end loop;
          Put (Result, "");

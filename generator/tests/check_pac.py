@@ -6,8 +6,8 @@ the names of the peripheral and of itself, address, size, reset value, access, a
 the names, bits and access of its fields, and what a read does; and the interrupts, of the
 chip and of each peripheral. Each register must have the largest alignment that is right for its
 addresses, and for each other Base that the comment allows. Each has a constant with its address,
-and the peripheral, too. The comments say where a write clears flags with 0, and for which peripherals
-the SVD has no values after a reset. A register whose fields
+and the peripheral, too. The comments say where a write clears flags with 0, where it takes
+several accesses, and for which peripherals the SVD has no values after a reset. A register whose fields
 are over each other is only a number in Ada. It does not compare the names of values,
 and not descriptions.
 
@@ -217,17 +217,18 @@ def walk(unit, node, address, prefix, props):
             want[at].append(Register(
                 unit, ada(prefix + name), ada(prefix + fill(own(e, 'name'), '')), size, fields, reset, aspects,
                 remarks(e, access) if readable else (REMARKS[access],), advice(
-                    written > 1 and access != 'read-only' and bool(fields) and flags, written > len(flags))))
+                    written > 1 and access != 'read-only' and bool(fields) and flags, written > len(flags),
+                    access != 'read-only' and size > width and unset[unit][-1][1])))
 
 
 ADVICE = ('clears a flag that is set in between', 'only clear a flag that the program has read', 'assign a copy of the',
-          'the other fields would change, too', 'To change one of these')
+          'the other fields would change, too', 'To change one of these', 'GNAT writes the fields one after the other')
 
 
-def advice(flags, others):
+def advice(flags, others, wide):
     """Which of these a comment must have"""
     read = bool(flags) and any(flags)
-    return tuple(bool(flags) and x for x in (not read, read, read or others, others, others and not read))
+    return tuple(bool(flags) and x for x in (not read, read, read or others, others, others and not read)) + (wide,)
 
 
 inherited = inherit(root, ['32', 'read-write', ''])
