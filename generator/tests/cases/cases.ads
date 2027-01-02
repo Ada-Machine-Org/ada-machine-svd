@@ -21,6 +21,8 @@ is
    type Bits_22 is mod 2 ** 22 with Size => 22;
    type Bits_24 is mod 2 ** 24 with Size => 24;
    type Bits_26 is mod 2 ** 26 with Size => 26;
+   type Bits_28 is mod 2 ** 28 with Size => 28;
+   type Bits_29 is mod 2 ** 29 with Size => 29;
    type Bits_30 is mod 2 ** 30 with Size => 30;
    type Bits_31 is mod 2 ** 31 with Size => 31;
    subtype Bits_32 is Interfaces.Unsigned_32;

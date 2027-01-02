@@ -254,6 +254,26 @@
         <register><name>WORD</name><addressOffset>2</addressOffset></register>
       </registers></peripheral>
     <peripheral derivedFrom="HALF0"><name>HALF1</name><baseAddress>0x4000F012</baseAddress></peripheral>
+    <peripheral><name>CLEAR</name><description>Flags that 0 clears</description><baseAddress>0x4000F100</baseAddress>
+      <registers>
+        <register><name>SR</name><addressOffset>0</addressOffset><resetValue>0x6</resetValue><fields>
+          <field><name>READY</name><bitRange>[0:0]</bitRange><modifiedWriteValues>zeroToClear</modifiedWriteValues></field>
+          <field><name>DONE</name><bitRange>[1:1]</bitRange><modifiedWriteValues>zeroToClear</modifiedWriteValues></field>
+          <field><name>EMPTY</name><bitRange>[2:2]</bitRange><access>read-only</access></field></fields></register>
+        <register><name>ALONE</name><description>There is nothing else to write</description><addressOffset>4</addressOffset><fields>
+          <field><name>EMPTY</name><bitRange>[0:0]</bitRange><access>read-only</access></field>
+          <field><name>READY</name><bitRange>[1:1]</bitRange><modifiedWriteValues>zeroToClear</modifiedWriteValues></field></fields></register>
+        <register><name>TIMER</name><description>Other fields must keep their values</description><addressOffset>8</addressOffset><fields>
+          <field><name>CLOCK</name><bitRange>[1:0]</bitRange></field>
+          <field><name>OVERFLOW</name><bitRange>[2:2]</bitRange><modifiedWriteValues>zeroToClear</modifiedWriteValues></field>
+          <field><name>CAPTURE</name><bitRange>[3:3]</bitRange><modifiedWriteValues>zeroToClear</modifiedWriteValues></field></fields></register>
+        <register><name>STATUS</name><description>0 only clears what was read before</description><addressOffset>12</addressOffset><fields>
+          <field><name>CH0F</name><bitRange>[0:0]</bitRange><modifiedWriteValues>zeroToClear</modifiedWriteValues><readAction>modifyExternal</readAction></field>
+          <field><name>CH1F</name><bitRange>[1:1]</bitRange><modifiedWriteValues>zeroToClear</modifiedWriteValues><readAction>modifyExternal</readAction></field></fields></register>
+        <register><name>COUNTER</name><description>Both</description><addressOffset>16</addressOffset><fields>
+          <field><name>CLOCK</name><bitRange>[1:0]</bitRange></field>
+          <field><name>OVERFLOW</name><bitRange>[2:2]</bitRange><modifiedWriteValues>zeroToClear</modifiedWriteValues><readAction>modifyExternal</readAction></field></fields></register>
+      </registers></peripheral>
     <peripheral><name>VIRTUAL</name><description>It has no registers</description><baseAddress>0</baseAddress>
       <interrupt><name>LONELY</name><value>15</value></interrupt></peripheral>
   </peripherals>

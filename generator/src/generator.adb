@@ -156,6 +156,31 @@ package body Generator is
      (F : SVD.Field; Of_Register : SVD.Access_Kind) return String;
    --  The description, and what the types can't say
 
+   function Cleared_By_Zero (R : SVD.Register) return Boolean
+   is (Has_Record (R)
+       and then Writable (R)
+       and then
+         (for some F of R.Fields =>
+            F.Kind /= SVD.Read_Only
+            and then F.Writing = "zeroToClear"
+            and then
+              (for some Other of R.Fields =>
+                 Other.Kind /= SVD.Read_Only and then Other.Low /= F.Low)));
+   --  It has a flag that a program clears with 0, and another field to write
+
+   function Advice (R : SVD.Register) return String;
+   --  What a program must know before it writes this object. Empty if there is
+   --  nothing
+
+   function No_Reset (P : SVD.Peripheral) return String
+   is (if (for some R of P.Registers => R.Has_Reset)
+         or else not (for some R of P.Registers => Has_Record (R))
+       then ""
+       else
+         "The SVD does not say which values these registers have after a reset. So "
+         & "the defaults are 0, and others => <> also clears bits that are 1 after a "
+         & "reset");
+
    function Remark (K : SVD.Access_Kind) return String
    is (case K is
          when SVD.Read_Write      => "",
@@ -416,6 +441,51 @@ package body Generator is
                  & Remark (R.Fields (1), R.Kind))),
            (if R.Reset = 0 then "" else "Reset value " & Hex (R.Reset) & "."));
    end Remark;
+
+   ------------
+   -- Advice --
+   ------------
+
+   function Advice (R : SVD.Register) return String is
+      Flag_Is_Read : constant Boolean :=
+        (for some F of R.Fields =>
+           F.Kind /= SVD.Read_Only
+           and then F.Writing = "zeroToClear"
+           and then F.Read_Action = SVD.Elsewhere);
+      --  Such a flag may need a read before 0 clears it, as in the timers FTM of NXP
+      Has_Others   : constant Boolean :=
+        (for some F of R.Fields =>
+           F.Kind /= SVD.Read_Only and then F.Writing /= "zeroToClear");
+      --  Fields that must keep their values, as the clock of a timer
+   begin
+      return
+        (if not Cleared_By_Zero (R)
+         then ""
+         else
+           "The defaults are the values after a reset. So others => <> writes 0 to "
+           & "flags"
+           & (if Flag_Is_Read
+              then
+                ". But 0 may only clear a flag that the program has read as 1 before, so "
+                & "read the register first"
+              else
+                " and clears them, seen or not. A write of one component reads the "
+                & "register and writes all of it, so it also clears a flag that is set in "
+                & "between")
+           & ". To clear one flag, assign "
+           & (if Flag_Is_Read or else Has_Others
+              then
+                "a copy of the register with 0 or False in this flag, and 1 or True in "
+              else "the whole record, with 1 or True in ")
+           & "each other flag that 0 clears"
+           & (if not Has_Others
+              then ""
+              elsif Flag_Is_Read
+              then ". With others => <>, the other fields would change, too"
+              else
+                ". With others => <>, the other fields would change, too. To change one of "
+                & "these, assign a copy with 1 or True in all flags that 0 clears"));
+   end Advice;
 
    ---------------------
    -- Without_Numbers --
@@ -837,7 +907,7 @@ package body Generator is
          & "), Alignment => "
          & Image (Alignment)
          & ";");
-      Comment (To, Remark (R), 6);
+      Comment (To, Join (Remark (R), Advice (R)), 6);
       Put (To, "");
    end Declare_Object;
 
@@ -1163,7 +1233,10 @@ package body Generator is
          "package "
          & Unit
          & " with SPARK_Mode, Preelaborate, No_Elaboration_Code_All is");
-      Comment (Result, To_String (G.Shape.Description), 3);
+      Comment
+        (Result,
+         Join (To_String (G.Shape.Description), No_Reset (G.Shape)),
+         3);
       Put (Result, "");
       Put (Result, Raw (N.S.Decls));
       if Generic_One then
@@ -1279,10 +1352,12 @@ package body Generator is
          Comment
            (Result,
             Join
-              (To_String (P.Description),
-               "The names of the data sheet for the registers of "
-               & Source
-               & ". Only the components of the records have other names"),
+              (Join
+                 (To_String (P.Description),
+                  "The names of the data sheet for the registers of "
+                  & Source
+                  & ". Only the components of the records have other names"),
+               No_Reset (P)),
             3);
          Put (Result, "");
          for I in Mine.S.Named.First_Index .. Mine.S.Named.Last_Index loop
@@ -1354,7 +1429,10 @@ package body Generator is
                & "."
                & N.Labels (I)
                & ";");
-            Comment (Result, Remark (P.Registers (I)), 3);
+            Comment
+              (Result,
+               Join (Remark (P.Registers (I)), Advice (P.Registers (I))),
+               3);
          end loop;
          Put (Result, "");
          Put (Result, Raw (Addresses (G, False, Mine)));

@@ -87,6 +87,12 @@ of 24, 40, 48 or 56 bits do not compile.
 - **Fields over each other** can't be a record. Such a register is a number, and svdgen says so.
 - **A register of 24 bits is always a record**, with the component `Value` if it has no fields. A number
   of 24 bits would be 32 bits in memory, and writing it would change the byte behind it.
+- **The defaults of a record are the values after a reset**, and two comments say where this needs care:
+  - A register with flags that 0 clears, as `SR` of a USART or a timer of an STM32. See
+    [below](#flags-that-0-clears).
+  - A package whose SVD has no values after a reset, as those of all AVRs without UPDI. There, the defaults are 0, and
+    `others => <>` also clears bits that are 1 after a reset. Write all components that matter, or change a copy of
+    the register.
 - **Read only and write only are comments**, for a register, and for a field that differs from it. Ada
   can't forbid it, and changing one field of a write-only register reads it.
 - Each file begins with the licence and the copyright that the SVD has in `licenseText`.
@@ -140,6 +146,43 @@ Channel.Send (Data, To => Bits_32 (U.UARTDR_Address));
   `U.BUF_Address + 4 * Integer_Address (I)` if the first index is 0 and the comment says 4 bytes.
 - `Base_Address` is for what the SVD does not have, for example the same registers at another place where a 1 sets or
   clears a bit: `package Setting is new UART.Instance (U.Base_Address + 16#2000#, U.Interrupt);` on an RP2040.
+
+### Flags that 0 clears
+
+`SR` of a USART in an STM32F4 has `RXNE`, `LBD` and `CTS`, which are 0 after a reset, and `TC`, which is 1. Writing 0
+clears each of them, and writing 1 does nothing.
+
+```ada
+USART2.SR    := (TC => False, others => <>);  --  Wrong: also clears RXNE, LBD and CTS
+USART2.SR.TC := False;                        --  Wrong: can clear a flag that is set in between
+```
+
+The first line writes the defaults, and these are 0. The second one reads the register, changes one bit and writes all
+of them. A flag that is set after the read was still 0 in the copy, so the write clears it, and the program never sees
+it. Write the whole record, with 1 in the other flags:
+
+```ada
+USART2.SR := (TC => False, RXNE | LBD | CTS => True, others => <>);
+```
+
+`TCF`, `TOF` and `IEF` in `SCTRL0` of a timer of the i.MX RT1062 are such flags, too, but this register also has fields
+that must keep their values. `others => <>` would switch off the output and the interrupts. Change a copy, with 1 in
+each flag that must stay. This is also the way to change one of the other fields:
+
+```ada
+Value : SCTRL0_Register := TMR1.SCTRL0;
+...
+Value.TCF := False;
+Value.TOF := True;
+Value.IEF := True;
+TMR1.SCTRL0 := Value;
+```
+
+On some chips, 0 only clears a flag that the program has read as 1 before. So it is with the timers `FTM` of the Teensy
+3.1 to 3.6, where the SVD says that reading `TOF` changes something. Without the read, the flag stays, and the interrupt
+comes again. The way with the copy is right for them, too.
+
+The comment at each register says which of these it is, as far as the SVD knows.
 
 ### Names with the number of the peripheral
 
@@ -277,10 +320,11 @@ sh tests/run.sh CHIP.svd...
 This makes the packages of each chip, compiles them with all warnings as errors, and compares them with the SVD,
 which `tests/check_pac.py` reads without the code of the generator: name, address, size, alignment, reset value
 and access of every register, bits, names and access of every field, and the interrupts of the chip and of each
-peripheral. It also looks at the constants for the addresses. It does not compare the names of values.
-`tests/cases.svd` has what few chips need, with the packages that must come out. `tests/twins.adb` uses equal
-types of one package, `tests/general.adb` the general names and those of the data sheet, and `tests/errors.py`
-puts mistakes into the SVD. After a change that is meant to change the packages:
+peripheral. It also looks at the constants for the addresses, and at the comments that say what a write does to
+other bits. It does not compare the names of values. `tests/cases.svd` has what few chips need, with the
+packages that must come out. `tests/twins.adb` uses equal types of one package, `tests/general.adb` the general
+names and those of the data sheet, and `tests/errors.py` puts mistakes into the SVD. After a change that is
+meant to change the packages:
 
 ```bash
 bin/svdgen pac tests/cases.svd Cases tests/cases

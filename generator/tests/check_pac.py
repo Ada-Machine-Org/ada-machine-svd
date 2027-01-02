@@ -6,7 +6,8 @@ the names of the peripheral and of itself, address, size, reset value, access, a
 the names, bits and access of its fields, and what a read does; and the interrupts, of the
 chip and of each peripheral. Each register must have the largest alignment that is right for its
 addresses, and for each other Base that the comment allows. Each has a constant with its address,
-and the peripheral, too. A register whose fields
+and the peripheral, too. The comments say where a write clears flags with 0, and for which peripherals
+the SVD has no values after a reset. A register whose fields
 are over each other is only a number in Ada. It does not compare the names of values,
 and not descriptions.
 
@@ -150,9 +151,10 @@ def remarks(e, access):
     return REMARKS[access], READS.get(action, 'Reading changes it.')
 
 
-Register = collections.namedtuple('Register', 'peripheral name array size fields reset aspects remark')
+Register = collections.namedtuple('Register', 'peripheral name array size fields reset aspects remark advice')
 want = collections.defaultdict(list)
 placed = collections.defaultdict(set)      # Peripheral -> its addresses. Two can have one name in Ada
+unset = collections.defaultdict(list)      # Peripheral -> for each register: no value after a reset, a record
 labels = collections.defaultdict(list)     # Peripheral -> names of its registers, and those of arrays
 width = num(own(root, 'width') or '32')
 
@@ -188,8 +190,9 @@ def walk(unit, node, address, prefix, props):
                 continue
             labels[unit].append(ada(prefix + name))
             size, access = num(mine[0]), mine[1].lower()
-            reset = num(mine[2]) % 2 ** size
+            reset = num(mine[2] or '0') % 2 ** size
             fields, matters = [], bool(get(e, 'readAction'))
+            written, flags = 0, []             # Fields that can be; for those that 0 clears, if a read does more
             for x in part(e, 'fields') if part(e, 'fields') is not None else ():
                 if x.tag == 'field':
                     low, high = bits(x)
@@ -197,9 +200,15 @@ def walk(unit, node, address, prefix, props):
                     fields += [(low + s, high + s, ada(n), remarks(x, how if how != access else 'read-write'))
                                for n, s in copies(x)]
                     matters |= bool(get(x, 'readAction'))
+                    if how != 'read-only':
+                        written += len(copies(x))
+                        if get(x, 'modifiedWriteValues') == 'zeroToClear':
+                            flags += [get(x, 'readAction') == 'modifyExternal'] * len(copies(x))
             fields.sort()
             if any(a[1] >= b[0] for a, b in zip(fields, fields[1:])):
                 fields = []
+            unset[unit].append((not mine[2], size not in (8, 16, 32, 64) or len(fields) > 1 or any(
+                f[:2] != (0, size - 1) for f in fields)))
             readable = access not in ('write-only', 'writeonce')
             matters &= readable
             aspects = {full(size), 'Import', 'Async_Writers'}
@@ -207,10 +216,21 @@ def walk(unit, node, address, prefix, props):
             aspects |= {'Async_Readers', 'Effective_Writes'} if matters or access != 'read-only' else set()
             want[at].append(Register(
                 unit, ada(prefix + name), ada(prefix + fill(own(e, 'name'), '')), size, fields, reset, aspects,
-                remarks(e, access) if readable else (REMARKS[access],)))
+                remarks(e, access) if readable else (REMARKS[access],), advice(
+                    written > 1 and access != 'read-only' and bool(fields) and flags, written > len(flags))))
 
 
-inherited = inherit(root, ['32', 'read-write', '0'])
+ADVICE = ('clears a flag that is set in between', 'only clear a flag that the program has read', 'assign a copy of the',
+          'the other fields would change, too', 'To change one of these')
+
+
+def advice(flags, others):
+    """Which of these a comment must have"""
+    read = bool(flags) and any(flags)
+    return tuple(bool(flags) and x for x in (not read, read, read or others, others, others and not read))
+
+
+inherited = inherit(root, ['32', 'read-write', ''])
 for p in root.iter('peripheral'):
     r = part(p, 'registers')
     for name, shift in copies(p):
@@ -328,10 +348,13 @@ for t in texts.values():
     common |= {n: b for n, b in types(t).items() if re.fullmatch(r'Bits_\d+', n)}
 RENAMES = r'(\w+) : [\w.]+ renames (?:\w+\.)*?(\w+\.\w+\.\w+);(?: <(\d+)>)?'
 shared = {x.split('.')[0].lower() for t in texts.values() for _, x, _ in re.findall(RENAMES, t)}
+NO_RESET = 'The SVD does not say which values these registers have after a reset'
 outside = []                               # Where the addresses are for objects of another package
 for t in texts.values():
     widths = common | types(re.sub(r' <\d+>', '', t))
     record = records(t)
+    about = re.search(r'with SPARK_Mode[^;]*? is <(\d+)>', t)
+    about = comments[int(about[1])] if about else ''
     t = re.sub(r'(?<!;) <\d+>', '', t)
     unit = re.search(r'package [\w.]*?(\w+) with SPARK_Mode', t)[1].lower()
     mine = [(unit, n.lower(), x.lower(), comments[int(c)] if c else '') for n, x, c in re.findall(RENAMES, t)]
@@ -353,6 +376,10 @@ for t in texts.values():
                          ) if legal and legal[1] else None
     every, plus = (int(legal[1]), int(legal[2] or 0)) if legal else (1, 0)
     bad += [f'{unit}.{n}: the base is not {legal[0]}' for n, b in bases if b % every != plus]
+    for u in (list(actual) or [unit]) if re.search(r' : \w+_(?:Register|Array)(?:_\d+)? |renames', t) else []:
+        known = unset.get(u) or unset[re.sub(r'(_k)?(_\d+)?$', '', u)]
+        if (NO_RESET in about) != (all(a for a, _ in known) and any(b for _, b in known)):
+            bad.append(f'{unit}: what it says about the values after a reset is not right for {u}')
     nothing = re.findall(r"(\w+) : constant := Integer'First;", t)
     for role, value, remark in re.findall(
             r'(?:(\w+)_)?Interrupt(?:_\d+)? : constant(?: Integer)? := (\w+);(?: <(\d+)>)?', t):
@@ -395,7 +422,7 @@ for t in texts.values():
                 got[b + offset + k * step // 8].append(
                     (Register(u, real(name, remark, u), None, size,
                               [(a, z, real(n, c, u), c, gap) for a, z, n, c, gap in fields],
-                              reset, aspects, remark), count))
+                              reset, aspects, remark, tuple(a in remark for a in ADVICE)), count))
     bad += [f'{unit}: each base is a multiple of {most}, not of {every}'] * (bool(bases) and most != every)
     if objects:
         own_bases = set().union(*(a for u, a in placed.items() if re.fullmatch(rf'{u}(_k)?(_\d+)?', unit)))
@@ -432,7 +459,7 @@ def same(w, g, count):
     names = labels[w.peripheral]
     if not (like(g.name, w.array, names) if count > 1 else like(g.name, w.name, names)):
         return False
-    if (w.size, w.aspects, w.reset) != (g.size, g.aspects, g.reset) or not has(g.remark, w.remark):
+    if (w.size, w.aspects, w.reset, w.advice) != (g.size, g.aspects, g.reset, g.advice) or not has(g.remark, w.remark):
         return False
     #  A field of the chip may have the name of a gap
     bits = {f[:2] for f in w.fields}
